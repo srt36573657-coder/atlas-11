@@ -2255,3 +2255,12 @@ html.sj-on #su p.sj-dgk { margin: 8px 0 0; padding-left: 34px; color: #3A3A3C; f
 html.sj-on #su .sj-dgkl { color: #8A5A12; font-weight: 800; }
 html.sj-on #su p.sj-tt5 { color: #8A5A12; font-weight: 700; }
 @media (max-width: 370px) { html.sj-on #su .sj-dgs, html.sj-on #su ul.sj-dgl, html.sj-on #su p.sj-dgk { padding-left: 0; } }
+/* 팔 차례 — 「왜 팔아요?」(주문 1129-0724) · 목록 위 한 칸 「파는 날은 이렇게 정했어요」 · 꾀 묶음마다 두 문장 · 흐린 회색 없음 · 17 넘게 */
+html.sj-on #su div.sj-dgyt { margin: 14px 0 0; padding: 12px 14px 14px; border-radius: 14px; background: #F6F2E9; }
+html.sj-on #su p.sj-dgyth { margin: 0; color: #8A5A12; font-size: 1.125rem; font-weight: 800; line-height: 1.4; }
+html.sj-on #su p.sj-dgytl { margin: 6px 0 0; color: #3A3A3C; font-size: 1.0625rem; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+html.sj-on #su a.sj-dgya { display: inline-flex; align-items: center; min-height: 48px; margin: 10px 0 0; padding: 0 14px; border: 1px solid #D8D2C4; border-radius: 12px; background: #FFFFFF; color: #8A5A12; font-size: 1.0625rem; font-weight: 800; text-decoration: none; }
+html.sj-on #su a.sj-dgya:focus-visible { outline: 3px solid #8A5A12; outline-offset: 2px; }
+html.sj-on #su p.sj-dgy { margin: 8px 0 0 34px; padding: 8px 12px; border-radius: 12px; background: #F6F2E9; color: #3A3A3C; font-size: 1.0625rem; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+html.sj-on #su b.sj-dgyh { color: #8A5A12; font-weight: 800; }
+@media (max-width: 370px) { html.sj-on #su p.sj-dgy { margin-left: 0; } }

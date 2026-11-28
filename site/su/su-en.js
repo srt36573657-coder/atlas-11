@@ -101,6 +101,13 @@ const RULES = [
   [new RegExp(`^(.+?) · 사고판 회사$`), (m, k) => `${nameEn(k)} · traded stocks`],
   [new RegExp(`^(.+?) 사고판 회사$`), (m, k) => `${nameEn(k)} traded stocks`],
   [new RegExp(`^(.+?) 사고판 회사 목록$`), (m, k) => `${nameEn(k)} traded stocks list`],
+  // 팔 차례 꾀마다 「왜 팔아요?」(주문 1129-0724) — 날은 normNum 이 바꾼 뒤(11월 24일 → Nov 24)
+  [new RegExp(`^(?:(.+?) 기준 )?가짜 돈으로 들고 있는 것은 (${N})개예요\\. 그 가운데 다음 장날이 정한 날인 것 (${N})개를 그날 종가로 팔아요\\.$`), (m, d, a, b) => (d ? `As of ${d}, the` : 'The') + ` paper money holds ${a}. Of these, ${b} reach their set day on the next trading day and are sold at that day's close.`],
+  [new RegExp(`^다음 장날이 (${N})일째$`), (m, n) => `day ${n} on the next trading day`],
+  [new RegExp(`^(.+?)에 사서, 다음 장날이 (${N})일째예요\\.$`), (m, d, n) => `Bought ${d}. The next trading day is day ${n}.`],
+  [new RegExp(`^다음 장날이 (${N})일째예요\\.$`), (m, n) => `The next trading day is day ${n}.`],
+  [new RegExp(`^이 꾀가 고른 회사는 올라도 절반이 (${N})일을 못 넘겼어요\\.$`), (m, n) => `Even when this stratagem's picks rose, half did not last past day ${n}.`],
+  [new RegExp(`^기록이 없거나 적은 꾀는 아무렇게나 고른 회사처럼 (${N})일째예요\\.$`), (m, n) => `Stratagems with no or few records use day ${n}, like randomly picked companies.`],
   [new RegExp(`^나눔 — (.+)$`), (m, rest) => 'Breakdown — ' + rest.split(' · ').map(x => { const q = /^(.+?) (\S+%)$/.exec(x); return q ? nameEn(q[1]) + ' ' + q[2] : nameEn(x); }).join(' · ')],
 ];
 /** 낱말 — 문장 틀에 안 맞을 때 남은 한국어 낱말을 바꿈(긴 것 먼저) */

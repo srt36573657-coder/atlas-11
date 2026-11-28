@@ -1266,7 +1266,8 @@ function pickChart(P) {
 /* ── 사고팔 탭(주문 1128-1501 · 사장님 2026-11-28(서울) 15:01 「가운데 테이블 … 두 개의 탭」 · 16:09 「꾀 옆 그리고 멈춤 사이에 탭을 만들어 그곳에 넣어」 · 16:11 「7개 종목만 사는 게 아니라 꾀별로 다 사는 거잖아 … 이것부터 정의하고」)
  *  살 차례 = 주문 1128-2046(20:46 「앞으로 매수 조건을 꾀가 5가지 이상만 있는 조건에 종목을 매수 한다」 · 21:31 「맞아」) — 같은 날 서른여섯 꾀 가운데 다섯 이상이 고른 회사만 · 그 회사를 고른 꾀마다 10주씩(꾀 여섯이면 60주)
  *    · 11월 30일부터 장날 오후 1시 값으로 고른 꾀(정산 su21-settle.json noon · 주문 1129-0018 · 거래량 꾀 다섯 뺌)에서 꾀 다섯 이상 회사를 그날 종가로 삼 · 오후 2시 카톡 · 고른 꾀가 많은 회사부터 · 줄마다 고른 꾀 이름 · 회사를 누르면 「왜 사?」
- *  팔 차례 = 장부가 들고 있는 것 가운데 다음 장날이 정한 날인 것 모두(그날 종가로 팖 · sell-v1) · 88원 아래로 마치면 정한 날 전이라도 팖 — 회사마다 지금 값 · 낮은 것부터(손실 먼저) */
+ *  팔 차례 = 장부가 들고 있는 것 가운데 다음 장날이 정한 날인 것 모두(그날 종가로 팖 · sell-v1) · 88원 이하로 마치면 정한 날 전이라도 팖 — 회사마다 지금 값 · 낮은 것부터(손실 먼저)
+ *    · 꾀 묶음마다 「왜 팔아요?」(주문 1129-0724 · 사장님 2026-11-29(서울) 07:24 「왜 매도 하는지 그 이유를 기재해」 — sellWhy · 산 날 · 며칠째 · 정한 날이 나온 지난 기록 · 그래서) */
 const dv = r => h('b', {class: 'sj-dv', 'data-m': r > 100.04 ? 'up' : r < 99.95 ? 'dn' : 'eq', text: w100(r / 100 - 1)});
 const NUMW = Object.freeze({3: '셋', 4: '넷', 5: '다섯', 6: '여섯', 7: '일곱', 8: '여덟', 9: '아홉'});
 export const BUY5 = Object.freeze({from: '2026-11-30', need: 5, on: 'noon'}); // su21_settle.mjs BUY5_FROM · BUY5_NEED · BUY5_ON 과 같음(정산 자료 buy5 가 있으면 그것) · on noon = 오후 1시에 고른 회사를 그날 종가로(주문 1129-0018)
@@ -1299,8 +1300,23 @@ export function sellGroups(D) {
     const n = Number.isInteger(sl.days?.[k]) ? sl.days[k] : null; if (n == null || !Number.isInteger(x[3]) || n - x[3] !== 1) return;
     const nm = Array.isArray(D.co?.[b[2]]) && typeof D.co[b[2]][0] === 'string' ? D.co[b[2]][0] : b[2];
     (by.get(k) ?? by.set(k, []).get(k)).push({code: b[2], name: nm, r: x[2] / b[3] * 100, d: b[0]}); });
-  const G = [...by.entries()].map(([k, L]) => ({k, L: L.sort((a, b) => a.r - b.r || (a.code < b.code ? -1 : 1))})).sort((a, b) => a.L[0].r - b.L[0].r || (a.k < b.k ? -1 : 1));
-  return {G, n: G.reduce((a, x) => a + x.L.length, 0), hold, asOf: D.asOf ?? null};
+  const baseOf = k => (['own', 'vol', 'few'].includes(sl.base?.[k]) ? sl.base[k] : null); // 정한 날의 바탕(정산 자료 sell.base · 주문 1129-0724)
+  const G = [...by.entries()].map(([k, L]) => ({k, n: sl.days[k], base: baseOf(k), L: L.sort((a, b) => a.r - b.r || (a.code < b.code ? -1 : 1))})).sort((a, b) => a.L[0].r - b.L[0].r || (a.k < b.k ? -1 : 1));
+  return {G, n: G.reduce((a, x) => a + x.L.length, 0), hold, asOf: D.asOf ?? null, rand: Number.isInteger(sl.rand) ? sl.rand : null};
+}
+/** 팔 차례 「왜 팔아요?」(주문 1129-0724 · 사장님 2026-11-29(서울) 07:24 「왜 매도 하는지 그 이유를 기재해」)
+ *  파는 날을 정한 법은 목록 위 한 칸(SELL_HOW) · 꾀 묶음마다 두 문장 = 산 날과 다음 장날이 며칠째 · 그 날수가 나온 까닭(정산 자료 sell.base · rand)
+ *  정한 날 = 장부 규칙 sell-v1(분석 su21-fall.json fall36-v1 · 시장이 내리던 날 · 다음 장날 오른 때 산 값 위에 머문 날수의 가운데 · 반 날은 올림)
+ *    · own = 그 꾀를 셈(절반이 그 날수를 못 넘김) · vol(거래량 꾀 — 셀 자료 없음) · few(오른 날 서른 번 아래) = 아무렇게나 고른 회사의 가운데(rand) · 바탕이 없는 옛 자료는 「이 꾀가 정한 날」
+ *  지난 기록과 장부 규칙만 — 앞날을 맞히지 않고 사고팔기를 권하지 않음 */
+export const sellHow = rand => ['시장이 내리던 지난 날들에서 꾀가 고른 회사를 셌어요.', '다음 장날 올라도, 산 값 위에 며칠 머물렀는지 봤어요.', '절반이 넘기지 못한 날수를 꾀마다 파는 날로 정했어요.',
+  ...(Number.isInteger(rand) ? ['기록이 없거나 적은 꾀는 아무렇게나 고른 회사처럼 ' + rand + '일째예요.'] : []), '정한 날이 되면 올랐든 안 올랐든 그날 종가로 팔아요.'];
+export function sellWhy(x) {
+  const n = x.n, ds = [...new Set(x.L.map(c => c.d))].sort().map(mday).filter(Boolean);
+  return [(ds.length ? ds.join(' · ') + '에 사서, ' : '') + '다음 장날이 ' + n + '일째예요.',
+    x.base === 'own' ? '이 꾀가 고른 회사는 올라도 절반이 ' + n + '일을 못 넘겼어요.'
+      : x.base === 'vol' ? '거래량을 보는 꾀라 기록이 없어, 아무렇게나 고른 회사의 날수를 썼어요.'
+      : x.base === 'few' ? '오른 날이 서른 번이 안 돼, 아무렇게나 고른 회사의 날수를 썼어요.' : '이 꾀가 정한 날이에요.'];
 }
 export async function vDeal(X) {
   const [T, D, {S}] = await Promise.all([load21(X.get), X.get(DST).catch(() => null), X.base()]), g = await g36Of(X, T), gg = g.fallback ? null : g, nm = k => g.name?.[k] ?? k;
@@ -1311,7 +1327,9 @@ export async function vDeal(X) {
       h('span', {class: 'sj-dgs', text: '꾀 ' + x.ks.length + '가지가 골랐어요 · 꾀마다 10주씩 모두 ' + x.ks.length * 10 + '주'})),
     h('p', {class: 'sj-dgk'}, h('span', {class: 'sj-dgkl', text: '고른 꾀 '}), h('span', {text: x.ks.map(nm).join(' · ')})));
   const groupS = (x, i) => h('li', {class: 'sj-dg', 'data-k': x.k, 'data-n': String(x.L.length), 'data-r': String(Math.round(x.L[0].r * 100) / 100)},
-    h('p', {class: 'sj-dgh'}, h('span', {class: 'sj-dgn', text: String(i + 1)}), h('b', {class: 'sj-dgt', text: nm(x.k)}), h('span', {class: 'sj-dgs', text: x.L.length + '곳 · ' + (g.name?.[x.k] ? '정한 날이 다음 장날' : '')})),
+    h('p', {class: 'sj-dgh'}, h('span', {class: 'sj-dgn', text: String(i + 1)}), h('b', {class: 'sj-dgt', text: nm(x.k)}), h('span', {class: 'sj-dgs', text: x.L.length + '곳 · 다음 장날이 ' + x.n + '일째'})),
+    h('p', {class: 'sj-dgy', 'data-why': x.base ?? '', 'data-days': String(x.n), 'data-buy': [...new Set(x.L.map(c => c.d))].sort().join(',')}, // 왜 팔아요?(주문 1129-0724)
+      h('b', {class: 'sj-dgyh', text: '왜 팔아요?'}), ...sellWhy(x).map(t => h('span', {class: 'sj-dgyl', text: ' ' + t}))),
     h('ul', {class: 'sj-dgl'}, ...x.L.map(chipS)));
   const b1 = h('button', {type: 'button', class: 'sj-ttb', role: 'tab', id: 'sj-dt1', 'aria-selected': 'true', 'aria-controls': 'sj-dp1', text: '살 차례'});
   const b2 = h('button', {type: 'button', class: 'sj-ttb', role: 'tab', id: 'sj-dt2', 'aria-selected': 'false', 'aria-controls': 'sj-dp2', text: '팔 차례'});
@@ -1326,8 +1344,11 @@ export async function vDeal(X) {
   const p2 = h('div', {class: 'sj-ttp', role: 'tabpanel', id: 'sj-dp2', 'aria-labelledby': 'sj-dt2', hidden: true, 'data-n': V ? String(V.n) : '', 'data-hold': V ? String(V.hold) : ''},
     ...(!V ? [h('p', {class: 'sj-ttw', text: '가짜 돈 장부 자료를 받지 못했어요. 억지로 채우지 않았어요.'})]
       : [h('p', {class: 'sj-ttl', text: (sd ? sd + ' 기준 ' : '') + '가짜 돈으로 들고 있는 것은 ' + V.hold + '개예요. 그 가운데 다음 장날이 정한 날인 것 ' + V.n + '개를 그날 종가로 팔아요.'}),
-        h('p', {class: 'sj-ttl', text: '88원 아래로 마치면 정한 날 전이라도 그날 팔아요. 지금 값이 낮은 것부터예요.'}),
-        V.n ? h('ol', {class: 'sj-dgo'}, ...V.G.map(groupS)) : h('p', {class: 'sj-ttw', text: '다음 장날에 정한 날이 되는 것이 없어요.'})]));
+        h('p', {class: 'sj-ttl', text: '100원에 산 것이 88원 이하로 마치면, 정한 날 전이라도 그날 팔아요. 잃는 돈이 너무 커지지 않게 정한 규칙이에요.'}),
+        ...(V.n ? [h('div', {class: 'sj-dgyt', 'data-rand': V.rand == null ? '' : String(V.rand)}, h('p', {class: 'sj-dgyth', text: '파는 날은 이렇게 정했어요'}), ...sellHow(V.rand).map(t => h('p', {class: 'sj-dgytl', text: t})),
+            h('a', {class: 'sj-dgya', href: '#/l/d', text: '어떻게 셌는지 보기'})),
+          h('p', {class: 'sj-ttl', text: '꾀마다 「왜 팔아요?」를 적었어요. 지금 값이 낮은 것부터예요.'}), h('ol', {class: 'sj-dgo'}, ...V.G.map(groupS))]
+          : [h('p', {class: 'sj-ttw', text: '다음 장날에 정한 날이 되는 것이 없어요.'})])]));
   const show = n => { b1.setAttribute('aria-selected', String(n === 1)); b2.setAttribute('aria-selected', String(n === 2)); p1.hidden = n !== 1; p2.hidden = n !== 2; };
   b1.addEventListener('click', () => show(1)); b2.addEventListener('click', () => show(2));
   const kids = [

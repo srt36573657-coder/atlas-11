@@ -2,7 +2,8 @@
 //   정한 날 종가로 팖 · 100원에 산 것이 88원 이하로 마감하면 그날 팖 · 종가가 빠진 날은 건너뜀 · 아직이면 들고 있음 · 꾀 아닌 묶음은 셈 밖 · 실제 보기 셋
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {sellOne, sellsOf, SELL_DAYS, SELL_CUT, SELL_RULE, KINDS, S36} from '../../scripts/atlas11/next/su21_settle.mjs';
+import fs from 'node:fs';
+import {sellOne, sellsOf, SELL_DAYS, SELL_CUT, SELL_RULE, SELL_BASE, SELL_RAND, KINDS, S36} from '../../scripts/atlas11/next/su21_settle.mjs';
 
 const TD = ['2026-11-12', '2026-11-13', '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20'];
 
@@ -45,6 +46,21 @@ test('파는 날 표(sell-v1) — 꾀 36 · 3일째 3 · 4일째 14 · 5일째 5
   for (const k of ['g08', 'g13', 'g19', 'g29', 'g32', 'g33']) assert.equal(SELL_DAYS[k], 4, k + ' 기록 모자람 → 아무렇게나 고른 회사의 4일째');
 });
 
+test('정한 날의 바탕(주문 1129-0724 「왜 매도 하는지 그 이유를 기재해」) — 거래량 꾀 다섯 vol · g33 few · 나머지 own · 아무렇게나 4일 · 분석 fall36-v1 과 같음', () => {
+  assert.deepEqual(Object.keys(SELL_BASE).sort(), [...S36].sort());
+  assert.deepEqual(Object.entries(SELL_BASE).filter(([, b]) => b === 'vol').map(([k]) => k).sort(), ['g08', 'g13', 'g19', 'g29', 'g32']);
+  assert.deepEqual(Object.entries(SELL_BASE).filter(([, b]) => b === 'few').map(([k]) => k), ['g33']);
+  assert.equal(SELL_RAND, 4);
+  const F = JSON.parse(fs.readFileSync(new URL('../../site/su/data/su21-fall.json', import.meta.url), 'utf8'));
+  assert.equal(F.rule, 'fall36-v1'); assert.equal(F.rand.median, SELL_RAND, '아무렇게나 고른 회사의 가운데 날');
+  for (const r of F.rows) {
+    const own = ['long', 'like', 'short'].includes(r.cls);
+    assert.equal(SELL_BASE[r.k], own ? 'own' : r.cls === 'few' ? 'few' : 'vol', r.k + ' ' + r.cls);
+    if (own) assert.ok(r.median <= SELL_DAYS[r.k] && r.median > SELL_DAYS[r.k] - 1, r.k + ' 가운데 ' + r.median + ' → ' + SELL_DAYS[r.k] + '일째(반 날 올림)');
+    else assert.equal(SELL_DAYS[r.k], SELL_RAND, r.k);
+  }
+});
+
 test('sellsOf — 꾀가 산 셈만 · 꾀 아닌 묶음은 null · 장날은 장부 값 날 ∪ 하루 몫 날 · 실제 보기 셋(오른 것 · 내린 것 · 88원 줄)', () => {
   const g01 = KINDS.indexOf('g01'), g05 = KINDS.indexOf('g05'), top3 = KINDS.indexOf('top3');
   const B = {px: {
@@ -61,6 +77,7 @@ test('sellsOf — 꾀가 산 셈만 · 꾀 아닌 묶음은 null · 장날은 �
   assert.deepEqual(r.ex.map(e => [e.kind, e.i]), [['up', 0], ['flat', 1], ['cut', 2]]);
   assert.deepEqual(r.ex[2].ser, [['2026-11-12', 5000], ['2026-11-13', 4300]]);
   assert.equal(r.cut, 88); assert.equal(r.days.g16, 9);
+  assert.equal(r.base.g19, 'vol'); assert.equal(r.base.g33, 'few'); assert.equal(r.base.g09, 'own'); assert.equal(r.rand, 4);
 });
 
 test('날마다 사고 팔기 셈 모두(sell.tt · 주문 1125-2248 한눈에 수익률 추이) — 그날까지 산 것의 산 돈 · 값(판 것 = 판 값 · 들고 있음 = 그날 종가) · 꾀 아닌 묶음 밖 · 끝 날 = 모두 합', () => {
