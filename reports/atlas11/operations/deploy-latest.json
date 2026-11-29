@@ -1,19 +1,19 @@
 {
   "schema": "atlas11-site-deploy-1",
-  "at": "2026-11-29T13:07:51.277Z",
-  "state": "failed",
+  "at": "2026-11-29T13:20:47.249Z",
+  "state": "ready",
   "siteSource": "env",
   "siteCreated": false,
   "siteId": "db92732d-6f92-48e5-8b70-6b39c42dd405",
-  "url": null,
-  "deployUrl": null,
-  "deployId": null,
+  "url": "https://aaa7377.com",
+  "deployUrl": "https://6b0c26d3323092c4bef1d8a6--mulgil.netlify.app",
+  "deployId": "6b0c26d3323092c4bef1d8a6",
   "noindex": false,
   "files": 3756,
-  "exitCode": 1,
-  "error": " ›   Error: Unauthorized: could not retrieve project\n",
+  "exitCode": 0,
+  "error": null,
   "functions": {
-    "state": "failed",
+    "state": "deployed",
     "names": [
       "auto",
       "gift",
@@ -73,6 +73,6 @@
       "urlpattern-polyfill",
       "when-exit"
     ],
-    "error": "npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead\nnpm warn deprecated @opentelemetry/sdk-trace-node@2.12.0: Use @opentelemetry/sdk-trace package\nnpm warn deprecated @opentelemetry/sdk-trace-base@2.12.0: Use @opentelemetry/sdk-trace package\n ›   Error: Unauthorized: could not retrieve project\n"
+    "error": null
   }
 }
