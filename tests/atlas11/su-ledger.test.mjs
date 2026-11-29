@@ -76,12 +76,12 @@ test('100원을 넣었다면 — 세 줄 글', () => {
   assert.deepEqual([J.n, J.cost, J.val, J.mv], [3, 4000, 3900, 3820]);
   assert.equal(Math.round(J.r), 98); assert.equal(Math.round(J.rm), 96); assert.equal(J.d, 2); assert.equal(J.st, 'more');
   assert.deepEqual(J.deep, {day: '2026-11-20', r: 96.6}); assert.equal(J.days, 2); assert.equal(J.early, true);
-  assert.deepEqual(judgeLines(J), {ours: '우리 장부는 지금 98원이에요.', all: '모든 회사에 나눠 넣었으면 96원이에요.', cmp: '우리가 2원 더 많아요.'});
+  assert.deepEqual(judgeLines(J), {ours: '우리 꾀가 산 회사에 넣었으면 지금 98원이에요.', all: '모든 회사에 나눠 넣었으면 96원이에요.', cmp: '우리가 2원 더 많아요.'});
   assert.equal(judgeLines({...J, d: -3}).cmp, '우리가 3원 더 적어요.');
   assert.equal(judgeLines({...J, d: 0}).cmp, '둘이 거의 같아요.');
   const noM = judgeOf([...R, rm('2026-11-14', 'g05', '000005', 100, 90, null)], null);
   assert.deepEqual([noM.rm, noM.d, noM.st], [null, null, null], '모든 회사 값이 빠진 줄이 있으면 견주지 않음');
-  assert.deepEqual(judgeLines(noM), {ours: '우리 장부는 지금 96원이에요.', all: '모든 회사 값은 아직 못 받았어요.', cmp: ''});
+  assert.deepEqual(judgeLines(noM), {ours: '우리 꾀가 산 회사에 넣었으면 지금 96원이에요.', all: '모든 회사 값은 아직 못 받았어요.', cmp: ''});
   assert.deepEqual(judgeLines(judgeOf([], null)), {ours: '', all: '', cmp: ''});
   const many = Array.from({length: 20}, (_, i) => rm('2026-10-' + String(i + 1).padStart(2, '0'), 'g01', '000001', 100, 100, 100));
   assert.equal(judgeOf(many, null).early, false, '산 날 스무 번이 모이면 아직 일러요가 아님');
@@ -99,15 +99,15 @@ test('거르개 아래 한 줄 — 「100원이면 우리 ○원, 모든 회사 
 });
 // 사고 나서 며칠 뒤?(주문 1124-0226 · 장부 잣대 2번 · 1124-0336 쉬운 말)
 test('사고 나서 며칠 뒤? — 하루 뒤 · 닷새 뒤 · 스무 날 뒤 · 그 날수가 지난 산 셈만 · 원 단위 · 아직이면 「아직 몰라요」', () => {
-  assert.deepEqual(SAME_KS.map(x => x[1]), ['하루 뒤', '닷새 뒤', '스무 날 뒤']);
+  assert.deepEqual(SAME_KS.map(x => x[1]), ['하루 뒤', '5일 뒤', '20일 뒤']); // 쉬운 말(주문 1129-1340)
   const hz = (a, b, c) => [a, b, c].map(x => (x === null ? null : {t: 'x', val: x[0] * 10, mv: x[1] === null ? null : x[1] * 10}));
   const R = [{...r('2026-11-13', 'g01', '000001', 100, 90), hz: hz([98, 97], [95, 93], null)}, {...r('2026-11-13', 'g02', '000002', 200, 200), hz: hz([204, 202], null, null)},
     {...r('2026-11-20', 'g01', '000003', 100, 100, true), hz: hz(null, null, null)}, {...r('2026-11-14', 'g03', '000004', 50, 50), hz: null}];
   const [d1, d5, d20] = sameAgeOf(R);
   assert.deepEqual([d1.k, d1.n, d1.days, d1.cost, d1.val], [1, 2, 1, 3000, 3020]);
   assert.equal(sameText(d1), '하루 뒤에는 우리 101원, 모든 회사 100원이에요.');
-  assert.equal(sameText(d5), '닷새 뒤에는 우리 95원, 모든 회사 93원이에요.');
-  assert.equal(sameText(d20), '스무 날 뒤는 아직 몰라요.');
+  assert.equal(sameText(d5), '5일 뒤에는 우리 95원, 모든 회사 93원이에요.');
+  assert.equal(sameText(d20), '20일 뒤는 아직 몰라요.');
   const noM = sameAgeOf([{...r('2026-11-13', 'g01', '000001', 100, 90), hz: hz([98, null], null, null)}])[0];
   assert.equal(sameText(noM), '하루 뒤에는 우리 98원이에요.', '모든 회사 값이 없으면 그 글을 뺌');
   assert.deepEqual(sameAgeOf(null).map(x => x.n), [0, 0, 0]);

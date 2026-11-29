@@ -29,9 +29,9 @@ export const hmText = m => { const H = Math.floor(m / 60), M = m % 60; return (H
 export const dayText = day => { const d = new Date(day + 'T00:00:00Z'); return (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일 ' + WD[d.getUTCDay()]; };
 /** 말 — {t: 큰 말, s: 다음 일} */
 export function mktWords(m) {
-  const nx = m.next ? '다음 장날은 ' + dayText(m.next) + ' ' + hmText(openMin(m.next)) + '예요' : '';
-  if (m.st === 'rest') return {t: '오늘은 장이 쉬는 날이에요', s: nx};
-  if (m.st === 'pre') return {t: '장 열리기 전이에요', s: '오늘 ' + hmText(m.at) + '에 열려요'};
-  if (m.st === 'open') return {t: '장이 열려 있어요', s: hmText(m.at) + '에 닫혀요'};
-  return {t: '오늘 장은 닫혔어요', s: nx};
+  const nx = m.next ? '시장은 ' + dayText(m.next) + ' ' + hmText(openMin(m.next)) + '에 다시 열려요' : ''; // 쉬운 말(주문 1129-1340 — 「장」 → 「주식 시장」)
+  if (m.st === 'rest') return {t: '오늘은 주식 시장이 쉬는 날이에요', s: nx};
+  if (m.st === 'pre') return {t: '주식 시장이 아직 안 열렸어요', s: '오늘 ' + hmText(m.at) + '에 열려요'};
+  if (m.st === 'open') return {t: '주식 시장이 열려 있어요', s: hmText(m.at) + '에 닫혀요'};
+  return {t: '오늘 주식 시장은 닫혔어요', s: nx};
 }

@@ -16,7 +16,8 @@ import {topBar, cover, stepDay, endSec as endLine, dockNav, tabNav, meanCap, SAF
 import {MIX36, EQ36, NAME as KNAME, MEAN as KMEAN} from '/su/su-sonja-36.js'; // 여섯 식 · 꾀마다 섞은 식(주문 1116-2134 — 꾀 쪽 「이렇게 점수를 매겨요」)
 import {mktNow, mktWords, kst} from '/su/su-mkt.js'; // 지금 시장 한 줄(주문 1125-1359)
 import {stance3, STANCES, won100} from '/su/su-stance.js'; // 세 태세(주문 1120-0728 — 수비 · 보편 · 공격 · 지난 같은 땅 기록으로만)
-import {MIND10, MIND_TITLE, MIND_RULE} from '/su/su-mind-core.js'; // 손자병법 주식 격언 열 가지(주문 1120-2116 — 사장님 2026-10-16 글 그대로)
+import {MIND10, MIND_TITLE, MIND_RULE} from '/su/su-mind-core.js';
+import {pianSay} from '/su/su-mind-core.js'; // 말씀 밑 한 줄 「손자병법 N편 말을 쉽게 풀었어요」(주문 1129-1340) // 손자병법 주식 격언 열 가지(주문 1120-2116 — 사장님 2026-10-16 글 그대로)
 import {PIC, PM} from '/su/su-sonja-mean.js'; // 그림 뜻 한 줄(주문 1116-1313 — 그림마다 맨 위)
 import {landPic, kkoePic, arrowsPic, sonmuPic, brushBar, coverFilm} from '/su/su-sonja-ink.js'; // 먹그림(주문 1116-0118 — 글로 풀던 것을 옛 그림으로 · 한 사람 손무의 이야기) // 머리 줄 · 표지 = 자료 없이 먼저 칠하는 판(su.js 가 먼저 붙임 — 느린 휴대폰 첫 화면) · 끝 줄 · 이야기 막대 · 탭은 모든 쪽이 같은 판(주문 1115-2328)
 
@@ -77,7 +78,7 @@ export const fun36 = (g, k) => { const f = g?.funnel?.[k], L = g?.lists?.[k];
   return g?.pick?.rule === PICK36 && f && ['n', 'cut', 'mean', 'mc', 'all', 'k'].every(x => Number.isInteger(f[x]) && f[x] >= 0) && f.all <= Math.min(f.cut, f.mean, f.mc)
     && Math.max(f.cut, f.mean, f.mc) <= f.n && f.k === Math.min(7, f.all) && Array.isArray(L) && L.length === f.k ? f : null; };
 export const LEAD36 = g => '삼십육계는 옛날부터 전해 오는 꾀 서른여섯 가지예요. ' + (g?.pick?.rule === PICK36 ? '꾀마다 회사를 세 번 거른 뒤, 점수가 높은 회사를 일곱 곳까지 골랐어요.' : '꾀마다 그날 그 꾀를 가장 닮은 회사를 일곱 곳 골랐어요.');
-export const funW = f => [['열 가지 기준을 통과한 회사', f.cut], ['꾀의 뜻에 맞는 회사', f.mean], ['우연으로 보기 어려운 회사', f.mc], ['세 가지를 모두 통과한 회사', f.all]];
+export const funW = f => [['열 가지 잣대를 통과한 회사', f.cut], ['꾀의 뜻에 맞는 회사', f.mean], ['우연으로 보기 어려운 회사', f.mc], ['세 가지를 모두 통과한 회사', f.all]];
 export const funK = f => (!f.all ? '세 가지를 모두 통과한 회사가 없어서, 오늘은 고르지 않았어요.' : f.all > 7 ? '그 가운데 점수가 높은 7곳을 골랐어요.' : '통과한 ' + f.all + '곳을 모두 골랐어요.');
 /** 꾀 하나의 걸러진 수(고르는 법 칸 · 꾀 쪽) — 자료가 맞지 않으면 그리지 않음 */
 export function funnel36(g, k) {
@@ -90,11 +91,11 @@ export function funnel36(g, k) {
 /** 세 거름 풀이(꾀 차례 센 법 칸) — 소거 열 가지 이름 · 꾀 뜻 · 흉내 내 보기 · 채우지 않음 */
 export function pickHow(g) {
   const P = g?.pick; if (P?.rule !== PICK36 || !Array.isArray(P.cut) || !P.cut.length || !Number.isInteger(P.runs) || !Number.isInteger(P.paths)) return [];
-  return [h('p', {class: 'sj-pick'}, h('b', {text: '첫째, ' + (KN[P.cut.length] ? KN[P.cut.length] + ' 가지' : P.cut.length + '가지') + ' 기준'}), h('span', {text: ' — 이런 회사만 남겨요.'})),
+  return [h('p', {class: 'sj-pick'}, h('b', {text: '첫째, ' + (KN[P.cut.length] ? KN[P.cut.length] + ' 가지' : P.cut.length + '가지') + ' 잣대'}), h('span', {text: ' — 이런 회사만 남겨요.'})),
     h('ul', {class: 'sj-pickcut'}, ...P.cut.map(t => h('li', {text: t}))),
     h('p', {class: 'sj-pick'}, h('b', {text: '둘째, 꾀의 뜻'}), h('span', {text: ' — 「고르는 법」에 적힌 모습과 맞아야 해요.'})),
-    h('p', {class: 'sj-pick'}, h('b', {text: '셋째, 우연인지 따져 보기'}), h('span', {text: ' — 지난 값을 뒤섞어 ' + P.paths + '번씩 ' + P.runs + '번 다시 해 봐요. 우연으로 보기 어려운 회사만 남겨요.'})),
-    h('p', {class: 'sj-pick'}, h('b', {text: '넷째, 점수'}), h('span', {text: ' — 꾀마다 수학 식과 정서 식을 똑같이 중요하게 더해요. 점수가 높은 회사부터 일곱 곳까지 골라요.'})),
+    h('p', {class: 'sj-pick'}, h('b', {text: '셋째, 우연인지 따져 보기'}), h('span', {text: ' — 지난 값을 마구 섞어 ' + P.paths + '번씩 ' + P.runs + '번 다시 해 봐요. 운으로 뽑힌 게 아닌 회사만 남겨요.'})),
+    h('p', {class: 'sj-pick'}, h('b', {text: '넷째, 점수'}), h('span', {text: ' — 값이 움직인 모습과 사람 마음을 똑같이 더해 점수를 내요. 점수가 높은 회사부터 일곱 곳까지 골라요.'})),
     h('p', {class: 'sj-pick sj-picknone', text: '세 가지를 모두 통과한 회사가 일곱 곳보다 적으면, 적은 대로 둬요. 다른 회사로 채우지 않아요.'})];
 }
 /* ── 꾀 점수 풀이(주문 1116-2134 · 사장님 2026-11-16(마카오) 20:34 「이 방정식을 36걔 병법에 올려라 각 방에 맞게 그리고 앚 쉽게 설명 하라 이헎개 해서 찾아낸 종목이라고 하라」) ──
@@ -133,19 +134,19 @@ export function nowBox(T, x) {
   const when = mday(n.day) + ' ' + hmWords(n.hm);
   return h('div', {class: 'sj-now', 'data-open': n.open ? '1' : '0', 'data-prov': n.prov ? '1' : '0', 'data-k': pk?.k ?? null},
     h('p', {class: 'sj-nowk', text: '지금 시장 · 한국 시간 ' + when}),
-    n.open ? h('p', {class: 'sj-nowo', text: '장이 열려 있을 때 받은 값이에요. 아직 바뀔 수 있어요.'}) : null,
+    n.open ? h('p', {class: 'sj-nowo', text: '시장이 열려 있을 때 받은 값이에요. 아직 바뀔 수 있어요.'}) : null,
     h('ul', {class: 'sj-nowi'}, ...ks.map(s => { const v = n.index[s]; return h('li', {'data-ix': s},
       h('b', {class: 'sj-nowx', text: NOWIX[s]}), h('span', {class: 'sj-nowv', text: IXF.format(v.price)}),
       h('span', {class: 'sj-nowc', 'data-dir': fin(v.change) ? (v.change > 0 ? 'up' : v.change < 0 ? 'dn' : 'eq') : 'na', text: v.today === false ? mday(v.date) + ' 마지막 값이에요.' : ixMove(v)})); })),
-    fs.length ? h('ul', {class: 'sj-nowf'}, ...fs.map(s => h('li', {'data-ix': s}, h('p', {text: (F[s].today === false ? mday(F[s].date) + ' 하루 동안 ' : '') + flowSay('외국인', s, F[s].foreign)})))) : h('p', {class: 'sj-nowf0', text: '외국인이 사고판 돈은 아직 받지 못했어요.'}),
-    fs.some(s => fin(F[s].inst) || fin(F[s].indiv)) ? h('details', {class: 'sj-drawer sj-nowd'}, h('summary', {}, h('span', {class: 'sj-s1', text: '기관과 개인도 보기'}), chev()),
-      h('ul', {class: 'sj-nowd2'}, ...fs.flatMap(s => [flowSay('기관', s, F[s].inst), flowSay('개인', s, F[s].indiv)].filter(Boolean).map(t2 => h('li', {}, h('p', {text: t2})))))) : null,
+    fs.length ? h('ul', {class: 'sj-nowf'}, ...fs.map(s => h('li', {'data-ix': s}, h('p', {text: (F[s].today === false ? mday(F[s].date) + ' 하루 동안 ' : '') + flowSay('다른 나라 큰손', s, F[s].foreign)})))) : h('p', {class: 'sj-nowf0', text: '다른 나라 큰손이 사고판 돈은 아직 받지 못했어요.'}),
+    fs.some(s => fin(F[s].inst) || fin(F[s].indiv)) ? h('details', {class: 'sj-drawer sj-nowd'}, h('summary', {}, h('span', {class: 'sj-s1', text: '큰 투자 회사와 보통 사람도 보기'}), chev()),
+      h('ul', {class: 'sj-nowd2'}, ...fs.flatMap(s => [flowSay('큰 투자 회사들', s, F[s].inst), flowSay('보통 사람들', s, F[s].indiv)].filter(Boolean).map(t2 => h('li', {}, h('p', {text: t2})))))) : null,
     pk ? h('a', {class: 'sj-nowp', href: '#/k/' + pk.k, 'data-win': pk.win ? '1' : '0'},
       h('span', {class: 'sj-nowp1', text: '지금은 이 꾀로 시장을 살펴봐요'}),
       h('b', {class: 'sj-nowp2', text: KNAME[pk.k]}),
       typeof KMEAN[pk.k] === 'string' ? h('span', {class: 'sj-nowp3', text: KMEAN[pk.k]}) : null,
       h('span', {class: 'sj-nowp4', text: pk.win ? '예전에 지금처럼 ' + x.name + '이었을 때, 아무 회사나 고른 것보다 덜 잃은 꾀예요.' : '예전에 지금처럼 ' + x.name + '이었을 때, 돈을 가장 덜 잃은 꾀예요.'})) : null,
-    h('p', {class: 'sj-nows', text: '장이 열리는 날 오전 9시부터 오후 3시까지 한 시간마다, 하루 일곱 번 새로 봐요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.'}));
+    h('p', {class: 'sj-nows', text: '시장이 열리는 날 오전 9시부터 오후 3시까지 한 시간마다 새로 봐요. 하루에 일곱 번이에요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.'}));
 }
 /* ── 어제와 오늘(주문 1119-1151 · 사장님 2026-11-19(마카오) 11:51 「어제의 주식상황은 이랬고 오늘의 주식상황은 이렇게 변화가 있다 … 어제는 이런 병법으로 대처를 했고
    오늘은 이런 병법이어야 한다는 식의 구조를 첫페이지에 … 잡스라면」 — docs/design/sonja-yday-2026-11-19/order-1151.txt)
@@ -185,7 +186,7 @@ function sunSec(T) {
     nowBox(T, x), // 지금 시장(주문 1118-1239) — 지수 둘 · 외국인 · 지금 볼 꾀 하나
     ydBox(T, x), // 어제와 오늘(주문 1119-1151) — 어제 시장 · 꾀 → 오늘 시장 · 꾀
     h('figure', {class: 'sj-ink sj-landfig'}, meanCap(PM.land, 'figcaption'), landPic({land: x.land, name: x.name, up: up10, path: P, sameName: x.name, title: false})), // 손무가 언덕에서 오늘 땅을 내려다봄 · 깃발 열 · 디딤돌 스물
-    h('blockquote', {class: 'sj-q'}, h('p', {text: '「' + x.quote + '」'}), h('cite', {text: '손자병법 ' + (x.pian ?? '')})),
+    h('blockquote', {class: 'sj-q'}, h('p', {text: '「' + x.quote + '」'}), h('cite', {text: pianSay(x.pian)})),
     h('div', {class: 'sj-says'}, meanCap(PM.sonmu), h('span', {class: 'sj-saysp', 'aria-hidden': 'true'}, sonmuPic({w: 84, h: 100})), // 손무가 들려주는 한 줄
       h('p', {class: 'sj-do', 'data-say': '', text: (x.do ?? '') + ' 아래 꾀는 예전에 이런 시장에서 돈을 덜 잃은 것부터 놓았어요.'})),
     h('details', {class: 'sj-drawer sj-nums'}, h('summary', {}, h('span', {class: 'sj-s1', text: '그림 속 숫자 자세히'}), chev()),
@@ -193,13 +194,13 @@ function sunSec(T) {
         h('li', {}, h('p', {class: 'sj-m1', text: '큰 회사 ' + m.n + '곳 가운데 ' + m.up + '곳이 한 달 전보다 올랐어요.'})),
         h('li', {}, h('p', {class: 'sj-m2', text: '회사들을 한 달 동안 오른 만큼 줄 세웠어요. 한가운데 회사는 100원이 ' + w100(m.mid) + '이 됐어요.'})),
         sh ? h('li', {}, h('p', {class: 'sj-m3', text: '요즘 스무 날 동안 하루하루 오르내린 폭은 ' + sh + '.'})) : null),
-      P.length ? h('p', {class: 'sj-pc', text: '장이 열린 지난 ' + P.length + '일 가운데 ' + same + '일이 ' + x.name + '이었어요. 그림 오른쪽 끝 돌이 오늘이에요.'}) : null),
+      P.length ? h('p', {class: 'sj-pc', text: '시장이 열린 지난 ' + P.length + '일 가운데 ' + same + '일이 ' + x.name + '이었어요. 그림 오른쪽 끝 돌이 오늘이에요.'}) : null),
     x.lands && LANDK.every(k => typeof x.lands[k]?.rule === 'string') ? h('details', {class: 'sj-drawer sj-lands'},
       h('summary', {}, h('span', {class: 'sj-s1', text: '시장 모습은 이렇게 다섯 가지로 나눠요'}), chev()),
       h('ol', {class: 'sj-ldl'}, ...LANDK.map(k => { const L = x.lands[k]; return h('li', {'data-land': k, class: 'sj-ld' + (k === x.land ? ' sj-ldnow' : '')},
-        h('b', {text: L.name + (k === x.land ? ' · 지금' : '')}), h('p', {text: L.rule + (Number.isInteger(L.n) && x.hist?.days ? ' 장이 열린 지난 ' + x.hist.days + '일 가운데 ' + L.n + '일이 그랬어요.' : '')}),
-        h('p', {class: 'sj-ldq', text: '「' + L.quote + '」 손자병법 ' + L.pian})); })),
-      h('p', {class: 'sj-ldp', text: x.prov ? '장이 열려 있을 때는 그때 값으로 나눠요. 장이 끝나면 마지막 값으로 다시 나눠요. 내일 시장을 맞히는 것이 아니에요.' : '시장 모습은 그날 마지막 값으로 나눠요. 내일 시장을 맞히는 것이 아니에요.'})) : null,
+        h('b', {text: L.name + (k === x.land ? ' · 지금' : '')}), h('p', {text: L.rule + (Number.isInteger(L.n) && x.hist?.days ? ' 시장이 열린 지난 ' + x.hist.days + '일 가운데 ' + L.n + '일이 그랬어요.' : '')}),
+        h('p', {class: 'sj-ldq', text: '「' + L.quote + '」 ' + pianSay(L.pian)})); })),
+      h('p', {class: 'sj-ldp', text: x.prov ? '시장이 열려 있을 때는 그때 값으로 나눠요. 시장이 닫히면 그날 마지막 값으로 다시 나눠요. 내일 시장을 맞히는 것이 아니에요.' : '시장 모습은 그날 마지막 값으로 나눠요. 내일 시장을 맞히는 것이 아니에요.'})) : null,
     h('p', {class: 'sj-safe', text: '지난 기록으로 본 모습이에요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.'}),
     endSeal('시장'));
 }
@@ -226,8 +227,8 @@ export function rec36(r, more = false) {
   return [h('figure', {class: 'sj-ink sj-arw'}, meanCap(PM.arrows, 'figcaption'), arrowsPic(k)), // 화살 열 가운데 꺾인 화살 = 잃은 몫(옛 점 열 칸 대신) · 맨 위 그림 뜻(주문 1116-1313)
     h('p', {class: 'sj-tl'}, h('b', {text: lose10(r)}), h('span', {text: ' ' + r.n + '번 가운데 ' + r.lose + '번이에요.'})),
     more ? h('details', {class: 'sj-drawer sj-recmore'}, h('summary', {}, h('span', {class: 'sj-s1', text: '잃은 때 자세히'}), chev()),
-      r.lose ? h('p', {class: 'sj-tl2', text: '잃은 때는 평균 100원이 ' + w100(r.avgLoss) + '이 됐어요. 가장 크게 잃은 때는 ' + w100(r.worst) + '이 됐어요.'}) : null,
-      h('p', {class: 'sj-tl3', text: '모두 합치면 100원이 평균 ' + w100(r.avg) + '이 됐어요.'})) : null];
+      r.lose ? h('p', {class: 'sj-tl2', text: '잃은 때는 보통 100원이 ' + w100(r.avgLoss) + '이 됐어요. 가장 크게 잃은 때는 ' + w100(r.worst) + '이 됐어요.'}) : null,
+      h('p', {class: 'sj-tl3', text: '모두 합쳐 보면 100원이 보통 ' + w100(r.avg) + '이 됐어요.'})) : null];
 }
 /** 꾀 그림 단추(누르면 그 꾀 쪽 · 소리 읽기는 꾀 이름 줄이 맡음 — 그림 단추는 건너뜀) */
 export const kkoeTile = (k, name, cls = 'sj-tkpic', w = 200, hh = 150) => h('a', {class: cls, href: '#/k/' + k, tabindex: '-1', 'aria-hidden': 'true'}, kkoePic(k, {w, h: hh, label: name + ' 그림', rich: false}));
@@ -244,7 +245,7 @@ export const okTheme = r => !!r && typeof r.name === 'string' && r.name !== '' &
 export const thRows = g => (g?.themes?.rule === 'themes-v1' && Array.isArray(g.themes.rows) ? g.themes.rows.filter(okTheme).slice(0, 5) : []);
 export const thSt = r => (!fin(r.avg) ? 'na' : r.avg > 1 ? 'up' : r.avg < 1 ? 'dn' : 'eq');
 export const thUd = r => '오른 회사 ' + r.up + '곳 · 내린 회사 ' + r.dn + '곳' + (r.m - r.up - r.dn ? ' · 그대로인 회사 ' + (r.m - r.up - r.dn) + '곳' : '');
-export const thV = r => (fin(r.avg) ? '한 달 동안 100원이 평균 ' + w100(r.avg - 1) + '이 됐어요.' : '한 달 값이 모자라서 평균을 세지 못했어요.');
+export const thV = r => (fin(r.avg) ? '한 달 동안 이 분야 회사들은 보통 100원이 ' + w100(r.avg - 1) + '이 됐어요.' : '한 달 값이 모자라서 보통 값을 세지 못했어요.');
 function themesBox(g) {
   const R = thRows(g); if (!R.length) return null;
   const in7 = code => g.kinds.filter(k => (g.lists[k] ?? []).slice(0, 7).some(c => c?.code === code)).length;
@@ -252,7 +253,7 @@ function themesBox(g) {
   const mx = Math.max(0, ...R.filter(r => fin(r.avg)).map(r => Math.abs(r.avg - 1)));
   return h('div', {class: 'sj-th', 'data-n': String(R.length)},
     h('h3', {class: 'sj-h3 sj-thh3', text: '꾀가 많이 고른 분야'}),
-    h('p', {class: 'sj-thlead', text: '꾀가 고른 회사를 하는 일이 같은 회사끼리 묶었어요. 회사가 많이 나온 분야부터 ' + R.length + '개예요.'}),
+    h('p', {class: 'sj-thlead', text: '꾀가 고른 회사들을 하는 일끼리 묶었어요. 회사가 많이 나온 분야부터 ' + R.length + '개를 놓았어요.'}),
     meanCap(PM.themes), // 붓 막대 그림 뜻 — 줄 맨 위 한 번(주문 1116-1313)
     h('ol', {class: 'sj-thl'}, ...R.map((r, i) => h('li', {class: 'sj-thr', 'data-g': r.name, 'data-hits': String(r.hits), 'data-n': String(r.n), 'data-st': thSt(r)},
       h('p', {class: 'sj-thh'}, h('span', {class: 'sj-thn', text: String(i + 1)}), h('b', {class: 'sj-thg', text: r.name}), h('span', {class: 'sj-thc', text: '나온 회사 ' + r.n + '곳 · 꾀가 고른 횟수 ' + r.hits + '번'})), // 「회사」로 시작하면 「의료기기」 뒤에 붙어 「기회」로 읽힘(쓰지 않을 말)
@@ -292,12 +293,12 @@ function calmBox(g) {
     R ? h('p', {class: 'sj-calmr'}, h('span', {text: '가장 나빴던 때는 100원이 '}), h('b', {text: w100(R.tail)}), h('span', {text: '이 됐어요. 아무 회사나 일곱 곳을 고르면 ' + w100(R.tail7) + '이 됐어요.'}))
       : h('p', {class: 'sj-calmr', text: '지난 기록을 세지 못했어요.'}),
     R ? h('p', {class: 'sj-calmr2', text: '잃은 때는 100번 가운데 ' + p100(R.lose / R.n) + '번이에요. 아무 회사나 고르면 ' + p100(R.exp / R.n) + '번이에요.'}) : null,
-    R ? h('p', {class: 'sj-calmd', text: '장이 열린 지난 ' + R.n + '일 동안, 날마다 같은 방법으로 골라 닷새 뒤 값과 비교했어요.' + (ym(R.from) && ym(R.to) ? ' 센 기간은 ' + ym(R.from) + '부터 ' + ym(R.to) + '까지예요.' : '')}) : null);
+    R ? h('p', {class: 'sj-calmd', text: '시장이 열린 지난 ' + R.n + '일 동안, 날마다 같은 방법으로 골라 닷새 뒤 값과 비교했어요.' + (ym(R.from) && ym(R.to) ? ' 센 기간은 ' + ym(R.from) + '부터 ' + ym(R.to) + '까지예요.' : '')}) : null);
 }
 /** 요즘 주도주 일곱 곳(주문 1126-1748 · 사장님 2026-11-26(서울) 17:48 「두번재 그림이 덜 흔들리는걸로 배치 되러 있다 그걸 료즘 주도주 7주로 다시 찾아내 1등부터 7등까지 배치하라」)
  *  자료 = 첫 화면 자료 lists.hot(불장 일곱 · su21.py — 요즘 오르는 업종 안 · 한 달 오른 회사 → 빚투 쏠림 · 본전 버티기는 뺌 → 새 높은 값 · 사람이 몰린 날이 많은 차례 → 한 달 오른 만큼이 드문 차례 · 업종마다 둘)
  *  그 차례 그대로 1등부터 7등 · 오른 크기 숫자는 싣지 않음(수익 순위 아님 · 한 달 꺾은선과 오름 · 내림 표만) · 누르면 그 회사 쪽 · 사고팔기를 권하지 않음 */
-export const LEAD_LINE = '요즘 오르는 업종 안에서 한 달 동안 오른 회사 가운데, 새 높은 값을 찍고 사람이 몰린 날이 많은 회사부터 1등이에요. 하는 일이 같은 회사는 두 곳까지만 골랐어요.';
+export const LEAD_LINE = '요즘 오르는 분야 안에서 한 달 동안 오른 회사를 봤어요. 가장 높은 값을 새로 찍고, 사고파는 사람이 몰린 날을 셌어요. 그런 날이 많은 회사가 1등이에요. 하는 일이 같은 회사는 두 곳까지만 골랐어요.';
 export const leadOf = T => (Array.isArray(T?.lists?.hot) ? T.lists.hot.filter(c => c && /^\d{6}$/.test(String(c.code ?? '')) && typeof c.name === 'string' && c.name.trim() !== '').slice(0, 7) : null);
 function leadChip(c, r, bd) {
   const code = String(c.code), name = c.name.trim(), sp = Array.isArray(c.c) && c.c.length >= 2 && c.c.every(v => fin(v) && v > 0) ? c.c : null, m = monOf(sp);
@@ -310,7 +311,7 @@ function leadBox(T) {
   const L = leadOf(T); if (!L) return null;
   const bd = mday(T?.asOf?.board);
   return h('div', {class: 'sj-calm sj-lead7', 'data-n': String(L.length)},
-    h('p', {class: 'sj-calmk', text: '요즘 주도주 일곱 곳'}),
+    h('p', {class: 'sj-calmk', text: '요즘 앞장선 회사 일곱 곳'}),
     h('p', {class: 'sj-calml', text: LEAD_LINE}),
     L.length ? h('ol', {class: 'sj-chips sj-l7l'}, ...L.map((c, i) => leadChip(c, i + 1, bd))) : h('p', {class: 'sj-tnone', text: '오늘은 고른 회사가 없어요.'}),
     h('p', {class: 'sj-calmd', text: (bd ? bd + ' 마지막 값까지 센 지난 기록이에요. ' : '지난 기록이에요. ') + '앞날을 맞히지 않고, 사고팔기를 권하지 않아요.'}));
@@ -327,7 +328,7 @@ export const trOf = (g, k) => { const T = g?.tr, j = Number(String(k).slice(1)) 
   if (!T || !Array.isArray(T.days) || !Array.isArray(T.w) || T.days.length !== T.w.length || !(j >= 0 && j < 36)) return null;
   const sp = T.w.map(r => (Array.isArray(r) && Number.isFinite(r[j]) && r[j] > 0 ? r[j] / 1e4 : null)).filter(v => v != null); return sp.length > 1 ? sp : null; };
 export const trSpark = (g, k) => { const sp = trOf(g, k); if (!sp) return null; const v = sp[sp.length - 1];
-  return h('p', {class: 'sj-ktr', 'data-dir': v > sp[0] ? 'up' : v < sp[0] ? 'dn' : 'eq'}, spark(sp, 88, 28, 'sj-ktrsp'), h('span', {class: 'sj-ktrv', text: '정산에서 100원이 ' + w100(v / 100 - 1) + '이 됐어요'})); };
+  return h('p', {class: 'sj-ktr', 'data-dir': v > sp[0] ? 'up' : v < sp[0] ? 'dn' : 'eq'}, spark(sp, 88, 28, 'sj-ktrsp'), h('span', {class: 'sj-ktrv', text: '돈 셈에서 100원이 ' + w100(v / 100 - 1) + '이 됐어요'})); };
 function winBox(g, S, RB) {
   const ks = win3Of(S); if (!ks) return null;
   const n = ks.length, KN3 = ['', '하나', '둘', '셋'];
@@ -366,7 +367,7 @@ function trickSec(g, T) {
   const H = S ? S.hist : null, TOP = 3; // 첫 쪽은 꾀 셋만(주문 1117-1120 샘플 다 「창호지 한 장」 — 서른여섯 모두는 꾀 탭 #/k)
   return h('section', {class: 'sj-sec sj-s36', 'aria-label': S ? '덜 잃은 꾀 차례' : '서른여섯 꾀', 'data-n': String(N), 'data-order': S ? 'sun' : 'kind'},
     head('꾀', '제2장', h('h2', {class: 'sj-h2'}, h('span', {class: 'sj-brush', text: S ? '덜 잃은 꾀 차례' : '서른여섯 꾀'})), true),
-    S?.rankQ?.quote ? h('blockquote', {class: 'sj-q'}, h('p', {text: '「' + S.rankQ.quote + '」'}), h('cite', {text: '손자병법 ' + (S.rankQ.pian ?? '')})) : null,
+    S?.rankQ?.quote ? h('blockquote', {class: 'sj-q'}, h('p', {text: '「' + S.rankQ.quote + '」'}), h('cite', {text: pianSay(S.rankQ.pian)})) : null,
     S ? winBox(g, S, RB) : null, // 지금 땅의 꾀 셋(주문 1117-1859) — 꾀 칸 맨 위에 크게
     lossTh(g), // 줄어든 갈래 한 칸 — 손실 먼저(주문 1117-1120 샘플 다)
     leadBox(T), // 요즘 주도주 일곱 곳 · 1등부터 7등(주문 1126-1748 — 옛 「덜 흔들린 회사 일곱 곳」 자리)
@@ -377,12 +378,12 @@ function trickSec(g, T) {
     h('details', {class: 'sj-drawer sj-how'}, h('summary', {}, h('span', {class: 'sj-s1', text: '꾀 차례는 이렇게 셌어요'}), chev()), // 센 법 · 고른 날(긴 풀이는 접은 칸 — 주문 1116-0118)
       h('p', {class: 'sj-lead', text: LEAD36(g)}),
       ...pickHow(g), // 세 거름 풀이(주문 1116-1539)
-      S && H ? h('p', {class: 'sj-rule', text: (H.all ? '장이 열린 날로 지난 ' + H.days + '일을 모두 봤어요. ' : '장이 열린 날로 지난 ' + H.days + '일을 봤어요. 그 가운데 오늘처럼 ' + S.name + '이었던 ' + H.same + '일을 골랐어요. ')
-        + '그날마다 꾀가 고른 회사 일곱 곳의 닷새 뒤 값을 봤어요. 잃은 때가 적은 꾀를 위에 놓았어요.' + (ym(H.from) && ym(H.to) ? ' 센 기간은 ' + ym(H.from) + '부터 ' + ym(H.to) + '까지예요.' : '')}) : null,
+      S && H ? h('p', {class: 'sj-rule', text: (H.all ? '시장이 열린 날로 지난 ' + H.days + '일을 모두 봤어요. ' : '시장이 열린 날로 지난 ' + H.days + '일을 봤어요. 그 가운데 오늘처럼 ' + S.name + '이었던 ' + H.same + '일을 골랐어요. ')
+        + '그날마다 꾀가 고른 회사 일곱 곳의 닷새 뒤 값을 봤어요. 잃은 때가 적은 꾀를 위에 놓았어요.' + (ym(H.from) && ym(H.to) ? ' 센 날은 ' + ym(H.from) + '부터 ' + ym(H.to) + '까지예요.' : '')}) : null,
       h('p', {class: 'sj-dayl', text: (dd ? dd + ' 마지막 값으로 골랐어요. ' : '') + (anySp ? '회사 이름 옆 꺾은선은 한 달 동안의 값이에요. 점선은 한 달 전 값이에요. ' : '') + '한 회사가 여러 꾀에 함께 들 수 있어요.' + (mday(g.daysFrom) ? ' 「며칠째」는 ' + mday(g.daysFrom) + ' 기록부터 셌어요.' : '')}),
       h('p', {class: 'sj-note', text: '화살 열 개는 지난 기록을 열 번으로 줄여 그린 거예요. 꺾인 화살이 잃은 때예요.'})),
     h('p', {class: 'sj-safe', text: '지난 기록으로 정한 차례예요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.'}),
-    h('a', {class: 'sj-go', href: '#/r/t'}, h('span', {text: '서른여섯 꾀 정산 보기'}), h('i', {'aria-hidden': 'true', text: '›'})),
+    h('a', {class: 'sj-go', href: '#/r/t'}, h('span', {text: '서른여섯 꾀 돈 셈 보기'}), h('i', {'aria-hidden': 'true', text: '›'})),
     endSeal('꾀'));
 }
 
@@ -394,12 +395,12 @@ function trickSec(g, T) {
 const tsLine = (cls, k, v) => h('span', {class: cls}, h('span', {class: 'sj-tsk', text: k}), h('b', {text: v}));
 function stRow(d, r) {
   if (!r || typeof KNAME[r.k] !== 'string') return h('li', {class: 'sj-ts sj-ts0', 'data-st': d.st},
-    h('p', {class: 'sj-ts0t'}, h('span', {class: 'sj-tsg', text: d.tag}), h('span', {class: 'sj-ts0s', text: d.st === 'att' ? '이런 시장에서 평균이 늘어난 꾀가 없었어요.' : '고루 갖춘 꾀가 없었어요.'})),
+    h('p', {class: 'sj-ts0t'}, h('span', {class: 'sj-tsg', text: d.tag}), h('span', {class: 'sj-ts0s', text: d.st === 'att' ? '이런 시장에서 보통 값이 늘어난 꾀가 없었어요.' : '고루 갖춘 꾀가 없었어요.'})),
     h('p', {class: 'sj-ts0x', text: '억지로 채우지 않았어요.'}));
   return h('li', {class: 'sj-ts', 'data-st': d.st, 'data-k': r.k},
     h('a', {class: 'sj-tsa', href: '#/k/' + r.k},
       h('span', {class: 'sj-tst'}, h('span', {class: 'sj-tsg', text: d.tag}), h('b', {class: 'sj-tsn', text: KNAME[r.k]}), h('i', {'aria-hidden': 'true', text: '›'})),
-      h('span', {class: 'sj-tsv'}, tsLine('sj-tsw', '가장 나쁜 날', won100(r.worst)), tsLine('sj-tsl', '잃은 날', r.n + '번 중 ' + r.lose + '번'), tsLine('sj-tsm', '평균', won100(r.avg)))));
+      h('span', {class: 'sj-tsv'}, tsLine('sj-tsw', '가장 나쁜 날', won100(r.worst)), tsLine('sj-tsl', '잃은 날', r.n + '번 중 ' + r.lose + '번'), tsLine('sj-tsm', '보통', won100(r.avg)))));
 }
 export function todayCard(T, lc = null) {
   const x = okSun(T.sun) ? T.sun : null, dd = mday(x?.day ?? T.asOf?.board), st = x ? stance3(x) : null;
@@ -423,18 +424,18 @@ export function todayCard(T, lc = null) {
    자리 = 첫 화면 맨 위 · 「오늘 시장」 칸(표지)보다 위(사장님 23:21 「그 글을 그림에 올려 글을 쓰고 맨 위에 두어라」 · 23:25 「맞아」) — index.html 이 같은 글로 먼저 칠함(없으면 여기서 맨 앞에 붙임) */
 function mindSec() {
   return h('section', {class: 'sj-sec sj-mind', 'aria-label': MIND_TITLE, 'data-rule': MIND_RULE, 'data-n': String(MIND10.length)},
-    h('p', {class: 'sj-k', text: '사기 전에 새기는 말'}),
+    h('p', {class: 'sj-k', text: '사기 전에 기억할 말'}),
     h('div', {class: 'sj-gk'},
       h('h2', {class: 'sj-gkh'}, h('span', {class: 'sj-brush', text: MIND_TITLE})),
-      h('p', {class: 'sj-gkhint', text: '격언을 누르면 맞는 손자병법 말씀이 펼쳐져요.'}),
+      h('p', {class: 'sj-gkhint', text: '속담을 누르면 짝이 되는 손자병법 말이 나와요.'}),
       h('ol', {class: 'sj-gkl', 'aria-label': MIND_TITLE}, ...MIND10.map(m => h('li', {class: 'sj-gki', 'data-n': String(m.n)},
         h('details', {class: 'sj-gkd'}, // 누르면 맞는 손자병법 말씀(사장님 2026-11-21 00:19 「그래 그렇게도 하고」)
           h('summary', {class: 'sj-gks'},
             h('span', {class: 'sj-gkn', 'aria-hidden': 'true', text: String(m.n)}),
             h('p', {class: 'sj-gkt', 'data-proper': ''}, h('b', {class: 'sj-gkm', text: m.say}), h('span', {class: 'sj-gkx', text: m.more})),
             chev()),
-          h('blockquote', {class: 'sj-gkq'}, h('p', {text: '「' + m.quote + '」'}), h('cite', {text: '손자병법 ' + m.pian}))))))),
-    h('p', {class: 'sj-mnote', text: '산수 그림 위에 적은 주식 격언 열 가지예요. 사고팔기를 권하는 말이 아니라, 사기 전에 한 번 멈추게 하는 말이에요.'}));
+          h('blockquote', {class: 'sj-gkq'}, h('p', {text: '「' + m.quote + '」'}), h('cite', {text: pianSay(m.pian)}))))))),
+    h('p', {class: 'sj-mnote', text: '산과 강 그림 위에 적은 주식 속담 열 가지예요. 사고팔기를 권하는 말이 아니라, 사기 전에 멈추게 하는 말이에요.'}));
 }
 
 /* ── 4 자세히(눌러야 열림 — 이 쪽이 어떤 곳인지 · 본질 세 줄) ── */
@@ -490,14 +491,14 @@ function heroSec(T) {
     h('div', {class: 'sj-heroart', 'aria-hidden': 'true'}, art));
   const mean = k && typeof KMEAN[k] === 'string' ? KMEAN[k] + ' ' : '', stamp = (b, s1, s2) => h('span', {class: 'sj-herostamp'}, s1 ? h('small', {text: s1}) : null, h('b', {text: b}), s2 ? h('small', {text: s2}) : null);
   const why = from === 'now' ? (pk.win ? '예전에 지금처럼 ' + x.name + '이었을 때, 아무 회사나 고른 것보다 덜 잃은 꾀예요.' : '예전에 지금처럼 ' + x.name + '이었을 때, 돈을 가장 덜 잃은 꾀예요.')
-    : from === 'log' ? '오늘 시장은 아직 세는 중이에요. 그래서 ' + mday(r.day) + '에 고른 꾀를 먼저 보여 드려요.' : '오늘 시장 모습을 다 세면, 예전에 그런 시장에서 돈을 덜 잃은 꾀를 여기에 크게 보여 드려요.';
+    : from === 'log' ? '오늘 시장은 아직 세는 중이에요. 그래서 ' + mday(r.day) + '에 고른 꾀를 먼저 보여 드려요.' : '오늘 시장 모습은 아직 세는 중이에요. 다 세면 예전에 그런 시장에서 돈을 덜 잃은 꾀를 보여 드려요.';
   const M = MIND10[((Number(String(x?.day ?? T.asOf?.board ?? '').slice(8, 10)) || 1) - 1) % MIND10.length], qt = typeof x?.quote === 'string' ? {q: x.quote, p: x.pian ?? ''} : M ? {q: M.quote, p: M.pian} : null; // 오늘의 한 줄 — 오늘 시장 글이 없으면 격언 열 가지의 손자 말(날짜로 하나)
   const S3 = [
-    k ? slide('kkoe', '오늘의 꾀', KNAME[k], mean + why, stamp(String(+k.slice(1)), '제', '계'), h('a', {class: 'sj-herogo', href: '#/k/' + k, text: '이 꾀 보기 ›'}))
+    k ? slide('kkoe', '오늘의 꾀', KNAME[k], mean + why, stamp(String(+k.slice(1)), null, '번째'), h('a', {class: 'sj-herogo', href: '#/k/' + k, text: '이 꾀 보기 ›'}))
       : slide('kkoe', '오늘의 꾀', '서른여섯 꾀', why, stamp('36', null, '꾀')),
     x ? slide('land', '오늘 시장' + (dd ? ' · ' + dd : ''), '지금은 ' + x.name + '이에요.', typeof x.do === 'string' ? x.do : null,
       h('span', {class: 'sj-seal sj-seal-big ' + (x.land === 'fall' ? 'sj-seal-dn' : 'sj-seal-up'), text: x.name})) : null,
-    qt ? slide('word', '오늘의 한 줄', '「' + qt.q + '」', '손자병법 ' + qt.p, h('span', {class: 'sj-herostamp sj-heroq'}, h('b', {text: '손자'}), h('small', {text: '병법'}))) : null].filter(Boolean); // 글 도장(그림 아님 — 그림 뜻 한 줄 규칙 밖)
+    qt ? slide('word', '오늘의 한 줄', '「' + qt.q + '」', pianSay(qt.p), h('span', {class: 'sj-herostamp sj-heroq'}, h('b', {text: '손자'}), h('small', {text: '병법'}))) : null].filter(Boolean); // 글 도장(그림 아님 — 그림 뜻 한 줄 규칙 밖)
   const track = h('div', {class: 'sj-herot', tabindex: '0', 'aria-label': '오늘의 꾀 · 옆으로 넘겨 보기'}, ...S3), dots = h('div', {class: 'sj-herodots', 'aria-hidden': 'true'}, ...S3.map((_, i) => h('i', {class: i ? '' : 'sj-heroon'})));
   let raf = 0; track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); [...dots.children].forEach((d, j) => d.classList.toggle('sj-heroon', j === i)); track.dataset.at = String(i); }); }, {passive: true});
   return h('section', {class: 'sj-sec sj-hero', 'data-from': from, ...(k ? {'data-k': k} : {}), ...(x ? {'data-land': x.land} : {}), 'data-n': String(S3.length), 'aria-label': '오늘의 꾀'}, track, dots);
@@ -508,8 +509,8 @@ function heroSec(T) {
  *  「체크리스트」 → 「점검」(바깥말 없음) · 「무리한 매수는 피하기」 → 「무리하게 사지 않기」(매수 낱말 없음) · 상표 그림 대신 이름 첫 글자 · 빨강 · 퍼센트 기호 없음 */
 function greetSec() {
   return h('section', {class: 'sj-sec sj-greet', 'aria-label': '오늘 인사'},
-    h('p', {class: 'sj-grh'}, h('span', {text: '오늘도'}), h('span', {text: '성장하는 투자자예요!'})),
-    h('p', {class: 'sj-grs', text: '꾸준한 공부가 실력을 만듭니다'}));
+    h('p', {class: 'sj-grh'}, h('span', {text: '오늘도'}), h('span', {text: '주식을 배우며 자라요!'})),
+    h('p', {class: 'sj-grs', text: '꾸준히 공부하면 실력이 늘어요.'}));
 }
 const cdWon = v => Math.round(v).toLocaleString('ko-KR') + '원', cdChg = v => (v > 0 ? '▲ ' : v < 0 ? '▼ ' : '― ') + Math.abs(Math.round(v * 1000) / 10).toFixed(1) + '프로';
 function coDaySec(k) { // 첫 칠함 — 자리만(꾀 칸 자료 su21-s36.json 을 받은 뒤 after 에서 채움)
@@ -538,7 +539,7 @@ function coDayFill(sec, G) { // 오늘의 꾀(오늘의 꾀 한 장과 같은 �
     h('p', {class: 'sj-cdwhy', text: '「' + KNAME[k] + '」 꾀가 고른 회사 가운데 첫째예요. 사고팔기를 권하지 않아요.'}));
   sec.removeAttribute('data-wait');
 }
-export const TODO3 = Object.freeze(['시장 흐름 확인하기', '내 투자 회사 점검하기', '무리하게 사지 않기']), TODO_KEY = 'su-todo-v1';
+export const TODO3 = Object.freeze(['시장 흐름 보기', '내가 산 회사 살펴보기', '무리하게 사지 않기']), TODO_KEY = 'su-todo-v1';
 function todoSec() { // 누르면 표시 · 이 휴대폰에만 그날 하루(이어 누른 날 세기 · 상 없음 — 본질: 연속 접속 보상 없음)
   const day = kst(Date.now()).day; let on = TODO3.map(() => false);
   try { const o = JSON.parse(localStorage.getItem(TODO_KEY) ?? 'null'); if (o && o.day === day && Array.isArray(o.on)) on = TODO3.map((_, i) => o.on[i] === true); } catch { /* 저장소 없음 — 표시만 */ }
@@ -548,8 +549,8 @@ function todoSec() { // 누르면 표시 · 이 휴대폰에만 그날 하루(�
     b.addEventListener('click', () => { on[i] = !on[i]; b.setAttribute('aria-pressed', on[i] ? 'true' : 'false'); save(); });
     return h('li', {class: 'sj-tdi'}, b);
   });
-  return h('section', {class: 'sj-sec sj-todo', 'aria-label': '오늘의 투자 점검'},
-    h('h2', {class: 'sj-tdh', text: '오늘의 투자 점검'}), h('ul', {class: 'sj-tdl'}, ...items),
+  return h('section', {class: 'sj-sec sj-todo', 'aria-label': '오늘 할 일'},
+    h('h2', {class: 'sj-tdh', text: '오늘 할 일'}), h('ul', {class: 'sj-tdl'}, ...items),
     h('p', {class: 'sj-tdn', text: '누르면 표시돼요. 이 휴대폰에만 오늘 하루 남아요.'}));
 }
 /* ── 잡스 판 첫 화면(주문 1128-0755 · 사장님 2026-11-28(서울) 07:55 「잡스가 인터페이스를 만들었다면 … 애플에 공식을 먼저 학습하라 … 먼저 샘플 3개를 제시하라」 · 08:17 「그래 1번으로 해 그런데 더 개선해 … 그 본질답게 개선하고 업그레이드」)
@@ -608,13 +609,13 @@ function jKkoe(T) {
   const rows = Array.isArray(T?.sunLog?.rows) ? T.sunLog.rows : [], r = pk ? null : rows.filter(q => typeof q?.day === 'string' && LANDK.includes(q.land) && typeof KNAME[q.k] === 'string').at(-1) ?? null;
   const from = pk ? 'now' : r ? 'log' : 'none', k = pk ? pk.k : r ? r.k : null;
   const why = from === 'now' ? (pk.win ? '예전에 지금처럼 ' + x.name + '이었을 때, 아무 회사나 고른 것보다 덜 잃은 꾀예요.' : '예전에 지금처럼 ' + x.name + '이었을 때, 돈을 가장 덜 잃은 꾀예요.')
-    : from === 'log' ? '오늘 시장은 아직 세는 중이에요. 그래서 ' + mday(r.day) + '에 고른 꾀를 먼저 보여 드려요.' : '오늘 시장 모습을 다 세면, 예전에 그런 시장에서 덜 잃은 꾀를 여기에 크게 보여 드려요.';
+    : from === 'log' ? '오늘 시장은 아직 세는 중이에요. 그래서 ' + mday(r.day) + '에 고른 꾀를 먼저 보여 드려요.' : '오늘 시장 모습은 아직 세는 중이에요. 다 세면 예전에 그런 시장에서 덜 잃은 꾀를 보여 드려요.';
   if (!k) return h('section', {class: 'sj-sec sj-jkk', 'data-from': from, 'aria-label': '오늘의 꾀'}, h('p', {class: 'sj-jk', text: '오늘의 꾀'}), h('h2', {class: 'sj-jkt', text: '서른여섯 꾀'}), h('p', {class: 'sj-jks', text: why}), h('a', {class: 'sj-jbtn sj-jbtn2', href: '#/k', text: '서른여섯 꾀 보기'}));
   const no = String(+k.slice(1));
   return h('section', {class: 'sj-sec sj-jkk', 'data-from': from, 'data-k': k, 'aria-label': '오늘의 꾀'},
     h('div', {class: 'sj-jkrow'},
-      h('div', {class: 'sj-jktx'}, h('p', {class: 'sj-jk', text: '오늘의 꾀 · 제' + no + '계'}), h('h2', {class: 'sj-jkt', text: KNAME[k]}), typeof KMEAN[k] === 'string' ? h('p', {class: 'sj-jkm', text: KMEAN[k]}) : null),
-      h('span', {class: 'sj-herostamp sj-jkst', 'aria-hidden': 'true'}, h('small', {text: '제'}), h('b', {text: no}), h('small', {text: '계'}))),
+      h('div', {class: 'sj-jktx'}, h('p', {class: 'sj-jk', text: '오늘의 꾀 · ' + no + '번째 꾀'}), h('h2', {class: 'sj-jkt', text: KNAME[k]}), typeof KMEAN[k] === 'string' ? h('p', {class: 'sj-jkm', text: KMEAN[k]}) : null),
+      h('span', {class: 'sj-herostamp sj-jkst', 'aria-hidden': 'true'}, h('b', {text: no}), h('small', {text: '번째'}))),
     h('p', {class: 'sj-jks', text: why}),
     h('p', {class: 'sj-jkr', 'data-wait': ''}),
     h('a', {class: 'sj-jbtn sj-jbtn2', href: '#/k/' + k, text: '이 꾀 보기'}));
@@ -624,7 +625,7 @@ function jRecFill(sec, g) {
   const p = sec?.querySelector(':scope > .sj-jkr'); if (!p?.isConnected) return;
   const e = sec.dataset.k ? trPath(g, sec.dataset.k) : null;
   if (!e) { p.remove(); return; }
-  p.replaceChildren(h('span', {text: mday(e.d0) + '부터 ' + mday(e.d1) + '까지 가짜 돈 100원이 가장 낮을 때 '}), jWon(e.low), h('span', {text: ', 지금 '}), jWon(e.now), h('span', {text: '이에요.'}));
+  p.replaceChildren(h('span', {text: mday(e.d0) + '부터 ' + mday(e.d1) + '까지 가짜 돈 100원을 넣어 봤어요. 가장 낮을 때는 '}), jWon(e.low), h('span', {text: '이었어요. 지금은 '}), jWon(e.now), h('span', {text: '이에요.'}));
   p.removeAttribute('data-wait');
 }
 function jTop3Wait() { return h('section', {class: 'sj-sec sj-j3', 'aria-label': '덜 잃은 꾀', 'data-wait': ''}, h('p', {class: 'sj-jk', text: '덜 잃은 꾀'}), h('p', {class: 'sj-j3w', text: '꾀 차례를 불러오고 있어요.'})); }
@@ -638,7 +639,7 @@ function jTop3Fill(sec, g, T) {
     lead = '예전에 지금처럼 ' + S.name + '이었던 날들에 잃은 때가 적은 꾀부터예요.';
   } else if (g && Array.isArray(g.kinds)) {
     L = g.kinds.map(k => { const e = trPath(g, k); return e && typeof KNAME[k] === 'string' ? {k, e} : null; }).filter(Boolean).sort((a, b) => b.e.low - a.e.low || b.e.now - a.e.now).slice(0, 3);
-    lead = L.length ? mday(L[0].e.d0) + '부터 ' + mday(L[0].e.d1) + '까지 가짜 돈 100원이 가장 덜 내려간 꾀부터예요. 잃지 않는 것이 먼저예요.' : '';
+    lead = L.length ? mday(L[0].e.d0) + '부터 ' + mday(L[0].e.d1) + '까지 가짜 돈 100원으로 셌어요. 100원이 가장 덜 내려간 꾀부터 놓았어요. 잃지 않는 것이 먼저예요.' : '';
   }
   sec.querySelector(':scope > .sj-j3w')?.remove();
   if (!L.length) { sec.append(h('p', {class: 'sj-j3w', text: '꾀 차례 자료가 아직 없어요. 억지로 채우지 않았어요.'})); sec.removeAttribute('data-wait'); return; }
@@ -653,7 +654,7 @@ function jTop3Fill(sec, g, T) {
             : h('span', {class: 'sj-j3v', text: '잃은 날 ' + q.r.n + '번 중 ' + q.r.lose + '번'})),
         q.e ? dipLine(q.e.v, lo, hi) : tenCells(q.r?.lose, q.r?.n),
         h('i', {'aria-hidden': 'true', text: '›'}))))),
-    L.some(q => q.e) ? h('p', {class: 'sj-j3key'}, h('i', {class: 'sj-j3kd', 'aria-hidden': 'true'}), h('span', {text: '파란 점은 가장 낮을 때, 점선은 처음 100원이에요.'}))
+    L.some(q => q.e) ? h('p', {class: 'sj-j3key'}, h('i', {class: 'sj-j3kd', 'aria-hidden': 'true'}), h('span', {text: '파란 점은 가장 낮을 때예요. 점선은 처음 100원이에요.'}))
       : h('p', {class: 'sj-j3key'}, h('i', {class: 'sj-j3kd sj-j3kq', 'aria-hidden': 'true'}), h('span', {text: '파란 칸은 열 번 가운데 잃은 번이에요.'})),
     h('a', {class: 'sj-jlink', href: '#/k'}, h('span', {text: '서른여섯 꾀 모두 보기'}), h('i', {'aria-hidden': 'true', text: '›'}))].filter(Boolean));
   sec.removeAttribute('data-wait');
@@ -689,14 +690,14 @@ function jStop(cur, get) {
   return h('section', {class: 'sj-sec sj-jst', 'aria-label': '사기 전에 멈춤'},
     h('p', {class: 'sj-jk', text: '사기 전에'}),
     h('h2', {class: 'sj-jstt', text: '사려는 회사가 있나요?'}),
-    h('p', {class: 'sj-jsts', text: '이름을 쓰고 누르면 「왜 사?」 열한 가지를 하나씩 물어볼게요. 내 이유가 먼저예요.'}),
+    h('p', {class: 'sj-jsts', text: '회사 이름을 쓰고 단추를 눌러요. 「왜 사?」 물음 열한 개를 하나씩 물어볼게요. 내 이유가 먼저예요.'}),
     form, list, note,
     ln ? h('a', {class: 'sj-jbtn sj-pzo', href: '#/q/' + lc}, h('span', {'data-proper': '', text: ln}), h('span', {text: ' 멈추고 물어보기'})) : null,
     h('a', {class: 'sj-jbtn' + (ln ? ' sj-jbtn2' : '') + ' sj-pzo0', href: '#/q', text: '회사 없이 물어보기'}),
     n ? h('p', {class: 'sj-jstn', text: '이 휴대폰에서 사기 전에 멈춘 날 ' + n + '번이에요. 이어진 날은 세지 않아요.'}) : null);
 }
 /** 우리가 하지 않는 일 · 오늘은 여기까지(공부 서른 1 「덜어낸 것 칸」 · 30 속이지 않는 약속 · 26 조용한 기술 「끝이 있는 앱」) — 첫 화면 꼭 볼 것의 끝 */
-export const NOT4 = Object.freeze(['사고팔기를 권하지 않아요.', '앞날을 맞히지 않아요.', '날마다 오라고 주는 상이 없어요.', '「왜 사?」 답과 매매일지는 이 휴대폰에만 남아요.']);
+export const NOT4 = Object.freeze(['사고팔기를 권하지 않아요.', '앞날을 맞히지 않아요.', '날마다 오라고 주는 상이 없어요.', '「왜 사?」 답과 사고판 기록은 이 휴대폰에만 남아요.']);
 export const JEND = '오늘 볼 것은 여기까지예요. 아래는 더 알고 싶을 때만 보세요.';
 function jNot() {
   return h('section', {class: 'sj-sec sj-jnot', 'aria-label': '우리가 하지 않는 일'},
@@ -708,11 +709,11 @@ function jNot() {
 function jWord(T) {
   const x = okSun(T.sun) ? T.sun : null, M = MIND10[((Number(String(x?.day ?? T.asOf?.board ?? '').slice(8, 10)) || 1) - 1) % MIND10.length];
   const qt = typeof x?.quote === 'string' ? {q: x.quote, p: x.pian ?? ''} : M ? {q: M.quote, p: M.pian} : null;
-  return qt ? h('section', {class: 'sj-sec sj-jword', 'aria-label': '오늘의 한 줄'}, h('p', {class: 'sj-jk', text: '오늘의 한 줄'}), h('p', {class: 'sj-jwq', text: '「' + qt.q + '」'}), h('p', {class: 'sj-jwp', text: '손자병법 ' + qt.p})) : null;
+  return qt ? h('section', {class: 'sj-sec sj-jword', 'aria-label': '오늘의 한 줄'}, h('p', {class: 'sj-jk', text: '오늘의 한 줄'}), h('p', {class: 'sj-jwq', text: '「' + qt.q + '」'}), h('p', {class: 'sj-jwp', text: pianSay(qt.p)})) : null;
 }
 /** 오늘 더 보기 — 인사 · 오늘의 기업 · 투자 점검(주문 1126-1544 — 지우지 않고 한 번 더 누르면 · 샘플 1) */
 function jMore(...kids) {
-  return h('details', {class: 'sj-drawer sj-jmore'}, h('summary', {}, h('span', {class: 'sj-s1', text: '오늘 더 보기'}), h('span', {class: 'sj-s2', text: '인사 · 오늘의 기업 · 투자 점검 · 오늘의 한 줄'}), chev()), ...kids);
+  return h('details', {class: 'sj-drawer sj-jmore'}, h('summary', {}, h('span', {class: 'sj-s1', text: '오늘 더 보기'}), h('span', {class: 'sj-s2', text: '인사 · 오늘의 기업 · 오늘 할 일 · 오늘의 한 줄'}), chev()), ...kids);
 }
 export async function vSonja(X, shell = null) {
   const [{S}, T] = await Promise.all([X.base(), load21(X.get)]);
@@ -722,7 +723,7 @@ export async function vSonja(X, shell = null) {
   const keep = !!shell?.main?.isConnected, main = keep ? shell.main : h('main', {class: 'sj-page', 'data-page': 'sonja', 'data-wait': ''}, cover(null)); // data-wait — 꾀 칸을 채우면 뗌(검사가 기다림)
   main.setAttribute('data-board', T.asOf?.board ?? ''); main.setAttribute('data-wait', '');
   if (!main.querySelector(':scope > section.sj-mind')) main.prepend(mindSec());
-  { const gl = main.querySelector(':scope > section.sj-mind ol.sj-gkl'); if (gl && !gl.parentElement.querySelector(':scope > button.sj-f7b')) { const [, b] = fold7(gl, (o, n) => '나머지 격언 ' + (n - o) + '가지 더 보기', 1); if (b) gl.after(b); } } // 격언 열 가지 = 맨 위 그대로 · 첫째만 보이고 「더 보기」(주문 1127-2148 · 사장님 21:48 「어그래」) — 먼저 칠한 판(index.html)도 data-fold=1 로 같은 꼴
+  { const gl = main.querySelector(':scope > section.sj-mind ol.sj-gkl'); if (gl && !gl.parentElement.querySelector(':scope > button.sj-f7b')) { const [, b] = fold7(gl, (o, n) => '나머지 속담 ' + (n - o) + '가지 더 보기', 1); if (b) gl.after(b); } } // 격언 열 가지 = 맨 위 그대로 · 첫째만 보이고 「더 보기」(주문 1127-2148 · 사장님 21:48 「어그래」) — 먼저 칠한 판(index.html)도 data-fold=1 로 같은 꼴
   { // 잡스 판 차례(주문 1128-0755 · 둘째 1128-1038 · 1128-1501) — 오늘(날 · 응원 · 본질 한 줄) → 격언 → 오늘의 땅 → 오늘의 꾀 → 덜 잃은 꾀 셋(바닥 먼저) → 사기 전에 멈춤 문 → 우리가 하지 않는 일 · 오늘은 여기까지 → 안전 한 줄 → 오늘 더 보기 → 표지 → 그 아래 그대로
     for (const e of main.querySelectorAll(':scope > section.sj-hero, :scope > section.sj-greet, :scope > section.sj-coday, :scope > section.sj-todo, :scope > .sj-jh, :scope > .sj-jl, :scope > .sj-jkk, :scope > .sj-j3, :scope > .sj-jtt, :scope > .sj-jst, :scope > .sj-jnot, :scope > .sj-jsafe, :scope > .sj-jmore')) e.remove();
     const kk = jKkoe(T), mind = main.querySelector(':scope > section.sj-mind');

@@ -7,17 +7,20 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-import {MIND10, MIND_LINES, MIND_TITLE, MIND_RULE} from '../../site/su/su-mind-core.js';
+import {MIND10, MIND_LINES, MIND_TITLE, MIND_RULE, MIND_SRC, MIND_SUN_SRC, pianSay} from '../../site/su/su-mind-core.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const HELLO = JSON.parse(/const HELLO_MSG = (\[[^\]]*\]);/.exec(read('site/next/app.js'))[1].replace(/'/g, '"'));
 
-test('제목 · 열 줄 = 돌이 첫 화면 편지(app.js HELLO_MSG) 글자 그대로', () => {
+test('사장님 원래 글(MIND_SRC) = 돌이 첫 화면 편지(app.js HELLO_MSG) 글자 그대로 · 화면 글 = 초등학생 말(주문 1129-1340)', () => {
   assert.equal(MIND_RULE, 'gyeok10-v1');
   assert.equal(HELLO.length, 11);
-  assert.equal(MIND_TITLE, HELLO[0]);
-  assert.deepEqual([...MIND_LINES], HELLO.slice(1));
+  assert.equal(MIND_SRC.title, HELLO[0]);
+  assert.deepEqual([...MIND_SRC.lines], HELLO.slice(1));
+  assert.equal(MIND_TITLE, '손자병법 주식 속담 열 가지', '화면 제목 — 격언 → 주식 속담(쉬운 말 사전)');
+  assert.equal(MIND_LINES.length, 10);
+  MIND_LINES.forEach((t, i) => { assert.ok(t.startsWith((i + 1) + '. '), t); for (const x of t.replace(/^\d+\. /, '').split(/(?<=\.)\s/)) assert.ok(x.replace(/\s/g, '').length <= 30, '한 문장 30자 안 — ' + x); });
   const atlas = read('site/atlas/atlas.js'), old = JSON.parse(/const HELLO_MSG = (\[[^\]]*\]);/.exec(atlas)[1].replace(/'/g, '"'));
   assert.equal(old[0], '아틀란스 주식 격언 열 가지', '사장님 2026-10-16 첫 글 제목');
   assert.deepEqual(old.slice(1), HELLO.slice(1), '열 줄은 첫 글과 같음');
@@ -38,7 +41,7 @@ test('첫 쪽 — 첫 화면 맨 위(표지보다 위 · 23:21 「맨 위에 두
   assert.ok(at >= 0 && ms > at && cv > ms, 'index.html 먼저 칠함 — main 맨 앞 격언 족자 → 표지');
   const pre = html.slice(ms, html.indexOf('</section>', ms));
   const said = [...pre.matchAll(/<b class="sj-gkm">([^<]+)<\/b><span class="sj-gkx">([^<]+)<\/span>/g)].map(m => m[1] + ' ' + m[2]);
-  assert.deepEqual(said, MIND10.map(m => m.say + ' ' + m.more), '먼저 칠한 글 = 사장님 글 그대로');
+  assert.deepEqual(said, MIND10.map(m => m.say + ' ' + m.more), '먼저 칠한 글 = 화면 글(su-mind-core.js MIND_LINES) 그대로');
   assert.ok(pre.includes('<span class="sj-brush">' + MIND_TITLE + '</span>') && pre.includes('data-proper=""') && pre.includes('data-rule="' + MIND_RULE + '"'));
   const fn = /function mindSec\(\) \{[\s\S]*?\n\}/.exec(sj)?.[0] ?? '';
   assert.ok(fn.includes("h('p', {class: 'sj-gkt', 'data-proper': ''}"), '격언은 남의 글 표시(data-proper)');
@@ -66,7 +69,9 @@ test('격언마다 맞는 손자병법 말씀(00:19 「그래 그렇게도 하�
   const sun = read('scripts/atlas11/next/su21_sun.py');
   for (const q of ['움직이지 않을 때는 산처럼 버틴다.', '이김은 알아볼 수 있어도, 억지로 만들 수는 없다.', '잘 싸우는 사람은 지지 않을 자리에 먼저 선다.']) assert.ok(sun.includes(q), '첫 쪽 땅 · 꾀 차례 말씀과 같은 풀이 — ' + q);
   const html = read('site/su/index.html');
-  const pre = [...html.matchAll(/<blockquote class="sj-gkq"><p>「([^」]+)」<\/p><cite>손자병법 ([^<]+)<\/cite><\/blockquote>/g)].map(m => [m[2], m[1]]);
-  assert.deepEqual(pre, MIND_SUN.map(x => [...x]), '먼저 칠한 글(index.html)의 말씀 = su-mind-core.js');
+  const pre = [...html.matchAll(/<blockquote class="sj-gkq"><p>「([^」]+)」<\/p><cite>([^<]+)<\/cite><\/blockquote>/g)].map(m => [m[2], m[1]]);
+  assert.deepEqual(pre, MIND_SUN.map(([p, q]) => [pianSay(p), q]), '먼저 칠한 글(index.html)의 말씀 = su-mind-core.js · 밑 줄 「손자병법 N편 말을 쉽게 풀었어요」(주문 1129-1340)');
+  assert.deepEqual(MIND_SUN.map(x => pianSay(x[0])), ['손자병법 3편 말을 쉽게 풀었어요', '손자병법 4편 말을 쉽게 풀었어요', '손자병법 8편 말을 쉽게 풀었어요', '손자병법 7편 말을 쉽게 풀었어요', '손자병법 3편 말을 쉽게 풀었어요', '손자병법 9편 말을 쉽게 풀었어요', '손자병법 9편 말을 쉽게 풀었어요', '손자병법 7편 말을 쉽게 풀었어요', '손자병법 5편 말을 쉽게 풀었어요', '손자병법 4편 말을 쉽게 풀었어요'], '편 이름 → 숫자');
+  assert.deepEqual(MIND_SUN_SRC.map(x => x[0]), MIND_SUN.map(x => x[0]), '원래 풀이(MIND_SUN_SRC)와 같은 편');
   assert.ok(!html.includes('su-bamboo') && !read('site/su/su-sonja.js').includes('bambooArt'), '대나무 숲 지움(00:19 「이 사진에 대나무 지워주고」)');
 });

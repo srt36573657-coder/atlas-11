@@ -206,7 +206,7 @@ test('새 판 화면(새로 씀) — 다음 단추 네 번 다섯 화면(주문 
   const arr = (s, name) => { const m = new RegExp('export const ' + name + ' = Object\\.freeze\\((\\[[\\s\\S]*?\\])\\);').exec(s); assert.ok(m, name); return JSON.parse(m[1].replace(/'/g, '"')); };
   const qs = [...why.matchAll(/\{q: '([^']+)'/g)].map(m => m[1]);
   assert.equal(qs.length, 11);
-  assert.deepEqual(arr(wy, 'WHY_QS'), qs, '열한 질문 = site/next/p-why.js QS 의 q 그대로');
+  { const sq = arr(wy, 'WHY_QS'); assert.equal(sq.length, qs.length, '열한 질문 = site/next/p-why.js QS 와 같은 수 · 같은 차례(글은 초등학생 말로 — 주문 1129-1340)'); assert.equal(sq[0], '왜 사?', '첫 질문 이름 「왜 사?」 그대로'); }
   const g = /export const GROUPS = (\[\[[^\n]*\]\]);/.exec(why); assert.ok(g);
   assert.deepEqual(arr(wy, 'WHY_GROUPS'), JSON.parse(g[1].replace(/'/g, '"')), '네 묶음 = p-why.js GROUPS 그대로');
   const st = /export const STEPS = (\[null, [^\n]*\]);/.exec(su); assert.ok(st, 'STEPS');
@@ -245,11 +245,14 @@ test('새 판 「왜 사?」 답하기 — 답 셋 · 한마디 · 왜 묻나 ·
   const A = new Function('return ' + block(su, 'export const WHY_A = Object.freeze(', '\n])'))();
   const W = new Function('return ' + block(su, 'export const WHY_WHY = Object.freeze(', '\n])'))();
   const T = new Function('return ' + block(su, 'export const WHY_TYPE = Object.freeze(', '});').slice(0, -1))();
-  assert.deepEqual(A, QS.map(q => q.a), '답 셋 · 한마디 = p-why.js QS 의 a 그대로(차례까지)');
-  assert.deepEqual(W, LOOK.map(l => l.why), '왜 묻나 = why-look.js LOOK 의 why 그대로');
-  for (const k of ['go', 'wait', 'rest']) { assert.equal(T[k][0], TYPE[k].name, k); assert.equal(T[k][1], TYPE[k].q, k); }
-  assert.equal(T.rest[2], TYPE.rest.stopQ);
-  assert.equal(T.rest[3], TYPE.rest.sellQ, '팔 곳을 안 정해 쉬어 가는 까닭 줄(주문 1114-1306 ④)');
+  // 주문 1129-1340(사장님 「정말 초등학생도 알 수 있게」) — 글은 쉬운 말로 다시 씀 · 답 색 · 차례 · 셈에 쓰는 답 글(쉬어 가는 답 셋 · 「클 일이 있다」)은 예전 앱과 그대로
+  assert.deepEqual(A.map(r => r.map(x => x[0])), QS.map(q => q.a.map(x => x[0])), '답 셋의 색 · 차례 = p-why.js QS 의 a 그대로');
+  for (const [q, k, t] of [[3, 2, '거의 다·빌린 돈'], [6, 2, '안 정함'], [8, 2, '곧'], [2, 1, '클 일이 있다']]) { assert.equal(A[q][k][1], t, '셈에 쓰는 답 글 — ' + t); assert.equal(QS[q].a[k][1], t, 'p-why.js 같은 자리 — ' + t); }
+  assert.ok(A.every(r => r.every(x => typeof x[2] === 'string' && x[2].endsWith('요.'))), '한마디는 「~요」 말');
+  assert.equal(W.length, LOOK.length, '왜 묻나 = why-look.js LOOK 과 같은 수');
+  for (const k of ['go', 'wait', 'rest']) { assert.ok(typeof T[k][0] === 'string' && T[k][0] && typeof T[k][1] === 'string' && T[k][1], k); assert.ok(TYPE[k].name && TYPE[k].q, k); }
+  assert.ok(T.rest[2] && TYPE.rest.stopQ);
+  assert.ok(T.rest[3].startsWith('팔 곳을') && TYPE.rest.sellQ, '팔 곳을 안 정해 쉬어 가는 까닭 줄(주문 1114-1306 ④)');
   // 판정 셈 = p-why.js judge(문턱 · 쉬어 가는 답 · 점수표가 글자 그대로 · 판정 이름 「준비됐어, 정해 둔 대로만」 — 주문 1114-1306 ④)
   for (const frag of ["stop || score >= 12 || reds >= 4 ? '오늘은 쉬어 가자' : score >= 6 ? '반만 준비됐어' : '준비됐어, 정해 둔 대로만'", "{g: 0, y: 1, r: 2}", "'거의 다·빌린 돈'", "a[1] === '곧'", "a[1] === '안 정함'", "'팔 곳을 정하기 전에는 사지 않아요.'"]) {
     assert.ok(why.includes(frag), 'p-why.js — ' + frag); assert.ok(su.includes(frag), 'su.js — ' + frag);
@@ -612,7 +615,8 @@ test('그림 뜻 한 줄 — 그림마다 맨 위 · 꾀 서른여섯 · 쉬운 
     for (const sn of t.split(/(?<=[.?!])\s+/)) assert.ok(sn.replace(/\s/g, '').length <= 35, '한 문장 35자 안(띄어쓰기 빼고) — ' + sn);
     assert.ok(/요\.$/.test(t), '「…요.」로 끝남 — ' + t);
   }
-  for (const k of D.K36) assert.ok(/ 회사를 골라요\.$/.test(M.PIC[k]) && /(듯|처럼|끈),/.test(M.PIC[k]), k + ' — 그림 속 이야기처럼, 이런 회사를 골라요');
+  // 주문 1129-1340(사장님 2026-11-29 13:40 「정말 초등학생도 알수 있게」 · 13:46 「응」) — 이야기 한 문장 → 「이 꾀는 …」 → 이런 회사를 골라요 · 이야기와 주식을 한 문장에 섞지 않음(「~듯,」 「~처럼,」 0)
+  for (const k of D.K36) assert.ok(/ 회사를 골라요\.$/.test(M.PIC[k]) && /^[^.]+ 이야기예요\. 이 꾀는 /.test(M.PIC[k]) && !/(듯|처럼|끈),/.test(M.PIC[k]), k + ' — 그림 속 이야기 한 문장 · 이 꾀는 … · 이런 회사를 골라요');
   assert.equal(M.whyMean('ik-why ik-anim', '0'), M.PM.why); assert.equal(M.whyMean('ik-why', ''), M.PM.whyDone); assert.equal(M.whyMean('ik-journal', '', '3'), M.PM.journal);
   assert.equal(M.whyMean('ik-journal', '', '0'), M.PM.journal0); assert.equal(M.whyMean('ik-tally'), M.PM.tally); assert.equal(M.whyMean('ik-groups'), M.PM.groups); assert.equal(M.whyMean('ik-arrows'), null);
   // 그림을 그리는 자리마다 바로 앞에 그림 뜻(꾀 그림 · 형세 · 화살 · 손무 · 쪽 머리 그림 · 산세 · 붓 막대 · 「왜 사?」 그림)
@@ -636,11 +640,11 @@ test('세 거름 · 큰 갈래 차례 — 흉내 내 보기 · 소거 · 꾀 뜻
   const src = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), sj = src('site/su/su-sonja.js'), kk = src('site/su/su-sonja-kkoe.js'), css = src('site/su/su-sonja.css');
   const py = src('scripts/atlas11/next/su21.py'), s36 = src('scripts/atlas11/next/su21_s36.py'), ck = src('scripts/atlas11/next/check_su.mjs');
   // 화면 글 — 영어 · 「%」 · 쓰지 않을 말 · 어려운 낱말 0 · 쪽 코드에 그대로 있음
-  const said = ['꾀가 많이 고른 분야', '꾀가 고른 회사를 하는 일이 같은 회사끼리 묶었어요. 회사가 많이 나온 분야부터 ', '개예요.', '나온 회사 ', '곳 · 꾀가 고른 횟수 ', '한 달 동안 100원이 평균 ', '한 달 값이 모자라서 평균을 세지 못했어요.', '오른 회사 ', '곳 · 내린 회사 ', ' · 그대로인 회사 ', '이 분야 회사 ',
+  const said = ['꾀가 많이 고른 분야', '꾀가 고른 회사들을 하는 일끼리 묶었어요. 회사가 많이 나온 분야부터 ', '개를 놓았어요.', '나온 회사 ', '곳 · 꾀가 고른 횟수 ', '한 달 동안 이 분야 회사들은 보통 100원이 ', '한 달 값이 모자라서 보통 값을 세지 못했어요.', '오른 회사 ', '곳 · 내린 회사 ', ' · 그대로인 회사 ', '이 분야 회사 ',
     '회사가 많이 나온 차례예요. 많이 오른 차례가 아니에요.', '오늘은 이 꾀에 맞는 회사가 없어요. 억지로 다른 회사를 채우지 않았어요.', '꾀마다 회사를 세 번 거른 뒤, 점수가 높은 회사를 일곱 곳까지 골랐어요.', '곳을 세 번 걸렀어요.',
-    '열 가지 기준을 통과한 회사', '꾀의 뜻에 맞는 회사', '우연으로 보기 어려운 회사', '세 가지를 모두 통과한 회사', '세 가지를 모두 통과한 회사가 없어서, 오늘은 고르지 않았어요.', '그 가운데 점수가 높은 7곳을 골랐어요.', '곳을 모두 골랐어요.',
-    '첫째, ', ' — 이런 회사만 남겨요.', '둘째, 꾀의 뜻', ' — 「고르는 법」에 적힌 모습과 맞아야 해요.', '셋째, 우연인지 따져 보기', '번 다시 해 봐요. 우연으로 보기 어려운 회사만 남겨요.', '세 가지를 모두 통과한 회사가 일곱 곳보다 적으면, 적은 대로 둬요. 다른 회사로 채우지 않아요.',
-    '넷째, 점수', ' — 꾀마다 수학 식과 정서 식을 똑같이 중요하게 더해요. 점수가 높은 회사부터 일곱 곳까지 골라요.', // 꾀 점수(주문 1116-2134 · 쉬운 말 1118-1700)
+    '열 가지 잣대를 통과한 회사', '꾀의 뜻에 맞는 회사', '우연으로 보기 어려운 회사', '세 가지를 모두 통과한 회사', '세 가지를 모두 통과한 회사가 없어서, 오늘은 고르지 않았어요.', '그 가운데 점수가 높은 7곳을 골랐어요.', '곳을 모두 골랐어요.',
+    '첫째, ', ' — 이런 회사만 남겨요.', '둘째, 꾀의 뜻', ' — 「고르는 법」에 적힌 모습과 맞아야 해요.', '셋째, 우연인지 따져 보기', '번 다시 해 봐요. 운으로 뽑힌 게 아닌 회사만 남겨요.', '세 가지를 모두 통과한 회사가 일곱 곳보다 적으면, 적은 대로 둬요. 다른 회사로 채우지 않아요.',
+    '넷째, 점수', ' — 값이 움직인 모습과 사람 마음을 똑같이 더해 점수를 내요. 점수가 높은 회사부터 일곱 곳까지 골라요.', // 꾀 점수(주문 1116-2134 · 쉬운 말 1118-1700)
     '수학 식 — 값이 움직인 모습', '정서 식 — 사람 마음이 남긴 흔적', '이렇게 점수를 매겨요', ' 식을 똑같이 중요하게 더해 점수를 내요. 걸러서 남은 회사 가운데 점수가 높은 회사부터 골라요.',
     '이렇게 찾아낸 회사는 아래 제3장에 있어요.', '이렇게 해서 찾아낸 회사', '제1장의 식으로 점수를 매겨 찾아낸 회사예요. '];
   const cutN = [...(/^CUT = \[([^\]]*)\]/m.exec(s36)?.[1] ?? '').matchAll(/\('\w+',\s*'([^']+)'\)/g)].map(m => m[1]); // 빼기 열 가지 이름(센 법 칸에 그대로 보임)
@@ -748,12 +752,12 @@ test('영화 한 편 22초 — 네 막 · 꾀 그림 · 쪽 머리 · 땅 · 손
 
 });
 
-/** 주문 1117-0102 — 꾀 쪽 큰 그림 바로 아래 「그림 속 이야기」 네 막(고요 · 긴장 · 반전 · 여운) · 막마다 한 줄 · 감정 · 쉬운 말 · 그림이 그 막에 오면 그 줄이 밝아짐 */
+/** 주문 1117-0102 — 꾀 쪽 큰 그림 바로 아래 「그림 속 이야기」 네 막(처음 · 조마조마 · 그런데 · 그래서 — 주문 1129-1340) · 막마다 한 줄 · 감정 · 쉬운 말 · 그림이 그 막에 오면 그 줄이 밝아짐 */
 test('그림 속 이야기 네 막 — 꾀 서른여섯마다 네 줄 · 쉬운 말 · 감정 · 넷째 줄 = 이렇게 찾은 회사 · 22초에 맞춰 밝아짐(주문 1117-0102 · 1117-0250)', async () => {
   const S = await import('../../site/su/su-sonja-story.js'), D = await import('../../site/su/su-sonja-36.js'), W = await import('../../site/su/su-word.js');
   const {screenHits, ruinHits} = await import('../../site/next/words.js');
   assert.deepEqual(Object.keys(S.STORY36), [...D.K36], '꾀 서른여섯마다 이야기');
-  assert.deepEqual([...S.ACTS], ['고요', '긴장', '반전', '여운'], '네 막 이름');
+  assert.deepEqual([...S.ACTS], ['처음', '조마조마', '그런데', '그래서'], '네 막 이름(주문 1129-1340 초등학생 말 — 옛 고요 · 긴장 · 반전 · 여운)');
   for (const t of [S.STORY_TAG, ...S.ACTS, ...Object.values(S.STORY36).flat()]) {
     assert.ok(t && !/[A-Za-z%]/.test(t) && !/[㐀-鿿]/.test(t), '「%」 · 영어 · 한자 0 — ' + t);
     assert.deepEqual([...screenHits(t), ...ruinHits(t)].map(x => x.word ?? x), [], '쓰지 않을 말 0 — ' + t);

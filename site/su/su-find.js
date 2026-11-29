@@ -11,14 +11,15 @@ export function findBox(get) {
   const need = () => (M ? Promise.resolve(M) : (wait ??= Promise.resolve(get(FIND_URL)).catch(() => null).then(j => { M = j && j.companies ? j : null; wait = null; return M; })));
   const inp = h('input', {class: 'sj-findi', type: 'search', name: 'q', placeholder: '회사 이름이나 번호', 'aria-label': '회사 찾기 — 이름이나 번호', enterkeyhint: 'search', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false'});
   const list = h('ol', {class: 'sj-findl', 'aria-live': 'polite'});
-  const note = h('p', {class: 'sj-findn', text: '코스피 · 코스닥 회사를 이름이나 번호로 찾아요. 한 글자부터 찾아요.'});
+  const HINT = '코스피(큰 회사 시장)와 코스닥(작은 회사 시장) 회사를 찾아요. 이름이나 번호를 써 보세요. 한 글자만 써도 돼요.'; // 쉬운 말(주문 1129-1340)
+  const note = h('p', {class: 'sj-findn', text: HINT});
   const row = x => h('li', {class: 'sj-findr', 'data-code': x.code},
     h('a', {class: 'sj-finda', href: '#/c/' + x.code},
       h('b', {'data-proper': '', text: x.name}), h('span', {text: (x.ind ? x.ind + ' · ' : '') + x.code}), h('i', {'aria-hidden': 'true', text: '›'})));
   let ticket = 0;
   const run = async () => {
     const q = inp.value.trim(), my = ++ticket;
-    if (!q) { list.replaceChildren(); note.textContent = '코스피 · 코스닥 회사를 이름이나 번호로 찾아요. 한 글자부터 찾아요.'; return; }
+    if (!q) { list.replaceChildren(); note.textContent = HINT; return; }
     const D = await need(); if (my !== ticket) return;
     if (!D) { list.replaceChildren(); note.textContent = '회사 목록을 받지 못했어요. 잠시 뒤 다시 써 주세요.'; return; }
     const hits = findCo(D, q);

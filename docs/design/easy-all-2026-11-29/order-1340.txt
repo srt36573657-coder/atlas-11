@@ -15,3 +15,11 @@
 4. 꾀 이름은 그대로 · 이름 뜻 이야기와 고르는 회사를 나눠 씀(빗대는 말을 한 문장에 섞지 않음)
 5. 한 문장에 한 가지 · 짧게
 6. 다 고친 뒤 큰 시험(전체 검사)을 통과하면 올림
+
+13:46 사장님 「응」
+13:56 사장님 「2시간안에 작업 다 할수 있는 최대 에이전트 동원해서 시간내에 작업 다하라」 — 마감 15:56
+- 일꾼 여덟(한 일꾼이 한 갈래 · 같은 파일 su-sonja-kkoe.js 는 함수로 나눔 · 공유 파일은 Edit 로만)
+  1 첫 쪽(su-sonja.js · su-sonja-top.js · index.html) 2 꾀 자료(su-sonja-mean.js · su-sonja-36.js · su21_s36.py) 3 꾀 이야기(su-sonja-story.js)
+  4 꾀 쪽 · 회사 쪽 · 여러 꾀(vKkoeAll · vKkoe · vPicks · vCo36) 5 사고팔 · 한눈에 · 장부(vDeal · vGlance · vLedger)
+  6 기록 나머지(vTrades · vFall · vKkoeTr · vWalk · vSettle36 · 기록 갈래 이름) 7 멈춤 · 일지(su-why.js 등) 8 공통 조각(su-word.js 등)
+- 공통 지시 · 쉬운 말 사전: docs/design/easy-all-2026-11-29/words.md

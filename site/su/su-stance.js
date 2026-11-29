@@ -9,8 +9,8 @@
 export const STANCE_RULE = 'stance3-v1';
 export const STANCES = Object.freeze([
   Object.freeze({st: 'def', tag: '수비형', say: '덜 잃은 꾀'}),
-  Object.freeze({st: 'mid', tag: '보편형', say: '고루 갖춘 꾀'}),
-  Object.freeze({st: 'att', tag: '공격형', say: '평균이 높은 꾀'})]);
+  Object.freeze({st: 'mid', tag: '보편형', say: '골고루 좋은 꾀'}),
+  Object.freeze({st: 'att', tag: '공격형', say: '보통 더 많이 오른 꾀'})]);
 const fin = v => typeof v === 'number' && Number.isFinite(v);
 /** 셀 수 있는 줄 — 센 날 minN 넘게 · 잃은 날 · 가장 나쁜 날 · 평균이 모두 있음 */
 export const okRow = (r, minN) => !!r && typeof r.k === 'string' && /^g\d\d$/.test(r.k) && Number.isInteger(r.n) && r.n >= minN

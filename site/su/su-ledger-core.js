@@ -49,7 +49,7 @@ export function tradesOf(rows, code) {
    잡스처럼 한 화면 · 묶음 넷(보기 셋 · 기간 여섯 · 결과 셋 · 차례 여섯 = 열여덟) · 처음은 날짜별 · 모두 · 모두 · 줄어든 돈 먼저(손실 먼저 — 본질 8)
    수익 차례(늘어난 돈 먼저 · 100원이 많이 된 차례)는 본질 8 「정산 표는 날마다 수익이 높은 차례로 놓되 줄어든 묶음도 숨기지 않는다」 안에서 — 줄어든 것을 숨기지 않고 「%」 대신 「100원이 ○원」 */
 export const LEDGER_VIEWS = Object.freeze([['day', '날짜별'], ['co', '회사별'], ['k', '꾀별']]);
-export const LEDGER_SPANS = Object.freeze([['all', '모두', 0], ['d1', '마지막 날', 1], ['d3', '사흘', 3], ['w1', '1주', 5], ['w2', '2주', 10], ['m1', '1달', 20]]); // 장이 열린 날 수(한 달 = 스무 번)
+export const LEDGER_SPANS = Object.freeze([['all', '모두', 0], ['d1', '마지막 날', 1], ['d3', '3일', 3], ['w1', '1주', 5], ['w2', '2주', 10], ['m1', '1달', 20]]); // 장이 열린 날 수(한 달 = 스무 번) · 쉬운 말(주문 1129-1340 — 사흘 → 3일)
 export const LEDGER_RES = Object.freeze([['all', '모두'], ['up', '늘어난 것'], ['dn', '줄어든 것']]);
 export const LEDGER_SORTS = Object.freeze([['loss', '줄어든 돈 먼저'], ['gain', '늘어난 돈 먼저'], ['low', '100원이 적게 된 차례'], ['high', '100원이 많이 된 차례'], ['cost', '산 돈 많은 차례'], ['times', '산 횟수 많은 차례']]);
 export const LEDGER_PICK0 = Object.freeze({view: 'day', span: 'all', res: 'all', sort: 'loss'});
@@ -89,11 +89,12 @@ export function judgeOf(rows, tt) {
 /** 맨 위 세 줄 — 우리 장부는 지금 ○원이에요 · 모든 회사에 나눠 넣었으면 ○원이에요 · 우리가 ○원 더 많아요(더 적어요 · 둘이 거의 같아요) */
 export function judgeLines(J) {
   if (!J || J.r === null) return {ours: '', all: '', cmp: ''};
-  return {ours: '우리 장부는 지금 ' + Math.round(J.r) + '원이에요.', all: J.rm === null ? '모든 회사 값은 아직 못 받았어요.' : '모든 회사에 나눠 넣었으면 ' + Math.round(J.rm) + '원이에요.',
+  // 쉬운 말(주문 1129-1340 — 「우리 장부는」 → 「우리 꾀가 산 회사에 넣었으면」 · 「모든 회사에 나눠 넣었으면」과 짝)
+  return {ours: '우리 꾀가 산 회사에 넣었으면 지금 ' + Math.round(J.r) + '원이에요.', all: J.rm === null ? '모든 회사 값은 아직 못 받았어요.' : '모든 회사에 나눠 넣었으면 ' + Math.round(J.rm) + '원이에요.',
     cmp: J.d === null ? '' : J.d > 0 ? '우리가 ' + J.d + '원 더 많아요.' : J.d < 0 ? '우리가 ' + -J.d + '원 더 적어요.' : '둘이 거의 같아요.'};
 }
 /** 사고 나서 며칠 뒤(주문 1124-0226 · 장부 잣대 2번 · 1124-0336 쉬운 말) — 하루 뒤 · 닷새 뒤 · 스무 날 뒤 */
-export const SAME_KS = Object.freeze([[1, '하루 뒤'], [5, '닷새 뒤'], [20, '스무 날 뒤']]);
+export const SAME_KS = Object.freeze([[1, '하루 뒤'], [5, '5일 뒤'], [20, '20일 뒤']]); // 쉬운 말(주문 1129-1340 — 닷새 → 5일 · 스무 날 → 20일)
 /** rows = settleRows(hz 붙은 줄) → 날수마다 {k, label, n(그 날수가 지난 산 셈), days(산 날 수), cost, val, r(우리 100원이), rm(모든 회사 100원이) | null}
  *  「지금」과 달리 모든 산 셈을 같은 날수 뒤 값으로 셈 — 오래 든 것만 손해처럼 보이지 않게 · 모든 회사도 같은 날수 뒤 */
 export function sameAgeOf(rows) {
