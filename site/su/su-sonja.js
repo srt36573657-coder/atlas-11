@@ -12,7 +12,7 @@ import {NEED, ymd} from '/su/su-six.js';
 import {NAME, josa} from '/next/brand.js';
 import {essenceData, essenceLines, kstText} from '/next/essence.js';
 import {hardLeft} from '/su/su-word.js'; // 풀이 없이 남은 어려운 낱말 셈(검사 · 보고가 main data-hard 를 셈 — 화면에는 안 붙임)
-import {topBar, stepTag, endSec as endLine, dockNav, tabNav, meanCap, SAFE} from '/su/su-sonja-top.js'; // 표지(cover)는 첫 쪽에서 뗌(주문 1129-1955) — 걸음 줄(stepTag)만 「오늘」 머리로
+import {topBar, toolBar, stepTag, endSec as endLine, dockNav, tabNav, meanCap, SAFE} from '/su/su-sonja-top.js'; // 표지(cover)는 첫 쪽에서 뗌(주문 1129-1955) — 걸음 줄(stepTag)만 「오늘」 머리로
 import {MIX36, EQ36, NAME as KNAME, MEAN as KMEAN} from '/su/su-sonja-36.js'; // 여섯 식 · 꾀마다 섞은 식(주문 1116-2134 — 꾀 쪽 「이렇게 점수를 매겨요」)
 import {mktNow, mktWords, kst} from '/su/su-mkt.js'; // 지금 시장 한 줄(주문 1125-1359)
 import {stance3, STANCES, won100} from '/su/su-stance.js'; // 세 태세(주문 1120-0728 — 수비 · 보편 · 공격 · 지난 같은 땅 기록으로만)
@@ -766,5 +766,5 @@ export async function vSonja(X, shell = null) {
   };
   const dock = dockNav(1, nextOf(T)), tabs = tabNav(0, X.cur?.()?.code ?? null); // 응원 한 줄 · 지금 시장 한 줄은 main 안(잡스 판 — 오늘 · 오늘의 땅)
   if (keep) for (const e of main.parentElement?.querySelectorAll(':scope > .sj-mkt, :scope > .sj-cheer') ?? []) e.remove();
-  return {title: '오늘', keep, dom: [keep ? shell.top : topBar(), main, dock, tabs], rest: [dock, tabs], after}; // keep = 먼저 칠한 판에 이어 붙임(su.js 는 rest 만 붙임)
+  return {title: '오늘', keep, dom: [keep ? shell.top : topBar(), keep ? null : toolBar(), main, dock, tabs].filter(Boolean), rest: [dock, tabs], after}; // 도구 줄(주문 1130-0209) — 먼저 칠한 판이면 sonjaShell 이 이미 붙임 // keep = 먼저 칠한 판에 이어 붙임(su.js 는 rest 만 붙임)
 }

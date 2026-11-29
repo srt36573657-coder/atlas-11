@@ -49,7 +49,7 @@ function findTop() {
 /** 잡스 판(주문 1128-0755 · 사장님 2026-11-28(서울) 07:55 「잡스가 인터페이스를 만들었다면 … 애플에 공식을 먼저 학습하라 … 먼저 샘플 3개를 제시하라」 · 08:17 「그래 1번으로 해 … 그 본질답게 개선하고 업그레이드」)
  *  머리 줄 한 줄 = 이름 · 「한국어 · 영어」 · 금빛 「선물」(늘 보임 — 주문 0338 「모든 쪽 위 막대에 금빛 선물 단추」 · 2035 「선물하기가 안 보여」 · 틀림 283 — 첫 판에서 「⋯」 안에 넣어 선물 검사가 깨졌음) · 「⋯」(찾기 · 천사 · 듣기 · 글씨 — 찾기는 「⋯」 맨 앞 · 선물 바로 옆 · 주문 1120-1705)
  *  애플 공식 안내서(Human Interface Guidelines 2026-06-08 · Simplicity 「Include just what's necessary」) · 잡스 「백 가지에 아니오」 */
-export const MORE_LABEL = '더 보기 — 찾기 · 듣기 · 글씨 · 천사';
+export const MORE_LABEL = '더 보기 — 찾기 · 천사'; // 듣기 · 글씨는 도구 줄로(주문 1130-0209)
 export function moreMenu(tools) {
   const d = h('details', {class: 'sj-menu'},
     h('summary', {class: 'sj-menub', 'aria-label': MORE_LABEL},
@@ -59,15 +59,24 @@ export function moreMenu(tools) {
   return d;
 }
 export function topBar(o = {}) { // o.lang === false = 「왜 사?」 질문 쪽처럼 첫 화면에 답이 다 보여야 하는 쪽(주문 1120-0001)은 한국어판에서 탭 줄을 빼고 그림(영어판에서는 늘 보임 — 돌아올 길)
-  const big = bigText(h('button', {class: 'sj-btn sj-bigtext', type: 'button', 'aria-label': '글씨 크게', text: '글씨'}));
   return h('header', {class: 'sj-top'},
     h('a', {class: 'sj-brand', href: '#/', 'aria-label': NAME + ' 첫 쪽'}, h('img', {class: 'sj-brand-ic', src: '/su/su-icon.svg', alt: '', width: 32, height: 32, decoding: 'async'}), h('span', {class: 'sj-brand-t', text: NAME})), // 앱 얼굴 + 이름
     o.lang === false && langNow() !== 'en' ? null : langTabs(), // 「한국어 · 영어」(주문 1127-2320) — 이름 옆 한 줄(잡스 판 · 주문 1128-0755)
     h('a', {id: 'giftBtn', class: 'sj-btn sj-gift', href: '#/gift', 'aria-label': '선물 받기 · 상품권', text: '선물'}), // 금빛 선물 단추 — 머리 줄에 늘 보임(주문 0338 · 검사 check_gift ① · 누르면 상품권 방 /next/#/gift — su-data.js forwardTo)
     moreMenu(h('div', {class: 'sj-tools'},
       findTop(), // 회사 찾기 — 선물 바로 옆 「⋯」 맨 앞(주문 1120-1705 · 사장님 17:05 「종목 찾기를 선물 옆에 배치」) · 회사 탭 맨 위 찾기 칸으로
-      h('a', {class: 'sj-btn sj-angel', href: 'https://shin-yxy.gino.im/', target: '_blank', rel: 'noopener', 'aria-label': '천사 바로가기 · 새 창'}, h('b', {text: '천사'}), h('i', {'aria-hidden': 'true', text: '↗'})),
-      sayTop(), big)));
+      h('a', {class: 'sj-btn sj-angel', href: 'https://shin-yxy.gino.im/', target: '_blank', rel: 'noopener', 'aria-label': '천사 바로가기 · 새 창'}, h('b', {text: '천사'}), h('i', {'aria-hidden': 'true', text: '↗'})))));
+  // 듣기 · 글씨는 「⋯」에서 꺼내 머리 줄 바로 아래 도구 줄로(toolBar · 주문 1130-0209)
+}
+/** 맨 위 도구 줄 — 「글씨 크게」 · 「읽어 주기」(주문 1130-0209 · 사장님 2026-11-30(서울) 02:09 「어」 — 「⋯」 안에 숨어 있던 두 단추를 맨 위로 · 잡스 판 서른여섯 18번 숨은 단추)
+ *  머리 줄 바로 아래 한 줄(머리 줄은 한 줄 그대로 · 검사 ㉜ 72 안) · 모든 쪽 같은 판 · 본문 밖(첫 쪽 본문 누르는 곳 열 개 안 그대로 · 주문 1129-2304)
+ *  「왜 사?」 물음 쪽은 첫 화면에 답이 다 보여야 해서 뺌(주문 1120-0001 · su-sonja-why.js) · 먼저 칠하는 판(index.html)도 같은 꼴 */
+export const TOOLS_LABEL = '보기 도구 — 글씨 크게 · 읽어 주기';
+export function toolBar() {
+  const big = bigText(h('button', {class: 'sj-tb sj-bigtext', type: 'button', 'aria-label': '글씨 크게', text: '글씨 크게'}));
+  const say = h('button', {class: 'sj-tb sj-saytop', type: 'button', 'aria-label': '읽어 주기', text: '읽어 주기'});
+  say.addEventListener('click', () => (document.querySelector('#su .sj-dock .sj-listen') ?? sayBtn()).click()); // 쪽 끝 이야기 막대의 듣기를 대신 누름(주문 1119-2026) · 막대가 없는 쪽은 같은 읽기를 바로
+  return h('div', {class: 'sj-tbar', role: 'group', 'aria-label': TOOLS_LABEL}, big, say);
 }
 /** 말 고르기 탭(주문 1127-2320 · 사장님 23:20 「영어 번역판으로도 상단에 탭을 만들어서」) — 고른 말은 이 휴대폰에 기억 · 누르면 다시 그림 */
 const langNow = () => { try { const q = new URLSearchParams(location.search).get('hl'); if (q === 'en' || q === 'ko') return q; } catch { /* 주소 */ } try { if (localStorage.getItem('su-lang') === 'en') return 'en'; } catch { /* 저장소 없음 */ } return 'ko'; };
@@ -107,10 +116,12 @@ export function sonjaShell(root = null) {
   if (top && main && main.querySelector(':scope > section.sj-jh')) { // 먼저 칠한 판 = 「오늘」 머리가 든 main(주문 1129-1955 — 표지를 뗌 · 옛 표지 그림으로 알아보던 것을 바꿈)
     main.classList.remove('sj-pre'); main.setAttribute('data-wait', '');
     main.querySelector(':scope > section.sj-cover')?.remove(); // 옛 판이 남긴 표지 — 첫 쪽에서 뗌
-    const fresh = topBar(); top.replaceWith(fresh); // 머리 줄은 같은 꼴로 새로(잡스 판 · 주문 1128-0755 — 「⋯」 닫힘 · 찾기 · 듣기 · 글씨가 제 일을 하게)
-    return {top: fresh, main, pre: true};
+    const fresh = topBar(); top.replaceWith(fresh); // 머리 줄은 같은 꼴로 새로(잡스 판 · 주문 1128-0755 — 「⋯」 닫힘 · 찾기가 제 일을 하게)
+    const tb = toolBar(), tb0 = root.querySelector(':scope > div.sj-tbar'); // 도구 줄(주문 1130-0209) — 먼저 칠한 줄이 있으면 같은 자리에 새로 · 없으면 머리 줄 바로 아래
+    if (tb0) tb0.replaceWith(tb); else fresh.after(tb);
+    return {top: fresh, bar: tb, main, pre: true};
   }
-  return {top: topBar(), main: h('main', {class: 'sj-page', 'data-page': 'sonja', 'data-wait': ''}, h('section', {class: 'sj-sec sj-jh', 'aria-label': '오늘'}, h('p', {class: 'sj-jhk'}), h('h1', {class: 'sj-jht', text: '오늘'}))), pre: false}; // 다른 쪽에서 돌아올 때 — 「오늘」 머리만 먼저(표지 없음 · 주문 1129-1955)
+  return {top: topBar(), bar: toolBar(), main: h('main', {class: 'sj-page', 'data-page': 'sonja', 'data-wait': ''}, h('section', {class: 'sj-sec sj-jh', 'aria-label': '오늘'}, h('p', {class: 'sj-jhk'}), h('h1', {class: 'sj-jht', text: '오늘'}))), pre: false}; // 다른 쪽에서 돌아올 때 — 「오늘」 머리만 먼저(표지 없음 · 주문 1129-1955)
 }
 
 /* ── 쪽마다 같은 아래 판(주문 1115-2328) ── */

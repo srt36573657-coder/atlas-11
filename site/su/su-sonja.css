@@ -2370,6 +2370,12 @@ html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jkk > .sj-jk3 .sj-jk3n { fo
 html.sj-on #su main.sj-page[data-page="sonja"] details.sj-drawer:not([open]) > :not(summary) { display: none; }
 /* 첫 쪽 이야기 막대는 줄 안에 놓임(떠 있지 않음) — 떠 있을 때 쓰던 흐린 바탕(::before · 아래로 96px)이 쪽 전체를 덮고 쪽 길이를 늘려서 뗌(주문 1129-2307) */
 html.sj-on #su main.sj-page[data-page="sonja"] ~ nav.sj-dock::before { content: none; }
+/* 머리 줄 바로 아래 도구 줄 — 「글씨 크게」 · 「읽어 주기」(주문 1130-0209 · 「⋯」 안에서 꺼냄 · 모든 쪽 같은 판 · 머리 줄은 한 줄 그대로) */
+html.sj-on #su > .sj-tbar { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 2px 8px; padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); background: #FFFFFF; border-bottom: 1px solid #E5E5EA; }
+html.sj-on #su > .sj-top:has(+ .sj-tbar) { border-bottom: 0; }
+html.sj-on #su > .sj-tbar > .sj-tb { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 48px; padding: 0 16px; border: 1.5px solid #D1D1D6; border-radius: 999px; background: #F2F2F7; color: var(--j4-ink, #1D1D1F); font: inherit; font-size: var(--j4-small, 1.0625rem); font-weight: 600; line-height: 1.2; cursor: pointer; }
+html.sj-on #su > .sj-tbar > .sj-tb[aria-pressed="true"] { background: #FFFFFF; border-color: var(--j4-ink, #1D1D1F); box-shadow: inset 0 0 0 1px var(--j4-ink, #1D1D1F); }
+html.sj-on #su > .sj-tbar > .sj-tb:focus-visible { outline: 3px solid var(--j4-dn, #1565C0); outline-offset: 2px; }
 
 /* ── 주문 1129-1955 꾀 탭 — 형세 · 서른여섯 꾀 ── */
 /* ── 꾀 탭(#/k) — 첫 쪽에서 옮겨 온 형세 칸(주문 1129-1955) ──

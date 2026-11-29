@@ -8,6 +8,8 @@ export const EX = Object.freeze({
 "글씨": "Text size",
 "더 보기 — 찾기 · 선물 · 듣기 · 글씨 · 천사": "More — Search · Gift · Listen · Text size · Angel",
 "더 보기 — 찾기 · 듣기 · 글씨 · 천사": "More — Search · Listen · Text size · Angel",
+"더 보기 — 찾기 · 천사": "More — Search · Angel",
+"보기 도구 — 글씨 크게 · 읽어 주기": "View tools — Larger text · Read aloud",
 "선물 받기 · 상품권": "Get a gift · Gift card",
 "사기 전에 한 번 멈추는 곳이에요.": "A place to pause once before you buy.",
 "사려는 회사가 있나요?": "Is there a company you want to buy?",

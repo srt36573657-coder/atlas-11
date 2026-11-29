@@ -89,7 +89,7 @@ async function route() {
     // 주문 1115-1836 — 머리 줄 · 표지를 자료 · 본문 코드보다 먼저(처음 열 때는 index.html 이 든 것을 그대로 · 다른 쪽에서 오면 새로 그림) → 본문은 받은 뒤 같은 main 에 이어 붙임
     if (!/^#\/?$/.test(hh)) { history.replaceState(null, '', location.pathname + location.search + '#/'); hh = '#/'; } // 모르는 주소는 첫 쪽 · 주소도 #/ 로(주문 1120-0001)
     const sh = sonjaShell(root); sonjaOn();
-    if (sh.pre) { for (const c of [...root.children]) if (c !== sh.top && c !== sh.main) c.remove(); } else { root.replaceChildren(sh.top, sh.main); window.scrollTo(0, 0); }
+    if (sh.pre) { for (const c of [...root.children]) if (c !== sh.top && c !== sh.bar && c !== sh.main) c.remove(); } else { root.replaceChildren(...[sh.top, sh.bar, sh.main].filter(Boolean)); window.scrollTo(0, 0); } // 도구 줄(sh.bar — 글씨 크게 · 읽어 주기 · 주문 1130-0209)도 남김
     const sj = await (await import('/su/su-sonja.js')).vSonja(XS, sh);
     if (hh !== (location.hash || '#/')) return;
     if (sj) { document.title = sj.title + ' · ' + NAME; if (sj.keep) root.append(...sj.rest); else root.replaceChildren(...sj.dom); sj.after().catch(e => console.error(e)); return; }

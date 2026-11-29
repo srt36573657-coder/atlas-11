@@ -2572,6 +2572,38 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
     W + '꾀 탭 — 형세 칸이 차례 몸 바로 아래 · ' + (ok52 ? '꾀 칸(꾀 셋 · 「서른여섯 꾀 모두 보기」) → 「여러 꾀가 고른 회사」' : '꾀 칸 자료가 없는 날은 꾀 칸 0 · 형세 → 「여러 꾀가 고른 회사」') + ' · 꾀 서른여섯 줄 그대로 · 오류 0(첫 쪽에서 옮김 · 지우지 않음 · 주문 1129-1955)', JSON.stringify({...k, ok52, errs: errs.slice(0, 2)}).slice(0, 500));
   await ctx.close();
 }
+{ // 53 주문 1130-0209(사장님 2026-11-30(서울) 02:09 「어」 — 「⋯」 안에 숨어 있던 「글씨 크게」 · 「읽어 주기」를 맨 위로 · 잡스 판 서른여섯 18번)
+  //   첫 쪽 · 꾀 탭 · 기록: 머리 줄 바로 아래 도구 줄(div.sj-tbar) — 단추 둘(글씨 크게 · 읽어 주기 · 48 넘게 · 17) · 머리 줄은 한 줄 그대로(72 안) · 「⋯」 안에는 찾기 · 천사만
+  //   「글씨 크게」를 누르면 한 단 크게(html.su-lg · 눌림 표시) · 다시 누르면 그대로 · 「왜 사?」 물음 쪽은 첫 화면에 답이 다 보여야 해서 도구 줄 없음(주문 1120-0001)
+  const W = '53 ';
+  const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
+  await QUIET(ctx);
+  const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+  for (const hash of ['#/', '#/k', '#/l/a']) {
+    await open(p, hash); await p.waitForTimeout(400);
+    const v = await p.evaluate(() => {
+      const top = document.querySelector('#su > header.sj-top'), bar = document.querySelector('#su > div.sj-tbar'), bs = bar ? [...bar.querySelectorAll(':scope > button.sj-tb')] : [];
+      const box = e => { const r = e.getBoundingClientRect(); return {t: (e.textContent ?? '').trim(), w: Math.round(r.width), h: Math.round(r.height), fs: parseFloat(getComputedStyle(e).fontSize), label: e.getAttribute('aria-label') ?? ''}; };
+      return {bar: !!bar, after: !!bar && bar.previousElementSibling === top, n: document.querySelectorAll('#su > div.sj-tbar').length, bs: bs.map(box), topH: Math.round(top?.getBoundingClientRect().height ?? 0),
+        menu: [...document.querySelectorAll('#su > header.sj-top details.sj-menu .sj-tools > *')].map(e => (e.textContent ?? '').replace(/\s+/g, '').trim()), menuOld: document.querySelectorAll('#su > header.sj-top details.sj-menu .sj-bigtext, #su > header.sj-top details.sj-menu .sj-saytop').length,
+        over: document.documentElement.scrollWidth - innerWidth};
+    });
+    check(v.bar && v.after && v.n === 1 && v.bs.length === 2 && v.bs[0].t === '글씨 크게' && v.bs[1].t === '읽어 주기' && v.bs.every(b => b.w >= 47.5 && b.h >= 47.5 && b.fs >= 16.95) && v.topH <= 72 && v.menuOld === 0 && JSON.stringify(v.menu) === JSON.stringify(['찾기', '천사↗']) && v.over <= 0,
+      W + hash + ' 머리 줄 바로 아래 도구 줄 — 「글씨 크게」 · 「읽어 주기」(48 넘게 · 17) · 머리 줄 한 줄(72 안) · 「⋯」 안은 찾기 · 천사만(주문 1130-0209)', JSON.stringify(v).slice(0, 400));
+  }
+  await open(p, '#/'); await p.waitForTimeout(400);
+  const lg0 = await p.evaluate(() => document.documentElement.classList.contains('su-lg'));
+  await p.click('#su > div.sj-tbar button.sj-bigtext');
+  const lg1 = await p.evaluate(() => ({on: document.documentElement.classList.contains('su-lg'), pr: document.querySelector('#su > div.sj-tbar button.sj-bigtext')?.getAttribute('aria-pressed')}));
+  await p.click('#su > div.sj-tbar button.sj-bigtext');
+  const lg2 = await p.evaluate(() => document.documentElement.classList.contains('su-lg'));
+  check(lg1.on === !lg0 && lg1.pr === String(!lg0) && lg2 === lg0, W + '「글씨 크게」 — 누르면 한 단 크게(html.su-lg · 눌림 표시) · 다시 누르면 그대로', JSON.stringify({lg0, lg1, lg2}));
+  await open(p, '#/q'); await p.waitForTimeout(400);
+  const q = await p.evaluate(() => ({quiz: !!document.querySelector('#su main.sj-page[data-q]'), bar: document.querySelectorAll('#su > div.sj-tbar').length}));
+  check(!q.quiz || q.bar === 0, W + '「왜 사?」 물음 쪽은 도구 줄 없음(첫 화면에 답이 다 보여야 · 주문 1120-0001)', JSON.stringify(q));
+  check(!errs.length, W + '쪽 오류 0', errs.join(' | ').slice(0, 300));
+  await ctx.close();
+}
 await browser.close();
 R.ok = R.counts.fail === 0;
 console.log(`손자병법 두 길 검사 — 통과 ${R.counts.pass} · 실패 ${R.counts.fail}`);
