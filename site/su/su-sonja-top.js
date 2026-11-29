@@ -104,12 +104,13 @@ export const stepDay = dd => h('span', {class: 'sj-stepd', text: dd + ' 값'}); 
  *  root 에 index.html 이 든 판(.sj-pre)이 있으면 그것을 그대로 씀(pre = true · 다시 그리지 않음 — 첫 칠함 그대로) */
 export function sonjaShell(root = null) {
   const top = root?.querySelector(':scope > header.sj-top.sj-pre'), main = root?.querySelector(':scope > main.sj-page.sj-pre');
-  if (top && main && main.querySelector(':scope > .sj-cover img.sj-art')) {
+  if (top && main && main.querySelector(':scope > section.sj-jh')) { // 먼저 칠한 판 = 「오늘」 머리가 든 main(주문 1129-1955 — 표지를 뗌 · 옛 표지 그림으로 알아보던 것을 바꿈)
     main.classList.remove('sj-pre'); main.setAttribute('data-wait', '');
+    main.querySelector(':scope > section.sj-cover')?.remove(); // 옛 판이 남긴 표지 — 첫 쪽에서 뗌
     const fresh = topBar(); top.replaceWith(fresh); // 머리 줄은 같은 꼴로 새로(잡스 판 · 주문 1128-0755 — 「⋯」 닫힘 · 찾기 · 듣기 · 글씨가 제 일을 하게)
     return {top: fresh, main, pre: true};
   }
-  return {top: topBar(), main: h('main', {class: 'sj-page', 'data-page': 'sonja', 'data-wait': ''}, cover(null)), pre: false};
+  return {top: topBar(), main: h('main', {class: 'sj-page', 'data-page': 'sonja', 'data-wait': ''}, h('section', {class: 'sj-sec sj-jh', 'aria-label': '오늘'}, h('p', {class: 'sj-jhk'}), h('h1', {class: 'sj-jht', text: '오늘'}))), pre: false}; // 다른 쪽에서 돌아올 때 — 「오늘」 머리만 먼저(표지 없음 · 주문 1129-1955)
 }
 
 /* ── 쪽마다 같은 아래 판(주문 1115-2328) ── */

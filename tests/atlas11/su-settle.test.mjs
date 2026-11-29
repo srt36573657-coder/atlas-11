@@ -281,7 +281,7 @@ test('꾀 칸 회사 단추마다 한 달 꺾은선(주문 1114-0325 「모든�
   assert.ok(py.includes("'line': {c: line36(c) for c in sorted({c for L in S36R['lists'].values() for c in L} | {c for c, _, _ in OV}) if c in B}")
     && py.includes("v = PM[j, CTX.T - 20:CTX.T + 1]") && py.includes("return {'c': B[c].get('c'), 'close': B[c].get('close'), 'date': B[c].get('date')}"), 'su21.py 가 꾀 칸 · 겹친 곳 회사마다 한 달 값을 한 번씩 씀(꾀를 고른 값 21개 · 날이 어긋나면 판 값 — 주문 1116-1539)');
   const ck = rd('scripts/atlas11/next/check_su.mjs');
-  assert.ok(ck.includes('꾀 칸 회사 단추마다 한 달 꺾은선(주문 1114-0325)') && ck.includes('꾀 칸 한 달 꺾은선 자료(주문 1114-0325)') && ck.includes("? 31 : 16)"), '검사 ㉔ · 처음 쪽 길이(주문 1114-0802 겹친 곳까지)');
+  assert.ok(ck.includes('꾀 칸 회사 단추마다 한 달 꺾은선(주문 1114-0325)') && ck.includes('꾀 칸 한 달 꺾은선 자료(주문 1114-0325)') && ck.includes("check(m0.screens <= 2 && gone0 === 0, W + '처음 쪽 두 화면 안(") && ck.includes("const gone0 = await p.evaluate(() => document.querySelectorAll('#su main > section.sj-s36, #su main > section.sj-sun, #su main > section.sj-cover').length)") && ck.includes('처음 쪽 두 화면 안(주문 1129-1955'), '검사 ㉔(꾀 칸은 꾀 탭 #/k) · 처음 쪽 길이 두 화면(주문 1129-1955 — 서른여섯 꾀를 꾀 탭으로 옮김 · 옛 잣대 주문 1114-0802 겹친 곳까지 31 · 16 화면)');
 });
 
 

@@ -36,9 +36,11 @@ test('줄마다 번호 · 격언 · 풀이로 나눠도 글자가 그대로', ()
 test('첫 쪽 — 첫 화면 맨 위(표지보다 위 · 23:21 「맨 위에 두어라」) · 수채화 족자 · 격언은 남의 글 표시 · 쪽 글에 쓰지 않을 말 0', async () => {
   const sj = read('site/su/su-sonja.js');
   assert.ok(sj.includes("import {MIND10, MIND_TITLE, MIND_RULE} from '/su/su-mind-core.js';"));
-  assert.ok(sj.includes('body = [sunSec(T), wait, moreBox(S), endSec(T, S)];') && sj.includes("if (!main.querySelector(':scope > section.sj-mind')) main.prepend(mindSec());"), '맨 위(표지 앞) — 먼저 칠한 판이 없으면 맨 앞에 붙임');
-  const html = read('site/su/index.html'), at = html.indexOf('<main class="sj-page sj-pre" data-page="sonja" data-wait="">'), ms = html.indexOf('<section class="sj-sec sj-mind"'), cv = html.indexOf('<section class="sj-cover"');
-  assert.ok(at >= 0 && ms > at && cv > ms, 'index.html 먼저 칠함 — main 맨 앞 격언 족자 → 표지');
+  assert.ok(/mind\.before\(jHead\(dd\), jStop\(.*?\), mktLine\(T\)\);\s*mind\.after\(kk, h\('p', \{class: 'sj-jend'/.test(sj) && sj.includes('for (const e of [...main.children]) if (e !== mind) e.remove();') && sj.includes("if (!main.querySelector(':scope > section.sj-mind')) main.prepend(mindSec());"), '첫 쪽 차례(주문 1129-1955) — 오늘 → 사기 전에 멈춤 → 지금 시장 → 격언 → 오늘의 꾀 → 「오늘은 여기까지」 · 먼저 칠한 판이 없으면 격언을 붙임');
+  const html = read('site/su/index.html'), at = html.indexOf('<main class="sj-page sj-pre" data-page="sonja" data-wait="">'), jh = html.indexOf('<section class="sj-sec sj-jh"'), ms = html.indexOf('<section class="sj-sec sj-mind"'), cv = html.indexOf('sj-cover');
+  assert.ok(at >= 0 && jh > at && ms > jh && cv < 0 && !html.includes('class="sj-art"') && !html.includes('su-sonja-hero'), 'index.html 먼저 칠함 — main 안 「오늘」 머리 → 격언 족자 · 표지(붓 글씨 그림 · 그 그림 미리 받기) 0(주문 1129-1955)');
+  const shell = /export function sonjaShell\(root = null\) \{[\s\S]*?\n\}/.exec(read('site/su/su-sonja-top.js'))?.[0] ?? '';
+  assert.ok(shell.includes("main.querySelector(':scope > section.sj-jh')") && !shell.includes('img.sj-art'), '먼저 칠한 판은 「오늘」 머리(section.sj-jh)로 알아봄 — 표지 그림으로 알아보지 않음(주문 1129-1955)');
   const pre = html.slice(ms, html.indexOf('</section>', ms));
   const said = [...pre.matchAll(/<b class="sj-gkm">([^<]+)<\/b><span class="sj-gkx">([^<]+)<\/span>/g)].map(m => m[1] + ' ' + m[2]);
   assert.deepEqual(said, MIND10.map(m => m.say + ' ' + m.more), '먼저 칠한 글 = 화면 글(su-mind-core.js MIND_LINES) 그대로');

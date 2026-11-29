@@ -597,7 +597,7 @@ test('먹그림 색 판 — 빨강 0 · 연분홍 꽃 · 밤색 도장 · 종이
   assert.ok(/KIT = Object\.freeze\(\{[^}]*\bC, tint, soft, offP, dryStroke, bark, mossDots, foliage, needles, flower, blossomBranch, grassTuft, reflection, spline, M, kkoeSvg\}/.test(ink), '그림 부품 모음에 색 판 부품');
   assert.ok(/#su svg\.ik-anim:not\(\.sj-stbar\) \{ background-image: url\("data:image\/svg\+xml,/.test(css), '종이 결(먹그림 바탕 무늬 · 정산 붓 막대는 뺌)');
   const enc = x => x.replace(/"/g, "'").replace(/\n/g, '').replace(/%/g, '%25').replace(/#/g, '%23').replace(/</g, '%3C').replace(/>/g, '%3E');
-  assert.ok(html.includes('<img class="sj-art" src="data:image/svg+xml,' + enc(hero) + '"'), '표지 그림 = 첫 쪽 글 속 데이터 주소(su-sonja-hero.svg 를 고치면 index.html 도 같이)');
+  assert.ok(typeof enc === 'function' && !html.includes('class="sj-art"') && !html.includes('sj-cover') && !html.includes('su-sonja-hero'), '첫 칠함 판에 표지 그림 0 · 그 그림 미리 받기 0(주문 1129-1955 — 첫 쪽에서 표지를 뺌 · 옛 잣대: 표지 그림 = 첫 쪽 글 속 데이터 주소)');
   for (const k of ['g01', 'g18', 'g36']) assert.ok(new RegExp('^ {2}' + k + ': \\(\\) => ', 'm').test(ink), '꾀 장면 ' + k);
 });
 
@@ -630,7 +630,7 @@ test('그림 뜻 한 줄 — 그림마다 맨 위 · 꾀 서른여섯 · 쉬운 
   assert.ok(/line \? meanCap\(PM\.ridge\) : null, line,/.test(kk) && /meanCap\(PM\.bars\),[^\n]*\n\s*(?:\.\.\.fold7\()?h\('ol', \{class: 'sj-stl'\}/.test(kk), '회사 산세 · 정산 붓 막대 바로 위');
   assert.ok(/meanCap\(PM\.themes\),[^\n]*\n\s*h\('ol', \{class: 'sj-thl'\}/.test(sj), '첫 쪽 큰 갈래 붓 막대 바로 위(주문 1116-1601)');
   assert.ok(/capOf\(m\.ink\), m\.ink/.test(wy) && /capOf\(f\), f\)/.test(wy), '「왜 사?」 · 매매일지 그림 맨 위');
-  assert.ok(/meanCap\(PM\.cover\)/.test(top) && src('index.html').includes('<section class="sj-cover" aria-label="손자병법 표지"><p class="sj-pm"><span class="sj-pmt">' + M.MEAN_TAG + '</span><b class="sj-pmb">' + M.PM.cover + '</b></p><div class="sj-artw">'), '표지 그림 뜻 = 첫 칠함 판 글 그대로');
+  assert.ok(typeof top === 'string' && !src('index.html').includes('sj-cover') && !src('index.html').includes('<b class="sj-pmb">' + M.PM.cover + '</b>') && !/\bcover\(/.test(sj), '표지 그림 뜻 0 — 첫 칠함 판 · 첫 쪽이 표지를 만들지 않음(주문 1129-1955 — 표지를 뺌 · 옛 잣대: 표지 그림 뜻 = 첫 칠함 판 글 그대로)');
   const css = src('su-sonja.css'), fz = sel => { const m = new RegExp(sel.replace(/[.]/g, '\\.') + ' \\{[^}]*font-size: ([\\d.]+)rem').exec(css); return m ? +m[1] * 16 : 0; };
   assert.ok(fz('#su .sj-page .sj-pmb') >= 22 && fz('#su .sj-page .sj-pmt') >= 17, '그림 뜻 글 크게(22px 넘게) · 이름표 17px 넘게');
 });
@@ -689,7 +689,7 @@ test('영화 한 편 22초 — 네 막 · 꾀 그림 · 쪽 머리 · 땅 · 손
   assert.ok(/class:"ik-hero"[^)]*\),FXHERO\[what\]\?\?"gold",390,170,\{seed:3,cam:!0,rich:!0\}\)\)/.test(ink) && /FXLAND\[land\]\?\?"petal",W,H,\{seed:5,bars:!1\}\)\)/.test(ink) && /'petal', 200, 240, \{seed: 7, bars: false, sweep: false\}/.test(ink), '쪽 머리(풍성한 판) · 땅 · 손무 그림도 한 편');
   assert.ok(/label: name \+ ' 그림', rich: false\}\)\)/.test(sj) && /kkoePic\(k, \{w: 390, h: 292, label: g\.name\[k\] \+ ' 그림'\}\), storyOl\(k\)\)/.test(kk), '첫 쪽 작은 그림 = 가벼운 판 · 꾀 쪽 큰 그림 = 풍성한 판 + 그림 속 이야기 네 막');
   assert.ok(/export const nCls = m => m >= 1 && m < 7 \? 'ik-n' \+ Math\.max\(4, m\) : null;/.test(ink) && /nc = fl \? nCls\(lastStage\(scene\)\) : null/.test(ink) && /const nc = nCls\(lastStage\(svg\)\); if \(nc\) svg\.classList\.add\(nc\);/.test(ink), '마지막 막이 반전에 오는 표(ik-n4 ~ ik-n6)');
-  assert.ok(/export function coverFilm\(\)/.test(ink) && /aw\.insertBefore\(coverFilm\(\), aw\.querySelector\(':scope > \.sj-hwa'\)\)/.test(sj), '표지 덧칠(그림 파일은 그대로 — 그림 파일 안 꾸밈은 보안 규칙에 막힘)');
+  assert.ok(!sj.includes('coverFilm()') && !/aw\.insertBefore\(coverFilm/.test(sj), '표지 덧칠 0 — 첫 쪽에서 표지를 뺌(주문 1129-1955 · 옛 잣대: 표지 덧칠 · 그림 파일은 그대로)');
   assert.ok(!/style:|\.style\.|innerHTML/.test(ink.slice(ink.indexOf('/* ── 영화 한 편'), ink.indexOf('/** 그림 부품 → 움직임'))), '글 속 style · innerHTML 0');
   // 꾸밈 — 영화 그림의 움직임은 모두 36.5초 안에 끝(지연 + 길이) · 한 번
   const film = css.split('\n').filter(l => /^#su svg\.(ik-film|ik-hero\.ik-film|ik-land\.ik-film|sj-artfx)/.test(l));

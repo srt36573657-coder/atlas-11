@@ -2264,3 +2264,168 @@ html.sj-on #su a.sj-dgya:focus-visible { outline: 3px solid #8A5A12; outline-off
 html.sj-on #su p.sj-dgy { margin: 8px 0 0 34px; padding: 8px 12px; border-radius: 12px; background: #F6F2E9; color: #3A3A3C; font-size: 1.0625rem; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
 html.sj-on #su b.sj-dgyh { color: #8A5A12; font-weight: 800; }
 @media (max-width: 370px) { html.sj-on #su p.sj-dgy { margin-left: 0; } }
+
+/* ── 주문 1129-1955 첫 쪽 두 장 짜임 ── */
+/* 주문 1129-1955(사장님 19:55 — 첫 쪽 두 화면 · 사기 전에 멈춤을 맨 위) 첫 쪽 짜임(일꾼 F) — 첫 쪽(#/)만 · 칸 사이와 안 여백을 줄여 두 화면 안에 · 글 크기 · 색은 css-type 이 정함 */
+html.sj-on #su main.sj-page[data-page="sonja"] { padding-bottom: 6px; }
+/* 오늘 머리 — 날과 걸음 「1 / 5 · 오늘」을 한 줄에(넘치면 다음 줄) · 응원 · 본질 한 줄 */
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jh { padding-top: 8px; row-gap: 0; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jh > .sj-jhk { order: 0; flex: 0 1 auto; line-height: 1.35; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jh > .sj-step { order: 1; flex: 1 1 auto; justify-content: flex-end; gap: 6px; margin: 0; line-height: 1.35; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jh > .sj-jht { order: 2; margin-top: 0; line-height: 1.2; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jh > .sj-cheer { order: 3; margin-top: 2px; min-height: 48px; padding: 4px 12px; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jh > .sj-jid { order: 4; margin: 4px 0 0; line-height: 1.35; }
+/* 사기 전에 멈춤 — 날 · 응원 바로 밑 첫 큰 칸 */
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jst { margin: 10px 0 0; padding: 12px 14px 14px; border-radius: 20px; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jst > .sj-jk { line-height: 1.3; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jst > .sj-jstt { margin-top: 0; line-height: 1.25; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jst > .sj-jsts { margin-top: 2px; line-height: 1.4; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jst > form.sj-pzf { margin-top: 8px; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jst input.sj-pzi { min-height: 52px; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jst > :is(ol.sj-pzl, p.sj-pzn) { margin-top: 6px; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jst > a.sj-jbtn { min-height: 48px; margin-top: 8px; padding-block: 8px; line-height: 1.35; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jst > .sj-jstn { margin-top: 6px; line-height: 1.4; }
+/* 지금 시장 한 줄 — main 바로 아래 둥근 띠(줄 간격만 줄임) */
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-mkt { align-items: flex-start; min-height: 48px; margin: 8px 0 0; padding: 6px 12px; border: 0; border-radius: 14px; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-mkt .sj-mktp { gap: 0 8px; line-height: 1.4; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-mkt .sj-mktp > * { line-height: 1.4; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-mkt .sj-mkti { margin-top: 8px; }
+/* 격언 열 가지 — 산수 그림(su-bg.svg)과 첫째 말은 그대로 · 키만 줄임 */
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-mind { margin-top: 8px; padding: 6px 6px 4px; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-mind > .sj-k { line-height: 1.3; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-mind .sj-gk { margin: 12px 2px 10px; padding: 8px 8px 8px; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-mind .sj-gkh { margin-bottom: 4px; line-height: 1.1; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-mind .sj-gkh .sj-brush { font-size: 1.75rem; line-height: 1.1; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-mind ol.sj-gkl { gap: 6px; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-mind details.sj-gkd > summary.sj-gks { padding: 6px 8px 6px 10px; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-mind .sj-gkm { line-height: 1.32; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-mind .sj-gkx { margin-top: 0; line-height: 1.4; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-mind .sj-f7b { min-height: 48px; margin: 6px 0 0; padding: 4px 12px; line-height: 1.3; }
+/* 오늘의 꾀 */
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jkk { padding-top: 10px; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jkk .sj-jkrow { gap: 10px; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jkk .sj-jktx > * { line-height: 1.3; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jkk .sj-jkst { width: 60px; height: 60px; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jkk > .sj-jks { margin-top: 4px; line-height: 1.4; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jkk > .sj-jkr { margin-top: 2px; line-height: 1.4; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jkk > a.sj-jbtn { min-height: 48px; margin-top: 8px; padding-block: 8px; line-height: 1.35; }
+/* 오늘은 여기까지 — 상자 없이 한 줄 글 */
+html.sj-on #su main.sj-page[data-page="sonja"] > p.sj-jend { margin: 8px 4px 0; padding: 0; border-radius: 0; background: transparent; line-height: 1.4; }
+/* 오늘 더 보기 · 자세히 — 닫힌 서랍 둘 */
+html.sj-on #su main.sj-page[data-page="sonja"] > details.sj-drawer { margin-top: 8px; padding: 0; border: 0; box-shadow: none; background: transparent; }
+html.sj-on #su main.sj-page[data-page="sonja"] > details.sj-drawer > summary { min-height: 48px; padding: 6px 14px; row-gap: 0; line-height: 1.35; }
+html.sj-on #su main.sj-page[data-page="sonja"] > details.sj-drawer > summary > span { line-height: 1.35; }
+/* 안전 한 줄 · 끝 줄 */
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jsafe { margin: 8px 4px 0; line-height: 1.4; }
+html.sj-on #su main.sj-page[data-page="sonja"] > footer.sj-end { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; margin-top: 8px; padding: 10px 14px; line-height: 1.4; }
+html.sj-on #su main.sj-page[data-page="sonja"] > footer.sj-end > p { flex: 1 0 100%; margin: 0; line-height: 1.4; }
+html.sj-on #su main.sj-page[data-page="sonja"] > footer.sj-end > :is(.sj-links, .sj-flinks) { flex: 0 1 auto; gap: 0 14px; margin: 0; }
+/* 다음 막대 — 첫 쪽만 위아래 여백을 줄임(아래 탭 줄은 그대로 가리지 않게) */
+html.sj-on #su main.sj-page[data-page="sonja"] ~ nav.sj-dock { padding-top: 8px; padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+html.sj-on #su main.sj-page[data-page="sonja"] ~ nav.sj-dock a.sj-next { min-height: 56px; padding-block: 4px; }
+/* 둘째 줄임(두 화면 안) — 같은 말이 두 번 보이는 곳 · 꾸밈만 숨김(글은 DOM 에 그대로) */
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jst { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jst > * { flex: 1 0 100%; min-width: 0; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jst > .sj-jk, html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jst > .sj-jstt { flex: 0 1 auto; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jst > [hidden] { display: none; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-mind > .sj-k { display: none; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-mind { padding-top: 4px; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jkk { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; align-items: start; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jkk > * { grid-column: 1 / -1; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jkk > .sj-jkrow { grid-column: 1; grid-row: 1; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jkk > a.sj-jbtn { grid-column: 2; grid-row: 1; align-self: center; margin-top: 0; padding-inline: 16px; white-space: nowrap; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jkk .sj-jkst, html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jkk > .sj-jks { display: none; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jkk > .sj-jkr { margin-top: 4px; }
+html.sj-on #su main.sj-page[data-page="sonja"] > footer.sj-end { padding-inline: 10px; column-gap: 10px; }
+html.sj-on #su main.sj-page[data-page="sonja"] > footer.sj-end > .sj-links { column-gap: 10px; }
+html.sj-on #su main.sj-page[data-page="sonja"] > footer.sj-end > .sj-safe-end { display: none; }
+html.sj-on #su main.sj-page[data-page="sonja"] ~ nav.sj-dock { padding-top: 4px; padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+/* 셋째 줄임 — 지수 한 줄 · 어제와 오늘 한 줄(주문 1118-1239 · 1119-1151)을 넣고도 두 화면 안 */
+html.sj-on #su main.sj-page[data-page="sonja"] > :is(.sj-jst, .sj-mkt, .sj-mind, details.sj-drawer, .sj-jsafe, footer.sj-end, p.sj-jend) { margin-top: 6px; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jh > .sj-cheer { min-height: 0; padding-block: 2px; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jst { padding: 10px 12px 12px; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jst input.sj-pzi { min-height: 48px; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-mkt .sj-mktix { flex: 1 0 100%; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jkk > .sj-jkyd { margin: 4px 0 0; line-height: 1.4; }
+/* 격언 — 산수 그림(su-bg.svg)을 족자 칸에 바로 깔고 큰 제목 줄은 읽기 칸으로만(첫째 말 · 「나머지 속담 9가지 더 보기」는 그대로 보임) */
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-mind .sj-gk { background: url(/su/su-bg.svg) center top / cover no-repeat, #EAF5F5; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-mind .sj-gkh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+/* 끝 줄 — 맨 위 「사기 전에 한 번 멈추는 곳이에요」와 같은 말 한 줄은 첫 쪽에서만 숨김(다른 쪽 끝 줄은 그대로) */
+html.sj-on #su main.sj-page[data-page="sonja"] > footer.sj-end > .sj-enough { display: none; }
+html.sj-on #su main.sj-page[data-page="sonja"] ~ nav.sj-dock { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+html.sj-on #su main.sj-page[data-page="sonja"] ~ nav.sj-dock a.sj-next { min-height: 48px; padding-block: 2px; }
+html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jh > .sj-cheer { min-height: 48px; padding-block: 4px; } /* 응원 칸 높이 48(검사 ㊵) */
+html.sj-on #su main.sj-page[data-page="sonja"] { padding-bottom: 0; }
+html.sj-on #su main.sj-page[data-page="sonja"] > footer.sj-end { padding-block: 8px; }
+html.sj-on #su main.sj-page[data-page="sonja"] ~ nav.sj-dock { padding-top: 2px; }
+
+/* ── 주문 1129-1955 꾀 탭 — 형세 · 서른여섯 꾀 ── */
+/* ── 꾀 탭(#/k) — 첫 쪽에서 옮겨 온 형세 칸(주문 1129-1955) ──
+   꾀 탭은 쪽 머리 아래 쪽(main.sj-sub)이라 「손무가 들려주는 한 줄」의 손무 그림 · 그림 뜻이 숨겨짐 → 첫 쪽에서 보이던 그대로 되살림 */
+html.sj-on #su main.sj-page[data-page="kkoes"] > section.sj-sun .sj-says { display: grid; }
+html.sj-on #su main.sj-page[data-page="kkoes"] > section.sj-sun .sj-says > .sj-pm { display: block; }
+html.sj-on #su main.sj-page[data-page="kkoes"] > section.sj-sun .sj-says > .sj-saysp { display: block; }
+html.sj-on #su main.sj-page[data-page="kkoes"] > section.sj-sun .sj-says > .sj-do { padding: 0; border-left: 0; background: transparent; border-radius: 0; }
+
+/* ── 주문 1129-1955 첫 쪽 글씨 크기 넷 · 글자색 넷 ── */
+/* ── 첫 쪽 글씨 크기 넷 · 글 색 넷 (주문 1129-1955 · 사장님 19:55 「첫 세 가지」 셋째 · 맨 끝에 붙음)
+   크기 넷: 큰 제목 28 · 작은 제목 22 · 본문 19 · 작은 글 17 (rem 이라 「글씨 크게」(html.su-lg · 뿌리 19px)에서 모두 함께 커짐)
+   색 넷: 검정 #1D1D1F · 회색 #636366(바탕과 대비 4.5 넘음) · 오름 빨강 #D32F2F(첫 쪽에는 안 씀) · 내림 파랑 #1565C0(내린 값에만)
+   어두운 모드: 이 판은 휴대폰이 어두워도 같은 밝은 한지 판(위 prefers-color-scheme 줄) — 색을 바꾸지 않아 그대로 맞음
+   머리 줄 · 아래 단추 줄 · 탭 줄은 모든 쪽이 같은 틀이라 모든 쪽에 걸고, 본문은 첫 쪽(data-page="sonja")에만 건다
+   #su#su = 이 판의 다른 고르개(아이디 하나)보다 늘 이기게 하는 겹 아이디 — 뒤에 붙는 다른 꾸밈을 지우지 않고 크기 · 색만 정함 */
+:root { --j4-big: 1.75rem; --j4-sub: 1.375rem; --j4-body: 1.1875rem; --j4-small: 1.0625rem;
+  --j4-ink: #1D1D1F; --j4-grey: #636366; --j4-up: #D32F2F; --j4-dn: #1565C0; --j4-pale: #FFFFFF; --j4-wash: #EFEFF4; }
+
+/* 1) 첫 쪽 본문 — 바탕은 본문 19 · 검정, 안쪽 글은 모두 물려받음(새로 생긴 칸도 넷 밖으로 못 나감) · 그림(svg) 속 글은 건드리지 않음 */
+#su#su main.sj-page[data-page="sonja"] { font-size: var(--j4-body); color: var(--j4-ink); }
+#su#su main.sj-page[data-page="sonja"] :where(*:not(svg, svg *)) { font-size: inherit; color: inherit; }
+
+/* 2) 큰 제목 28 — 쪽 이름 「오늘」 하나와 아주 큰 숫자 하나(오늘의 꾀 몇 번째) */
+#su#su main.sj-page[data-page="sonja"] :where(h1, .sj-jht, .sj-jkst > b) { font-size: var(--j4-big); }
+
+/* 3) 작은 제목 22 — 칸 이름(h2 · 상자 이름 h3) · 인사 큰 줄 · 덜 잃은 꾀 차례 숫자 · 회사 얼굴 글자 · 끝 맺음 줄 */
+#su#su main.sj-page[data-page="sonja"] :where(h2, h3, .sj-jstt, .sj-jkt, .sj-gkh, .sj-grh, .sj-cdh, .sj-tdh, .sj-j3n, .sj-cdlogo, .sj-cdgo, .sj-enough) { font-size: var(--j4-sub); }
+
+/* 4) 본문 19 — 문장 · 단추 · 고리 · 목록 줄 · 접은 칸 이름 · 넣는 칸(물려받음이 기본이라 여기에는 크기를 바꿔야 하는 것만) */
+#su#su main.sj-page[data-page="sonja"] :where(.sj-cheerp, .sj-jid, .sj-jsts, .sj-jbtn, .sj-pzi, .sj-pzl, .sj-pzo, .sj-mktt, .sj-gkm, .sj-gkq > p, .sj-f7b, .sj-jend, .sj-drawer > summary .sj-s1, .sj-j3t, .sj-jlink, .sj-cdname, .sj-tdt, .sj-jwq, .sj-jnl > li, .sj-mbox li) { font-size: var(--j4-body); }
+
+/* 5) 작은 글 17 — 머리 글(날짜 · 칸 머리) · 걸음 표 · 알림 · 풀이 · 기록 줄 · 출처 · 끝 줄 */
+#su#su main.sj-page[data-page="sonja"] :where(small, cite, .sj-jhk, .sj-jk, .sj-k, .sj-step, .sj-stepd, .sj-jkm, .sj-jks, .sj-jkr, .sj-jkst > small, .sj-pzn, .sj-jstn, .sj-pzc, .sj-pzg, .sj-mkts, .sj-mktd, .sj-gkn, .sj-gkx, .sj-drawer > summary .sj-s2, .sj-j3l, .sj-j3v, .sj-j3key, .sj-grs, .sj-cdwon, .sj-cdchg, .sj-cdsub, .sj-cdwhy, .sj-tdm, .sj-tdn, .sj-jwp, .sj-note, .sj-safe, .sj-end p:not(.sj-enough), .sj-fl, .sj-need) { font-size: var(--j4-small); }
+
+/* 6) 회색 — 버금 글(머리 글 · 풀이 · 알림 · 출처 · 끝 줄 · 화살표) — 바탕 #F3F8F6 에서 5.6 : 1 */
+#su#su main.sj-page[data-page="sonja"] :where(cite, .sj-jhk, .sj-jk, .sj-k, .sj-step, .sj-jkm, .sj-jks, .sj-pzn, .sj-jstn, .sj-pzc, .sj-pza > i, .sj-mktd, .sj-gkx, .sj-drawer > summary .sj-s2, .sj-j3l, .sj-j3v > span, .sj-j3key, .sj-j3a > i, .sj-jlink > i, .sj-grs, .sj-cdsub, .sj-cdwhy, .sj-cdchg[data-m="eq"], .sj-tdm, .sj-tdn, .sj-jwp, .sj-note, .sj-safe, .sj-end p:not(.sj-enough), .sj-need) { color: var(--j4-grey); }
+#su#su main.sj-page[data-page="sonja"] .sj-pzi::placeholder { color: var(--j4-grey); opacity: 1; }
+
+/* 7) 값 색 — 내린 값만 파랑 · 오른 값은 첫 쪽에서 빨강 없이 검정(본질 8 「손실 먼저」 · 검사 ⑪ 빨강 글 0) */
+#su#su main.sj-page[data-page="sonja"] :where(.sj-jv, .sj-dv, .sj-cdchg)[data-m="up"] { color: var(--j4-ink); }
+#su#su main.sj-page[data-page="sonja"] :where(.sj-jv, .sj-dv, .sj-cdchg)[data-m="dn"] { color: var(--j4-dn); }
+
+/* 8) 흰 글 없애기 — 짙은 동그라미 · 단추는 밝은 바탕 + 검정 테 + 검정 글(흰 글은 다섯째 색이 되므로) */
+#su#su main.sj-page[data-page="sonja"] .sj-jkst { background: var(--j4-pale); border: 2.5px solid var(--j4-ink); color: var(--j4-ink); box-shadow: none; }
+#su#su main.sj-page[data-page="sonja"] .sj-cdlogo { background: var(--j4-wash); border: 2px solid var(--j4-ink); color: var(--j4-ink); }
+#su#su main.sj-page[data-page="sonja"] .sj-coday a.sj-cdgo, #su#su main.sj-page[data-page="sonja"] .sj-coday a.sj-cdgo:visited { color: var(--j4-ink); }
+#su#su main.sj-page[data-page="sonja"] .sj-tdm { background: var(--j4-pale); }
+#su#su main.sj-page[data-page="sonja"] .sj-tdb:not([aria-pressed="true"]) .sj-tdm { opacity: .45; } /* 안 한 일 표시는 옅게(원래 옅은 회색 모양 그대로 · 색은 회색 하나) */
+#su#su main.sj-page[data-page="sonja"] .sj-tdb[aria-pressed="true"] .sj-tdm { border-color: var(--j4-ink); background: var(--j4-wash); color: var(--j4-ink); opacity: 1; }
+#su#su main.sj-page[data-page="sonja"] ul.sj-jnl > li::before { background: var(--j4-grey); } /* 「하지 않는 일」 앞 짧은 줄도 금빛 대신 회색 */
+
+/* 9) 머리 줄(모든 쪽) — 이름 22 · 작은 단추 17 · 검정 글 · 눌린 단추도 흰 글 대신 밝은 바탕 + 검정 글 · 금빛 선물은 금빛 바탕 그대로 글만 검정 */
+#su#su header.sj-top .sj-brand { font-size: var(--j4-sub); color: var(--j4-ink); }
+#su#su header.sj-top :where(.sj-btn, .sj-langb, a.sj-gift) { font-size: var(--j4-small); color: var(--j4-ink); }
+#su#su header.sj-top :where(.sj-btn, .sj-langb, a.sj-gift) :where(*) { font-size: inherit; color: inherit; }
+#su#su header.sj-top .sj-langb:not([aria-pressed="true"]) { color: var(--j4-grey); }
+#su#su header.sj-top .sj-btn[aria-pressed="true"] { background: var(--j4-wash); border-color: var(--j4-ink); color: var(--j4-ink); box-shadow: inset 0 0 0 2px var(--j4-ink); }
+#su#su header.sj-top .sj-langb[aria-pressed="true"] { color: var(--j4-ink); }
+
+/* 10) 아래 「다음」 단추(모든 쪽) — 짙은 바탕 흰 글 → 흰 바탕 + 검정 테 + 검정 글 · 걸음 수 17 회색 · 글 19 · 화살표 22 */
+#su#su nav.sj-dock .sj-next { background: var(--j4-pale); border: 2px solid var(--j4-ink); color: var(--j4-ink); }
+#su#su nav.sj-dock .sj-next .sj-nk { font-size: var(--j4-small); color: var(--j4-grey); }
+#su#su nav.sj-dock .sj-next b { font-size: var(--j4-body); color: var(--j4-ink); }
+#su#su nav.sj-dock .sj-next i { font-size: var(--j4-sub); color: var(--j4-ink); }
+
+/* 11) 탭 줄(모든 쪽) — 글 17(「글씨 크게」면 함께 커짐 · 줄바꿈은 이 판의 원래 규칙) · 지금 쪽 검정 · 나머지 회색 */
+#su#su nav.sj-tabs .sj-tab { font-size: var(--j4-small); }
+#su#su nav.sj-tabs .sj-tab { color: var(--j4-grey); }
+#su#su nav.sj-tabs .sj-tab.sj-cur { color: var(--j4-ink); }
+#su#su nav.sj-tabs .sj-tab :where(span, b, i, small) { font-size: inherit; color: inherit; }

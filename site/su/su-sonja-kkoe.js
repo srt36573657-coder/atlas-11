@@ -17,6 +17,7 @@ import {D36, DST, load21, n36of, okSun, sp36, rec36, chip, spark, head, endSeal,
 import {base36} from '/su/su-sonja-36.js'; // 꾀 칸 자료를 못 받은 날의 바탕 글(su21_s36.py 그대로)
 import {kkoePic, ridgePic, heroPic, brushBar, sonmuPic} from '/su/su-sonja-ink.js'; // 먹그림(주문 1116-0118 — 손무의 이야기: 제3장 꾀를 펼치다 · 제4장 성을 살피다 · 장부 · 병서)
 import {kkoeTile, fold7, FOLD7, trPath} from '/su/su-sonja.js'; // 긴 줄 접기 한 틀(주문 1127-1714 · 첫 쪽 격언도 같은 틀 — 주문 1127-2148)
+import {sunSec, trickSec, ok36} from '/su/su-sonja.js'; // 형세 · 서른여섯 꾀 칸을 첫 쪽에서 꾀 탭으로 옮김(주문 1129-1955 · 사장님 19:55 「어 고쳐」 — 지우지 않고 꾀 탭에서 똑같이)
 import {stance3, STANCES} from '/su/su-stance.js'; // 세 태세(주문 1120-0728 · 꾀 쪽 맨 위 표지 — 주문 1120-0950)
 import {picksOf, monthLow, dayCounts} from '/su/su-picks.js';
 import {findBox} from '/su/su-find.js'; // 회사 찾기(주문 1120-1447 — 회사 탭 맨 위)
@@ -273,11 +274,18 @@ export async function vKkoeAll(X) {
         head(SETW[i], ORD4[i] + ' 묶음', h('h2', {class: 'sj-h2'}, h('span', {class: 'sj-brush', text: g.set[ks[0]]})), i % 2 === 1),
         h('ol', {class: 'sj-kl'}, ...ks.map(k => kkoeRow(g, k, RB[k]))),
         endSeal(SETW[i]))); })();
+  // 첫 쪽에서 옮겨 온 두 칸(주문 1129-1955) — 형세(자료가 없으면 제 바탕 글) → 꾀 칸(진짜 꾀 칸 자료가 첫 쪽과 같은 검사 ok36 을 통과할 때만 · 바탕 글 base36 으로는 그리지 않음)
+  const s36 = n36of(T) != null ? await Promise.resolve(X.get(D36)).catch(() => null) : null, G36 = s36 && !s36.fallback && ok36(s36, T) ? s36 : null; // X.get 은 같은 주소를 한 번만 부름(g36Of 와 같은 약속)
+  const t36 = T && G36 ? trickSec(G36, T) : null;
+  // 꾀 칸의 「서른여섯 꾀 모두 보기」(#/k)는 이 쪽 자신 — 눌러도 주소가 같아 아무 일이 없던 것을, 위 차례(서른여섯 줄) 맨 위로 올려 보여 줌(칸 모양 · 주소는 첫 쪽과 같음)
+  t36?.querySelector(':scope > a.sj-all')?.addEventListener('click', e => { const top = e.currentTarget.closest('main')?.querySelector(':scope > section.sj-krank, :scope > section.sj-kset'); if (!top) return; e.preventDefault(); top.scrollIntoView({block: 'start'}); });
+  const homeTwo = T ? [sunSec(T), t36] : [];
   const kids = [
     pageHead({kick: rated ? '삼십육계 · 요즘 많이 오른 차례' : '삼십육계 · 여섯 묶음', h1: '병법 서른여섯 가지', seal: '꾀', quote,
       say: '삼십육계는 옛날부터 전해 오는 꾀 서른여섯 가지예요. ' + (rated ? '요즘 많이 오른 차례로 1등부터 36등까지 놓았어요.' : '여섯 묶음에 꾀가 여섯 가지씩 있어요.' + (sun ? ' 지금 같은 ' + sun.name + '에서 덜 잃은 차례도 함께 적었어요.' : '')),
       more: [fig, tap]}),
     ...body,
+    ...homeTwo, // 차례(또는 여섯 묶음) 바로 뒤 · 「여러 꾀가 고른 회사 보기」 앞(주문 1129-1955)
     h('section', {class: 'sj-sec sj-pkin'}, goLink('#/o', '여러 꾀가 고른 회사 보기')), // 주문 1120-0950
     h('p', {class: 'sj-safe sj-sec', text: '꾀 이름과 뜻은 옛 책에 나온 그대로예요. 차례는 지난 기록으로 정했어요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.'}),
     endSec(day(T?.asOf?.board), gotOf(S))];

@@ -22,8 +22,81 @@ export function normNum(s) {
     .replace(/(\d{1,2})시 (\d{1,2})분/g, (m, h, mi) => h + ':' + mi.padStart(2, '0')).replace(/(\d{1,2})시(?![가-힣\d])/g, '$1:00'); // 받은 때 「11월 28일 0시」(한국 시각 · essence.js kstText)
 }
 const W = '₩[\\d,]+', P = '[+-]?[\\d.,]+%', N = '\\d[\\d,]*';
-/** 문장 틀 — 숫자를 바꾼 뒤의 글에 맞춤(처음부터 끝까지 맞을 때만) */
+// 첫 쪽(주문 1129-1955) — 날 · 때 · 시장 모습 이름
+const WDAYL = {월: 'Monday', 화: 'Tuesday', 수: 'Wednesday', 목: 'Thursday', 금: 'Friday', 토: 'Saturday', 일: 'Sunday'};
+const LANDW = {내리는: 'a falling market', 흔들리는: 'a shaky market', 오르는: 'a rising market', 쏠린: 'a lopsided market', 잔잔한: 'a calm market', 그: 'that market'};
+const LANDS = new Proxy({}, {get: (o, l) => LANDW[String(l).split(' ')[0]] ?? String(l)}); // 「내리는 시장」 · 「내리는 장」 · 「내리는 땅」 모두
+const LANDC = l => { const v = LANDS[l].replace(/^an? /, ''); return v.charAt(0).toUpperCase() + v.slice(1); };
+const LAND = '((?:내리는|흔들리는|오르는|쏠린|잔잔한|그) (?:시장|장|땅))', MD = '([A-Z][a-z]{2} \\d{1,2}(?:, \\d{4})?)', HM = '(오전|오후) (\\d{1,2})(?:시|:(\\d{2}))';
+const tmEn = (ap, h, mm) => h + (mm ? ':' + mm : '') + (ap === '오전' ? ' a.m.' : ' p.m.');
+const plural = (n, one, many) => n + ' ' + (n === '1' ? one : many);
+/** 문장 틀 — 숫자를 바꾼 뒤의 글에 맞춤(처음부터 끝까지 맞을 때만) · 틀이 null 을 돌려주면 다음 틀로 */
 const RULES = [
+  [new RegExp(`^${MD} ([월화수목금토일])요일$`), (m, d, w) => `${WDAYL[w]}, ${d}`], // 「11월 29일 일요일」
+  [new RegExp(`^${MD} 값$`), (m, d) => `${d} prices`], // 걸음 「11월 6일 값」
+  [new RegExp(`^시장은 ${MD} ([월화수목금토일])요일 ${HM}에 다시 열려요$`), (m, d, w, ap, h, mm) => `The market opens again on ${WDAYL[w]}, ${d} at ${tmEn(ap, h, mm)}`],
+  [new RegExp(`^오늘 ${HM}에 열려요$`), (m, ap, h, mm) => `It opens today at ${tmEn(ap, h, mm)}`],
+  [new RegExp(`^${HM}에 닫혀요$`), (m, ap, h, mm) => `It closes at ${tmEn(ap, h, mm)}`],
+  [new RegExp(`^화면의 값은 오늘 ${HM} 값이에요$`), (m, ap, h, mm) => `Prices on screen are from today, ${tmEn(ap, h, mm)}`],
+  [new RegExp(`^화면의 값은 ${MD} 값이에요$`), (m, d) => `Prices on screen are from ${d}`],
+  [/^「([^「」]+)」$/, (m, q) => (EX[q] != null ? '“' + EX[q] + '”' : NAMES_KO[q] != null ? '“' + NAMES_KO[q] + '”' : null)], // 손자 말씀 「…」
+  [/^손자병법 (\d+)편 말을 쉽게 풀었어요$/, (m, n) => `Sun Tzu, chapter ${n}, in plain words`],
+  [/^나머지 속담 (\d+)가지 더 보기$/, (m, n) => `Show ${n} more sayings`],
+  [/^오늘의 꾀 · (\d+)번째 꾀$/, (m, n) => `Today's ploy · No. ${n}`],
+  [/^다섯 화면 가운데 (\d+)번째$/, (m, n) => `Screen ${n} of 5`],
+  [/^오늘 시장은 아직 세는 중이에요\. 그래서 (.+?)에 고른 꾀를 먼저 보여 드려요\.$/, (m, d) => `Today's market is still being counted. So first we show the ploy picked on ${d}.`],
+  [new RegExp(`^예전에 지금처럼 ${LAND}이었을 때, 아무 회사나 고른 것보다 덜 잃은 꾀예요\\.$`), (m, l) => `Back when it was ${LANDS[l]}, like now, this ploy lost less than picking any company at random.`],
+  [new RegExp(`^예전에 지금처럼 ${LAND}이었을 때, 돈을 가장 덜 잃은 꾀예요\\.$`), (m, l) => `Back when it was ${LANDS[l]}, like now, this ploy lost the least money.`],
+  [new RegExp(`^예전에 지금처럼 ${LAND}이었던 날들에 잃은 때가 적은 꾀부터예요\\.$`), (m, l) => `On past days of ${LANDS[l]}, like now, the ploys that lost least often come first.`],
+  [new RegExp(`^지금은 ${LAND}이에요\\.$`), (m, l) => `Now it is ${LANDS[l]}.`],
+  [new RegExp(`^${LAND}$`), (m, l) => LANDC(l)], // 땅 이름 하나만
+  [new RegExp(`^예전에도 ${LAND}인 날이 있었어요\\. 그때 아무 회사나 고른 것보다 덜 잃은 꾀예요\\.$`), (m, l) => `There were days of ${LANDS[l]} before, too. Back then, this ploy lost less than picking any company at random.`], // 쉬운 말 고침 안(E-issues)
+  [new RegExp(`^어제는 ${LAND}이었어요\\. (오늘|지금)은 ${LAND}이에요\\.$`), (m, a, w, b) => `Yesterday it was ${LANDS[a]}. ${w === '오늘' ? 'Today' : 'Now'} it is ${LANDS[b]}.`], // 첫 쪽 오늘의 꾀 밑 어제와 오늘(sj-jkyd)
+  [new RegExp(`^어제와 같은 ${LAND}이에요\\.$`), (m, l) => `It is ${LANDS[l]}, same as yesterday.`],
+  [/^코스피 ([+-]?[\d,.]+) · 코스닥 ([+-]?[\d,.]+)$/, (m, a, b) => `KOSPI ${a} · KOSDAQ ${b}`], // 지금 시장 한 줄 지수(sj-mktix)
+  [/^(.+?)부터 (.+?)까지 가짜 돈 ₩100을 넣어 봤어요\. 가장 낮을 때는$/, (m, a, b) => `From ${a} to ${b}, we put in ₩100 of paper money. Its lowest was`],
+  [/^(.+?)부터 (.+?)까지 가짜 돈 ₩100으로 셌어요\. ₩100이 가장 덜 내려간 꾀부터 놓았어요\. 잃지 않는 것이 먼저예요\.$/, (m, a, b) => `Counted with ₩100 of paper money from ${a} to ${b}. Ploys whose ₩100 fell the least come first. Not losing comes first.`],
+  [/^잃은 날 (\d+)번 중 (\d+)번$/, (m, a, b) => `Lost on ${b} of ${a} days`],
+  [/^잃은 날 (\d+)번 중 (\d+)번 — 열 칸에 (\d+)칸$/, (m, a, b, k) => `Lost on ${b} of ${a} days — ${k} of ten boxes`],
+  [/^처음 ₩100에서 가장 낮을 때 (₩[\d.,]+) · 지금 (₩[\d.,]+)$/, (m, a, b) => `Started at ₩100 · lowest ${a} · now ${b}`],
+  [/^「(.+?)」 꾀가 고른 회사 가운데 첫째예요\. 사고팔기를 권하지 않아요\.$/, (m, k) => `The first of the companies the “${nameEn(k)}” ploy picked. We never tell you to buy or sell.`],
+  [new RegExp(`^앞날을 맞히지 않아요\\. 코스피와 코스닥 회사 (${N})곳의 지난 기록만 보여 줘요\\.$`), (m, n) => `We never predict the future. We only show past records of ${n} KOSPI and KOSDAQ companies.`],
+  [/^이 휴대폰에서 사기 전에 멈춘 날 (\d+)번이에요\. 이어진 날은 세지 않아요\.$/, (m, n) => `On this phone, you paused before buying on ${plural(n, 'day', 'days')}. Days in a row are not counted.`],
+  [/^「(.+)」 — 찾는 회사가 없어요\. 이름을 조금 다르게 써 보세요\.$/, (m, q) => `“${q}” — no company found. Try writing the name a little differently.`],
+  [/^(.+?) — 사기 전에 멈추고 물어보기$/, (m, co) => `${EX[co] ?? co} — pause and ask before buying`],
+  [/^(.+?) 자세히 보기$/, (m, co) => `See details: ${EX[co] ?? nameEn(co)}`],
+  // 꾀 탭(#/k · 주문 1129-1955) — 차례 · 기록 한 줄 · 그림 이름
+  [/^(\d+)등$/, (m, n) => `#${n}`],
+  [/^(\d+)번째 꾀$/, (m, n) => `Ploy No. ${n}`],
+  [/^처음 넣은 ₩100이 지금 (₩[\d.,]+)이에요\.$/, (m, w) => `The first ₩100 is now ${w}.`],
+  [/^처음 넣은 ₩100이 지금 (₩[\d.,]+)$/, (m, w) => `first ₩100 now ${w}`], // 차례 줄 이름표(aria-label) 끝 조각
+  [/^그 가운데 점수가 높은 (\d+)곳을 골랐어요\.$/, (m, n) => `Of those, the ${n} with the highest scores were picked.`],
+  [/^통과한 (\d+)곳을 모두 골랐어요\.$/, (m, n) => `All ${n} that passed were picked.`],
+  [new RegExp(`^큰 회사 (${N})곳을 세 번 걸렀어요\\.$`), (m, n) => `${n} big companies were filtered three times.`],
+  [/^꾀가 고른 회사들을 하는 일끼리 묶었어요\. 회사가 많이 나온 분야부터 (\d+)개를 놓았어요\.$/, (m, n) => `Companies the ploys picked are grouped by business. The ${n} sectors with the most companies come first.`],
+  [/^나온 회사 (\d+)곳 · 꾀가 고른 횟수 (\d+)번$/, (m, a, b) => `${plural(a, 'company', 'companies')} · picked ${plural(b, 'time', 'times')} by ploys`],
+  [/^오른 회사 (\d+)곳 · 내린 회사 (\d+)곳$/, (m, a, b) => `${a} up · ${b} down`],
+  [/^이 분야 회사 (\d+)곳 보기$/, (m, n) => `See ${plural(n, 'company', 'companies')} in this sector`],
+  [/^돈 셈에서 ₩100이 (₩[\d.,]+)이 됐어요$/, (m, w) => `In the settlement, ₩100 became ${w}`],
+  [/^한 달 동안 이 분야 회사들은 보통 ₩100이 (₩[\d.,]+)이 됐어요\.$/, (m, w) => `Over a month, ₩100 in this sector's companies typically became ${w}.`],
+  [/^한 달 전 (₩[\d.,]+)$/, (m, w) => `a month ago ${w}`],
+  [/^(.+?) 마지막 값으로 골랐어요\. 한 회사가 여러 꾀에 함께 들 수 있어요\.$/, (m, d) => `Picked with the ${d} closing prices. One company can be in several ploys.`],
+  [/^(.+?) 마지막 값까지 센 지난 기록이에요\. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요\.$/, (m, d) => `Past records counted up to the ${d} close. It does not predict the future or recommend buying or selling.`],
+  [/^(.+?) 값으로 봤어요\. 오늘 시장 모습은 아직 세지 못했어요\. 그래서 꾀를 원래 차례대로 놓았어요\.$/, (m, d) => `Based on ${d} prices. Today's market has not been counted yet, so the ploys are in their original order.`],
+  // 형세 · 지금 시장 · 어제와 오늘(꾀 탭 · 주문 1129-1955)
+  [new RegExp(`^한국 시간 ${MD} ${HM}$`), (m, d, ap, h, mm) => `${d}, ${tmEn(ap, h, mm)} (Korea time)`],
+  [new RegExp(`^${MD} ${HM} 값$`), (m, d, ap, h, mm) => `${d}, ${tmEn(ap, h, mm)} prices`],
+  [new RegExp(`^${MD} 마지막 값이에요\\.$`), (m, d) => `${d} closing price.`],
+  [/^그래서 (오늘|지금)도 「(.+?)」 꾀로 살펴봐요\.$/, (m, w, k) => `So ${w === '오늘' ? 'today' : 'now'} we again look with the “${nameEn(k)}” ploy.`],
+  [/^어제는 「(.+?)」 꾀로 살펴봤어요\. (오늘|지금)은 「(.+?)」 꾀로 살펴봐요\.$/, (m, a, w, b) => `Yesterday we looked with the “${nameEn(a)}” ploy. ${w === '오늘' ? 'Today' : 'Now'} we look with the “${nameEn(b)}” ploy.`],
+  [/^(.+?) 아래 꾀는 예전에 이런 시장에서 돈을 덜 잃은 것부터 놓았어요\.$/, (m, a) => (EX[a] != null ? `${EX[a]} The ploys below are ordered by how little money they lost in markets like this before.` : null)],
+  [new RegExp(`^큰 회사 (${N})곳 가운데 (${N})곳이 한 달 전보다 올랐어요\\.$`), (m, a, b) => `Of ${a} big companies, ${b} rose from a month ago.`],
+  [/^회사들을 한 달 동안 오른 만큼 줄 세웠어요\. 한가운데 회사는 ₩100이 (₩[\d.,]+)이 됐어요\.$/, (m, w) => `Companies were lined up by how much they rose over a month. For the one in the middle, ₩100 became ${w}.`],
+  [new RegExp(`^시장이 열린 지난 (${N})일 가운데 (${N})일이 ${LAND}이었어요\\. 그림 오른쪽 끝 돌이 오늘이에요\\.$`), (m, a, b, l) => `Of the last ${a} market days, ${b} were days of ${LANDS[l]}. The stone at the right end of the picture is today.`],
+  [/^「([^「」]+)」 손자병법 (\d+)편 말을 쉽게 풀었어요$/, (m, q, n) => (EX[q] != null ? `“${EX[q]}” Sun Tzu, chapter ${n}, in plain words` : null)],
+  [/^(.+?) 그림$/, (m, k) => (NAMES_KO[k] != null ? `Picture of ${NAMES_KO[k]}` : null)],
+  [/^(.+?)부터 날마다 셌어요\. 꾀마다 고른 회사를 샀다고 쳤어요\.(?: (.+?)부터는 오후 1시에 회사를 골라요\. 꾀 (\S+) 이상이 함께 고른 회사만 사요\.)? 값은 그날 마지막 값이에요\. 처음 넣은 ₩100이 가장 많이 늘어난 꾀가 1등이에요\. 날마다 다시 줄을 세워요\. 진짜 돈이 아니라 가짜 돈이에요\.$/,
+    (m, a, b, k) => `Counted every day since ${a}. As if each ploy bought the companies it picked.` + (b ? ` From ${b}, companies are picked at 1 p.m. Only companies picked by ${({둘: 'two', 셋: 'three', 넷: 'four', 다섯: 'five', 여섯: 'six', 일곱: 'seven'})[k] ?? k} or more ploys are bought.` : '') + ` The price is that day's closing price. The ploy whose first ₩100 grew the most is #1. The ranking is redone every day. This is paper money, not real money.`],
   [new RegExp(`^산 날 (.+?) · 산 값 (${W})$`), (m, d, w) => `Bought ${d} · at ${w}`],
   [new RegExp(`^판 날 (.+?) · 판 값 (${W})$`), (m, d, w) => `Sold ${d} · at ${w}`],
   [new RegExp(`^(.+?) 종가 (${W})$`), (m, d, w) => `${d} close ${w}`],
@@ -210,6 +283,7 @@ const PH = [['사고판 회사', 'traded stocks'], ['들고 있는 것', 'held']
   ['수익률', 'return'], ['산 비중', 'share of cost'], ['산 날', 'bought'], ['판 날', 'sold'], ['산 값', 'buy price'], ['판 값', 'sell price'], ['종가', 'close'], ['장날', 'trading days'], ['꺾은선', 'line chart'], ['가짜 돈', 'paper money'],
   ['늘었어요', 'up'], ['줄었어요', 'down'], ['올랐어요', 'up'], ['내렸어요', 'down'], ['그대로', 'unchanged'], ['모두', 'all'], ['지금', 'now'], ['오늘', 'today'], ['꾀', 'stratagem'], ['회사', 'companies'], ['업종', 'sector'], ['분야', 'sector'], ['마지막 값', 'close'], ['늘고 준 돈', 'gain or loss'], ['기록', 'records'],
   ['가짜 돈 주머니', 'paper portfolio'], ['지금 값 몫', 'share of value'], ['산 몫', 'share of cost'], ['쓴 돈', 'cost'], ['마지막 값', 'close'], ['들고 있는 회사', 'held stocks'], ['주식 시장', 'stock market'], ['분야', 'sector'], // 쉬운 말(주문 1129-1340)
+  ['코스피', 'KOSPI'], ['코스닥', 'KOSDAQ'], // 지수 이름(주문 1129-1955 · 지금 시장 한 줄)
   ['부터', ' from'], ['까지', ' to'], ['번', '×'], ['곳', ' cos'], ['가지', ''], ['일째', 'th day'], ['일', ' days']].sort((a, b) => b[0].length - a[0].length);
 
 export function enText(raw) {
@@ -222,7 +296,7 @@ export function enText(raw) {
   const n = normNum(t);
   if (!HAN.test(n)) return n;
   if (EX[n] != null) return EX[n];
-  for (const [re, fn] of RULES) { const m = re.exec(n); if (m) return fn(...m); }
+  for (const [re, fn] of RULES) { const m = re.exec(n); if (m) { const r = fn(...m); if (r != null) return r; } }
   { const st = /^(\d+)단 (.+)$/.exec(t); if (st) return 'Step ' + st[1] + ' · ' + enText(st[2]); } // 7단 길 「3단 꾀」
   if (/\s·\s/.test(t)) { const parts = t.split(/\s·\s/); if (parts.length > 1) return parts.map(x => enText(x)).join(' · '); } // 「기록 · 7단 사고판 기록」 — 조각마다
   let out = n;
