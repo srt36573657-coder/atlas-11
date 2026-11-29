@@ -44,8 +44,8 @@ const RULES = [
   [new RegExp(`^가장 많이 고른 업종은 (.+?)(?:이에요|예요) · (${N})번 가운데 (${N})번$`), (m, s, a, b) => `Most picked sector: ${secEn(s)} · ${b} of ${a}`],
   [new RegExp(`^두 번째는 (.+?)(?:이에요|예요) · (${N})번$`), (m, s, a) => `Second: ${secEn(s)} · ${a}`],
   [/^업종을 모르는 회사만 샀어요$/, () => 'Only companies with an unknown sector'],
-  [new RegExp(`^(.+?) 종가 꺾은선 — (.+?) (${W})부터 (.+?) (${W})까지 · 점선은 산 값 (${W})$`), (m, co, d0, w0, d1, w1, b) => `${co} closing prices — ${d0} ${w0} to ${d1} ${w1} · dashed line = buy price ${b}`],
-  [new RegExp(`^(.+?) 날마다 수익률 — (.+?)부터 (.+?)까지(?: · 끝 (${P}))?(?: · 산 적 없음)?$`), (m, k, a, b, p) => `${nameEn(k)} daily return — ${a} to ${b}${p ? ' · last ' + p : ''}`],
+  [new RegExp(`^(.+?) 값 꺾은선 — (.+?) (${W})부터 (.+?) (${W})까지 · 점선은 산 값 (${W})$`), (m, co, d0, w0, d1, w1, b) => `${co} closing prices — ${d0} ${w0} to ${d1} ${w1} · dashed line = buy price ${b}`],
+  [new RegExp(`^(.+?) 날마다 번 몫 — (.+?)부터 (.+?)까지(?: · 끝 (${P}))?(?: · 산 적 없음)?$`), (m, k, a, b, p) => `${nameEn(k)} daily return — ${a} to ${b}${p ? ' · last ' + p : ''}`],
   [new RegExp(`^들인 돈 (${W}) · 그날 값 (${W})$`), (m, a, b) => `Invested ${a} · value that day ${b}`],
   [new RegExp(`^산 것 (${N})번 · 판 것 (${N})번 · 들고 있는 것 (${N})번\\((${N})곳\\)$`), (m, a, b, c, d) => `Bought ${a} · sold ${b} · held ${c} (${d} companies)`],
   [new RegExp(`^들고 있는 날 (${N})일 · 정한 날\\((${N})일째\\)까지 (${N})일$`), (m, a, n, b) => `Held ${a} days · ${b} days to the set day (day ${n})`],
@@ -201,7 +201,7 @@ const RULES = [
   [/^₩100이 (₩[\d,]+(?:\.\d+)?)$/, (m, w) => `₩100 → ${w}`], // 장부 줄 「100원이 93.6원」
   [new RegExp(`^(.+?) — (${N})날$`), (m, a, n) => `${EX[a] ?? a} — ${n} days`],
   [new RegExp(`^(${N})줄$`), (m, n) => `${n} rows`],
-  [new RegExp(`^(보기|기간|결과|차례) — (${N})가지$`), (m, a, n) => `${EX[a] ?? a} — ${n} options`],
+  [new RegExp(`^(보기|기간|동안|결과|차례) — (${N})가지$`), (m, a, n) => `${EX[a] ?? a} — ${n} options`],
   [new RegExp(`^거르개를 처음대로 — (.+)$`), (m, x) => `Reset filters — ${x.split(' · ').map(y => enText(y)).join(' · ')}`],
   [new RegExp(`^나눔 — (.+)$`), (m, rest) => 'Breakdown — ' + rest.split(' · ').map(x => { const q = /^(.+?) (\S+%)$/.exec(x); return q ? nameEn(q[1]) + ' ' + q[2] : nameEn(x); }).join(' · ')],
 ];

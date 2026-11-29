@@ -729,7 +729,7 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
   const ORD36 = okSunD && !sunBad.length ? SUN.rank.map(r => r.k) : K36, RK36 = okSunD && !sunBad.length ? Object.fromEntries(SUN.rank.map((r, i) => [r.k, {...r, i: i + 1}])) : {};
   const KNs = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'], w100 = r => (100 * (1 + r)).toFixed(1).replace(/\.0$/, '') + '원';
   const lose10W = r => (!r.lose ? '한 번도 잃지 않았어요.' : Math.round(r.lose / r.n * 10) ? '열 번 가운데 ' + KNs[Math.round(r.lose / r.n * 10)] + ' 번 잃었어요.' : '잃은 때가 열 번에 한 번도 안 돼요.');
-  const recW = r => (!r ? '' : !r.n ? '사고판 양 자료가 없어서, 지난 기록을 세지 못했어요.' : lose10W(r) + ' ' + r.n + '번 가운데 ' + r.lose + '번이에요.');
+  const recW = r => (!r ? '' : !r.n ? '사고판 양이 적혀 있지 않아서 지난 기록을 세지 못했어요.' : lose10W(r) + ' ' + r.n + '번 가운데 ' + r.lose + '번이에요.');
   // 며칠째(주문 1114-0151 「지금 이렇게 301 게 이게 며칠째 이렇게 됐는지도 좀 기록 하게 해 봐」) — 꾀마다 회사 · 조용한 힘 일곱에 days(1 넘는 정수) · found(기록 첫날 ~ 판 날) · since
   const DAYz = /^\d{4}-\d{2}-\d{2}$/, runOk = (c, from) => c.days == null || (Number.isInteger(c.days) && c.days >= 1 && DAYz.test(c.found ?? '') && c.found <= (T36?.asOf?.board ?? '') && (!from || c.found >= from) && typeof c.since === 'boolean');
   const allC = okG ? K36.flatMap(k => G36.lists[k]) : [], QL36 = (T36?.lists?.quiet ?? []).slice(0, 7);
@@ -990,15 +990,15 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
     const rs = ST25.buys.filter(b => ST25.kinds[b[1]] === k && Number.isFinite(b[3]) && b[3] > 0).map(([d, , code, buy]) => { const [now, nd] = ST25.now?.[code] ?? [buy, d]; return {cost: buy * q, val: now * q, one: !(nd > d)}; });
     const cost = rs.reduce((a, r) => a + r.cost, 0), val = rs.reduce((a, r) => a + r.val, 0), one = rs.length > 0 && rs.every(r => r.one);
     return {dd: [wonM(cost), rs.length ? wonM(val) : '아직 산 적이 없어요'], res: !rs.length ? '아직 산 적이 없어요' : one ? '아직 하루밖에 안 지났어요' : movedM(val - cost)}; };
-  const none25 = w => (/거래량|사고판/.test(w ?? '') ? '그날 사고판 양 자료가 없어서 고르지 못했어요.' : /꾀 뜻/.test(w ?? '') ? '오늘은 이 꾀에 맞는 회사가 없어요. 억지로 다른 회사를 채우지 않았어요.' : '지난 값 자료가 모자라서 고르지 못했어요.');
+  const none25 = w => (/거래량|사고판/.test(w ?? '') ? '그날 사고판 양 기록이 없어서 고르지 못했어요.' : /꾀 뜻/.test(w ?? '') ? '오늘은 이 꾀에 맞는 회사가 없어요. 억지로 다른 회사를 채우지 않았어요.' : '지난 값 기록이 모자라서 고르지 못했어요.');
   // 세 거름 수(주문 1116-1539) — 첫 쪽 「고르는 법」 칸 · 꾀 쪽 「주식에서는 이렇게 골라요」 = 자료 funnel(맞지 않으면 그리지 않음)
   const funWant = k => { const f = useG25 ? FUN28(k) : null; return f ? {l: '큰 회사 ' + f.n + '곳을 세 번 걸렀어요.', rows: [['열 가지 잣대를 통과한 회사', f.cut + '곳'], ['꾀의 뜻에 맞는 회사', f.mean + '곳'], ['우연으로 보기 어려운 회사', f.mc + '곳'], ['세 가지를 모두 통과한 회사', f.all + '곳']],
     k: !f.all ? '세 가지를 모두 통과한 회사가 없어서, 오늘은 고르지 않았어요.' : f.all > 7 ? '그 가운데 점수가 높은 7곳을 골랐어요.' : '통과한 ' + f.all + '곳을 모두 골랐어요.'} : null; };
   // 꾀 점수 풀이(주문 1116-2134) — 꾀 쪽 「이렇게 점수를 매겨요」 = 바탕 글 MIX36 · EQ36 에서 따로 셈(갈래 수학 → 정서 · 식마다 여섯 식 이름 · 큰 곳 / 작은 곳 글 · 같은 무게 · 「이렇게 해서 찾아낸 회사」)
-  const KN25 = ['', '한', '두', '세', '네', '다섯'], EQF25 = {수학: '수학 식 — 값이 움직인 모습', 정서: '정서 식 — 사람 마음이 남긴 흔적'};
+  const KN25 = ['', '한', '두', '세', '네', '다섯'], EQF25 = {수학: '값 식 — 값이 움직인 모습', 정서: '마음 식 — 사람 마음이 남긴 흔적'};
   const eqWant = k => { const mx = S36C.MIX36[k] ?? [], fams = ['수학', '정서'].filter(f => mx.some(([e]) => S36C.EQ36[e]?.[0] === f));
     return {h: '이렇게 점수를 매겨요', f: fams.map(f => EQF25[f]), rows: fams.map(f => [f, mx.filter(([e]) => S36C.EQ36[e][0] === f).map(([e, d]) => [e, String(d), S36C.EQ36[e][1], d > 0 ? S36C.EQ36[e][3] : S36C.EQ36[e][4]])]),
-      k: '이 ' + KN25[mx.length] + ' 식을 똑같이 중요하게 더해 점수를 내요. 걸러서 남은 회사 가운데 점수가 높은 회사부터 골라요.', end: '이렇게 찾아낸 회사는 아래 제3장에 있어요.'}; };
+      k: '이 ' + KN25[mx.length] + ' 식을 똑같이 중요하게 더해 점수를 내요. 걸러서 남은 회사 가운데 점수가 높은 회사부터 골라요.', end: '이렇게 찾아낸 회사는 아래 셋째 장에 있어요.'}; };
   const in25 = code => (useG25 ? K36.filter(k => G25.lists[k].slice(0, 7).some(c => c.code === code)) : []);
   let other25 = null; for (const c of ['005930', '000660', '035420', '005380', '051910', '035720', '068270']) { if (in25(c).length) continue; const co = await J('/atlas/data/co/' + c + '.json').catch(() => null); if (typeof co?.c?.name === 'string') { other25 = {code: c, co}; break; } }
   const coW25 = async code => { const co = await J('/atlas/data/co/' + code + '.json').catch(() => null), mine = in25(code), it = mine.length ? G25.lists[mine[0]].find(c => c.code === code) : null;
@@ -1810,7 +1810,7 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
       return {n: m.length, st: e?.dataset.st, t: t(e?.querySelector('.sj-mktt')), s: t(e?.querySelector('.sj-mkts')), d: t(e?.querySelector('.sj-mktd')), role: e?.getAttribute('role'),
         next: !!e?.parentElement?.matches('main.sj-page[data-page="sonja"] > section.sj-jl') && !e.nextElementSibling, prev: !!e?.parentElement?.previousElementSibling?.matches('section.sj-mind') && !!e.parentElement.firstElementChild?.matches('p.sj-jk'),
         fs: [...(e?.querySelectorAll('b, span') ?? [])].map(x => parseFloat(getComputedStyle(x).fontSize)), shape: !!e?.querySelector('i.sj-mkti'), over: document.documentElement.scrollWidth - innerWidth}; });
-    check(g.n === 1 && g.st === st && g.t === t && g.s === sub && /^자료는 (오늘 오[전후] \d+시( \d+분)? 값이에요|\d+월 \d+일 값이에요)$/.test(g.d) && g.role === 'status' && g.next && g.prev && g.shape && g.fs.every(f => f >= 16.95) && g.over <= 0 && !errs.length,
+    check(g.n === 1 && g.st === st && g.t === t && g.s === sub && /^화면의 값은 (오늘 오[전후] \d+시( \d+분)? 값이에요|\d+월 \d+일 값이에요)$/.test(g.d) && g.role === 'status' && g.next && g.prev && g.shape && g.fs.every(f => f >= 16.95) && g.over <= 0 && !errs.length,
       W + when.slice(0, 16) + ' — ' + t + ' · ' + sub + ' · 자료 때 · 「오늘의 땅」 안 끝(격언 바로 아래 · 잡스 판 주문 1128-0755) · 모양 · 글 17 넘게', JSON.stringify({...g, errs: errs.slice(0, 2)}));
     if (st === 'open') { await open(p, '#/k'); await p.waitForSelector('#su main.sj-page', {timeout: 15000}).catch(() => {}); const k = await p.evaluate(() => document.querySelectorAll('#su .sj-mkt').length); check(k === 0, W + '꾀 쪽에는 지금 시장 한 줄이 없음(「오늘」 맨 위만)', String(k)); }
     await ctx.close();
@@ -2185,7 +2185,7 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
       return {d: !!d, out: out.map(b => b.dataset.g), outVis: out.filter(vis).length, inn: [...new Set(inn.map(b => b.dataset.g))], innN: inn.length, sumVis: vis(f?.querySelector('p.sj-ldsum') ?? document.body) && (f?.querySelector('p.sj-ldsum')?.textContent ?? '').length > 0, resetVis: !!f?.querySelector('button.sj-ldreset') && vis(f.querySelector('button.sj-ldreset'))}; });
     const a2 = await sumOf('section.sj-ldf > details.sj-ldfmore'); seen.l = [a, a2];
     if (!(a.d && JSON.stringify(a.out) === JSON.stringify(['view', 'view', 'view']) && a.outVis === 3 && JSON.stringify(a.inn) === JSON.stringify(['span', 'res', 'sort']) && a.innN === 15 && a.sumVis && a.resetVis
-      && a2 && !a2.open && a2.t === '거르개 더 보기 — 기간 · 결과 · 차례' && a2.h >= 48 && a2.fs >= 16.95 && a2.wide)) { ok = false; why = why || 'l ' + JSON.stringify(seen.l); }
+      && a2 && !a2.open && a2.t === '거르개 더 보기 — 동안 · 결과 · 차례' && a2.h >= 48 && a2.fs >= 16.95 && a2.wide)) { ok = false; why = why || 'l ' + JSON.stringify(seen.l); }
     // ② 산 회사 · 판 회사 처음 일곱
     for (const hh of ['#/l/b', '#/l/s']) { await open(p, hh); await p.waitForTimeout(300);
       const b = await p.evaluate(() => { const sec = document.querySelector('#su section.sj-tr'); return {n: +(sec?.dataset.n ?? -1), rows: sec?.querySelectorAll('ol.sj-trl0 > li.sj-trow').length ?? -1}; });
@@ -2280,7 +2280,7 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
       const wide = await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
       let drawn = 0;
       for (const r of rows) { const w = want(r.i); if (!w) { ok = false; why = why || hh + ' no data ' + r.i; continue; }
-        const good = w.n ? !!r.sv && r.sv.n === w.n && r.sv.st === w.st && r.sv.line && r.sv.base && r.sv.h >= 40 && r.sv.lab.startsWith(w.co + ' 종가 꺾은선 — ') : !r.sv;
+        const good = w.n ? !!r.sv && r.sv.n === w.n && r.sv.st === w.st && r.sv.line && r.sv.base && r.sv.h >= 40 && r.sv.lab.startsWith(w.co + ' 값 꺾은선 — ') : !r.sv;
         if (w.n) drawn++; if (!good) { ok = false; why = why || JSON.stringify({hh, r, w}).slice(0, 600); } }
       seen[hh] = [rows.length, drawn]; if (!rows.length || !wide) { ok = false; why = why || hh + ' rows ' + rows.length + ' wide ' + wide; }
     }
@@ -2315,7 +2315,7 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
       && oldGo !== '/su/' && leak0.lang !== 'en' && leak0.kept !== 'en';
     await Promise.all([p.waitForNavigation({timeout: 15000}).catch(() => {}), p.click('#su header.sj-top button.sj-langb[data-lang="en"]')]); await p.waitForTimeout(1200);
     await p.waitForSelector('#su main.sj-page', {timeout: 15000}).catch(() => {}); await p.waitForTimeout(800);
-    const endEn = await p.evaluate(async () => { try { const E = await import('/su/su-en.js'); return ['자료 2026년 11월 27일(금) · 받은 때 11월 28일 0시', '자료 2026년 11월 27일 · 받은 때 11월 27일 23시', '자료 11월 27일'].map(x => E.enText(x)); } catch (e) { return ['오류 ' + e]; } }); // 끝 칸 「받은 때」는 진짜 사이트에만 나옴(시험 자료엔 없음) — 말 판으로 따로 봄
+    const endEn = await p.evaluate(async () => { try { const E = await import('/su/su-en.js'); return ['2026년 11월 27일(금) · 받은 때 11월 28일 0시', '2026년 11월 27일 · 받은 때 11월 27일 23시', '11월 27일'].map(x => E.enText(x)); /* 주문 1129-1555 — 끝 칸에서 「자료」를 뺀 꼴 */ } catch (e) { return ['오류 ' + e]; } }); // 끝 칸 「받은 때」는 진짜 사이트에만 나옴(시험 자료엔 없음) — 말 판으로 따로 봄
     const seen = {endEn}; let ok = koOk && endEn.length === 3 && endEn.every(x => !HANr.test(x)), why = koOk ? '' : 'ko tabs ' + JSON.stringify({k0, h0, oldGo, leak0});
     for (const hh of ['#/l/a', '#/l/k/' + kFirst, '#/l/b', '#/l/s', '#/l/t']) {
       await open(p, hh); await p.waitForTimeout(700);

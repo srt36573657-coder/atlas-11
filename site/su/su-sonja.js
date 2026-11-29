@@ -68,7 +68,7 @@ export const okSun = x => !!x && x.rule === 'sun-v1' && LANDK.includes(x.land) &
 export const sp36 = (g, code) => { const v = g?.line?.[code]; return v && Array.isArray(v.c) && v.c.length === 21 && v.c.every(x => fin(x) && x > 0) && fin(v.close) && v.close === v.c[20] && typeof v.date === 'string' && v.date === g?.asOf?.board ? v.c : null; };
 const shakeSay = v => (!fin(v) ? null : v < 0.6 ? '평소의 절반쯤으로 작아요' : v < 0.85 ? '평소보다 작아요' : v < 1.15 ? '평소와 비슷해요' : v < 1.5 ? '평소보다 커요' : '평소보다 훨씬 커요');
 export const lose10 = r => { if (!r?.n) return null; if (!r.lose) return '한 번도 잃지 않았어요.'; const k = Math.round(r.lose / r.n * 10); return k ? '열 번 가운데 ' + KN[k] + ' 번 잃었어요.' : '잃은 때가 열 번에 한 번도 안 돼요.'; };
-export const none36 = w => (/거래량|사고판/.test(w ?? '') ? '그날 사고판 양 자료가 없어서 고르지 못했어요.' : /꾀 뜻/.test(w ?? '') ? NONE36 : '지난 값 자료가 모자라서 고르지 못했어요.');
+export const none36 = w => (/거래량|사고판/.test(w ?? '') ? '그날 사고판 양 기록이 없어서 고르지 못했어요.' : /꾀 뜻/.test(w ?? '') ? NONE36 : '지난 값 기록이 모자라서 고르지 못했어요.');
 /** 세 거름을 다 지난 곳이 없는 꾀(주문 1116-1539 — 모자라면 모자란 대로 · 다른 곳으로 채우지 않음) */
 export const NONE36 = '오늘은 이 꾀에 맞는 회사가 없어요. 억지로 다른 회사를 채우지 않았어요.';
 /* ── 세 거름(주문 1116-1539 · 사장님 2026-11-16(마카오) 14:39 「몬테카를로 … 10번 돌리고 코로 10번 돌리고 … 일곱 가지를 필터링 … 말이 같아야 될 거 아니야」) ──
@@ -101,10 +101,10 @@ export function pickHow(g) {
 /* ── 꾀 점수 풀이(주문 1116-2134 · 사장님 2026-11-16(마카오) 20:34 「이 방정식을 36걔 병법에 올려라 각 방에 맞게 그리고 앚 쉽게 설명 하라 이헎개 해서 찾아낸 종목이라고 하라」) ──
    꾀 쪽 「주식에서는 이렇게 골라요」 칸 — 이 꾀가 섞은 식(수학 식 · 정서 식)마다 「큰 곳 / 작은 곳」 쉬운 한 줄 · 같은 무게로 더한 점수 · 「이렇게 해서 찾아낸 회사」
    식과 글 = su-sonja-36.js MIX36 · EQ36(su21_s36.py 그대로) · 검사 check_su ㉕ 나) · ㉘ 가 따로 셈 */
-export const EQF = Object.freeze({수학: '수학 식 — 값이 움직인 모습', 정서: '정서 식 — 사람 마음이 남긴 흔적'});
+export const EQF = Object.freeze({수학: '값 식 — 값이 움직인 모습', 정서: '마음 식 — 사람 마음이 남긴 흔적'}); // 쉬운 말(주문 1129-1555 — 수학 식 · 정서 식 → 값 식 · 마음 식 · 열쇠 수학 · 정서는 자료와 같게 그대로)
 export const eqRows = k => (Array.isArray(MIX36[k]) ? MIX36[k] : []).filter(([e, d]) => Array.isArray(EQ36[e]) && (d === 1 || d === -1)).map(([e, d]) => ({e, d, f: EQ36[e][0], six: EQ36[e][1], t: d > 0 ? EQ36[e][3] : EQ36[e][4]}));
 export const eqSum = n => '이 ' + (KN[n] ?? String(n)) + ' 식을 똑같이 중요하게 더해 점수를 내요. 걸러서 남은 회사 가운데 점수가 높은 회사부터 골라요.';
-export const EQEND = '이렇게 찾아낸 회사는 아래 제3장에 있어요.';
+export const EQEND = '이렇게 찾아낸 회사는 아래 셋째 장에 있어요.';
 export function eqBox(k) {
   const R = eqRows(k); if (!R.length || !R.some(r => r.f === '수학') || !R.some(r => r.f === '정서')) return null;
   const fam = f => { const rs = R.filter(r => r.f === f);
@@ -174,12 +174,12 @@ function sunSec(T) {
   const x = okSun(T.sun) ? T.sun : null;
   if (!x) return h('section', {class: 'sj-sec sj-sun sj-nosun', 'aria-label': '서른여섯 꾀'},
     h('h1', {class: 'sj-h1'}, h('span', {class: 'sj-h1a', text: '서른여섯 꾀'})),
-    h('p', {class: 'sj-lead', text: day(T.asOf?.board) + ' 자료예요. 오늘 시장 모습은 아직 세지 못했어요. 그래서 꾀를 원래 차례대로 놓았어요.'}));
+    h('p', {class: 'sj-lead', text: day(T.asOf?.board) + ' 값으로 봤어요. 오늘 시장 모습은 아직 세지 못했어요. 그래서 꾀를 원래 차례대로 놓았어요.'}));
   const m = x.m, P = (x.path ?? []).filter(k => LANDK.includes(k)).slice(-20), same = P.filter(k => k === x.land).length, upPart = m.up / m.n;
   const sh = shakeSay(m.shake), dd = mday(x.day);
   const up10 = Math.round(10 * upPart); // 깃발 열 가운데 선 깃발 = 오른 몫(열에 몇)
   return h('section', {class: 'sj-sec sj-sun', 'data-land': x.land, 'aria-label': '오늘 시장 · ' + x.name},
-    h('p', {class: 'sj-k', text: '제1장 시장을 살피다' + (x.prov && okNow(T.now) && T.now.day === x.day ? ' · ' + mday(T.now.day) + ' ' + hmWords(T.now.hm) + ' 값' : dd ? ' · ' + dd + ' 마지막 값' : '')}), // 장중이면 그때 값(주문 1118-1239)
+    h('p', {class: 'sj-k', text: '첫째 장 시장을 살피다' + (x.prov && okNow(T.now) && T.now.day === x.day ? ' · ' + mday(T.now.day) + ' ' + hmWords(T.now.hm) + ' 값' : dd ? ' · ' + dd + ' 마지막 값' : '')}), // 장중이면 그때 값(주문 1118-1239)
     h('div', {class: 'sj-today'},
       h('h1', {class: 'sj-h1'}, h('span', {class: 'sj-h1a', text: '지금은 '}), h('b', {class: 'sj-land', text: x.name}), h('span', {class: 'sj-h1c', text: '이에요.'})),
       h('span', {class: 'sj-seal sj-seal-big ' + (x.land === 'fall' ? 'sj-seal-dn' : 'sj-seal-up'), 'aria-hidden': 'true', text: x.name})),
@@ -222,7 +222,7 @@ function trickWait(T) {
 }
 export function rec36(r, more = false) {
   if (!r) return [];
-  if (!r.n) return [h('p', {class: 'sj-tl sj-tnorec', text: '사고판 양 자료가 없어서, 지난 기록을 세지 못했어요.'})];
+  if (!r.n) return [h('p', {class: 'sj-tl sj-tnorec', text: '사고판 양이 적혀 있지 않아서 지난 기록을 세지 못했어요.'})];
   const k = r.lose ? Math.max(1, Math.round(r.lose / r.n * 10)) : 0;
   return [h('figure', {class: 'sj-ink sj-arw'}, meanCap(PM.arrows, 'figcaption'), arrowsPic(k)), // 화살 열 가운데 꺾인 화살 = 잃은 몫(옛 점 열 칸 대신) · 맨 위 그림 뜻(주문 1116-1313)
     h('p', {class: 'sj-tl'}, h('b', {text: lose10(r)}), h('span', {text: ' ' + r.n + '번 가운데 ' + r.lose + '번이에요.'})),
@@ -366,7 +366,7 @@ function trickSec(g, T) {
         h('p', {class: 'sj-say', text: g.say?.[k] ?? ''}), funnel36(g, k))); }; // 세 거름을 지난 수(주문 1116-1539)
   const H = S ? S.hist : null, TOP = 3; // 첫 쪽은 꾀 셋만(주문 1117-1120 샘플 다 「창호지 한 장」 — 서른여섯 모두는 꾀 탭 #/k)
   return h('section', {class: 'sj-sec sj-s36', 'aria-label': S ? '덜 잃은 꾀 차례' : '서른여섯 꾀', 'data-n': String(N), 'data-order': S ? 'sun' : 'kind'},
-    head('꾀', '제2장', h('h2', {class: 'sj-h2'}, h('span', {class: 'sj-brush', text: S ? '덜 잃은 꾀 차례' : '서른여섯 꾀'})), true),
+    head('꾀', '둘째 장', h('h2', {class: 'sj-h2'}, h('span', {class: 'sj-brush', text: S ? '덜 잃은 꾀 차례' : '서른여섯 꾀'})), true),
     S?.rankQ?.quote ? h('blockquote', {class: 'sj-q'}, h('p', {text: '「' + S.rankQ.quote + '」'}), h('cite', {text: pianSay(S.rankQ.pian)})) : null,
     S ? winBox(g, S, RB) : null, // 지금 땅의 꾀 셋(주문 1117-1859) — 꾀 칸 맨 위에 크게
     lossTh(g), // 줄어든 갈래 한 칸 — 손실 먼저(주문 1117-1120 샘플 다)
@@ -468,7 +468,7 @@ export const cheerLine = () => h('div', {class: 'sj-cheer', role: 'note'}, h('i'
 
 export function mktLine(T) {
   const el = h('div', {class: 'sj-mkt', role: 'status'});
-  const data = () => { const n = T?.now, today = kst(Date.now()).day; if (okNow(n) && n.day === today) return '자료는 오늘 ' + hmWords(n.hm) + ' 값이에요'; const b = T?.asOf?.board; return b ? '자료는 ' + mday(b) + ' 값이에요' : ''; };
+  const data = () => { const n = T?.now, today = kst(Date.now()).day; if (okNow(n) && n.day === today) return '화면의 값은 오늘 ' + hmWords(n.hm) + ' 값이에요'; const b = T?.asOf?.board; return b ? '화면의 값은 ' + mday(b) + ' 값이에요' : ''; };
   let key = '';
   const draw = () => {
     const m = mktNow(Date.now()), w = mktWords(m), d = data(), k = m.st + '|' + w.t + '|' + w.s + '|' + d;

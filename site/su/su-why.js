@@ -302,7 +302,7 @@ export async function vJournal(X) {
       can ? null : h('p', {class: 'su-note', text: '이 휴대폰은 기록을 남길 수 없어요.'})],
     pro: [{k: '사기 전에 멈춘 날', v: sd + '번', how: '「오늘은 안 사요」를 누른 날을 서울 날짜로 세요. 같은 날 여러 번 눌러도 하루예요. 이 휴대폰에만 남아요.'}, {k: '쌓인 기록', v: full.length + '번', how: '이 휴대폰에만 남아요. 틀린 것도 지우지 않아요. 새 기록 200줄까지 남아요. 저장 공간을 비우면 사라져요.'}, {k: '결과 · 쉬어 · 반만 · 준비됨', v: vc.rest + ' · ' + vc.wait + ' · ' + vc.go, how: '「왜 사?」 결과를 센 값이에요. 쉬어 간 날은 싸우지 않고 지킨 날이에요.'},
       {k: '한 달 뒤 물은 기록 · 못 한 기록 · 한 기록', v: asked + ' · ' + (asked - kept) + ' · ' + kept, how: '한 달은 주식 시장이 열린 날 스무 번이에요. 달력으로 서른 날이 먼저 지나면 그날까지예요. 한 달이 지난 기록에만 물어요. 지금 물을 기록은 ' + dues.length + '번이에요.'},
-      ...WHY_GROUPS.map(([n]) => ({k: n + ' 묶음 보통 점수', v: Number.isFinite(avg[n]) ? String(Math.round(avg[n] * 10) / 10) : NEED, how: '기록마다 낸 묶음 점수의 보통 값이에요. 준비된 만큼을 봐요.'})),
+      ...WHY_GROUPS.map(([n]) => ({k: n + ' 묶음 보통 점수', v: Number.isFinite(avg[n]) ? String(Math.round(avg[n] * 10) / 10) : NEED, how: '기록마다 낸 묶음 점수의 보통 값이에요. 낮을수록 준비가 잘된 거예요.'})),
       ...full.slice(0, 30).map(r => ({k: (dayOf(r) ?? NEED) + (r.name ? ' · ' + r.name : ''), v: (readyOfRec(r) ?? NEED) + ' / ' + WHY_MAX + ' · ' + (shownV(r.verdict) ?? NEED), how: '그날 값 ' + (r.price > 0 ? won(r.price) : NEED) + ' · 빨간 답 ' + (Number.isFinite(r.reds) ? r.reds : NEED) + ' · 한 달 뒤 ' + (r.kept ? (r.kept.a === 'yes' ? '정한 대로 함' : '못 함') : '아직')}))],
     next: {href: '#/', label: '처음으로 · 오늘 시장은?', k: '1 / 5'}, asOf, S, note: '기록은 이 휴대폰에만 있어요. 이름도 비밀번호도 받지 않아요.'}; // 길 다섯 화면의 끝(주문 1115-2328 — 옛 「친구에게」 쪽은 지움)
 }

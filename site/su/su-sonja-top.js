@@ -95,7 +95,7 @@ export function cover(dd = null) {
     stepTag(1, dd)); // 오늘 한 장 자리(todayWait)는 지움 — 주문 1126-1748 「지금 첫번째 구역은 헷갈린다 삭제 하라」
 }
 /** 걸음 줄 끝의 자료 날 */
-export const stepDay = dd => h('span', {class: 'sj-stepd', text: dd + ' 자료'});
+export const stepDay = dd => h('span', {class: 'sj-stepd', text: dd + ' 값'}); // 쉬운 말(주문 1129-1555 — 자료 → 값)
 
 /* 손자병법 한 폭(주문 1119-1648 — SCROLL · SCROLLK · scrollFig)은 지움(주문 1120-2116 · 사장님 2026-11-21(마카오) 00:24 「뒤에 있는 배경은 그대로 두고 첫 화면 중간에 있는 그림 지우면 돼」)
    그림 파일 su-sonja-scroll.svg 는 뒤 배경(su-bg.svg)을 만드는 바탕이라 그대로(scripts/atlas11/next/su_bg.py) */
@@ -118,7 +118,7 @@ export function endSec(day, got = null, more = null) {
   return h('footer', {class: 'sj-end'},
     h('p', {class: 'sj-enough', text: '사기 전에 한 번 멈춰요.'}),
     h('p', {}, h('b', {text: '출처 '}), '네이버 증권 그날 마지막 값 · ' + josa(NAME, '가') + ' 센 지난 기록'),
-    h('p', {}, h('b', {text: '조사 날짜 '}), '자료 ' + day + (got ? ' · 받은 때 ' + got : '')),
+    h('p', {}, h('b', {text: '조사 날짜 '}), day + (got ? ' · 받은 때 ' + got : '')), // 쉬운 말(주문 1129-1555 — 「자료」를 뺌)
     more ? h('p', {text: more}) : null,
     h('p', {class: 'sj-links'}, ...FOOT.map(([href, t]) => h('a', {href}, h('span', {text: t}), h('i', {'aria-hidden': 'true', text: '›'})))),
     h('p', {class: 'sj-flinks', 'aria-label': '다른 길'}, // 천사 — 머리 줄에서 끝 줄로(주문 1119-2026 · 선물은 머리 줄에 그대로) · 찾기는 지움(주문 1120-0001 — 옛 화면으로 나가 「%」 붙은 결과가 보였음 · 참모 m02)
