@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-chx-1",
- "at": "2026-11-28T16:44:10.641Z",
+ "at": "2026-11-28T23:55:28.939Z",
  "base": "https://aaa7377.com",
  "asOf": "2026-11-27",
  "pages": 87,
@@ -9,13 +9,13 @@
  "full": true,
  "seconds": 185,
  "time": {
-  "old": 158.5,
-  "new": 18.4,
-  "wall": 184.7,
+  "old": 159.5,
+  "new": 17.5,
+  "wall": 184.8,
   "opensOld": 698,
   "opensNew": 703,
-  "oldPct": 85.8,
-  "oldShare": 89.6
+  "oldPct": 86.3,
+  "oldShare": 90.1
  },
  "net": {
   "req": 17,
