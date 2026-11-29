@@ -1302,19 +1302,22 @@ export function sellGroups(D) {
     (by.get(k) ?? by.set(k, []).get(k)).push({code: b[2], name: nm, r: x[2] / b[3] * 100, d: b[0]}); });
   const baseOf = k => (['own', 'vol', 'few'].includes(sl.base?.[k]) ? sl.base[k] : null); // 정한 날의 바탕(정산 자료 sell.base · 주문 1129-0724)
   const G = [...by.entries()].map(([k, L]) => ({k, n: sl.days[k], base: baseOf(k), L: L.sort((a, b) => a.r - b.r || (a.code < b.code ? -1 : 1))})).sort((a, b) => a.L[0].r - b.L[0].r || (a.k < b.k ? -1 : 1));
-  return {G, n: G.reduce((a, x) => a + x.L.length, 0), hold, asOf: D.asOf ?? null, rand: Number.isInteger(sl.rand) ? sl.rand : null};
+  return {G, n: G.reduce((a, x) => a + x.L.length, 0), hold, asOf: D.asOf ?? null, rand: Number.isInteger(sl.rand) ? sl.rand : null, basis: sl.basis && typeof sl.basis === 'object' ? sl.basis : null};
 }
 /** 팔 차례 「왜 팔아요?」(주문 1129-0724 · 사장님 2026-11-29(서울) 07:24 「왜 매도 하는지 그 이유를 기재해」)
  *  파는 날을 정한 법은 목록 위 한 칸(SELL_HOW) · 꾀 묶음마다 두 문장 = 산 날과 다음 장날이 며칠째 · 그 날수가 나온 까닭(정산 자료 sell.base · rand)
- *  정한 날 = 장부 규칙 sell-v1(분석 su21-fall.json fall36-v1 · 시장이 내리던 날 · 다음 장날 오른 때 산 값 위에 머문 날수의 가운데 · 반 날은 올림)
+ *  정한 날 = 장부 규칙 sell-v1(분석 su21-fall.json fall36-v1 의 굳힌 판 sell.basis · 시장이 내리던 날 · 다음 장날 오른 때 산 값 위에 머문 날수의 가운데 · 반 날은 올림)
+ *    · 분석 쪽(#/l/d)은 올릴 때마다 새 자료로 다시 세어 날수가 다를 수 있음 — 그래서 「그때 기록」 · 굳힌 날 · 다를 수 있다는 줄을 적음
  *    · own = 그 꾀를 셈(절반이 그 날수를 못 넘김) · vol(거래량 꾀 — 셀 자료 없음) · few(오른 날 서른 번 아래) = 아무렇게나 고른 회사의 가운데(rand) · 바탕이 없는 옛 자료는 「이 꾀가 정한 날」
  *  지난 기록과 장부 규칙만 — 앞날을 맞히지 않고 사고팔기를 권하지 않음 */
-export const sellHow = rand => ['시장이 내리던 지난 날들에서 꾀가 고른 회사를 셌어요.', '다음 장날 올라도, 산 값 위에 며칠 머물렀는지 봤어요.', '절반이 넘기지 못한 날수를 꾀마다 파는 날로 정했어요.',
-  ...(Number.isInteger(rand) ? ['기록이 없거나 적은 꾀는 아무렇게나 고른 회사처럼 ' + rand + '일째예요.'] : []), '정한 날이 되면 올랐든 안 올랐든 그날 종가로 팔아요.'];
+export const sellHow = (rand, bs = null) => { const B = bs && /^\d{4}-\d{2}-\d{2}$/.test(bs.from ?? '') && /^\d{4}-\d{2}-\d{2}$/.test(bs.to ?? '') && Number.isInteger(bs.days) && /^\d{4}-\d{2}-\d{2}$/.test(bs.fixed ?? '') ? bs : null; // 굳힌 판(정산 자료 sell.basis)
+  return ['시장이 내리던 지난 날들에서 꾀가 고른 회사를 셌어요.', ...(B ? ['센 날은 ' + day(B.from) + '부터 ' + day(B.to) + '까지 ' + B.days + '날이에요.'] : []), '다음 장날 올라도, 산 값 위에 며칠 머물렀는지 봤어요.', '절반이 넘기지 못한 날수를 꾀마다 파는 날로 정했어요.',
+    ...(Number.isInteger(rand) ? ['기록이 없거나 적은 꾀는 아무렇게나 고른 회사처럼 ' + rand + '일째예요.'] : []), ...(B ? ['이 날수는 ' + mday(B.fixed) + '에 굳혀, 새 기록이 와도 바꾸지 않아요.'] : []), '정한 날이 되면 올랐든 안 올랐든 그날 종가로 팔아요.',
+    ...(B ? ['「어떻게 셌는지」 쪽은 날마다 새 기록으로 다시 세요. 그래서 날수가 조금 다를 수 있어요.'] : [])]; };
 export function sellWhy(x) {
   const n = x.n, ds = [...new Set(x.L.map(c => c.d))].sort().map(mday).filter(Boolean);
   return [(ds.length ? ds.join(' · ') + '에 사서, ' : '') + '다음 장날이 ' + n + '일째예요.',
-    x.base === 'own' ? '이 꾀가 고른 회사는 올라도 절반이 ' + n + '일을 못 넘겼어요.'
+    x.base === 'own' ? '이 꾀가 고른 회사는 그때 기록에서, 올라도 절반이 ' + n + '일을 못 넘겼어요.'
       : x.base === 'vol' ? '거래량을 보는 꾀라 기록이 없어, 아무렇게나 고른 회사의 날수를 썼어요.'
       : x.base === 'few' ? '오른 날이 서른 번이 안 돼, 아무렇게나 고른 회사의 날수를 썼어요.' : '이 꾀가 정한 날이에요.'];
 }
@@ -1345,7 +1348,7 @@ export async function vDeal(X) {
     ...(!V ? [h('p', {class: 'sj-ttw', text: '가짜 돈 장부 자료를 받지 못했어요. 억지로 채우지 않았어요.'})]
       : [h('p', {class: 'sj-ttl', text: (sd ? sd + ' 기준 ' : '') + '가짜 돈으로 들고 있는 것은 ' + V.hold + '개예요. 그 가운데 다음 장날이 정한 날인 것 ' + V.n + '개를 그날 종가로 팔아요.'}),
         h('p', {class: 'sj-ttl', text: '100원에 산 것이 88원 이하로 마치면, 정한 날 전이라도 그날 팔아요. 잃는 돈이 너무 커지지 않게 정한 규칙이에요.'}),
-        ...(V.n ? [h('div', {class: 'sj-dgyt', 'data-rand': V.rand == null ? '' : String(V.rand)}, h('p', {class: 'sj-dgyth', text: '파는 날은 이렇게 정했어요'}), ...sellHow(V.rand).map(t => h('p', {class: 'sj-dgytl', text: t})),
+        ...(V.n ? [h('div', {class: 'sj-dgyt', 'data-rand': V.rand == null ? '' : String(V.rand)}, h('p', {class: 'sj-dgyth', text: '파는 날은 이렇게 정했어요'}), ...sellHow(V.rand, V.basis).map(t => h('p', {class: 'sj-dgytl', text: t})),
             h('a', {class: 'sj-dgya', href: '#/l/d', text: '어떻게 셌는지 보기'})),
           h('p', {class: 'sj-ttl', text: '꾀마다 「왜 팔아요?」를 적었어요. 지금 값이 낮은 것부터예요.'}), h('ol', {class: 'sj-dgo'}, ...V.G.map(groupS))]
           : [h('p', {class: 'sj-ttw', text: '다음 장날에 정한 날이 되는 것이 없어요.'})])]));

@@ -106,7 +106,9 @@ const RULES = [
   [new RegExp(`^다음 장날이 (${N})일째$`), (m, n) => `day ${n} on the next trading day`],
   [new RegExp(`^(.+?)에 사서, 다음 장날이 (${N})일째예요\\.$`), (m, d, n) => `Bought ${d}. The next trading day is day ${n}.`],
   [new RegExp(`^다음 장날이 (${N})일째예요\\.$`), (m, n) => `The next trading day is day ${n}.`],
-  [new RegExp(`^이 꾀가 고른 회사는 올라도 절반이 (${N})일을 못 넘겼어요\\.$`), (m, n) => `Even when this stratagem's picks rose, half did not last past day ${n}.`],
+  [new RegExp(`^이 꾀가 고른 회사는 그때 기록에서, 올라도 절반이 (${N})일을 못 넘겼어요\\.$`), (m, n) => `In that record, even when this stratagem's picks rose, half did not last past day ${n}.`],
+  [new RegExp(`^센 날은 (.+?)부터 (.+?)까지 (${N})날이에요\\.$`), (m, a, b, n) => `The days counted are ${a} to ${b}, ${n} days.`],
+  [new RegExp(`^이 날수는 (.+?)에 굳혀, 새 기록이 와도 바꾸지 않아요\\.$`), (m, d) => `These numbers were fixed on ${d} and do not change with new records.`],
   [new RegExp(`^기록이 없거나 적은 꾀는 아무렇게나 고른 회사처럼 (${N})일째예요\\.$`), (m, n) => `Stratagems with no or few records use day ${n}, like randomly picked companies.`],
   [new RegExp(`^나눔 — (.+)$`), (m, rest) => 'Breakdown — ' + rest.split(' · ').map(x => { const q = /^(.+?) (\S+%)$/.exec(x); return q ? nameEn(q[1]) + ' ' + q[2] : nameEn(x); }).join(' · ')],
 ];

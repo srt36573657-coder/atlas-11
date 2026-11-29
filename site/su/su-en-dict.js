@@ -35,6 +35,7 @@ export const EX = Object.freeze({
 "다음 장날 올라도, 산 값 위에 며칠 머물렀는지 봤어요.": "When they rose the next trading day, we checked how many days they stayed above the buy price.",
 "절반이 넘기지 못한 날수를 꾀마다 파는 날로 정했어요.": "The number of days that half of them did not get past became each stratagem's selling day.",
 "정한 날이 되면 올랐든 안 올랐든 그날 종가로 팔아요.": "On the set day, it is sold at that day's close, up or not.",
+"「어떻게 셌는지」 쪽은 날마다 새 기록으로 다시 세요. 그래서 날수가 조금 다를 수 있어요.": "The \u201chow it was counted\u201d page recounts with new records every day, so its numbers may differ a little.",
 "어떻게 셌는지 보기": "See how it was counted",
 "이 꾀가 정한 날이에요.": "This is the stratagem's set day.",
 "거래량을 보는 꾀라 기록이 없어, 아무렇게나 고른 회사의 날수를 썼어요.": "It uses trading volume, so it has no record. It uses the days of randomly picked companies.",

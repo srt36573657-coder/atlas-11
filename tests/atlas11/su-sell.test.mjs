@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {sellOne, sellsOf, SELL_DAYS, SELL_CUT, SELL_RULE, SELL_BASE, SELL_RAND, KINDS, S36} from '../../scripts/atlas11/next/su21_settle.mjs';
+import {sellOne, sellsOf, SELL_DAYS, SELL_CUT, SELL_RULE, SELL_BASE, SELL_RAND, SELL_BASIS, KINDS, S36} from '../../scripts/atlas11/next/su21_settle.mjs';
 
 const TD = ['2026-11-12', '2026-11-13', '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20'];
 
@@ -53,6 +53,8 @@ test('정한 날의 바탕(주문 1129-0724 「왜 매도 하는지 그 이유�
   assert.equal(SELL_RAND, 4);
   const F = JSON.parse(fs.readFileSync(new URL('../../site/su/data/su21-fall.json', import.meta.url), 'utf8'));
   assert.equal(F.rule, 'fall36-v1'); assert.equal(F.rand.median, SELL_RAND, '아무렇게나 고른 회사의 가운데 날');
+  assert.deepEqual([F.rule, F.asOf, F.fallFrom, F.fallTo, F.fallDays], [SELL_BASIS.rule, SELL_BASIS.asOf, SELL_BASIS.from, SELL_BASIS.to, SELL_BASIS.days], '굳힌 판(저장소 분석 파일 = 정한 날이 나온 그때 판)');
+  assert.equal(SELL_BASIS.fixed, '2026-11-25');
   for (const r of F.rows) {
     const own = ['long', 'like', 'short'].includes(r.cls);
     assert.equal(SELL_BASE[r.k], own ? 'own' : r.cls === 'few' ? 'few' : 'vol', r.k + ' ' + r.cls);
@@ -77,7 +79,7 @@ test('sellsOf — 꾀가 산 셈만 · 꾀 아닌 묶음은 null · 장날은 �
   assert.deepEqual(r.ex.map(e => [e.kind, e.i]), [['up', 0], ['flat', 1], ['cut', 2]]);
   assert.deepEqual(r.ex[2].ser, [['2026-11-12', 5000], ['2026-11-13', 4300]]);
   assert.equal(r.cut, 88); assert.equal(r.days.g16, 9);
-  assert.equal(r.base.g19, 'vol'); assert.equal(r.base.g33, 'few'); assert.equal(r.base.g09, 'own'); assert.equal(r.rand, 4);
+  assert.equal(r.base.g19, 'vol'); assert.equal(r.base.g33, 'few'); assert.equal(r.base.g09, 'own'); assert.equal(r.rand, 4); assert.deepEqual(r.basis, {...SELL_BASIS});
 });
 
 test('날마다 사고 팔기 셈 모두(sell.tt · 주문 1125-2248 한눈에 수익률 추이) — 그날까지 산 것의 산 돈 · 값(판 것 = 판 값 · 들고 있음 = 그날 종가) · 꾀 아닌 묶음 밖 · 끝 날 = 모두 합', () => {

@@ -218,6 +218,9 @@ export const SELL_DAYS = Object.freeze({g01: 4, g02: 6, g03: 6, g04: 4, g05: 3, 
  *  own = 그 꾀 지난 기록의 가운데 날(반 날은 올림) · vol = 거래량을 보는 꾀라 셀 자료가 없음 · few = 오른 날이 서른 번 아래
  *  vol · few 는 아무렇게나 고른 회사의 가운데 날 SELL_RAND(fall36-v1 rand.median 4) */
 export const SELL_RAND = 4;
+/** 정한 날이 나온 셈(굳힌 판 · 2026-11-25 01:05 sell-v1) — 분석 fall36-v1 의 그때 판(site/su/data/su21-fall.json · 자료 asOf 2026-10-13 · 시장이 내리던 날 2024-05-30 ~ 2026-08-05 · 173날)
+ *  사이트를 올릴 때마다 분석 쪽(#/l/d)은 새 자료로 다시 세므로 날수가 다를 수 있음 — 팔 차례는 이 굳힌 판으로 까닭을 적음(주문 1129-0724) */
+export const SELL_BASIS = Object.freeze({rule: 'fall36-v1', asOf: '2026-10-13', from: '2024-05-30', to: '2026-08-05', days: 173, fixed: '2026-11-25'});
 export const SELL_BASE = Object.freeze(Object.fromEntries(Object.keys(SELL_DAYS).map(k => [k, ['g08', 'g13', 'g19', 'g29', 'g32'].includes(k) ? 'vol' : k === 'g33' ? 'few' : 'own'])));
 /** 산 셈 하나 — px = 그 회사 {날: 종가} · tdays = 장날(차례) · i0 = 산 날 차례 · buy = 산 값(산 날 종가) · n = 정한 날 → [how, 날, 값, 며칠째] */
 export function sellOne(px, tdays, i0, buy, n) {
@@ -267,7 +270,7 @@ export function sellsOf(B, buys, asOf, start = START) {
   // 회사마다 날마다 종가(주문 1127-2306 · 사장님 2026-11-27(서울) 23:06 「그래 1시간 안에 작업 해」 — 「회사 줄마다 그 회사 값 꺾은선도 작게 붙여 볼까요?」의 답)
   //   px = {d: 장날(start 부터), c: {회사: [날마다 종가 | null]}} — 산 셈이 있는 회사만 · 화면은 산 날부터 판 날(들고 있으면 가장 늦은 날)까지 이어 그림
   const px = {d: [...tdays], c: Object.fromEntries([...new Set(buys.filter((b, i) => s[i]).map(b => b[2]))].sort().map(code => [code, tdays.map(t => (fin(B?.px?.[code]?.[t]) ? B.px[code][t] : null))]))};
-  return {rule: SELL_RULE, cut: SELL_CUT, days: {...SELL_DAYS}, base: {...SELL_BASE}, rand: SELL_RAND, s, ex, tt, tk, px};
+  return {rule: SELL_RULE, cut: SELL_CUT, days: {...SELL_DAYS}, base: {...SELL_BASE}, rand: SELL_RAND, basis: {...SELL_BASIS}, s, ex, tt, tk, px};
 }
 /** 같은 날수로 재기(주문 1124-0226 · 사장님 2026-11-24(서울) 02:26 「어 1시간 이내에 작업 해봐」 — 「다음에는 2번 「같은 날수로 재기」를 넣어 볼까요?」의 답 · 장부 잣대 2번)
  *  산 셈마다 산 날 뒤 1 · 5 · 20 장날의 값(그 회사의 그날까지 가장 늦은 값 · 판 날 뒤는 안 셈) — 「지금」은 산 날마다 지난 날수가 달라 견주기 어려움

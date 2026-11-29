@@ -2414,8 +2414,9 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
   //   다) 팔 차례 = 장부가 들고 있는 것 가운데 다음 장날이 정한 날인 것 모두(sell-v1) · 꾀별 · 지금 값이 낮은 것부터 · 누르면 회사 쪽 — 장부 자료로 따로 센 것과 같음
   //   라) 낱말 매수 · 매도 · 추천 0 · 글 17 넘게 · 넘침 0 · 오류 0 · 마) 375 첫 쪽 머리 줄 「⋯」가 화면 안(사장님 16:09 사진 — 오른쪽 끝 잘림)
   //   사) 주문 1129-0724(사장님 2026-11-29(서울) 07:24 「왜 매도 하는지 그 이유를 기재해」) — 목록 위 「파는 날은 이렇게 정했어요」 한 칸(셈 쪽 #/l/d 고리 48 넘게) · 꾀 묶음마다 「왜 팔아요?」 두 문장
-  //       = 산 날 · 다음 장날이 며칠째 · 그 날수가 나온 까닭(정산 자료 sell.base · rand) — 따로 만든 글과 같음 · 글의 날수가 분석 su21-fall.json(fall36-v1)과 맞음(own = 그 꾀 가운데 날이 정한 날 안 · vol 거래량 꾀 · few 오른 날 서른 번 아래 = 아무렇게나 고른 회사 가운데 날) · 88원 「이하」
-  const W = '51 ', J51 = u => fetch(base + u).then(r => (r.ok ? r.json() : null)).catch(() => null), [G51, S51, F51] = await Promise.all([J51('/su/data/su21-s36.json'), J51('/su/data/su21-settle.json'), J51('/su/data/su21-fall.json')]);
+  //       = 산 날 · 다음 장날이 며칠째 · 그 날수가 나온 까닭(정산 자료 sell.base · rand · basis) — 따로 만든 글과 같음 · 글의 날수가 굳힌 분석(저장소 site/su/data/su21-fall.json fall36-v1 = 정한 날이 나온 그때 판)과 맞음
+  //         (own = 그 꾀 가운데 날이 정한 날 안 · vol 거래량 꾀 · few 오른 날 서른 번 아래 = 아무렇게나 고른 회사 가운데 날 · 사이트 분석 쪽은 올릴 때마다 다시 세어 다를 수 있음을 글로 알림) · 88원 「이하」
+  const W = '51 ', J51 = u => fetch(base + u).then(r => (r.ok ? r.json() : null)).catch(() => null), [G51, S51] = await Promise.all([J51('/su/data/su21-s36.json'), J51('/su/data/su21-settle.json')]);
   const nowOf = (g, k) => { const T = g?.tr, j = Number(String(k).slice(1)) - 1; if (!T || !Array.isArray(T.days) || !Array.isArray(T.w) || T.days.length !== T.w.length || !(j >= 0 && j < 36)) return null; const P = T.w.map(r => (Array.isArray(r) && typeof r[j] === 'number' && Number.isFinite(r[j]) && r[j] > 0 ? r[j] / 1e4 : null)).filter(v => v != null); return P.length >= 2 ? P.at(-1) : null; };
   const KN51 = /^g(0[1-9]|[12]\d|3[0-6])$/;
   const NEED51 = 5, FROM51 = '2026-11-30';
@@ -2441,14 +2442,18 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
     S51.buys.forEach((b, i) => { const x = sl.s[i], k = Array.isArray(b) ? S51.kinds[b[1]] : null; if (!Array.isArray(x) || x[0] !== 'h' || !(b[3] > 0) || typeof x[2] !== 'number' || !Number.isFinite(x[2]) || !KN51.test(String(k))) return; hold++;
       if (Number.isInteger(sl.days?.[k]) && Number.isInteger(x[3]) && sl.days[k] - x[3] === 1) (by[k] = by[k] ?? []).push({code: b[2], r: x[2] / b[3] * 100, d: String(b[0])}); });
     const G = Object.entries(by).map(([k, L]) => ({k, n: sl.days[k], base: ['own', 'vol', 'few'].includes(sl.base?.[k]) ? sl.base[k] : null, dates: [...new Set(L.map(c => c.d))].sort(), L: L.sort((a, b) => a.r - b.r || (a.code < b.code ? -1 : 1))})).sort((a, b) => a.L[0].r - b.L[0].r || (a.k < b.k ? -1 : 1));
-    return {G, hold, n: G.reduce((a, x) => a + x.L.length, 0), rand: Number.isInteger(sl.rand) ? sl.rand : null, cut: sl.cut}; })();
+    return {G, hold, n: G.reduce((a, x) => a + x.L.length, 0), rand: Number.isInteger(sl.rand) ? sl.rand : null, cut: sl.cut, basis: sl.basis ?? null}; })();
   const md51 = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d ?? ''); return m ? +m[2] + '월 ' + +m[3] + '일' : null; };
   const why51 = x => { const n = x.n, ds = x.dates.map(md51).filter(Boolean); // 주문 1129-0724 — 화면 글을 따로 만듦(거래량 꾀 · 기록 적은 꾀의 날수가 아무렇게나 고른 회사와 같은지는 fall51)
-    return [(ds.length ? ds.join(' · ') + '에 사서, ' : '') + '다음 장날이 ' + n + '일째예요.', x.base === 'own' ? '이 꾀가 고른 회사는 올라도 절반이 ' + n + '일을 못 넘겼어요.'
+    return [(ds.length ? ds.join(' · ') + '에 사서, ' : '') + '다음 장날이 ' + n + '일째예요.', x.base === 'own' ? '이 꾀가 고른 회사는 그때 기록에서, 올라도 절반이 ' + n + '일을 못 넘겼어요.'
       : x.base === 'vol' ? '거래량을 보는 꾀라 기록이 없어, 아무렇게나 고른 회사의 날수를 썼어요.' : x.base === 'few' ? '오른 날이 서른 번이 안 돼, 아무렇게나 고른 회사의 날수를 썼어요.' : '이 꾀가 정한 날이에요.']; };
-  const how51 = rd => ['시장이 내리던 지난 날들에서 꾀가 고른 회사를 셌어요.', '다음 장날 올라도, 산 값 위에 며칠 머물렀는지 봤어요.', '절반이 넘기지 못한 날수를 꾀마다 파는 날로 정했어요.', ...(Number.isInteger(rd) ? ['기록이 없거나 적은 꾀는 아무렇게나 고른 회사처럼 ' + rd + '일째예요.'] : []), '정한 날이 되면 올랐든 안 올랐든 그날 종가로 팔아요.'];
-  const fall51 = (() => { if (!wantSell) return {ok: true, bad: []}; const bad = [], rows = Array.isArray(F51?.rows) ? F51.rows : [], rm = F51?.rand?.median; // 글의 수가 분석과 맞나(가운데 날이 정한 날 안 · 반 날 올림)
-    if (F51?.rule !== 'fall36-v1' || rows.length !== 36) bad.push('분석 자료 ' + (F51?.rule ?? '없음'));
+  const ymd51 = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d ?? ''); return m ? m[1] + '년 ' + +m[2] + '월 ' + +m[3] + '일' : null; };
+  const how51 = (rd, B) => ['시장이 내리던 지난 날들에서 꾀가 고른 회사를 셌어요.', ...(B ? ['센 날은 ' + ymd51(B.from) + '부터 ' + ymd51(B.to) + '까지 ' + B.days + '날이에요.'] : []), '다음 장날 올라도, 산 값 위에 며칠 머물렀는지 봤어요.', '절반이 넘기지 못한 날수를 꾀마다 파는 날로 정했어요.',
+    ...(Number.isInteger(rd) ? ['기록이 없거나 적은 꾀는 아무렇게나 고른 회사처럼 ' + rd + '일째예요.'] : []), ...(B ? ['이 날수는 ' + md51(B.fixed) + '에 굳혀, 새 기록이 와도 바꾸지 않아요.'] : []), '정한 날이 되면 올랐든 안 올랐든 그날 종가로 팔아요.', ...(B ? ['「어떻게 셌는지」 쪽은 날마다 새 기록으로 다시 세요. 그래서 날수가 조금 다를 수 있어요.'] : [])];
+  const FZ51 = await fs.readFile(new URL('../../../site/su/data/su21-fall.json', import.meta.url), 'utf8').then(JSON.parse).catch(() => null); // 굳힌 판(정한 날이 나온 그때 분석 · 사이트 분석 쪽은 올릴 때마다 다시 셈)
+  const fall51 = (() => { if (!wantSell) return {ok: true, bad: []}; const bad = [], rows = Array.isArray(FZ51?.rows) ? FZ51.rows : [], rm = FZ51?.rand?.median, B = wantSell.basis; // 글의 수가 굳힌 분석과 맞나(가운데 날이 정한 날 안 · 반 날 올림)
+    if (FZ51?.rule !== 'fall36-v1' || rows.length !== 36) bad.push('굳힌 분석 ' + (FZ51?.rule ?? '없음'));
+    if (!B || B.rule !== FZ51?.rule || B.asOf !== FZ51?.asOf || B.from !== FZ51?.fallFrom || B.to !== FZ51?.fallTo || B.days !== FZ51?.fallDays || B.fixed !== '2026-11-25') bad.push('정산 자료 basis ' + JSON.stringify(B));
     for (const x of wantSell.G) { const r = rows.find(q => q?.k === x.k), own = r && ['long', 'like', 'short'].includes(r.cls);
       if (!x.base) bad.push(x.k + ' 바탕 없음');
       else if (x.base === 'own' ? !(own && r.median <= x.n && r.median > x.n - 1) : !(r && r.cls === (x.base === 'vol' ? 'none' : 'few') && typeof rm === 'number' && rm <= wantSell.rand && rm > wantSell.rand - 1 && x.n === wantSell.rand)) bad.push(x.k + ' ' + x.base + ' ' + x.n + '일 · 분석 ' + (r ? r.cls + ' ' + r.median : '없음') + ' · 아무렇게나 ' + rm); }
@@ -2490,7 +2495,7 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
       W + width + ' 다) 팔 차례 — 들고 있는 것 가운데 다음 장날이 정한 날인 것 모두(장부 자료로 따로 센 것 그대로 · ' + (wantSell ? '들고 있는 것 ' + wantSell.hold + '개 · 팔 것 ' + wantSell.n + '개' : '자료 없음') + ') · 꾀별 · 값 낮은 것부터 · 누르면 회사 쪽', JSON.stringify({got: gs.slice(0, 3), want: ws.slice(0, 3), hold: b.p2.hold, n: b.p2.n, diff: gs.findIndex((x, i) => x !== ws[i])}).slice(0, 700));
     { const wy = wantSell ? wantSell.G.map(x => [x.k, String(x.n), x.base ?? '', x.dates.join(','), x.L.length + '곳 · 다음 장날이 ' + x.n + '일째', '왜 팔아요?', ...why51(x)].join('|')) : [];
       const gy = b.p2.G.map(x => [x.k, x.y?.days ?? '', x.y?.why ?? '', x.y?.buy ?? '', x.sub, x.y?.hd ?? '', ...(x.y?.L ?? [])].join('|')), dy = gy.findIndex((x, i) => x !== wy[i]);
-      const yt = b.p2.yt, wt = wantSell ? how51(wantSell.rand) : [];
+      const yt = b.p2.yt, wt = wantSell ? how51(wantSell.rand, wantSell.basis) : [];
       check(!wantSell || (JSON.stringify(gy) === JSON.stringify(wy) && fall51.ok && wantSell.cut === 88 && b.p2.ttl.some(x => x.startsWith('100원에 산 것이 88원 이하로 마치면, 정한 날 전이라도 그날 팔아요.')) && !b.p2.ttl.some(x => /88원 아래/.test(x))
           && (wantSell.n ? !!yt && yt.hd === '파는 날은 이렇게 정했어요' && JSON.stringify(yt.L) === JSON.stringify(wt) && yt.rand === String(wantSell.rand) && yt.a.length === 1 && yt.a[0][0] === '#/l/d' && yt.a[0][1] >= 47.5 : !yt)),
         W + width + ' 사) 팔 차례 「왜 팔아요?」(주문 1129-0724) — 목록 위 「파는 날은 이렇게 정했어요」(셈 쪽 고리 48 넘게) · 꾀 묶음마다 산 날 · 다음 장날이 며칠째 · 그 날수가 나온 까닭(장부 자료로 따로 만든 글 그대로 · 묶음 ' + (wantSell ? wantSell.G.length : 0) + ') · 글의 날수가 분석 fall36-v1 과 맞음 · 88원 이하',
