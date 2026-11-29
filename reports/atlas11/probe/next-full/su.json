@@ -1,9 +1,9 @@
 {
  "schema": "su-check-1",
- "at": "2026-11-29T08:14:05.153Z",
+ "at": "2026-11-29T13:25:36.111Z",
  "base": "https://aaa7377.com",
  "counts": {
-  "pass": 740,
+  "pass": 750,
   "fail": 0
  },
  "fails": [],
@@ -14,8 +14,8 @@
    "sun": true
   },
   "home": {
-   "screens": 17.36,
-   "links": 58
+   "screens": 1.91,
+   "links": 16
   },
   "t21": {
    "listed": 2557,
@@ -27,21 +27,17 @@
     "page": "sonja",
     "kids": [
      "sj-jh",
-     "sj-mind",
-     "sj-jl",
-     "sj-jkk",
-     "sj-j3",
      "sj-jst",
-     "sj-jnot",
-     "sj-jsafe",
+     "sj-mkt",
+     "sj-mind",
+     "sj-jkk",
+     "sj-jend",
      "sj-jmore",
-     "sj-cover",
-     "sj-sun",
-     "sj-s36",
      "sj-more",
+     "sj-jsafe",
      "sj-end"
     ],
-    "seals": 25,
+    "seals": 0,
     "hard": 4,
     "hardWords": "코스피,코스닥,주식,꽃"
    },
@@ -116,9 +112,9 @@
    "꽃"
   ],
   "speed": {
-   "lcp": 1016,
-   "cls": 0.939,
-   "pic": 1012
+   "lcp": 720,
+   "cls": 0.453,
+   "pic": 714
   },
   "white": {
    "light #/": {
@@ -130,6 +126,7 @@
     "h1": "rgb(29, 29, 31)",
     "frame": "none",
     "orn": 0,
+    "cover": 0,
     "tc": [
      "#F3F8F6"
     ]
@@ -233,6 +230,7 @@
     "h1": "rgb(29, 29, 31)",
     "frame": "none",
     "orn": 0,
+    "cover": 0,
     "tc": [
      "#F3F8F6"
     ]
@@ -1025,6 +1023,22 @@
      "물류·운송 5"
     ]
    }
+  },
+  "home1955": {
+   "H": 1611,
+   "fonts": [
+    17,
+    28,
+    19,
+    22
+   ],
+   "colors": [
+    "rgb(29, 29, 31)",
+    "rgb(99, 99, 102)",
+    "rgb(21, 101, 192)"
+   ],
+   "jstTop": 184,
+   "mindTop": 522
   }
  },
  "ok": true
