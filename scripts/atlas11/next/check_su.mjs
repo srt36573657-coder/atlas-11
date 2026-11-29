@@ -2542,7 +2542,10 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
     const texts = root ? [...root.querySelectorAll('*')].filter(el => !el.closest('svg') && own(el) && vis(el)) : [] /* 그림(svg) 속 글은 뺌 */, F = new Map(), C = new Map(), tag = el => (el.className?.baseVal ?? el.className ?? el.tagName) + ' 「' + own(el).slice(0, 12) + '」';
     for (const el of texts) { const s = getComputedStyle(el), f = Math.round(parseFloat(s.fontSize) * 100) / 100; if (!F.has(f)) F.set(f, [0, tag(el)]); F.get(f)[0]++; if (!C.has(s.color)) C.set(s.color, [0, tag(el)]); C.get(s.color)[0]++; }
     const jst = main?.querySelector(':scope > section.sj-jst'), mind = main?.querySelector(':scope > section.sj-mind'), rj = jst?.getBoundingClientRect(), rm = mind?.getBoundingClientRect();
-    return {main: !!main, H: Math.max(document.documentElement.scrollHeight, document.body.scrollHeight), vh: innerHeight, n: texts.length,
+    const taps = main ? [...main.querySelectorAll('a[href], button, summary, input, select, [role=button]')].filter(vis).length : -1; // 본문에 보이는 누르는 곳(주문 1129-2304 「열 개 안」 · 닫힌 서랍 안은 안 셈 · 머리 줄 · 탭 · 이야기 막대는 모든 쪽 같은 길이라 뺌)
+    const k3 = main?.querySelector(':scope > section.sj-jkk > div.sj-jk3'), j3 = [...(main?.querySelectorAll(':scope > details.sj-jmore > section.sj-j3 li.sj-j3i') ?? [])].map(li => li.getAttribute('data-k')); // 오늘의 꾀 칸 안 덜 잃은 꾀 셋 이름(주문 1129-2307)
+    const jk3 = k3 ? {wait: k3.hasAttribute('data-wait'), head: own(k3.querySelector(':scope > p.sj-jk3k') ?? k3), ks: [...k3.querySelectorAll('li.sj-jk3i')].map(li => li.getAttribute('data-k')), names: [...k3.querySelectorAll('li.sj-jk3i b.sj-jk3t')].map(own), nums: [...k3.querySelectorAll('li.sj-jk3i .sj-jk3n')].map(own), tap: k3.querySelectorAll('a, button, summary, input').length, shown: vis(k3)} : null;
+    return {taps, jk3, j3, main: !!main, H: Math.max(document.documentElement.scrollHeight, document.body.scrollHeight), vh: innerHeight, n: texts.length,
       fonts: [...F.entries()].map(([f, [k, t]]) => [f, k, t]), colors: [...C.entries()].map(([c, [k, t]]) => [c, k, t]),
       jstTop: rj ? Math.round(rj.top + scrollY) : null, mindTop: rm ? Math.round(rm.top + scrollY) : null,
       gone: document.querySelectorAll('#su main.sj-page > section.sj-cover, #su main.sj-page > section.sj-sun, #su main.sj-page > section.sj-s36, #su .sj-cover, #su img.sj-art, #su li.sj-tk').length};
@@ -2553,6 +2556,10 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
   check(v.n > 0 && v.colors.length <= 4, W + '처음 쪽 글 색 넷 안 — 검정 · 회색 · (오름 빨강 · 내림 파랑) · 어두운 단추 위 흰 글도 한 색으로 셈(주문 1129-1955)', JSON.stringify(v.colors).slice(0, 400));
   check(v.jstTop != null && v.mindTop != null && v.jstTop >= 0 && v.jstTop < v.vh && v.jstTop < v.mindTop, W + '「사기 전에 멈춤」 윗변이 첫 화면 안 · 격언보다 위(주문 1129-1955 「멈춤을 첫 화면 맨 위로」)', JSON.stringify({top: v.jstTop, mind: v.mindTop, vh: v.vh}));
   check(v.gone === 0, W + '처음 쪽 표지 · 형세 · 서른여섯 꾀 칸 0(꾀 탭으로 옮김 · 주문 1129-1955)', String(v.gone));
+  check(v.taps >= 0 && v.taps <= 10, W + '처음 쪽 본문에 보이는 누르는 곳 열 개 안(주문 1129-2304 · 닫힌 서랍 안 · 머리 줄 · 탭 · 이야기 막대는 뺌)', String(v.taps));
+  { const K = v.jk3, J = v.j3, names = K ? K.ks.map(x => S36C.NAME?.[x] ?? null) : []; // 오늘의 꾀 칸 안 덜 잃은 꾀 셋 이름 = 「오늘 더 보기」 덜 잃은 꾀 칸과 같은 셋 · 같은 차례 · 글만(누르는 곳 0)
+    check(J.length ? !!K && !K.wait && K.shown && K.head === '덜 잃은 꾀 셋' && JSON.stringify(K.ks) === JSON.stringify(J) && K.names.length === J.length && K.names.every((t, i) => t === names[i]) && K.nums.join() === J.map((_, i) => String(i + 1)).join() && K.tap === 0 : !K || K.wait === false,
+      W + '오늘의 꾀 칸 안 덜 잃은 꾀 셋 이름 — 「오늘 더 보기」 칸과 같은 셋 · 같은 차례 · 이름은 서른여섯 꾀 이름 · 글만(누르는 곳 0) · 자료가 없으면 빈 칸 없음(주문 1129-2307 · 1117-1859 「병법 3가지를 첫 페이지에 잘 보이게」)', JSON.stringify({K, J}).slice(0, 400)); }
   // 꾀 탭 — 자료가 맞는지는 이 검사가 따로 봄(su21.json s36n 서른여섯 · su21-s36.json 꼴 · 판 날 같음 · 바탕 글 아님)
   const ok52 = SN0 && !!G0 && !G0.fallback && G0.schema === 'su21-s36-1' && Array.isArray(G0.kinds) && G0.kinds.length === 36 && !!G0.lists && typeof G0.lists === 'object' && G0.asOf?.board === T0?.asOf?.board;
   await open(p, '#/k');

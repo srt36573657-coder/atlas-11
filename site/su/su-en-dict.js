@@ -575,6 +575,7 @@ export const EX = Object.freeze({
 "크게 사지 말고 지켜봐요.": "Don't buy big. Watch and wait.",
 "강 위쪽에 비가 오면 물거품이 밀려와요.": "When it rains upstream, foam comes down the river.",
 "덜 잃은 꾀": "Ploys that lost less",
+"덜 잃은 꾀 셋": "Three ploys that lost less",
 "꾀 차례를 불러오고 있어요.": "Loading the ploy order.",
 "꾀 차례 자료가 아직 없어요. 억지로 채우지 않았어요.": "There is no ploy-order data yet. We did not fill it in by force.",
 "가장 낮을 때": "Lowest",

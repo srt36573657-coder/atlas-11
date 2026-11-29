@@ -619,6 +619,7 @@ function jKkoe(T) {
       h('div', {class: 'sj-jktx'}, h('p', {class: 'sj-jk', text: '오늘의 꾀 · ' + no + '번째 꾀'}), h('h2', {class: 'sj-jkt', text: KNAME[k]}), typeof KMEAN[k] === 'string' ? h('p', {class: 'sj-jkm', text: KMEAN[k]}) : null),
       h('span', {class: 'sj-herostamp sj-jkst', 'aria-hidden': 'true'}, h('b', {text: no}), h('small', {text: '번째'}))),
     yd,
+    jk3Box(T), // 덜 잃은 꾀 셋 이름(주문 1129-2307)
     h('p', {class: 'sj-jks', text: why}),
     h('p', {class: 'sj-jkr', 'data-wait': ''}),
     h('a', {class: 'sj-jbtn sj-jbtn2', href: '#/k/' + k, text: '이 꾀 보기'}));
@@ -633,9 +634,9 @@ function jRecFill(sec, g) {
 }
 function jTop3Wait() { return h('section', {class: 'sj-sec sj-j3', 'aria-label': '덜 잃은 꾀', 'data-wait': ''}, h('p', {class: 'sj-jk', text: '덜 잃은 꾀'}), h('p', {class: 'sj-j3w', text: '꾀 차례를 불러오고 있어요.'})); }
 /** 덜 잃은 꾀 셋 — 형세가 있으면 그 땅의 덜 잃은 차례(sun.rank) · 없으면 정산 기록에서 가장 낮을 때가 높은 꾀부터(손실 먼저) · 서른여섯 모두는 꾀 탭 */
-function jTop3Fill(sec, g, T) {
-  if (!sec?.isConnected) return;
-  const S = okSun(T.sun) ? T.sun : null;
+/** 덜 잃은 꾀 셋 셈 — 형세가 있으면 그 땅의 덜 잃은 차례(sun.rank) · 없으면 정산 기록에서 가장 낮을 때가 높은 꾀부터 · {L, lead}(오늘 더 보기 칸 · 오늘의 꾀 칸 이름 줄이 같은 셈을 씀 — 주문 1129-2307) */
+export function top3Of(g, T) {
+  const S = okSun(T?.sun) ? T.sun : null;
   let L = [], lead = '';
   if (S && Array.isArray(S.rank)) {
     L = S.rank.filter(r => typeof KNAME[r.k] === 'string').slice(0, 3).map(r => ({k: r.k, r}));
@@ -644,6 +645,25 @@ function jTop3Fill(sec, g, T) {
     L = g.kinds.map(k => { const e = trPath(g, k); return e && typeof KNAME[k] === 'string' ? {k, e} : null; }).filter(Boolean).sort((a, b) => b.e.low - a.e.low || b.e.now - a.e.now).slice(0, 3);
     lead = L.length ? mday(L[0].e.d0) + '부터 ' + mday(L[0].e.d1) + '까지 가짜 돈 100원으로 셌어요. 100원이 가장 덜 내려간 꾀부터 놓았어요. 잃지 않는 것이 먼저예요.' : '';
   }
+  return {L, lead};
+}
+/** 오늘의 꾀 칸 안 덜 잃은 꾀 셋 이름 줄(주문 1129-2307 · 사장님 23:07 「어 그래」 — 주문 1117-1859 「병법 3가지를 첫 페이지에 잘 보이게」)
+ *  이름만 글로(누르는 곳을 늘리지 않음 · 주문 1129-2304 본문 누르는 곳 열 개 안) · 그림 · 숫자 · 자세한 것은 「오늘 더 보기」 덜 잃은 꾀 칸과 꾀 탭 */
+export const JK3 = '덜 잃은 꾀 셋';
+const jk3List = L => h('ol', {class: 'sj-jk3l'}, ...L.map((q, i) => h('li', {class: 'sj-jk3i', 'data-k': q.k}, h('span', {class: 'sj-jk3n', 'aria-hidden': 'true', text: String(i + 1)}), h('b', {class: 'sj-jk3t', text: KNAME[q.k]}))));
+function jk3Box(T) {
+  const {L} = top3Of(null, T); // 형세가 있으면 바로(첫 칠함에 · 밀림 없음) · 없으면 꾀 칸 자료를 받은 뒤 채움
+  return h('div', {class: 'sj-jk3', 'aria-label': JK3, ...(L.length ? {} : {'data-wait': ''})}, h('p', {class: 'sj-jk3k', text: JK3}), L.length ? jk3List(L) : null);
+}
+function jk3Fill(sec, g, T) {
+  const d = sec?.querySelector(':scope > .sj-jk3'); if (!d?.isConnected || !d.hasAttribute('data-wait')) return;
+  const {L} = top3Of(g, T);
+  if (!L.length) { d.remove(); return; } // 자료가 없는 날 — 빈 칸을 남기지 않음(억지로 채우지 않음)
+  d.append(jk3List(L)); d.removeAttribute('data-wait');
+}
+function jTop3Fill(sec, g, T) {
+  if (!sec?.isConnected) return;
+  const {L, lead} = top3Of(g, T);
   sec.querySelector(':scope > .sj-j3w')?.remove();
   if (!L.length) { sec.append(h('p', {class: 'sj-j3w', text: '꾀 차례 자료가 아직 없어요. 억지로 채우지 않았어요.'})); sec.removeAttribute('data-wait'); return; }
   const VV = L.flatMap(q => (Array.isArray(q.e?.v) ? q.e.v : [])), lo0 = VV.length ? Math.min(100, ...VV) : null, hi0 = VV.length ? Math.max(100, ...VV) : null;
@@ -741,7 +761,7 @@ export async function vSonja(X, shell = null) {
     const g = has36 ? await X.get(D36).catch(() => null) : null, G = ok36(g, T) ? g : null; // 꾀 칸 자료가 없는 날(s36n 없음)은 부르지 않음 — 없는 파일을 부르면 화면 오류(미리 보기 sonja-today4 1/11)
     if (!main.isConnected) return;
     coDayFill(main.querySelector('section.sj-coday'), G); // 오늘 더 보기 안(잡스 판)
-    jRecFill(main.querySelector(':scope > section.sj-jkk'), G); jTop3Fill(main.querySelector('section.sj-j3'), G, T); // 덜 잃은 꾀 셋 = 오늘 더 보기 안(주문 1129-1955)
+    jRecFill(main.querySelector(':scope > section.sj-jkk'), G); jk3Fill(main.querySelector(':scope > section.sj-jkk'), G, T); jTop3Fill(main.querySelector('section.sj-j3'), G, T); // 덜 잃은 꾀 셋 = 오늘 더 보기 안(주문 1129-1955)
     hardOf(); main.removeAttribute('data-wait');
   };
   const dock = dockNav(1, nextOf(T)), tabs = tabNav(0, X.cur?.()?.code ?? null); // 응원 한 줄 · 지금 시장 한 줄은 main 안(잡스 판 — 오늘 · 오늘의 땅)
