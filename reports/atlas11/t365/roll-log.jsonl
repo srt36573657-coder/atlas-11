@@ -1215,3 +1215,4 @@
 {"at":"2026-11-29T02:59:46.074Z","kst":"2026-11-29 11:59","slot":"12:00","result":"바꿈","served":"rolled","asOf":"2026-11-27","base":"2026-10-30","in":0,"out":0,"inspectFail":0,"surge":"pick","why":null}
 {"at":"2026-11-29T03:59:20.263Z","kst":"2026-11-29 12:59","slot":null,"result":"바꿈","served":"rolled","asOf":"2026-11-27","base":"2026-10-30","in":0,"out":0,"inspectFail":0,"surge":"carry","why":null}
 {"at":"2026-11-29T04:59:32.100Z","kst":"2026-11-29 13:59","slot":"14:00","result":"바꿈","served":"rolled","asOf":"2026-11-27","base":"2026-10-30","in":0,"out":0,"inspectFail":0,"surge":"pick","why":null}
+{"at":"2026-11-29T05:54:27.591Z","kst":"2026-11-29 14:54","slot":null,"result":"바꿈","served":"rolled","asOf":"2026-11-27","base":"2026-10-30","in":0,"out":0,"inspectFail":0,"surge":"carry","why":null}
