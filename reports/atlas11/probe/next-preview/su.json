@@ -1,9 +1,9 @@
 {
  "schema": "su-check-1",
- "at": "2026-11-29T00:23:12.640Z",
+ "at": "2026-11-29T05:41:30.495Z",
  "base": "http://127.0.0.1:8826",
  "counts": {
-  "pass": 667,
+  "pass": 668,
   "fail": 0
  },
  "fails": [],
@@ -14,7 +14,7 @@
    "sun": false
   },
   "home": {
-   "screens": 3.93,
+   "screens": 4.16,
    "links": 16
   },
   "t21": {
@@ -57,8 +57,8 @@
      "sj-end"
     ],
     "seals": 0,
-    "hard": 2,
-    "hardWords": "주식,종가"
+    "hard": 1,
+    "hardWords": "주식"
    },
    {
     "h1": "왜 사?",
@@ -73,8 +73,8 @@
      "sj-end"
     ],
     "seals": 0,
-    "hard": 1,
-    "hardWords": "주식"
+    "hard": 0,
+    "hardWords": ""
    },
    {
     "h1": "내 매매일지",
@@ -88,21 +88,20 @@
      "sj-end"
     ],
     "seals": 0,
-    "hard": 1,
-    "hardWords": "코스피"
+    "hard": 2,
+    "hardWords": "코스피,주식"
    }
   ],
-  "hard": 7,
+  "hard": 6,
   "hardWords": [
    "코스피",
    "코스닥",
-   "주식",
-   "종가"
+   "주식"
   ],
   "speed": {
-   "lcp": 2468,
+   "lcp": 2488,
    "cls": 0.944,
-   "pic": 2364
+   "pic": 2368
   },
   "white": {
    "light #/": {
