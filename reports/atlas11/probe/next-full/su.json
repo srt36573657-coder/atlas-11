@@ -1,9 +1,9 @@
 {
  "schema": "su-check-1",
- "at": "2026-11-29T14:45:00.748Z",
+ "at": "2026-11-29T18:15:23.390Z",
  "base": "https://aaa7377.com",
  "counts": {
-  "pass": 752,
+  "pass": 758,
   "fail": 0
  },
  "fails": [],
@@ -14,8 +14,8 @@
    "sun": true
   },
   "home": {
-   "screens": 1.87,
-   "links": 16
+   "screens": 1.91,
+   "links": 18
   },
   "t21": {
    "listed": 2557,
@@ -112,9 +112,9 @@
    "꽃"
   ],
   "speed": {
-   "lcp": 760,
-   "cls": 0.454,
-   "pic": 755
+   "lcp": 776,
+   "cls": 0.421,
+   "pic": 772
   },
   "white": {
    "light #/": {
@@ -1025,7 +1025,7 @@
    }
   },
   "home1955": {
-   "H": 1581,
+   "H": 1615,
    "fonts": [
     17,
     28,
@@ -1037,8 +1037,8 @@
     "rgb(99, 99, 102)",
     "rgb(21, 101, 192)"
    ],
-   "jstTop": 184,
-   "mindTop": 522
+   "jstTop": 242,
+   "mindTop": 556
   }
  },
  "ok": true

@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-grow-check-1",
- "at": "2026-11-29T14:55:19.051Z",
+ "at": "2026-11-29T18:25:52.526Z",
  "base": "https://aaa7377.com",
  "asOf": "2026-11-27",
  "companies": 2557,
@@ -32,15 +32,15 @@
    }
   }
  },
- "seconds": 434,
+ "seconds": 504,
  "time": {
-  "old": 249.5,
-  "new": 211.3,
-  "wall": 434.4,
+  "old": 320.4,
+  "new": 269.6,
+  "wall": 503.5,
   "opensOld": 7682,
   "opensNew": 10286,
-  "oldPct": 57.4,
-  "oldShare": 54.2
+  "oldPct": 63.6,
+  "oldShare": 54.3
  },
  "net": {
   "req": 5130,
