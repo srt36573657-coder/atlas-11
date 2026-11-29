@@ -1,12 +1,17 @@
 {
  "schema": "su-check-1",
- "at": "2026-11-29T07:18:02.881Z",
+ "at": "2026-11-29T11:38:19.129Z",
  "base": "http://127.0.0.1:8826",
  "counts": {
-  "pass": 668,
-  "fail": 0
+  "pass": 677,
+  "fail": 1
  },
- "fails": [],
+ "fails": [
+  [
+   "느린 4G 가장 큰 그림 2.5초 안",
+   "2588ms"
+  ]
+ ],
  "m": {
   "data": {
    "fk": "g01",
@@ -14,7 +19,7 @@
    "sun": false
   },
   "home": {
-   "screens": 4.16,
+   "screens": 1.72,
    "links": 16
   },
   "t21": {
@@ -27,17 +32,14 @@
     "page": "sonja",
     "kids": [
      "sj-jh",
-     "sj-mind",
-     "sj-jl",
-     "sj-jkk",
-     "sj-j3",
      "sj-jst",
-     "sj-jnot",
-     "sj-jsafe",
+     "sj-mkt",
+     "sj-mind",
+     "sj-jkk",
+     "sj-jend",
      "sj-jmore",
-     "sj-cover",
-     "sj-sun",
      "sj-more",
+     "sj-jsafe",
      "sj-end"
     ],
     "seals": 0,
@@ -99,9 +101,9 @@
    "주식"
   ],
   "speed": {
-   "lcp": 2384,
-   "cls": 0.944,
-   "pic": 2310
+   "lcp": 2588,
+   "cls": 0.409,
+   "pic": 2460
   },
   "white": {
    "light #/": {
@@ -113,6 +115,7 @@
     "h1": "rgb(29, 29, 31)",
     "frame": "none",
     "orn": 0,
+    "cover": 0,
     "tc": [
      "#F3F8F6"
     ]
@@ -201,6 +204,7 @@
     "h1": "rgb(29, 29, 31)",
     "frame": "none",
     "orn": 0,
+    "cover": 0,
     "tc": [
      "#F3F8F6"
     ]
@@ -964,7 +968,22 @@
     },
     "themes": []
    }
+  },
+  "home1955": {
+   "H": 1454,
+   "fonts": [
+    17,
+    28,
+    19,
+    22
+   ],
+   "colors": [
+    "rgb(29, 29, 31)",
+    "rgb(99, 99, 102)"
+   ],
+   "jstTop": 184,
+   "mindTop": 496
   }
  },
- "ok": true
+ "ok": false
 }

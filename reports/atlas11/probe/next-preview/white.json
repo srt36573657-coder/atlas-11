@@ -1,6 +1,6 @@
 {
  "schema": "golttori-check-white-1",
- "at": "2026-11-29T07:17:04.028Z",
+ "at": "2026-11-29T11:37:14.008Z",
  "base": "http://127.0.0.1:8826",
  "mock": null,
  "counts": {
@@ -13,7 +13,7 @@
    "bodyLum": 1,
    "chars": 122,
    "blocks": {
-    "ess": 5626,
+    "ess": 5601,
     "find": 776,
     "today": 3679,
     "gdr": 4946,
@@ -217,11 +217,11 @@
    "bodyLum": 1,
    "chars": 122,
    "blocks": {
-    "ess": 5503,
+    "ess": 5708,
     "find": 776,
-    "today": 3679,
-    "gdr": 4946,
-    "all": 5357
+    "today": 3800,
+    "gdr": 5125,
+    "all": 5561
    },
    "tabsTop": 776,
    "lowContrast": [],
@@ -667,8 +667,8 @@
    }
   },
   "speed": {
-   "lcp": 2132,
-   "inp": 64,
+   "lcp": 2156,
+   "inp": 80,
    "cls": 0.006
   }
  },
