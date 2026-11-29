@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-cond-1",
- "at": "2026-11-29T14:23:00.899Z",
+ "at": "2026-11-29T17:27:27.780Z",
  "base": "http://127.0.0.1:8826",
  "asOf": "2026-11-27",
  "combos": 100,
@@ -12,15 +12,15 @@
   "widths"
  ],
  "full": true,
- "seconds": 34,
+ "seconds": 53,
  "time": {
-  "old": 10.2,
-  "new": 13.4,
-  "wall": 34.5,
+  "old": 20.5,
+  "new": 25.2,
+  "wall": 52.6,
   "opensOld": 654,
   "opensNew": 681,
-  "oldPct": 29.6,
-  "oldShare": 43.2
+  "oldPct": 38.9,
+  "oldShare": 44.8
  },
  "net": {
   "req": 3,
