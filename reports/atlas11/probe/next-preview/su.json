@@ -1,9 +1,9 @@
 {
  "schema": "su-check-1",
- "at": "2026-11-29T07:18:02.881Z",
+ "at": "2026-11-29T12:02:06.049Z",
  "base": "http://127.0.0.1:8826",
  "counts": {
-  "pass": 668,
+  "pass": 678,
   "fail": 0
  },
  "fails": [],
@@ -14,7 +14,7 @@
    "sun": false
   },
   "home": {
-   "screens": 4.16,
+   "screens": 1.72,
    "links": 16
   },
   "t21": {
@@ -27,17 +27,14 @@
     "page": "sonja",
     "kids": [
      "sj-jh",
-     "sj-mind",
-     "sj-jl",
-     "sj-jkk",
-     "sj-j3",
      "sj-jst",
-     "sj-jnot",
-     "sj-jsafe",
+     "sj-mkt",
+     "sj-mind",
+     "sj-jkk",
+     "sj-jend",
      "sj-jmore",
-     "sj-cover",
-     "sj-sun",
      "sj-more",
+     "sj-jsafe",
      "sj-end"
     ],
     "seals": 0,
@@ -99,9 +96,9 @@
    "주식"
   ],
   "speed": {
-   "lcp": 2384,
-   "cls": 0.944,
-   "pic": 2310
+   "lcp": 2388,
+   "cls": 0.432,
+   "pic": 2383
   },
   "white": {
    "light #/": {
@@ -113,6 +110,7 @@
     "h1": "rgb(29, 29, 31)",
     "frame": "none",
     "orn": 0,
+    "cover": 0,
     "tc": [
      "#F3F8F6"
     ]
@@ -201,6 +199,7 @@
     "h1": "rgb(29, 29, 31)",
     "frame": "none",
     "orn": 0,
+    "cover": 0,
     "tc": [
      "#F3F8F6"
     ]
@@ -964,6 +963,21 @@
     },
     "themes": []
    }
+  },
+  "home1955": {
+   "H": 1454,
+   "fonts": [
+    17,
+    28,
+    19,
+    22
+   ],
+   "colors": [
+    "rgb(29, 29, 31)",
+    "rgb(99, 99, 102)"
+   ],
+   "jstTop": 184,
+   "mindTop": 496
   }
  },
  "ok": true

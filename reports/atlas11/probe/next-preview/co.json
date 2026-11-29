@@ -6,7 +6,7 @@
  "all": true,
  "limit": null,
  "widths": 28,
- "at": "2026-11-29T07:28:15.108Z",
+ "at": "2026-11-29T12:12:54.693Z",
  "shard": "all/3",
  "units": {
   "total": 2566,
@@ -34,14 +34,14 @@
  "seconds": 117,
  "secondsSum": 351,
  "time": {
-  "old": 82.9,
-  "new": 129.1,
+  "old": 81.3,
+  "new": 127.4,
   "wall": 116.8,
-  "wallSum": 350,
+  "wallSum": 350.3,
   "opensOld": 2557,
   "opensNew": 2648,
-  "oldPct": 23.7,
-  "oldShare": 39.1
+  "oldPct": 23.2,
+  "oldShare": 39
  },
  "net": {
   "req": 2525,
