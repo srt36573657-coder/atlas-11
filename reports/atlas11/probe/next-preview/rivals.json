@@ -1,21 +1,21 @@
 {
  "schema": "atlas11-next-rivals-1",
- "at": "2026-11-29T05:44:07.542Z",
+ "at": "2026-11-29T07:19:16.810Z",
  "base": "http://127.0.0.1:8826",
  "asOf": "2026-11-27",
  "companies": 2557,
  "missing": 7,
  "all": true,
  "limit": null,
- "seconds": 111,
+ "seconds": 70,
  "time": {
-  "old": 80.1,
-  "new": 86,
-  "wall": 110.7,
+  "old": 52,
+  "new": 52.8,
+  "wall": 70.3,
   "opensOld": 5130,
   "opensNew": 5195,
-  "oldPct": 72.3,
-  "oldShare": 48.2
+  "oldPct": 73.9,
+  "oldShare": 49.6
  },
  "net": {
   "req": 5133,
@@ -33,7 +33,7 @@
  "counts": {
   "sec": {
    "pick": 0,
-   "compare": 105
+   "compare": 66
   },
   "글 마디": 51562,
   "숫자 낱말": 51367,
