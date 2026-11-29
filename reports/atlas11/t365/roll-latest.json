@@ -1,20 +1,20 @@
 {
  "schema": "atlas-t365-update-1",
- "at": "2026-11-29T21:59:57.127Z",
- "kst": "2026-11-30 06:59",
+ "at": "2026-11-29T23:00:07.346Z",
+ "kst": "2026-11-30 08:00",
  "slot": null,
- "reason": "07:00 회차",
+ "reason": "08:00 회차",
  "ci": true,
  "version": "ml-v1",
  "result": "그대로",
  "served": "rolled",
  "why": "새 값 없음 — 앞 회차와 같은 값으로 다시 만듦",
  "fetch": {
-  "file": "../../../../../tmp/atlas-roll-sPkYHo/closes/20261129T215957Z.json.gz",
+  "file": "../../../../../tmp/atlas-roll-IYh2jp/closes/20261129T230007Z.json.gz",
   "ok": 2557,
   "failed": 0,
   "last": "20261127",
-  "sec": 109,
+  "sec": 110,
   "firstErrors": []
  },
  "asOf": "2026-11-27",
@@ -125,7 +125,7 @@
   "nEach": 111,
   "fail": 0,
   "ok": true,
-  "ms": 506,
+  "ms": 463,
   "lenses": [
    {
     "key": "apple",
@@ -140,7 +140,7 @@
     "name": "구글",
     "n": 111,
     "fail": 0,
-    "things": 641934,
+    "things": 641849,
     "first": []
    },
    {
@@ -148,7 +148,7 @@
     "name": "클로드",
     "n": 111,
     "fail": 0,
-    "things": 489549,
+    "things": 489498,
     "first": []
    },
    {
@@ -156,14 +156,14 @@
     "name": "CIA",
     "n": 111,
     "fail": 0,
-    "things": 188615,
+    "things": 188598,
     "first": []
    }
   ]
  },
  "home": {
   "ok": true,
-  "kst": "2026-11-30 07:03",
+  "kst": "2026-11-30 08:03",
   "live": false,
   "idx": true,
   "flows": true,
@@ -171,7 +171,7 @@
   "us": true,
   "stale": {},
   "errors": [],
-  "alerts": 2
+  "alerts": 1
  },
  "homeFetch": {
   "ok": 10,
@@ -209,12 +209,12 @@
   {
    "name": "일봉 받기",
    "code": 0,
-   "sec": 109.4
+   "sec": 109.6
   },
   {
    "name": "후보 표",
    "code": 0,
-   "sec": 3.3
+   "sec": 3.1
   },
   {
    "name": "바탕 회사 고르기(멍거 · 린치 조건)",
@@ -234,22 +234,22 @@
   {
    "name": "사이트 자료",
    "code": 0,
-   "sec": 10.6
+   "sec": 10.3
   },
   {
    "name": "사이트 자료 따로 세기",
    "code": 0,
-   "sec": 3.8
+   "sec": 3.4
   },
   {
    "name": "7단 범위 셈",
    "code": 0,
-   "sec": 62.4
+   "sec": 57.3
   },
   {
    "name": "7단 범위 따로 세기",
    "code": 0,
-   "sec": 30.6
+   "sec": 30.3
   },
   {
    "name": "첫 화면 원문 받기",
@@ -274,7 +274,7 @@
   {
    "name": "조건 찾기 셈",
    "code": 0,
-   "sec": 0.4
+   "sec": 0.3
   },
   {
    "name": "조건 찾기 따로 세기",
