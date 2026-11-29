@@ -1,9 +1,9 @@
 {
  "schema": "su-check-1",
- "at": "2026-11-29T01:18:04.858Z",
+ "at": "2026-11-29T06:17:34.459Z",
  "base": "https://aaa7377.com",
  "counts": {
-  "pass": 739,
+  "pass": 740,
   "fail": 0
  },
  "fails": [],
@@ -14,7 +14,7 @@
    "sun": true
   },
   "home": {
-   "screens": 16.7,
+   "screens": 17.36,
    "links": 58
   },
   "t21": {
@@ -42,8 +42,8 @@
      "sj-end"
     ],
     "seals": 25,
-    "hard": 7,
-    "hardWords": "코스피,코스닥,주식,업종,꽃,외국인,기관"
+    "hard": 4,
+    "hardWords": "코스피,코스닥,주식,꽃"
    },
    {
     "h1": "우두머리 잡기",
@@ -58,8 +58,8 @@
      "sj-end"
     ],
     "seals": 4,
-    "hard": 2,
-    "hardWords": "주식,종가"
+    "hard": 1,
+    "hardWords": "주식"
    },
    {
     "h1": "한진칼",
@@ -74,7 +74,7 @@
     ],
     "seals": 0,
     "hard": 2,
-    "hardWords": "코스피,업종"
+    "hardWords": "코스피,주식"
    },
    {
     "h1": "왜 사?",
@@ -89,8 +89,8 @@
      "sj-end"
     ],
     "seals": 0,
-    "hard": 1,
-    "hardWords": "주식"
+    "hard": 0,
+    "hardWords": ""
    },
    {
     "h1": "내 매매일지",
@@ -104,25 +104,21 @@
      "sj-end"
     ],
     "seals": 0,
-    "hard": 1,
-    "hardWords": "코스피"
+    "hard": 2,
+    "hardWords": "코스피,주식"
    }
   ],
-  "hard": 13,
+  "hard": 9,
   "hardWords": [
    "코스피",
    "코스닥",
    "주식",
-   "업종",
-   "꽃",
-   "외국인",
-   "기관",
-   "종가"
+   "꽃"
   ],
   "speed": {
-   "lcp": 944,
+   "lcp": 928,
    "cls": 0.939,
-   "pic": 922
+   "pic": 844
   },
   "white": {
    "light #/": {
