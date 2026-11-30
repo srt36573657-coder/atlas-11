@@ -31,7 +31,7 @@ const base = String(arg('--base', 'http://127.0.0.1:8826')).replace(/\/$/, ''), 
 const R = {schema: 'su-check-1', at: new Date().toISOString(), base, counts: {pass: 0, fail: 0}, fails: [], m: {}};
 const check = (ok, name, why = '') => { if (ok) R.counts.pass++; else { R.counts.fail++; R.fails.push([name, String(why).slice(0, 300)]); console.log('실패', name, why ? '— ' + String(why).slice(0, 300) : ''); } };
 const SAFE = '지난 기록만 보여 줘요. 앞날을 맞히지 않고 사고팔기를 권하지 않아요.';
-const LINK_OK = /^(https:\/\/finance\.naver\.com\/item\/(news|coinfo)\.naver\?code=[0-9A-Z]{6}|#\/|#\/[kqpjold]|#\/l\/[abds]|#\/[cqp]\/[0-9A-Z]{6}|#\/k\/g(0[1-9]|[12]\d|3[0-6])|#\/r\/t|#\/gift|\/next\/|\/next\/\?lang=en|\/next\/#\/(why|share|gift|me|jinhwa|find)(\/[0-9A-Z]{6})?|\/hello\.html|https:\/\/shin-yxy\.gino\.im\/|\/next\/\?(lang=en&)?su=[a-z]+#\/(?!(talk|surge|cal|today)(\/|$))[\w\/.%-]*|\/(hello|letter|invite|privacy)\.html\?su=[a-z]+(#[\w-]+)?|\/su\/privacy\.html(#[\w-]+)?)$/; // 주문 1115-2328 — 손자병법 길뿐: 첫 쪽 #/ · 꾀 모음 #/k · 사고팔 #/d(주문 1128-1609) · 꾀 #/k/g01 ~ g36 · 회사 #/c/<번호> · 멈춤 #/q(/<번호>) · #/p · 일지 #/j · 정산 #/r/t · 선물 · /next/ 옛 쪽(찾기 · 고객센터 …) · 지운 쪽(#/b · #/m · #/n · #/s · #/f · #/r · #/r/<서랍> · #/i/<업종> · #/c/<번호>/more · t · y)으로 가는 고리 0 // 주문 1114-1306 ⑧ · ② — 옛 기능 쪽 #/g · 닫히는 옛 쪽(#/talk · #/surge · #/cal · #/today)과 /atlas/ 화면으로 가는 고리 0
+const LINK_OK = /^(https:\/\/finance\.naver\.com\/item\/(news|coinfo)\.naver\?code=[0-9A-Z]{6}|#\/|#\/[kqpjoldm]|#\/l\/[abds]|#\/[cqp]\/[0-9A-Z]{6}|#\/k\/g(0[1-9]|[12]\d|3[0-6])|#\/r\/t|#\/gift|\/next\/|\/next\/\?lang=en|\/next\/#\/(why|share|gift|me|jinhwa|find)(\/[0-9A-Z]{6})?|\/hello\.html|https:\/\/shin-yxy\.gino\.im\/|\/next\/\?(lang=en&)?su=[a-z]+#\/(?!(talk|surge|cal|today)(\/|$))[\w\/.%-]*|\/(hello|letter|invite|privacy)\.html\?su=[a-z]+(#[\w-]+)?|\/su\/privacy\.html(#[\w-]+)?)$/; // 주문 1115-2328 — 손자병법 길뿐: 첫 쪽 #/ · 꾀 모음 #/k · 사고팔 #/d(주문 1128-1609) · 꾀 #/k/g01 ~ g36 · 회사 #/c/<번호> · 멈춤 #/q(/<번호>) · #/p · 일지 #/j · 정산 #/r/t · 선물 · /next/ 옛 쪽(찾기 · 고객센터 …) · 지운 쪽(#/b · #/m · #/n · #/s · #/f · #/r · #/r/<서랍> · #/i/<업종> · #/c/<번호>/more · t · y)으로 가는 고리 0 // 주문 1114-1306 ⑧ · ② — 옛 기능 쪽 #/g · 닫히는 옛 쪽(#/talk · #/surge · #/cal · #/today)과 /atlas/ 화면으로 가는 고리 0
 
 /** 자료에서 따로 셈(화면 코드 site/su/su-data.js 를 쓰지 않음) */
 const J = async u => { const r = await fetch(base + u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
@@ -80,7 +80,7 @@ const FK = sun0 ? T0.sun.rank[0].k : 'g01';
 const SN0 = !!T0?.s36n && typeof T0.s36n === 'object' && Object.values(T0.s36n).length === 36 && Object.values(T0.s36n).every(x => Number.isInteger(x) && x >= 0); // 쪽은 이 수가 있을 때만 꾀 칸 자료를 받음
 const FC = SN0 ? (Array.isArray(G0?.lists?.[FK]) ? G0.lists[FK] : []).find(c => /^[0-9A-Z]{6}$/.test(c?.code ?? '') && typeof c.name === 'string') ?? null : null;
 // 지운 쪽(주문 1115-2328) — 옛 고리로 오면 첫 쪽 · 주소 #/
-const GONE = ['#/b', '#/m', '#/m/fall', '#/n', '#/s', '#/f', '#/r', '#/r/m', '#/r/w', '#/r/d', '#/r/y', '#/r/k', '#/r/i', '#/r/c', '#/r/s', '#/r/n', '#/r/005930', '#/i/' + encodeURIComponent('반도체'), '#/c/005930/more', '#/c/005930/t', '#/c/005930/y/hot', '#/g', '#/g/hot'];
+const GONE = ['#/b', '#/m/fall', '#/n', '#/s', '#/f', '#/r', '#/r/m', '#/r/w', '#/r/d', '#/r/y', '#/r/k', '#/r/i', '#/r/c', '#/r/s', '#/r/n', '#/r/005930', '#/i/' + encodeURIComponent('반도체'), '#/c/005930/more', '#/c/005930/t', '#/c/005930/y/hot', '#/g', '#/g/hot']; // 주문 1130-1243 — #/m 은 명심 쪽(멈춤 탭 안 · 검사 56)이라 지운 쪽에서 뺌 · 옛 땅 지도 #/m/<땅> 은 그대로 지운 쪽
 R.m.data = {fk: FK, fc: FC?.name ?? null, sun: sun0};
 
 const browser = await chromium.launch(process.env.PW_EXE ? {executablePath: process.env.PW_EXE} : {});
@@ -2651,6 +2651,116 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
       W + width + ' 다) 카드 글에 쓰지 않는 말 · 「%」 · 영어 · 한자 0 · 「지난 기록이에요. 사고팔기를 권하지 않아요.」 · 누르는 곳 「이 꾀 보기」 하나(48 넘게)', JSON.stringify({words, bad, no: g.no, taps: g.taps}).slice(0, 400));
     check(!g.red.length, W + width + ' 라) 빨강 0 — 그림 카드 · 지금 시장 칸의 글 · 칠 · 테 · 바탕(그림 속 칠까지)', JSON.stringify(g.red));
     check(JSON.stringify(g.ix) === JSON.stringify(ixWant) && g.ixDn, W + width + ' 마) 지금 시장 값 둘 = su21.json now(소수 둘째 자리 · 「232.87 올랐어요」 한 줄 · 그날 값이 아니면 「○월 ○일 마지막 값」) · 내린 값만 파랑 · 자료가 없으면 값 줄 0', JSON.stringify({want: ixWant, got: g.ix, dn: g.ixDn}).slice(0, 400));
+    await ctx.close();
+  }
+}
+{ // 56 주문 1130-1243(사장님 2026-11-30(서울) 12:43 「… 이제안대로 만들어야 하는데 정말 초 전문가 답게」 · 13:23 「어 맞아」) — 박승혁 님 「명심(원칙 · 용어 · 상식)」 메뉴 = 멈춤 탭 안 새 쪽 #/m(설계 docs/design/su-face-2026-11-30/prep36/C06 · B08 · D04 ④)
+  //   가) #/m 이 열림 · 차례 = 머리 → 오늘의 명심 → 원칙 열 가지 → 낱말 찾기 → 초보 상식 → 우리가 하지 않는 일 → 끝 줄 · 켜진 탭 「멈춤」 하나 · 맨 위 갈래 줄 「왜 사? · 명심」(명심 켜짐 · 머리 줄 아래 · main 바로 위 · 48 · 17 넘게)
+  //   나) 글 17 넘게(서랍을 열어도) · 누르는 곳 48 넘게 · 가로 넘침 0(390 · 320 · 320 큰 글씨) · 쓰지 않는 말 0 · 한자 · 영어 글자 · 「%」 · 「수익」 0(속담 · 찾은 어려운 말 같은 남의 글 data-proper 빼고) · 빨강 글 0 · 쪽 규칙(pageRules)
+  //   다) 오늘의 명심 = 자료 날짜(su21.json asOf.board · 휴대폰 시계 아님)의 한 해 몇째 날 n — n 을 3으로 나눈 나머지 0 원칙 · 1 낱말 · 2 상식 · 그 갈래 차례 = n 을 3으로 나눈 몫 % 갈래 수(원칙은 8 · 9 뺀 여덟 · 낱말은 쪽의 가나다 단추 차례 · 상식은 쪽의 카드 차례) — 이 검사가 따로 셈 · 카드 한 꼴(이름표 17 · 큰 한 줄 22 · 풀이 19 · 단추 하나 48)
+  //   라) 원칙 열 가지 = 속담 열 줄 글자 그대로(su-mind-core.js MIND10 · 짝 손자병법 말) · 초보 상식 셋 = 알아 둘 것 · 까닭 · 해 보는 법 — 문장마다 사이트의 「왜 사?」 글(/su/su-why.js 를 받아 맞댐)에 그대로 있음 · 카드 안 단추 0 · 셋 아래 「왜 사?」 단추 하나
+  //      · 우리가 하지 않는 일 넷 = 첫 쪽과 같은 글 · 낱말 단추 가나다 · 옛 수르 말 0
+  //   마) 낱말 찾기(390) — 「코스피」 = 쉬운 말 사전 뜻 · 「종가」 = 「그날 마지막 값」(사전 EASY) · 없는 말 = 「찾는 낱말이 없어요」 · 「돈」 = 낱말 넷만 남김 · 단추 「꾀」를 누르면 그 뜻
+  //   바) 「왜 사?」 첫 물음 쪽 맨 위 같은 갈래 줄(「왜 사?」 켜짐) · 「명심」을 누르면 #/m · 둘째 물음부터는 줄 없음(답 셋이 첫 화면 안 그대로 · 주문 1120-0001)
+  //   사) 영어판(?hl=en) #/m — 한국어 글 0(속담 · 손자병법 말까지 · 회사 이름 같은 data-proper 는 빼고) · 낱말 찾기는 영어 글로도(「kospi」) · 뜻도 영어 · 쪽 이름 영어
+  const W = '56 ', ORDER56 = ['sj-ph', 'sj-mtoday', 'sj-mrule', 'sj-mword', 'sj-mbasic', 'sj-mnot', 'sj-end'];
+  const NOT4_56 = ['사고팔기를 권하지 않아요.', '앞날을 맞히지 않아요.', '날마다 오라고 주는 상이 없어요.', '「왜 사?」 답과 사고판 기록은 이 휴대폰에만 남아요.']; // 첫 쪽 ㊿ 과 같은 넷
+  const BIG56 = ['많이 알수록 덜 무서워요', '오래 둘 돈이면 기다릴 수 있어요', '여러 회사에 나눠 넣으면 덜 위험해요']; // 초보 상식 셋 큰 한 줄(「왜 사?」 2 · 9 · 11번 물음의 풀이 글 · 주문 1130-1243 알려 주는 말)
+  const WHYJS56 = await fetch(base + '/su/su-why.js').then(r => (r.ok ? r.text() : '')).catch(() => ''); // 「왜 사?」 글(사이트가 지금 보내는 파일 그대로 — 상식 문장마다 이 안에 있어야 함 · 새 주장 0)
+  const sents56 = (...xs) => xs.flatMap(x => String(x ?? '').split(/(?<=[.?!])\s+/)).map(x => x.trim()).filter(Boolean);
+  const OLD56 = ['꽃', '싹', '대장', '급등', '포모지수', '몬테카를로', '소거'];
+  const [MC56, WD56] = await Promise.all([import('../../../site/su/su-mind-core.js'), import('../../../site/su/su-word.js')]); // 속담 · 쉬운 말 사전(글만 든 파일)
+  const GL56 = new Map(WD56.GLOSS), EZ56 = new Map(WD56.EASY);
+  const T56 = await fetch(base + '/su/data/su21.json').then(r => (r.ok ? r.json() : null)).catch(() => null), day56 = typeof T56?.asOf?.board === 'string' ? T56.asOf.board : null;
+  const n56 = (() => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(day56 ?? '')); return m ? Math.round((Date.UTC(+m[1], +m[2] - 1, +m[3]) - Date.UTC(+m[1], 0, 1)) / 864e5) + 1 : null; })(); // 한 해 몇째 날(화면 코드 dayNo 를 쓰지 않고 따로 셈)
+  const kind56 = ['rule', 'word', 'basic'][(n56 ?? 0) % 3], q56 = Math.floor((n56 ?? 0) / 3);
+  const look56 = p => p.evaluate(async () => {
+    await (document.fonts?.ready ?? Promise.resolve());
+    const root = document.getElementById('su'), M = root?.querySelector(':scope > main.sj-page[data-page="mind"]'), t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim();
+    const vis = el => { if (el.closest('details:not([open]) > :not(summary)')) return false; for (let x = el; x && x !== document.body; x = x.parentElement) { const s = getComputedStyle(x); if (s.display === 'none' || s.visibility === 'hidden') return false; } const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+    const shut = M ? [...M.querySelectorAll('details:not([open])')] : []; shut.forEach(d => { d.open = true; }); // 눌러야 보이는 글(짝 말 · 답 셋)도 17 · 48 넘게
+    const tiny = [], small = [], red = [];
+    if (root) { const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); for (let n = tw.nextNode(); n; n = tw.nextNode()) { const s = n.nodeValue.trim(), pe = n.parentElement; if (!s || !pe || pe.closest('svg') || !vis(pe)) continue; const cs = getComputedStyle(pe), f = parseFloat(cs.fontSize); if (f < 16.95) tiny.push(s.slice(0, 16) + ' ' + f); const m = /rgba?\((\d+), (\d+), (\d+)/.exec(cs.color); if (m && +m[1] > 170 && +m[2] < 90 && +m[3] < 90) red.push(s.slice(0, 16)); } }
+    for (const a of root?.querySelectorAll('a[href], button, summary, input') ?? []) { if (!vis(a)) continue; const r = a.getBoundingClientRect(); if (r.width < 47.5 || r.height < 47.5) small.push((t(a) || a.getAttribute('aria-label') || a.tagName).slice(0, 16) + ' ' + Math.round(r.width) + '×' + Math.round(r.height)); }
+    const c = M ? M.cloneNode(true) : null; for (const e of c?.querySelectorAll('[data-proper], svg, [aria-hidden="true"]') ?? []) e.remove();
+    const text = c ? c.textContent.replace(/\s+/g, ' ') : '', attrs = M ? [...M.querySelectorAll('[aria-label], [placeholder]')].flatMap(e => [e.getAttribute('aria-label') ?? '', e.getAttribute('placeholder') ?? '']).join(' ') : '';
+    shut.forEach(d => { d.open = false; });
+    const sn = root?.querySelector(':scope > nav.sj-stopnav'), sb = [...(sn?.querySelectorAll('a.sj-stopb') ?? [])], top = root?.querySelector(':scope > header.sj-top');
+    const today = M?.querySelector(':scope > section.sj-mtoday'), card = today?.querySelector(':scope > .sj-mcard'), fs = e => (e ? parseFloat(getComputedStyle(e).fontSize) : 0), hh = e => (e ? Math.round(e.getBoundingClientRect().height) : 0);
+    const act = card ? [...card.querySelectorAll('a[href], button, summary')] : [];
+    return {page: !!M, kids: M ? [...M.children].map(e => [...e.classList].find(x => /^sj-(ph|mtoday|mrule|mword|mbasic|mnot|end)$/.test(x)) ?? e.tagName.toLowerCase() + '.' + e.className) : [],
+      tabs: [...(root?.querySelectorAll('nav.sj-tabs a.sj-tab') ?? [])].map(a => ({t: t(a.querySelector('span')), on: a.getAttribute('aria-current') === 'page'})),
+      sub: sn ? {n: root.querySelectorAll('nav.sj-stopnav').length, t: sb.map(t), href: sb.map(a => a.getAttribute('href')), on: sb.filter(a => a.getAttribute('aria-current') === 'page').map(t), main: sn.nextElementSibling === M, under: !!top && sn.getBoundingClientRect().top >= top.getBoundingClientRect().bottom - 1, h: sb.map(hh), fs: sb.map(fs)} : null,
+      tiny, small, red, over: document.documentElement.scrollWidth - innerWidth, text, attrs,
+      today: card ? {kind: today.dataset.kind, i: Number(today.dataset.i), n: today.dataset.n ?? '', label: t(card.querySelector('.sj-mck > span')), big: t(card.querySelector('.sj-mcb')), mean: t(card.querySelector('.sj-mcx')),
+        fs: [fs(card.querySelector('.sj-mck > span')), fs(card.querySelector('.sj-mcb')), fs(card.querySelector('.sj-mcx'))], act: act.length, actH: act.map(hh), inFirst: card.getBoundingClientRect().top + scrollY < innerHeight} : null,
+      rules: [...(M?.querySelectorAll(':scope > section.sj-mrule li.sj-mri') ?? [])].map(li => ({n: li.dataset.n, say: t(li.querySelector('.sj-mrm')), more: t(li.querySelector('.sj-mrx')), q: t(li.querySelector('blockquote p')), pr: !!li.querySelector('.sj-mrt[data-proper]')})),
+      words: [...(M?.querySelectorAll(':scope > section.sj-mword button.sj-mwb') ?? [])].map(b => b.dataset.w ?? ''),
+      basics: [...(M?.querySelectorAll(':scope > section.sj-mbasic li.sj-mbi') ?? [])].map(li => ({big: t(li.querySelector('.sj-mcb')), text: t(li.querySelector('.sj-mcx')), acts: li.querySelectorAll('a[href], button, summary').length})),
+      ask: M?.querySelector(':scope > section.sj-mbasic > a.sj-mgo')?.getAttribute('href') ?? null, askN: M?.querySelectorAll(':scope > section.sj-mbasic a[href], :scope > section.sj-mbasic button').length ?? 0,
+      not4: [...(M?.querySelectorAll(':scope > section.sj-mnot ul.sj-mnl > li') ?? [])].map(t),
+      inp: (() => { const i = M?.querySelector('input.sj-mwi'); return i ? {h: hh(i), fs: fs(i)} : null; })()};
+  });
+  for (const [width, big] of [[390, false], [320, false], [320, true]]) {
+    const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
+    await QUIET(ctx);
+    if (big) await ctx.addInitScript(() => { try { localStorage.setItem('su-big-text', '1'); } catch { /* 저장소 없음 */ } });
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const tag = W + width + (big ? ' 큰 글씨' : '') + ' ';
+    await open(p, '#/m'); await p.waitForSelector('#su main.sj-page[data-page="mind"]', {timeout: 15000}).catch(() => {});
+    const v = await look56(p), lg = await p.evaluate(() => document.documentElement.classList.contains('su-lg'));
+    check(v.page && JSON.stringify(v.kids) === JSON.stringify(ORDER56) && (!big || lg), tag + '가) #/m 명심 쪽 — 머리 → 오늘의 명심 → 원칙 열 가지 → 낱말 찾기 → 초보 상식 → 우리가 하지 않는 일 → 끝 줄', JSON.stringify({kids: v.kids, lg}));
+    check(v.tabs.length === 5 && v.tabs.filter(x => x.on).length === 1 && v.tabs.find(x => x.on)?.t === '멈춤', tag + '가) 켜진 탭 「멈춤」 하나(탭 다섯 그대로)', JSON.stringify(v.tabs));
+    check(!!v.sub && v.sub.n === 1 && JSON.stringify(v.sub.t) === JSON.stringify(['왜 사?', '명심']) && /^#\/q(\/[0-9A-Z]{6})?$/.test(v.sub.href[0] ?? '') && v.sub.href[1] === '#/m' && JSON.stringify(v.sub.on) === JSON.stringify(['명심']) && v.sub.main && v.sub.under && v.sub.h.every(x => x >= 48) && v.sub.fs.every(x => x >= 16.95),
+      tag + '가) 맨 위 갈래 줄 「왜 사? · 명심」 — 명심 켜짐 · 머리 줄 아래 · main 바로 위 · 48 · 17 넘게(C06 ①)', JSON.stringify(v.sub));
+    check(!v.tiny.length && !v.small.length && v.over <= 0 && !v.red.length, tag + '나) 글 17 넘게(서랍을 열어도) · 누르는 곳 48 넘게 · 가로 넘침 0 · 빨강 글 0', JSON.stringify({tiny: v.tiny.slice(0, 4), small: v.small.slice(0, 4), over: v.over, red: v.red.slice(0, 3)}));
+    const words56 = [...screenHits(v.text), ...ruinHits(v.text).map(x => x.word), ...screenHits(v.attrs)];
+    check(!words56.length && !/[㐀-鿿豈-﫿]/.test(v.text + v.attrs) && !/[A-Za-z]/.test(v.text + v.attrs) && !(v.text + v.attrs).includes('%') && !/수익|대박|목표가|원금 보장|미래 전망|오를 것/.test(v.text), tag + '나) 쓰지 않는 말 0 · 한자 · 영어 글자 · 「%」 · 「수익」 0(남의 글 data-proper 빼고 · 이름표 글까지)',
+      JSON.stringify({words56, han: (v.text.match(/[㐀-鿿]/g) ?? []).slice(0, 3), en: (v.text + v.attrs).match(/[A-Za-z]+/g)?.slice(0, 3) ?? []}));
+    { const D = v.today, R8 = v.rules.filter(r => !['8', '9'].includes(r.n)), pool = kind56 === 'rule' ? R8.map(r => [r.say, r.more]) : kind56 === 'word' ? v.words.map(w => [w, null]) : v.basics.map(b => [b.big, b.text]), i = pool.length ? q56 % pool.length : -1;
+      const okBody = !!D && i >= 0 && D.kind === kind56 && D.i === i && D.big === pool[i][0] && (pool[i][1] == null || D.mean === pool[i][1]) && D.mean.length > 0 && D.label === ({rule: '원칙', word: '낱말', basic: '상식'})[kind56] && D.n === (n56 == null ? '' : String(n56))
+        && (kind56 !== 'word' || D.mean === (GL56.get(D.big) ?? D.mean)) && D.act === 1 && D.actH.every(x => x >= 48) && D.fs[0] >= 16.95 && D.fs[1] >= D.fs[2] && D.fs[2] >= D.fs[0] && D.inFirst;
+      check(okBody, tag + '다) 오늘의 명심 = 자료 날짜 ' + (day56 ?? '없음') + '(한 해 ' + (n56 ?? '?') + '째 날) → ' + ({rule: '원칙', word: '낱말', basic: '상식'})[kind56] + ' ' + (i + 1) + '번째 — 이 검사가 따로 셈 · 카드 한 꼴(이름표 · 큰 한 줄 · 풀이 · 단추 하나 48) · 첫 화면 안', JSON.stringify({D, want: pool[i] ?? null, i}).slice(0, 500)); }
+    const MIND56 = MC56.MIND10;
+    check(v.rules.length === 10 && v.rules.every((r, k) => r.n === String(MIND56[k].n) && r.say === MIND56[k].say && r.more === MIND56[k].more && r.q === '「' + MIND56[k].quote + '」' && r.pr)
+      && JSON.stringify(v.basics.map(b => b.big)) === JSON.stringify(BIG56) && v.basics.every(b => b.acts === 0 && b.text.length > 0 && sents56(b.big + '.', b.text).every(x => WHYJS56.includes(x))) && /^#\/q(\/[0-9A-Z]{6})?$/.test(v.ask ?? '') && v.askN === 1 && JSON.stringify(v.not4) === JSON.stringify(NOT4_56)
+      && v.words.length >= 20 && v.words.every((w, k) => !k || v.words[k - 1] < w) && ['꾀', '덜 잃은 꾀', '코스피', '매매일지'].every(w => v.words.includes(w)) && !OLD56.some(w => v.words.includes(w)) && !!v.inp && v.inp.h >= 48 && v.inp.fs >= 18.95,
+      tag + '라) 원칙 열 가지 = 속담 열 줄 글자 그대로 · 짝 손자병법 말 · 남의 글 표시 · 초보 상식 셋 = 「왜 사?」 글 문장 그대로 · 카드 안 단추 0 · 「왜 사?」 고리 하나 · 하지 않는 일 넷 = 첫 쪽 글 · 낱말 단추 가나다(옛 수르 말 0) · 찾기 칸 48 · 19',
+      JSON.stringify({rules: v.rules.filter((r, k) => !(r.say === MIND56[k]?.say && r.more === MIND56[k]?.more && r.pr)).slice(0, 2), basics: v.basics, ask: v.ask, askN: v.askN, not4: v.not4, words: v.words.length, inp: v.inp}).slice(0, 500));
+    pageRules(await measure(p), tag + '쪽 규칙');
+    if (width === 390 && !big) {
+      const typeIn = async q => { await p.fill('#su main input.sj-mwi', q); await p.waitForTimeout(250); return p.evaluate(() => { const o = document.querySelector('#su main .sj-mwo'); return {kind: o?.getAttribute('data-kind') ?? '', big: (o?.querySelector('.sj-mcb')?.textContent ?? '').trim(), mean: (o?.querySelector('.sj-mcx')?.textContent ?? '').trim(), note: (o?.querySelector('.sj-mwn')?.textContent ?? '').trim(), shown: [...document.querySelectorAll('#su main button.sj-mwb')].filter(b => !b.hidden).map(b => b.dataset.w)}; }); };
+      const s1 = await typeIn('코스피'), s2 = await typeIn('종가'), s3 = await typeIn('없는말'), s4 = await typeIn('돈'), s0 = await typeIn('');
+      await p.click('#su main button.sj-mwb[data-w="꾀"]').catch(() => {}); await p.waitForTimeout(250);
+      const s5 = await p.evaluate(() => ({big: (document.querySelector('#su main .sj-mwo .sj-mcb')?.textContent ?? '').trim(), mean: (document.querySelector('#su main .sj-mwo .sj-mcx')?.textContent ?? '').trim(), on: [...document.querySelectorAll('#su main button.sj-mwb[aria-pressed="true"]')].map(b => b.dataset.w)}));
+      check(s1.kind === 'word' && s1.big === '코스피' && s1.mean === GL56.get('코스피') && s2.kind === 'hard' && s2.big === EZ56.get('종가') && s3.kind === 'none' && /찾는 낱말이 없어요/.test(s3.note) && s4.kind === 'some' && s4.shown.length >= 2 && s4.shown.every(w => w.includes('돈'))
+        && s0.kind === 'empty' && s0.shown.length === v.words.length && s5.big === '꾀' && s5.mean.length > 0 && JSON.stringify(s5.on) === JSON.stringify(['꾀']) && !errs.length,
+        tag + '마) 낱말 찾기 — 「코스피」 = 쉬운 말 사전 뜻 · 「종가」 = 「' + EZ56.get('종가') + '」 · 없는 말 = 「찾는 낱말이 없어요」 · 「돈」 = 「돈」 든 낱말만 · 지우면 모두 · 단추 「꾀」 = 그 뜻 · 오류 0', JSON.stringify({s1, s2, s3, s4: {kind: s4.kind, shown: s4.shown}, s0: {kind: s0.kind, n: s0.shown.length}, s5, errs: errs.slice(0, 2)}).slice(0, 700));
+      // 바) 「왜 사?」 쪽 갈래 줄 — 첫 물음에 있음 · 「명심」을 누르면 #/m · 둘째 물음부터 없음(답 셋이 첫 화면 안)
+      await open(p, '#/q'); await p.waitForSelector('#su .su-a', {timeout: 15000}).catch(() => {});
+      const q1 = await p.evaluate(() => { const sn = document.querySelector('#su > nav.sj-stopnav'), sb = [...(sn?.querySelectorAll('a.sj-stopb') ?? [])]; return {n: document.querySelectorAll('#su > nav.sj-stopnav').length, t: sb.map(a => (a.textContent ?? '').trim()), on: sb.filter(a => a.getAttribute('aria-current') === 'page').map(a => (a.textContent ?? '').trim()), main: sn?.nextElementSibling?.matches('main.sj-page[data-page="why"]') ?? false, bar: document.querySelectorAll('#su > div.sj-tbar').length}; });
+      await (await p.$$('#su .su-a'))[0]?.click().catch(() => {}); await p.waitForTimeout(300);
+      const q2 = await p.evaluate(() => { const a = [...document.querySelectorAll('#su .su-a')].at(-1)?.getBoundingClientRect(), tb = document.querySelector('#su .sj-tabs')?.getBoundingClientRect(); return {n: document.querySelectorAll('#su > nav.sj-stopnav').length, low: a ? Math.round(a.bottom + scrollY) : null, tabs: tb ? Math.round(tb.top) : null, prev: !!document.querySelector('#su .su-reply.su-prev')}; });
+      await open(p, '#/q'); await p.waitForSelector('#su > nav.sj-stopnav a.sj-stopb[href="#/m"]', {timeout: 15000}).catch(() => {});
+      await p.click('#su > nav.sj-stopnav a.sj-stopb[href="#/m"]').catch(() => {}); await p.waitForSelector('#su main.sj-page[data-page="mind"]', {timeout: 15000}).catch(() => {});
+      const go = await p.evaluate(() => ({hash: location.hash, page: document.querySelector('#su main.sj-page')?.getAttribute('data-page') ?? ''}));
+      check(q1.n === 1 && JSON.stringify(q1.t) === JSON.stringify(['왜 사?', '명심']) && JSON.stringify(q1.on) === JSON.stringify(['왜 사?']) && q1.main && q1.bar === 0 && q2.prev && q2.n === 0 && q2.low != null && q2.tabs != null && q2.low <= q2.tabs && go.hash === '#/m' && go.page === 'mind',
+        tag + '바) 「왜 사?」 첫 물음 맨 위 갈래 줄(「왜 사?」 켜짐 · 도구 줄 없음 그대로) · 「명심」을 누르면 #/m · 둘째 물음부터 줄 없음 · 답 셋 첫 화면 안(주문 1120-0001)', JSON.stringify({q1, q2, go}));
+    }
+    check(!errs.length, tag + '쪽 오류 0', errs.slice(0, 3).join(' | '));
+    await ctx.close();
+  }
+  { // 사) 영어판 #/m — 한국어 글 0(속담 · 손자병법 말 · 낱말 뜻까지 · data-proper 남의 이름은 빼고) · 쪽 이름 영어 · 넘침 0
+    const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
+    await QUIET(ctx);
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await p.goto(base + '/su/?hl=en&v=' + Date.now() + '#/m', {waitUntil: 'networkidle'}).catch(() => {}); await p.waitForSelector('#su main.sj-page[data-page="mind"]', {timeout: 15000}).catch(() => {}); await p.waitForTimeout(1200);
+    await p.fill('#su main input.sj-mwi', 'kospi').catch(() => {}); await p.waitForTimeout(600); // 영어판은 단추에 보이는 영어 글로도 찾음(「kospi」 → 코스피 뜻)
+    const e = await p.evaluate(() => { const H = /[가-힣]/, out = []; const w = document.createTreeWalker(document.getElementById('su'), NodeFilter.SHOW_TEXT); let n;
+      while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (t && H.test(t) && !n.parentElement.closest('script, style') && (!n.parentElement.closest('[data-proper]') || n.parentElement.closest('section.sj-mrule, section.sj-mtoday'))) out.push(t.slice(0, 30)); } // 속담(남의 글 표시 · 목록과 오늘의 명심 카드)도 영어 짝이 있어 함께 봄
+      return {lang: document.documentElement.lang, title: document.title, left: out, mean: (document.querySelector('#su main .sj-mwo .sj-mcx')?.textContent ?? '').trim(), wide: document.documentElement.scrollWidth <= innerWidth + 1}; });
+    const EN56 = (await import('../../../site/su/su-en-dict.js')).EX, want56 = EN56[GL56.get('코스피') ?? ''] ?? null; // 코스피 뜻의 영어 짝(글만 든 파일)
+    check(e.lang === 'en' && !e.left.length && !/[가-힣]/.test(e.title) && !!want56 && e.mean === want56 && e.wide && !errs.length, W + '사) 영어판 #/m — 한국어 글 0(속담 · 손자병법 말 · 낱말 뜻까지) · 「kospi」로 찾으면 코스피 뜻(영어) · 쪽 이름 영어 · 넘침 0 · 오류 0', JSON.stringify({...e, left: e.left.slice(0, 6), errs: errs.slice(0, 2)}).slice(0, 600));
     await ctx.close();
   }
 }

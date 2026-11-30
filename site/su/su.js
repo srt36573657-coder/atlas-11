@@ -42,7 +42,8 @@ function sonjaOn() {
   for (const m of document.querySelectorAll('meta[name="theme-color"]')) m.setAttribute('content', SJ_TC);
 }
 /** 지운 쪽(주문 1115-2328) — 옛 고리로 오면 첫 쪽(주소도 #/ 로 바꿈) · 옛 회사 고리 #/k/<번호> 는 그 회사 쪽 */
-const GONE_T = /^#\/(b|m|n|s|f|r|g)$/, GONE_M = /^#\/(m|i|r|g)\/.+$|^#\/c\/[0-9A-Z]{6}\/.+$/; // #/g · #/g/<묶음> = 옛 기능 쪽(주문 1114-1306 에서 버림)
+const GONE_T = /^#\/(b|n|s|f|r|g)$/, GONE_M = /^#\/(m|i|r|g)\/.+$|^#\/c\/[0-9A-Z]{6}\/.+$/; // #/g · #/g/<묶음> = 옛 기능 쪽(주문 1114-1306 에서 버림) // #/m = 명심(주문 1130-1243 — 옛 땅 지도 #/m 자리를 새 쪽으로 · 옛 #/m/<땅> 은 그대로 지운 쪽)
+let MD = null; const mindM = async () => (MD ??= await import('/su/su-mind-page.js')); // 명심 쪽은 그 쪽을 열 때 받음(첫 화면이 가볍게)
 /** 손자병법 판 쪽 그리기 — 머리 줄 · main · 이야기 막대 · 탭(옛 page() · afterPaint() 를 거치지 않음) */
 async function paintSj(hh, root, make) {
   const v = await make(); if (hh !== (location.hash || '#/')) return;
@@ -73,6 +74,7 @@ async function route() {
     if (wk) { const M = await kkoeM(); return await paintSj(hh, root, () => M.vWalk(XS, wk[1] ?? '')); }
     if (hh === '#/d') { const M = await kkoeM(); return await paintSj(hh, root, () => M.vDeal(XS)); } // 사고팔 차례(주문 1128-1501 · 16:09 「꾀 옆 그리고 멈춤 사이에 탭을 만들어 그곳에 넣어」)
     if (hh === '#/o') { const M = await kkoeM(); return await paintSj(hh, root, () => M.vPicks(XS)); } // 여러 꾀가 고른 회사(주문 1120-0950 · #/n 은 옛 쪽 이름이라 #/o)
+    if (hh === '#/m') { const M = await mindM(); return await paintSj(hh, root, () => M.vMind(XS)); } // 명심(주문 1130-1243 · 박승혁 님 「명심(원칙 · 용어 · 상식)」 — 멈춤 탭 안 · 켜진 탭 「멈춤」)
     if (q || hh === '#/j') { // 「왜 사?」 · 매매일지 — 손자병법 판(주문 1116-0300 · 옛 틀을 지움) · 걸음 4 / 5 · 5 / 5
       const [W, Y] = await Promise.all([sjWhy(), whyM()]), X = whyX(W);
       let v;
