@@ -1073,7 +1073,7 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
           pn: [...(main?.querySelectorAll('nav.sj-kpn a') ?? [])].map(a => a.getAttribute('href')), next: document.querySelector('#su .sj-next')?.getAttribute('href') ?? null, nextK: txt(document.querySelector('#su .sj-next .sj-nk')), tab: txt(document.querySelector('#su .sj-tabs a[aria-current="page"]'))};`));
       const r = RK36[k] ?? null, H = sun25?.hist ?? null, at = ORD36.indexOf(k), L = useG25 ? G25.lists[k].slice(0, 7) : [], S25 = set25(k);
       const want = okT25 ? {main: true, k, h1: G25.name[k], kick: '삼십육계 ' + kn25(k) + '번째 꾀 · ' + G25.set[k], seal: r ? '차례 ' + r.i : '꾀', q: '「' + G25.mean[k] + '」', cite: '삼십육계 ' + kn25(k) + '번째 꾀 ' + G25.han[k], step: '2 / 5 · 꾀',
-        say: sun25 ? (r?.n ? '지금은 ' + sun25.name + '이에요. 예전에도 이런 시장인 날이 있었어요. 그때 이 꾀는 서른여섯 꾀 가운데 ' + r.i + '번째로 덜 잃었어요.' : '지금은 ' + sun25.name + '이에요. 이 꾀는 지난 기록을 세지 못해서 맨 아래에 놓았어요.') : '오늘 시장 모습은 아직 세지 못했어요. 그래서 꾀를 원래 차례대로 놓았어요.',
+        say: sun25 ? (r?.n ? '한 달로 보면 ' + sun25.name + '이에요. 예전에도 이런 시장인 날이 있었어요. 그때 이 꾀는 서른여섯 꾀 가운데 ' + r.i + '번째로 덜 잃었어요.' : '한 달로 보면 ' + sun25.name + '이에요. 이 꾀는 지난 기록을 세지 못해서 맨 아래에 놓았어요.') : '오늘 시장 모습은 아직 세지 못했어요. 그래서 꾀를 원래 차례대로 놓았어요.',
         way: G25.say[k], vol: G25.by?.[k] === 'vol', fun: funWant(k), eq: eqWant(k), kh: '이렇게 해서 찾아낸 회사',
         rule: sun25 && H ? (H.all ? '장이 열린 날로 지난 ' + H.days + '일을 모두 봤어요. ' : '장이 열린 날로 지난 ' + H.days + '일을 봤어요. 그 가운데 오늘처럼 ' + sun25.name + '이었던 ' + H.same + '일을 골랐어요. ') + '그날마다 이 꾀가 고른 회사 일곱 곳의 닷새 뒤 값을 봤어요.' + (ymW25(H.from) && ymW25(H.to) ? ' ' + ymW25(H.from) + '부터 ' + ymW25(H.to) + '까지 셌어요.' : '') : '',
         tl: r ? recW(r) : '오늘 시장 모습을 아직 세지 못해서, 지난 기록이 없어요.', dots: r?.n && r.lose ? Math.max(1, Math.round(r.lose / r.n * 10)) : 0, pic: k, story: (STORYC.STORY36[k] ?? []).map((t, i) => [STORYC.ACTS[i], t]),
@@ -1993,7 +1993,7 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
     const g = await p.evaluate(() => {
       const txt = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), m = document.querySelector('#su main.sj-page[data-page="sonja"]'), hs = m?.querySelector(':scope > section.sj-jkk');
       const go = hs?.querySelector('a.sj-jbtn'), gr = go?.getBoundingClientRect();
-      const fs = [...(hs?.querySelectorAll('.sj-jk, .sj-jkt, .sj-jkm, .sj-jks, .sj-jkyd, .sj-jk3 *, .sj-jco *, .sj-jkno, a.sj-jbtn') ?? [])].filter(e => !e.closest('svg') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())).map(e => parseFloat(getComputedStyle(e).fontSize)), ic = hs?.querySelector(':scope > .sj-jkrow > svg.sj-jkic');
+      const fs = [...(hs?.querySelectorAll('.sj-jk, .sj-jkt, .sj-jkm, .sj-jks, .sj-jkyd, .sj-jkd1, .sj-jk3 *, .sj-jco *, .sj-jkno, a.sj-jbtn') ?? [])].filter(e => !e.closest('svg') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())).map(e => parseFloat(getComputedStyle(e).fontSize)), ic = hs?.querySelector(':scope > .sj-jkrow > svg.sj-jkic');
       const isRed = e => { const q = /rgba?\((\d+), (\d+), (\d+)/.exec(getComputedStyle(e).color); return !!q && +q[1] > 170 && +q[2] < 90 && +q[3] < 90; };
       return {prev: !!hs?.previousElementSibling?.matches('section.sj-jh'), next: !!hs?.nextElementSibling?.matches('section.sj-jst'), from: hs?.dataset.from ?? null, /* 주문 1130-1243 — 그림 카드 = 「오늘」 바로 아래 맨 위 · 사기 전에 멈춤 바로 위(옛 1129-1955 격언 바로 아래) */ icon: ic ? {role: ic.getAttribute('role'), label: ic.getAttribute('aria-label') ?? '', k: ic.dataset.k ?? null, w: Math.round(ic.getBoundingClientRect().width)} : null, pic: !!hs?.classList.contains('sj-jpic'), k: hs?.dataset.k ?? null, nowK: document.querySelector('#su .sj-now')?.dataset.k ?? null,
         kick: txt(hs?.querySelector('.sj-jk')), title: txt(hs?.querySelector('.sj-jkt')), why: txt(hs?.querySelector('.sj-jks')), rec: txt(hs?.querySelector('.sj-jkr')),
@@ -2045,12 +2045,15 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
     });
     const L = ok43 && KR.test(g.k ?? '') ? G43.lists[g.k] : null, c0 = Array.isArray(L) ? L.find(c => /^\d{6}$/.test(String(c?.code ?? '')) && typeof c?.name === 'string' && c.name.trim()) ?? null : null;
     const ln = c0 ? G43.line?.[c0.code] : null, cs = Array.isArray(ln?.c) ? ln.c.filter(v => Number.isFinite(v) && v > 0) : [], close = Number.isFinite(ln?.close) && ln.close > 0 ? ln.close : cs.at(-1) ?? null, prev = cs.length >= 2 ? cs.at(-2) : null;
-    const v = close && prev ? close / prev - 1 : null, wantWon = close ? Math.round(close).toLocaleString('ko-KR') + '원' : null, wantChg = v == null ? '' : (v > 0 ? '▲ ' : v < 0 ? '▼ ' : '― ') + Math.abs(Math.round(v * 1000) / 10).toFixed(1) + '프로';
+    const NP43 = G43?.now, np43 = c0 && NP43 && NP43.p && typeof NP43.p === 'object' ? NP43.p[c0.code] : null; // 그때 값(주문 1130-1450 — 그림 카드와 같은 회사 · 같은 값)
+    const at43 = Number.isFinite(np43) && np43 > 0 && close && /^\d{4}-\d{2}-\d{2}$/.test(NP43.day ?? '') && /^\d{2}:\d{2}$/.test(NP43.hm ?? '') && typeof ln?.date === 'string' && NP43.day > ln.date ? NP43 : null;
+    const cur43 = at43 ? np43 : close, base43 = at43 ? close : prev, hm43 = hm => { const H = +hm.slice(0, 2), M = +hm.slice(3, 5); return (H < 12 ? '오전 ' : '오후 ') + (H % 12 === 0 ? 12 : H % 12) + '시' + (M ? ' ' + M + '분' : ''); };
+    const v = cur43 && base43 ? cur43 / base43 - 1 : null, wantWon = cur43 ? Math.round(cur43).toLocaleString('ko-KR') + '원' : null, wantChg = v == null ? '' : (v > 0 ? '▲ ' : v < 0 ? '▼ ' : '― ') + Math.abs(Math.round(v * 1000) / 10).toFixed(1) + '프로';
     const NAME = await p.evaluate(async () => (await import('/su/su-sonja-36.js')).NAME).catch(() => ({}));
     const wantNote = !KR.test(g.k ?? '') ? '오늘의 꾀가 정해지면 그 꾀가 고른 회사를 여기에 보여 드려요.' : !ok43 ? '꾀가 고른 회사 자료가 아직 없어요. 억지로 채우지 않았어요.' : '오늘 이 꾀가 고른 회사가 없어요. 억지로 채우지 않았어요.';
     const cdOk = g.wait === false && g.h2 === '오늘의 기업' && g.cdk === g.k && (c0 && close
       ? g.code === c0.code && g.name === c0.name.trim() && g.logo === c0.name.trim().slice(0, 1) && g.won === wantWon && g.chg === wantChg && (v == null || g.chgM === (v > 0 ? 'up' : v < 0 ? 'dn' : 'eq'))
-        && g.go === '#/c/' + c0.code && g.goH >= 47.5 && g.goW >= 47.5 && g.goL === c0.name.trim() + ' 자세히 보기' && /마지막 값/.test(g.sub) && g.why === '「' + NAME[g.k] + '」 꾀가 고른 회사 가운데 첫째예요. 사고팔기를 권하지 않아요.'
+        && g.go === '#/c/' + c0.code && g.goH >= 47.5 && g.goW >= 47.5 && g.goL === c0.name.trim() + ' 자세히 보기' && (at43 ? g.sub.includes(hm43(at43.hm) + ' 값') : /마지막 값/.test(g.sub)) && g.why === '「' + NAME[g.k] + '」 꾀가 고른 회사 가운데 첫째예요. 사고팔기를 권하지 않아요.'
       : g.code == null && g.go == null && g.note === wantNote);
     check(g.at === '1111' && shut43 && g.s2 === '오늘의 땅 · 덜 잃은 꾀 · 오늘의 기업 · 오늘 할 일' && !g.mktIn && !g.endIn && JSON.stringify(g.g1) === JSON.stringify(['오늘도', '주식을 배우며 자라요!']) && g.g2 === '꾸준히 공부하면 실력이 늘어요.' && cdOk,
       W + width + ' 가) 「오늘 더 보기」 안(주문 1129-1955 — 「오늘은 여기까지」 다음 · 처음엔 닫힘 · 차례 오늘의 땅(지금 시장 한 줄 없이) → 덜 잃은 꾀 셋 → 인사 → 오늘의 기업 → 오늘 할 일 → 오늘의 한 줄 → 우리가 하지 않는 일(「오늘은 여기까지」 없이) · 이름 줄 「오늘의 땅 · 덜 잃은 꾀 · 오늘의 기업 · 오늘 할 일」) — 인사 두 줄 → 오늘의 기업(오늘의 꾀가 고른 첫 회사 · 이름 · 마지막 값 · 오르내린 몫 · 「›」 = 그 회사 쪽 · 48 넘게 · 권하지 않는다는 말 · 자료가 없으면 까닭 한 줄)',
@@ -2361,7 +2364,7 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
 }
 { // ㊿ 주문 1128-1038(사장님 2026-11-28(서울) 10:38 「… 이 손자 병법이 무엇을 하는 곳인지 그 본질이 무엇인지 … 그 본질답게 개선하고 업그레이드해 혁신적이면서 직관적이면서 깊이가 있는 방법으로 해 에이전트 30개 공부시킨 이후 만들어봐」)
   //   잡스 판 둘째(docs/design/jobs-2026-11-28/study30.md) — 가) 본질 한 줄 나) 바닥 먼저 꺾은선 다) 멈춤 문(회사 이름 칸 → 「왜 사?」) 라) 우리가 하지 않는 일 · 오늘은 여기까지 마) 「오늘은 안 사요」 → 멈춘 날(이어진 날 안 셈) 바) 금빛 선물 단추(틀림 283)
-  const W = '㊿ ', JID = '사기 전에 한 번 멈추는 곳이에요.', NOT4 = ['사고팔기를 권하지 않아요.', '앞날을 맞히지 않아요.', '날마다 오라고 주는 상이 없어요.', '「왜 사?」 답과 사고판 기록은 이 휴대폰에만 남아요.'], JEND = '오늘 볼 것은 여기까지예요. 아래는 더 알고 싶을 때만 보세요.';
+  const W = '㊿ ', JID = '사기 전에 한 번 멈추는 곳이에요.', NOT4 = ['사고팔기를 권하지 않아요.', '앞날을 맞히지 않아요.', '날마다 오라고 주는 상이 없어요.', '「왜 사?」 답과 사고판 기록은 이 휴대폰에만 남아요.'], JEND = '오늘 볼 것은 여기까지예요.'; // 주문 1130-1450 한 문장
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
@@ -2610,10 +2613,17 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
   //   다) 카드 글에 쓰지 않는 말 0(화면 낱말 · 「%」 · 영어 글자 · 한자 · 회사 이름 칸은 뺌) · 「사고팔기를 권하지 않아요」 한 줄 · 누르는 곳은 「이 꾀 보기」 하나
   //   라) 빨강 0 — 카드와 시장 칸의 글 · 칠 · 테 · 바탕 모두(그림 svg 속 칠까지) · 내린 값만 파랑
   //   마) 지금 시장 값 둘 = su21.json now(소수 둘째 자리 · 「어제보다 ○ 올랐어요 · 내렸어요」 · 그날 값이 아니면 「○월 ○일 마지막 값이에요」) · 390 · 320 넘침 0 · 오류 0
+  //   바) 주문 1130-1450(사장님 2026-11-30(서울) 14:50 「어제도 지금도 내리는 시장이에요 / 이거 정보가 틀렸러」 · 15:05 「그래 고쳐」) — 시장 모습 한 줄은 「한 달로 보면 …」(「지금도」 0 · 390 에서 한 줄)
+  //       · 그날 하루 큰 회사 오르내림 한 줄 = su21.json sun.d1 을 따로 셈(열에 몇 · 그날이 오늘이 아니면 날짜) · 회사 값은 꾀 칸 자료 now(그때 값)가 있으면 그 값과 그 때(「오후 2시 1분 값 · 오늘 ○원」)
   const W = '54 ', KR = /^g(0[1-9]|[12]\d|3[0-6])$/;
   const T54 = await J('/su/data/su21.json').catch(() => null), G54 = await J('/su/data/su21-s36.json').catch(() => null);
   const ok54 = !!G54 && G54.schema === 'su21-s36-1' && Array.isArray(G54.kinds) && G54.kinds.length === 36 && !!G54.lists && typeof G54.lists === 'object' && G54.asOf?.board === T54?.asOf?.board && G54.kinds.every(k => (G54.lists[k] ?? []).length === T54?.s36n?.[k]);
   const fin54 = v => typeof v === 'number' && Number.isFinite(v), ixF54 = new Intl.NumberFormat('ko-KR', {minimumFractionDigits: 2, maximumFractionDigits: 2}), md54 = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일';
+  const X54 = T54?.sun, okX54 = !!X54 && typeof X54.name === 'string' && typeof X54.land === 'string', today54 = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  const KN54 = ['', '하나가', '둘이', '셋이', '넷이', '다섯이', '여섯이', '일곱이', '여덟이', '아홉이'], hmW54 = hm => { const H = +hm.slice(0, 2), M = +hm.slice(3, 5); return (H < 12 ? '오전 ' : '오후 ') + (H % 12 === 0 ? 12 : H % 12) + '시' + (M ? ' ' + M + '분' : ''); };
+  const d1W54 = (() => { const d = X54?.d1; if (!okX54 || !d || !Number.isInteger(d.n) || d.n < 30 || !Number.isInteger(d.up) || !Number.isInteger(d.dn) || d.up < 0 || d.dn < 0 || d.up + d.dn > d.n || typeof X54.day !== 'string') return '';
+    const t = X54.day === today54, w = t ? '오늘은' : md54(X54.day) + '에는'; if (d.up + d.dn < d.n / 2) return w + ' 큰 회사 값이 거의 그대로' + (t ? '예요.' : '였어요.');
+    const q = Math.round(10 * d.up / d.n); return w + (q >= 10 ? ' 큰 회사가 거의 다 올랐어요.' : q <= 0 ? ' 큰 회사 열에 하나도 안 올랐어요.' : ' 큰 회사 열에 ' + KN54[q] + ' 올랐어요.'); })();
   const NW54 = T54?.now, okN54 = !!NW54 && /^\d{4}-\d{2}-\d{2}$/.test(NW54.day ?? '') && /^\d{2}:\d{2}$/.test(NW54.hm ?? '') && !!NW54.index;
   const ixWant = okN54 ? ['KOSPI', 'KOSDAQ'].filter(s => fin54(NW54.index[s]?.price) && NW54.index[s].price > 0).map(s => { const v = NW54.index[s]; return [s === 'KOSPI' ? '코스피' : '코스닥', ixF54.format(v.price), v.today === false && typeof v.date === 'string' ? md54(v.date) + ' 마지막 값' : !fin54(v.change) ? '' : v.change > 0 ? ixF54.format(v.change) + ' 올랐어요' : v.change < 0 ? ixF54.format(-v.change) + ' 내렸어요' : '어제와 같아요']; }) : []; // 값 줄은 짧게(이름 · 값 · 오르내림 한 줄 — 온 문장 「어제보다 …」는 aria-label)
   for (const width of [390, 320]) {
@@ -2632,20 +2642,28 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
       return {is: !!c?.matches('section.sj-jkk.sj-jpic'), n: m ? m.querySelectorAll(':scope > section.sj-jkk').length : 0, top: r ? Math.round(r.top + scrollY) : null, bot: r ? Math.round(r.bottom + scrollY) : null, k: c?.dataset.k ?? null,
         icon: ic ? {role: ic.getAttribute('role'), label: ic.getAttribute('aria-label') ?? '', texts: ic.querySelectorAll('text').length, k: ic.dataset.k ?? null} : null,
         co: co ? {wait: co.hasAttribute('data-wait'), code: co.dataset.code ?? null, k: co.dataset.k ?? null, head: txt(co.querySelector('.sj-jcok')), name: txt(co.querySelector('.sj-jcon2')), won: txt(co.querySelector('.sj-jcow')), d: txt(co.querySelector('.sj-jcod')), chg: txt(co.querySelector('.sj-jcoc')), chgM: co.querySelector('.sj-jcoc')?.dataset.m ?? null, note: txt(co.querySelector('.sj-jcon')), dnBlue: [...co.querySelectorAll('.sj-jcoc[data-m="dn"]')].every(e => getComputedStyle(e).color === 'rgb(21, 101, 192)')} : null,
+        ml: (e => e ? {t: txt(e), h: Math.round(e.getBoundingClientRect().height), next: e.nextElementSibling ? e.nextElementSibling.tagName.toLowerCase() + '.' + [...e.nextElementSibling.classList].join('.') : null} : null)(c?.querySelector(':scope > p.sj-jkyd')),
+        d1: txt(c?.querySelector(':scope > p.sj-jkd1')), coAt: co?.dataset.at ?? null,
         no: txt(c?.querySelector('.sj-jkno')), clean: clean(c), taps, red: [...(c ? [c, ...c.querySelectorAll('*')] : []), ...(mk ? [mk, ...mk.querySelectorAll('*')] : [])].filter(red).map(e => e.tagName + '.' + (e.className?.baseVal ?? e.className)).slice(0, 4),
         ix: [...(mk?.querySelectorAll(':scope > .sj-mktg > p.sj-mktc') ?? [])].map(e => [txt(e.querySelector('.sj-mktn')), txt(e.querySelector('.sj-mktv')), txt(e.querySelector('.sj-mktm'))]), ixDn: [...(mk?.querySelectorAll('.sj-mktm[data-m="dn"]') ?? [])].every(e => getComputedStyle(e).color === 'rgb(21, 101, 192)'),
         over: document.documentElement.scrollWidth - innerWidth, vh: innerHeight};
     });
     const k = KR.test(g.k ?? '') ? g.k : null, L = ok54 && k ? G54.lists[k] : null, c0 = Array.isArray(L) ? L.find(c => /^\d{6}$/.test(String(c?.code ?? '')) && typeof c?.name === 'string' && c.name.trim()) ?? null : null;
     const ln = c0 ? G54.line?.[c0.code] : null, cs = Array.isArray(ln?.c) ? ln.c.filter(v => fin54(v) && v > 0) : [], close = fin54(ln?.close) && ln.close > 0 ? ln.close : cs.at(-1) ?? null, prev = cs.length >= 2 ? cs.at(-2) : null;
-    const dWon = close && prev ? Math.round(close) - Math.round(prev) : null;
-    const want = c0 && close ? {head: '꾀가 고른 회사', code: c0.code, name: c0.name.trim(), won: Math.round(close).toLocaleString('ko-KR') + '원', d: (typeof ln?.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(ln.date) ? md54(ln.date) + ' ' : '') + '값',
-      chg: dWon == null ? '' : dWon > 0 ? '그날 ' + dWon.toLocaleString('ko-KR') + '원 올랐어요.' : dWon < 0 ? '그날 ' + (-dWon).toLocaleString('ko-KR') + '원 내렸어요.' : '그날 값이 그대로였어요.', chgM: dWon == null ? null : dWon > 0 ? 'up' : dWon < 0 ? 'dn' : 'eq'}
+    const NP54 = G54?.now, np54 = c0 && NP54 && NP54.p && typeof NP54.p === 'object' ? NP54.p[c0.code] : null; // 그때 값(주문 1130-1450 · 꾀 칸 자료 now · 판 날 뒤 그날)
+    const at54 = fin54(np54) && np54 > 0 && close && /^\d{4}-\d{2}-\d{2}$/.test(NP54.day ?? '') && /^\d{2}:\d{2}$/.test(NP54.hm ?? '') && typeof ln?.date === 'string' && NP54.day > ln.date ? NP54 : null;
+    const cur = at54 ? np54 : close, base = at54 ? close : prev, wd = at54 && at54.day === today54 ? '오늘' : '그날';
+    const dWon = cur && base ? Math.round(cur) - Math.round(base) : null;
+    const want = c0 && close ? {head: '꾀가 고른 회사', code: c0.code, name: c0.name.trim(), won: Math.round(cur).toLocaleString('ko-KR') + '원',
+      d: at54 ? (at54.day === today54 ? '' : md54(at54.day) + ' ') + hmW54(at54.hm) + ' 값' : (typeof ln?.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(ln.date) ? md54(ln.date) + ' ' : '') + '값',
+      chg: dWon == null ? '' : dWon > 0 ? wd + ' ' + dWon.toLocaleString('ko-KR') + '원 올랐어요.' : dWon < 0 ? wd + ' ' + (-dWon).toLocaleString('ko-KR') + '원 내렸어요.' : wd === '오늘' ? '오늘 값이 어제와 같아요.' : '그날 값이 그대로였어요.', chgM: dWon == null ? null : dWon > 0 ? 'up' : dWon < 0 ? 'dn' : 'eq'}
       : {head: '오늘의 꾀가 고른 회사', note: !k ? '오늘의 꾀가 정해지면 그 꾀가 고른 회사를 여기에 보여 드려요.' : !ok54 ? '꾀가 고른 회사 자료가 아직 없어요. 억지로 채우지 않았어요.' : '오늘 이 꾀가 고른 회사가 없어요. 억지로 채우지 않았어요.'};
     check(g.is && g.n === 1 && g.top != null && g.top >= 0 && g.bot <= g.vh && (!k || (!!g.icon && g.icon.role === 'img' && g.icon.label.length > 0 && g.icon.texts === 0 && g.icon.k === k)) && g.over <= 0 && !errs.length,
       W + width + ' 가) 그림 카드 = 첫 쪽 둘째 칸(「오늘」 바로 아래) · 하나 · 위아래 변이 첫 화면 안 · 꾀 그림 role=img · 이름표 · 그림 속 글 0 · 넘침 0 · 오류 0', JSON.stringify({is: g.is, n: g.n, top: g.top, bot: g.bot, vh: g.vh, icon: g.icon, over: g.over, errs: errs.slice(0, 2)}));
     const coOk = !k ? !g.co || (g.co.note === want.note) : !!g.co && g.co.wait === false && g.co.head === want.head && g.co.k === k && (want.code ? g.co.code === want.code && g.co.name === want.name && g.co.won === want.won && g.co.d === want.d && g.co.chg === want.chg && g.co.chgM === want.chgM && g.co.dnBlue : g.co.code == null && g.co.note === want.note);
-    check(coOk, W + width + ' 나) 그림 카드 안 「꾀가 고른 회사」 = 꾀 칸 자료(첫 회사 · 마지막 값 · 그날 오르내린 원 · 내린 값만 파랑) · 자료가 없으면 「오늘의 꾀가 고른 회사」 머리와 까닭 한 줄', JSON.stringify({want, got: g.co}).slice(0, 500));
+    check(coOk && (!at54 || g.coAt === at54.day + ' ' + at54.hm), W + width + ' 나) 그림 카드 안 「꾀가 고른 회사」 = 꾀 칸 자료(첫 회사 · 그때 값이 있으면 그 값과 때(주문 1130-1450) · 없으면 마지막 값 · 오르내린 원 · 내린 값만 파랑) · 자료가 없으면 「오늘의 꾀가 고른 회사」 머리와 까닭 한 줄', JSON.stringify({want, at: at54 ? [at54.day, at54.hm] : null, got: g.co, coAt: g.coAt}).slice(0, 500));
+    check(!okX54 ? !g.ml && !g.d1 : !!g.ml && g.ml.t.startsWith('한 달로 보면 ') && g.ml.t.includes(X54.name) && !/지금/.test(g.ml.t) && (width !== 390 || g.ml.h <= 30) && g.d1 === d1W54 && (!d1W54 || g.ml.next === 'p.sj-jkd1'),
+      W + width + ' 바) 시장 모습 한 줄 「한 달로 보면 …」(주문 1130-1450 — 한 달을 본 말 · 「지금」 0 · 390 에서 한 줄) · 바로 아래 그날 하루 한 줄 = su21.json sun.d1 따로 셈(열에 몇 · 오늘이 아니면 날짜)', JSON.stringify({ml: g.ml, d1: g.d1, want: d1W54, day: X54?.day, today: today54}));
     const words = screenHits(g.clean), bad = /%|[A-Za-z]|[一-鿿]|대박|목표가|원금 보장|수익/.test(g.clean);
     check(!words.length && !bad && g.no === '지난 기록이에요. 사고팔기를 권하지 않아요.' && g.taps.length === 1 && g.taps[0][1] === (k ? '이 꾀 보기' : '서른여섯 꾀 보기') && g.taps[0][2] >= 47.5,
       W + width + ' 다) 카드 글에 쓰지 않는 말 · 「%」 · 영어 · 한자 0 · 「지난 기록이에요. 사고팔기를 권하지 않아요.」 · 누르는 곳 「이 꾀 보기」 하나(48 넘게)', JSON.stringify({words, bad, no: g.no, taps: g.taps}).slice(0, 400));
