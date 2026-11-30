@@ -534,6 +534,15 @@ out['co36'] = len(_co)
 json.dump(out, open(A.out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(CUOUT, open(A.out.replace('su21.json', 'su21-cu.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')) # 주문 1912 — 문화 일곱 · 칸마다 흔적(「왜?」 쪽만)
 json.dump({'schema': 'su21-map-1', 'asOf': out['asOf'], 'lands': lands_out}, open(A.out.replace('su21.json', 'su21-map.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+def _s36_now(codes):
+    # 주문 1130-1450(사장님 2026-11-30(서울) 15:05 「그래 고쳐」) — 그림 카드 「꾀가 고른 회사」 값을 지금 시장 묶음(한 시간마다 · su_now.mjs) 그때 값으로
+    #   판 날 뒤 그날 묶음만(장이 끝나 판이 그날로 굳으면 판 값 그대로) · 꾀가 고른 회사만 · 값이 없으면 None(0 으로 채우지 않음)
+    if not NOWJ or NOWJ.get('schema') != 'atlas11-su-now-1': return None
+    d, hm, pr = NOWJ.get('day'), NOWJ.get('hm'), NOWJ.get('prices') or {}
+    if not isinstance(d, str) or not isinstance(hm, str) or pr.get('day') != d or d <= (b['asOf'] or ''): return None
+    pp = pr.get('p') or {}
+    p = {c: pp[c] for c in sorted(codes) if isinstance(pp.get(c), (int, float)) and not isinstance(pp.get(c), bool) and pp[c] > 0}
+    return {'day': d, 'hm': hm, 'open': bool(NOWJ.get('open')), 'board': b['asOf'], 'p': p} if p else None
 json.dump({'schema': 'su21-s36-1', 'asOf': {'board': b['asOf'], 'data': _vday}, 'rule': S36.RULE_ID, 'k': S36.K, 'kinds': S36.KINDS, 'han': S36.HAN, 'name': S36.NAME, 'mean': S36.MEAN, 'say': S36.SAY,
            'set': S36.SETOF, 'by': S36.BY, 'lists': {k: [{'code': c, 'name': nm(c)} for c in L] for k, L in S36R['lists'].items()}, 'why': S36R['why'],
            'noon': ({**NOON, 'names': {c: nm(c) for L in NOON['lists'].values() for c in L}} if NOON else None), # 오후 1시 꾀(주문 1129-0018)
@@ -551,7 +560,8 @@ json.dump({'schema': 'su21-s36-1', 'asOf': {'board': b['asOf'], 'data': _vday}, 
                    'val': S36R.get('mix') or {}, 'src': 'docs/design/sonja-eq6-2026-11-16/order-2134.txt'},
            'calm': {'rule': S36.CALM_RULE, 'k': S36.K, 'need': S36.CALM_NEED, 'cap': S36.CALM_CAP, 'win': S36.CALM_WIN, 'list': [{'code': c, 'name': nm(c), 'n': n, 'ind': ind36(c)} for c, n, _ in CALM],
                     'rec': CALMREC, 'src': 'docs/design/sonja-wise2-2026-11-17/order-1720.txt'}, # 크게 덜 잃는 일곱(주문 1117-1731)
-           'ind': {c: ind36(c) for c in sorted({c for L in S36R['lists'].values() for c in L}) if c in B}}, # 고른 회사마다 갈래 이름(검사가 큰 갈래를 따로 다시 셈)
+           'ind': {c: ind36(c) for c in sorted({c for L in S36R['lists'].values() for c in L}) if c in B}, # 고른 회사마다 갈래 이름(검사가 큰 갈래를 따로 다시 셈)
+           'now': _s36_now({c for L in S36R['lists'].values() for c in L})}, # 주문 1130-1450 — 그림 카드 「꾀가 고른 회사」 값을 한 시간마다(그때 값 · 판 날 뒤 그날만)
           open(A.out.replace('su21.json', 'su21-s36.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump({'schema': 'su21-next-1', 'asOf': out['asOf'], 'lists': {k: [item(c, k) for c in lists[k]] for k in ('hotNext', 'moneyNext', 'bloomNext')}}, open(A.out.replace('su21.json', 'su21-next.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')) # 될 듯 회사의 출목표 쪽(#/c/<번호>/more)만 받음
 print('ok', {k: [nm(c) for c in L] for k, L in lists.items()}, 'quiet', [(n, k) for n, k in Q['steps']], 'distinct', len(inl), 'overlap', [o['name'] for o in out['overlap']], 'lands', len(lands_out),

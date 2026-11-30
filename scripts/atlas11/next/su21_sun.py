@@ -163,7 +163,13 @@ def sun(codes, IX, P, T, cap, dates, vrows=None, win=WIN, h=H, t_conf=None):
             st[k]['tail7'] = round(float(np.sort(S7[np.arange(n)[None, :], rng2.integers(0, S7.shape[1], size=(300, n))], axis=1)[:, :k10].mean()), 4)
         wk = [k for k in rk if winOk(st[k])][:3]
         prev = {'day': dates[T - 1], 'land': pl, 'name': LANDS[pl]['name'], 'pick': wk[0] if wk else rk[0], 'win': bool(wk), 'same': len(sp), 'all': ap, 'how': 'again'}
-    return {'rule': RULE_ID, 'calm': calm, 'win3': win3, 'h': h, 'win': win, 'minN': MIN_N, 'day': dates[T] if dates and T < len(dates) else None,
+    # 그날 하루(주문 1130-1450 · 사장님 2026-11-30(서울) 14:50 「어제도 지금도 내리는 시장이에요 / 이거 정보가 틀렸러」 · 15:05 「그래 고쳐」
+    #   — 시장 모습은 한 달을 본 말이라, 그날 하루 큰 회사가 오르고 내린 수를 따로 셈 · 판 날 값(장중이면 그때 값)과 바로 앞 장날 값 · 서른 곳 넘게 있을 때만)
+    with np.errstate(invalid='ignore', divide='ignore'):
+        r1 = P[:, T] / P[:, T - 1] - 1
+    o1 = np.isfinite(r1)
+    d1 = {'n': int(o1.sum()), 'up': int((r1[o1] > 0).sum()), 'dn': int((r1[o1] < 0).sum())} if o1.sum() >= 30 else None
+    return {'rule': RULE_ID, 'calm': calm, 'win3': win3, 'h': h, 'win': win, 'minN': MIN_N, 'day': dates[T] if dates and T < len(dates) else None, 'd1': d1,
             'conf': dates[tcf] if dates and tcf < len(dates) else None, 'prov': tcf < T,   # 지금 시장(주문 1118-1239) — 땅은 장중 값 · 지난 기록은 굳은 날까지
             'land': key, 'name': D['name'], 'pian': D['pian'], 'quote': D['quote'], 'do': D['do'], 'rankQ': RANK_Q,
             'm': {'n': m['n'], 'up': m['up'], 'mid': round(m['mid'], 4), 'mean': round(m['mean'], 4), 'shake': round(m['shake'], 2) if np.isfinite(m['shake']) else None},
