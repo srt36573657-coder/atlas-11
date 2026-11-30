@@ -1,11 +1,11 @@
 {
  "schema": "atlas11-context-latest-1",
  "day": "2026-12-01",
- "fetchedAt": "2026-11-30T19:59:59Z",
- "file": "reports/atlas11/context/2026-12-01/2026-11-30T19-59-59Z.json",
+ "fetchedAt": "2026-11-30T20:13:47Z",
+ "file": "reports/atlas11/context/2026-12-01/2026-11-30T20-13-47Z.json",
  "summary": {
   "day": "2026-12-01",
-  "fetchedAt": "2026-11-30T19:59:59Z",
+  "fetchedAt": "2026-11-30T20:13:47Z",
   "index": {
    "KOSPI": {
     "date": "2026-11-30",
@@ -32,11 +32,11 @@
   "news": {
    "stocks": 365,
    "raw": 7215,
-   "distinct": 7160,
-   "republished": 55,
+   "distinct": 7157,
+   "republished": 58,
    "sameArticle": 0,
-   "stocksWithTodayNews": 46,
-   "todayDistinct": 93
+   "stocksWithTodayNews": 54,
+   "todayDistinct": 130
   },
   "disclosures": {
    "stocks": 365,
