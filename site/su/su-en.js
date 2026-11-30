@@ -95,6 +95,15 @@ const RULES = [
   // 꾀 탭(#/k · 주문 1129-1955) — 차례 · 기록 한 줄 · 그림 이름
   [/^(\d+)등$/, (m, n) => `#${n}`],
   [/^(\d+)번째 꾀$/, (m, n) => `Ploy No. ${n}`],
+  // 꾀 탭 한눈(주문 1130-1243 · C04) — 띠 「늘어난 꾀 31 · 줄어든 꾀 5 ›」 · 막대 이름표 · 카드 이름표(앞 장날보다 · 지난 ○일 차례 · 날마다 오르내린 칸)
+  [/^늘어난 꾀 (\d+)$/, (m, n) => `${plural(n, 'ploy', 'ploys')} grew`],
+  [/^줄어든 꾀 (\d+)( ›)?$/, (m, n, a) => `${plural(n, 'ploy', 'ploys')} shrank${a ?? ''}`],
+  [/^서른여섯 꾀 가운데 늘어난 꾀 (\d+)$/, (m, n) => `Of the 36 ploys, ${n} grew`],
+  [/^앞 장날보다 (\d+)칸 (올랐어요|내렸어요)$/, (m, n, w) => `${plural(n, 'place', 'places')} ${w === '올랐어요' ? 'up' : 'down'} vs. the previous trading day`],
+  [/^지난 (\d+)일 차례$/, (m, n) => `Rank over the last ${plural(n, 'day', 'days')}`],
+  [new RegExp(`^${MD} (\\d+)칸 (오름|내림)$`), (m, d, n, w) => `${d} ${w === '오름' ? 'up' : 'down'} ${n}`],
+  [new RegExp(`^${MD} 그대로$`), (m, d) => `${d} unchanged`],
+  [/^(\d+)일$/, (m, n) => plural(n, 'day', 'days')],
   [/^처음 넣은 ₩100이 지금 (₩[\d.,]+)이에요\.$/, (m, w) => `The first ₩100 is now ${w}.`],
   [/^처음 넣은 ₩100이 지금 (₩[\d.,]+)$/, (m, w) => `first ₩100 now ${w}`], // 차례 줄 이름표(aria-label) 끝 조각
   [/^그 가운데 점수가 높은 (\d+)곳을 골랐어요\.$/, (m, n) => `Of those, the ${n} with the highest scores were picked.`],

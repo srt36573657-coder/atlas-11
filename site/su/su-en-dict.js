@@ -759,6 +759,12 @@ export const EX = Object.freeze({
 "삼십육계 · 요즘 많이 오른 차례": "The 36 stratagems · ranked by recent rise",
 "삼십육계는 옛날부터 전해 오는 꾀 서른여섯 가지예요. 요즘 많이 오른 차례로 1등부터 36등까지 놓았어요.": "The 36 stratagems are thirty-six ploys handed down from long ago. They are ranked #1 to #36 by how much they rose lately.",
 "꾀 그림이나 이름을 누르면, 그 꾀를 자세히 볼 수 있어요.": "Tap a ploy's picture or name to see it in detail.",
+/* 꾀 탭 한눈(주문 1130-1243 · C04 — 꾀 한 줄 카드 · 맨 위 한눈 띠 · 「이렇게 셌어요」 서랍) */
+"꾀 칸을 누르면, 그 꾀 그림과 뜻을 자세히 볼 수 있어요.": "Tap a ploy card to see its picture and meaning in detail.",
+"꾀마다 처음 넣은 100원이 지금 얼마인지 셌어요.": "For each ploy, we counted what the first ₩100 is worth now.",
+"앞 장날과 같은 자리예요": "Same place as the previous trading day",
+"이렇게 셌어요": "How we counted",
+"아직 산 적이 없어요": "Nothing bought yet",
 "책 여섯 권은 꾀 묶음 여섯 개예요. 한 권에 꾀가 여섯 가지씩 있어요.": "The six books are six groups of ploys. Each book holds six ploys.",
 "여러 꾀가 고른 회사 보기": "See companies picked by several ploys",
 "꾀 이름과 뜻은 옛 책에 나온 그대로예요. 차례는 지난 기록으로 정했어요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.": "Ploy names and meanings are as written in the old book. The order comes from past records. It does not predict the future or recommend buying or selling.",

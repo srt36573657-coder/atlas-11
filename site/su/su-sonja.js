@@ -43,11 +43,11 @@ export const monOf = sp => (!sp ? null : sp[sp.length - 1] < sp[0] ? 'dn' : sp[s
 export const MONW = {dn: '한 달 내림', up: '오름', eq: '같음'};
 
 /* ── 작은 부품(새로 그림) ── */
-/** 한 달 꺾은선(먹 선 · 한 달 전 값 점선 · 끝 점 = 내림 남빛 · 오름 먹) */
-export function spark(sp, w = 96, hh = 34, cls = '') {
+/** 한 달 꺾은선(먹 선 · 한 달 전 값 점선 · 끝 점 = 내림 남빛 · 오름 먹) · rng = [낮은 값, 높은 값](여러 줄이 같은 눈금을 쓸 때 — 꾀 탭 카드 · 주문 1130-1243 C04 · 없으면 그 줄 안에서) */
+export function spark(sp, w = 96, hh = 34, cls = '', rng = null) {
   const g = s('svg', {class: 'sj-sp' + (cls ? ' ' + cls : ''), viewBox: `0 0 ${w} ${hh}`, width: w, height: hh, 'aria-hidden': 'true', focusable: 'false'});
   if (!sp) return g;
-  const P = 4, n = sp.length, lo = Math.min(...sp), hi = Math.max(...sp);
+  const P = 4, n = sp.length, lo = rng && fin(rng[0]) && fin(rng[1]) && rng[1] >= rng[0] ? Math.min(rng[0], ...sp) : Math.min(...sp), hi = rng && fin(rng[0]) && fin(rng[1]) && rng[1] >= rng[0] ? Math.max(rng[1], ...sp) : Math.max(...sp);
   const x = i => P + ((w - 2 * P) * i) / (n - 1), y = v => (hi === lo ? hh / 2 : P + (hh - 2 * P) * (1 - (v - lo) / (hi - lo)));
   const f = v => Math.round(v * 10) / 10, m = monOf(sp);
   g.append(s('path', {d: `M${P} ${f(y(sp[0]))}H${w - P}`, class: 'sj-sp0'}),

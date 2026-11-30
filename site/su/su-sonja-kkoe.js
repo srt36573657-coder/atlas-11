@@ -16,7 +16,7 @@ import {STORY36, ACTS, STORY_TAG} from '/su/su-sonja-story.js'; // 그림 속 �
 import {D36, DST, load21, n36of, okSun, sp36, rec36, chip, spark, head, endSeal, chev, mday, ym, day, w100, monOf, MONW, none36, fin, funnel36, eqBox, trSpark} from '/su/su-sonja.js';
 import {base36} from '/su/su-sonja-36.js'; // 꾀 칸 자료를 못 받은 날의 바탕 글(su21_s36.py 그대로)
 import {kkoePic, ridgePic, heroPic, brushBar, sonmuPic} from '/su/su-sonja-ink.js'; // 먹그림(주문 1116-0118 — 손무의 이야기: 제3장 꾀를 펼치다 · 제4장 성을 살피다 · 장부 · 병서)
-import {kkoeTile, fold7, FOLD7, trPath} from '/su/su-sonja.js'; // 긴 줄 접기 한 틀(주문 1127-1714 · 첫 쪽 격언도 같은 틀 — 주문 1127-2148)
+import {kkoeTile, fold7, FOLD7, trPath, trOf} from '/su/su-sonja.js'; // 긴 줄 접기 한 틀(주문 1127-1714 · 첫 쪽 격언도 같은 틀 — 주문 1127-2148) · 꾀 칸 쌓인 값(꾀 탭 카드 꺾은선 — 정산 자료가 없을 때)
 import {sunSec, trickSec, ok36} from '/su/su-sonja.js'; // 형세 · 서른여섯 꾀 칸을 첫 쪽에서 꾀 탭으로 옮김(주문 1129-1955 · 사장님 19:55 「어 고쳐」 — 지우지 않고 꾀 탭에서 똑같이)
 import {stance3, STANCES} from '/su/su-stance.js'; // 세 태세(주문 1120-0728 · 꾀 쪽 맨 위 표지 — 주문 1120-0950)
 import {picksOf, monthLow, dayCounts} from '/su/su-picks.js';
@@ -244,36 +244,73 @@ export const weekOf = (M, k) => { if (!M || !Array.isArray(M.order) || M.order.l
   for (let i = Math.max(1, rk.length - WEEK); i < rk.length; i++) if (rk[i] > 0 && rk[i - 1] > 0) out.push({day: M.days[i], mv: rk[i - 1] - rk[i]});
   return out.length ? out : null; };
 const wkSay = mv => (mv > 0 ? mv + '칸 오름' : mv < 0 ? -mv + '칸 내림' : '그대로');
-function weekRow(W) {
-  return h('div', {class: 'sj-kwk', 'data-n': String(W.length), role: 'img', 'aria-label': '지난 ' + W.length + '일 차례 · ' + W.map(w => (mday(w.day) ?? '') + ' ' + wkSay(w.mv)).join(' · ')},
-    h('span', {class: 'sj-kwkk', 'aria-hidden': 'true', text: '지난 ' + W.length + '일'}),
-    h('span', {class: 'sj-kwkl', 'aria-hidden': 'true'}, ...W.map(w => h('span', {class: 'sj-kwa', 'data-m': w.mv > 0 ? 'up' : w.mv < 0 ? 'dn' : 'eq', 'data-day': w.day, text: w.mv > 0 ? '▲' + w.mv : w.mv < 0 ? '▼' + -w.mv : '―'}))));
+/* ── 꾀 한 줄 카드(주문 1130-1243 · C04 「꾀 탭 한눈 설계」 제안 1 · 사장님 2026-11-30 승인) — 옛 꾀 줄 하나 359px(그림 뜻 · 꾀 그림 · 이름 · 값 줄 · 7일 줄 · 뜻)를 카드 한 장(약 97px)으로
+   카드 한 장 = 누르는 곳 하나(#/k/gNN) · 첫 줄 「1등」 · 이름 · 「114.1원 ›」(늘어난 값 빨강 · 줄어든 값 파랑 — 빨강은 늘어난 값에만) · 둘째 줄 뜻 한 줄(넘치면 「…」)
+   · 셋째 줄 쌓인 값 꺾은선(서른여섯 꾀 같은 눈금) · 「7일」 지난 날 세모(숫자 없이) · 오늘 오르내린 칸(▲2 — 주문 1126-1752 「7일 자료 화살표」 그대로)
+   꾀 그림 · 그림 뜻 · 꾀 이름 읽기(한자 이름)는 꾀 쪽(#/k/gNN 맨 위 그림 · 말씀 밑 이름)에 그대로 있음 — 지우지 않고 옮김 · 세모는 차례가 오르내린 것에만(돈은 색과 숫자) */
+const mvT = mv => (mv > 0 ? '▲' + mv : mv < 0 ? '▼' + -mv : '―'), mvM = mv => (mv > 0 ? 'up' : mv < 0 ? 'dn' : 'eq');
+const TRI = Object.freeze({up: 'M1 11L6 2L11 11Z', dn: 'M1 2L11 2L6 11Z', eq: 'M1 6.5H11'});
+/** 지난 날 오르내림 — 앞 날들은 세모 그림만(글이 아님 · 숫자 없이) · 오늘은 굵은 글(▲2) · 날마다 data-day · data-mv(검사가 읽음) · 뜻은 카드 이름표(aria-label)에 */
+function weekStrip(W) {
+  const last = W[W.length - 1], past = W.slice(0, -1);
+  return h('span', {class: 'sj-kcw', 'aria-hidden': 'true', 'data-n': String(W.length)},
+    h('span', {class: 'sj-kcwk', text: W.length + '일'}),
+    past.length ? h('span', {class: 'sj-kcwl'}, ...past.map(w => h('span', {class: 'sj-kcwa', 'data-m': mvM(w.mv), 'data-day': w.day, 'data-mv': mvT(w.mv)},
+      s('svg', {viewBox: '0 0 12 13', width: 12, height: 13, 'aria-hidden': 'true', focusable: 'false'}, s('path', {d: TRI[mvM(w.mv)]}))))) : null,
+    h('b', {class: 'sj-kcd', 'data-m': mvM(last.mv), 'data-day': last.day, 'data-mv': mvT(last.mv), text: mvT(last.mv)}));
 }
-function rankRow(g, x, i, M) {
-  const k = x.key, v = rateOf(x), W = weekOf(M, k), mv = M ? M.move.get(k) : null;
-  return h('li', {class: 'sj-kr sj-krr', 'data-k': k, 'data-rank': String(i + 1), 'data-st': x.st},
-    meanCap(PIC[k]), kkoeTile(k, g.name[k], 'sj-kpic', 120, 90), // 그림 뜻 한 줄 → 꾀 그림(주문 1116-1313)
-    h('a', {class: 'sj-ka', href: '#/k/' + k, 'aria-label': (i + 1) + '등 · ' + kNo(k) + '번째 꾀 · ' + g.name[k] + ' · ' + (v !== null ? '처음 넣은 100원이 지금 ' + w100(v / 1e6) : resText(x)) + (mv != null ? ' · ' + mvSay(mv) : '')},
-      h('span', {class: 'sj-krn', text: (i + 1) + '등'}),
-      h('span', {class: 'sj-kno', text: kNo(k) + '번째 꾀'}),
-      h('span', {class: 'sj-kt'}, h('b', {text: g.name[k]}), h('span', {class: 'sj-khan', text: g.han[k]})),
-      mv != null ? mvMark(mv) : null, h('i', {'aria-hidden': 'true', text: '›'})),
-    h('p', {class: 'sj-krv', 'data-st': x.st}, shapeI(x.st), h('span', {text: v !== null ? '처음 넣은 100원이 지금 ' + w100(v / 1e6) + '이에요.' : resText(x)})),
-    W ? weekRow(W) : null,
-    h('p', {class: 'sj-kmean', text: g.mean[k]}));
+/** 카드 꺾은선 바탕 — 정산 쌓인 값(TK · 오늘 값까지 · 카드 값과 같은 셈)이 있으면 그것, 없으면 꾀 칸 쌓인 값(g.tr) · 서른여섯 꾀 같은 눈금 [낮은 값, 높은 값] */
+function cardSparks(g, K, TK) {
+  const by = new Map(K.map(x => { const j = K36.indexOf(x.key), sp = TK ? TK.w.map(r => r[j]).filter(v => v != null) : trOf(g, x.key) ?? [];
+    return [x.key, sp.length > 1 && sp.every(v => fin(v) && v > 0) ? sp : null]; }));
+  const all = [...by.values()].filter(Boolean).flat();
+  return {of: k => by.get(k) ?? null, rng: all.length ? [Math.min(...all), Math.max(...all)] : null};
+}
+/* ── 한눈 띠(주문 1130-1243 · C04 제안 2) — 쪽 맨 위: 날 · 가짜 돈 · 한 줄 설명 · 막대 서른여섯(늘어난 꾀 빨강 위 · 줄어든 꾀 파랑 아래 · 차례 그대로) · 「늘어난 꾀 ○ · 줄어든 꾀 ○ ›」
+   큰 책 그림 · 긴 말(셈 풀이 · 세모 풀이 · 말씀)은 띠 아래 「이렇게 셌어요」 서랍으로 옮김(지우지 않음) · 「줄어든 꾀 ○ ›」 = 서랍(8등부터)을 열고 첫 줄어든 카드로 내려감(주소는 그대로) */
+function glanceBand(K, asOf) {
+  const R = K.filter(x => rateOf(x) !== null), nUp = R.filter(x => x.st === 'up').length, nDn = R.filter(x => x.st === 'dn').length;
+  const W = 340, H = 48, PX = 2, ds = R.map(x => rateOf(x) / 1e4), mU = Math.max(0, ...ds), mD = Math.max(0, ...ds.map(d => -d)), sc = mU + mD > 0 ? (H - 6) / (mU + mD) : 0, y0 = 3 + mU * sc;
+  const bw = R.length ? (W - 2 * PX) / R.length : 0, f = v => Math.round(v * 10) / 10;
+  const svg = s('svg', {class: 'sj-kgb', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false'});
+  svg.append(s('path', {d: `M0 ${f(y0)}H${W}`, class: 'sj-kgb0'}));
+  R.forEach((x, i) => { const d = ds[i], hh = Math.max(1.5, Math.abs(d) * sc); svg.append(s('rect', {x: f(PX + i * bw + bw * 0.12), y: f(d >= 0 ? y0 - hh : y0), width: f(bw * 0.76), height: f(hh), rx: 1, class: 'sj-kgbb', 'data-st': x.st})); });
+  const low = nDn ? h('button', {type: 'button', class: 'sj-kgdn', text: '줄어든 꾀 ' + nDn + ' ›'}) : h('span', {class: 'sj-kgdn0', text: '줄어든 꾀 0'});
+  if (nDn) low.addEventListener('click', e => { const main = e.currentTarget.closest('main'), li = main?.querySelector('section.sj-krank li.sj-krr[data-st="dn"]'); if (!li) return;
+    const ol = li.closest('ol'), b = ol?.id ? main.querySelector('button.sj-f7b[aria-controls="' + ol.id + '"]') : null;
+    if (b && ol.hasAttribute('data-fold') && !ol.hasAttribute('data-open') && li.getBoundingClientRect().height === 0) b.click(); // 접힌 서랍(8등부터)을 먼저 엶
+    li.scrollIntoView({block: 'start'}); li.querySelector('a')?.focus({preventScroll: true}); });
+  return h('div', {class: 'sj-kg', 'data-up': String(nUp), 'data-dn': String(nDn)},
+    h('p', {class: 'sj-kgd', text: (mday(asOf) ? mday(asOf) + ' · ' : '') + '가짜 돈'}),
+    h('p', {class: 'sj-kgl', 'data-say': '', text: '꾀마다 처음 넣은 100원이 지금 얼마인지 셌어요.'}),
+    h('div', {class: 'sj-kgbox', role: 'img', 'aria-label': '서른여섯 꾀 가운데 늘어난 꾀 ' + nUp + ' · 줄어든 꾀 ' + nDn}, svg),
+    h('p', {class: 'sj-kgn'}, h('span', {class: 'sj-kgup', text: '늘어난 꾀 ' + nUp}), low));
+}
+function rankCard(g, x, i, M, SP) {
+  const k = x.key, v = rateOf(x), W = weekOf(M, k), mv = M ? M.move.get(k) : null, sp = SP.of(k), val = v !== null ? w100(v / 1e6) : null;
+  const say = [(i + 1) + '등', g.name[k], val ? '처음 넣은 100원이 지금 ' + val : resText(x), mv != null ? mvSay(mv) : null,
+    ...(W ? ['지난 ' + W.length + '일 차례', ...W.map(w => (mday(w.day) ?? '') + ' ' + wkSay(w.mv))] : [])].filter(Boolean).join(' · ');
+  return h('li', {class: 'sj-krr sj-kc', 'data-k': k, 'data-rank': String(i + 1), 'data-st': x.st},
+    h('a', {class: 'sj-kca', href: '#/k/' + k, 'aria-label': say},
+      h('span', {class: 'sj-kcr', text: (i + 1) + '등'}),
+      h('b', {class: 'sj-kcn', text: g.name[k]}),
+      h('span', {class: 'sj-kcv', 'data-st': x.st}, val ? h('span', {class: 'sj-kcvv', text: val}) : null, h('i', {'aria-hidden': 'true', text: '›'})),
+      h('span', {class: 'sj-kcm', text: g.mean[k]}),
+      h('span', {class: 'sj-kcf'}, sp ? spark(sp, 56, 24, 'sj-kcsp', SP.rng) : null, W ? weekStrip(W) : null, val ? null : h('span', {class: 'sj-kcx', text: resText(x)}))));
 }
 export async function vKkoeAll(X) {
   const [T, {S}, D] = await Promise.all([load21(X.get), X.base(), Promise.resolve(X.get(DST)).catch(() => null)]), g = await g36Of(X, T);
   const RB = rankOf(T), sun = okSun(T?.sun) ? T.sun : null;
   const ST = D && Array.isArray(D.buys) && Array.isArray(D.kinds) ? settle36(D) : null, K = ST ? ST.K : null, rated = !!K && K.some(x => rateOf(x) !== null), M = rated ? rankMoves(D, K) : null;
   const first = rated ? K[0].key : sun?.rank[0]?.k ?? null, quote = sun?.rankQ?.quote ? [sun.rankQ.quote, '손자병법 ' + (sun.rankQ.pian ?? '')] : null;
-  const fig = h('figure', {class: 'sj-ink sj-herofig'}, meanCap(PM.book, 'figcaption'), heroPic('book')), tap = h('p', {class: 'sj-lead', text: '꾀 그림이나 이름을 누르면, 그 꾀를 자세히 볼 수 있어요.'});
-  const nW = rated ? Math.max(0, ...K.map(x => weekOf(M, x.key)?.length ?? 0)) : 0;
+  const fig = h('figure', {class: 'sj-ink sj-herofig'}, meanCap(PM.book, 'figcaption'), heroPic('book')), tap = h('p', {class: 'sj-lead', text: rated ? '꾀 칸을 누르면, 그 꾀 그림과 뜻을 자세히 볼 수 있어요.' : '꾀 그림이나 이름을 누르면, 그 꾀를 자세히 볼 수 있어요.'}); // 차례 카드에는 그림이 없고 꾀 쪽에 있음(주문 1130-1243 C04)
+  const nW = rated ? Math.max(0, ...K.map(x => weekOf(M, x.key)?.length ?? 0)) : 0, SP = rated ? cardSparks(g, K, trackOf(D, K)) : null; // 카드 꺾은선 — 서른여섯 꾀 같은 눈금
+  // 셈 풀이 · 세모 풀이(옛 차례 칸 맨 위 긴 말) — 맨 위 「이렇게 셌어요」 서랍으로 옮김(주문 1130-1243 C04 제안 2 · 글은 그대로)
+  const rule = rated ? h('p', {class: 'sj-rule', text: (ST.rows.length ? mday(ST.rows.map(r => r.day).sort()[0]) + '부터 ' : '') + '날마다 셌어요. 꾀마다 고른 회사를 샀다고 쳤어요. 11월 30일부터는 오후 1시에 회사를 골라요. 꾀 다섯 이상이 함께 고른 회사만 사요. 12월 1일부터는 꾀 셋 이상이에요. 값은 그날 마지막 값이에요. 처음 넣은 100원이 가장 많이 늘어난 꾀가 1등이에요. 날마다 다시 줄을 세워요. 진짜 돈이 아니라 가짜 돈이에요.'}) : null;
+  const legend = rated && M ? h('p', {class: 'sj-stmk', text: '▲는 지난 장날보다 차례가 올랐다는 뜻이에요. ▼는 내렸다는 뜻이에요. ―는 그대로예요.' + (nW ? ' 줄마다 지난 ' + nW + '일을 보여 줘요. 왼쪽 끝이 ' + mday(M.days[M.days.length - nW]) + '이에요. 오른쪽 끝이 ' + mday(M.days[M.days.length - 1]) + '이에요.' : '')}) : null;
   const body = rated ? [h('section', {class: 'sj-sec sj-krank', 'aria-label': '요즘 많이 오른 차례', 'data-n': String(K.length), 'data-days': String(nW)},
       head('차례', '첫째 장', h('h2', {class: 'sj-h2'}, h('span', {class: 'sj-brush', text: '요즘 많이 오른 차례'}))),
-      h('p', {class: 'sj-rule', text: (ST.rows.length ? mday(ST.rows.map(r => r.day).sort()[0]) + '부터 ' : '') + '날마다 셌어요. 꾀마다 고른 회사를 샀다고 쳤어요. 11월 30일부터는 오후 1시에 회사를 골라요. 꾀 다섯 이상이 함께 고른 회사만 사요. 12월 1일부터는 꾀 셋 이상이에요. 값은 그날 마지막 값이에요. 처음 넣은 100원이 가장 많이 늘어난 꾀가 1등이에요. 날마다 다시 줄을 세워요. 진짜 돈이 아니라 가짜 돈이에요.'}),
-      M ? h('p', {class: 'sj-stmk', text: '▲는 지난 장날보다 차례가 올랐다는 뜻이에요. ▼는 내렸다는 뜻이에요. ―는 그대로예요.' + (nW ? ' 줄마다 지난 ' + nW + '일을 보여 줘요. 왼쪽 끝이 ' + mday(M.days[M.days.length - nW]) + '이에요. 오른쪽 끝이 ' + mday(M.days[M.days.length - 1]) + '이에요.' : '')}) : null,
-      ...fold7(h('ol', {class: 'sj-kl sj-krl'}, ...K.map((x, i) => rankRow(g, x, i, M))), (o, n) => (o + 1) + '등부터 ' + n + '등까지 더 보기'),
+      ...fold7(h('ol', {class: 'sj-krl sj-kcl'}, ...K.map((x, i) => rankCard(g, x, i, M, SP))), (o, n) => (o + 1) + '등부터 ' + n + '등까지 더 보기'), // 꾀 한 줄 카드(주문 1130-1243 C04 제안 1) · 위 일곱 펼침 · 나머지 서랍(주문 1127-1714 그대로)
       endSeal('차례'))]
     : (() => { const sets = []; for (let i = 0; i < 6; i++) sets.push(K36.slice(i * 6, i * 6 + 6)); // 산 셈이 아직 없는 날 — 옛 여섯 묶음 그대로
       return sets.map((ks, i) => h('section', {class: 'sj-sec sj-kset', 'data-set': String(i + 1), 'aria-label': g.set[ks[0]]},
@@ -287,8 +324,11 @@ export async function vKkoeAll(X) {
   t36?.querySelector(':scope > a.sj-all')?.addEventListener('click', e => { const top = e.currentTarget.closest('main')?.querySelector(':scope > section.sj-krank, :scope > section.sj-kset'); if (!top) return; e.preventDefault(); top.scrollIntoView({block: 'start'}); });
   const homeTwo = T ? [sunSec(T), t36] : [];
   const kids = [
-    pageHead({kick: rated ? '삼십육계 · 요즘 많이 오른 차례' : '삼십육계 · 여섯 묶음', h1: '병법 서른여섯 가지', seal: '꾀', quote,
-      say: '삼십육계는 옛날부터 전해 오는 꾀 서른여섯 가지예요. ' + (rated ? '요즘 많이 오른 차례로 1등부터 36등까지 놓았어요.' : '여섯 묶음에 꾀가 여섯 가지씩 있어요.' + (sun ? ' 지금 같은 ' + sun.name + '에서 덜 잃은 차례도 함께 적었어요.' : '')),
+    rated ? pageHead({kick: '삼십육계 · 요즘 많이 오른 차례', h1: '병법 서른여섯 가지', seal: '꾀', quote, // 맨 위 한눈 띠(주문 1130-1243 C04 제안 2) — 큰 책 그림 · 긴 말은 「이렇게 셌어요」 서랍(지우지 않고 옮김)
+      more: [glanceBand(K, ST.asOf), h('details', {class: 'sj-drawer sj-how sj-kgmore'}, h('summary', {}, h('span', {class: 'sj-s1', text: '이렇게 셌어요'}), chev()),
+        h('p', {class: 'sj-lead', text: '삼십육계는 옛날부터 전해 오는 꾀 서른여섯 가지예요. 요즘 많이 오른 차례로 1등부터 36등까지 놓았어요.'}), fig, tap, rule, legend)]})
+    : pageHead({kick: '삼십육계 · 여섯 묶음', h1: '병법 서른여섯 가지', seal: '꾀', quote,
+      say: '삼십육계는 옛날부터 전해 오는 꾀 서른여섯 가지예요. 여섯 묶음에 꾀가 여섯 가지씩 있어요.' + (sun ? ' 지금 같은 ' + sun.name + '에서 덜 잃은 차례도 함께 적었어요.' : ''),
       more: [fig, tap]}),
     ...body,
     ...homeTwo, // 차례(또는 여섯 묶음) 바로 뒤 · 「여러 꾀가 고른 회사 보기」 앞(주문 1129-1955)
