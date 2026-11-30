@@ -1,15 +1,15 @@
 {
   "schema": "atlas11-operation-3",
-  "at": "2026-11-30T14:14:18Z",
+  "at": "2026-11-30T14:59:50Z",
   "dayKST": "2026-11-30",
   "status": "partial",
   "exitCode": 2,
   "steps": [
     {
       "step": "1_calendar",
-      "startedAt": "2026-11-30T14:14:18.519Z",
+      "startedAt": "2026-11-30T14:59:51.112Z",
       "status": "ok",
-      "durationMs": 24,
+      "durationMs": 14,
       "session": true,
       "afterClose": true,
       "day": "2026-11-30",
@@ -17,35 +17,35 @@
     },
     {
       "step": "2_collect",
-      "startedAt": "2026-11-30T14:14:18.543Z",
+      "startedAt": "2026-11-30T14:59:51.126Z",
       "status": "ok",
-      "durationMs": 16299,
+      "durationMs": 13192,
       "attempted": true,
-      "observations": 12,
-      "errors": 17,
-      "recordId": "collection-fb7b4da91e4528cd"
+      "observations": 3,
+      "errors": 23,
+      "recordId": "collection-a42141533068cbb9"
     },
     {
       "step": "3_validate_store",
-      "startedAt": "2026-11-30T14:14:34.842Z",
+      "startedAt": "2026-11-30T15:00:04.318Z",
       "status": "ok",
-      "durationMs": 5541,
+      "durationMs": 7059,
       "changed": true,
       "confirmedToday": 360,
       "actualAsOf": "2026-10-01",
-      "inputSnapshotSHA256": "e2a9fe1cc7027dc869a149ea0df8d19226601b717d8ac7fcdd18b94d7216b875"
+      "inputSnapshotSHA256": "f061e09798e251b07baa6457457acee0e0fa3ae1c5580c07eeb23b2cf40997b6"
     },
     {
       "step": "5_record_view",
-      "startedAt": "2026-11-30T14:14:40.386Z",
+      "startedAt": "2026-11-30T15:00:11.378Z",
       "view": {
-        "boardId": "board-2026-11-30-03582809",
+        "boardId": "board-2026-11-30-9d15f0e0",
         "asOf": "2026-11-30",
         "companies": 365,
         "files": 368,
         "dir": "public/data/atlas11/view",
         "universeNext": null,
-        "bytes": 3026622,
+        "bytes": 3026709,
         "similar": [
           "쎄트렉아이",
           "에스비비테크",
@@ -55,7 +55,7 @@
           "한국공항",
           "SBS"
         ],
-        "moves": "2026-11-26 → 2026-11-27",
+        "moves": "2026-11-27 → 2026-11-30",
         "evening": null,
         "lead6": {
           "groups": 15,
@@ -78,7 +78,7 @@
         }
       },
       "status": "ok",
-      "durationMs": 1198
+      "durationMs": 1589
     }
   ],
   "runtime": {
@@ -87,10 +87,10 @@
     "event": "workflow_dispatch",
     "workflow": "atlas11-daily",
     "repository": "srt36573657-coder/atlas-11",
-    "runId": "46436224995",
+    "runId": "46444654482",
     "runAttempt": "1",
-    "runUrl": "https://github.com/srt36573657-coder/atlas-11/actions/runs/46436224995",
-    "commit": "2d23db348858e0e14ae0059ec3eee5f8c1abd26d",
+    "runUrl": "https://github.com/srt36573657-coder/atlas-11/actions/runs/46444654482",
+    "commit": "c37dbef632328fb81202046015671ab4632375a5",
     "serverInstalled": true,
     "scheduledRun": false
   },
@@ -117,7 +117,7 @@
   "collection": {
     "attempted": true,
     "provider": "naver_minute_1530_closing_auction",
-    "observations": 12,
+    "observations": 3,
     "errors": [
       {
         "code": "REVIEWED_ROW_MISMATCH",
@@ -126,6 +126,18 @@
         "reviewedClose": 1429000,
         "fetchedClose": null,
         "message": "직전 거래일 15:30 봉 없음(보관 기간 밖일 수 있음) · 교차 검증 불가 · 넘기지 않음"
+      },
+      {
+        "code": "DAY_MISSING",
+        "stockCode": "066410",
+        "day": "2026-11-20",
+        "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
+      },
+      {
+        "code": "DAY_MISSING",
+        "stockCode": "066410",
+        "day": "2026-11-23",
+        "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
       },
       {
         "code": "DAY_MISSING",
@@ -156,6 +168,18 @@
         "stockCode": "066410",
         "day": "2026-11-30",
         "message": "종가 단일가 봉(15:30 ~ 15:39)이 아직 없음"
+      },
+      {
+        "code": "DAY_MISSING",
+        "stockCode": "182400",
+        "day": "2026-11-20",
+        "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
+      },
+      {
+        "code": "DAY_MISSING",
+        "stockCode": "182400",
+        "day": "2026-11-23",
+        "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
       },
       {
         "code": "DAY_MISSING",
@@ -198,6 +222,18 @@
       {
         "code": "DAY_MISSING",
         "stockCode": "066790",
+        "day": "2026-11-20",
+        "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
+      },
+      {
+        "code": "DAY_MISSING",
+        "stockCode": "066790",
+        "day": "2026-11-23",
+        "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
+      },
+      {
+        "code": "DAY_MISSING",
+        "stockCode": "066790",
         "day": "2026-11-24",
         "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
       },
@@ -231,18 +267,18 @@
       "stocks": 365,
       "succeeded": 363,
       "failed": 2,
-      "finalizedToday": 11,
-      "crossChecked": 14,
-      "requests": 51,
-      "durationMs": 16285,
+      "finalizedToday": 0,
+      "crossChecked": 5,
+      "requests": 43,
+      "durationMs": 13175,
       "corporateActionAdjusted": []
     },
-    "durationMs": 16285
+    "durationMs": 13176
   },
-  "collectionRecordId": "collection-fb7b4da91e4528cd",
+  "collectionRecordId": "collection-a42141533068cbb9",
   "inputChanged": true,
   "actualAsOf": "2026-10-01",
-  "freshStocks": 11,
+  "freshStocks": 0,
   "confirmedTodayStocks": 360,
   "confirmedTodayCodes": [
     "000080",
@@ -606,7 +642,7 @@
     "475150",
     "900290"
   ],
-  "inputSnapshotSHA256": "e2a9fe1cc7027dc869a149ea0df8d19226601b717d8ac7fcdd18b94d7216b875",
+  "inputSnapshotSHA256": "f061e09798e251b07baa6457457acee0e0fa3ae1c5580c07eeb23b2cf40997b6",
   "unconfirmedCodes": [
     "207940",
     "066410",
@@ -616,5 +652,5 @@
   ],
   "expectedStocks": 365,
   "incompleteReason": "오늘(2026-11-30) 확정 종가 360/365 · 다음 시도에서 다시 받음",
-  "finishedAt": "2026-11-30T14:14:41.584Z"
+  "finishedAt": "2026-11-30T15:00:12.967Z"
 }
