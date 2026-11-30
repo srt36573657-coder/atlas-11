@@ -71,7 +71,8 @@ async function co6Want(code) {
   const vp = [...vm].sort((a, b) => (a[0] < b[0] ? -1 : 1));
   if (!(vp.length < 2 || (ps.length && cLast && vp.at(-1)[0] <= cLast) || (ps.length >= 2 && !cLast))) {
     if (dated && ps.length && vp[0][0] <= cLast) { const head = ps.filter(([d]) => d < vp[0][0]); ps = [...head, ...vp]; src = head.length ? 'mix' : 'view'; } else { ps = vp; src = 'view'; } }
-  const n = ps.length, c = ps.map(x => x[1]), d = ps.map(x => x[0]), out = {view0: view, src, n, sector: (typeof co?.c?.i === 'string' && co.c.i) || (typeof view?.group?.label === 'string' && view.group.label) || null, products: co?.c?.products ?? null};
+  const secT = x => (x ? String(x).trim().replace(/IT\s?/g, '정보 기술 ').replace(/\s+/g, ' ').trim() : null); // 「IT서비스」 → 「정보 기술 서비스」(한국어 화면 영어 글자 0)
+  const n = ps.length, c = ps.map(x => x[1]), d = ps.map(x => x[0]), out = {view0: view, src, n, sector: secT((typeof co?.c?.i === 'string' && co.c.i) || (typeof view?.group?.label === 'string' && view.group.label) || null), products: co?.c?.products ?? null};
   if (n >= 2) {
     const now = c[n - 1], prev = c[n - 2], day = d[n - 1], gap = src !== 'co' && view?.prevGap === true && view?.prevDate === d[n - 2], mv = now - prev, base = gap ? md(d[n - 2], day) : null;
     Object.assign(out, {now, nowT: won(now), dateT: day ? md(day) + ' 마지막 값이에요.' : '', m: mv > 0 ? 'up' : mv < 0 ? 'dn' : 'eq',
@@ -1052,7 +1053,7 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
   let other25 = null; for (const c of ['005930', '000660', '035420', '005380', '051910', '035720', '068270']) { if (in25(c).length) continue; const co = await J('/atlas/data/co/' + c + '.json').catch(() => null); if (typeof co?.c?.name === 'string') { other25 = {code: c, co}; break; } }
   const coW25 = async code => { const co = await J('/atlas/data/co/' + code + '.json').catch(() => null), mine = in25(code), it = mine.length ? G25.lists[mine[0]].find(c => c.code === code) : null, vw = (await co6Want(code).catch(() => null))?.view0 ?? null; // 새 판(주문 1130-1243 — 이름 · 분야가 회사 자료에 없으면 새 판 것)
     const name = typeof co?.c?.name === 'string' && co.c.name ? co.c.name : it?.name || (typeof vw?.name === 'string' && vw.name ? vw.name : null), mk = co?.c?.market === 'KOSDAQ' ? '코스닥(작은 회사 시장)' : co?.c?.market === 'KOSPI' ? '코스피(큰 회사 시장)' : null; // 쉬운 말(주문 1129-1340)
-    const sec = typeof co?.c?.i === 'string' && co.c.i ? co.c.i : typeof vw?.group?.label === 'string' && vw.group.label ? vw.group.label : null;
+    const sec0 = typeof co?.c?.i === 'string' && co.c.i ? co.c.i : typeof vw?.group?.label === 'string' && vw.group.label ? vw.group.label : null, sec = sec0 ? sec0.trim().replace(/IT\s?/g, '정보 기술 ').replace(/\s+/g, ' ').trim() : null; // 「IT서비스」 → 「정보 기술 서비스」(주문 1130-1243)
     const v = spW25({code}), bd = DAYz.test(G25?.asOf?.board ?? '') ? mdM(G25.asOf.board) + ' ' : '', m = v ? (v[20] < v[0] ? 'dn' : v[20] > v[0] ? 'up' : 'eq') : null;
     const ord = [...mine].sort((a, b) => (RK36[a]?.i ?? 99) - (RK36[b]?.i ?? 99) || kn25(a) - kn25(b));
     return {h1: name, kick: [mk, sec ? sec + ' 분야' : null].filter(Boolean).join(' · ') || '회사', step: '3 / 5 · 회사',

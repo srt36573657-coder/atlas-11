@@ -244,5 +244,7 @@ export function doSay(products, sector) {
   const s = typeof sector === 'string' ? sector.trim() : '';
   return s ? {says: [s + ' 분야 회사예요.'], from: 'sector'} : null;
 }
+/** 분야 이름을 화면 말로 — 영어 글자 「IT」는 「정보 기술」로(한국어 화면 영어 글자 0 · 회사 자료 업종 이름 가운데 영어 글자가 든 것은 「IT서비스」 · 「IT 시스템 통합」 둘뿐 · 2026-11-30 2,557곳 셈) */
+export const sectorText = s => (typeof s === 'string' && s.trim() ? s.trim().replace(/IT\s?/g, '정보 기술 ').replace(/\s+/g, ' ').trim() : null);
 /** 분야로 물러설 때 덧붙이는 한 줄(지어내지 않았음을 밝힘) — 회사 자료에 하는 일이 없을 때 · 있지만 쉬운 말 표로 못 옮길 때 */
 export const doNote = products => (typeof products === 'string' && products.trim() ? '하는 일을 쉬운 말로 옮기지 못해 분야만 적었어요.' : '하는 일 자료가 없어 분야만 적었어요.');

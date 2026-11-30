@@ -9,7 +9,7 @@ import {h, s} from '/su/su-fig.js';
 import {head, endSeal, chev} from '/su/su-sonja.js';
 import {stepTag} from '/su/su-sonja-top.js';
 import {COSIX_RULE, glanceOf, moveSay, dropOf, dropSay, spansOf, finRows, FIN_K, finVal, shrinkOf, shrinkSay, opSays, debtOf, debtSay, newsOf, newsRow, warnSays,
-  doSay, doNote, dayText, wonText, yearName, YEAR_N} from '/su/su-coval-core.js';
+  doSay, doNote, dayText, wonText, yearName, YEAR_N, sectorText} from '/su/su-coval-core.js';
 const NF = new Intl.NumberFormat('ko-KR');
 const ok = v => typeof v === 'number' && Number.isFinite(v);
 
@@ -38,7 +38,7 @@ const cxHead = (t, sub = null) => h('div', {class: 'sj-cxhd'}, h('h2', {class: '
 /** 자료 묶음 → 여섯 칸이 쓰는 셈 한 벌(그리기 전에 한 번 · 검사 55 · 시험과 같은 셈) */
 export function coSix(co, view, S) {
   const c = co?.c ?? {}, F = finRows(co?.fin), G = glanceOf(S, view);
-  const sector = typeof c.i === 'string' && c.i ? c.i : typeof view?.group?.label === 'string' && view.group.label ? view.group.label : null; // 하는 일이 빈 회사는 쉬운 분야 이름(D04 ⑤)
+  const sector = sectorText(typeof c.i === 'string' && c.i ? c.i : typeof view?.group?.label === 'string' && view.group.label ? view.group.label : null); // 하는 일이 빈 회사는 쉬운 분야 이름(D04 ⑤) · 「IT」 → 「정보 기술」
   return {G, D: dropOf(S), SP: spansOf(S), F, SH: shrinkOf(F), DB: debtOf(F), NW: newsOf(view), DO: doSay(c.products, sector), products: c.products, sector, src: S.src, ref: G?.day ?? null};
 }
 

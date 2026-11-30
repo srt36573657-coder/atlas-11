@@ -22,7 +22,7 @@ import {stance3, STANCES} from '/su/su-stance.js'; // 세 태세(주문 1120-072
 import {picksOf, monthLow, dayCounts} from '/su/su-picks.js';
 import {findBox} from '/su/su-find.js'; // 회사 찾기(주문 1120-1447 — 회사 탭 맨 위)
 import {coSix, coGlance, coWork, coMoney, coWatch, coPast, coLinkSec} from '/su/su-coval.js'; // 회사 쪽 여섯 칸(주문 1130-1243 · C05)
-import {seriesOf} from '/su/su-coval-core.js';
+import {seriesOf, sectorText} from '/su/su-coval-core.js';
 import {ledgerOf, ledFind, tradesOf, ledgerView, LEDGER_VIEWS, LEDGER_SPANS, LEDGER_RES, LEDGER_SORTS, LEDGER_PICK0, judgeOf, judgeLines, judgeTail, JUDGE_DAYS, sameAgeOf, sameText} from '/su/su-ledger-core.js'; // 장부(주문 1120-1705) · 장부에서 회사 찾기(주문 1120-1804) // 회사 쪽 값과 실적 · 더 알아보기(주문 1120-1447) // 여러 꾀가 고른 회사(주문 1120-0950) · 회사 쪽 날마다 고른 꾀 수(주문 1120-1040)
 /** 그림 속 이야기 네 막(주문 1117-0102) — 큰 그림 바로 아래 · 그림이 그 막에 오면 그 줄이 밝아짐(꾸밈 sj-story) */
 const storyOl = k => STORY36[k] ? h('ol', {class: 'sj-story', 'aria-label': STORY_TAG}, ...STORY36[k].map((t, i) => h('li', {'data-act': String(i + 1)}, h('b', {class: 'sj-actt', text: ACTS[i]}), h('span', {class: 'sj-actb', text: t})))) : null;
@@ -398,7 +398,7 @@ export async function vCo36(X, code) {
   X.setCur?.({code, name, ind: sector});
   const RB = rankOf(T), sun = okSun(T?.sun) ? T.sun : null, sorted = [...mine].sort((a, b) => (RB[a]?.i ?? 99) - (RB[b]?.i ?? 99) || kNo(a) - kNo(b));
   const sp = G ? sp36(G, code) : null, m = monOf(sp), bd = mday(G?.asOf?.board), mk = c?.market === 'KOSDAQ' ? '코스닥(작은 회사 시장)' : c?.market === 'KOSPI' ? '코스피(큰 회사 시장)' : null;
-  const kick = [mk, sector ? sector + ' 분야' : null].filter(Boolean).join(' · ') || '회사';
+  const kick = [mk, sector ? sectorText(sector) + ' 분야' : null].filter(Boolean).join(' · ') || '회사'; // 「IT서비스」 → 「정보 기술 서비스」(한국어 화면 영어 글자 0 · 주문 1130-1243)
   const SR = seriesOf(co, days, view), X6 = coSix(co, view, SR); // 날짜는 하나로(C05 ⑥) — 새 판이 새것이면 지금 값 · 어제 · 한 달은 새 판 값
   const line = sp ? h('figure', {class: 'sj-coline', 'data-mon': m ?? 'na', 'aria-label': '한 달 꺾은선 · 한 달 전 ' + won(sp[0]) + ' · ' + (bd ? bd + ' ' : '') + '마지막 값 ' + won(sp[20]) + ' · ' + MONW[m]},
     ridgePic(sp, {down: m === 'dn'}), // 한 달 값 = 산등성이 먹선 · 마지막 봉우리에 작은 성(제4장 성을 살피다)

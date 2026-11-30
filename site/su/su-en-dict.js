@@ -964,6 +964,8 @@ export const SECTORS = Object.freeze({
 "2차전지 장비": "Secondary Battery Equipment",
 "IT 시스템 통합": "IT System Integration",
 "IT서비스": "IT Services",
+"정보 기술 서비스": "IT Services",
+"정보 기술 시스템 통합": "IT System Integration",
 "가공식품": "Processed Foods",
 "가전·생활용품": "Home Appliances & Household Goods",
 "건설": "Construction",
