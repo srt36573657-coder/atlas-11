@@ -264,6 +264,7 @@ export const EX = Object.freeze({
 "사기 전에 한 번 멈춰요.": "Pause once before buying.",
 "출처": "Source",
 "네이버 증권 그날 마지막 값 · 손자병법이 센 지난 기록": "Naver Finance closing price of the day · past records counted by Sun Tzu",
+"네이버 증권 · 손자병법이 센 지난 기록": "Naver Finance · past records counted by Sun Tzu",
 "조사 날짜": "Survey date",
 "개인정보 처리방침": "Privacy policy",
 "고객센터": "Customer center",
@@ -272,6 +273,7 @@ export const EX = Object.freeze({
 "산 회사도 볼까?": "See held stocks too?",
 "오늘": "Today",
 "오늘의 땅 · 덜 잃은 꾀 · 오늘의 기업 · 오늘 할 일": "Today's market · Ploys that lost less · Today's company · Today's to-do", // 첫 쪽 「오늘 더 보기」 서랍 이름(주문 1129-1955)
+"시장 모습 · 덜 잃은 꾀 · 기업 · 할 일": "Market · Ploys that lost less · Company · To-do",
 "꾀": "Stratagems",
 "회사": "Companies",
 "멈춤": "Pause",

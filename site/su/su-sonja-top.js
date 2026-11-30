@@ -129,7 +129,7 @@ export function sonjaShell(root = null) {
 export function endSec(day, got = null, more = null) {
   return h('footer', {class: 'sj-end'},
     h('p', {class: 'sj-enough', text: '사기 전에 한 번 멈춰요.'}),
-    h('p', {}, h('b', {text: '출처 '}), '네이버 증권 그날 마지막 값 · ' + josa(NAME, '가') + ' 센 지난 기록'),
+    h('p', {}, h('b', {text: '출처 '}), '네이버 증권 · ' + josa(NAME, '가') + ' 센 지난 기록'), // 주문 1130-1450 — 값이 한 시간마다 바뀌어 「그날 마지막 값」만이 아님 · 한 줄로(첫 쪽 두 화면 1688)
     h('p', {}, h('b', {text: '조사 날짜 '}), day + (got ? ' · 받은 때 ' + got : '')), // 쉬운 말(주문 1129-1555 — 「자료」를 뺌)
     more ? h('p', {text: more}) : null,
     h('p', {class: 'sj-links'}, ...FOOT.map(([href, t]) => h('a', {href}, h('span', {text: t}), h('i', {'aria-hidden': 'true', text: '›'})))),

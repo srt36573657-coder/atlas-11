@@ -642,9 +642,9 @@ function jKkoe(T) {
     : from === 'log' ? '오늘 시장은 아직 세는 중이에요. 그래서 ' + mday(r.day) + '에 고른 꾀를 먼저 보여 드려요.' : '오늘 시장 모습은 아직 세는 중이에요. 다 세면 예전에 그런 시장에서 덜 잃은 꾀를 보여 드려요.';
   // 시장 모습 한 줄 · 그날 하루 한 줄(주문 1130-1450 · 사장님 2026-11-30(서울) 14:50 「어제도 지금도 내리는 시장이에요 / 이거 정보가 틀렸러」 · 15:05 「그래 고쳐」)
   //   옛 「어제도 지금도 ○ 시장이에요」(주문 1130-1243)는 한 달을 본 말을 그날 말처럼 들리게 했음 → 땅 앞에 「한 달로 보면」 · 그날 하루 큰 회사 오르내림은 따로 한 줄 · 어제와 오늘은 꾀 탭 칸 그대로
-  //   어제 → 오늘 한 줄(주문 1119-1151 · 1129-1955 「한 줄로 남김」)은 그대로 두고 앞에 「한 달로 보면」 · 땅이 바뀐 날은 어제 쪽 「시장」을 줄여 한 줄 안(390 폭 · 두 화면 1688)
-  const Y = x ? ydOf(T, x) : null, nm = L => x.lands?.[L]?.name ?? (L === x.land ? x.name : '그 시장'), short = L => (n => (n === '그 시장' ? n : n.replace(/ 시장$/, '')))(nm(L));
-  const ml = x ? h('p', {class: 'sj-jkyd', 'data-same': Y ? (Y.y.land === Y.t.land ? '1' : '0') : null, text: MONTH + (!Y ? x.name + '이에요.' : Y.y.land === Y.t.land ? '어제도 오늘도 ' + nm(Y.t.land) : '어제 ' + short(Y.y.land) + ' → 오늘 ' + nm(Y.t.land))}) : null;
+  //   어제 → 오늘 한 줄(주문 1119-1151 · 1129-1955 「한 줄로 남김」)은 그대로 두고 앞에 「한 달로 보면」 · 땅이 바뀐 날은 「어제와 달리 ○ 시장」(390 폭 한 줄에 넉넉히 · 두 화면 1688 · 어제 땅 이름은 꾀 탭 어제와 오늘 칸)
+  const Y = x ? ydOf(T, x) : null, nm = L => x.lands?.[L]?.name ?? (L === x.land ? x.name : '그 시장');
+  const ml = x ? h('p', {class: 'sj-jkyd', 'data-same': Y ? (Y.y.land === Y.t.land ? '1' : '0') : null, text: MONTH + (!Y ? x.name + '이에요.' : Y.y.land === Y.t.land ? '어제도 오늘도 ' + nm(Y.t.land) : '어제와 달리 ' + nm(Y.t.land))}) : null;
   const t1 = x ? d1Say(x) : null, tl = t1 ? h('p', {class: 'sj-jkd1', text: t1}) : null;
   // 그림 카드 한 장(주문 1130-1243 — 지인 두 분 제안 · 박승혁 님 「오늘의 꾀 · 오늘의 꾀가 고른 회사를 그림 하나로 한눈에」 · 사장님 13:23 「어 맞아」 — 응원 바로 아래 맨 위 · 멈춤 칸은 바로 아래)
   //   꾀 이름 · 작은 꾀 그림(su-kkoe-icon.js) · 까닭 한 줄 · 어제와 오늘 한 줄 · 덜 잃은 꾀 셋 이름 · 꾀가 고른 회사(이름 · 마지막 값 · 그날 오르내린 원) · 「지난 기록」 한 줄 · 누르는 곳은 「이 꾀 보기」 하나(옛 칸 단추를 옮김 · 본문 누르는 곳 열 그대로)
@@ -666,19 +666,21 @@ export const JKNO = '지난 기록이에요. 사고팔기를 권하지 않아요
 function jCoBox(k) {
   return h('div', {class: 'sj-jco', 'data-wait': '', ...(k ? {'data-k': k} : {})}, h('p', {class: 'sj-jcok', text: '오늘의 꾀가 고른 회사'}), h('p', {class: 'sj-jcon', text: '꾀가 고른 회사를 불러오고 있어요.'}));
 }
-export const coAmt = (close, prev, w = '그날') => { const d = Math.round(close) - Math.round(prev); return d > 0 ? w + ' ' + d.toLocaleString('ko-KR') + '원 올랐어요.' : d < 0 ? w + ' ' + (-d).toLocaleString('ko-KR') + '원 내렸어요.' : w === '오늘' ? '오늘 값이 어제와 같아요.' : '그날 값이 그대로였어요.'; }; // 마지막 값 날이 그 전날보다 오르내린 원(짧게 「그날」 — 날짜는 바로 앞 「○월 ○일 마지막 값」)
+export const coAmt = (close, prev, w = '그날') => { const d = Math.round(close) - Math.round(prev); return d > 0 ? w + ' ' + d.toLocaleString('ko-KR') + '원 올랐어요.' : d < 0 ? w + ' ' + (-d).toLocaleString('ko-KR') + '원 내렸어요.' : w === '오늘' ? '오늘 값이 어제와 같아요.' : w === '그날' ? '그날 값이 그대로였어요.' : w + ' 값이 그대로였어요.'; }; // w = 오늘 · ○월 ○일에 · 그날 // 마지막 값 날이 그 전날보다 오르내린 원(짧게 「그날」 — 날짜는 바로 앞 「○월 ○일 마지막 값」)
 function jCoFill(box, G) {
   if (!box?.isConnected) return;
   const k = box.dataset.k ?? null, q = coPick(k, G);
   box.querySelector(':scope > .sj-jcon')?.remove();
   if (!q) { box.append(h('p', {class: 'sj-jcon', text: coNone(k, G)})); box.removeAttribute('data-wait'); return; }
-  const dd = mday(q.ln.date), today = kst(Date.now()).day, w = q.at && q.at.day === today ? '오늘' : '그날'; // 그때 값이면 「오후 2시 1분 값 · 오늘 ○원」(주문 1130-1450) · 아니면 「11월 27일 값 · 그날 ○원」
-  const lab = q.at ? (q.at.day === today ? '' : mday(q.at.day) + ' ') + hmWords(q.at.hm) + ' 값' : (dd ? dd + ' ' : '') + '값';
+  // 두 줄(주문 1130-1450 — 회사 이름이 길어도 줄이 늘지 않게 · 두 화면 1688): 첫 줄 「꾀가 고른 회사」 · 이름 / 둘째 줄 값 · 오르내림
+  //   때는 오르내림 말 속에(그때 값이거나 오늘 마지막 값 = 「오늘」 · 지난 장날 값 = 「11월 27일에」) · 화면 전체의 때는 바로 아래 지금 시장 칸 「화면의 값은 …」
+  const today = kst(Date.now()).day, day = q.at ? q.at.day : q.ln?.date, w = day === today ? '오늘' : typeof day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(day) ? mday(day) + '에' : '그날';
   box.dataset.code = q.c0.code;
   if (q.at) box.dataset.at = q.at.day + ' ' + q.at.hm;
+  if (typeof day === 'string') box.dataset.day = day;
   const head = box.querySelector(':scope > .sj-jcok');
-  head?.replaceWith(h('p', {class: 'sj-jcor'}, h('span', {class: 'sj-jcok', text: '꾀가 고른 회사'}), h('b', {class: 'sj-jcon2', 'data-proper': '', text: q.c0.name.trim()}), h('b', {class: 'sj-jcow', text: cdWon(q.close)})));
-  box.append(h('p', {class: 'sj-jcos'}, h('span', {class: 'sj-jcod', text: lab}), q.prev ? h('span', {class: 'sj-jcoc', 'data-m': Math.round(q.close) > Math.round(q.prev) ? 'up' : Math.round(q.close) < Math.round(q.prev) ? 'dn' : 'eq', text: coAmt(q.close, q.prev, w)}) : null));
+  head?.replaceWith(h('p', {class: 'sj-jcor'}, h('span', {class: 'sj-jcok', text: '꾀가 고른 회사'}), h('b', {class: 'sj-jcon2', 'data-proper': '', text: q.c0.name.trim()})));
+  box.append(h('p', {class: 'sj-jcos'}, h('b', {class: 'sj-jcow', text: cdWon(q.close)}), q.prev ? h('span', {class: 'sj-jcoc', 'data-m': Math.round(q.close) > Math.round(q.prev) ? 'up' : Math.round(q.close) < Math.round(q.prev) ? 'dn' : 'eq', text: coAmt(q.close, q.prev, w)}) : null));
   box.removeAttribute('data-wait');
 }
 /** 오늘의 꾀 기록 한 줄 — 가장 낮을 때를 먼저(손실 먼저 · 본질 8) */
@@ -792,7 +794,7 @@ function jWord(T) {
 }
 /** 오늘 더 보기 — 인사 · 오늘의 기업 · 투자 점검(주문 1126-1544 — 지우지 않고 한 번 더 누르면 · 샘플 1) */
 function jMore(...kids) {
-  return h('details', {class: 'sj-drawer sj-jmore'}, h('summary', {}, h('span', {class: 'sj-s1', text: '오늘 더 보기'}), h('span', {class: 'sj-s2', text: '오늘의 땅 · 덜 잃은 꾀 · 오늘의 기업 · 오늘 할 일'}), chev()), ...kids);
+  return h('details', {class: 'sj-drawer sj-jmore'}, h('summary', {}, h('span', {class: 'sj-s1', text: '오늘 더 보기'}), h('span', {class: 'sj-s2', text: '시장 모습 · 덜 잃은 꾀 · 기업 · 할 일'}), chev()), ...kids);
 }
 export async function vSonja(X, shell = null) {
   const [{S}, T] = await Promise.all([X.base(), load21(X.get)]);
