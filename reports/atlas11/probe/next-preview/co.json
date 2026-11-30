@@ -6,12 +6,12 @@
  "all": true,
  "limit": null,
  "widths": 28,
- "at": "2026-11-30T08:20:45.764Z",
+ "at": "2026-11-30T09:30:03.340Z",
  "shard": "all/3",
  "units": {
   "total": 2566,
   "mine": 2566,
-  "hash": "c521f5637124e713",
+  "hash": "55741461225bc8d5",
   "kinds": {
    "c": {
     "total": 2557,
@@ -31,17 +31,17 @@
    }
   }
  },
- "seconds": 109,
- "secondsSum": 325,
+ "seconds": 110,
+ "secondsSum": 328,
  "time": {
-  "old": 71.2,
-  "new": 113.6,
-  "wall": 108.6,
-  "wallSum": 325.1,
+  "old": 73.3,
+  "new": 114.4,
+  "wall": 109.9,
+  "wallSum": 328.7,
   "opensOld": 2557,
   "opensNew": 2648,
-  "oldPct": 21.9,
-  "oldShare": 38.5
+  "oldPct": 22.3,
+  "oldShare": 39.1
  },
  "net": {
   "req": 2525,
@@ -90,7 +90,7 @@
    "shard": "2/3",
    "ok": true,
    "fails": 0,
-   "seconds": 108,
+   "seconds": 110,
    "mine": 855,
    "kinds": {
     "c": 852,
@@ -103,7 +103,7 @@
    "shard": "3/3",
    "ok": true,
    "fails": 0,
-   "seconds": 108,
+   "seconds": 109,
    "mine": 855,
    "kinds": {
     "c": 852,
