@@ -347,3 +347,27 @@ test('정규장 종가 수집기: 15:30 종가 단일가 봉 = 보도된 종가 
   const empty = await collectKrx(input, w, {now, calendar, codes: ['005930'], fetch: async url => ({ok: true, status: 200, text: async () => url.includes('20260929') ? '[]' : await fs.readFile(path.join(NM, '005930-20260928.json'), 'utf8')}), sleep: async () => {}});
   assert.equal(empty.errors[0].code, 'TODAY_NOT_FINAL'); assert.equal(empty.observations.length, 0);
 });
+
+/* ---------- 종가 단일가가 늘어난 날(주문 1130-2246 · 사장님 2026-11-30 22:46 「응」) — 11월 30일 실제 원문(깃허브 실행기 · 15:20 ~ 16:00) ---------- */
+test('정규장 종가 수집기: 종가 단일가가 늘어난 날(15:32 봉)도 그날 종가 — 삼성전자 191,700 · 봉 하나뿐인 아세아 · 15:30 그대로인 한진칼 · 시간외 종가와 다르면 받지 않음 · 15:40 뒤 봉만 있으면 받지 않음', async () => {
+  const read = f => fs.readFile(path.join(NM, f), 'utf8');
+  const s = closingAuctionBar(await read('005930-20261130.json'), '2026-11-30');
+  assert.equal(s.close, 191700); assert.equal(s.auctionVolume, 8442985); assert.equal(s.extended, true); assert.equal(s.auctionAt, '15:32'); assert.equal(s.afterCloseSamePrice, true, '15:40 ~ 15:59 시간외 종가 봉 모두 191,700 · 16:00 시간외 단일가 봉(190,800)은 맞대지 않음');
+  const a = closingAuctionBar(await read('002030-20261130.json'), '2026-11-30');
+  assert.equal(a.close, 188500); assert.equal(a.extended, true); assert.equal(a.afterCloseSamePrice, null);
+  const h = closingAuctionBar(await read('180640-20261130.json'), '2026-11-30');
+  assert.equal(h.close, 275500); assert.equal(h.extended, undefined); assert.equal(h.afterCloseSamePrice, true);
+  const bad = JSON.parse(await read('005930-20261130.json')); bad.find(r => String(r.localDateTime) === '20261130154000').currentPrice = 191800;
+  assert.equal(closingAuctionBar(JSON.stringify(bad), '2026-11-30'), null, '늘어난 봉이 시간외 종가와 다르면 받지 않음');
+  const late = JSON.parse(await read('005930-20261130.json')).filter(r => String(r.localDateTime) >= '20261130154000');
+  assert.equal(closingAuctionBar(JSON.stringify(late), '2026-11-30'), null, '종가 단일가 체결 봉(15:30 ~ 15:39)이 없으면 받지 않음');
+  // collect: 9/29 원문의 15:30 봉을 15:32 로 옮긴 날 — 늘어난 봉으로 그날 값을 확정 · 바탕 이름 · 체결 시각 · 확정 근거 글
+  const input = await readJSON('tests/atlas11/fixtures/input-2026-09-28.json'), calendar = await readJSON('public/data/rolling-calendar.json');
+  const now = '2026-09-29T10:40:00.000Z', w = windowKrx(input, now, {calendar, runEndDate: null});
+  const moved = async url => { const t = await read(url.includes('20260929') ? '005930-20260929.json' : '005930-20260928.json'); return {ok: true, status: 200, text: async () => (url.includes('20260929') ? t.replace('20260929153000', '20260929153200') : t)}; };
+  const r = await collectKrx(input, w, {now, calendar, codes: ['005930'], fetch: moved, sleep: async () => {}});
+  assert.deepEqual(r.errors, []); assert.equal(r.stats.finalizedToday, 1);
+  const row = r.observations[0].rows.find(x => x.date === '2026-09-29');
+  assert.equal(row.close, 272500); assert.equal(row.closeBasis, 'krx_closing_auction_extended_minute_bar'); assert.equal(row.auctionAt, '15:32'); assert.equal(row.priceBasis, 'KRX_REGULAR');
+  assert.match(r.observations[0].finalityBasis, /^15:32 종가 단일가 분봉\(변동성 완화장치로 늘어난 종가 단일가 · 체결 \d+주\)/);
+});

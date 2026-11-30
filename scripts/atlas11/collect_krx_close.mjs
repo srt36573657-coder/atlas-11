@@ -40,16 +40,28 @@ const ymd = d => d.replaceAll('-', '');
 const sleepDefault = ms => new Promise(r => setTimeout(r, ms));
 export const minuteUrl = (code, day) => `${ORIGIN}/chart/domestic/item/${encodeURIComponent(code)}/minute?startDateTime=${ymd(day)}1525&endDateTime=${ymd(day)}1545`;
 
-/** 분봉 JSON → 그 날 15:30:00 봉(없으면 null) */
+/** 분봉 JSON → 그 날 종가 단일가 봉(없으면 null)
+ *  · 보통은 15:30:00 봉 하나
+ *  · 종가 단일가 때 변동성 완화장치가 걸리면 종가 단일가가 2분쯤 늘어나 체결이 15:32 봉 등으로 옴 — 주문 1130-2246(사장님 2026-11-30 22:46 「응」):
+ *    11월 30일 삼성전자 · SK하이닉스 등 11곳이 15:32 봉(삼성전자 191,700원 · 8,442,985주)이라 「15:30 봉 없음」으로 그날 값이 빠졌고 다음 날도 다시 채워지지 않았음
+ *  · 15:31 ~ 15:39 에는 늘어난 종가 단일가 말고 체결이 없음(15:40 부터 시간외 종가 · 네이버 분봉은 KRX 만 — 9/29 · 11/27 · 11/30 실제 원문)
+ *    → 15:30 봉이 없으면 15:31 ~ 15:39 의 첫 봉(거래량 > 0)을 늘어난 종가 단일가 봉으로 봄 · 그 뒤 시간외 종가 봉(15:40 ~ 15:59)이 있으면 모두 같은 값일 때만(다르면 null) */
 export function closingAuctionBar(text, day) {
   let rows; try { rows = JSON.parse(text); } catch { throw Error('PARSE_FAILED'); }
   if (!Array.isArray(rows)) throw Error('PARSE_FAILED');
-  const bar = rows.find(r => String(r.localDateTime) === ymd(day) + '153000');
-  if (!bar) return null;
+  const d = ymd(day), t = r => String(r.localDateTime);
+  let bar = rows.find(r => t(r) === d + '153000'), at = '153000';
+  if (!bar) {
+    bar = rows.filter(r => t(r) > d + '153000' && t(r) < d + '154000' && Number(r.accumulatedTradingVolume) > 0).sort((a, b) => t(a).localeCompare(t(b)))[0] ?? null;
+    if (!bar) return null;
+    at = t(bar).slice(8);
+  }
   const close = Number(bar.currentPrice), volume = Number(bar.accumulatedTradingVolume);
   if (!finite(close) || close <= 0) throw Error('BAR_PRICE');
-  const after = rows.filter(r => String(r.localDateTime) > ymd(day) + '153000').map(r => Number(r.currentPrice)).filter(finite);
-  return {close, auctionVolume: finite(volume) ? volume : null, afterCloseSamePrice: after.length ? after.every(p => p === close) : null, afterCloseBars: after.length};
+  const after = rows.filter(r => t(r) > d + at && t(r) < d + '160000').map(r => Number(r.currentPrice)).filter(finite); // 16:00 부터는 시간외 단일가(다른 값) — 받는 창(15:25 ~ 15:45) 밖
+  const same = after.length ? after.every(p => p === close) : null;
+  if (at !== '153000' && same === false) return null; // 늘어난 봉인데 시간외 종가 봉과 값이 다르면 받지 않음
+  return {close, auctionVolume: finite(volume) ? volume : null, afterCloseSamePrice: same, afterCloseBars: after.length, ...(at !== '153000' ? {extended: true, auctionAt: at.slice(0, 2) + ':' + at.slice(2, 4)} : {})};
 }
 
 async function fetchText(url, {fetch = globalThis.fetch, retries = 3, backoff = [1000, 3000, 8000], sleep = sleepDefault} = {}) {
@@ -159,8 +171,8 @@ export async function collect(input, window, options = {}) {
     const rows = [];
     for (const day of need) {
       const bar = got[day];
-      if (!bar || !(bar.auctionVolume > 0)) { if (day === today) errors.push({code: 'TODAY_NOT_FINAL', stockCode: code, day, message: bar ? '15:30 봉 거래량 0' : '15:30 종가 단일가 봉이 아직 없음'}); else errors.push({code: 'DAY_MISSING', stockCode: code, day, message: '15:30 봉 없음'}); continue; }
-      rows.push({date: day, close: bar.close, priceBasis: 'KRX_REGULAR', closeBasis: 'krx_closing_auction_1530_minute_bar', auctionVolume: bar.auctionVolume});
+      if (!bar || !(bar.auctionVolume > 0)) { if (day === today) errors.push({code: 'TODAY_NOT_FINAL', stockCode: code, day, message: bar ? '종가 단일가 봉 거래량 0' : '종가 단일가 봉(15:30 ~ 15:39)이 아직 없음'}); else errors.push({code: 'DAY_MISSING', stockCode: code, day, message: '종가 단일가 봉(15:30 ~ 15:39) 없음'}); continue; }
+      rows.push({date: day, close: bar.close, priceBasis: 'KRX_REGULAR', closeBasis: bar.extended ? 'krx_closing_auction_extended_minute_bar' : 'krx_closing_auction_1530_minute_bar', auctionVolume: bar.auctionVolume, ...(bar.extended ? {auctionAt: bar.auctionAt} : {})}); // 늘어난 종가 단일가(15:31 ~ 15:39 · 주문 1130-2246)는 바탕 이름과 체결 시각을 따로 남김
     }
     if (!rows.length) continue;
     const t = rows.find(r => r.date === today), tb = t ? got[today] : null;
@@ -170,7 +182,7 @@ export async function collect(input, window, options = {}) {
     const crossNote = adjusted ? ` · 직전 거래일(${adjusted.day}) 종가는 회사 일로 네이버가 ×${adjusted.ratio.toFixed(6)} 고쳐 적어 다름 — ${adjusted.secondDay} 도 같은 비율 확인 · 저장 기록은 고치지 않음(가격 조정 미검증)` : ' · 직전 거래일 검토 종가와 같은 방법으로 일치 확인';
     observations.push({code, sourceUrl: main.url, rawHash: sha(raw.join('\n')), observedAt: now, fetchedAt: main.fetchedAt, priceBasis: 'KRX_REGULAR', adjustmentsVerified: false,
       crossCheck: checkDay ? (adjusted ? {day: checkDay, reviewedClose: adjusted.reviewedClose, fetchedClose: adjusted.fetchedClose, match: false, corporateActionAdjusted: true, ratio: adjusted.ratio, secondDay: adjusted.secondDay, secondRatio: adjusted.secondRatio, disclosures: adjusted.disclosures, note: adjusted.note} : {day: checkDay, reviewedClose: stored.get(checkDay).close, fetchedClose: got[checkDay].close, match: true}) : null,
-      ...(tb ? {finalClose: true, sessionDate: today, finalizedAt: new Date(Math.max(Date.parse(today + 'T15:30:00+09:00'), Math.min(Date.parse(now), Date.parse(tb.fetchedAt)))).toISOString(), finalitySourceUrl: tb.url, finalityBasis: `15:30 종가 단일가 분봉(체결 ${tb.auctionVolume}주)${tb.afterCloseSamePrice ? ' · 15:40 이후 시간외 종가매매 봉도 같은 가격' : ''}${crossNote}`} : {}),
+      ...(tb ? {finalClose: true, sessionDate: today, finalizedAt: new Date(Math.max(Date.parse(today + 'T15:30:00+09:00'), Math.min(Date.parse(now), Date.parse(tb.fetchedAt)))).toISOString(), finalitySourceUrl: tb.url, finalityBasis: `${tb.extended ? tb.auctionAt + ' 종가 단일가 분봉(변동성 완화장치로 늘어난 종가 단일가 · 체결 ' + tb.auctionVolume + '주)' : '15:30 종가 단일가 분봉(체결 ' + tb.auctionVolume + '주)'}${tb.afterCloseSamePrice ? ' · 15:40 이후 시간외 종가매매 봉도 같은 가격' : ''}${crossNote}`} : {}),
       rows});
   }
   const failedStocks = new Set(errors.filter(e => ['FETCH_FAILED', 'PARSE_FAILED', 'REVIEWED_ROW_MISMATCH', 'UNKNOWN_CODE'].includes(e.code)).map(e => e.stockCode));
