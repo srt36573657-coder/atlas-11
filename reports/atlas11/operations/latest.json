@@ -1,15 +1,15 @@
 {
   "schema": "atlas11-operation-3",
-  "at": "2026-11-30T07:51:20Z",
+  "at": "2026-11-30T12:12:44Z",
   "dayKST": "2026-11-30",
   "status": "partial",
   "exitCode": 2,
   "steps": [
     {
       "step": "1_calendar",
-      "startedAt": "2026-11-30T07:51:20.845Z",
+      "startedAt": "2026-11-30T12:12:45.368Z",
       "status": "ok",
-      "durationMs": 39,
+      "durationMs": 38,
       "session": true,
       "afterClose": true,
       "day": "2026-11-30",
@@ -17,43 +17,43 @@
     },
     {
       "step": "2_collect",
-      "startedAt": "2026-11-30T07:51:20.884Z",
+      "startedAt": "2026-11-30T12:12:45.406Z",
       "status": "ok",
-      "durationMs": 219925,
+      "durationMs": 18221,
       "attempted": true,
-      "observations": 349,
+      "observations": 0,
       "errors": 29,
-      "recordId": "collection-3b21f3740f3d74c9"
+      "recordId": "collection-c1bd04eb5e9ff3c7"
     },
     {
       "step": "3_validate_store",
-      "startedAt": "2026-11-30T07:55:00.809Z",
+      "startedAt": "2026-11-30T12:13:03.627Z",
       "status": "ok",
-      "durationMs": 7983,
-      "changed": true,
+      "durationMs": 7287,
+      "changed": false,
       "confirmedToday": 349,
       "actualAsOf": "2026-10-01",
       "inputSnapshotSHA256": "418a3e593dad7eb6d4f7b21ab5401fb51d5b20c19680c24c8d414efc0c6908d5"
     },
     {
       "step": "5_record_view",
-      "startedAt": "2026-11-30T07:55:08.793Z",
+      "startedAt": "2026-11-30T12:13:10.919Z",
       "view": {
-        "boardId": "board-2026-11-30-52c62a78",
+        "boardId": "board-2026-11-30-9bd81b70",
         "asOf": "2026-11-30",
         "companies": 365,
         "files": 368,
         "dir": "public/data/atlas11/view",
         "universeNext": null,
-        "bytes": 3019500,
+        "bytes": 3028565,
         "similar": [
-          "디케이티",
+          "쎄트렉아이",
+          "에스비비테크",
           "케이씨",
+          "엘앤씨바이오",
+          "파마리서치",
           "한국공항",
-          "코스맥스",
-          "펌텍코리아",
-          "SK디스커버리",
-          "DB"
+          "SBS"
         ],
         "moves": "2026-11-26 → 2026-11-27",
         "evening": null,
@@ -65,24 +65,20 @@
         },
         "market": {
           "file": "public/data/atlas11/market/KOSPI.json",
-          "added": [
-            "2026-11-30"
-          ],
+          "added": [],
           "mismatch": []
         },
         "changelog": {
-          "file": "reports/atlas11/changelog/data-kr/kr-20261130T165120.json",
-          "wrote": true,
-          "title": "11월 30일(월) 종가로 판을 새로 만듦"
+          "wrote": false,
+          "reason": "앞 기록과 같음(종가 · 회사 · 모은 자료 · 들고 남)"
         },
         "issue": {
-          "file": "reports/atlas11/changelog/data-kr/issue-kr-20261130T165120.json",
-          "wrote": true,
-          "title": "11월 30일(월) 한국 장 이슈"
+          "wrote": false,
+          "reason": "2026-11-30 이슈가 이미 있음"
         }
       },
       "status": "ok",
-      "durationMs": 1948
+      "durationMs": 1969
     }
   ],
   "runtime": {
@@ -91,10 +87,10 @@
     "event": "workflow_dispatch",
     "workflow": "atlas11-daily",
     "repository": "srt36573657-coder/atlas-11",
-    "runId": "46376529209",
+    "runId": "46415938126",
     "runAttempt": "1",
-    "runUrl": "https://github.com/srt36573657-coder/atlas-11/actions/runs/46376529209",
-    "commit": "5d637a87c38268001958641df653a47a038116d4",
+    "runUrl": "https://github.com/srt36573657-coder/atlas-11/actions/runs/46415938126",
+    "commit": "53fc09be0de8d71e1ba6628aa2edb8a5f2d15351",
     "serverInstalled": true,
     "scheduledRun": false
   },
@@ -121,7 +117,7 @@
   "collection": {
     "attempted": true,
     "provider": "naver_minute_1530_closing_auction",
-    "observations": 349,
+    "observations": 0,
     "errors": [
       {
         "code": "TODAY_NOT_FINAL",
@@ -307,18 +303,18 @@
       "stocks": 365,
       "succeeded": 363,
       "failed": 2,
-      "finalizedToday": 349,
-      "crossChecked": 362,
-      "requests": 748,
-      "durationMs": 219908,
+      "finalizedToday": 0,
+      "crossChecked": 14,
+      "requests": 51,
+      "durationMs": 18199,
       "corporateActionAdjusted": []
     },
-    "durationMs": 219908
+    "durationMs": 18199
   },
-  "collectionRecordId": "collection-3b21f3740f3d74c9",
-  "inputChanged": true,
+  "collectionRecordId": "collection-c1bd04eb5e9ff3c7",
+  "inputChanged": false,
   "actualAsOf": "2026-10-01",
-  "freshStocks": 349,
+  "freshStocks": 0,
   "confirmedTodayStocks": 349,
   "confirmedTodayCodes": [
     "000080",
@@ -692,5 +688,5 @@
   ],
   "expectedStocks": 365,
   "incompleteReason": "오늘(2026-11-30) 확정 종가 349/365 · 다음 시도에서 다시 받음",
-  "finishedAt": "2026-11-30T07:55:10.741Z"
+  "finishedAt": "2026-11-30T12:13:12.888Z"
 }
