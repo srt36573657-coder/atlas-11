@@ -1,9 +1,9 @@
 {
  "schema": "su-check-1",
- "at": "2026-11-30T02:42:09.104Z",
+ "at": "2026-11-30T05:16:39.998Z",
  "base": "http://127.0.0.1:8826",
  "counts": {
-  "pass": 686,
+  "pass": 696,
   "fail": 0
  },
  "fails": [],
@@ -14,7 +14,7 @@
    "sun": false
   },
   "home": {
-   "screens": 1.68,
+   "screens": 1.83,
    "links": 18
   },
   "t21": {
@@ -27,10 +27,10 @@
     "page": "sonja",
     "kids": [
      "sj-jh",
+     "sj-jkk",
      "sj-jst",
      "sj-mkt",
      "sj-mind",
-     "sj-jkk",
      "sj-jend",
      "sj-jmore",
      "sj-more",
@@ -96,9 +96,9 @@
    "주식"
   ],
   "speed": {
-   "lcp": 2352,
-   "cls": 0.386,
-   "pic": 2346
+   "lcp": 2360,
+   "cls": 0.39,
+   "pic": 2353
   },
   "white": {
    "light #/": {
@@ -965,7 +965,7 @@
    }
   },
   "home1955": {
-   "H": 1416,
+   "H": 1545,
    "fonts": [
     17,
     28,
@@ -976,8 +976,8 @@
     "rgb(29, 29, 31)",
     "rgb(99, 99, 102)"
    ],
-   "jstTop": 242,
-   "mindTop": 530
+   "jstTop": 487,
+   "mindTop": 775
   }
  },
  "ok": true
