@@ -7,7 +7,7 @@
   var hh = location.hash || '#/', d = document.documentElement, i;
   // 주문 1115-2328 — 옛 틀은 「왜 사?」 · 매매일지만(#/q · #/p · #/q/<번호> · #/j) · 꾀 · 회사 · 정산(#/k · #/k/<꾀> · #/c/<번호> · #/r/t)은 손자병법 판(표지는 첫 쪽에만 — sj-sub) · 나머지(지운 쪽 포함)는 첫 쪽
   // 주문 1116-0300 — 모든 쪽이 손자병법 판(옛 쪽 꾸밈 파일 · 옛 틀은 지움) · 첫 쪽 밖의 쪽은 표지를 숨김(sj-sub)
-  var sub = /^#\/k(\/.+)?$|^#\/c\/[0-9A-Z]{6}$|^#\/r\/t$|^#\/(q|p)(\/[^/]+)?$|^#\/j$/.test(hh);
+  var sub = /^#\/k(\/.+)?$|^#\/c\/[0-9A-Z]{6}$|^#\/r\/t$|^#\/(q|p)(\/[^/]+)?$|^#\/j$|^#\/m$/.test(hh); // #/m = 명심(주문 1130-1243 · 멈춤 탭 안) — 첫 쪽 판이 잠깐 비치지 않게
   d.classList.add('sj-on');
   if (sub) d.classList.add('sj-sub');
   var t = document.querySelectorAll('meta[name="theme-color"]');
