@@ -36,7 +36,7 @@ test('줄마다 번호 · 격언 · 풀이로 나눠도 글자가 그대로', ()
 test('첫 쪽 — 첫 화면 맨 위(표지보다 위 · 23:21 「맨 위에 두어라」) · 수채화 족자 · 격언은 남의 글 표시 · 쪽 글에 쓰지 않을 말 0', async () => {
   const sj = read('site/su/su-sonja.js');
   assert.ok(sj.includes("import {MIND10, MIND_TITLE, MIND_RULE} from '/su/su-mind-core.js';"));
-  assert.ok(/mind\.before\(jHead\(dd\), jStop\(.*?\), mktLine\(T\)\);\s*mind\.after\(kk, h\('p', \{class: 'sj-jend'/.test(sj) && sj.includes('for (const e of [...main.children]) if (e !== mind) e.remove();') && sj.includes("if (!main.querySelector(':scope > section.sj-mind')) main.prepend(mindSec());"), '첫 쪽 차례(주문 1129-1955) — 오늘 → 사기 전에 멈춤 → 지금 시장 → 격언 → 오늘의 꾀 → 「오늘은 여기까지」 · 먼저 칠한 판이 없으면 격언을 붙임');
+  assert.ok(/mind\.before\(jHead\(dd\), kk, jStop\(.*?\), mktLine\(T\)\);\s*mind\.after\(h\('p', \{class: 'sj-jend'/.test(sj) && sj.includes('for (const e of [...main.children]) if (e !== mind) e.remove();') && sj.includes("if (!main.querySelector(':scope > section.sj-mind')) main.prepend(mindSec());"), '첫 쪽 차례(주문 1130-1243 사장님 13:23 「어 맞아」) — 오늘 → 그림 카드(오늘의 꾀) → 사기 전에 멈춤 → 지금 시장 → 격언 → 「오늘은 여기까지」(옛 1129-1955 — 오늘 → 사기 전에 멈춤 → 지금 시장 → 격언 → 오늘의 꾀) · 먼저 칠한 판이 없으면 격언을 붙임');
   const html = read('site/su/index.html'), at = html.indexOf('<main class="sj-page sj-pre" data-page="sonja" data-wait="">'), jh = html.indexOf('<section class="sj-sec sj-jh"'), ms = html.indexOf('<section class="sj-sec sj-mind"'), cv = html.indexOf('sj-cover');
   assert.ok(at >= 0 && jh > at && ms > jh && cv < 0 && !html.includes('class="sj-art"') && !html.includes('su-sonja-hero'), 'index.html 먼저 칠함 — main 안 「오늘」 머리 → 격언 족자 · 표지(붓 글씨 그림 · 그 그림 미리 받기) 0(주문 1129-1955)');
   const shell = /export function sonjaShell\(root = null\) \{[\s\S]*?\n\}/.exec(read('site/su/su-sonja-top.js'))?.[0] ?? '';

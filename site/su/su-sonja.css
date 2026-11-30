@@ -2448,6 +2448,51 @@ html.sj-on #su main.sj-page[data-page="kkoes"] > section.sj-sun .sj-says > .sj-d
 #su#su nav.sj-tabs .sj-tab.sj-cur { color: var(--j4-ink); }
 #su#su nav.sj-tabs .sj-tab :where(span, b, i, small) { font-size: inherit; color: inherit; }
 
+/* ── 주문 1130-1243 첫 쪽 그림 카드 · 지금 시장 값 둘 ── */
+/* 그림 카드(오늘의 꾀 칸을 갈음 · 응원 바로 아래 맨 위 · 사장님 13:23 「어 맞아」) — 금요일 판 옅은 파랑 바탕 · 글은 모두 그림 밖 · 글씨 28 · 22 · 19 · 17 넷 · 글 색 검정 · 회색 · 내림 파랑 · 빨강 0 · 흰 글 0
+   두 화면(1688) 안: 옛 오늘의 꾀 칸 자리를 갈음 · 줄 사이를 좁게 · 까닭 두 문장(sj-jks)은 옛 판처럼 숨김(글은 남김 · 검사 ㊷ 가 읽음) */
+#su#su main.sj-page[data-page="sonja"] > section.sj-jkk.sj-jpic { margin: 8px 0 0; padding: 10px 14px 8px; border-radius: 24px; background: linear-gradient(180deg, #EEF3FB 0%, #E3ECF8 100%); border: 1px solid #D3DEEC; box-shadow: none; }
+#su#su main.sj-page[data-page="sonja"] > .sj-jpic .sj-jkrow { display: grid; grid-template-columns: minmax(0, 1fr) 76px; gap: 8px; align-items: center; }
+#su#su main.sj-page[data-page="sonja"] > .sj-jpic .sj-jkic { display: block; width: 76px; height: 76px; }
+#su#su main.sj-page[data-page="sonja"] > .sj-jpic .sj-jktx > * { margin: 0; line-height: 1.3; }
+#su#su main.sj-page[data-page="sonja"] > .sj-jpic .sj-jkt { margin-top: 2px; font-size: var(--j4-sub); font-weight: 800; }
+#su#su main.sj-page[data-page="sonja"] > .sj-jpic .sj-jkm { margin-top: 2px; }
+#su#su main.sj-page[data-page="sonja"] > .sj-jpic > .sj-jkyd { margin: 4px 0 0; line-height: 1.35; }
+#su#su main.sj-page[data-page="sonja"] > .sj-jpic > .sj-jk3 { margin-top: 4px; }
+#su#su main.sj-page[data-page="sonja"] > .sj-jpic > .sj-jk3 .sj-jk3t { font-size: var(--j4-small); }
+#su#su main.sj-page[data-page="sonja"] > .sj-jpic > .sj-jk3 :where(li.sj-jk3i, .sj-jk3k) { line-height: 1.35; }
+#su#su main.sj-page[data-page="sonja"] > .sj-jpic > .sj-jco { margin-top: 6px; padding: 6px 12px; border-radius: 16px; background: #FFFFFF; }
+#su#su main.sj-page[data-page="sonja"] .sj-jco > p { margin: 0; line-height: 1.35; }
+#su#su main.sj-page[data-page="sonja"] .sj-jcor { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+#su#su main.sj-page[data-page="sonja"] .sj-jcor > .sj-jcow { margin-left: auto; }
+#su#su main.sj-page[data-page="sonja"] .sj-jcos { display: flex; flex-wrap: wrap; gap: 0 8px; }
+#su#su main.sj-page[data-page="sonja"] > .sj-jpic > .sj-jkft { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
+#su#su main.sj-page[data-page="sonja"] > .sj-jpic .sj-jkno { flex: 1 1 auto; min-width: 0; margin: 0; line-height: 1.35; }
+#su#su main.sj-page[data-page="sonja"] > .sj-jpic > .sj-jkft > a.sj-jbtn { flex: none; min-height: 48px; margin: 0; padding: 6px 18px; background: #FFFFFF; box-shadow: inset 0 0 0 1.5px #1D1D1F; }
+#su#su main.sj-page[data-page="sonja"] > .sj-jpic > .sj-jkft > a.sj-jbtn::after { content: '\00a0›'; }
+#su#su main.sj-page[data-page="sonja"] :where(.sj-jcon2, .sj-jcow) { font-size: var(--j4-sub); font-weight: 800; }
+#su#su main.sj-page[data-page="sonja"] :where(.sj-jcok, .sj-jcon, .sj-jcod, .sj-jcoc, .sj-jkno, .sj-jkyd) { font-size: var(--j4-small); }
+#su#su main.sj-page[data-page="sonja"] :where(.sj-jcok, .sj-jcon, .sj-jcod, .sj-jkno) { color: var(--j4-grey); }
+#su#su main.sj-page[data-page="sonja"] .sj-jcok { font-weight: 700; }
+#su#su main.sj-page[data-page="sonja"] .sj-jcoc[data-m="dn"] { color: var(--j4-dn); }
+@media (max-width: 359px) { #su#su main.sj-page[data-page="sonja"] > .sj-jpic .sj-jkrow { grid-template-columns: minmax(0, 1fr) 64px; } #su#su main.sj-page[data-page="sonja"] > .sj-jpic .sj-jkic { width: 64px; height: 64px; } }
+/* 지금 시장 값 둘 — 한 줄에 이름(17 회색) · 값(22) · 오르내림(17 · 내린 값만 파랑) · 좁으면 줄바꿈 */
+#su#su main.sj-page[data-page="sonja"] > .sj-mkt { flex-wrap: wrap; row-gap: 4px; }
+#su#su main.sj-page[data-page="sonja"] > .sj-mkt > .sj-mktp { flex: 1 1 0; min-width: 0; }
+#su#su main.sj-page[data-page="sonja"] > .sj-mkt > .sj-mktg { flex: 1 1 100%; display: grid; gap: 0; margin: 2px 0 0; padding-top: 4px; border-top: 1px solid #D6E1DD; }
+#su#su main.sj-page[data-page="sonja"] .sj-mktc { margin: 0; padding: 0 2px; border-radius: 0; background: transparent; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; min-width: 0; line-height: 1.3; }
+#su#su main.sj-page[data-page="sonja"] :where(.sj-mktn, .sj-mktm) { font-size: var(--j4-small); }
+#su#su main.sj-page[data-page="sonja"] .sj-mktn { min-width: 3.2em; color: var(--j4-grey); font-weight: 700; }
+#su#su main.sj-page[data-page="sonja"] .sj-mktv { font-size: var(--j4-sub); font-weight: 800; }
+#su#su main.sj-page[data-page="sonja"] .sj-mktm { margin-left: auto; }
+#su#su main.sj-page[data-page="sonja"] .sj-mktm[data-m="dn"] { color: var(--j4-dn); }
+
+/* ── 주문 1130-1243 「왜 사?」 다시 정해 보기 ── */
+/* 서우 님 「동네 할아버지한테 혼나는 기분」 · 사장님 14:07 「어」 — 쉬어 가는 답이면 끝내는 대신 「다시 정해 보기」를 맨 앞에(짙은 단추) · 매매일지는 밝은 단추로 한 단 내림 */
+#su .sj-page button.su-ask { width: 100%; border: 0; font: inherit; text-align: left; justify-items: start; cursor: pointer; }
+#su .sj-page .su-ask.su-ask2 { background: #FFFFFF; color: #1D1D1F; box-shadow: inset 0 0 0 1.5px #1D1D1F; }
+#su .sj-page button.su-ask:focus-visible { outline: 3px solid #8A5A12; outline-offset: 2px; }
+
 /* ── 주문 1130-1243 내 공책 · 그때와 지금 ── */
 /* 「왜 사?」 결과 쪽 접힌 칸 「내 공책 한 장」(su-why.js noteBox · 「먼저, 잃을 수 있는 돈」 바로 밑) — 이름 19 굵게 · 넣는 칸 높이 56 · 글 19 · 단추 56 · 모든 글 17 넘게 */
 #su .sj-page details.su-note1 { margin-top: 14px; border-radius: 18px; background: #FFFFFF; box-shadow: inset 0 0 0 1.5px #A6D0CD; }

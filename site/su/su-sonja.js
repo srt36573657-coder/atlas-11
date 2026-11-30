@@ -19,6 +19,7 @@ import {stance3, STANCES, won100} from '/su/su-stance.js'; // 세 태세(주문 
 import {MIND10, MIND_TITLE, MIND_RULE} from '/su/su-mind-core.js';
 import {pianSay} from '/su/su-mind-core.js'; // 말씀 밑 한 줄 「손자병법 N편 말을 쉽게 풀었어요」(주문 1129-1340) // 손자병법 주식 격언 열 가지(주문 1120-2116 — 사장님 2026-10-16 글 그대로)
 import {PIC, PM} from '/su/su-sonja-mean.js'; // 그림 뜻 한 줄(주문 1116-1313 — 그림마다 맨 위)
+import {kkoeIcon} from '/su/su-kkoe-icon.js'; // 작은 꾀 그림 서른여섯(주문 1130-1243 — 첫 화면 그림 카드 · 먹색 한 벌 · 빨강 없음)
 import {landPic, kkoePic, arrowsPic, sonmuPic, brushBar, coverFilm} from '/su/su-sonja-ink.js'; // 먹그림(주문 1116-0118 — 글로 풀던 것을 옛 그림으로 · 한 사람 손무의 이야기) // 머리 줄 · 표지 = 자료 없이 먼저 칠하는 판(su.js 가 먼저 붙임 — 느린 휴대폰 첫 화면) · 끝 줄 · 이야기 막대 · 탭은 모든 쪽이 같은 판(주문 1115-2328)
 
 export const CSS = '/su/su-sonja.css';
@@ -125,6 +126,7 @@ export const okNow = n => !!n && typeof n.day === 'string' && /^\d{4}-\d{2}-\d{2
 export const hmWords = hm => { const H = +hm.slice(0, 2), M = +hm.slice(3, 5); return (H < 12 ? '오전 ' : '오후 ') + (H % 12 === 0 ? 12 : H % 12) + '시' + (M ? ' ' + M + '분' : ''); };
 const IXF = new Intl.NumberFormat('ko-KR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 export const ixMove = v => !fin(v.change) ? '' : v.change > 0 ? '어제보다 ' + IXF.format(v.change) + ' 올랐어요.' : v.change < 0 ? '어제보다 ' + IXF.format(-v.change) + ' 내렸어요.' : '어제와 같아요.';
+export const ixShort = v => (v.today === false && typeof v.date === 'string' ? mday(v.date) + ' 마지막 값' : !fin(v.change) ? '' : v.change > 0 ? IXF.format(v.change) + ' 올랐어요' : v.change < 0 ? IXF.format(-v.change) + ' 내렸어요' : '어제와 같아요'); // 첫 쪽 값 줄(주문 1130-1243 — 한 줄에 이름 · 값 · 오르내림 · 온 문장 「어제보다 …」는 aria-label = ixMove)
 export const flowSay = (who, s, v) => !fin(v) ? null : who + '은 ' + NOWIX[s] + '에서 ' + (v === 0 ? '산 돈과 판 돈이 같았어요.' : NF.format(Math.abs(Math.round(v))) + '억 원어치를 더 ' + (v > 0 ? '샀어요.' : '팔았어요.'));
 export const nowPick = x => { const w = (x?.win3?.ks ?? []).filter(k => typeof KNAME[k] === 'string'), r = (x?.rank ?? []).map(q => q.k).filter(k => typeof KNAME[k] === 'string');
   return w.length ? {k: w[0], win: true} : r.length ? {k: r[0], win: false} : null; };
@@ -469,12 +471,16 @@ export const cheerLine = () => h('div', {class: 'sj-cheer', role: 'note'}, h('i'
 export function mktLine(T) {
   const el = h('div', {class: 'sj-mkt', role: 'status'});
   const data = () => { const n = T?.now, today = kst(Date.now()).day; if (okNow(n) && n.day === today) return '화면의 값은 오늘 ' + hmWords(n.hm) + ' 값이에요'; const b = T?.asOf?.board; return b ? '화면의 값은 ' + mday(b) + ' 값이에요' : ''; };
-  const ix = okNow(T?.now) ? Object.keys(NOWIX).filter(s => fin(T.now.index[s]?.price) && T.now.index[s].price > 0).map(s => NOWIX[s] + ' ' + IXF.format(T.now.index[s].price)).join(' · ') : ''; // 지수 둘(주문 1118-1239 「코스피 지수 · 코스닥 지수 … 첫 화면에」 · 1129-1955 형세가 꾀 탭으로 가며 한 줄로 남김 · 빨강 · 화살 없음)
+  // 지수 둘(주문 1118-1239 「코스피 지수 · 코스닥 지수 … 첫 화면에」 · 1129-1955 한 줄로 남김) → 주문 1130-1243(지인 제안 「주식 정보가 한눈에」 · 사장님 13:23 「어 맞아」) 값 둘을 나란히 · 그 옆에 어제보다 오르내린 값(꾀 탭 지금 시장 칸과 같은 말 ixMove · 화살 · 빨강 없음 · 내린 값만 파랑)
+  const IXS = okNow(T?.now) ? Object.keys(NOWIX).filter(s => fin(T.now.index[s]?.price) && T.now.index[s].price > 0) : [];
+  //   한 줄에 이름 · 값 · 오르내림(「232.87 올랐어요」) — 첫 화면 두 장(1688) 안 · 화면 읽기에는 온 문장(aria-label = 「어제보다 … 올랐어요.」 ixMove 그대로)
+  const ixSay = v => (v.today === false && typeof v.date === 'string' ? mday(v.date) + ' 마지막 값이에요.' : ixMove(v)), ixM = v => (v.today === false || !fin(v.change) ? 'eq' : v.change > 0 ? 'up' : v.change < 0 ? 'dn' : 'eq');
+  const tiles = () => (IXS.length ? h('div', {class: 'sj-mktg'}, ...IXS.map(s => { const v = T.now.index[s]; return h('p', {class: 'sj-mktc', 'data-ix': s, 'aria-label': NOWIX[s] + ' ' + IXF.format(v.price) + '. ' + ixSay(v)}, h('span', {class: 'sj-mktn', text: NOWIX[s]}), h('b', {class: 'sj-mktv', text: IXF.format(v.price)}), h('span', {class: 'sj-mktm', 'data-m': ixM(v), text: ixShort(v)})); })) : null);
   let key = '';
   const draw = () => {
     const m = mktNow(Date.now()), w = mktWords(m), d = data(), k = m.st + '|' + w.t + '|' + w.s + '|' + d;
     if (k === key) return; key = k; el.dataset.st = m.st;
-    el.replaceChildren(h('i', {class: 'sj-mkti', 'aria-hidden': 'true'}), h('p', {class: 'sj-mktp'}, h('b', {class: 'sj-mktt', text: w.t}), w.s ? h('span', {class: 'sj-mkts', text: w.s}) : null, d ? h('span', {class: 'sj-mktd', text: d}) : null, ix ? h('span', {class: 'sj-mktix', text: ix}) : null));
+    el.replaceChildren(...[h('i', {class: 'sj-mkti', 'aria-hidden': 'true'}), h('p', {class: 'sj-mktp'}, h('b', {class: 'sj-mktt', text: w.t}), w.s ? h('span', {class: 'sj-mkts', text: w.s}) : null, d ? h('span', {class: 'sj-mktd', text: d}) : null), tiles()].filter(Boolean));
   };
   draw();
   const iv = setInterval(() => { if (!el.isConnected) { clearInterval(iv); return; } draw(); }, 30000);
@@ -518,15 +524,22 @@ function coDaySec(k) { // 첫 칠함 — 자리만(꾀 칸 자료 su21-s36.json 
   return h('section', {class: 'sj-sec sj-coday', 'aria-label': '오늘의 기업', 'data-wait': '', ...(k ? {'data-k': k} : {})},
     h('h2', {class: 'sj-cdh', text: '오늘의 기업'}), h('p', {class: 'sj-cdn', text: '꾀가 고른 회사를 불러오고 있어요.'}));
 }
+/** 오늘의 꾀가 고른 회사 가운데 첫째 · 값 = 꾀 칸 자료의 한 달 값(line) 마지막 · 그 앞날 값 — 그림 카드(jCoFill)와 오늘의 기업(coDayFill)이 같은 셈을 씀 */
+function coPick(k, G) {
+  const L = k && G ? G.lists?.[k] : null, c0 = Array.isArray(L) ? L.find(c => /^\d{6}$/.test(String(c?.code ?? '')) && typeof c?.name === 'string' && c.name.trim()) ?? null : null;
+  const ln = c0 ? G.line?.[c0.code] : null, cs = Array.isArray(ln?.c) ? ln.c.filter(v => fin(v) && v > 0) : [], close = fin(ln?.close) && ln.close > 0 ? ln.close : cs.at(-1) ?? null, prev = cs.length >= 2 ? cs.at(-2) : null;
+  return c0 && close ? {c0, ln, close, prev} : null;
+}
+const coNone = (k, G) => !k ? '오늘의 꾀가 정해지면 그 꾀가 고른 회사를 여기에 보여 드려요.' : !G ? '꾀가 고른 회사 자료가 아직 없어요. 억지로 채우지 않았어요.' : '오늘 이 꾀가 고른 회사가 없어요. 억지로 채우지 않았어요.';
 function coDayFill(sec, G) { // 오늘의 꾀(오늘의 꾀 한 장과 같은 꾀)가 고른 회사 가운데 첫째 · 값 = 꾀 칸 자료의 한 달 값(line) 마지막 · 그 앞날보다 오르내린 몫
   if (!sec?.isConnected) return;
-  const k = sec.dataset.k ?? null, L = k && G ? G.lists?.[k] : null, c0 = Array.isArray(L) ? L.find(c => /^\d{6}$/.test(String(c?.code ?? '')) && typeof c?.name === 'string' && c.name.trim()) ?? null : null;
-  const ln = c0 ? G.line?.[c0.code] : null, cs = Array.isArray(ln?.c) ? ln.c.filter(v => fin(v) && v > 0) : [], close = fin(ln?.close) && ln.close > 0 ? ln.close : cs.at(-1) ?? null, prev = cs.length >= 2 ? cs.at(-2) : null;
+  const k = sec.dataset.k ?? null, q = coPick(k, G);
   sec.querySelector(':scope > .sj-cdn')?.remove();
-  if (!c0 || !close) {
-    sec.append(h('p', {class: 'sj-cdn', text: !k ? '오늘의 꾀가 정해지면 그 꾀가 고른 회사를 여기에 보여 드려요.' : !G ? '꾀가 고른 회사 자료가 아직 없어요. 억지로 채우지 않았어요.' : '오늘 이 꾀가 고른 회사가 없어요. 억지로 채우지 않았어요.'}));
+  if (!q) {
+    sec.append(h('p', {class: 'sj-cdn', text: coNone(k, G)}));
     sec.removeAttribute('data-wait'); return;
   }
+  const {c0, ln, close, prev} = q;
   const v = prev ? close / prev - 1 : null, ind = typeof G.ind?.[c0.code] === 'string' && G.ind[c0.code] ? G.ind[c0.code] : null, dd = mday(ln.date);
   sec.dataset.code = c0.code;
   sec.append(
@@ -611,18 +624,39 @@ function jKkoe(T) {
   const why = from === 'now' ? (pk.win ? '예전에도 ' + x.name + '인 날이 있었어요. 그때 아무 회사나 고른 것보다 덜 잃은 꾀예요.' : '예전에 지금처럼 ' + x.name + '이었을 때, 돈을 가장 덜 잃은 꾀예요.')
     : from === 'log' ? '오늘 시장은 아직 세는 중이에요. 그래서 ' + mday(r.day) + '에 고른 꾀를 먼저 보여 드려요.' : '오늘 시장 모습은 아직 세는 중이에요. 다 세면 예전에 그런 시장에서 덜 잃은 꾀를 보여 드려요.';
   const Y = x ? ydOf(T, x) : null, now = x?.prov ? '지금' : '오늘', nm = L => x.lands?.[L]?.name ?? (L === x.land ? x.name : '그 시장'); // 어제 → 오늘 한 줄(주문 1119-1151 「어제 주식 상황 → 오늘 주식 상황」 · 1129-1955 어제와 오늘 칸이 꾀 탭으로 가며 한 줄로 남김 · 이름은 ydBox 와 같은 법)
-  const yd = Y ? h('p', {class: 'sj-jkyd', text: Y.y.land === Y.t.land ? '어제와 같은 ' + nm(Y.t.land) + '이에요.' : '어제는 ' + nm(Y.y.land) + '이었어요. ' + now + '은 ' + nm(Y.t.land) + '이에요.'}) : null;
-  if (!k) return h('section', {class: 'sj-sec sj-jkk', 'data-from': from, 'aria-label': '오늘의 꾀'}, h('p', {class: 'sj-jk', text: '오늘의 꾀'}), h('h2', {class: 'sj-jkt', text: '서른여섯 꾀'}), h('p', {class: 'sj-jks', text: why}), h('a', {class: 'sj-jbtn sj-jbtn2', href: '#/k', text: '서른여섯 꾀 보기'}));
+  const yd = Y ? h('p', {class: 'sj-jkyd', text: Y.y.land === Y.t.land ? '어제도 ' + now + '도 ' + nm(Y.t.land) + '이에요.' : '어제 ' + nm(Y.y.land) + ' → ' + now + ' ' + nm(Y.t.land)}) : null; // 주문 1130-1243 — 한 줄로 짧게 · 사장님 말 꼴 그대로(1119-1151 「어제 주식 상황 → 오늘 주식 상황」)
+  // 그림 카드 한 장(주문 1130-1243 — 지인 두 분 제안 · 박승혁 님 「오늘의 꾀 · 오늘의 꾀가 고른 회사를 그림 하나로 한눈에」 · 사장님 13:23 「어 맞아」 — 응원 바로 아래 맨 위 · 멈춤 칸은 바로 아래)
+  //   꾀 이름 · 작은 꾀 그림(su-kkoe-icon.js) · 까닭 한 줄 · 어제와 오늘 한 줄 · 덜 잃은 꾀 셋 이름 · 꾀가 고른 회사(이름 · 마지막 값 · 그날 오르내린 원) · 「지난 기록」 한 줄 · 누르는 곳은 「이 꾀 보기」 하나(옛 칸 단추를 옮김 · 본문 누르는 곳 열 그대로)
+  //   큰 번호 도장 · 가짜 돈 기록 한 줄은 뗌(꾀 쪽에 그대로 있음) · 글은 모두 그림 밖 글 · 빨강 0(오른 값도 검정)
+  if (!k) return h('section', {class: 'sj-sec sj-jkk sj-jpic', 'data-from': from, 'aria-label': '오늘의 꾀'}, h('p', {class: 'sj-jk', text: '오늘의 꾀'}), h('h2', {class: 'sj-jkt', text: '서른여섯 꾀'}), h('p', {class: 'sj-jks', text: why}), h('a', {class: 'sj-jbtn sj-jbtn2', href: '#/k', text: '서른여섯 꾀 보기'}));
   const no = String(+k.slice(1));
-  return h('section', {class: 'sj-sec sj-jkk', 'data-from': from, 'data-k': k, 'aria-label': '오늘의 꾀'},
+  return h('section', {class: 'sj-sec sj-jkk sj-jpic', 'data-from': from, 'data-k': k, 'aria-label': '오늘의 꾀'},
     h('div', {class: 'sj-jkrow'},
       h('div', {class: 'sj-jktx'}, h('p', {class: 'sj-jk', text: '오늘의 꾀 · ' + no + '번째 꾀'}), h('h2', {class: 'sj-jkt', text: KNAME[k]}), typeof KMEAN[k] === 'string' ? h('p', {class: 'sj-jkm', text: KMEAN[k]}) : null),
-      h('span', {class: 'sj-herostamp sj-jkst', 'aria-hidden': 'true'}, h('b', {text: no}), h('small', {text: '번째'}))),
+      kkoeIcon(k, {size: 88, cls: 'sj-jkic'})),
+    h('p', {class: 'sj-jks', text: why}),
     yd,
     jk3Box(T), // 덜 잃은 꾀 셋 이름(주문 1129-2307)
-    h('p', {class: 'sj-jks', text: why}),
-    h('p', {class: 'sj-jkr', 'data-wait': ''}),
-    h('a', {class: 'sj-jbtn sj-jbtn2', href: '#/k/' + k, text: '이 꾀 보기'}));
+    jCoBox(k),
+    h('div', {class: 'sj-jkft'}, h('p', {class: 'sj-jkno', text: JKNO}), h('a', {class: 'sj-jbtn sj-jbtn2', href: '#/k/' + k, text: '이 꾀 보기'})));
+}
+export const JKNO = '지난 기록이에요. 사고팔기를 권하지 않아요.';
+/** 그림 카드 안 「오늘의 꾀가 고른 회사」 — 첫 칠함엔 자리만 · 꾀 칸 자료(su21-s36.json)를 받은 뒤 채움 · 셈은 「오늘 더 보기」 안 오늘의 기업(coDayFill · 주문 1126-1544)과 같은 회사 · 같은 값 */
+function jCoBox(k) {
+  return h('div', {class: 'sj-jco', 'data-wait': '', ...(k ? {'data-k': k} : {})}, h('p', {class: 'sj-jcok', text: '오늘의 꾀가 고른 회사'}), h('p', {class: 'sj-jcon', text: '꾀가 고른 회사를 불러오고 있어요.'}));
+}
+export const coAmt = (close, prev) => { const d = Math.round(close) - Math.round(prev); return d > 0 ? '그날 ' + d.toLocaleString('ko-KR') + '원 올랐어요.' : d < 0 ? '그날 ' + (-d).toLocaleString('ko-KR') + '원 내렸어요.' : '그날 값이 그대로였어요.'; }; // 마지막 값 날이 그 전날보다 오르내린 원(짧게 「그날」 — 날짜는 바로 앞 「○월 ○일 마지막 값」)
+function jCoFill(box, G) {
+  if (!box?.isConnected) return;
+  const k = box.dataset.k ?? null, q = coPick(k, G);
+  box.querySelector(':scope > .sj-jcon')?.remove();
+  if (!q) { box.append(h('p', {class: 'sj-jcon', text: coNone(k, G)})); box.removeAttribute('data-wait'); return; }
+  const dd = mday(q.ln.date);
+  box.dataset.code = q.c0.code;
+  const head = box.querySelector(':scope > .sj-jcok');
+  head?.replaceWith(h('p', {class: 'sj-jcor'}, h('span', {class: 'sj-jcok', text: '꾀가 고른 회사'}), h('b', {class: 'sj-jcon2', 'data-proper': '', text: q.c0.name.trim()}), h('b', {class: 'sj-jcow', text: cdWon(q.close)})));
+  box.append(h('p', {class: 'sj-jcos'}, h('span', {class: 'sj-jcod', text: (dd ? dd + ' ' : '') + '값'}), q.prev ? h('span', {class: 'sj-jcoc', 'data-m': Math.round(q.close) > Math.round(q.prev) ? 'up' : Math.round(q.close) < Math.round(q.prev) ? 'dn' : 'eq', text: coAmt(q.close, q.prev)}) : null));
+  box.removeAttribute('data-wait');
 }
 /** 오늘의 꾀 기록 한 줄 — 가장 낮을 때를 먼저(손실 먼저 · 본질 8) */
 function jRecFill(sec, g) {
@@ -750,8 +784,9 @@ export async function vSonja(X, shell = null) {
     //  → 오늘 더 보기(오늘의 땅 · 덜 잃은 꾀 셋 · 인사 · 오늘의 기업 · 오늘 할 일 · 오늘의 한 줄 · 우리가 하지 않는 일) → 자세히 → 안전 한 줄 → 끝 줄 · 표지 · 형세 · 서른여섯 꾀 칸은 첫 쪽에서 뗌(먼저 칠한 옛 판의 표지도)
     const kk = jKkoe(T), mind = main.querySelector(':scope > section.sj-mind');
     for (const e of [...main.children]) if (e !== mind) e.remove(); // 먼저 칠한 판(index.html · 옛 표지)에 남은 칸은 뗌 — 격언 칸(mind)만은 떼지 않음(떼었다 붙이면 크롬이 새로 칠한 가장 큰 칸으로 셈 · 느린 4G 가장 큰 그림 2.5초 · 주문 1115-1836)
-    mind.before(jHead(dd), jStop(X.cur?.() ?? null, X.get), mktLine(T));
-    mind.after(kk, h('p', {class: 'sj-jend', text: JEND}),
+    // 주문 1130-1243(사장님 13:23 「어 맞아」) — 그림 카드(오늘의 꾀 칸 kk 를 갈음 · 클래스 sj-jkk 그대로)를 응원 바로 아래 맨 위로 · 사기 전에 멈춤은 바로 아래(첫 화면 안) · 오늘의 꾀 칸 옛 자리(격언 아래)는 비움
+    mind.before(jHead(dd), kk, jStop(X.cur?.() ?? null, X.get), mktLine(T));
+    mind.after(h('p', {class: 'sj-jend', text: JEND}),
       jMore(jLand(T), jTop3Wait(), greetSec(), coDaySec(kk.dataset.k ?? null), todoSec(), jWord(T), jNot()),
       moreBox(S), h('p', {class: 'sj-safe sj-jsafe', text: SAFE + ' ' + SAFE_MORE}), endSec(T, S));
   }
@@ -761,6 +796,7 @@ export async function vSonja(X, shell = null) {
     const g = has36 ? await X.get(D36).catch(() => null) : null, G = ok36(g, T) ? g : null; // 꾀 칸 자료가 없는 날(s36n 없음)은 부르지 않음 — 없는 파일을 부르면 화면 오류(미리 보기 sonja-today4 1/11)
     if (!main.isConnected) return;
     coDayFill(main.querySelector('section.sj-coday'), G); // 오늘 더 보기 안(잡스 판)
+    jCoFill(main.querySelector(':scope > section.sj-jkk > .sj-jco'), G); // 그림 카드 안 꾀가 고른 회사(주문 1130-1243 — 같은 셈)
     jRecFill(main.querySelector(':scope > section.sj-jkk'), G); jk3Fill(main.querySelector(':scope > section.sj-jkk'), G, T); jTop3Fill(main.querySelector('section.sj-j3'), G, T); // 덜 잃은 꾀 셋 = 오늘 더 보기 안(주문 1129-1955)
     hardOf(); main.removeAttribute('data-wait');
   };
