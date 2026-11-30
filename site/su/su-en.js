@@ -54,6 +54,14 @@ const RULES = [
   [new RegExp(`^예전에도 ${LAND}인 날이 있었어요\\. 그때 아무 회사나 고른 것보다 덜 잃은 꾀예요\\.$`), (m, l) => `There were days of ${LANDS[l]} before, too. Back then, this ploy lost less than picking any company at random.`], // 쉬운 말 고침 안(E-issues)
   [new RegExp(`^어제는 ${LAND}이었어요\\. (오늘|지금)은 ${LAND}이에요\\.$`), (m, a, w, b) => `Yesterday it was ${LANDS[a]}. ${w === '오늘' ? 'Today' : 'Now'} it is ${LANDS[b]}.`], // 첫 쪽 오늘의 꾀 밑 어제와 오늘(sj-jkyd)
   [new RegExp(`^어제와 같은 ${LAND}이에요\\.$`), (m, l) => `It is ${LANDS[l]}, same as yesterday.`],
+  // 그림 카드 · 지금 시장 값 둘(주문 1130-1243 — 사장님 13:23 「어 맞아」)
+  [new RegExp(`^어제도 (오늘|지금)도 ${LAND}이에요\\.$`), (m, w, l) => `${w === '오늘' ? 'Today' : 'Now'} it is ${LANDS[l]} again, like yesterday.`],
+  [new RegExp(`^어제 ${LAND} → (오늘|지금) ${LAND}$`), (m, a, w, b) => `Yesterday ${LANDS[a]} → ${w === '오늘' ? 'today' : 'now'} ${LANDS[b]}`],
+  [new RegExp(`^그날 (${W}) (올랐어요|내렸어요)\\.$`), (m, w, way) => `That day it ${way === '올랐어요' ? 'rose' : 'fell'} ${w}.`],
+  [new RegExp(`^${MD} 값$`), (m, d) => `${d} price`],
+  [/^([\d,]+\.\d+) (올랐어요|내렸어요)$/, (m, v, way) => `${way === '올랐어요' ? 'Up' : 'Down'} ${v}`],
+  [/^어제보다 ([\d,]+\.\d+) (올랐어요|내렸어요)\.$/, (m, v, way) => `${way === '올랐어요' ? 'Up' : 'Down'} ${v} from yesterday.`],
+  [/^(코스피|코스닥) ([\d,]+\.\d+)\. (.+)$/, (m, ix, v, rest) => `${ix === '코스피' ? 'KOSPI' : 'KOSDAQ'} ${v}. ${enText(rest)}`],
   [/^코스피 ([+-]?[\d,.]+) · 코스닥 ([+-]?[\d,.]+)$/, (m, a, b) => `KOSPI ${a} · KOSDAQ ${b}`], // 지금 시장 한 줄 지수(sj-mktix)
   [/^(.+?)부터 (.+?)까지 가짜 돈 ₩100을 넣어 봤어요\. 가장 낮을 때는$/, (m, a, b) => `From ${a} to ${b}, we put in ₩100 of paper money. Its lowest was`],
   [/^(.+?)부터 (.+?)까지 가짜 돈 ₩100으로 셌어요\. ₩100이 가장 덜 내려간 꾀부터 놓았어요\. 잃지 않는 것이 먼저예요\.$/, (m, a, b) => `Counted with ₩100 of paper money from ${a} to ${b}. Ploys whose ₩100 fell the least come first. Not losing comes first.`],
