@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-why-4",
- "when": "2026-11-29T18:37:19.649Z",
+ "when": "2026-11-30T01:54:54.920Z",
  "base": "https://aaa7377.com",
  "path": "/next/?dev=1",
  "all": true,
@@ -17,24 +17,18 @@
  },
  "laterDays": {
   "in": [
-   "2026-10-30",
-   "2026-11-27"
+   "2026-11-02",
+   "2026-11-30"
   ],
   "out": [
-   "2026-08-26",
-   "2026-09-23"
+   "2026-08-28",
+   "2026-09-29"
   ]
  },
  "accept": {
   "css": {
    "fontSizeNotToken": 0,
    "spacingNotToken": 0
-  },
-  "median": {
-   "coFiles": 2557,
-   "coMissing": 0,
-   "rowsChecked": 6,
-   "fileRows": 852
   },
   "taps": {
    "모두 초록": 23,
@@ -50,154 +44,120 @@
   },
   "verdictPx": 30,
   "nextPx": 24,
+  "tapsQuestions": {
+   "oneTap1018": 11,
+   "now": 22
+  },
+  "tapsAll": {
+   "now": 23
+  },
   "fontSizesPerScreenMax": 5,
   "leftEdgesPerScreenMax": 2,
-  "leftScreens": 18
+  "leftScreens": 90
  },
- "timing": {},
- "sec": 59,
+ "timing": {
+  "flowMs": 947,
+  "taps": 23,
+  "qTaps": 22,
+  "qTapsOneTap1018": 11
+ },
+ "sec": 550,
  "counts": {
   "gdr-v2 — 공개 파일에 팔 선 없음([9] 1) · gdr.json 팔 선 맞대기 건너뜀": 1,
-  "맞댄 시작 화면": 32,
-  "아래 칸 숨김 · 보임 맞음": 53,
-  "모양 잰 화면": 18,
+  "맞댄 시작 화면": 42,
+  "아래 칸 숨김 · 보임 맞음": 73,
+  "모양 잰 화면": 90,
   "번호로 열어도 시작 화면": 3,
   "작은 글자 번호 → 기록": 1,
   "펀드 번호 → 종목 없음": 1,
   "회사 화면 → 시작 화면": 1,
   "④ 옛 판정 이름 기록 → 새 이름으로 보임": 25,
-  "맞댄 종목 없는 줄": 25,
-  "[5] 9 가운데 값 따로 셈 맞댄 줄": 6,
+  "맞댄 종목 없는 줄": 29,
+  "fail": 11,
   "[5] 8 먼저 물음": 25,
-  "맞댄 기록 목록": 1,
-  "질문 장 색 점 0": 906,
-  "맞댄 질문 화면": 302,
-  "답 셋 화면 안": 143,
-  "「왜 사?」 칸 「매수」(order-1011 2 허락)": 6,
-  "답 없이 다음 막음": 2,
-  "누름 셈 맞음": 10,
-  "맞댄 성향 넷": 13,
-  "맞댄 결과": 13,
-  "판정 준비됐어, 정해 둔 대로만": 2,
-  "[2] 7 권유 부른 수 맞음": 13,
+  "맞댄 기록 목록": 7,
+  "질문 장 색 점 0": 1248,
+  "맞댄 질문 화면": 416,
+  "답 셋 화면 안": 198,
+  "「왜 사?」 칸 「매수」(order-1011 2 허락)": 29,
+  "답 없이 다음 막음": 4,
+  "누름 셈 맞음": 14,
+  "맞댄 성향 넷": 18,
+  "맞댄 결과": 18,
+  "판정 준비됐어, 정해 둔 대로만": 3,
+  "[2] 7 권유 부른 수 맞음": 16,
   "공유하기 → 글 복사": 1,
   "감정 상태 체크": 1,
   "투자 일지 → 아래 기록 목록": 1,
-  "맞댄 상세 분석 all": 13,
-  "맞댄 상세 분석 mind": 13,
-  "맞댄 상세 분석 habit": 13,
-  "맞댄 상세 분석 guide": 13,
+  "맞댄 상세 분석 all": 18,
+  "맞댄 상세 분석 mind": 18,
+  "맞댄 상세 분석 habit": 18,
+  "맞댄 상세 분석 guide": 18,
   "체크리스트 복사": 1,
-  "끝낸 길": 13,
-  "맞댄 기록": 13,
-  "목록 바로 늘어남": 13,
-  "B15 첫 줄 접음": 13,
-  "[5] 7 todayResult 맞음": 13,
-  "판정 오늘은 쉬어 가자": 9,
+  "끝낸 길": 18,
+  "맞댄 기록": 14,
+  "목록 바로 늘어남": 14,
+  "B15 첫 줄 접음": 14,
+  "[5] 7 todayResult 맞음": 18,
+  "판정 오늘은 쉬어 가자": 13,
   "B8 날짜 칸 화면 안": 3,
   "날짜 없이 막음": 1,
   "지난 날 막음": 1,
   "판정 반만 준비됐어": 2,
-  "fail": 23,
-  "11번 「‹ 이전」": 2,
-  "[5] 6 쉬어 가자(점수와 상관없이)": 5,
+  "11번 「‹ 이전」": 3,
+  "[5] 6 쉬어 가자(점수와 상관없이)": 7,
   "1번 ← = 시작 화면 · 고른 답 남음": 1,
   "3번 날짜 넣고 답 바꿈": 1,
   "← 단추 길": 1,
-  "④ 팔 곳 안내 한 줄": 3
+  "④ 팔 곳 안내 한 줄": 5,
+  "첫 화면에 매매일지 칸 없음(가운데 단추로만)": 1,
+  "기억 · 자료 바꾼 길": 5,
+  "[5] 8 아직 줄": 4
  },
  "fails": [
   [
-   "화면 오류",
-   "360×640 #/why · 노랑 여섯 · 합 6 · 429 https://aaa7377.com/media/makbi-hello.svg | Failed to load resource: the server responded with a status of 429 () @ https://aaa7377.com/media/makbi-hello.svg | 429 https://aaa7377.com/media/makbi-hello.svg"
+   "[5] 9 가운데 값 파일이 따로 셈과 다름(median20.mjs)",
+   "2023-09-01 → 2023-10-05 파일 [\"2023-09-01\",\"2023-10-05\",-9.44,2292] · 따로 셈 -9.404 · 2270곳 · 못 받은 회사 파일 100개 (321370 ETIMEDOUT · 12번 받아 봄 · 460940 ETIMEDOUT · 12번 받아 봄 · 417030 ETIMEDOUT · 12번 받아 봄 · 460470 ETIMEDOUT · 12번 받아 봄 · 462350 ETIMEDOUT · 망 막힘(5분 넘게 받은 것 없음 · 더 기다리지  · 462510 ETIMEDOUT · 망 막힘(5분 넘게 받은 것 없음 · 더 기다리지 )"
   ],
   [
-   "화면 오류",
-   "360×640 #/why · 빨강 셋 · 합 6 · 429 https://aaa7377.com/next/roman-art/43.svg | Failed to load resource: the server responded with a status of 429 () @ https://aaa7377.com/next/roman-art/43.svg | 429 https://aaa7377.com/media/makbi-icon.svg"
+   "[5] 9 가운데 값 파일이 따로 셈과 다름(median20.mjs)",
+   "2024-05-17 → 2024-06-17 파일 [\"2024-05-17\",\"2024-06-17\",-2.68,2363] · 따로 셈 -2.691 · 2337곳 · 못 받은 회사 파일 100개 (321370 ETIMEDOUT · 12번 받아 봄 · 460940 ETIMEDOUT · 12번 받아 봄 · 417030 ETIMEDOUT · 12번 받아 봄 · 460470 ETIMEDOUT · 12번 받아 봄 · 462350 ETIMEDOUT · 망 막힘(5분 넘게 받은 것 없음 · 더 기다리지  · 462510 ETIMEDOUT · 망 막힘(5분 넘게 받은 것 없음 · 더 기다리지 )"
   ],
   [
-   "화면 오류",
-   "360×640 #/why · 합 5 · 429 https://aaa7377.com/media/makbi-hello.svg | Failed to load resource: the server responded with a status of 429 () @ https://aaa7377.com/media/makbi-hello.svg | 429 https://aaa7377.com/media/makbi-icon.svg"
+   "[5] 9 가운데 값 파일이 따로 셈과 다름(median20.mjs)",
+   "2025-02-03 → 2025-03-04 파일 [\"2025-02-03\",\"2025-03-04\",1.48,2433] · 따로 셈 1.459 · 2375곳 · 못 받은 회사 파일 100개 (321370 ETIMEDOUT · 12번 받아 봄 · 460940 ETIMEDOUT · 12번 받아 봄 · 417030 ETIMEDOUT · 12번 받아 봄 · 460470 ETIMEDOUT · 12번 받아 봄 · 462350 ETIMEDOUT · 망 막힘(5분 넘게 받은 것 없음 · 더 기다리지  · 462510 ETIMEDOUT · 망 막힘(5분 넘게 받은 것 없음 · 더 기다리지 )"
   ],
   [
-   "화면 오류",
-   "360×640 #/why · 9번 곧 · 빨강 셋 노랑 다섯 · 합 11 · 429 https://aaa7377.com/media/makbi-hello.svg | Failed to load resource: the server responded with a status of 429 () @ https://aaa7377.com/media/makbi-hello.svg | 429 https://aaa7377.com/media/makbi-icon.svg"
+   "[5] 9 가운데 값 파일이 따로 셈과 다름(median20.mjs)",
+   "2025-10-15 → 2025-11-12 파일 [\"2025-10-15\",\"2025-11-12\",-2.38,2491] · 따로 셈 -2.179 · 2412곳 · 못 받은 회사 파일 100개 (321370 ETIMEDOUT · 12번 받아 봄 · 460940 ETIMEDOUT · 12번 받아 봄 · 417030 ETIMEDOUT · 12번 받아 봄 · 460470 ETIMEDOUT · 12번 받아 봄 · 462350 ETIMEDOUT · 망 막힘(5분 넘게 받은 것 없음 · 더 기다리지  · 462510 ETIMEDOUT · 망 막힘(5분 넘게 받은 것 없음 · 더 기다리지 )"
   ],
   [
-   "화면 오류",
-   "360×640 #/why · 빨강 셋 노랑 여섯 · 합 12 · 429 https://aaa7377.com/media/makbi-icon.svg | Failed to load resource: the server responded with a status of 429 () @ https://aaa7377.com/media/makbi-icon.svg | 429 https://aaa7377.com/media/makbi-hello.svg"
+   "[5] 9 가운데 값 파일이 따로 셈과 다름(median20.mjs)",
+   "2026-08-27 → 2026-09-28 파일 [\"2026-08-27\",\"2026-09-28\",-0.46,2550] · 따로 셈 -0.457 · 2452곳 · 못 받은 회사 파일 100개 (321370 ETIMEDOUT · 12번 받아 봄 · 460940 ETIMEDOUT · 12번 받아 봄 · 417030 ETIMEDOUT · 12번 받아 봄 · 460470 ETIMEDOUT · 12번 받아 봄 · 462350 ETIMEDOUT · 망 막힘(5분 넘게 받은 것 없음 · 더 기다리지  · 462510 ETIMEDOUT · 망 막힘(5분 넘게 받은 것 없음 · 더 기다리지 )"
   ],
   [
-   "화면 오류",
-   "360×640 #/why · 섞음 · 뒤로 단추 · 429 https://aaa7377.com/media/makbi-hello.svg | Failed to load resource: the server responded with a status of 429 () @ https://aaa7377.com/media/makbi-hello.svg | 429 https://aaa7377.com/media/makbi-hello.svg"
-  ],
-  [
-   "화면 오류",
-   "360×640 #/why · 모두 빨강 · 429 https://aaa7377.com/media/makbi-hello.svg | Failed to load resource: the server responded with a status of 429 () @ https://aaa7377.com/media/makbi-hello.svg | 429 https://aaa7377.com/media/makbi-icon.svg"
-  ],
-  [
-   "화면 오류",
-   "360×640 #/why · 쉬어 가자 4번 · 합 2 · 429 https://aaa7377.com/media/makbi-hello.svg | Failed to load resource: the server responded with a status of 429 () @ https://aaa7377.com/media/makbi-hello.svg | 429 https://aaa7377.com/media/makbi-icon.svg"
-  ],
-  [
-   "화면 오류",
-   "360×640 #/why · 쉬어 가자 9번 · 합 2 · 429 https://aaa7377.com/media/makbi-icon.svg | Failed to load resource: the server responded with a status of 429 () @ https://aaa7377.com/media/makbi-icon.svg | 429 https://aaa7377.com/media/makbi-hello.svg"
-  ],
-  [
-   "화면 오류",
-   "360×640 #/why · 쉬어 가자 7번 · 합 2 · 429 https://aaa7377.com/media/makbi-hello.svg | Failed to load resource: the server responded with a status of 429 () @ https://aaa7377.com/media/makbi-hello.svg | 429 https://aaa7377.com/media/makbi-icon.svg"
-  ],
-  [
-   "화면 오류",
-   "360×640 #/why · 쉬어 가자 4번 · 7번 · 합 4 · 429 https://aaa7377.com/media/makbi-icon.svg | Failed to load resource: the server responded with a status of 429 () @ https://aaa7377.com/media/makbi-icon.svg | 429 https://aaa7377.com/media/makbi-hello.svg"
+   "[5] 9 가운데 값 파일이 따로 셈과 다름(median20.mjs)",
+   "2026-09-01 → 2026-10-01 파일 [\"2026-09-01\",\"2026-10-01\",-0.84,2550] · 따로 셈 -0.860 · 2452곳 · 못 받은 회사 파일 100개 (321370 ETIMEDOUT · 12번 받아 봄 · 460940 ETIMEDOUT · 12번 받아 봄 · 417030 ETIMEDOUT · 12번 받아 봄 · 460470 ETIMEDOUT · 12번 받아 봄 · 462350 ETIMEDOUT · 망 막힘(5분 넘게 받은 것 없음 · 더 기다리지  · 462510 ETIMEDOUT · 망 막힘(5분 넘게 받은 것 없음 · 더 기다리지 )"
   ],
   [
    "판 멈춤",
-   "360×640 #/why: page.waitForFunction: Timeout 30000ms exceeded."
+   "360×640 #/why: page.reload: Timeout 30000ms exceeded. · reload 앞 /next/?dev=1#/why → #/why · 뒤 /next/?dev=1#/why · 문서 \"eval 3초 넘음\" · 안 끝난 요청 [\"/media/stone/why.svg 49초\",\"/media/makbi-hello.svg 49초\",\"/next/roman-art/43.svg 49초\",\"/fonts/pretendard/PretendardVariable.subset.82.woff2 49초\",\"/fonts/pretendard/PretendardVariable.subset.79.woff2 49초\"]"
   ],
   [
    "판 멈춤",
-   "한 달 뒤 360×640: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/next/?dev=1#/why · goto 앞 about:blank → #/why · 뒤 about:blank · 문서 \"eval page.evaluate: Execution context was destroyed, most likely \" · 안 끝난 요청 []"
+   "한 달 뒤 360×640: page.goto: Timeout 30000ms exceeded. · goto 앞 about:blank → #/why · 뒤 about:blank · 문서 \"eval 3초 넘음\" · 안 끝난 요청 [\"/next/?dev=1 33초\"]"
   ],
   [
    "판 멈춤",
-   "한 달 뒤 · 가운데 값 못 받음 390×844: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/next/?dev=1#/why · goto 앞 about:blank → #/why · 뒤 about:blank · 문서 \"eval page.evaluate: Execution context was destroyed, most likely \" · 안 끝난 요청 []"
+   "한 달 뒤 · 가운데 값 못 받음 390×844: page.goto: Timeout 30000ms exceeded. · goto 앞 about:blank → #/why · 뒤 about:blank · 문서 \"eval 3초 넘음\" · 안 끝난 요청 [\"/next/?dev=1 33초\"]"
   ],
   [
    "판 멈춤",
-   "390×844 #/why/000660: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/next/?dev=1#/why/000660 · goto 앞 about:blank → #/why/000660 · 뒤 about:blank · 문서 \"eval page.evaluate: Execution context was destroyed, most likely \" · 안 끝난 요청 []"
+   "390×844 #/why/000660: page.goto: Timeout 30000ms exceeded. · goto 앞 about:blank → #/why/000660 · 뒤 about:blank · 문서 \"eval 3초 넘음\" · 안 끝난 요청 [\"/next/?dev=1 33초\"]"
   ],
   [
    "판 멈춤",
-   "360×640 whyCard 옵션: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/next/?dev=1#/find · goto 앞 about:blank → #/find · 뒤 about:blank · 문서 \"eval page.evaluate: Execution context was destroyed, most likely \" · 안 끝난 요청 []"
-  ],
-  [
-   "판 멈춤",
-   "390×844 #/ 첫 화면: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/next/?dev=1#/ · goto 앞 about:blank → #/ · 뒤 about:blank · 문서 \"eval page.evaluate: Execution context was destroyed, most likely \" · 안 끝난 요청 []"
-  ],
-  [
-   "바꾼 길 멈춤",
-   "localStorage 막힘 390×844 #/why: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/next/?dev=1#/why · goto 앞 about:blank → #/why · 뒤 about:blank · 문서 \"eval page.evaluate: Execution context was destroyed, most likely \" · 안 끝난 요청 []"
-  ],
-  [
-   "바꾼 길 멈춤",
-   "localStorage 막힘 360×640 #/why/005930 · 카톡 꺼짐: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/next/?dev=1#/why/005930 · goto 앞 about:blank → #/why/005930 · 뒤 about:blank · 문서 \"eval page.evaluate: Execution context was destroyed, most likely \" · 안 끝난 요청 []"
-  ],
-  [
-   "바꾼 길 멈춤",
-   "쓰기만 막힘 390×844 #/why · 카톡 그대로: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/next/?dev=1#/why · goto 앞 about:blank → #/why · 뒤 about:blank · 문서 \"eval page.evaluate: Execution context was destroyed, most likely \" · 안 끝난 요청 []"
-  ],
-  [
-   "바꾼 길 멈춤",
-   "손자병법 칸 자료 못 받음 360×640 #/why: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/next/?dev=1#/why · goto 앞 about:blank → #/why · 뒤 about:blank · 문서 \"eval page.evaluate: Execution context was destroyed, most likely \" · 안 끝난 요청 []"
-  ],
-  [
-   "바꾼 길 멈춤",
-   "망가진 줄 섞임 390×844: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/next/?dev=1#/why · goto 앞 about:blank → #/why · 뒤 about:blank · 문서 \"eval page.evaluate: Execution context was destroyed, most likely \" · 안 끝난 요청 []"
-  ],
-  [
-   "판 멈춤",
-   "걸린 때 390×844: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/next/?dev=1#/why · goto 앞 about:blank → #/why · 뒤 about:blank · 문서 \"eval page.evaluate: Execution context was destroyed, most likely \" · 안 끝난 요청 []"
+   "360×640 whyCard 옵션: page.goto: Timeout 30000ms exceeded. · goto 앞 about:blank → #/find · 뒤 about:blank · 문서 \"eval 3초 넘음\" · 안 끝난 요청 [\"/next/?dev=1 33초\"]"
   ]
  ],
  "ok": false

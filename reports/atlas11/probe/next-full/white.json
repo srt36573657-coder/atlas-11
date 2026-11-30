@@ -1,6 +1,6 @@
 {
  "schema": "golttori-check-white-1",
- "at": "2026-11-29T18:16:05.534Z",
+ "at": "2026-11-30T01:24:59.727Z",
  "base": "https://aaa7377.com",
  "mock": null,
  "counts": {
@@ -13,11 +13,11 @@
    "bodyLum": 1,
    "chars": 122,
    "blocks": {
-    "ess": 5831,
+    "ess": 5518,
     "find": 776,
-    "today": 3788,
-    "gdr": 5125,
-    "all": 5561
+    "today": 3610,
+    "gdr": 4838,
+    "all": 5249
    },
    "tabsTop": 776,
    "lowContrast": [],
@@ -167,7 +167,7 @@
     [
      1,
      "- b.num",
-     "40% 더"
+     "35% 더"
     ],
     [
      1,
@@ -182,12 +182,12 @@
     [
      1,
      "- b.num",
-     "27% 더"
+     "25% 더"
     ]
    ],
    "thumbTop": 711,
    "hero": {
-    "bottom": 1455,
+    "bottom": 1431,
     "h1Bottom": 196,
     "no": true,
     "noBottom": 251,
@@ -217,11 +217,11 @@
    "bodyLum": 1,
    "chars": 122,
    "blocks": {
-    "ess": 5708,
+    "ess": 5395,
     "find": 776,
-    "today": 3788,
-    "gdr": 5125,
-    "all": 5561
+    "today": 3610,
+    "gdr": 4838,
+    "all": 5249
    },
    "tabsTop": 776,
    "lowContrast": [],
@@ -371,7 +371,7 @@
     [
      1,
      "- b.num",
-     "40% 더"
+     "35% 더"
     ],
     [
      1,
@@ -386,12 +386,12 @@
     [
      1,
      "- b.num",
-     "27% 더"
+     "25% 더"
     ]
    ],
    "thumbTop": 711,
    "hero": {
-    "bottom": 1455,
+    "bottom": 1431,
     "h1Bottom": 196,
     "no": true,
     "noBottom": 251,
@@ -667,17 +667,14 @@
    }
   },
   "speed": {
-   "lcp": 1312,
-   "inp": 40,
+   "lcp": 1292,
+   "inp": 32,
    "cls": 0.003
   }
  },
  "net": {
-  "retry": 3,
-  "why": {
-   "HTTP 403": 1,
-   "열기 실패": 2
-  }
+  "retry": 0,
+  "why": {}
  },
  "ok": true,
  "enforced": true
