@@ -6,7 +6,7 @@
  "all": true,
  "limit": null,
  "widths": 28,
- "at": "2026-11-30T11:46:19.414Z",
+ "at": "2026-11-30T12:03:26.200Z",
  "shard": "all/3",
  "units": {
   "total": 2566,
@@ -32,16 +32,16 @@
   }
  },
  "seconds": 131,
- "secondsSum": 391,
+ "secondsSum": 392,
  "time": {
-  "old": 95.7,
-  "new": 150.8,
-  "wall": 130.6,
-  "wallSum": 390.8,
+  "old": 95.1,
+  "new": 151.6,
+  "wall": 131.1,
+  "wallSum": 392,
   "opensOld": 2557,
   "opensNew": 2648,
-  "oldPct": 24.5,
-  "oldShare": 38.8
+  "oldPct": 24.3,
+  "oldShare": 38.5
  },
  "net": {
   "req": 2525,
@@ -103,7 +103,7 @@
    "shard": "3/3",
    "ok": true,
    "fails": 0,
-   "seconds": 130,
+   "seconds": 131,
    "mine": 855,
    "kinds": {
     "c": 852,
