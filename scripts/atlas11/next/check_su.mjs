@@ -1082,9 +1082,9 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
     await open(p, '#/k');
     const ga = await p.evaluate(new Function(txtJS + `const main = document.querySelector('#su main.sj-page[data-page="kkoes"]'), rs = main?.querySelector('section.sj-krank');
       return {main: !!main, h1: txt(document.querySelector('#su h1')), tab: txt(document.querySelector('#su .sj-tabs a[aria-current="page"]')), next: document.querySelector('#su .sj-next')?.getAttribute('href') ?? null,
-        rank: rs ? {h: txt(rs.querySelector('h2')), rows: [...rs.querySelectorAll('li.sj-krr')].map(li => [li.getAttribute('data-k'), li.querySelector('a.sj-ka')?.getAttribute('href') ?? '', txt(li.querySelector('.sj-krn')), txt(li.querySelector('.sj-kno')), txt(li.querySelector('.sj-kt b')), txt(li.querySelector('.sj-khan')), txt(li.querySelector('a.sj-ka .sj-stm')),
-          [...li.querySelectorAll('.sj-kwa')].map(a => [a.getAttribute('data-day'), txt(a)]), txt(li.querySelector('.sj-kmean')), txt(li.querySelector('.sj-krv > span'))]),
-          fs: [...rs.querySelectorAll('.sj-krn, .sj-kwa, .sj-kwkk, .sj-krv span')].map(e => parseFloat(getComputedStyle(e).fontSize)), text: txt(rs)} : null,
+        rank: rs ? {h: txt(rs.querySelector('h2')), rows: [...rs.querySelectorAll('li.sj-krr')].map(li => [li.getAttribute('data-k'), li.querySelector('a.sj-kca')?.getAttribute('href') ?? '', txt(li.querySelector('.sj-kcr')), txt(li.querySelector('.sj-kcn')), txt(li.querySelector('a.sj-kca .sj-kcd')),
+          [...li.querySelectorAll('[data-day][data-mv]')].map(a => [a.getAttribute('data-day'), a.getAttribute('data-mv')]), txt(li.querySelector('.sj-kcm')), txt(li.querySelector('.sj-kcvv') ?? li.querySelector('.sj-kcx'))]), // 꾀 한 줄 카드(주문 1130-1243 C04 제안 1) — 등 · 이름 · 오늘 오르내린 칸 · 지난 날 세모(data-day · data-mv — 앞 날들은 숫자 없는 그림) · 뜻 · 값(꾀 그림 · 그림 뜻 · 꾀 이름 읽기 · 「○번째 꾀」는 꾀 쪽으로 옮김)
+          fs: [...rs.querySelectorAll('.sj-kcr, .sj-kcn, .sj-kcvv, .sj-kcm, .sj-kcwk, .sj-kcd, .sj-kcx')].map(e => parseFloat(getComputedStyle(e).fontSize)), text: txt(rs)} : null,
         sets: [...(main?.querySelectorAll('section.sj-kset') ?? [])].map(s => ({n: s.getAttribute('data-set'), h: txt(s.querySelector('h2')), rows: [...s.querySelectorAll('li.sj-kr')].map(li => [li.getAttribute('data-k'), li.querySelector('a.sj-ka')?.getAttribute('href') ?? '', txt(li.querySelector('.sj-kno')), txt(li.querySelector('.sj-kt b')), txt(li.querySelector('.sj-khan')), txt(li.querySelector('.sj-krk')), txt(li.querySelector('.sj-kmean'))])}))};`));
     if (st25.rated) {
       const D25 = await J('/su/data/su21-settle.json').catch(() => null), today = typeof D25?.asOf === 'string' ? D25.asOf : null, okO = o => Array.isArray(o) && o.length === 36 && new Set(o).size === 36 && o.every(j => Number.isInteger(j) && j >= 0 && j < 36);
@@ -1092,12 +1092,30 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
       if (days.length) { days.push(today); orders.push(st25.rows.map(r => K36.indexOf(r[0]))); }
       const weekW = k => { if (orders.length < 2) return []; const j = K36.indexOf(k), rk = orders.map(o => o.indexOf(j) + 1), out = [];
         for (let i = Math.max(1, rk.length - 7); i < rk.length; i++) if (rk[i] > 0 && rk[i - 1] > 0) { const mv = rk[i - 1] - rk[i]; out.push([days[i], mv > 0 ? '▲' + mv : mv < 0 ? '▼' + -mv : '―']); } return out; };
-      const rowsW = st25.rows.map(([k, mvT], i) => [k, '#/k/' + k, (i + 1) + '등', kn25(k) + '번째 꾀', G25.name[k], G25.han[k], mvT, weekW(k), G25.mean[k]]);
-      const rowsG = ga.rank ? ga.rank.rows.map(r => r.slice(0, 9)) : null, valOk = !!ga.rank && ga.rank.rows.every(r => /^처음 넣은 100원이 지금 [0-9.,]+원이에요\.$|하루밖에|산 적이 없어요/.test(r[9]));
+      const rowsW = st25.rows.map(([k, mvT], i) => [k, '#/k/' + k, (i + 1) + '등', G25.name[k], mvT, weekW(k), G25.mean[k]]); // 주문 1130-1243 C04 — 카드는 등 · 이름 · 오늘 칸 · 7일 · 뜻(「○번째 꾀」 · 꾀 이름 읽기는 꾀 쪽)
+      const rowsG = ga.rank ? ga.rank.rows.map(r => r.slice(0, 7)) : null, valOk = !!ga.rank && ga.rank.rows.every(r => /^[0-9.,]+원$|하루밖에|산 적이 없어요/.test(r[7]));
       check(okT25 && ga.main && ga.h1 === '병법 서른여섯 가지' && ga.tab === '꾀' && st25.rows.length === 36 && !!ga.rank && ga.rank.h === '요즘 많이 오른 차례' && JSON.stringify(rowsG) === JSON.stringify(rowsW) && valOk && ga.sets.length === 0 && ga.next === '#/k/' + st25.rows[0][0]
         && ga.rank.fs.length > 0 && ga.rank.fs.every(f => f >= 16.9) && !/%|1위|추천|매수|매도/.test(ga.rank.text),
         W + '가) 꾀 모음 = 요즘 많이 오른 차례(주문 1126-1752) — 정산 쪽과 같은 차례 · 1등부터 36등 · 앞 장날 오르내림 = 정산 쪽 · 지난 7일 날마다 오르내린 칸 = 장부 rk + 오늘 차례 · 처음 넣은 100원이 지금 ○원 · 누르면 그 꾀 쪽 · 다음 = 1등 꾀 · 글 17 넘게 · 「1위」 · 「%」 0',
         JSON.stringify({main: ga.main, h1: ga.h1, tab: ga.tab, next: ga.next, n: st25.rows.length, h: ga.rank?.h, valOk, fsMin: ga.rank ? Math.min(...ga.rank.fs) : null, days: days.length, bad: rowsG ? rowsG.map((r, i) => (JSON.stringify(r) === JSON.stringify(rowsW[i]) ? null : [i, r, rowsW[i]])).filter(Boolean).slice(0, 2) : 'no rank'}).slice(0, 900));
+      // 가-3) 꾀 한 줄 카드(주문 1130-1243 · C04 「꾀 탭 한눈 설계」 제안 1) — 서른여섯 장 · 카드마다 누르는 곳 하나(#/k/gNN = 그 카드의 꾀) · 보이는 글 17 넘게 · 누르는 곳 48 넘게 · 390 폭에서 카드 높이 110 안(서랍을 열고 서른여섯 장 모두 잼)
+      const fb25 = await p.$('#su section.sj-krank button.sj-f7b'); if (fb25) { await fb25.click(); await p.waitForTimeout(250); }
+      const kc25 = await p.evaluate(() => [...document.querySelectorAll('#su section.sj-krank ol.sj-kcl > li.sj-krr')].map(li => { const a = li.querySelector(':scope > a.sj-kca'), r = li.getBoundingClientRect(), ar = a?.getBoundingClientRect();
+        const fs = [...li.querySelectorAll('*')].filter(e => !e.closest('svg') && [...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim())).map(e => parseFloat(getComputedStyle(e).fontSize));
+        return [li.getAttribute('data-k'), li.querySelectorAll('a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])').length, a?.getAttribute('href') ?? '', Math.round(r.height * 10) / 10, ar ? Math.round(Math.min(ar.width, ar.height)) : 0, fs.length ? Math.min(...fs) : 0]; }));
+      if (fb25) { await fb25.click(); await p.waitForTimeout(150); }
+      const badC25 = kc25.filter(([k, n, hr, hh, tap, fs]) => !/^g(0[1-9]|[12]\d|3[0-6])$/.test(k ?? '') || n !== 1 || hr !== '#/k/' + k || !(tap >= 48) || !(fs >= 16.95) || (width === 390 && !(hh > 0 && hh <= 110)));
+      // 줄 세우는 단추(C04 제안 3 · 있으면) — 누를 때마다 주소 그대로 · 카드 서른여섯 장 그대로(고리 = 제 꾀) · 눌린 단추 하나 · 「많이 오른 차례」는 처음 차례 그대로
+      const so25 = [], up25 = kc25.map(x => x[0]).join();
+      for (const m of await p.$$eval('#su section.sj-krank .sj-kso > button[data-sort]', bs => bs.map(b => b.dataset.sort)).catch(() => [])) {
+        await p.click('#su section.sj-krank .sj-kso > button[data-sort="' + m + '"]'); await p.waitForTimeout(150);
+        so25.push(await p.evaluate(m => { const ol = document.querySelector('#su section.sj-krank ol.sj-kcl'), lis = [...(ol?.children ?? [])];
+          return [m, location.hash, ol?.getAttribute('data-sort') ?? '', lis.length, lis.every(li => li.querySelector(':scope > a.sj-kca')?.getAttribute('href') === '#/k/' + li.getAttribute('data-k')), lis.map(li => li.getAttribute('data-k')).join(), [...document.querySelectorAll('#su .sj-kso > button[aria-pressed="true"]')].map(b => b.dataset.sort).join()]; }, m)); }
+      if (so25.length) { await p.click('#su section.sj-krank .sj-kso > button[data-sort="up"]'); await p.waitForTimeout(150); }
+      const badS25 = so25.filter(([m, hh, sort, n, links, ord, pr]) => hh !== '#/k' || sort !== m || n !== 36 || !links || pr !== m || (m === 'up' && ord !== up25));
+      check(kc25.length === 36 && new Set(kc25.map(x => x[0])).size === 36 && !badC25.length && !badS25.length,
+        W + '가-3) 꾀 한 줄 카드(주문 1130-1243 C04) — 서른여섯 장 · 카드 하나 = 누르는 곳 하나(그 꾀 쪽 #/k/gNN) · 글 17 넘게 · 누르는 곳 48 넘게 · 390 폭 카드 높이 110 안 · 줄 세우는 단추는 주소 그대로 · 카드 그대로',
+        JSON.stringify({n: kc25.length, hMax: kc25.length ? Math.max(...kc25.map(x => x[3])) : null, bad: badC25.slice(0, 3), sorts: so25.map(x => x[0]), badS: badS25.map(x => x.slice(0, 5)).slice(0, 2)}).slice(0, 400));
     } else {
       const setsW = [0, 1, 2, 3, 4, 5].map(i => ({n: String(i + 1), h: G25.set[K36[i * 6]], rows: K36.slice(i * 6, i * 6 + 6).map(k => [k, '#/k/' + k, kn25(k) + '번째 꾀', G25.name[k], G25.han[k], RK36[k] ? RK36[k].i + '번째' : '', G25.mean[k]])}));
       check(okT25 && ga.main && ga.h1 === '병법 서른여섯 가지' && ga.tab === '꾀' && JSON.stringify(ga.sets) === JSON.stringify(setsW) && ga.next === '#/k/' + (sun25 ? ORD36[0] : 'g01'),
