@@ -1,0 +1,1 @@
+{"job":"check_changed","start":"2026-11-30T00:26:10.647Z","end":"2026-11-30T00:37:05.213Z","seconds":654.6,"files":10,"checks":[{"k":"su-tests","ok":true,"sec":1.1},{"k":"check_su","ok":false,"sec":653.5}],"fails":1}
