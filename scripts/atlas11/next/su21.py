@@ -506,7 +506,7 @@ def _now_out():
     fl = {s: {k: v.get(k) for k in ('date', 'today', 'foreign', 'inst', 'indiv')} for s, v in (NOWJ.get('flows') or {}).items() if s in ('KOSPI', 'KOSDAQ') and isinstance(v, dict) and num(v.get('foreign'))}
     pr = NOWJ.get('prices') or {}
     return {'at': NOWJ.get('at'), 'day': NOWJ['day'], 'hm': NOWJ.get('hm'), 'open': bool(NOWJ.get('open')), 'prov': NCOL is not None, 'board': b['asOf'],
-            'index': ix, 'flows': fl, 'unit': '억원', 'n': pr.get('n'), 'of': pr.get('of'), 'src': '네이버 증권 · 장이 열리는 날 한국 시각 오전 9시부터 오후 3시까지 한 시간마다 받음'}
+            'index': ix, 'flows': fl, 'unit': '억원', 'n': pr.get('n'), 'of': pr.get('of'), 'src': '네이버 증권 · 장이 열리는 날 한국 시각 오전 9시 1분부터 오후 4시 1분까지 한 시간마다 받음(하루 여덟 번 · 주문 1130-0907)'}
 out['now'] = _now_out()
 # 오후 1시 꾀(주문 1129-0018 · 사장님 2026-11-29(서울) 00:18 「꾀를 고를 시각을 오후 1시로 변경하고 … 매수할 종목 카톡은 2시에 보내고 … 당일 종가로 매수 하게 하자」 · 00:21 「응」
 #   — docs/design/noon-pick-2026-11-29/order-0018.txt) — 지금 시장 값(NOWJ · 판 날 다음 장날 · 장중)이 오후 1시대(13:00 ~ 13:59)면 그 값을 오늘 칸으로 붙여 서른여섯 꾀를 다시 셈

@@ -781,7 +781,7 @@ export const EX = Object.freeze({
 "다른 나라 큰손이 사고판 돈은 아직 받지 못했어요.": "We have not yet received what foreign investors bought and sold.",
 "큰 투자 회사와 보통 사람도 보기": "See big investment firms and everyday people too",
 "지금은 이 꾀로 시장을 살펴봐요": "Right now we look at the market with this ploy",
-"시장이 열리는 날 오전 9시부터 오후 3시까지 한 시간마다 새로 봐요. 하루에 일곱 번이에요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.": "On market days, we check every hour from 9 a.m. to 3 p.m., seven times a day. It does not predict the future or recommend buying or selling.",
+"시장이 열리는 날 오전 9시부터 오후 4시까지 한 시간마다 새로 봐요. 하루에 여덟 번이에요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.": "On market days, we check every hour from 9 a.m. to 4 p.m., eight times a day. It does not predict the future or recommend buying or selling.",
 "어제와 오늘": "Yesterday and today",
 "어제와 지금": "Yesterday and now",
 "어제": "Yesterday",
