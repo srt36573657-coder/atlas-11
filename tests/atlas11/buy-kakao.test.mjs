@@ -41,6 +41,21 @@ test('오후 2시 카톡 — 오후 1시 값으로 꾀 다섯 이상이 고른 �
   assert.equal(hmSay('13:00'), '오후 1시'); assert.equal(hmSay('13:45'), '오후 1시 45분');
 });
 
+test('12월 1일부터 꾀 셋 이상(주문 1130-1529) — 꾀 넷 · 셋이 고른 회사도 · 바뀐 첫날 한 줄 · 11월 30일은 다섯 그대로', () => {
+  const D2 = '2026-12-01', b = book(); b.noon = {[D2]: {...b.noon[T]}};
+  const r = buildKakao({B: b, day: D2, cal: CAL});
+  assert.equal(r.state, 'buy'); assert.equal(r.n, 3, '꾀 여섯 · 다섯 · 넷이 고른 셋 모두');
+  const all = r.messages.join('\n');
+  assert.ok(all.includes('오늘부터 꾀 셋 이상이면 사요. 전에는 꾀 다섯 이상이었어요.') && all.includes('오후 1시 3분 값으로 꾀 셋 이상이 함께 고른 회사 3곳이에요.'), all);
+  assert.ok(all.includes('3. ' + B2 + ' · 꾀 4') && all.includes('모두 16번 사요.'), '이름이 없으면 번호 · 꾀 수 합');
+  assert.ok(r.messages.every(m => m.length <= MAX) && !/수익|%|프로/.test(all)); assert.deepEqual(screenHits(all), []);
+  const r0 = buildKakao({B: book(), day: T, cal: CAL});
+  assert.equal(r0.n, 2, '11월 30일은 꾀 다섯 그대로'); assert.ok(!r0.messages.join('\n').includes('오늘부터 꾀 셋'));
+  const b3 = book(); b3.noon = {'2026-12-03': {...b3.noon[T]}};
+  const r3 = buildKakao({B: b3, day: '2026-12-03', cal: {...CAL, sessions: [...CAL.sessions, '2026-12-03']}});
+  assert.equal(r3.n, 3); assert.ok(!r3.messages.join('\n').includes('오늘부터 꾀 셋'), '바뀐 첫날만 한 줄');
+});
+
 test('회사가 많으면 여러 통으로 — 둘째 통부터 「📋 이어서」 · 줄을 자르지 않음', () => {
   const g = {}, co = {};
   for (let i = 0; i < 11; i++) { const c = String(100000 + i); co[c] = ['아주긴이름의회사' + i, null]; for (let j = 1; j <= 6; j++) (g['g0' + j] ??= []).push(c); }

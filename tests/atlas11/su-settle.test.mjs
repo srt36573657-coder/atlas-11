@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {SCHEMA, BOOK_SCHEMA, QTY, KINDS, S36, START, BUY5_FROM, BUY5_NEED, pick5, emptySettle, okSettle, listsOf, stepSettle, siteSettle, runsOf, markRuns, rank36, trackDays, sealTrack, checkTrack, trackDiff, trackSite, trackAll, readTrack, ZERO, TRACK, SUN_TRACK, sealSun, checkSun, sunPick, MK_MIN, mkLevels, trackTotal, horizons, HZ_KS} from '../../scripts/atlas11/next/su21_settle.mjs';
+import {SCHEMA, BOOK_SCHEMA, QTY, KINDS, S36, START, BUY5_FROM, BUY5_NEED, BUY3_FROM, BUY3_NEED, needOf, pick5, emptySettle, okSettle, listsOf, stepSettle, siteSettle, runsOf, markRuns, rank36, trackDays, sealTrack, checkTrack, trackDiff, trackSite, trackAll, readTrack, ZERO, TRACK, SUN_TRACK, sealSun, checkSun, sunPick, MK_MIN, mkLevels, trackTotal, horizons, HZ_KS} from '../../scripts/atlas11/next/su21_settle.mjs';
 import {execFileSync} from 'node:child_process';
 import os from 'node:os';
 import {forwardTo} from '../../site/su/su-data.js';
@@ -182,13 +182,29 @@ test('꾀 다섯 이상만 사기(주문 1128-2046) · 오후 1시 꾀를 그날
   const S1 = siteSettle(book, L, D0, {days: {}}, '2026-11-12');
   assert.equal(S1.buys.filter(b => b[0] === D1).length, 0, '장이 끝나기 전(판 날이 11월 27일) — 오후 1시 꾀는 그날 종가가 올 때까지 기다림');
   assert.deepEqual(S1.noon, {[D1]: {hm: '13:03', g: noonG}}, '화면 자료에는 오늘 오후 1시 꾀가 먼저 보임');
-  assert.deepEqual(S.buy5, {from: '2026-11-30', need: 5, on: 'noon'});
+  assert.deepEqual(S.buy5, {from: '2026-11-30', need: 5, on: 'noon', next: {from: '2026-12-01', need: 3}});
   assert.deepEqual(S.pk, {[D1]: {g01: [A, Bc], g02: [A, Bc], g03: [A, Bc], g04: [A, Bc], g05: [A]}}, '장이 끝난 뒤 고른 곳(11월 30일 판부터만) — 꾀마다 그날 고른 곳 모두');
   assert.ok(Bc in S.co && A in S.co, '고른 곳 이름도 실음');
   assert.deepEqual([...pick5({g01: [A, A], g02: [A], g03: [A], g04: [A], quiet: [A, A, A]})], [], '꾀마다 한 번 · 다른 묶음은 안 셈');
   assert.deepEqual([...pick5({g01: [A], g02: [A], g03: [A], g04: [A], g05: [A], g06: [Bc]})], [A]);
   const src = fs.readFileSync(new URL('../../scripts/atlas11/next/su21_settle.mjs', import.meta.url), 'utf8');
   assert.ok(src.includes("(B.s36[td] ??= {})[k] = cs;"), '장부에는 지금처럼 장이 끝난 뒤 꾀가 고른 회사를 모두 적음');
+});
+
+test('꾀 셋 이상(주문 1130-1529 · 사장님 2026-11-30 15:29 「꾀가 3가지 겹치는걸로 수정 해」) — 12월 1일 오후 1시 꾀부터 셋 이상 · 11월 30일은 2시 카톡 그대로 다섯', () => {
+  assert.equal(BUY3_FROM, '2026-12-01'); assert.equal(BUY3_NEED, 3);
+  assert.equal(needOf('2026-11-30'), 5); assert.equal(needOf('2026-12-01'), 3); assert.equal(needOf('2026-12-15'), 3); assert.equal(needOf(null), 5);
+  const D1 = '2026-11-30', D2 = '2026-12-01', D3 = '2026-12-02', A = '000010', Bc = '000020', C = '000030';
+  const g = {g01: [A, Bc, C], g02: [A, Bc], g03: [A, Bc], g04: [A], g05: [A]}; // A 꾀 다섯 · Bc 꾀 셋 · C 꾀 하나
+  const book = {...emptySettle(), noon: {[D1]: {hm: '13:01', at: null, g}, [D2]: {hm: '13:01', at: null, g}}, px: {[A]: {[D1]: 1000, [D2]: 1010, [D3]: 1020}, [Bc]: {[D1]: 2000, [D2]: 2020, [D3]: 2040}, [C]: {[D1]: 3000, [D2]: 3030, [D3]: 3060}}, co: {}};
+  const S = siteSettle(book, {}, D3, {days: {}}, '2026-11-12');
+  const on = (d, code) => S.buys.filter(b => b[0] === d && b[2] === code).map(b => KINDS[b[1]]);
+  assert.deepEqual(on(D1, A), ['g01', 'g02', 'g03', 'g04', 'g05'], '11월 30일 — 꾀 다섯 그대로');
+  assert.deepEqual(on(D1, Bc), [], '11월 30일 — 꾀 셋은 안 삼(그날 2시 카톡 그대로 · 지난 기록 안 고침)');
+  assert.deepEqual(on(D2, A), ['g01', 'g02', 'g03', 'g04', 'g05']); assert.deepEqual(on(D2, Bc), ['g01', 'g02', 'g03'], '12월 1일 — 꾀 셋이 고른 회사도 꾀마다 10주');
+  assert.ok(S.buys.filter(b => b[0] === D2 && b[2] === Bc).every(b => b[3] === 2020), '그날 종가');
+  assert.deepEqual(on(D2, C), [], '꾀 하나가 고른 회사는 안 삼');
+  assert.deepEqual(S.buy5, {from: '2026-11-30', need: 5, on: 'noon', next: {from: '2026-12-01', need: 3}});
 });
 
 test('오후 1시 꾀 적기(주문 1129-0018) — su21-s36.json noon · 13:00 ~ 13:59 · 판 날 뒤 장중 날 · 11월 30일부터 · 그날 처음 한 번 · 고른 회사 이름도 적음', () => {
