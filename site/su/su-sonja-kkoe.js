@@ -339,8 +339,9 @@ export async function vKkoeAll(X) {
       head('차례', '첫째 장', h('h2', {class: 'sj-h2'}, h('span', {class: 'sj-brush', text: '요즘 많이 오른 차례'}))),
       sortBar(kol, K, RB, T), // 줄 세우는 단추(주문 1130-1243 C04 제안 3 · 자료가 없는 차례는 단추 없음)
       ...fold7(kol, (o, n) => (o + 1) + '등부터 ' + n + '등까지 더 보기'), // 꾀 한 줄 카드(주문 1130-1243 C04 제안 1) · 위 일곱 펼침 · 나머지 서랍(주문 1127-1714 그대로)
-      h('details', {class: 'sj-drawer sj-how sj-kgmore'}, h('summary', {}, h('span', {class: 'sj-s1', text: '이렇게 셌어요'}), chev()), // 옛 맨 위 말씀 · 큰 책 그림 · 셈 풀이 · 세모 풀이(주문 1130-1243 C04 제안 2 — 첫 화면에 카드가 보이게 카드 아래 서랍으로)
-        h('p', {class: 'sj-lead', text: '삼십육계는 옛날부터 전해 오는 꾀 서른여섯 가지예요. 요즘 많이 오른 차례로 1등부터 36등까지 놓았어요.'}), fig, tap, rule, legend),
+      fig, // 큰 책 그림은 카드 아래에 그대로 보임 — 꾀 탭 먹그림이 내려 보면 한 번 놂(주문 1116-0209 · 1129-1955 · 검사 ㉖) · 긴 말만 서랍으로
+      h('details', {class: 'sj-drawer sj-how sj-kgmore'}, h('summary', {}, h('span', {class: 'sj-s1', text: '이렇게 셌어요'}), chev()), // 옛 맨 위 말씀 · 셈 풀이 · 세모 풀이(주문 1130-1243 C04 제안 2 — 첫 화면에 카드가 보이게 카드 아래 서랍으로)
+        h('p', {class: 'sj-lead', text: '삼십육계는 옛날부터 전해 오는 꾀 서른여섯 가지예요. 요즘 많이 오른 차례로 1등부터 36등까지 놓았어요.'}), tap, rule, legend),
       endSeal('차례'))]
     : (() => { const sets = []; for (let i = 0; i < 6; i++) sets.push(K36.slice(i * 6, i * 6 + 6)); // 산 셈이 아직 없는 날 — 옛 여섯 묶음 그대로
       return sets.map((ks, i) => h('section', {class: 'sj-sec sj-kset', 'data-set': String(i + 1), 'aria-label': g.set[ks[0]]},
