@@ -4,13 +4,13 @@
    ① 내 공책(su-why.js) — 열쇠 su-buy-v1 하나 · 이 휴대폰에만(서버와 맞추는 넷 site/next/kakao.js KEYS 밖 · 신호 안 보냄)
       매매일지 줄(atlas:godori-why)은 한 글자도 안 바꿈 — 끈 from = 그 줄의 at
       꼴 = 보유종목(atlas:godori-hold · site/next/p-hold.js)과 같은 {id, code, name, buy, qty, day, at}
-        + from · reason(왜 사요? 40자) · amt(넣을 돈) · sell(값이 내리면 팔 곳) · act('buy' 샀어요 · 'no' 안 샀어요) · acts(바꿔도 쌓고 지우지 않음) · ed(고친 때)
-      buy = 내가 산 값 · day = 산 날(서울 · 산 값을 처음 적거나 「샀어요」를 누른 날) · qty = 몇 주(이 칸은 묻지 않아 null — 꼴만 같게)
+        + from · reason(왜 사요? 40자) · amt(넣을 돈) · sell(값이 내리면 팔 곳) · act('buy' 샀어요 · 'no' 안 샀어요) · acts(바꿔도 쌓고 지우지 않음) · ed(고친 때) · froms(다시 끝내 옮긴 옛 끈)
+      buy = 내가 산 값 · day = 산 날(그 매매일지 줄의 서울 날짜 — 「그날 샀어요」 · 산 값을 처음 적거나 「샀어요」를 누를 때 한 번) · qty = 몇 주(이 칸은 묻지 않아 null — 꼴만 같게)
    ② 지금 얼마?(su-why.js) — 내가 산 값을 적고 「샀어요」인 장만 · 산 날부터 그날 마지막 값 가운데 가장 낮은 값 먼저 · 그다음 지금
       「100원이 ○원」(「%」 0 · 수익 자랑 0 · 소수 한 자리)
    ③ 그때와 지금(su-sonja-kkoe.js · 기록 탭 한눈에 #/l/a) — 첫 쪽 기록(su21.json sunLog = 그날 오늘의 꾀) × 정산 장부 산 셈(settleRows)
       그 뒤 값이 있는 줄만(지어내지 않음 · 기록 없는 날은 채우지 않음) · 날마다 한 묶음 · 묶음 안은 많이 내린 것부터(손실 먼저)
-      같은 날 같은 돈을 시장 전체에 고르게 넣은 셈(장부 mk 길)과 견줌 — 그 길이 없는 줄은 두 셈에서 함께 뺌 */
+      같은 날 같은 돈을 모든 회사에 나눠 넣은 셈(장부 mk 길 · 장부 맨 위 「모든 회사에 나눠 넣었으면」과 같은 말)과 비교 — 그 길이 없는 줄은 두 셈에서 함께 뺌 */
 export const BUY_KEY = 'su-buy-v1';
 export const REASON_MAX = 40;
 const MAX = 200, ACTS_MAX = 50, DAY = /^\d{4}-\d{2}-\d{2}$/, KK = /^g(0[1-9]|[12]\d|3[0-6])$/, ACTS = Object.freeze(['buy', 'no']);
@@ -26,6 +26,12 @@ export const reasonIn = s => { const t = String(s ?? '').replace(/\s+/g, ' ').tr
 export const per100 = (x, b) => Math.round(x / b * 1000) / 10;
 /** 「100원이 104.2원」 */
 export const w100Text = v => '100원이 ' + v.toLocaleString('ko-KR', {maximumFractionDigits: 1}) + '원';
+/** 넣는 칸 밑 읽기 — 1000000 → 「100만원」 · 123456789 → 「1억 2,345만 6,789원」(숫자를 한 자리 더 적거나 덜 적지 않게 · 쪽마다 쓰는 돈 꼴과 같음) · 0 이하 · 숫자 아님은 '' */
+export const wonKo = v => {
+  if (!pos(v)) return '';
+  const a = Math.round(v), e = Math.floor(a / 1e8), m = Math.floor((a % 1e8) / 1e4), r = a % 1e4, F = n => n.toLocaleString('ko-KR');
+  return [e ? F(e) + '억' : '', m ? F(m) + '만' : '', r ? F(r) : ''].filter(Boolean).join(' ') + '원';
+};
 
 /* ── ① 내 공책 ── */
 const okNote = r => !!r && typeof r === 'object' && !Array.isArray(r) && typeof r.at === 'string';
@@ -48,10 +54,10 @@ export function readBuys() { const S = load(); return S ? S.all.filter(okNote) :
 export const noteOf = (L, from) => (typeof from === 'string' && from && Array.isArray(L) ? L.find(r => okNote(r) && r.from === from) ?? null : null);
 const newId = ms => 'b' + ms.toString(36) + Math.random().toString(36).slice(2, 6);
 const blank = (from, ms) => ({id: newId(ms), code: null, name: null, buy: null, qty: null, day: null, at: new Date(ms).toISOString(), from, reason: null, amt: null, sell: null, act: null, acts: []});
-/** 샀어요 · 안 샀어요 — 바뀔 때만 acts 에 한 줄 더함(옛 줄은 지우지 않음) · 샀어요면 산 날(처음 한 번) */
-function actOn(o, a, ms) {
+/** 샀어요 · 안 샀어요 — 바뀔 때만 acts 에 한 줄 더함(옛 줄은 지우지 않음) · 샀어요면 산 날(처음 한 번 · 그 매매일지 줄의 날 d0 — 「그날 샀어요」 · 없으면 누른 날) */
+function actOn(o, a, ms, d0 = null) {
   if (o.act !== a) { o.act = a; o.acts = [...(Array.isArray(o.acts) ? o.acts : []), {a, at: new Date(ms).toISOString()}].slice(-ACTS_MAX); }
-  if (a === 'buy' && !DAY.test(String(o.day ?? ''))) o.day = noteDay(ms);
+  if (a === 'buy' && !DAY.test(String(o.day ?? ''))) o.day = DAY.test(String(d0 ?? '')) ? d0 : noteDay(ms);
 }
 /** 한 장을 고쳐 남김 — 같은 매매일지 줄이면 그 장(새 장 0) · 남긴 장(못 남기면 null) */
 function edit(from, f, ms, fn) {
@@ -63,16 +69,27 @@ function edit(from, f, ms, fn) {
   if (i >= 0) S.all[i] = o; else S.all.unshift(o);
   return store(S, ms) ? o : null;
 }
-/** 공책 적기 — f 에 든 칸만 고침(reason · amt · buy · sell · 빈칸은 null) · 내가 산 값을 적으면 「샀어요」(산 날 = 처음 적은 날) */
+/** 공책 적기 — f 에 든 칸만 고침(reason · amt · buy · sell · 빈칸은 null) · 내가 산 값을 적으면 「샀어요」(산 날 = f.day · 없으면 처음 적은 날) */
 export function saveNote(from, f = {}, ms = Date.now()) {
   return edit(from, f, ms, o => {
     if ('reason' in f) o.reason = reasonIn(f.reason);
     for (const k of ['amt', 'buy', 'sell']) if (k in f) o[k] = pos(f[k]) ? Math.round(f[k]) : null;
-    if (pos(o.buy)) actOn(o, 'buy', ms);
+    if (pos(o.buy)) actOn(o, 'buy', ms, f.day);
   });
 }
-/** 샀어요('buy') · 안 샀어요('no') — 남긴 장(못 남기면 null) */
-export function setAct(from, a, f = {}, ms = Date.now()) { return ACTS.includes(a) ? edit(from, f, ms, o => actOn(o, a, ms)) : null; }
+/** 샀어요('buy') · 안 샀어요('no') — f.day = 그 매매일지 줄의 날(샀어요면 산 날) · 남긴 장(못 남기면 null) */
+export function setAct(from, a, f = {}, ms = Date.now()) { return ACTS.includes(a) ? edit(from, f, ms, o => actOn(o, a, ms, f.day)) : null; }
+/** 같은 자리에서 「왜 사?」를 다시 끝내면(다시 정해 보기 · 다시 하기) 공책 한 장도 새 매매일지 줄로 옮김 — 지우지 않고 끈(from)만 바꿈 · 옛 끈은 froms 에 남김
+ *  새 줄에 이미 공책이 있으면 그대로(옮기지 않음) · 옮긴 장(없거나 못 남기면 null) */
+export function moveNote(from, to, ms = Date.now()) {
+  if (typeof from !== 'string' || !from || typeof to !== 'string' || !to || from === to) return null;
+  const S = load(); if (!S) return null;
+  const i = S.all.findIndex(r => okNote(r) && r.from === from);
+  if (i < 0 || S.all.some(r => okNote(r) && r.from === to)) return null;
+  const o = {...S.all[i], from: to, froms: [...(Array.isArray(S.all[i].froms) ? S.all[i].froms : []), from].slice(-ACTS_MAX), ed: new Date(ms).toISOString()};
+  S.all[i] = o;
+  return store(S, ms) ? o : null;
+}
 /** 공책에 적은 것이 있나(까닭 · 넣을 돈 · 산 값 · 팔 곳 · 샀나) */
 export const hasNote = o => !!o && (!!o.reason || pos(o.amt) || pos(o.buy) || pos(o.sell) || ACTS.includes(o.act));
 
@@ -98,7 +115,7 @@ export const amtAt = (amt, x, buy) => (pos(amt) && pos(x) && pos(buy) ? Math.rou
 /** 첫 쪽 기록 줄 sun(sunLog rows {day, k}) × 산 셈 줄 rows(settleRows {day, k, code, name, buy, now, nowDay, cost, mv})
  *  → [{day, k, rows, dn, up, eq, nowDay, n, pick100, mkt100}] 옛 날부터(그 뒤 값이 있는 줄이 하나라도 있는 날만)
  *  rows = 그날 오늘의 꾀가 고른 회사 · 그 뒤 값이 있는 줄만(nowDay > day) · 많이 내린 것부터(지금 ÷ 그날 값이 작은 것 · 같으면 번호)
- *  pick100 = 고른 곳에 100원씩 넣었다면 · mkt100 = 같은 날 같은 돈을 시장 전체에 고르게 넣었다면(장부 mv) · n = 둘 다 셀 수 있는 줄 수 */
+ *  pick100 = 고른 곳에 100원씩 넣었다면 · mkt100 = 같은 날 같은 돈을 모든 회사에 나눠 넣었다면(장부 mv) · n = 둘 다 셀 수 있는 줄 수 */
 export function thenNowOf(sun, rows) {
   const ok = x => !!x && DAY.test(String(x.day ?? '')) && KK.test(String(x.k ?? ''));
   const days = [], seenDay = new Set();

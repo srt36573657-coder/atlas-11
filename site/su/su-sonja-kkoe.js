@@ -905,22 +905,24 @@ function glKRow(x, tot) {
 /* ── 그때와 지금(주문 1130-1243 · 사장님 2026-11-30(서울) 12:43 · 13:23 「어 맞아」 — 박승혁 님 「과거 기록(지난 주가와 판단을 지금과 견줌)」 · prep36 C08)
    자리 = 한눈에 7단 길 바로 아래(맨 위는 주문 1127-1457 「기록을 누르면 바로 7단 길」) · 가짜 돈 주머니 위
    그날 오늘의 꾀(su21.json sunLog — 첫 쪽에 적힌 그대로) × 그 꾀가 그날 고른 회사(정산 장부 산 셈 · settleRows) — 셈은 su-note-core.js thenNowOf
-   그 뒤 값이 있는 날만 · 기록 없는 날은 채우지 않음 · 처음 = 가장 옛 기록(결과를 보고 고르지 않음) · 「‹ 앞 기록」 「뒤 기록 ›」
-   줄 = 「회사 · ○월 ○일 ○번째 꾀가 고름」 · 「그날 ○원 → 지금 ○원」 · 많이 내린 것부터 · 내린 줄은 모두 보임(나머지는 「더 보기」)
-   같은 날 같은 돈을 시장 전체에 고르게 넣은 셈과 견줌(한 줄) · 오름 ▲ 빨강 · 내림 ▼ 파랑(7단 길과 같은 꼴 sj-wkg) · 회사 이름은 남의 이름(data-proper) · 「%」 0 ── */
+   그 뒤 값이 있는 날만 · 기록 없는 날은 채우지 않음 · 처음 = 가장 옛 기록(결과를 보고 고르지 않음) · 「‹ 지난 기록」 「다음 기록 ›」
+   줄 = 회사 / 「○월 ○일 · ○번째 꾀가 고름」 / 「그날 ○원 → 지금 ○원」 · 많이 내린 것부터 · 내린 줄은 모두 보임(나머지는 「더 보기」)
+   모든 회사와 비교 — 같은 날 같은 돈을 모든 회사에 나눠 넣었으면(장부 길 mk · 장부 맨 위 「모든 회사에 나눠 넣었으면」과 같은 말) · 오름 ▲ 빨강 · 내림 ▼ 파랑(7단 길과 같은 꼴 sj-wkg)
+   회사 이름은 남의 이름(data-proper) · 「%」 0 · 영어판: 글 조각마다 짝(su-en-dict.js — 날 · 원은 su-en.js 가 바꿈) ── */
 const TN_OPEN = 3; // 처음 보이는 줄 수(내린 줄이 더 많으면 내린 줄은 모두)
+const tnSt = v => (v < 100 ? 'dn' : v > 100 ? 'up' : 'eq');
 function thenNowSec(D, T) {
   const G = thenNowOf(Array.isArray(T?.sunLog?.rows) ? T.sunLog.rows : [], settleRows(D));
   const sec = h('section', {class: 'sj-sec sj-tn', 'aria-label': '그때와 지금', 'data-n': String(G.length)},
-    h('h2', {class: 'sj-pfh2', text: '그때와 지금'}), h('p', {class: 'sj-gllead', text: '그때 오늘의 꾀가 고른 회사를 지금 값과 견줘요.'}));
-  if (!G.length) { sec.append(h('p', {class: 'sj-gllead sj-tnnone', text: '아직 견줄 기록이 없어요. 억지로 채우지 않았어요.'})); return sec; }
+    h('h2', {class: 'sj-pfh2', text: '그때와 지금'}), h('p', {class: 'sj-gllead', text: '그날 「오늘의 꾀」가 고른 회사를 지금 값과 비교해요. 기록한 날만 보여 줘요.'}));
+  if (!G.length) { sec.append(h('p', {class: 'sj-gllead sj-tnnone', text: '아직 비교할 기록이 없어요. 억지로 채우지 않았어요.'})); return sec; }
   const dayB = h('b', {class: 'sj-tnd'}), body = h('div', {class: 'sj-tnb', 'aria-live': 'polite'});
-  const prev = h('button', {class: 'sj-tnp', type: 'button', 'data-go': '-1', text: '‹ 앞 기록'}), next = h('button', {class: 'sj-tnp', type: 'button', 'data-go': '1', text: '뒤 기록 ›'});
+  const prev = h('button', {class: 'sj-tnp', type: 'button', 'data-go': '-1', text: '‹ 지난 기록'}), next = h('button', {class: 'sj-tnp', type: 'button', 'data-go': '1', text: '다음 기록 ›'});
   const won0 = v => NF.format(Math.round(v)) + '원';
   const row = (r, nowDay) => h('li', {class: 'sj-tnr', 'data-st': r.st, 'data-code': r.code, 'data-day': r.day, 'data-k': r.k, 'data-buy': String(r.buy), 'data-now': String(r.now)},
     h('p', {class: 'sj-tnh'}, h('b', {'data-proper': '', text: r.name})), // 회사 → 그날 · 꾀 → 값(휴대폰 한 줄에 다 안 들어가 세 줄 · 오르내림은 회사 줄 오른쪽)
-    h('p', {class: 'sj-tnk'}, h('span', {text: mday(r.day)}), h('span', {text: ' '}), h('span', {text: kNo(r.k) + '번째 꾀가 고름'})),
-    h('p', {class: 'sj-tnv'}, h('span', {text: '그날 '}), h('b', {text: won0(r.buy)}), h('span', {text: ' → 지금 '}), h('b', {text: won0(r.now)}),
+    h('p', {class: 'sj-tnk'}, h('span', {text: mday(r.day)}), h('span', {text: ' · '}), h('span', {text: kNo(r.k) + '번째 꾀'}), h('span', {text: '가 고름'})), // 조각마다 영어 짝(「Nov 20 · Ploy No. 14’s pick」)
+    h('p', {class: 'sj-tnv'}, h('span', {text: '그날 '}), h('b', {text: won0(r.buy)}), h('span', {text: ' '}), h('span', {class: 'sj-tnto'}, h('span', {text: '→ 지금 '}), h('b', {text: won0(r.now)})), // 「→ 지금 ○원」은 한 덩이(좁은 휴대폰에서 값과 떨어지지 않게 · 앞 빈칸은 덩이 밖 — 그 자리에서 줄을 바꿈)
       r.nowDay !== nowDay ? h('span', {class: 'sj-tnx', text: ' · ' + mday(r.nowDay) + ' 마지막 값'}) : null),
     r.st === 'eq' ? h('span', {class: 'sj-tng sj-tneq', text: '그대로'}) : h('span', {class: 'sj-wkg sj-tng', 'data-st': r.st}, shapeI(r.st), h('b', {text: won0(Math.abs(r.diff))}))); // 오르내림은 줄 오른쪽 위(글 차례는 회사 → 값 → 오르내림)
   let at = 0;
@@ -940,10 +942,9 @@ function thenNowSec(D, T) {
       h('p', {class: 'sj-tnnow'}, h('span', {text: '지금은 '}), h('span', {text: mday(g.nowDay) + ' 마지막 값이에요.'})),
       ol, fold,
       g.n ? h('dl', {class: 'sj-tnm', 'data-n': String(g.n)},
-        h('div', {'data-f': 'pick', 'data-st': g.pick100 < 100 ? 'dn' : 'up', 'data-v': String(g.pick100)}, h('dt', {text: '꾀가 고른 곳 모두'}), h('dd', {text: w100Text(g.pick100)})),
-        h('div', {'data-f': 'mkt', 'data-st': g.mkt100 < 100 ? 'dn' : 'up', 'data-v': String(g.mkt100)}, h('dt', {text: '같은 날 시장 전체'}), h('dd', {text: w100Text(g.mkt100)}))) : null,
-      h('p', {class: 'sj-gllead sj-tnmk', text: g.n ? '같은 날 같은 돈을 시장 전체에 고르게 나눠 넣었다고 쳤어요.' : '같은 날 시장 전체 값은 아직 없어요.'}),
-      g.n && g.n < g.rows.length ? h('p', {class: 'sj-gllead', text: '시장 값이 있는 곳만 견줬어요.'}) : null].filter(Boolean)); // replaceChildren 은 null 을 글로 씀 — 빈 칸은 빼고
+        h('div', {'data-f': 'pick', 'data-st': tnSt(g.pick100), 'data-v': String(g.pick100)}, h('dt', {text: '이 꾀가 고른 곳에 넣었으면'}), h('dd', {text: w100Text(g.pick100)})),
+        h('div', {'data-f': 'mkt', 'data-st': tnSt(g.mkt100), 'data-v': String(g.mkt100)}, h('dt', {text: '모든 회사에 나눠 넣었으면'}), h('dd', {text: w100Text(g.mkt100)}))) : null,
+      h('p', {class: 'sj-gllead sj-tnmk', text: g.n ? (g.n < g.rows.length ? '같은 날 같은 돈으로 쳤어요. 모든 회사 값이 있는 곳만 비교했어요.' : '같은 날 같은 돈으로 쳤어요.') : '모든 회사 값은 아직 없어요.'})].filter(Boolean)); // replaceChildren 은 null 을 글로 씀 — 빈 칸은 빼고
     prev.disabled = at <= 0; next.disabled = at >= G.length - 1;
   };
   prev.addEventListener('click', () => show(at - 1)); next.addEventListener('click', () => show(at + 1));
