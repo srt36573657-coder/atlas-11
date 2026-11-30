@@ -1804,7 +1804,7 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
 { // ㊴ 주문 1125-1359(사장님 2026-11-25(서울) 13:59 「어 해!」 — 「오늘」 화면 맨 위 「지금 시장」 한 줄 · 치지 짜임 1000가지 「오늘 탭 맨 위 지금 시장 상태 한 줄」)
   //   시계를 정해 둔 넷(평일 8시 30분 열리기 전 · 10시 열려 있음 · 오후 4시 닫힘 · 토요일 쉬는 날) — 머리 줄 바로 아래 · main 바로 위 · 상태 · 큰 말 · 다음 일 · 자료 때 · 글 17 넘게 · 다른 쪽에는 없음
   const W = '㊴ ', CASES = [['2026-11-25T08:30:00+09:00', 'pre', '주식 시장이 아직 안 열렸어요', '오늘 오전 9시에 열려요'], ['2026-11-25T10:00:00+09:00', 'open', '주식 시장이 열려 있어요', '오후 3시 30분에 닫혀요'],
-    ['2026-11-25T16:00:00+09:00', 'closed', '오늘 주식 시장은 닫혔어요', '시장은 11월 26일 목요일 오전 9시에 다시 열려요'], ['2026-11-28T11:00:00+09:00', 'rest', '오늘은 주식 시장이 쉬는 날이에요', '시장은 11월 30일 월요일 오전 9시에 다시 열려요']]; // 쉬운 말(주문 1129-1340)
+    ['2026-11-25T16:00:00+09:00', 'closed', '오늘 주식 시장은 닫혔어요', '11월 26일 목요일 오전 9시에 다시 열려요'], ['2026-11-28T11:00:00+09:00', 'rest', '오늘은 주식 시장이 쉬는 날이에요', '11월 30일 월요일 오전 9시에 다시 열려요']]; // 쉬운 말(주문 1129-1340) · 머리 「시장은」 뗌(주문 1130-1450 — 닫힌 뒤에도 두 화면 안)
   for (const [when, st, t, sub] of CASES) {
     const ctx = await browser.newContext({viewport: {width: 360, height: 780}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
@@ -2437,22 +2437,23 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
   const W = '51 ', J51 = u => fetch(base + u).then(r => (r.ok ? r.json() : null)).catch(() => null), [G51, S51] = await Promise.all([J51('/su/data/su21-s36.json'), J51('/su/data/su21-settle.json')]);
   const nowOf = (g, k) => { const T = g?.tr, j = Number(String(k).slice(1)) - 1; if (!T || !Array.isArray(T.days) || !Array.isArray(T.w) || T.days.length !== T.w.length || !(j >= 0 && j < 36)) return null; const P = T.w.map(r => (Array.isArray(r) && typeof r[j] === 'number' && Number.isFinite(r[j]) && r[j] > 0 ? r[j] / 1e4 : null)).filter(v => v != null); return P.length >= 2 ? P.at(-1) : null; };
   const KN51 = /^g(0[1-9]|[12]\d|3[0-6])$/;
-  const NEED51 = 5, FROM51 = '2026-11-30';
+  const NEED51 = 5, FROM51 = '2026-11-30', NEXT51 = {from: '2026-12-01', need: 3}; // 주문 1130-1529 — 12월 1일 오후 1시 고르기부터 꾀 셋 이상(11월 30일은 다섯 그대로)
+  const need51 = d => (typeof d === 'string' && d >= NEXT51.from ? NEXT51.need : NEED51);
   const wantBuy = (() => { const N = S51?.noon && typeof S51.noon === 'object' && !Array.isArray(S51.noon) ? S51.noon : {}, day = Object.keys(N).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && N[d]?.g).sort().pop() ?? null; // 오후 1시 꾀(주문 1129-0018) — 정산 자료 noon 가장 늦은 날
     if (!day || !G51 || !Array.isArray(G51.kinds)) return {none: true};
     const by = new Map(), g = N[day].g;
     for (const k of G51.kinds) { if (!KN51.test(k) || typeof G51.name?.[k] !== 'string') continue; for (const code of new Set((Array.isArray(g[k]) ? g[k] : []).map(String))) if (/^[0-9A-Z]{6}$/.test(code)) by.set(code, [...(by.get(code) ?? []), k]); }
-    const G = [...by].filter(([, ks]) => ks.length >= NEED51).sort((a, b) => b[1].length - a[1].length || (a[0] < b[0] ? -1 : 1)).map(([code, ks]) => ({code, ks, nm: ks.map(k => G51.name[k]).join(' · ')}));
-    return {day, G, n: G.reduce((a, x) => a + x.ks.length, 0), all: by.size, kn: Object.values(g).filter(L => Array.isArray(L) && L.length).length}; })();
+    const G = [...by].filter(([, ks]) => ks.length >= need51(day)).sort((a, b) => b[1].length - a[1].length || (a[0] < b[0] ? -1 : 1)).map(([code, ks]) => ({code, ks, nm: ks.map(k => G51.name[k]).join(' · ')}));
+    return {day, need: need51(day), G, n: G.reduce((a, x) => a + x.ks.length, 0), all: by.size, kn: Object.values(g).filter(L => Array.isArray(L) && L.length).length}; })();
   const led5 = (() => { if (!S51 || !Array.isArray(S51.buys) || !Array.isArray(S51.kinds)) return null; const by = new Map();
     for (const b of S51.buys) { const k = Array.isArray(b) ? S51.kinds[b[1]] : null; if (!KN51.test(String(k)) || !(String(b[0]) >= FROM51)) continue; const key = b[0] + ' ' + b[2]; by.set(key, new Set([...(by.get(key) ?? []), k])); }
-    const bad = [...by].filter(([, ks]) => ks.size < NEED51).map(([key, ks]) => key + ' 꾀 ' + ks.size);
+    const bad = [...by].filter(([key, ks]) => ks.size < need51(key.slice(0, 10))).map(([key, ks]) => key + ' 꾀 ' + ks.size);
     const N = S51.noon && typeof S51.noon === 'object' && !Array.isArray(S51.noon) ? S51.noon : {}; // 오후 1시 꾀(그날 꾀마다 · 11월 30일부터)
     for (const d of Object.keys(N)) if (d < FROM51) bad.push('오후 1시 꾀가 11월 30일 전 ' + d);
     for (const d of new Set([...by.keys()].map(x => x.slice(0, 10)))) {
       const x = N[d]?.g; if (!x) { bad.push('오후 1시 꾀 없이 삼 ' + d); continue; }
       const cnt = new Map(); for (const [k, L] of Object.entries(x)) if (KN51.test(k) && Array.isArray(L)) for (const c of new Set(L)) cnt.set(c, [...(cnt.get(c) ?? []), k]);
-      for (const [c, ks] of cnt) { const got = by.get(d + ' ' + c); if (ks.length >= NEED51 ? got && (got.size !== ks.length || ks.some(k => !got.has(k))) : !!got) bad.push(d + ' ' + c + ' 오후 1시 고른 꾀 ' + ks.length + ' · 산 꾀 ' + (got?.size ?? 0)); }
+      for (const [c, ks] of cnt) { const got = by.get(d + ' ' + c); if (ks.length >= need51(d) ? got && (got.size !== ks.length || ks.some(k => !got.has(k))) : !!got) bad.push(d + ' ' + c + ' 오후 1시 고른 꾀 ' + ks.length + ' · 산 꾀 ' + (got?.size ?? 0)); }
       for (const key of by.keys()) if (key.startsWith(d + ' ') && !cnt.has(key.slice(11))) bad.push('오후 1시에 안 고른 곳을 삼 ' + key);
     }
     return {days: new Set([...by.keys()].map(x => x.slice(0, 10))).size, noon: Object.keys(N).length, lots: [...by.values()].reduce((a, s) => a + s.size, 0), bad, rule: JSON.stringify(S51.buy5 ?? null)}; })();
@@ -2501,10 +2502,10 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
       W + width + ' 가) 아래 탭 다섯 — 「사고팔」은 꾀와 멈춤 사이(#/d) · 켜짐 · 첫 쪽에 표 없음 · 탭 둘(살 차례 · 팔 차례 · 48 · 17 넘게) · 넘침 0', JSON.stringify({tabs: a.tabs, home, bt: a.bt, h1: a.p1.hidden, h2: a.p2.hidden, over: a.over}));
     const wb = !wantBuy.none ? wantBuy.G.map(x => x.code + ':' + x.ks.length + ':' + x.nm) : [], gb = a.p1.G.map(x => x.code + ':' + x.n + ':' + x.nm);
     check(!wantBuy.none ? JSON.stringify(gb) === JSON.stringify(wb) && a.p1.G.every(x => x.c.length === 1 && x.c[0] === '#/q/' + x.code && x.h >= 47.5) && a.p1.n === String(wantBuy.n) && a.p1.co === String(wantBuy.G.length) && a.p1.all === String(wantBuy.all)
-        && a.p1.need === '5' && a.p1.day === wantBuy.day && a.p1.kn === String(wantBuy.kn) && !a.p1.tt5 && (wantBuy.G.length || /꾀 다섯 이상이 함께 고른 회사가 없어요/.test(a.p1.w))
+        && a.p1.need === String(wantBuy.need) && a.p1.day === wantBuy.day && a.p1.kn === String(wantBuy.kn) && !a.p1.tt5 && (wantBuy.G.length || new RegExp('꾀 ' + ({3: '셋', 5: '다섯'})[wantBuy.need] + ' 이상이 함께 고른 회사가 없어요').test(a.p1.w))
       : !a.p1.G.length && /11월 30일부터 써요/.test(a.p1.tt5) && /아직 고른 날이 없어요/.test(a.p1.w),
-      W + width + ' 나) 살 차례 — 장날 오후 1시 값으로 고른 꾀(정산 자료 noon 가장 늦은 날 · 거래량 꾀 다섯 뺌)에서 꾀 다섯 이상이 함께 고른 회사만 · 고른 꾀가 많은 회사부터 · 줄마다 고른 꾀 이름(따로 센 것 그대로 · ' + (wantBuy.none ? '아직 고른 날 없음' : wantBuy.day + ' · ' + wantBuy.G.length + '곳 · ' + wantBuy.n + '번') + ') · 누르면 「왜 사?」 · 48 넘게', JSON.stringify({got: gb.slice(0, 3), want: wb.slice(0, 3), n: a.p1.n, co: a.p1.co, all: a.p1.all, day: a.p1.day, kn: a.p1.kn, tt5: a.p1.tt5, w: a.p1.w, diff: gb.findIndex((x, i) => x !== wb[i])}).slice(0, 700));
-    if (width === 390) check(S51 ? !!led5 && led5.bad.length === 0 && led5.rule === JSON.stringify({from: FROM51, need: NEED51, on: 'noon'}) : /받지 못했어요/.test(a.p2.w), W + '바) 장부 — 11월 30일 종가부터 꾀 산 셈은 모두 그날 오후 1시 꾀에서 꾀 다섯 이상이 고른 회사(꾀마다 10주 · 그날 종가 · 그 전 날은 그대로) · 정산 자료 buy5', JSON.stringify(led5 && {days: led5.days, noon: led5.noon, lots: led5.lots, bad: led5.bad.slice(0, 4), rule: led5.rule}));
+      W + width + ' 나) 살 차례 — 장날 오후 1시 값으로 고른 꾀(정산 자료 noon 가장 늦은 날 · 거래량 꾀 다섯 뺌)에서 그날 법(11월 30일 꾀 다섯 · 12월 1일부터 셋 · 주문 1130-1529) 이상이 함께 고른 회사만 · 고른 꾀가 많은 회사부터 · 줄마다 고른 꾀 이름(따로 센 것 그대로 · ' + (wantBuy.none ? '아직 고른 날 없음' : wantBuy.day + ' · ' + wantBuy.G.length + '곳 · ' + wantBuy.n + '번') + ') · 누르면 「왜 사?」 · 48 넘게', JSON.stringify({got: gb.slice(0, 3), want: wb.slice(0, 3), n: a.p1.n, co: a.p1.co, all: a.p1.all, day: a.p1.day, kn: a.p1.kn, tt5: a.p1.tt5, w: a.p1.w, diff: gb.findIndex((x, i) => x !== wb[i])}).slice(0, 700));
+    if (width === 390) check(S51 ? !!led5 && led5.bad.length === 0 && led5.rule === JSON.stringify({from: FROM51, need: NEED51, on: 'noon', next: NEXT51}) : /받지 못했어요/.test(a.p2.w), W + '바) 장부 — 11월 30일 종가부터 꾀 산 셈은 모두 그날 오후 1시 꾀에서 그날 법(11월 30일 다섯 · 12월 1일부터 셋) 이상이 고른 회사(꾀마다 10주 · 그날 종가 · 그 전 날은 그대로) · 정산 자료 buy5', JSON.stringify(led5 && {days: led5.days, noon: led5.noon, lots: led5.lots, bad: led5.bad.slice(0, 4), rule: led5.rule}));
     await p.click('#su main.sj-page[data-page="deal"] button#sj-dt2').catch(() => {});
     await p.waitForTimeout(300);
     const b = await look();

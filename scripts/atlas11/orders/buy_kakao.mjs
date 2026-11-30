@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {BUY5_FROM, BUY5_NEED, pick5, S36} from '../next/su21_settle.mjs';
+import {BUY5_FROM, BUY5_NEED, BUY3_FROM, needOf, pick5, S36} from '../next/su21_settle.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 export const MAX = 200, LINK = 'aaa7377.com/su/#/d';
@@ -61,7 +61,7 @@ export function pack(lines, max = MAX) {
 }
 
 /** 카톡 글 묶음 — {ok, day, hm, state, n, lots, kn, messages} */
-export function buildKakao({B, day, cal = null, ops = null, sample = false, final = false, need = BUY5_NEED, from = BUY5_FROM}) {
+export function buildKakao({B, day, cal = null, ops = null, sample = false, final = false, need = needOf(day), from = BUY5_FROM}) { // 꾀 수 = 그날 법(12월 1일부터 셋 · 주문 1130-1529)
   const nw = NUMW[need] ?? need, head = `📋 손자병법 오늘 살 회사${sample ? ' [보기]' : ''} · ${mdw(day)}`, tail = ['가짜 돈 장부예요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.', '자세히 · ' + LINK];
   if (isSession(day, {cal, ops}) === false) return {ok: true, day, hm: null, state: 'holiday', n: 0, lots: 0, kn: 0, messages: []};
   const r = B?.noon?.[day], L = buyList(B, r, need);
@@ -71,6 +71,7 @@ export function buildKakao({B, day, cal = null, ops = null, sample = false, fina
   }
   const lines = [head];
   if (day < from) lines.push(`${mdw(from).split(' ')[0]}부터 이렇게 사요.`);
+  if (day === BUY3_FROM && need === needOf(day)) lines.push(`오늘부터 꾀 ${nw} 이상이면 사요. 전에는 꾀 다섯 이상이었어요.`); // 바뀐 첫날 한 줄(주문 1130-1529)
   if (!L.rows.length) {
     lines.push(`${hmSay(r.hm)} 값으로 꾀 ${nw} 이상이 함께 고른 회사가 없어요. 그래서 오늘은 사지 않아요.`, `거래량을 보는 꾀 다섯은 빼고, 꾀 ${L.kn}가지가 골랐어요.`);
     return {ok: true, day, hm: r.hm, state: 'none', n: 0, lots: 0, kn: L.kn, messages: pack([...lines, '', ...tail])};

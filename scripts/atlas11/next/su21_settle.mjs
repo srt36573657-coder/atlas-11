@@ -47,6 +47,12 @@ export const KINDS = Object.freeze(['top3', 'hot', 'bloom', 'money', 'quiet', 'h
  *  파는 날(꾀마다 정한 날 · 산 다음 장날이 1일째)과 88원 규칙은 그대로(sell-v1) · 지난 기록과 들고 있는 것은 그대로(11월 27일 판까지는 지금껏처럼 그날 종가로 꾀가 고른 회사 모두)
  *  장부(s36)에는 지금처럼 꾀가 고른 회사를 모두 적음(값도 모두 적음) — 사는 셈(siteSettle)만 바꿈 · 다른 묶음(조용한 힘 · 겹친 곳 따위)은 그대로 */
 export const BUY5_FROM = '2026-11-30', BUY5_NEED = 5, BUY5_ON = 'noon', NOON_HM = /^13:[0-5]\d$/; // 첫 사는 날 · 꾀 수 · 오후 1시에 고른 회사를 그날 종가로 · 고르는 때(13:00 ~ 13:59)
+/** 꾀 셋 이상(주문 1130-1529 · 사장님 2026-11-30(서울) 15:29 「살 종목이 꾀가 겹치는 5가지가 겹쳐야 매수할 종목이잖라 / 꾀가 3가지 겹치는걸로 수정 해」
+ *  — docs/design/buy3-2026-11-30/order-1529.txt) — 12월 1일 오후 1시 고르기부터 그날 꾀 셋 이상이 함께 고른 회사를 삼(꾀마다 10주 · 그날 종가 · 파는 법 그대로)
+ *  11월 30일은 오후 2시 카톡으로 이미 알린 대로 꾀 다섯 이상 그대로(지난 기록은 고치지 않음) */
+export const BUY3_FROM = '2026-12-01', BUY3_NEED = 3;
+/** 그날 사는 데 필요한 꾀 수 — 12월 1일부터 셋 · 그 전(11월 30일)은 다섯 */
+export const needOf = d => (typeof d === 'string' && d >= BUY3_FROM ? BUY3_NEED : BUY5_NEED);
 /** 그날 꾀 다섯 이상이 고른 회사 — x = 그날 묶음 목록 {묶음: [번호…]} · 꾀마다 한 번만 셈 */
 export function pick5(x, need = BUY5_NEED) {
   const n = new Map();
@@ -191,7 +197,7 @@ export function siteSettle(B, L, asOf, days, start = START) {
   const noon = Object.fromEntries(Object.entries(B.noon ?? {}).filter(([d, r]) => DAY.test(d) && d >= start && d >= BUY5_FROM && r?.g).sort(([a], [b]) => (a < b ? -1 : 1)).map(([d, r]) => [d, {hm: r.hm, g: r.g}]));
   for (const [d, r] of Object.entries(noon)) {
     if (asOf && d > asOf) continue;
-    const ok5 = pick5(r.g);
+    const ok5 = pick5(r.g, needOf(d)); // 12월 1일부터 꾀 셋 이상(주문 1130-1529)
     for (const k of S36) { const i = KINDS.indexOf(k);
       for (const code of new Set(Array.isArray(r.g[k]) ? r.g[k] : [])) { if (!ok5.has(code)) continue; const v = B.px?.[code]?.[d]; if (!fin(v)) { miss[k]++; continue; } buys.push([d, i, code, v]); from[k] ??= d; } }
   }
@@ -202,7 +208,7 @@ export function siteSettle(B, L, asOf, days, start = START) {
   }
   const replay = Object.entries(days?.days ?? {}).filter(([d, x]) => x?.how === 'replay' && d >= start).map(([d]) => d).sort();
   return {schema: SCHEMA, qty: B.qty, asOf: asOf ?? null, start, kinds: [...KINDS], from, replayTo: replay[replay.length - 1] ?? null,
-    co: Object.fromEntries([...new Set([...buys.map(b => b[2]), ...Object.values(pk).flatMap(g => Object.values(g).flat()), ...Object.values(noon).flatMap(r => Object.values(r.g).flat())])].sort().map(c => [c, B.co[c] ?? [c, null]])), buys, buy5: {from: BUY5_FROM, need: BUY5_NEED, on: BUY5_ON}, pk, noon, now, miss, mk: mkLevels(B, asOf, start), hz: horizons(B, buys, asOf, start), sell: sellsOf(B, buys, asOf, start)}; // sell = 사고 팔기(주문 1125-0049)
+    co: Object.fromEntries([...new Set([...buys.map(b => b[2]), ...Object.values(pk).flatMap(g => Object.values(g).flat()), ...Object.values(noon).flatMap(r => Object.values(r.g).flat())])].sort().map(c => [c, B.co[c] ?? [c, null]])), buys, buy5: {from: BUY5_FROM, need: BUY5_NEED, on: BUY5_ON, next: {from: BUY3_FROM, need: BUY3_NEED}}, pk, noon, now, miss, mk: mkLevels(B, asOf, start), hz: horizons(B, buys, asOf, start), sell: sellsOf(B, buys, asOf, start)}; // sell = 사고 팔기(주문 1125-0049)
 }
 /** 사고 팔기(주문 1125-0049 · 사장님 2026-11-25(서울) 00:40 「이제는 매수 와 매도를 하자 · 매수는 지금처럼 하고 매도는 꾀에서 오르는 기준을 잡았잖아 그 기준 날짜로 팔고 … 매수 할때보다 12프로 하락이면 자동으로 팔게」
  *    · 00:45 「숫자로 이야기해봐」 · 00:49 「그래 이렇게 하고 … 모든 거래는 종가 기준으로 거래를 하는 것이다」 — docs/design/sell-2026-11-25/order-0049.txt)
