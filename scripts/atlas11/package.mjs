@@ -57,12 +57,16 @@ export async function buildDist() {
   //   셈이 멈추면 저장된 판(site/su/data/su21.json)이 그대로 실림 — 올리기는 멈추지 않음 · scripts/atlas11/next/su21.py
   // 주문 1113-2033 · 1113-2224(사장님 2026-11-13 22:24 「36가지 유형으로 … 손자병법을 적용해서 … 정산하고 연결」) — 서른여섯 꾀 가운데 거래량으로 재는 다섯(su21_s36.py)
   //   올리기 작업(site · daily · evening)만 우량주 365곳 네이버 일봉(거래량)을 받음(su21_vol.mjs) · 못 받으면 그 다섯은 빈 목록(올리기는 멈추지 않음) · 이 컴퓨터 · 미리 보기는 받지 않음
-  let volF = null;
+  let volF = null, volLong = null;
   if (/\/atlas11-(site|daily|evening)\.yml@/.test(process.env.GITHUB_WORKFLOW_REF ?? '')) {
     try {
       const f = path.join(os.tmpdir(), 'su21-vol-' + process.pid + '.json');
-      const {stdout} = await run('node', [path.join(root, 'scripts/atlas11/next/su21_vol.mjs'), '--board', path.join(root, 'public/data/atlas11/view/board.json'), '--out', f, '--count', '70', '--budget-s', '150'], {maxBuffer: 1e7, timeout: 240000});
-      volF = f; console.log('거래량 받기 — ' + String(stdout).trim().slice(0, 200));
+      const {stdout} = await run('node', [path.join(root, 'scripts/atlas11/next/su21_vol.mjs'), '--board', path.join(root, 'public/data/atlas11/view/board.json'), '--out', f, '--count', '720', '--budget-s', '150'], {maxBuffer: 1e7, timeout: 240000});
+      // 주문 1130-1128(사장님 2026-11-30(서울) 11:28 「이거 평균 일수 찾아내라」 — 오름 날수 「자료 없음」 거래량 꾀 다섯) — 720날을 받아 오름 날수(su21_fall.py)에 넘기고,
+      //   서른여섯 꾀 셈(su21.py)에는 옛날과 같은 마지막 70날만 넘김(그날 꾀 · 장부가 바뀌지 않게)
+      volLong = f; const V = JSON.parse(await fs.readFile(f, 'utf8')), f70 = f.replace(/\.json$/, '-70.json');
+      await fs.writeFile(f70, JSON.stringify({...V, count: 70, rows: Object.fromEntries(Object.entries(V.rows ?? {}).map(([c, r]) => [c, Array.isArray(r) ? r.slice(-70) : r]))}));
+      volF = f70; console.log('거래량 받기 — ' + String(stdout).trim().slice(0, 200));
     } catch (e) { console.warn('거래량 받기 못 함 — 서른여섯 꾀 가운데 거래량 다섯은 빈 목록: ' + String(e.stderr || e.stdout || e.message).slice(0, 200)); }
   }
   const nowF = path.join(root, 'reports/atlas11/su-now/latest.json'); // 지금 시장(su_now.mjs · .github/workflows/atlas11-su-now.yml) — 없으면 예전 그대로
@@ -77,7 +81,7 @@ export async function buildDist() {
   }
   catch (e) { console.warn('수르 21곳 다시 세기 못 함 — 저장된 판 그대로: ' + String(e.stderr || e.message).slice(0, 300)); }
   // 내리는 시장 오름 날수(주문 1124-0354 · 1124-0432 「장부 옆」) — 굴린 dist 자료로 다시 셈(1분 남짓) · 멈추면 저장된 판(site/su/data/su21-fall.json)이 그대로 실림 — 올리기는 멈추지 않음
-  try { const {stdout} = await run('python3', [path.join(root, 'scripts/atlas11/next/su21_fall.py'), '--live', dist, '--repo', root, '--out', path.join(dist, 'su/data/su21-fall.json')], {maxBuffer: 1e7, timeout: 300000}); console.log('오름 날수 — ' + String(stdout).trim().slice(0, 300)); }
+  try { const {stdout} = await run('python3', [path.join(root, 'scripts/atlas11/next/su21_fall.py'), '--live', dist, '--repo', root, '--out', path.join(dist, 'su/data/su21-fall.json'), ...(volLong ? ['--vol', volLong] : [])], {maxBuffer: 1e7, timeout: 300000}); console.log('오름 날수 — ' + String(stdout).trim().slice(0, 300)); }
   catch (e) { await fs.copyFile(path.join(root, 'site/su/data/su21-fall.json'), path.join(dist, 'su/data/su21-fall.json')).catch(() => null); console.warn('오름 날수 다시 세기 못 함 — 저장된 판 그대로: ' + String(e.stderr || e.message).slice(0, 300)); }
   // 수르 42칸 며칠째 · 첫 발견 · 포모지수(주문 0123 · 사장님 2026-11-09 01:44 「몇일째 그 항목에 있는지 … 첫 발견」 · 02:01 「포모지수값을 첫페이지 42곳에 모두」 · 02:02 「몬트리올(몬테카를로) 방식 … 소거법 … 이유 7가지」)
   //   ① 지난 판 기록(reports/atlas11/su21/days.json)에 비어 있는 날이 있으면 같은 규칙으로 다시 셈(su21_replay · 맞댐 둘이 맞을 때만 씀)

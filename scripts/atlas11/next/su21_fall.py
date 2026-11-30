@@ -103,6 +103,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--live', required=True); ap.add_argument('--repo', required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--sims', type=int, default=SIMS)
+    ap.add_argument('--vol', default=None)   # 주문 1130-1128 — 네이버 일봉 [날, 종가, 거래량](su21_vol.mjs · 올리기 작업만 · 720날) → 거래량 꾀 다섯도 셈 · 없으면 그 다섯은 「자료 없음」
     A = ap.parse_args()
     sys.path.insert(0, os.path.join(A.repo, 'scripts/atlas11/next'))
     import su21_s36 as S36, su21_sun as SUN
@@ -123,6 +124,14 @@ def main():
             t = i + k0
             if 0 <= t < len(DATES) and isinstance(x, (int, float)) and x > 0: PM[j, t] = x
     T = len(DATES) - 1; t0 = S36.NEED_T; rng = np.random.default_rng(SEED - 1)
+    VM, vinfo = None, None
+    if A.vol:   # 주문 1130-1128 — 거래량 행렬(회사 × 날 · 판 날 t 뒤는 lists36 이 잘라 씀 — 앞날 값을 쓰지 않음)
+        try:
+            VR = J(A.vol).get('rows') or {}
+            VM, _ = S36.vol_mats(CODES, VR, DATES, T)
+            has = np.isfinite(VM).any(axis=0); vinfo = {'n': int(np.isfinite(VM).any(axis=1).sum()), 'from': DATES[int(np.argmax(has))] if has.any() else None}
+        except Exception as e:
+            print('거래량 못 읽음 — 거래량 꾀 다섯은 「자료 없음」:', repr(e)[:160], file=sys.stderr); VM = None
     fall, pool = [], {}
     runs = {k: [] for k in S36.KINDS}; rundays = {k: [] for k in S36.KINDS}; picked = {k: 0 for k in S36.KINDS}
     idx = {c: j for j, c in enumerate(CODES)}
@@ -131,7 +140,7 @@ def main():
         d = DATES[t]; fall.append(d)
         with np.errstate(invalid='ignore', divide='ignore'):
             F = PM[:, t + 1:t + HMAX + 1] / PM[:, t:t + 1] - 1
-        R = S36.lists36(CODES, IXc, PM, t, capv, dates=DATES)
+        R = S36.lists36(CODES, IXc, PM, t, capv, dates=DATES, vmat=VM)
         for k, Lk in R['lists'].items():
             if not Lk: continue
             picked[k] += 1
@@ -153,11 +162,13 @@ def main():
     out = summarize(S36.KINDS, DATES, fall, runs, rundays, pool, picked, A.sims)
     out['asOf'] = DATES[T]; out['from'] = DATES[t0] if t0 < len(DATES) else None
     out['took'] = round(time.time() - st, 1)
+    out['vol'] = vinfo   # {n 거래량이 있는 회사 수, from 거래량이 있는 첫날} 또는 None(거래량 없이 셈)
     os.makedirs(os.path.dirname(os.path.abspath(A.out)), exist_ok=True)
     json.dump(out, open(A.out, 'w', encoding='utf-8'), ensure_ascii=False, allow_nan=False, separators=(',', ':'))
     s = out['steps']
     print('내리는 시장 %d날(%s ~ %s) · 꾀 %d → 자료 없음 %d → 적음 %d → 견줌 %d(길다 %d · 비슷 %d · 짧다 %d) · 뚜렷 길다 %d · 짧다 %d · %.1f초'
-          % (out['fallDays'], out['fallFrom'], out['fallTo'], s['kinds'], s['none'], s['few'], s['counted'], s['long'], s['like'], s['short'], s['sureLong'], s['sureShort'], out['took']))
+          % (out['fallDays'], out['fallFrom'], out['fallTo'], s['kinds'], s['none'], s['few'], s['counted'], s['long'], s['like'], s['short'], s['sureLong'], s['sureShort'], out['took'])
+          + ' · 보통 날 ' + ' '.join('%s=%s/%s' % (r['k'], ('%g' % r['median']) if r['median'] is not None else '-', r['cls']) for r in out['rows'] if r['k'] in ('g08', 'g13', 'g19', 'g29', 'g32') or r['cls'] == 'few'))   # 주문 1130-1128 — 거래량 꾀 다섯 · 적은 꾀의 보통 날을 올리기 기록에
 
 
 if __name__ == '__main__':

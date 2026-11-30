@@ -1595,7 +1595,7 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
   const GV = {long: '아무렇게나 고른 것보다 뚜렷하게 오래 버텼어요.', like: '아무렇게나 고른 것과 뚜렷한 차이가 없었어요.', short: '아무렇게나 고른 것보다 뚜렷하게 빨리 끝났어요.'}, GH = {long: '더 오래 버틴 꾀', like: '차이가 없던 꾀', short: '빨리 끝난 꾀', few: '아직 가를 수 없는 꾀', none: '셀 수 없는 꾀'};
   const DAYW = ['이틀째', '닷새째', '열흘째', '스무 날째'], daysW = sv => DAYW.map((w, i) => [w + ', 열 번에 몇 번이 산 값 위?', sv[i], 10, sv[i] + '번', rsvW[i], rsvW[i] + '번']);
   const grpW = CO.filter(c => rows.some(r => dcW(r) === c)).map(c => { const rr = rows.filter(r => dcW(r) === c).sort((a, b) => kN(a.k) - kN(b.k));
-    return [c, rr.length, GH[c] + ' ' + rr.length + '가지', rr.map(r => [r.k, GO.includes(c), GO.includes(c) ? '보통 ' + d1(r.median) + '일' : c === 'few' ? '오른 날 ' + r.rose + '번' : '자료 없음'])]; });
+    return [c, rr.length, GH[c] + ' ' + rr.length + '가지', rr.map(r => [r.k, GO.includes(c), GO.includes(c) || (c === 'few' && r.median != null) ? '보통 ' + d1(r.median) + '일' : c === 'few' ? '오른 날 ' + r.rose + '번' : '자료 없음'])]; }); // 적은 꾀도 날수(주문 1130-1128)
   await open(p, '#/l');
   const tbL = await p.evaluate(() => { const a = [...document.querySelectorAll('#su .sj-tabs a.sj-tab')], b = a.find(x => x.textContent.trim() === '기록'), r = b?.getBoundingClientRect();
     return {n: a.length, cur: a.find(x => x.getAttribute('aria-current') === 'page')?.textContent.trim() ?? '', href: b?.getAttribute('href') ?? '', last: a.at(-1) === b, w: r ? Math.round(r.width) : 0, h: r ? Math.round(r.height) : 0, sw: document.querySelectorAll('#su nav.sj-ldsw').length}; });

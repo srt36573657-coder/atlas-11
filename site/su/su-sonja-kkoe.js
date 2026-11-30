@@ -1216,7 +1216,7 @@ export async function vFall(X) {
     sel, box, endSeal('날'));
   // 꾀 목록 — 무리별 · 제○계 차례 · 누르면 위 그림이 그 꾀로
   const row = r => { const c = dcOf(r), go = ['long', 'like', 'short'].includes(c);
-    const kids = [h('span', {class: 'sj-kno', text: kNo(r.k) + '번째'}), h('b', {text: nameOf(r.k)}), h('span', {class: 'sj-fw', text: go ? '보통 ' + dn1(r.median) + '일' : c === 'few' ? '오른 날 ' + r.rose + '번' : '자료 없음'})];
+    const kids = [h('span', {class: 'sj-kno', text: kNo(r.k) + '번째'}), h('b', {text: nameOf(r.k)}), h('span', {class: 'sj-fw', text: go || (c === 'few' && r.median != null) ? '보통 ' + dn1(r.median) + '일' : c === 'few' ? '오른 날 ' + r.rose + '번' : '자료 없음'})]; // 적은 꾀도 날수(주문 1130-1128 · 사장님 2026-11-30(서울) 11:28 「이거 평균 일수 찾아내라」)
     if (!go) return h('div', {class: 'sj-frow sj-frow0', 'data-k': r.k, 'data-cls': c}, ...kids);
     const b = h('button', {type: 'button', class: 'sj-frow', 'data-k': r.k, 'data-cls': c}, ...kids);
     b.addEventListener('click', () => { sel.value = r.k; draw(r.k); picSec.scrollIntoView({behavior: 'smooth', block: 'start'}); });
@@ -1234,7 +1234,8 @@ export async function vFall(X) {
       h('p', {class: 'sj-rule', text: '같은 날 아무렇게나 고른 일곱 회사도 똑같이 셌어요. 이것이 견줄 잣대예요.'}),
       h('p', {class: 'sj-rule', text: '아무렇게나 고르기를 ' + NF.format(F.sims) + '번 해서 견줬어요. 붙어 있는 날을 빼고 한 번 더 견줬어요. 두 번 다 같은 쪽일 때만 뚜렷하다고 적었어요.'}),
       h('p', {class: 'sj-rule', text: '꾀 ' + st.counted + '가지를 한꺼번에 견줬어요. 그러면 우연으로도 ' + dn1(st.chance) + '가지쯤은 한쪽으로 나와요.'}),
-      h('p', {class: 'sj-rule', text: '오른 날이 ' + F.minRose + '번이 안 되는 꾀가 ' + st.few + '가지예요. 이 꾀는 아직 가르지 않았어요. 사고판 주식 수 기록이 없는 꾀가 ' + st.none + '가지예요. 이 꾀는 셀 수 없었어요.'})));
+      h('p', {class: 'sj-rule', text: '오른 날이 ' + F.minRose + '번이 안 되는 꾀가 ' + st.few + '가지예요. 이 꾀는 아직 가르지 않았어요.' + (st.none ? ' 사고판 주식 수 기록이 없는 꾀가 ' + st.none + '가지예요. 이 꾀는 셀 수 없었어요.' : '')}),
+      F.vol?.from ? h('p', {class: 'sj-rule', text: '사고판 주식 수는 ' + day(F.vol.from) + '부터 받은 기록으로 셌어요.'}) : null));
   const kids = [
     pageHead({kick: '따져 보기 · 지난 기록', h1: '오른 꾀, 며칠 버틸까', seal: '날',
       say: '시장이 내리던 날들을 봤어요. 다음 날 오른 회사만 봤어요. 산 값보다 높게 며칠 갔는지 셌어요.', more: [ans]}),

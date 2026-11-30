@@ -12,7 +12,8 @@ import {fetchWithRetry, parseFchartXml, fixtureFetch, fchartUrl} from '../collec
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i < 0 ? d : process.argv[i + 1]; };
 const boardF = arg('--board', 'public/data/atlas11/view/board.json'), out = arg('--out', null);
 if (!out) { console.error('--out 이 필요해요'); process.exit(2); }
-const count = Math.max(30, Math.min(200, +arg('--count', 70) || 70)), budget = Math.max(20, +arg('--budget-s', 120) || 120) * 1000;
+const count = Math.max(30, Math.min(800, +arg('--count', 70) || 70)), // 한도 800(주문 1130-1128 — 오름 날수 거래량 다섯은 2024년 봄부터 필요 · 옛 한도 200)
+      budget = Math.max(20, +arg('--budget-s', 120) || 120) * 1000;
 const fixture = arg('--fixture', null), doFetch = fixture ? fixtureFetch(fixture) : globalThis.fetch;
 const board = JSON.parse(await fs.readFile(boardF, 'utf8'));
 const codes = [...new Set((board.companies ?? []).map(c => c?.code).filter(c => /^[0-9A-Z]{6}$/.test(c ?? '')))];
