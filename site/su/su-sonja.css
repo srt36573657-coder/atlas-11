@@ -2646,3 +2646,94 @@ html.su-lg #su .sj-cowr .sj-cwdb > li { grid-template-columns: auto auto; justif
 #su .sj-copa .sj-cpend { display: grid; gap: 2px; margin-top: 16px; padding-top: 12px; border-top: 1.5px dashed #9DB5B8; }
 #su .sj-copa .sj-cpend > b { font-size: var(--j4-body); font-weight: 900; color: var(--j4-ink); }
 #su .sj-copa .sj-cpend > span { font-size: var(--j4-small); font-weight: 600; color: var(--j4-grey); }
+/* ── 주문 1130-1243 내 공책 · 그때와 지금 ── */
+/* 「왜 사?」 결과 쪽 접힌 칸 「내 공책 한 장」(su-why.js noteBox · 「먼저, 잃을 수 있는 돈」 바로 밑) — 이름 19 굵게 · 넣는 칸 높이 56 · 글 19 · 단추 56 · 모든 글 17 넘게 · 밑 칸과 띄움 */
+#su .sj-page details.su-note1 { margin: 14px 0 22px; border-radius: 18px; background: #FFFFFF; box-shadow: inset 0 0 0 1.5px #A6D0CD; }
+#su .sj-page details.su-note1 > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; padding: 10px 16px; font-size: 1.1875rem; font-weight: 800; line-height: 1.4; color: #20323A; word-break: keep-all; cursor: pointer; }
+#su .sj-page details.su-note1 > summary > .sj-chev { flex: none; width: 24px; height: 24px; }
+#su .sj-page details.su-note1[open] > summary > .sj-chev { transform: rotate(180deg); }
+#su .sj-page details.su-note1 > :not(summary) { margin-left: 16px; margin-right: 16px; }
+#su .sj-page details.su-note1 > summary + .su-note { margin-top: 2px; }
+#su .sj-page details.su-note1 > :last-child { padding-bottom: 16px; }
+#su .sj-page .su-nbf { display: grid; gap: 14px; margin-top: 12px; }
+#su .sj-page .su-nbc { display: grid; gap: 4px; min-width: 0; }
+#su .sj-page .su-nbl { display: grid; gap: 6px; min-width: 0; }
+#su .sj-page .su-nbt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-size: 1.0625rem; font-weight: 800; line-height: 1.4; color: #20323A; }
+#su .sj-page .su-nbk { font-weight: 600; color: #56717E; }
+#su .sj-page .su-nbi { width: 100%; min-width: 0; min-height: 56px; box-sizing: border-box; padding: 10px 14px; border: 1.5px solid #7D969B; border-radius: 10px; background: #FFFFFF; color: #1D1D1F; font: inherit; font-size: 1.1875rem; font-weight: 600; }
+#su .sj-page .su-nbi:focus-visible { outline: 3px solid #2F7F86; outline-offset: 1px; }
+#su .sj-page .su-nbh { min-height: 1.4em; font-size: 1.0625rem; font-weight: 700; line-height: 1.4; color: #2F7F86; }
+#su .sj-page .su-nbh:empty { min-height: 0; }
+#su .sj-page .su-nbgo { min-height: 56px; padding: 10px 16px; border: 0; border-radius: 10px; background: #20323A; color: #F3F8F6; font: inherit; font-size: 1.1875rem; font-weight: 800; cursor: pointer; }
+#su .sj-page .su-nbgo:focus-visible { outline: 3px solid #2F7F86; outline-offset: 2px; }
+#su .sj-page .su-nbm { margin: 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.5; color: #20323A; }
+#su .sj-page .su-nbm:empty { display: none; }
+/* 매매일지 줄 안 내 공책(su-why.js noteArea) — 내 까닭 · 팔 곳 · 「샀어요 / 안 샀어요」(48 넘게 · 눌린 쪽 표시) · 산 값 적기 */
+#su .sj-page .su-jn { display: grid; gap: 8px; margin-top: 10px; }
+#su .sj-page .su-jnr, #su .sj-page .su-jnn, #su .sj-page .su-jnx { margin: 0; font-size: 1.125rem; line-height: 1.5; color: #20323A; word-break: keep-all; }
+#su .sj-page .su-jnk, #su .sj-page .su-jnn b { font-weight: 800; }
+#su .sj-page .su-jnr q { font-weight: 700; }
+#su .sj-page .su-jnbs { display: flex; gap: 10px; }
+#su .sj-page .su-jnb { flex: 1; min-width: 48px; min-height: 48px; padding: 6px 12px; border: 1.5px solid #7D969B; border-radius: 10px; background: #FFFFFF; color: #20323A; font: inherit; font-size: 1.125rem; font-weight: 800; cursor: pointer; }
+#su .sj-page .su-jnb[aria-pressed="true"] { border-color: #20323A; background: #DCEBE7; box-shadow: inset 0 0 0 1.5px #20323A; }
+#su .sj-page .su-jnb:focus-visible { outline: 3px solid #2F7F86; outline-offset: 2px; }
+#su .sj-page .su-jnf { margin-top: 0; padding: 12px; border-radius: 12px; background: #F4F8F7; }
+/* 지금 얼마? — 산 뒤 가장 낮을 때 먼저 · 그다음 지금 · 내린 값만 파랑 · 오른 값은 검정(수익 자랑 0) · 두 줄 같은 크기 */
+#su .sj-page .su-jw { display: grid; gap: 6px; padding: 12px 14px; border-radius: 12px; background: #F4F8F7; }
+#su .sj-page .su-jwh { margin: 0; font-size: 1.1875rem; font-weight: 800; color: #20323A; }
+#su .sj-page .su-jwb { margin: 0; font-size: 1.0625rem; line-height: 1.5; color: #2F4A55; }
+#su .sj-page .su-jwb b { font-weight: 800; color: #20323A; }
+#su .sj-page .su-jwbd { white-space: nowrap; }
+#su .sj-page .su-jrh > b { flex: none; white-space: nowrap; } /* 매매일지 줄 머리 날짜(「11월 30일」)는 한 줄 — 좁은 휴대폰 큰 글씨 */
+#su .sj-page .su-jw > .su-note { margin-top: 0; font-size: 1.0625rem; }
+#su .sj-page .su-jwl { margin: 0; display: grid; gap: 8px; }
+#su .sj-page .su-jwr { display: grid; gap: 2px; }
+#su .sj-page .su-jwr > dt { font-size: 1.0625rem; font-weight: 700; color: #2F4A55; }
+#su .sj-page .su-jwr > dd { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: 1.0625rem; line-height: 1.5; color: #2F4A55; }
+#su .sj-page .su-jwv { font-size: 1.1875rem; font-weight: 800; color: #20323A; }
+#su .sj-page .su-jwr[data-st="dn"] .su-jwv { color: #1565C0; }
+#su .sj-page .su-jwa { flex-basis: 100%; }
+#su .sj-page .su-jwa b { font-weight: 800; color: #20323A; }
+/* 한 달 전 약속 — 그날 내가 쓴 글(「그날 정한 대로 했어?」보다 먼저) */
+#su .sj-page .su-dmine { margin-top: 10px; padding: 10px 12px; border-left: 4px solid #2F7F86; background: #EEF6F4; }
+#su .sj-page .su-dmk { margin: 0; font-size: 1.0625rem; font-weight: 700; color: #2F4A55; }
+#su .sj-page .su-dmr { margin: 4px 0 0; font-size: 1.25rem; font-weight: 800; line-height: 1.45; color: #20323A; word-break: keep-all; }
+#su .sj-page .su-dmn { margin: 4px 0 0; font-size: 1.125rem; line-height: 1.5; color: #20323A; }
+#su .sj-page .su-dmn b { font-weight: 800; }
+/* 그때와 지금(su-sonja-kkoe.js thenNowSec · 한눈에 7단 길 바로 아래) — 날 고르기(지난 · 다음 기록 48 넘게) · 셈 셋(내린 곳 먼저) · 줄(회사 / 날 · 꾀 / 그날 → 지금 · 오르내림) · 모든 회사와 비교 · 글 17 넘게 */
+#su .sj-tn { display: grid; gap: 10px; }
+#su .sj-tn > .sj-gllead { margin: 0; }
+#su .sj-tnn { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+#su .sj-tnn > .sj-tnd:only-child { grid-column: 1 / -1; text-align: left; }
+#su .sj-tnp { min-width: 48px; min-height: 48px; padding: 0 14px; border: 1.5px solid #9DB5B8; border-radius: 24px; background: #FFFFFF; color: #20323A; font: inherit; font-size: 1.0625rem; font-weight: 700; white-space: nowrap; cursor: pointer; }
+#su .sj-tnp[disabled] { border-color: #D9E3E4; background: #F4F8F7; color: #5F737A; cursor: default; }
+#su .sj-tnp:focus-visible { outline: 3px solid #2F7F86; outline-offset: 2px; }
+#su .sj-tnd { text-align: center; font-size: 1.1875rem; font-weight: 800; color: #20323A; word-break: keep-all; }
+#su .sj-tnb { display: grid; gap: 10px; }
+#su .sj-tnb > .sj-gllead { margin: 0; }
+#su .sj-tnc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+#su .sj-tnc > li { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 6px 4px; border-radius: 10px; background: #F4F8F7; font-size: 1.0625rem; line-height: 1.35; color: #3E5560; text-align: center; word-break: keep-all; } /* 이름 위 · 수 아래(좁은 휴대폰 · 큰 글씨에서도 같은 꼴) */
+#su .sj-tnc > li > b { font-size: 1.1875rem; font-weight: 800; color: #20323A; }
+#su .sj-tnnow { margin: 0; font-size: 1.0625rem; line-height: 1.45; color: #3E5560; }
+#su .sj-tnl { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+#su .sj-tnr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; row-gap: 4px; align-items: start; padding: 10px 12px; border: 1px solid #D9E3E4; border-radius: 10px; background: #FFFFFF; color: #20323A; }
+#su .sj-tnr > .sj-tnh { grid-column: 1; grid-row: 1; }
+#su .sj-tnr > .sj-tng { grid-column: 2; grid-row: 1; justify-self: end; white-space: nowrap; }
+#su .sj-tnr > .sj-tnk { grid-column: 1 / -1; grid-row: 2; }
+#su .sj-tnr > .sj-tnv { grid-column: 1 / -1; grid-row: 3; }
+#su .sj-tnr[hidden] { display: none; }
+#su .sj-tnh { margin: 0; font-size: 1.125rem; line-height: 1.45; color: #20323A; word-break: keep-all; }
+#su .sj-tnh > b { font-weight: 800; }
+#su .sj-tnk { margin: 0; font-size: 1.0625rem; line-height: 1.45; color: #3E5560; word-break: keep-all; }
+#su .sj-tnv { margin: 0; font-size: 1.0625rem; line-height: 1.45; color: #3E5560; word-break: keep-all; }
+#su .sj-tnv b { font-weight: 800; color: #20323A; }
+#su .sj-tnto { white-space: nowrap; }
+#su .sj-tneq { font-weight: 700; color: #56717E; }
+#su .sj-tnx { color: #56717E; }
+#su .sj-tn dl.sj-tnm { margin: 0; display: grid; gap: 8px; padding: 10px 12px; border-radius: 10px; background: #F4F8F7; } /* 판 맨 앞 #su .sj-page dl 비움보다 세게 */
+#su .sj-tnm > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 10px; }
+#su .sj-tnm dt { font-size: 1.0625rem; font-weight: 700; color: #3E5560; word-break: keep-all; }
+#su .sj-tnm dd { margin: 0 0 0 auto; font-size: 1.1875rem; font-weight: 800; color: #20323A; white-space: nowrap; }
+#su .sj-tnm > div[data-st="dn"] dd { color: #1565C0; }
+#su .sj-tn .sj-tnf { margin: 0; }
+@media (max-width: 359px) { #su .sj-tnn { grid-template-columns: repeat(2, minmax(0, 1fr)); } #su .sj-tnn > .sj-tnd { grid-column: 1 / -1; grid-row: 1; } #su .sj-tnn > .sj-tnp { grid-row: 2; } }

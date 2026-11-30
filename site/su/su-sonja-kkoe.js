@@ -23,6 +23,7 @@ import {picksOf, monthLow, dayCounts} from '/su/su-picks.js';
 import {findBox} from '/su/su-find.js'; // 회사 찾기(주문 1120-1447 — 회사 탭 맨 위)
 import {coSix, coGlance, coWork, coMoney, coWatch, coPast, coLinkSec} from '/su/su-coval.js'; // 회사 쪽 여섯 칸(주문 1130-1243 · C05)
 import {seriesOf, sectorText} from '/su/su-coval-core.js';
+import {thenNowOf, w100Text} from '/su/su-note-core.js'; // 그때와 지금(주문 1130-1243 · 한눈에 7단 길 바로 아래)
 import {ledgerOf, ledFind, tradesOf, ledgerView, LEDGER_VIEWS, LEDGER_SPANS, LEDGER_RES, LEDGER_SORTS, LEDGER_PICK0, judgeOf, judgeLines, judgeTail, JUDGE_DAYS, sameAgeOf, sameText} from '/su/su-ledger-core.js'; // 장부(주문 1120-1705) · 장부에서 회사 찾기(주문 1120-1804) // 회사 쪽 값과 실적 · 더 알아보기(주문 1120-1447) // 여러 꾀가 고른 회사(주문 1120-0950) · 회사 쪽 날마다 고른 꾀 수(주문 1120-1040)
 /** 그림 속 이야기 네 막(주문 1117-0102) — 큰 그림 바로 아래 · 그림이 그 막에 오면 그 줄이 밝아짐(꾸밈 sj-story) */
 const storyOl = k => STORY36[k] ? h('ol', {class: 'sj-story', 'aria-label': STORY_TAG}, ...STORY36[k].map((t, i) => h('li', {'data-act': String(i + 1)}, h('b', {class: 'sj-actt', text: ACTS[i]}), h('span', {class: 'sj-actb', text: t})))) : null;
@@ -913,6 +914,56 @@ function glKRow(x, tot) {
     h('p', {class: 'sj-glkm'}, h('span', {class: 'sj-pfam', text: '산 돈 ' + glWonS(x.v) + '원'}),
       r == null ? h('span', {class: 'sj-glkr', text: '산 적 없음'}) : h('span', {class: 'sj-glkr sj-res', 'data-st': st}, h('span', {class: 'sj-glkrl', text: '100원이'}), shapeI(st), h('b', {text: glW100(r)}))));
 }
+/* ── 그때와 지금(주문 1130-1243 · 사장님 2026-11-30(서울) 12:43 · 13:23 「어 맞아」 — 박승혁 님 「과거 기록(지난 주가와 판단을 지금과 견줌)」 · prep36 C08)
+   자리 = 한눈에 7단 길 바로 아래(맨 위는 주문 1127-1457 「기록을 누르면 바로 7단 길」) · 가짜 돈 주머니 위
+   그날 오늘의 꾀(su21.json sunLog — 첫 쪽에 적힌 그대로) × 그 꾀가 그날 고른 회사(정산 장부 산 셈 · settleRows) — 셈은 su-note-core.js thenNowOf
+   그 뒤 값이 있는 날만 · 기록 없는 날은 채우지 않음 · 처음 = 가장 옛 기록(결과를 보고 고르지 않음) · 「‹ 지난 기록」 「다음 기록 ›」
+   줄 = 회사 / 「○월 ○일 · ○번째 꾀가 고름」 / 「그날 ○원 → 지금 ○원」 · 많이 내린 것부터 · 내린 줄은 모두 보임(나머지는 「더 보기」)
+   모든 회사와 비교 — 같은 날 같은 돈을 모든 회사에 나눠 넣었으면(장부 길 mk · 장부 맨 위 「모든 회사에 나눠 넣었으면」과 같은 말) · 오름 ▲ 빨강 · 내림 ▼ 파랑(7단 길과 같은 꼴 sj-wkg)
+   회사 이름은 남의 이름(data-proper) · 「%」 0 · 영어판: 글 조각마다 짝(su-en-dict.js — 날 · 원은 su-en.js 가 바꿈) ── */
+const TN_OPEN = 3; // 처음 보이는 줄 수(내린 줄이 더 많으면 내린 줄은 모두)
+const tnSt = v => (v < 100 ? 'dn' : v > 100 ? 'up' : 'eq');
+function thenNowSec(D, T) {
+  const G = thenNowOf(Array.isArray(T?.sunLog?.rows) ? T.sunLog.rows : [], settleRows(D));
+  const sec = h('section', {class: 'sj-sec sj-tn', 'aria-label': '그때와 지금', 'data-n': String(G.length)},
+    h('h2', {class: 'sj-pfh2', text: '그때와 지금'}), h('p', {class: 'sj-gllead', text: '그날 「오늘의 꾀」가 고른 회사를 지금 값과 비교해요. 기록한 날만 보여 줘요.'}));
+  if (!G.length) { sec.append(h('p', {class: 'sj-gllead sj-tnnone', text: '아직 비교할 기록이 없어요. 억지로 채우지 않았어요.'})); return sec; }
+  const dayB = h('b', {class: 'sj-tnd'}), body = h('div', {class: 'sj-tnb', 'aria-live': 'polite'});
+  const prev = h('button', {class: 'sj-tnp', type: 'button', 'data-go': '-1', text: '‹ 지난 기록'}), next = h('button', {class: 'sj-tnp', type: 'button', 'data-go': '1', text: '다음 기록 ›'});
+  const won0 = v => NF.format(Math.round(v)) + '원';
+  const row = (r, nowDay) => h('li', {class: 'sj-tnr', 'data-st': r.st, 'data-code': r.code, 'data-day': r.day, 'data-k': r.k, 'data-buy': String(r.buy), 'data-now': String(r.now)},
+    h('p', {class: 'sj-tnh'}, h('b', {'data-proper': '', text: r.name})), // 회사 → 그날 · 꾀 → 값(휴대폰 한 줄에 다 안 들어가 세 줄 · 오르내림은 회사 줄 오른쪽)
+    h('p', {class: 'sj-tnk'}, h('span', {text: mday(r.day)}), h('span', {text: ' · '}), h('span', {text: kNo(r.k) + '번째 꾀'}), h('span', {text: '가 고름'})), // 조각마다 영어 짝(「Nov 20 · Ploy No. 14’s pick」)
+    h('p', {class: 'sj-tnv'}, h('span', {text: '그날 '}), h('b', {text: won0(r.buy)}), h('span', {text: ' '}), h('span', {class: 'sj-tnto'}, h('span', {text: '→ 지금 '}), h('b', {text: won0(r.now)})), // 「→ 지금 ○원」은 한 덩이(좁은 휴대폰에서 값과 떨어지지 않게 · 앞 빈칸은 덩이 밖 — 그 자리에서 줄을 바꿈)
+      r.nowDay !== nowDay ? h('span', {class: 'sj-tnx', text: ' · ' + mday(r.nowDay) + ' 마지막 값'}) : null),
+    r.st === 'eq' ? h('span', {class: 'sj-tng sj-tneq', text: '그대로'}) : h('span', {class: 'sj-wkg sj-tng', 'data-st': r.st}, shapeI(r.st), h('b', {text: won0(Math.abs(r.diff))}))); // 오르내림은 줄 오른쪽 위(글 차례는 회사 → 값 → 오르내림)
+  let at = 0;
+  const show = i => {
+    at = Math.max(0, Math.min(G.length - 1, i)); const g = G[at], open = Math.max(TN_OPEN, g.dn), ol = h('ol', {class: 'sj-tnl', 'aria-label': '그날 고른 회사'}, ...g.rows.map(r => row(r, g.nowDay)));
+    let fold = null;
+    if (g.rows.length > open + 1) { // 한 줄만 남으면 접지 않음
+      const L = [...ol.children].slice(open), say = () => '나머지 ' + L.length + '곳 더 보기';
+      L.forEach(li => { li.hidden = true; });
+      fold = h('button', {class: 'sj-f7b sj-tnf', type: 'button', 'aria-expanded': 'false', text: say()});
+      fold.addEventListener('click', () => { const on = fold.getAttribute('aria-expanded') !== 'true'; L.forEach(li => { li.hidden = !on; }); fold.setAttribute('aria-expanded', String(on)); fold.textContent = on ? '다시 접기' : say(); });
+    }
+    dayB.textContent = mday(g.day);
+    sec.dataset.day = g.day; sec.dataset.k = g.k;
+    body.replaceChildren(...[
+      h('ul', {class: 'sj-tnc', 'aria-label': '내린 곳 · 오른 곳 · 그대로'}, ...[['dn', '내린 곳', g.dn], ['up', '오른 곳', g.up], ['eq', '그대로', g.eq]].map(([f, t, n]) => h('li', {'data-f': f}, h('span', {text: t}), h('b', {text: String(n)})))),
+      h('p', {class: 'sj-tnnow'}, h('span', {text: '지금은 '}), h('span', {text: mday(g.nowDay) + ' 마지막 값이에요.'})),
+      ol, fold,
+      g.n ? h('dl', {class: 'sj-tnm', 'data-n': String(g.n)},
+        h('div', {'data-f': 'pick', 'data-st': tnSt(g.pick100), 'data-v': String(g.pick100)}, h('dt', {text: '이 꾀가 고른 곳에 넣었으면'}), h('dd', {text: w100Text(g.pick100)})),
+        h('div', {'data-f': 'mkt', 'data-st': tnSt(g.mkt100), 'data-v': String(g.mkt100)}, h('dt', {text: '모든 회사에 나눠 넣었으면'}), h('dd', {text: w100Text(g.mkt100)}))) : null,
+      h('p', {class: 'sj-gllead sj-tnmk', text: g.n ? (g.n < g.rows.length ? '같은 날 같은 돈으로 쳤어요. 모든 회사 값이 있는 곳만 비교했어요.' : '같은 날 같은 돈으로 쳤어요.') : '모든 회사 값은 아직 없어요.'})].filter(Boolean)); // replaceChildren 은 null 을 글로 씀 — 빈 칸은 빼고
+    prev.disabled = at <= 0; next.disabled = at >= G.length - 1;
+  };
+  prev.addEventListener('click', () => show(at - 1)); next.addEventListener('click', () => show(at + 1));
+  sec.append(h('div', {class: 'sj-tnn', role: 'group', 'aria-label': '기록한 날 고르기', 'data-days': G.map(g => g.day).join(' ')}, ...(G.length > 1 ? [prev, dayB, next] : [dayB])), body);
+  show(0);
+  return sec;
+}
 export async function vGlance(X) {
   const [D, T, {S}] = await Promise.all([X.get(DST), load21(X.get), X.base()]), G = await g36Of(X, T), nameOf = k => G.name[k] ?? kNo(k) + '번째 꾀';
   const A = D ? glanceOf(D) : null;
@@ -969,7 +1020,7 @@ export async function vGlance(X) {
     h('h2', {class: 'sj-pfh2', text: '7단 사고판 기록'}),
     h('p', {class: 'sj-gllead', text: '어떤 회사를 얼마에 사서 얼마에 팔았는지 봐요. 누를 때마다 한 단씩 들어가요. 판 것, 꾀, 분야, 회사, 사고판 것, 한 번 차례예요.'}),
     h('ol', {class: 'sj-wkl'}, wkRow('#/l/t/s', '판 것', '정한 날이나 88원 줄 밑에서 판 것', wkSum(TR.sold, TR.q), false), wkRow('#/l/t/h', '들고 있는 것', '아직 들고 있는 것(그날 마지막 값으로 셈)', wkSum(TR.hold, TR.q), true)));
-  const kids = [walk, seg, sec, glTrend(D), glKTrends(D, kParts), glDaySec(DY), // 꾀마다 수익률 추이(주문 1127-1412) · 날마다 보기(주문 1126-2137)
+  const kids = [walk, thenNowSec(D, T), seg, sec, glTrend(D), glKTrends(D, kParts), glDaySec(DY), // 그때와 지금 = 7단 길 바로 아래(주문 1130-1243) // 꾀마다 수익률 추이(주문 1127-1412) · 날마다 보기(주문 1126-2137)
     h('section', {class: 'sj-sec sj-glkk', 'data-n': String(A.kk.length), 'aria-label': '꾀마다 많이 고른 분야'},
       h('h2', {class: 'sj-pfh2', text: '꾀마다 많이 고른 분야'}),
       h('p', {class: 'sj-gllead', text: '막대 하나가 꾀 하나예요. 진한 칸이 길면, 그 꾀가 한 분야를 많이 고른 거예요.'}),
