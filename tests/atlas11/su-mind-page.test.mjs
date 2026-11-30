@@ -162,8 +162,9 @@ test('길 잇기 — #/m 새 쪽 · 켜진 탭 「멈춤」 · 갈래 줄 「왜
 test('보안 규칙 · 꾸밈 한 덩이 · 검사 56', () => {
   for (const f of ['site/su/su-mind-page.js', 'site/su/su-mind-data.js']) assert.ok(!/\.innerHTML\b|\.outerHTML\b|insertAdjacentHTML|['"]style['"]\s*:|\.style\./.test(read(f)), f + ' — innerHTML · 글 속 style 0');
   assert.ok(!/^import /m.test(read('site/su/su-mind-data.js')), 'su-mind-data.js — 가져오는 것 0(노드 시험 · 검사가 바로 읽음)');
-  const css = read('site/su/su-sonja.css'), at = css.indexOf('/* ── 주문 1130-1243 명심 ── ');
-  assert.ok(at > 0 && css.indexOf('main[data-page="mind"]') > at && css.indexOf('nav.sj-stopnav') > at && css.slice(0, at).indexOf('sj-stopnav') < 0 && css.slice(0, at).indexOf('data-page="mind"') < 0, '꾸밈은 su-sonja.css 맨 끝 한 덩이');
+  const css = read('site/su/su-face2.css'), at = css.indexOf('/* ── 주문 1130-1243 명심 ── '); // 둘째 판 꾸밈은 su-face2.css(첫 쪽 느린 4G 2.5초 안 · su.js 가 첫 쪽이 아니면 그리기 전에 받음)
+  assert.ok(at > 0 && css.indexOf('main[data-page="mind"]') > at && css.indexOf('nav.sj-stopnav') > at && css.slice(0, at).indexOf('sj-stopnav') < 0 && css.slice(0, at).indexOf('data-page="mind"') < 0, '꾸밈은 su-face2.css 한 덩이');
+  assert.ok(read('site/su/su-sonja.css').indexOf('data-page="mind"') < 0 && read('site/su/su.js').includes("const FACE2_CSS = '/su/su-face2.css'"), '첫 쪽 꾸밈(su-sonja.css)에는 명심 꾸밈 0 · su.js 가 따로 받음');
   const blk = css.slice(at);
   assert.ok(!/#(?:c|d|e|f)[0-3][0-9a-f]{2}[0-3][0-9a-f]\b/i.test(blk.replace(/\/\*[\s\S]*?\*\//g, '')), '빨강 0(오른 값이 없는 쪽)');
   const ck = read('scripts/atlas11/next/check_su.mjs');

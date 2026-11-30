@@ -50,6 +50,15 @@ async function paintSj(hh, root, make) {
   sonjaOn(); document.title = v.title + ' · ' + NAME; root.replaceChildren(...v.dom); window.scrollTo(0, 0);
 }
 let KM = null; const kkoeM = async () => (KM ??= await import('/su/su-sonja-kkoe.js')); // 꾀 · 회사 · 정산 쪽은 그 쪽을 열 때 받음(첫 화면이 가볍게)
+/** 둘째 판 꾸밈(주문 1130-1243 명심 · 회사 쪽 · 내 공책 · 그때와 지금 — su-face2.css) — 첫 쪽에는 쓰지 않아 따로 받음(첫 쪽 느린 4G 첫 그림 2.5초 안)
+ *  첫 쪽이 아니면 그리기 전에 받고(받을 때까지 기다림 · 4초 넘으면 그냥 그림), 첫 쪽이면 그린 뒤에 받아 둠 */
+const FACE2_CSS = '/su/su-face2.css';
+const face2Css = () => new Promise(res => {
+  let l = document.querySelector(`link[href="${FACE2_CSS}"]`);
+  if (l && l.sheet) { res(); return; }
+  if (!l) { l = document.createElement('link'); l.rel = 'stylesheet'; l.href = FACE2_CSS; document.head.append(l); }
+  l.addEventListener('load', () => res(), {once: true}); l.addEventListener('error', () => res(), {once: true}); setTimeout(res, 4000);
+});
 async function route() {
   let hh = location.hash || '#/';
   const fw = forwardTo(location.search, hh);
@@ -58,6 +67,7 @@ async function route() {
   if (old) { history.replaceState(null, '', '#/c/' + old[1]); hh = '#/c/' + old[1]; }
   else if (GONE_T.test(hh) && hh !== '#/r/t' || GONE_M.test(hh) && hh !== '#/r/t') { history.replaceState(null, '', location.pathname + location.search + '#/'); hh = '#/'; }
   const root = document.getElementById('su');
+  if (hh !== '#/') await face2Css(); // 첫 쪽이 아니면 둘째 판 꾸밈을 먼저(주문 1130-1243)
   try {
     const kk = /^#\/k(?:\/(.+))?$/.exec(hh), co = /^#\/c\/([0-9A-Z]{6})$/.exec(hh), q = /^#\/(q|p)(?:\/(.+))?$/.exec(hh);
     if (kk) { const M = await kkoeM(); return await paintSj(hh, root, () => (kk[1] ? M.vKkoe(XS, kk[1]) : M.vKkoeAll(XS))); }
@@ -123,7 +133,7 @@ document.addEventListener('click', e => { // 탭 누름은 여기 한 곳(첫 �
   if (u.href === location.href) location.reload(); else location.replace(u.href);
 });
 window.addEventListener('hashchange', route);
-route().finally(fontsLater);
+route().finally(() => { fontsLater(); requestAnimationFrame(() => setTimeout(() => { face2Css(); }, 0)); }); // 첫 쪽이면 그린 뒤에 둘째 판 꾸밈을 받아 둠
 /* 새 판이 올라가면 스스로 새로 고침(주문 1708 · 사장님 2026-11-08 17:08 「왜? 이 디자인이 남아 있어!」 — 휴대폰이 전에 열어 둔 화면을 새로 받지 않고 그대로 보여 줌)
    판 표 /su/version.json = 올릴 때마다 새 표(scripts/atlas11/package.mjs 가 씀 · 저장소에는 「dev」) · 처음 연 때의 표를 기억
    화면이 다시 보일 때(다른 앱에서 돌아옴 · 뒤로 가기로 저장된 화면이 다시 뜸) 표를 새로 받아 바뀌었으면 한 번 새로 고침 · 같거나 못 받으면 그대로(읽는 중에는 바꾸지 않음) */
