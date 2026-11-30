@@ -31,7 +31,7 @@ const base = String(arg('--base', 'http://127.0.0.1:8826')).replace(/\/$/, ''), 
 const R = {schema: 'su-check-1', at: new Date().toISOString(), base, counts: {pass: 0, fail: 0}, fails: [], m: {}};
 const check = (ok, name, why = '') => { if (ok) R.counts.pass++; else { R.counts.fail++; R.fails.push([name, String(why).slice(0, 300)]); console.log('실패', name, why ? '— ' + String(why).slice(0, 300) : ''); } };
 const SAFE = '지난 기록만 보여 줘요. 앞날을 맞히지 않고 사고팔기를 권하지 않아요.';
-const LINK_OK = /^(https:\/\/finance\.naver\.com\/item\/(news|coinfo)\.naver\?code=[0-9A-Z]{6}|#\/|#\/[kqpjold]|#\/l\/[abds]|#\/[cqp]\/[0-9A-Z]{6}|#\/k\/g(0[1-9]|[12]\d|3[0-6])|#\/r\/t|#\/gift|\/next\/|\/next\/\?lang=en|\/next\/#\/(why|share|gift|me|jinhwa|find)(\/[0-9A-Z]{6})?|\/hello\.html|https:\/\/shin-yxy\.gino\.im\/|\/next\/\?(lang=en&)?su=[a-z]+#\/(?!(talk|surge|cal|today)(\/|$))[\w\/.%-]*|\/(hello|letter|invite|privacy)\.html\?su=[a-z]+(#[\w-]+)?|\/su\/privacy\.html(#[\w-]+)?)$/; // 주문 1115-2328 — 손자병법 길뿐: 첫 쪽 #/ · 꾀 모음 #/k · 사고팔 #/d(주문 1128-1609) · 꾀 #/k/g01 ~ g36 · 회사 #/c/<번호> · 멈춤 #/q(/<번호>) · #/p · 일지 #/j · 정산 #/r/t · 선물 · /next/ 옛 쪽(찾기 · 고객센터 …) · 지운 쪽(#/b · #/m · #/n · #/s · #/f · #/r · #/r/<서랍> · #/i/<업종> · #/c/<번호>/more · t · y)으로 가는 고리 0 // 주문 1114-1306 ⑧ · ② — 옛 기능 쪽 #/g · 닫히는 옛 쪽(#/talk · #/surge · #/cal · #/today)과 /atlas/ 화면으로 가는 고리 0
+const LINK_OK = /^(https:\/\/finance\.naver\.com\/item\/(news|coinfo)\.naver\?code=[0-9A-Z]{6}|#\/|#\/[kqpjoldm]|#\/l\/[abds]|#\/[cqp]\/[0-9A-Z]{6}|#\/k\/g(0[1-9]|[12]\d|3[0-6])|#\/r\/t|#\/gift|\/next\/|\/next\/\?lang=en|\/next\/#\/(why|share|gift|me|jinhwa|find)(\/[0-9A-Z]{6})?|\/hello\.html|https:\/\/shin-yxy\.gino\.im\/|\/next\/\?(lang=en&)?su=[a-z]+#\/(?!(talk|surge|cal|today)(\/|$))[\w\/.%-]*|\/(hello|letter|invite|privacy)\.html\?su=[a-z]+(#[\w-]+)?|\/su\/privacy\.html(#[\w-]+)?)$/; // 주문 1115-2328 — 손자병법 길뿐: 첫 쪽 #/ · 꾀 모음 #/k · 사고팔 #/d(주문 1128-1609) · 꾀 #/k/g01 ~ g36 · 회사 #/c/<번호> · 멈춤 #/q(/<번호>) · #/p · 일지 #/j · 정산 #/r/t · 선물 · /next/ 옛 쪽(찾기 · 고객센터 …) · 지운 쪽(#/b · #/m · #/n · #/s · #/f · #/r · #/r/<서랍> · #/i/<업종> · #/c/<번호>/more · t · y)으로 가는 고리 0 // 주문 1114-1306 ⑧ · ② — 옛 기능 쪽 #/g · 닫히는 옛 쪽(#/talk · #/surge · #/cal · #/today)과 /atlas/ 화면으로 가는 고리 0
 
 /** 자료에서 따로 셈(화면 코드 site/su/su-data.js 를 쓰지 않음) */
 const J = async u => { const r = await fetch(base + u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
@@ -52,6 +52,50 @@ async function lineWant(code) {
   let cd = Array.isArray(bd.cd) && bd.cd.length === 21 && bd.cd[20] === bd.date && (!bd.cFrom || bd.cd[0] === bd.cFrom) ? bd.cd : null;
   if (!cd && bd.cFrom) { const ds = rows.map(r => r[0]).filter(x => x >= bd.cFrom && x <= bd.date); if (ds.length === 21 && ds[0] === bd.cFrom && ds[20] === bd.date) cd = ds; }
   return {v: bd.c, cd, from: cd ? cd[0] : bd.cFrom ?? null, to: bd.date, idx: !!cd && cd.every(d => have.has(d)), last: bd.c[20] / bd.c[0] * 100 - 100, it: bd};
+}
+/** 회사 쪽 여섯 칸 바람 값(주문 1130-1243 · 검사 ㉛ 나) · 다) · 55) — 이 검사가 자료로 따로 셈(화면 코드 su-coval-core.js 를 쓰지 않음)
+ *  값 줄 = co(날짜 = /atlas/data/days.json 의 k0 번째부터) 앞쪽 + 새 판 /data/atlas11/view/stocks/<번호>.json 60날(겹친 날은 새 판 값 · 새 판이 옛것이면 co 그대로) · 1년 = 값 252개
+ *  → {view0, src, nowT, dateT, m, moveT, yk, loT, hiT, n, now, hi, lo, drop, spans, fin, shrinkT, debt, news, warnT, sector, products} */
+const CO6 = {};
+async function co6Want(code) {
+  CO6.days ??= J('/atlas/data/days.json').catch(() => null); CO6.mf ??= J('/data/atlas11/view/manifest.json').catch(() => null);
+  const [co, days, mf] = await Promise.all([J('/atlas/data/co/' + code + '.json').catch(() => null), CO6.days, CO6.mf]);
+  const key = 'stocks/' + code + '.json', v0 = mf?.files && Object.hasOwn(mf.files, key) ? await J('/data/atlas11/view/' + key).catch(() => null) : null, view = v0?.code === code ? v0 : null;
+  const F = v => typeof v === 'number' && Number.isFinite(v), NFk = new Intl.NumberFormat('ko-KR'), won = v => NFk.format(Math.round(v)) + '원', DY = /^\d{4}-\d{2}-\d{2}$/;
+  const md = (d, ref) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d ?? '')); return m ? (ref && String(ref).slice(0, 4) !== m[1] ? m[1] + '년 ' : '') + +m[2] + '월 ' + +m[3] + '일' : null; };
+  const p100 = r => (100 * (1 + r)).toFixed(1).replace(/\.0$/, '') + '원', eok = v => { const a = Math.abs(v); return (v < 0 ? '잃음 ' : '') + (a >= 10000 ? (a / 10000).toFixed(1).replace(/\.0$/, '') + '조 원' : NFk.format(Math.round(a)) + '억 원'); };
+  const cl = Array.isArray(co?.close) ? co.close : [], D = Array.isArray(days?.dates) ? days.dates : null, dated = !!D && Number.isInteger(co?.k0) && co.k0 >= 0 && cl.length > 0 && co.k0 + cl.length === D.length;
+  let ps = cl.map((c, i) => [dated ? D[co.k0 + i] : null, c]).filter(([d, c]) => F(c) && c > 0 && (!dated || DY.test(d ?? ''))), src = 'co';
+  const cLast = dated ? ps.at(-1)?.[0] ?? null : DY.test(String(co?.c?.priceDate ?? '').slice(0, 10)) ? String(co.c.priceDate).slice(0, 10) : null;
+  const vm = new Map(); for (const r of Array.isArray(view?.closes60) ? view.closes60 : []) if (DY.test(r?.date ?? '') && F(r.close) && r.close > 0) vm.set(r.date, r.close);
+  const vp = [...vm].sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  if (!(vp.length < 2 || (ps.length && cLast && vp.at(-1)[0] <= cLast) || (ps.length >= 2 && !cLast))) {
+    if (dated && ps.length && vp[0][0] <= cLast) { const head = ps.filter(([d]) => d < vp[0][0]); ps = [...head, ...vp]; src = head.length ? 'mix' : 'view'; } else { ps = vp; src = 'view'; } }
+  const secT = x => (x ? String(x).trim().replace(/IT\s?/g, '정보 기술 ').replace(/\s+/g, ' ').trim() : null); // 「IT서비스」 → 「정보 기술 서비스」(한국어 화면 영어 글자 0)
+  const n = ps.length, c = ps.map(x => x[1]), d = ps.map(x => x[0]), out = {view0: view, src, n, sector: secT((typeof co?.c?.i === 'string' && co.c.i) || (typeof view?.group?.label === 'string' && view.group.label) || null), products: co?.c?.products ?? null};
+  if (n >= 2) {
+    const now = c[n - 1], prev = c[n - 2], day = d[n - 1], gap = src !== 'co' && view?.prevGap === true && view?.prevDate === d[n - 2], mv = now - prev, base = gap ? md(d[n - 2], day) : null;
+    Object.assign(out, {now, nowT: won(now), dateT: day ? md(day) + ' 마지막 값이에요.' : '', m: mv > 0 ? 'up' : mv < 0 ? 'dn' : 'eq',
+      moveT: !mv ? (base ? base + '과 같아요.' : '어제와 같아요.') : (base ? base + '보다 ' : '어제보다 ') + won(Math.abs(mv)) + (mv > 0 ? ' 올랐어요.' : ' 내렸어요.')});
+    const k = Math.max(0, n - 252); let lo = k, hi = k, pk = k, a = k, b = k, r = 0;
+    for (let i = k + 1; i < n; i++) { if (c[i] < c[lo]) lo = i; if (c[i] > c[hi]) hi = i; if (c[i] > c[pk]) pk = i; const x = c[i] / c[pk] - 1; if (x < r) { r = x; a = pk; b = i; } }
+    const yname = n - 1 - k >= 250 ? '1년' : '지난 ' + (n - 1 - k) + '번 장날';
+    Object.assign(out, {yk: yname + ' 동안', lo: c[lo], hi: c[hi], loT: won(c[lo]), hiT: won(c[hi]),
+      drop: r < 0 ? {title: yname + ' 동안 가장 많이 떨어진 때', v: p100(r), lines: [(md(d[a], day) ? md(d[a], day) + ' ' : '') + won(c[a]) + '에서', (md(d[b], day) ? md(d[b], day) + ' ' : '') + won(c[b]) + '까지 내렸어요.']} : {title: yname + ' 동안 가장 많이 떨어진 때', v: '', lines: ['떨어진 날이 없었어요.']},
+      spans: [['1주', 5], ['1달', 20], ['1년', 251]].filter(([, x]) => n > x).map(([kk, x]) => { const rr = now / c[n - 1 - x] - 1, mm = Math.round(rr * 1000); return [kk, '100원이 ' + p100(rr), mm > 0 ? 'up' : mm < 0 ? 'dn' : 'eq']; })});
+  }
+  const FN = co?.fin, rows = FN && Array.isArray(FN.years) ? FN.years.map((y, i) => ({y: String(y ?? ''), t: String(y ?? '').slice(0, 4), rev: F(FN.rev?.[i]) ? FN.rev[i] : null, op: F(FN.op?.[i]) ? FN.op[i] : null, net: F(FN.net?.[i]) ? FN.net[i] : null, debt: F(FN.debt?.[i]) ? FN.debt[i] : null}))
+    .filter(x => /^\d{4}(?:\.\d{1,2})?$/.test(x.y) && (x.rev != null || x.op != null || x.net != null)).sort((x, y) => (x.t < y.t ? -1 : x.t > y.t ? 1 : 0)) : [];
+  out.fin = ['rev', 'op', 'net'].map(kk => [kk, rows.filter(x => x[kk] != null).map(x => [x.t, eok(x[kk])])]).filter(([, a2]) => a2.length);
+  const shr = rows.filter((x, i) => i && ['rev', 'op', 'net'].some(kk => rows[i - 1][kk] != null && x[kk] != null && x[kk] < rows[i - 1][kk])).map(x => x.t + '년');
+  out.shrinkT = rows.length >= 2 ? '줄어든 해 · ' + (shr.length ? shr.join(', ') : '없어요') : '';
+  out.debt = rows.filter(x => x.debt != null && x.debt >= 0).map(x => [x.t + '년', NFk.format(Math.round(x.debt)) + '원']);
+  const cx = view?.context && typeof view.context === 'object' ? view.context : null, ds = arr => (Array.isArray(arr) ? arr.map(x => String(x?.publishedAt ?? '').slice(0, 10)).filter(x => DY.test(x)).sort() : []);
+  out.news = cx ? [['news', cx.news], ['notes', cx.disclosures]].map(([kk, arr]) => { const q = ds(arr); return [kk, q.length + '개', q.length ? md(q.at(-1), d[n - 1]) + '까지' : '없어요']; }) : [];
+  const wd = cx ? ds((cx.disclosures ?? []).filter(x => /투자주의|투자경고|투자위험|단기과열|매매거래정지|관리종목/.test(String(x?.title ?? '')) && !/\([^()]*우[A-C]?\)\s*$/.test(String(x?.title ?? '')))) : [];
+  out.warnT = wd.length ? '덧붙임 주식 시장이 조심하라고 알린 적이 있어요. 가장 늦은 날은 ' + md(wd.at(-1), d[n - 1]) + '이에요.' : '';
+  out.titles = cx ? [...(cx.news ?? []), ...(cx.disclosures ?? [])].map(x => String(x?.title ?? '').trim()).filter(x => x.length >= 8) : [];
+  return out;
 }
 /** 꺾은선 꼴 — 점마다 높이를 제 가장 낮은 · 높은 점 사이 0 ~ 1 로(두 그림의 크기가 달라도 같은 값이면 같은 꼴) */
 const shapeOf = pts => { const ys = pts.map(q => q[1]), lo = Math.min(...ys), hi = Math.max(...ys); return ys.map(y => (hi - lo > 1e-9 ? (y - lo) / (hi - lo) : 0)); };
@@ -80,7 +124,7 @@ const FK = sun0 ? T0.sun.rank[0].k : 'g01';
 const SN0 = !!T0?.s36n && typeof T0.s36n === 'object' && Object.values(T0.s36n).length === 36 && Object.values(T0.s36n).every(x => Number.isInteger(x) && x >= 0); // 쪽은 이 수가 있을 때만 꾀 칸 자료를 받음
 const FC = SN0 ? (Array.isArray(G0?.lists?.[FK]) ? G0.lists[FK] : []).find(c => /^[0-9A-Z]{6}$/.test(c?.code ?? '') && typeof c.name === 'string') ?? null : null;
 // 지운 쪽(주문 1115-2328) — 옛 고리로 오면 첫 쪽 · 주소 #/
-const GONE = ['#/b', '#/m', '#/m/fall', '#/n', '#/s', '#/f', '#/r', '#/r/m', '#/r/w', '#/r/d', '#/r/y', '#/r/k', '#/r/i', '#/r/c', '#/r/s', '#/r/n', '#/r/005930', '#/i/' + encodeURIComponent('반도체'), '#/c/005930/more', '#/c/005930/t', '#/c/005930/y/hot', '#/g', '#/g/hot'];
+const GONE = ['#/b', '#/m/fall', '#/n', '#/s', '#/f', '#/r', '#/r/m', '#/r/w', '#/r/d', '#/r/y', '#/r/k', '#/r/i', '#/r/c', '#/r/s', '#/r/n', '#/r/005930', '#/i/' + encodeURIComponent('반도체'), '#/c/005930/more', '#/c/005930/t', '#/c/005930/y/hot', '#/g', '#/g/hot']; // 주문 1130-1243 — #/m 은 명심 쪽(멈춤 탭 안 · 검사 56)이라 지운 쪽에서 뺌 · 옛 땅 지도 #/m/<땅> 은 그대로 지운 쪽
 R.m.data = {fk: FK, fc: FC?.name ?? null, sun: sun0};
 
 const browser = await chromium.launch(process.env.PW_EXE ? {executablePath: process.env.PW_EXE} : {});
@@ -245,9 +289,9 @@ for (const width of [390, 360, 320]) {
     const shapeSj = () => p.evaluate(() => {
       const main = document.querySelector('#su main.sj-page'); if (!main) return null;
       const page = main.getAttribute('data-page') ?? '';
-      const kids = [...main.children].map(e => e.className.split(' ').find(c => /^sj-(jh|jl|jkk|j3|jst|jnot|jsafe|jmore|jend|mkt|greet|hero|coday|todo|cover|sun|s36|mind|count|up3|how|grp|quiet|mode|more|end|ph|kway|krec|kco|kst|kpn|cok|coval|colink|costop|two|act|body|figs|whymore)$/.test(c)) ?? e.className);
-      const want = page === 'sonja' ? ['sj-jh', 'sj-jkk', 'sj-jst', 'sj-mkt', 'sj-mind', 'sj-jend', 'sj-jmore', 'sj-more', 'sj-jsafe', 'sj-end'] /* 주문 1130-1243 — 그림 카드(오늘의 꾀)가 오늘 바로 아래 맨 위 · 사기 전에 멈춤은 그 바로 아래(첫 화면 안) · 옛 1129-1955 — 사기 전에 멈춤이 첫 화면 맨 위(오늘 바로 아래) · 표지 · 형세 · 서른여섯 꾀는 꾀 탭으로 · 격언 열 가지는 멈춤 · 지금 시장 아래(주문 1120-2116 족자 그대로) */ : page === 'kkoe' ? ['sj-ph', 'sj-kway', 'sj-krec', 'sj-kco', 'sj-kst', 'sj-kpn', 'sj-end'] : page === 'co' ? ['sj-ph', 'sj-coval', 'sj-cok', 'sj-colink', 'sj-costop', 'sj-end'] : page === 'why' || page === 'journal' ? ['sj-ph', 'sj-two', 'sj-act', 'sj-body', 'sj-figs', 'sj-whymore', 'sj-end'] : [];
-      const must = page === 'sonja' ? ['sj-jh', 'sj-jkk', 'sj-jst', 'sj-mkt', 'sj-mind', 'sj-jend', 'sj-jmore', 'sj-more', 'sj-jsafe', 'sj-end'] : page === 'kkoe' ? ['sj-ph', 'sj-kway', 'sj-krec', 'sj-kco', 'sj-kpn', 'sj-end'] : page === 'why' ? ['sj-ph', 'sj-two', 'sj-act', 'sj-end'] : page === 'journal' ? ['sj-ph', 'sj-two', 'sj-end'] : ['sj-ph', 'sj-cok', 'sj-costop', 'sj-end'];
+      const kids = [...main.children].map(e => e.className.split(' ').find(c => /^sj-(jh|jl|jkk|j3|jst|jnot|jsafe|jmore|jend|mkt|greet|hero|coday|todo|cover|sun|s36|mind|count|up3|how|grp|quiet|mode|more|end|ph|kway|krec|kco|kst|kpn|cok|coval|colink|costop|cofind|cowk|cofn|cowr|copa|two|act|body|figs|whymore)$/.test(c)) ?? e.className); // 회사 쪽 여섯 칸(주문 1130-1243 · 찾기 · 하는 일 · 번 돈 · 조심할 것 · 지나온 길 — 한눈에 칸은 sj-ph)
+      const want = page === 'sonja' ? ['sj-jh', 'sj-jkk', 'sj-jst', 'sj-mkt', 'sj-mind', 'sj-jend', 'sj-jmore', 'sj-more', 'sj-jsafe', 'sj-end'] /* 주문 1130-1243 — 그림 카드(오늘의 꾀)가 오늘 바로 아래 맨 위 · 사기 전에 멈춤은 그 바로 아래(첫 화면 안) · 옛 1129-1955 — 사기 전에 멈춤이 첫 화면 맨 위(오늘 바로 아래) · 표지 · 형세 · 서른여섯 꾀는 꾀 탭으로 · 격언 열 가지는 멈춤 · 지금 시장 아래(주문 1120-2116 족자 그대로) */ : page === 'kkoe' ? ['sj-ph', 'sj-kway', 'sj-krec', 'sj-kco', 'sj-kst', 'sj-kpn', 'sj-end'] : page === 'co' ? ['sj-cofind', 'sj-ph', 'sj-cowk', 'sj-cofn', 'sj-cowr', 'sj-copa', 'sj-cok', 'sj-costop', 'sj-colink', 'sj-end'] /* 주문 1130-1243 — 찾기 → 한눈에 → 하는 일 → 번 돈 세 해 → 조심할 것 셋 → 지나온 길과 요즘 소식 → 고른 꾀 → 사기 전에 멈춤 → 더 알아보기 → 끝 줄(C05) */ : page === 'why' || page === 'journal' ? ['sj-ph', 'sj-two', 'sj-act', 'sj-body', 'sj-figs', 'sj-whymore', 'sj-end'] : [];
+      const must = page === 'sonja' ? ['sj-jh', 'sj-jkk', 'sj-jst', 'sj-mkt', 'sj-mind', 'sj-jend', 'sj-jmore', 'sj-more', 'sj-jsafe', 'sj-end'] : page === 'kkoe' ? ['sj-ph', 'sj-kway', 'sj-krec', 'sj-kco', 'sj-kpn', 'sj-end'] : page === 'why' ? ['sj-ph', 'sj-two', 'sj-act', 'sj-end'] : page === 'journal' ? ['sj-ph', 'sj-two', 'sj-end'] : ['sj-cofind', 'sj-ph', 'sj-cowk', 'sj-cofn', 'sj-cowr', 'sj-copa', 'sj-cok', 'sj-costop', 'sj-colink', 'sj-end'];
       const order = kids.every(k => want.includes(k)) && kids.map(k => want.indexOf(k)).every((v, i, a) => !i || v > a[i - 1]) && must.every(k => kids.includes(k));
       const last = main.lastElementChild, more = main.querySelector(':scope > details.sj-more');
       const step = document.querySelector('#su .sj-step'), art = document.querySelector('#su .sj-cover, #su img.sj-art'); // 주문 1129-1955 — 표지는 첫 쪽에서 뺌 · 걸음 표시는 「오늘」 칸 안으로
@@ -263,7 +307,7 @@ for (const width of [390, 360, 320]) {
         moreShut: !!more && !more.open, ess: more ? more.querySelectorAll('[data-ess]').length : 0,
         art: !art, stepIn: !!step?.closest('#su main.sj-page > section.sj-jh'), old: document.querySelectorAll('#su main > .su-hero, #su .su-orn, #su .su-top, #su .su-tabs, #su .su-dock').length,
         seals, sealsOk: seals.every(x => x.m === x.row && x.t === ({dn: '내림', up: '오름', eq: '같음', na: ''})[x.m]) && (!sunSeal || !sunSeal.dn || (sunSeal.bg === 'rgb(32, 50, 58)' && sunSeal.c === 'rgb(255, 255, 255)')), sunSeal,
-        red: [...main.querySelectorAll('*')].filter(e => { const m = /rgba?\((\d+), (\d+), (\d+)/.exec(getComputedStyle(e).color); return m && +m[1] > 170 && +m[2] < 90 && +m[3] < 90; }).length,
+        red: [...main.querySelectorAll('*')].filter(e => { if (page === 'co' && e.closest('main > :is(section.sj-cog, section.sj-copa) [data-m="up"]')) return false; /* 주문 1130-1243 — 회사 쪽 오른 숫자(어제보다 · 1주 · 1달 · 1년)만 빨강(D01 「빨강은 회사 쪽 오른 값에만」 · 내린 숫자는 파랑) */ const m = /rgba?\((\d+), (\d+), (\d+)/.exec(getComputedStyle(e).color); return m && +m[1] > 170 && +m[2] < 90 && +m[3] < 90; }).length,
         hard: Number(main.dataset.hard ?? NaN), hardWords: main.dataset.hardWords ?? ''};
     });
     const shape = () => p.evaluate(() => {
@@ -319,7 +363,7 @@ for (const width of [390, 360, 320]) {
         seen.push(sj);
         check(sj.step.includes((k + 1) + ' / 5') && sj.stepL === (k + 1) + ' / 5 · ' + STEP5[k], W + '⑨ 걸음 표시 ' + (k + 1) + ' / 5 · 읽어 주기 「' + (k + 1) + ' / 5 · ' + STEP5[k] + '」 — ' + sj.h1, sj.step + ' · ' + sj.stepL);
         check(sj.prog.length === 5 && sj.prog.every((c, i) => c === (i === k ? 'sj-pcur' : i < k ? 'sj-pdone' : '')) && sj.progL === '다섯 화면 가운데 ' + (k + 1) + '번째', W + '⑨ 이야기 막대 점 다섯 · 지금 화면 ' + (k + 1) + ' — ' + sj.h1, JSON.stringify([sj.prog, sj.progL]));
-        check(sj.order, W + '⑨ 쪽 차례 — ' + (k === 0 ? '오늘 → 사기 전에 멈춤 → 지금 시장 → 격언 → 오늘의 꾀 → 끝 한 줄 → 오늘 더 보기 → 자세히 → 안전 한 줄 → 끝 줄(주문 1129-1955)' : k === 1 ? '머리 → 고르는 법 → 같은 땅 기록 → 오늘 닮은 곳 → 정산 → 앞뒤 꾀 → 끝 줄' : '머리 · 한 달 꺾은선 → 고른 꾀 → 사기 전에 멈춤 → 끝 줄') + ' — ' + sj.h1, sj.kids.join(' '));
+        check(sj.order, W + '⑨ 쪽 차례 — ' + (k === 0 ? '오늘 → 사기 전에 멈춤 → 지금 시장 → 격언 → 오늘의 꾀 → 끝 한 줄 → 오늘 더 보기 → 자세히 → 안전 한 줄 → 끝 줄(주문 1129-1955)' : k === 1 ? '머리 → 고르는 법 → 같은 땅 기록 → 오늘 닮은 곳 → 정산 → 앞뒤 꾀 → 끝 줄' : '찾기 → 한눈에 → 하는 일 → 번 돈 세 해 → 조심할 것 셋 → 지나온 길과 요즘 소식 → 고른 꾀 → 사기 전에 멈춤 → 더 알아보기 → 끝 줄(주문 1130-1243)') + ' — ' + sj.h1, sj.kids.join(' '));
         check(sj.lastIsSrc && JSON.stringify(sj.foot) === FOOTW, W + '⑨ 맨 아래 출처 · 조사 날짜 · 꼭 있어야 할 길 둘 — ' + sj.h1, JSON.stringify(sj.foot));
         check(sj.tabs.length === 5 && sj.tabs.map(t => t.t).join(' ') === TAB5 && sj.tabs.filter(t => t.cur).length === (CUR3[k] < 0 ? 0 : 1) && (CUR3[k] < 0 || sj.tabs[CUR3[k]].cur) && sj.tabsL === TAB5L,
           W + '⑨ 탭 넷 오늘 · 꾀 · 멈춤 · 기록(잡스 판 · 주문 1128-0755 — 회사 찾기는 머리 줄 「⋯」 · 주문 1124-1942 치지 짜임 — 장부 · 정산 · 분석 · 일지는 기록 탭 안 갈래 · 옛 주문 1115-2328 · 1120-1220 · 1120-1705 · 1124-0432) · ' + (CUR3[k] < 0 ? '회사 쪽은 켜진 탭 0' : '「' + TAB5.split(' ')[CUR3[k]] + '」 켜짐') + ' — ' + sj.h1, JSON.stringify(sj.tabs) + ' ' + sj.tabsL);
@@ -332,7 +376,7 @@ for (const width of [390, 360, 320]) {
           check(bb === 0, W + '⑫-3 대나무 숲 지움(주문 1120-2116 · 00:19 「이 사진에 대나무 지워주고」) — 오늘 한 장 대나무 그림 0', String(bb)); } // ⑫ · ⑫-2 · ⑫-3 은 첫 쪽(k 0)에서만 — 다른 쪽엔 오늘 한 장이 없음(미리 보기 2/11 의 실패 셋 = 꾀 · 「왜 사?」 · 일지 쪽에서 돌았던 것)
         check(sj.old === 0, W + '⑪ 옛 꾸밈(그림 칸 · 무하 장식 · 옛 머리 · 탭 · 막대) 0 — 주문 1115-1706 「기존에 있던것 단 한나도 디자임 사용하지말고」 — ' + sj.h1, String(sj.old));
         check(sj.sealsOk, W + '⑪ 한눈 판별 — 회사 단추의 한 달 표(내림 · 오름 · 같음) = 그 회사 한 달 방향 · 내림 도장 = 짙은 남빛 찬 도장 + 흰 글(샘플 사) — ' + sj.h1, sj.seals.length + ' · ' + JSON.stringify(sj.sunSeal));
-        check(sj.red === 0, W + '⑪ 빨강 글 0(한국에서 빨강은 오름 — 내림을 빨강으로 읽지 않게) — ' + sj.h1, String(sj.red));
+        check(sj.red === 0, W + '⑪ 빨강 글 0(한국에서 빨강은 오름 — 내림을 빨강으로 읽지 않게 · 회사 쪽 오른 숫자는 빨강 · 주문 1130-1243) — ' + sj.h1, String(sj.red));
         check(Number.isFinite(sj.hard), W + '⑩ 어려운 낱말 셈 — ' + sj.h1, String(sj.hard) + ' ' + sj.hardWords);
         const nxW = k === 0 ? ['#/k/' + FK, '2 / 5'] : k === 1 ? (FC ? ['#/c/' + FC.code, '3 / 5'] : ['#/q', '4 / 5']) : k === 2 ? [FC ? '#/q/' + FC.code : '#/q', '4 / 5'] : k === 3 ? ['#/j', '5 / 5'] : ['#/', '1 / 5'];
         check(sj.next === nxW[0] && sj.nextK === nxW[1], W + '⑨ 다음 단추 = ' + nxW[1] + ' ' + nxW[0] + ' — ' + sj.h1, JSON.stringify([sj.next, sj.nextK]));
@@ -1008,12 +1052,13 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
       k: '이 ' + KN25[mx.length] + ' 식을 똑같이 중요하게 더해 점수를 내요. 걸러서 남은 회사 가운데 점수가 높은 회사부터 골라요.', end: '이렇게 찾아낸 회사는 아래 셋째 장에 있어요.'}; };
   const in25 = code => (useG25 ? K36.filter(k => G25.lists[k].slice(0, 7).some(c => c.code === code)) : []);
   let other25 = null; for (const c of ['005930', '000660', '035420', '005380', '051910', '035720', '068270']) { if (in25(c).length) continue; const co = await J('/atlas/data/co/' + c + '.json').catch(() => null); if (typeof co?.c?.name === 'string') { other25 = {code: c, co}; break; } }
-  const coW25 = async code => { const co = await J('/atlas/data/co/' + code + '.json').catch(() => null), mine = in25(code), it = mine.length ? G25.lists[mine[0]].find(c => c.code === code) : null;
-    const name = typeof co?.c?.name === 'string' && co.c.name ? co.c.name : it?.name ?? null, mk = co?.c?.market === 'KOSDAQ' ? '코스닥(작은 회사 시장)' : co?.c?.market === 'KOSPI' ? '코스피(큰 회사 시장)' : null; // 쉬운 말(주문 1129-1340)
+  const coW25 = async code => { const co = await J('/atlas/data/co/' + code + '.json').catch(() => null), mine = in25(code), it = mine.length ? G25.lists[mine[0]].find(c => c.code === code) : null, vw = (await co6Want(code).catch(() => null))?.view0 ?? null; // 새 판(주문 1130-1243 — 이름 · 분야가 회사 자료에 없으면 새 판 것)
+    const name = typeof co?.c?.name === 'string' && co.c.name ? co.c.name : it?.name || (typeof vw?.name === 'string' && vw.name ? vw.name : null), mk = co?.c?.market === 'KOSDAQ' ? '코스닥(작은 회사 시장)' : co?.c?.market === 'KOSPI' ? '코스피(큰 회사 시장)' : null; // 쉬운 말(주문 1129-1340)
+    const sec0 = typeof co?.c?.i === 'string' && co.c.i ? co.c.i : typeof vw?.group?.label === 'string' && vw.group.label ? vw.group.label : null, sec = sec0 ? sec0.trim().replace(/IT\s?/g, '정보 기술 ').replace(/\s+/g, ' ').trim() : null; // 「IT서비스」 → 「정보 기술 서비스」(주문 1130-1243)
     const v = spW25({code}), bd = DAYz.test(G25?.asOf?.board ?? '') ? mdM(G25.asOf.board) + ' ' : '', m = v ? (v[20] < v[0] ? 'dn' : v[20] > v[0] ? 'up' : 'eq') : null;
     const ord = [...mine].sort((a, b) => (RK36[a]?.i ?? 99) - (RK36[b]?.i ?? 99) || kn25(a) - kn25(b));
-    return {h1: name, kick: [mk, typeof co?.c?.i === 'string' && co.c.i ? co.c.i + ' 분야' : null].filter(Boolean).join(' · ') || '회사', step: '3 / 5 · 회사',
-      say: mine.length ? '오늘 서른여섯 꾀 가운데 ' + mine.length + '가지가 이 회사를 골랐어요.' : '오늘은 서른여섯 꾀 가운데 어느 꾀도 이 회사를 고르지 않았어요.', seal: m ? {dn: '내림', up: '오름', eq: '같음'}[m] : '',
+    return {h1: name, kick: [mk, sec ? sec + ' 분야' : null].filter(Boolean).join(' · ') || '회사', step: '3 / 5 · 회사',
+      say: mine.length ? '오늘 서른여섯 꾀 가운데 ' + mine.length + '가지가 이 회사를 골랐어요.' : '오늘은 서른여섯 꾀 가운데 어느 꾀도 이 회사를 고르지 않았어요.', seal: '', // 주문 1130-1243 — 이름 옆 한 달 도장은 뺌(첫 화면은 「어제보다」와 1년 막대 · 한 달 내림은 아래 고른 꾀 칸 「한 달 사이 가장 많이 내린 때」와 꺾은선 글에 그대로)
       cap: v ? ['한 달 전 ' + wonM(v[0]), bd + '마지막 값 ' + wonM(v[20]), '한 달 동안 100원이 ' + w100(v[20] / v[0] - 1) + '이 됐어요.'] : [],
       ks: ord.map(k => [k, '#/k/' + k, RK36[k] ? recW(RK36[k]) : '', G25.say[k]]), ask: '#/q/' + code, next: ['#/q/' + code, '4 / 5']}; };
   for (const width of [390, 320]) {
@@ -1090,12 +1135,12 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
     for (const c of [FC?.code ?? null, other25?.code ?? null].filter(Boolean)) {
       await open(p, '#/c/' + c);
       const gc = await p.evaluate(new Function(txtJS + `const main = document.querySelector('#su main.sj-page[data-page="co"]'), ph = main?.querySelector('section.sj-ph'), cok = main?.querySelector('section.sj-cok');
-        return {h1: txt(document.querySelector('#su h1')), kick: txt(ph?.querySelector('.sj-k')), step: ph?.querySelector('.sj-step')?.getAttribute('aria-label') ?? '', say: txt(ph?.querySelector('.sj-do')), seal: txt(ph?.querySelector('.sj-seal-big')),
-          cap: [...(ph?.querySelectorAll('figure.sj-coline figcaption > *') ?? [])].map(txt), ks: [...(cok?.querySelectorAll('li.sj-tk') ?? [])].map(li => [li.getAttribute('data-k'), li.querySelector('a.sj-tkh')?.getAttribute('href') ?? '', txt(li.querySelector('.sj-tl')), txt(li.querySelector('.sj-say'))]),
+        return {h1: txt(document.querySelector('#su h1')), kick: txt(ph?.querySelector('.sj-k')), step: ph?.querySelector('.sj-step')?.getAttribute('aria-label') ?? '', say: txt(cok?.querySelector('.sj-says .sj-do')), seal: txt(ph?.querySelector('.sj-seal-big')),
+          cap: [...(cok?.querySelectorAll('figure.sj-coline figcaption > *') ?? [])].map(txt), ks: [...(cok?.querySelectorAll('li.sj-tk') ?? [])].map(li => [li.getAttribute('data-k'), li.querySelector('a.sj-tkh')?.getAttribute('href') ?? '', txt(li.querySelector('.sj-tl')), txt(li.querySelector('.sj-say'))]),
           ask: main?.querySelector('section.sj-costop a.sj-ask')?.getAttribute('href') ?? '', next: [document.querySelector('#su .sj-next')?.getAttribute('href') ?? '', txt(document.querySelector('#su .sj-next .sj-nk'))]};`));
       const want = okT25 ? await coW25(c) : null;
       const diff = want ? Object.keys(want).filter(x => JSON.stringify(want[x]) !== JSON.stringify(gc[x])) : ['data'];
-      check(!diff.length, W + '다) 회사 쪽 ' + (c === FC?.code ? '(길 셋째 회사)' : '(오늘 어느 꾀에도 없는 회사)') + ' — 걸음 3 / 5 · 이름 · 시장 · 업종 · 몇 가지 꾀가 골랐나 · 한 달 꺾은선 글 · 고른 꾀(덜 잃은 차례 · 지난 기록 · 고르는 법 · 누르면 그 꾀) · 「왜 사?」 = 자료에서 따로 셈 — ' + (want?.h1 ?? c),
+      check(!diff.length, W + '다) 회사 쪽 ' + (c === FC?.code ? '(길 셋째 회사)' : '(오늘 어느 꾀에도 없는 회사)') + ' — 걸음 3 / 5 · 이름 · 시장 · 업종 · 몇 가지 꾀가 골랐나 · 한 달 꺾은선 글 · 고른 꾀(덜 잃은 차례 · 지난 기록 · 고르는 법 · 누르면 그 꾀) · 「왜 사?」 = 자료에서 따로 셈(주문 1130-1243 — 꾀 말 · 한 달 꺾은선은 아래 고른 꾀 칸 · 이름 옆 도장 0) — ' + (want?.h1 ?? c),
         JSON.stringify(diff.map(x => [x, gc[x], want?.[x]])).slice(0, 400));
       pageRules(await measure(p), W + '다) 회사 쪽 #/c/' + c);
     }
@@ -1315,8 +1360,8 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
 }
 { // ㉛ 주문 1120-1447(사장님 2026-11-20(마카오) 14:47 「종목 검색 기능 … 검색창 … 상세 정보를 한눈에 … 연간 수익률 및 기간별 주가 변동률 현재 주가와 과거 주가 흐름 … 매출, 영업이익 … 7단 분석 … 뉴스 … 공시」 · 15:27 「5시까지」)
   //   가) 회사 탭(#/o) 맨 위 찾기 칸 — 이 검사가 /atlas/data/mkt.json 으로 따로 고른 곳과 같음(이름 그대로 → 그 회사 맨 위 · 번호 → 그 회사 · 없는 이름 → 줄 0 · 「찾는 회사가 없어요」) · 누르면 #/c/<번호>
-  //   나) 회사 쪽 값과 실적 — 이 검사가 /atlas/data/co/<번호>.json close · fin 으로 다시 셈: 지금 값 · 1년 사이 가장 크게 떨어진 때(손실 먼저 · 셈 칸보다 앞) · 1주 · 1달 · 3달 · 1년 100원이 · 세 해 번 돈 · 「%」 0
-  //   다) 더 알아보기 — 7단 고리(3 ~ 7단 = /next/?su=back#/w/<번호>(/past · rivals · grow · range)) · 바깥 둘(네이버 증권 뉴스 · 공시 / 증권사 글 — 새 창) · 증권사 앞날 값 · 사고팔기 의견은 화면 글 0
+  //   나) 회사 쪽 여섯 칸(주문 1130-1243 · 옛 「값과 실적」 칸을 바꿈) — 찾기 → 한눈에 → 하는 일 → 번 돈 세 해 → 조심할 것 셋(손실 먼저) → 지나온 길 · 지금 값 · 1주 · 1달 · 1년 100원이 · 세 해 번 돈 = 이 검사가 자료(co · days · 새 판)로 다시 셈(co6Want) · 「%」 · 「전망」 0
+  //   다) 더 알아보기 — 옛 단계 고리(3 ~ 5단 = /next/?su=back#/w/<번호>(/past · rivals) · 6 · 7 grow · range 는 남의 짐작이라 지움) · 바깥 증권사 글(새 창) · 뉴스 · 회사 알림 바깥 고리는 지나온 길 칸 · 증권사 앞날 값 · 사고팔기 의견은 화면 글 0
   const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
   await QUIET(ctx);
   const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
@@ -1338,27 +1383,26 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
     await typeIn(pick[1].n); await p.click('#su .sj-findl > li.sj-findr:first-child a.sj-finda'); await p.waitForFunction(c => location.hash === '#/c/' + c && !!document.querySelector('#su main.sj-page[data-page="co"]'), pick[0], {timeout: 15000}).catch(() => {});
     check(await p.evaluate(c => location.hash === '#/c/' + c && !!document.querySelector('#su main.sj-page[data-page="co"]'), pick[0]), W + '가) 찾은 줄을 누르면 그 회사 쪽(#/c/<번호>)', pick[0]);
   }
-  for (const code of [pick?.[0], FC?.code].filter((c, i, a) => c && a.indexOf(c) === i)) {
-    const CJ = await J('/atlas/data/co/' + code + '.json').catch(() => null);
+  for (const code of [pick?.[0], FC?.code].filter((c, i, a) => c && a.indexOf(c) === i)) { // 주문 1130-1243 — 옛 「값과 실적」 칸은 여섯 칸(한눈에 · 하는 일 · 번 돈 세 해 · 조심할 것 셋 · 지나온 길과 요즘 소식)으로 · 숫자 하나하나는 검사 55
+    const w6 = await co6Want(code).catch(() => null);
     await open(p, '#/c/' + code);
-    const g = await p.evaluate(() => { const m = document.querySelector('#su main.sj-page[data-page="co"]'), v = m?.querySelector(':scope > section.sj-coval'), l = m?.querySelector(':scope > section.sj-colink'), t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim();
-      return {v: !!v, after: v?.previousElementSibling?.matches('section.sj-ph') === true, now: t(v?.querySelector('.sj-cynow > b')), low: t(v?.querySelector('.sj-cylow')), lowFirst: !!v && !!v.querySelector('.sj-cylow') && (!v.querySelector('.sj-cysp') || !!(v.querySelector('.sj-cylow').compareDocumentPosition(v.querySelector('.sj-cysp')) & 4)),
-        sp: [...(v?.querySelectorAll('.sj-cysp > li') ?? [])].map(li => [li.getAttribute('data-span'), t(li.querySelector('b'))]), fin: [...(v?.querySelectorAll('.sj-cfl > li.sj-cfy') ?? [])].map(li => [li.getAttribute('data-year'), ...[...li.querySelectorAll('.sj-cfm')].map(x => x.getAttribute('data-k') + ':' + t(x.querySelector('b')))]),
-        vt: v?.innerText ?? '', lt: l?.innerText ?? '', seven: [...(l?.querySelectorAll('ol.sj-co7 > li a') ?? [])].map(a => a.getAttribute('href')), outs: [...(l?.querySelectorAll('a.sj-colout') ?? [])].map(a => [a.getAttribute('href'), a.getAttribute('target'), a.getAttribute('rel')])}; });
-    const cl = Array.isArray(CJ?.close) ? CJ.close.filter(v => typeof v === 'number' && v > 0) : [], n = cl.length, NFk = new Intl.NumberFormat('ko-KR'), w = r => (100 * (1 + r)).toFixed(1).replace(/\.0$/, '') + '원';
-    const y = cl.slice(-Math.min(n, 251)); let pk = y[0], dd = 0; for (const v of y) { if (v > pk) pk = v; dd = Math.min(dd, v / pk - 1); }
-    const spW = [['1주', 5], ['1달', 20], ['3달', 60], ['1년', 250]].filter(([, d]) => n > d).map(([k, d]) => [k, '100원이 ' + w(cl[n - 1] / cl[n - 1 - d] - 1)]);
-    const eok = v => { const a = Math.abs(v); return a >= 10000 ? (a / 10000).toFixed(1).replace(/\.0$/, '') + '조 원' : NFk.format(Math.round(a)) + '억 원'; }, F = CJ?.fin;
-    const finW = F && Array.isArray(F.years) ? F.years.map((t, i) => [String(t).slice(0, 4), ...[['rev', F.rev?.[i]], ['op', F.op?.[i]], ['net', F.net?.[i]]].filter(([, v]) => typeof v === 'number' && Number.isFinite(v)).map(([k, v]) => k + ':' + eok(v))]).filter(r => /^\d{4}$/.test(r[0]) && r.length > 1).reverse() : [];
-    const sevenW = ['w/' + code, 'w/' + code + '/past', 'w/' + code + '/rivals', 'w/' + code + '/grow', 'w/' + code + '/range'].map(x => '/next/?su=back#/' + x);
-    const outW = [['https://finance.naver.com/item/news.naver?code=' + code, '_blank', 'noopener noreferrer'], ['https://finance.naver.com/item/coinfo.naver?code=' + code, '_blank', 'noopener noreferrer']];
-    const lowW = y.length >= 2 ? (dd < 0 ? '동안 가장 많이 떨어졌을 때를 봤어요. 100원이 ' + w(dd) + '이 됐어요.' : '동안 떨어진 날이 없었어요.') : null; // 쉬운 말(주문 1129-1340)
-    const okV = n >= 2 && g.v && g.after && g.now === NFk.format(cl[n - 1]) + '원' && !!lowW && g.low.endsWith(lowW) && g.lowFirst && JSON.stringify(g.sp) === JSON.stringify(spW)
-      && JSON.stringify(g.fin) === JSON.stringify(finW) && !/%/.test(g.vt) && /앞날을 맞히지 않고/.test(g.vt);
-    check(okV, W + '나) 회사 쪽 값과 실적(#/c/' + code + ') — 머리 바로 아래 · 지금 값 · 1년 사이 가장 크게 떨어진 때가 셈 칸보다 앞 · 1주 · 1달 · 3달 · 1년 100원이 · 세 해 번 돈 = 이 검사가 회사 자료로 다시 셈 · 「%」 0',
-      JSON.stringify({n, now: g.now, low: g.low.slice(-40), lowW, sp: g.sp, spW, fin: g.fin.slice(0, 1), finW: finW.slice(0, 1)}).slice(0, 600));
-    const okL = sevenW.every(x => g.seven.includes(x)) && JSON.stringify(g.outs) === JSON.stringify(outW) && !/목표|매수|매도|추천|전망|%/.test(g.lt) && /앞날을 맞히는 글이라서/.test(g.lt);
-    check(okL, W + '다) 더 알아보기(#/c/' + code + ') — 7단 고리(3 ~ 7단) · 바깥 둘(뉴스 · 공시 / 증권사 글 — 새 창) · 증권사 앞날 값 · 사고팔기 의견 글 0', JSON.stringify({seven: g.seven, outs: g.outs, lt: g.lt.slice(0, 120)}).slice(0, 500));
+    const g = await p.evaluate(() => { const m = document.querySelector('#su main.sj-page[data-page="co"]'), l = m?.querySelector(':scope > section.sj-colink'), pa = m?.querySelector(':scope > section.sj-copa'), t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim();
+      const six = m ? [...m.children].slice(0, 6).map(e => e.tagName.toLowerCase() + '.' + [...e.classList].filter(c => /^sj-co(find|g|wk|fn|wr|pa)$/.test(c)).join('.')) : [];
+      return {six, now: t(m?.querySelector('section.sj-cog .sj-cgp')), sp: [...(pa?.querySelectorAll('ul.sj-cpsp > li') ?? [])].map(li => [li.getAttribute('data-span'), t(li.querySelector('b'))]),
+        fin: [...(m?.querySelectorAll('section.sj-cofn div.sj-cfg') ?? [])].map(d => [d.getAttribute('data-k'), ...[...d.querySelectorAll('li.sj-cfr')].map(li => li.getAttribute('data-year') + ':' + t(li.querySelector('.sj-cfv')))]),
+        lossFirst: !!m?.querySelector(':scope > section.sj-cowr + section.sj-copa'), vt: [...(m?.querySelectorAll(':scope > :is(section.sj-cog, section.sj-cowk, section.sj-cofn, section.sj-cowr, section.sj-copa)') ?? [])].map(e => e.innerText).join(' '),
+        lt: l?.innerText ?? '', seven: [...(l?.querySelectorAll('ol.sj-co7 > li a') ?? [])].map(a => a.getAttribute('href')), outs: [...(l?.querySelectorAll('a.sj-colout') ?? [])].map(a => [a.getAttribute('href'), a.getAttribute('target'), a.getAttribute('rel')]),
+        news: [...(pa?.querySelectorAll('a.sj-colout') ?? [])].map(a => [a.getAttribute('href'), a.getAttribute('target'), a.getAttribute('rel')])}; });
+    const finW = w6 ? w6.fin.map(([k, rows]) => [k, ...rows.map(([y, v]) => y + ':' + v)]) : null, spW = w6 ? w6.spans.map(([k, v]) => [k, v]) : null;
+    const okV = !!w6 && JSON.stringify(g.six) === JSON.stringify(['section.sj-cofind', 'section.sj-cog', 'section.sj-cowk', 'section.sj-cofn', 'section.sj-cowr', 'section.sj-copa']) && g.now === w6.nowT && g.lossFirst
+      && JSON.stringify(g.sp) === JSON.stringify(spW) && JSON.stringify(g.fin) === JSON.stringify(finW) && !/%/.test(g.vt) && /앞으로 어떻게 될지는 아무도 몰라요/.test(g.vt) && !/전망/.test(g.vt);
+    check(okV, W + '나) 회사 쪽 여섯 칸(#/c/' + code + ' · 주문 1130-1243) — 찾기 → 한눈에 → 하는 일 → 번 돈 세 해 → 조심할 것 셋(손실 먼저) → 지나온 길 · 지금 값 · 1주 · 1달 · 1년 100원이 · 세 해 번 돈 = 이 검사가 자료(co · 새 판)로 다시 셈 · 「%」 · 「전망」 0',
+      JSON.stringify({six: g.six, now: g.now, nowW: w6?.nowT, sp: g.sp, spW, fin: g.fin.slice(0, 1), finW: finW?.slice(0, 1)}).slice(0, 600));
+    const sevenW = ['w/' + code, 'w/' + code + '/past', 'w/' + code + '/rivals'].map(x => '/next/?su=back#/' + x), gone = ['/grow', '/range'];
+    const okL = sevenW.every(x => g.seven.includes(x)) && !g.seven.some(x => gone.some(y => x.endsWith(y))) && JSON.stringify(g.outs) === JSON.stringify([['https://finance.naver.com/item/coinfo.naver?code=' + code, '_blank', 'noopener noreferrer']])
+      && JSON.stringify(g.news) === JSON.stringify([['https://finance.naver.com/item/news.naver?code=' + code, '_blank', 'noopener noreferrer']]) && !/목표|매수|매도|추천|전망|%/.test(g.lt) && /앞날을 맞히는 글이라서/.test(g.lt);
+    check(okL, W + '다) 더 알아보기(#/c/' + code + ') — 옛 단계 고리(3 ~ 5단 · 6 「앞으로 클까?」 · 7 「범위」는 남의 짐작이라 지움 — 주문 1130-1243 A04 ②) · 바깥 증권사 글 하나 · 뉴스 · 회사 알림 바깥 고리는 지나온 길 칸으로(새 창) · 증권사 앞날 값 · 사고팔기 의견 글 0',
+      JSON.stringify({seven: g.seven, outs: g.outs, news: g.news, lt: g.lt.slice(0, 120)}).slice(0, 500));
     pageRules(await measure(p), W + '회사 쪽 #/c/' + code);
   }
   check(!errs.length, W + '화면 오류 0', errs.slice(0, 3).join(' / '));
@@ -2671,6 +2715,371 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
       W + width + ' 다) 카드 글에 쓰지 않는 말 · 「%」 · 영어 · 한자 0 · 「지난 기록이에요. 사고팔기를 권하지 않아요.」 · 누르는 곳 「이 꾀 보기」 하나(48 넘게)', JSON.stringify({words, bad, no: g.no, taps: g.taps}).slice(0, 400));
     check(!g.red.length, W + width + ' 라) 빨강 0 — 그림 카드 · 지금 시장 칸의 글 · 칠 · 테 · 바탕(그림 속 칠까지)', JSON.stringify(g.red));
     check(JSON.stringify(g.ix) === JSON.stringify(ixWant) && g.ixDn, W + width + ' 마) 지금 시장 값 둘 = su21.json now(소수 둘째 자리 · 「232.87 올랐어요」 한 줄 · 그날 값이 아니면 「○월 ○일 마지막 값」) · 내린 값만 파랑 · 자료가 없으면 값 줄 0', JSON.stringify({want: ixWant, got: g.ix, dn: g.ixDn}).slice(0, 400));
+    await ctx.close();
+  }
+}
+{ // 56 주문 1130-1243(사장님 2026-11-30(서울) 12:43 「… 이제안대로 만들어야 하는데 정말 초 전문가 답게」 · 13:23 「어 맞아」) — 박승혁 님 「명심(원칙 · 용어 · 상식)」 메뉴 = 멈춤 탭 안 새 쪽 #/m(설계 docs/design/su-face-2026-11-30/prep36/C06 · B08 · D04 ④)
+  //   가) #/m 이 열림 · 차례 = 머리 → 오늘의 명심 → 원칙 열 가지 → 낱말 찾기 → 초보 상식 → 우리가 하지 않는 일 → 끝 줄 · 켜진 탭 「멈춤」 하나 · 맨 위 갈래 줄 「왜 사? · 명심」(명심 켜짐 · 머리 줄 아래 · main 바로 위 · 48 · 17 넘게)
+  //   나) 글 17 넘게(서랍을 열어도) · 누르는 곳 48 넘게 · 가로 넘침 0(390 · 320 · 320 큰 글씨) · 쓰지 않는 말 0 · 한자 · 영어 글자 · 「%」 · 「수익」 0(속담 · 찾은 어려운 말 같은 남의 글 data-proper 빼고) · 빨강 글 0 · 쪽 규칙(pageRules)
+  //   다) 오늘의 명심 = 자료 날짜(su21.json asOf.board · 휴대폰 시계 아님)의 한 해 몇째 날 n — n 을 3으로 나눈 나머지 0 원칙 · 1 낱말 · 2 상식 · 그 갈래 차례 = n 을 3으로 나눈 몫 % 갈래 수(원칙은 8 · 9 뺀 여덟 · 낱말은 쪽의 가나다 단추 차례 · 상식은 쪽의 카드 차례) — 이 검사가 따로 셈 · 카드 한 꼴(이름표 17 · 큰 한 줄 22 · 풀이 19 · 단추 하나 48)
+  //   라) 원칙 열 가지 = 속담 열 줄 글자 그대로(su-mind-core.js MIND10 · 짝 손자병법 말) · 초보 상식 셋 = 알아 둘 것 · 까닭 · 해 보는 법 — 문장마다 사이트의 「왜 사?」 글(/su/su-why.js 를 받아 맞댐)에 그대로 있음 · 카드 안 단추 0 · 셋 아래 「왜 사?」 단추 하나
+  //      · 우리가 하지 않는 일 넷 = 첫 쪽과 같은 글 · 낱말 단추 가나다 · 옛 수르 말 0
+  //   마) 낱말 찾기(390) — 「코스피」 = 쉬운 말 사전 뜻 · 「종가」 = 「그날 마지막 값」(사전 EASY) · 없는 말 = 「찾는 낱말이 없어요」 · 「돈」 = 낱말 넷만 남김 · 단추 「꾀」를 누르면 그 뜻
+  //   바) 「왜 사?」 첫 물음 쪽 맨 위 같은 갈래 줄(「왜 사?」 켜짐) · 「명심」을 누르면 #/m · 둘째 물음부터는 줄 없음(답 셋이 첫 화면 안 그대로 · 주문 1120-0001)
+  //   사) 영어판(?hl=en) #/m — 한국어 글 0(속담 · 손자병법 말까지 · 회사 이름 같은 data-proper 는 빼고) · 낱말 찾기는 영어 글로도(「kospi」) · 뜻도 영어 · 쪽 이름 영어
+  const W = '56 ', ORDER56 = ['sj-ph', 'sj-mtoday', 'sj-mrule', 'sj-mword', 'sj-mbasic', 'sj-mnot', 'sj-end'];
+  const NOT4_56 = ['사고팔기를 권하지 않아요.', '앞날을 맞히지 않아요.', '날마다 오라고 주는 상이 없어요.', '「왜 사?」 답과 사고판 기록은 이 휴대폰에만 남아요.']; // 첫 쪽 ㊿ 과 같은 넷
+  const BIG56 = ['많이 알수록 덜 무서워요', '오래 둘 돈이면 기다릴 수 있어요', '여러 회사에 나눠 넣으면 덜 위험해요']; // 초보 상식 셋 큰 한 줄(「왜 사?」 2 · 9 · 11번 물음의 풀이 글 · 주문 1130-1243 알려 주는 말)
+  const WHYJS56 = await fetch(base + '/su/su-why.js').then(r => (r.ok ? r.text() : '')).catch(() => ''); // 「왜 사?」 글(사이트가 지금 보내는 파일 그대로 — 상식 문장마다 이 안에 있어야 함 · 새 주장 0)
+  const sents56 = (...xs) => xs.flatMap(x => String(x ?? '').split(/(?<=[.?!])\s+/)).map(x => x.trim()).filter(Boolean);
+  const OLD56 = ['꽃', '싹', '대장', '급등', '포모지수', '몬테카를로', '소거'];
+  const [MC56, WD56] = await Promise.all([import('../../../site/su/su-mind-core.js'), import('../../../site/su/su-word.js')]); // 속담 · 쉬운 말 사전(글만 든 파일)
+  const GL56 = new Map(WD56.GLOSS), EZ56 = new Map(WD56.EASY);
+  const T56 = await fetch(base + '/su/data/su21.json').then(r => (r.ok ? r.json() : null)).catch(() => null), day56 = typeof T56?.asOf?.board === 'string' ? T56.asOf.board : null;
+  const n56 = (() => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(day56 ?? '')); return m ? Math.round((Date.UTC(+m[1], +m[2] - 1, +m[3]) - Date.UTC(+m[1], 0, 1)) / 864e5) + 1 : null; })(); // 한 해 몇째 날(화면 코드 dayNo 를 쓰지 않고 따로 셈)
+  const kind56 = ['rule', 'word', 'basic'][(n56 ?? 0) % 3], q56 = Math.floor((n56 ?? 0) / 3);
+  const look56 = p => p.evaluate(async () => {
+    await (document.fonts?.ready ?? Promise.resolve());
+    const root = document.getElementById('su'), M = root?.querySelector(':scope > main.sj-page[data-page="mind"]'), t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim();
+    const vis = el => { if (el.closest('details:not([open]) > :not(summary)')) return false; for (let x = el; x && x !== document.body; x = x.parentElement) { const s = getComputedStyle(x); if (s.display === 'none' || s.visibility === 'hidden') return false; } const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+    const shut = M ? [...M.querySelectorAll('details:not([open])')] : []; shut.forEach(d => { d.open = true; }); // 눌러야 보이는 글(짝 말 · 답 셋)도 17 · 48 넘게
+    const tiny = [], small = [], red = [];
+    if (root) { const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); for (let n = tw.nextNode(); n; n = tw.nextNode()) { const s = n.nodeValue.trim(), pe = n.parentElement; if (!s || !pe || pe.closest('svg') || !vis(pe)) continue; const cs = getComputedStyle(pe), f = parseFloat(cs.fontSize); if (f < 16.95) tiny.push(s.slice(0, 16) + ' ' + f); const m = /rgba?\((\d+), (\d+), (\d+)/.exec(cs.color); if (m && +m[1] > 170 && +m[2] < 90 && +m[3] < 90) red.push(s.slice(0, 16)); } }
+    for (const a of root?.querySelectorAll('a[href], button, summary, input') ?? []) { if (!vis(a)) continue; const r = a.getBoundingClientRect(); if (r.width < 47.5 || r.height < 47.5) small.push((t(a) || a.getAttribute('aria-label') || a.tagName).slice(0, 16) + ' ' + Math.round(r.width) + '×' + Math.round(r.height)); }
+    const c = M ? M.cloneNode(true) : null; for (const e of c?.querySelectorAll('[data-proper], svg, [aria-hidden="true"]') ?? []) e.remove();
+    const text = c ? c.textContent.replace(/\s+/g, ' ') : '', attrs = M ? [...M.querySelectorAll('[aria-label], [placeholder]')].flatMap(e => [e.getAttribute('aria-label') ?? '', e.getAttribute('placeholder') ?? '']).join(' ') : '';
+    shut.forEach(d => { d.open = false; });
+    const sn = root?.querySelector(':scope > nav.sj-stopnav'), sb = [...(sn?.querySelectorAll('a.sj-stopb') ?? [])], top = root?.querySelector(':scope > header.sj-top');
+    const today = M?.querySelector(':scope > section.sj-mtoday'), card = today?.querySelector(':scope > .sj-mcard'), fs = e => (e ? parseFloat(getComputedStyle(e).fontSize) : 0), hh = e => (e ? Math.round(e.getBoundingClientRect().height) : 0);
+    const act = card ? [...card.querySelectorAll('a[href], button, summary')] : [];
+    return {page: !!M, kids: M ? [...M.children].map(e => [...e.classList].find(x => /^sj-(ph|mtoday|mrule|mword|mbasic|mnot|end)$/.test(x)) ?? e.tagName.toLowerCase() + '.' + e.className) : [],
+      tabs: [...(root?.querySelectorAll('nav.sj-tabs a.sj-tab') ?? [])].map(a => ({t: t(a.querySelector('span')), on: a.getAttribute('aria-current') === 'page'})),
+      sub: sn ? {n: root.querySelectorAll('nav.sj-stopnav').length, t: sb.map(t), href: sb.map(a => a.getAttribute('href')), on: sb.filter(a => a.getAttribute('aria-current') === 'page').map(t), main: sn.nextElementSibling === M, under: !!top && sn.getBoundingClientRect().top >= top.getBoundingClientRect().bottom - 1, h: sb.map(hh), fs: sb.map(fs)} : null,
+      tiny, small, red, over: document.documentElement.scrollWidth - innerWidth, text, attrs,
+      today: card ? {kind: today.dataset.kind, i: Number(today.dataset.i), n: today.dataset.n ?? '', label: t(card.querySelector('.sj-mck > span')), big: t(card.querySelector('.sj-mcb')), mean: t(card.querySelector('.sj-mcx')),
+        fs: [fs(card.querySelector('.sj-mck > span')), fs(card.querySelector('.sj-mcb')), fs(card.querySelector('.sj-mcx'))], act: act.length, actH: act.map(hh), inFirst: card.getBoundingClientRect().top + scrollY < innerHeight} : null,
+      rules: [...(M?.querySelectorAll(':scope > section.sj-mrule li.sj-mri') ?? [])].map(li => ({n: li.dataset.n, say: t(li.querySelector('.sj-mrm')), more: t(li.querySelector('.sj-mrx')), q: t(li.querySelector('blockquote p')), pr: !!li.querySelector('.sj-mrt[data-proper]')})),
+      words: [...(M?.querySelectorAll(':scope > section.sj-mword button.sj-mwb') ?? [])].map(b => b.dataset.w ?? ''),
+      basics: [...(M?.querySelectorAll(':scope > section.sj-mbasic li.sj-mbi') ?? [])].map(li => ({big: t(li.querySelector('.sj-mcb')), text: t(li.querySelector('.sj-mcx')), acts: li.querySelectorAll('a[href], button, summary').length})),
+      ask: M?.querySelector(':scope > section.sj-mbasic > a.sj-mgo')?.getAttribute('href') ?? null, askN: M?.querySelectorAll(':scope > section.sj-mbasic a[href], :scope > section.sj-mbasic button').length ?? 0,
+      not4: [...(M?.querySelectorAll(':scope > section.sj-mnot ul.sj-mnl > li') ?? [])].map(t),
+      inp: (() => { const i = M?.querySelector('input.sj-mwi'); return i ? {h: hh(i), fs: fs(i)} : null; })()};
+  });
+  for (const [width, big] of [[390, false], [320, false], [320, true]]) {
+    const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
+    await QUIET(ctx);
+    if (big) await ctx.addInitScript(() => { try { localStorage.setItem('su-big-text', '1'); } catch { /* 저장소 없음 */ } });
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const tag = W + width + (big ? ' 큰 글씨' : '') + ' ';
+    await open(p, '#/m'); await p.waitForSelector('#su main.sj-page[data-page="mind"]', {timeout: 15000}).catch(() => {});
+    const v = await look56(p), lg = await p.evaluate(() => document.documentElement.classList.contains('su-lg'));
+    check(v.page && JSON.stringify(v.kids) === JSON.stringify(ORDER56) && (!big || lg), tag + '가) #/m 명심 쪽 — 머리 → 오늘의 명심 → 원칙 열 가지 → 낱말 찾기 → 초보 상식 → 우리가 하지 않는 일 → 끝 줄', JSON.stringify({kids: v.kids, lg}));
+    check(v.tabs.length === 5 && v.tabs.filter(x => x.on).length === 1 && v.tabs.find(x => x.on)?.t === '멈춤', tag + '가) 켜진 탭 「멈춤」 하나(탭 다섯 그대로)', JSON.stringify(v.tabs));
+    check(!!v.sub && v.sub.n === 1 && JSON.stringify(v.sub.t) === JSON.stringify(['왜 사?', '명심']) && /^#\/q(\/[0-9A-Z]{6})?$/.test(v.sub.href[0] ?? '') && v.sub.href[1] === '#/m' && JSON.stringify(v.sub.on) === JSON.stringify(['명심']) && v.sub.main && v.sub.under && v.sub.h.every(x => x >= 48) && v.sub.fs.every(x => x >= 16.95),
+      tag + '가) 맨 위 갈래 줄 「왜 사? · 명심」 — 명심 켜짐 · 머리 줄 아래 · main 바로 위 · 48 · 17 넘게(C06 ①)', JSON.stringify(v.sub));
+    check(!v.tiny.length && !v.small.length && v.over <= 0 && !v.red.length, tag + '나) 글 17 넘게(서랍을 열어도) · 누르는 곳 48 넘게 · 가로 넘침 0 · 빨강 글 0', JSON.stringify({tiny: v.tiny.slice(0, 4), small: v.small.slice(0, 4), over: v.over, red: v.red.slice(0, 3)}));
+    const words56 = [...screenHits(v.text), ...ruinHits(v.text).map(x => x.word), ...screenHits(v.attrs)];
+    check(!words56.length && !/[㐀-鿿豈-﫿]/.test(v.text + v.attrs) && !/[A-Za-z]/.test(v.text + v.attrs) && !(v.text + v.attrs).includes('%') && !/수익|대박|목표가|원금 보장|미래 전망|오를 것/.test(v.text), tag + '나) 쓰지 않는 말 0 · 한자 · 영어 글자 · 「%」 · 「수익」 0(남의 글 data-proper 빼고 · 이름표 글까지)',
+      JSON.stringify({words56, han: (v.text.match(/[㐀-鿿]/g) ?? []).slice(0, 3), en: (v.text + v.attrs).match(/[A-Za-z]+/g)?.slice(0, 3) ?? []}));
+    { const D = v.today, R8 = v.rules.filter(r => !['8', '9'].includes(r.n)), pool = kind56 === 'rule' ? R8.map(r => [r.say, r.more]) : kind56 === 'word' ? v.words.map(w => [w, null]) : v.basics.map(b => [b.big, b.text]), i = pool.length ? q56 % pool.length : -1;
+      const okBody = !!D && i >= 0 && D.kind === kind56 && D.i === i && D.big === pool[i][0] && (pool[i][1] == null || D.mean === pool[i][1]) && D.mean.length > 0 && D.label === ({rule: '원칙', word: '낱말', basic: '상식'})[kind56] && D.n === (n56 == null ? '' : String(n56))
+        && (kind56 !== 'word' || D.mean === (GL56.get(D.big) ?? D.mean)) && D.act === 1 && D.actH.every(x => x >= 48) && D.fs[0] >= 16.95 && D.fs[1] >= D.fs[2] && D.fs[2] >= D.fs[0] && D.inFirst;
+      check(okBody, tag + '다) 오늘의 명심 = 자료 날짜 ' + (day56 ?? '없음') + '(한 해 ' + (n56 ?? '?') + '째 날) → ' + ({rule: '원칙', word: '낱말', basic: '상식'})[kind56] + ' ' + (i + 1) + '번째 — 이 검사가 따로 셈 · 카드 한 꼴(이름표 · 큰 한 줄 · 풀이 · 단추 하나 48) · 첫 화면 안', JSON.stringify({D, want: pool[i] ?? null, i}).slice(0, 500)); }
+    const MIND56 = MC56.MIND10;
+    check(v.rules.length === 10 && v.rules.every((r, k) => r.n === String(MIND56[k].n) && r.say === MIND56[k].say && r.more === MIND56[k].more && r.q === '「' + MIND56[k].quote + '」' && r.pr)
+      && JSON.stringify(v.basics.map(b => b.big)) === JSON.stringify(BIG56) && v.basics.every(b => b.acts === 0 && b.text.length > 0 && sents56(b.big + '.', b.text).every(x => WHYJS56.includes(x))) && /^#\/q(\/[0-9A-Z]{6})?$/.test(v.ask ?? '') && v.askN === 1 && JSON.stringify(v.not4) === JSON.stringify(NOT4_56)
+      && v.words.length >= 20 && v.words.every((w, k) => !k || v.words[k - 1] < w) && ['꾀', '덜 잃은 꾀', '코스피', '매매일지'].every(w => v.words.includes(w)) && !OLD56.some(w => v.words.includes(w)) && !!v.inp && v.inp.h >= 48 && v.inp.fs >= 18.95,
+      tag + '라) 원칙 열 가지 = 속담 열 줄 글자 그대로 · 짝 손자병법 말 · 남의 글 표시 · 초보 상식 셋 = 「왜 사?」 글 문장 그대로 · 카드 안 단추 0 · 「왜 사?」 고리 하나 · 하지 않는 일 넷 = 첫 쪽 글 · 낱말 단추 가나다(옛 수르 말 0) · 찾기 칸 48 · 19',
+      JSON.stringify({rules: v.rules.filter((r, k) => !(r.say === MIND56[k]?.say && r.more === MIND56[k]?.more && r.pr)).slice(0, 2), basics: v.basics, ask: v.ask, askN: v.askN, not4: v.not4, words: v.words.length, inp: v.inp}).slice(0, 500));
+    pageRules(await measure(p), tag + '쪽 규칙');
+    if (width === 390 && !big) {
+      const typeIn = async q => { await p.fill('#su main input.sj-mwi', q); await p.waitForTimeout(250); return p.evaluate(() => { const o = document.querySelector('#su main .sj-mwo'); return {kind: o?.getAttribute('data-kind') ?? '', big: (o?.querySelector('.sj-mcb')?.textContent ?? '').trim(), mean: (o?.querySelector('.sj-mcx')?.textContent ?? '').trim(), note: (o?.querySelector('.sj-mwn')?.textContent ?? '').trim(), shown: [...document.querySelectorAll('#su main button.sj-mwb')].filter(b => !b.hidden).map(b => b.dataset.w)}; }); };
+      const s1 = await typeIn('코스피'), s2 = await typeIn('종가'), s3 = await typeIn('없는말'), s4 = await typeIn('돈'), s0 = await typeIn('');
+      await p.click('#su main button.sj-mwb[data-w="꾀"]').catch(() => {}); await p.waitForTimeout(250);
+      const s5 = await p.evaluate(() => ({big: (document.querySelector('#su main .sj-mwo .sj-mcb')?.textContent ?? '').trim(), mean: (document.querySelector('#su main .sj-mwo .sj-mcx')?.textContent ?? '').trim(), on: [...document.querySelectorAll('#su main button.sj-mwb[aria-pressed="true"]')].map(b => b.dataset.w)}));
+      check(s1.kind === 'word' && s1.big === '코스피' && s1.mean === GL56.get('코스피') && s2.kind === 'hard' && s2.big === EZ56.get('종가') && s3.kind === 'none' && /찾는 낱말이 없어요/.test(s3.note) && s4.kind === 'some' && s4.shown.length >= 2 && s4.shown.every(w => w.includes('돈'))
+        && s0.kind === 'empty' && s0.shown.length === v.words.length && s5.big === '꾀' && s5.mean.length > 0 && JSON.stringify(s5.on) === JSON.stringify(['꾀']) && !errs.length,
+        tag + '마) 낱말 찾기 — 「코스피」 = 쉬운 말 사전 뜻 · 「종가」 = 「' + EZ56.get('종가') + '」 · 없는 말 = 「찾는 낱말이 없어요」 · 「돈」 = 「돈」 든 낱말만 · 지우면 모두 · 단추 「꾀」 = 그 뜻 · 오류 0', JSON.stringify({s1, s2, s3, s4: {kind: s4.kind, shown: s4.shown}, s0: {kind: s0.kind, n: s0.shown.length}, s5, errs: errs.slice(0, 2)}).slice(0, 700));
+      // 바) 「왜 사?」 쪽 갈래 줄 — 첫 물음에 있음 · 「명심」을 누르면 #/m · 둘째 물음부터 없음(답 셋이 첫 화면 안)
+      await open(p, '#/q'); await p.waitForSelector('#su .su-a', {timeout: 15000}).catch(() => {});
+      const q1 = await p.evaluate(() => { const sn = document.querySelector('#su > nav.sj-stopnav'), sb = [...(sn?.querySelectorAll('a.sj-stopb') ?? [])]; return {n: document.querySelectorAll('#su > nav.sj-stopnav').length, t: sb.map(a => (a.textContent ?? '').trim()), on: sb.filter(a => a.getAttribute('aria-current') === 'page').map(a => (a.textContent ?? '').trim()), main: sn?.nextElementSibling?.matches('main.sj-page[data-page="why"]') ?? false, bar: document.querySelectorAll('#su > div.sj-tbar').length}; });
+      await (await p.$$('#su .su-a'))[0]?.click().catch(() => {}); await p.waitForTimeout(300);
+      const q2 = await p.evaluate(() => { const a = [...document.querySelectorAll('#su .su-a')].at(-1)?.getBoundingClientRect(), tb = document.querySelector('#su .sj-tabs')?.getBoundingClientRect(); return {n: document.querySelectorAll('#su > nav.sj-stopnav').length, low: a ? Math.round(a.bottom + scrollY) : null, tabs: tb ? Math.round(tb.top) : null, prev: !!document.querySelector('#su .su-reply.su-prev')}; });
+      await open(p, '#/q'); await p.waitForSelector('#su > nav.sj-stopnav a.sj-stopb[href="#/m"]', {timeout: 15000}).catch(() => {});
+      await p.click('#su > nav.sj-stopnav a.sj-stopb[href="#/m"]').catch(() => {}); await p.waitForSelector('#su main.sj-page[data-page="mind"]', {timeout: 15000}).catch(() => {});
+      const go = await p.evaluate(() => ({hash: location.hash, page: document.querySelector('#su main.sj-page')?.getAttribute('data-page') ?? ''}));
+      check(q1.n === 1 && JSON.stringify(q1.t) === JSON.stringify(['왜 사?', '명심']) && JSON.stringify(q1.on) === JSON.stringify(['왜 사?']) && q1.main && q1.bar === 0 && q2.prev && q2.n === 0 && q2.low != null && q2.tabs != null && q2.low <= q2.tabs && go.hash === '#/m' && go.page === 'mind',
+        tag + '바) 「왜 사?」 첫 물음 맨 위 갈래 줄(「왜 사?」 켜짐 · 도구 줄 없음 그대로) · 「명심」을 누르면 #/m · 둘째 물음부터 줄 없음 · 답 셋 첫 화면 안(주문 1120-0001)', JSON.stringify({q1, q2, go}));
+    }
+    check(!errs.length, tag + '쪽 오류 0', errs.slice(0, 3).join(' | '));
+    await ctx.close();
+  }
+  { // 사) 영어판 #/m — 한국어 글 0(속담 · 손자병법 말 · 낱말 뜻까지 · data-proper 남의 이름은 빼고) · 쪽 이름 영어 · 넘침 0
+    const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
+    await QUIET(ctx);
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await p.goto(base + '/su/?hl=en&v=' + Date.now() + '#/m', {waitUntil: 'networkidle'}).catch(() => {}); await p.waitForSelector('#su main.sj-page[data-page="mind"]', {timeout: 15000}).catch(() => {}); await p.waitForTimeout(1200);
+    await p.fill('#su main input.sj-mwi', 'kospi').catch(() => {}); await p.waitForTimeout(600); // 영어판은 단추에 보이는 영어 글로도 찾음(「kospi」 → 코스피 뜻)
+    const e = await p.evaluate(() => { const H = /[가-힣]/, out = []; const w = document.createTreeWalker(document.getElementById('su'), NodeFilter.SHOW_TEXT); let n;
+      while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (t && H.test(t) && !n.parentElement.closest('script, style') && (!n.parentElement.closest('[data-proper]') || n.parentElement.closest('section.sj-mrule, section.sj-mtoday'))) out.push(t.slice(0, 30)); } // 속담(남의 글 표시 · 목록과 오늘의 명심 카드)도 영어 짝이 있어 함께 봄
+      return {lang: document.documentElement.lang, title: document.title, left: out, mean: (document.querySelector('#su main .sj-mwo .sj-mcx')?.textContent ?? '').trim(), wide: document.documentElement.scrollWidth <= innerWidth + 1}; });
+    const EN56 = (await import('../../../site/su/su-en-dict.js')).EX, want56 = EN56[GL56.get('코스피') ?? ''] ?? null; // 코스피 뜻의 영어 짝(글만 든 파일)
+    check(e.lang === 'en' && !e.left.length && !/[가-힣]/.test(e.title) && !!want56 && e.mean === want56 && e.wide && !errs.length, W + '사) 영어판 #/m — 한국어 글 0(속담 · 손자병법 말 · 낱말 뜻까지) · 「kospi」로 찾으면 코스피 뜻(영어) · 쪽 이름 영어 · 넘침 0 · 오류 0', JSON.stringify({...e, left: e.left.slice(0, 6), errs: errs.slice(0, 2)}).slice(0, 600));
+    await ctx.close();
+  }
+}
+{ // 55 주문 1130-1243(사장님 2026-11-30(서울) 12:43 「내 지인들이 소자병법을 보고 제안한 내용이다 … 이제안대로 만들어야 하는데 정말 초 전문가 답게」 · 13:23 「어 맞아」 · 14:07 이어서 — 박승혁 님 「회사」 메뉴 · 설계 prep36/C05.md)
+  //   #/c/005930 · 하는 일 자료가 빈 회사 하나(D04 ⑤): 찾기 → ① 한눈에 → ② 하는 일 → ③ 번 돈 세 해 → ④ 조심할 것 셋 → ⑤ 지나온 길과 요즘 소식 → 고른 꾀 → 사기 전에 멈춤 → 더 알아보기 → 끝 줄
+  //   숫자 = 이 검사가 자료로 따로 셈(co6Want) · 새 판 자기 값(close · high52 · low52)과도 맞댐 · 지금 값이 첫 화면 안(390 · 탭 줄 위) · 하는 일이 빈 회사는 「○○ 분야 회사예요」 + 까닭 한 줄
+  //   쓰지 않을 말 0 · 한자 · 영어 글자 · 「%」 0(한국어판 쪽 모두 · 남의 이름 빼고) · 「전망」 0 · 남이 쓴 뉴스 · 알림 제목 0 · 빨강은 오른 숫자에만 · 글 17 넘게 · 누르는 곳 48 넘게
+  //   390 · 320 · 320 큰 글씨 가로 넘침 · 글 무너짐 · 잘림 0 · 영어판 여섯 칸 한글 0 · 화면 오류 0
+  const W = '55 ', SIX = ['section.sj-cofind', 'section.sj-cog', 'section.sj-cowk', 'section.sj-cofn', 'section.sj-cowr', 'section.sj-copa'], NEXT = ['section.sj-cok', 'section.sj-costop', 'section.sj-colink', 'footer.sj-end'];
+  const noDo = co => !(typeof co?.c?.products === 'string' && co.c.products.trim());
+  const empty = await (async () => { for (const c of ['042700', '021240', '058470', '103590']) if (noDo(await J('/atlas/data/co/' + c + '.json').catch(() => ({c: {products: 'x'}})))) return c;
+    const mf = await J('/data/atlas11/view/manifest.json').catch(() => null); for (const k of Object.keys(mf?.files ?? {}).filter(x => /^stocks\/[0-9A-Z]{6}\.json$/.test(x))) if (noDo(await J('/atlas/data/co/' + k.slice(7, 13) + '.json').catch(() => ({c: {products: 'x'}})))) return k.slice(7, 13);
+    return null; })();
+  const CODES = ['005930', empty].filter(Boolean), SAM = '통신 및 방송 장비 제조(무선) 제품, 반도체 제조(메모리) 제품, 전자부품 제조(디스플레이) 제품, 영상 및 음향기기 제조(영상기기) 제품 등';
+  check(CODES.length === 2, W + '하는 일 자료가 빈 회사 하나를 자료에서 고름(D04 ⑤)', String(empty));
+  const BAD55 = /전망|목표가|원금 보장|대박|수익/;
+  for (const [width, big] of [[390, false], [320, false], [320, true]]) {
+    const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: 'reduce'});
+    await QUIET(ctx); await ctx.addInitScript(b => { try { localStorage.setItem('su-big-text', b ? '1' : '0'); localStorage.removeItem('su-lang'); } catch { /* 저장소 없음 */ } }, big);
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200))); p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); });
+    const WW = W + '[' + width + (big ? ' · 큰 글씨' : '') + '] ';
+    for (const code of CODES) {
+      await open(p, '#/c/' + code); await p.waitForFunction(() => !!document.querySelector('#su main.sj-page[data-page="co"] > section.sj-cog'), null, {timeout: 15000}).catch(() => {}); await p.waitForTimeout(300);
+      const g = await p.evaluate(([SIX, NEXT]) => {
+        const main = document.querySelector('#su main.sj-page[data-page="co"]'); if (!main) return null;
+        const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), q = s => main.querySelector(s), qa = s => [...main.querySelectorAll(s)], W0 = innerWidth;
+        const kids = [...main.children].map(e => e.tagName.toLowerCase() + '.' + [...e.classList].join('.')), sixE = SIX.map(s => main.querySelector(':scope > ' + s));
+        const order = sixE.every((e, i) => e && e === main.children[i]) && NEXT.every((s, i) => { const e = main.querySelector(':scope > ' + s); return e && e.compareDocumentPosition(sixE[5]) & 2 && (!i || e.compareDocumentPosition(main.querySelector(':scope > ' + NEXT[i - 1])) & 2); });
+        const vis = e => { if (e.closest('details:not([open]) > :not(summary)')) return false; const r = e.getBoundingClientRect(); if (!r.width || !r.height) return false; for (let x = e; x && x !== document.body; x = x.parentElement) { const c = getComputedStyle(x); if (c.display === 'none' || c.visibility === 'hidden') return false; } return true; };
+        const tiny = [], small = [], bad = [], red = [];
+        for (const sec of sixE.filter(Boolean)) {
+          const tw = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) { const x = n.nodeValue.trim(); if (!x || !vis(n.parentElement)) continue; const fs = parseFloat(getComputedStyle(n.parentElement).fontSize); if (fs < 16.95) tiny.push(x.slice(0, 16) + ' ' + fs); }
+          for (const a of sec.querySelectorAll('a[href], button, summary, input')) { if (!vis(a)) continue; const r = a.getBoundingClientRect(); if (r.width < 47.5 || r.height < 47.5) small.push(t(a).slice(0, 16) + ' ' + Math.round(r.width) + '×' + Math.round(r.height)); }
+          for (const e of sec.querySelectorAll('*')) {
+            const cs = getComputedStyle(e), m = /rgba?\((\d+), (\d+), (\d+)/.exec(cs.color); if (m && +m[1] > 170 && +m[2] < 90 && +m[3] < 90 && !e.closest('[data-m="up"]') && t(e)) red.push(t(e).slice(0, 16));
+            const own = [...e.childNodes].filter(x => x.nodeType === 3).map(x => x.textContent).join('').replace(/\s+/g, ' ').trim(), ch = own.replace(/\s/g, '').length; if (ch < 3 || e.closest('svg') || !vis(e)) continue;
+            const r = e.getBoundingClientRect(), fs = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight) || fs * 1.45, hh = r.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - parseFloat(cs.borderTopWidth) - parseFloat(cs.borderBottomWidth), lines = Math.max(1, Math.round(hh / lh));
+            if (ch >= 4 && ((lines >= 3 && ch / lines < 3) || (lines >= 2 && ch / lines < 2.2))) bad.push(['세로', own.slice(0, 16), lines]);
+            if (r.right > W0 + 1 || r.left < -1) bad.push(['넘침', own.slice(0, 16), Math.round(r.left), Math.round(r.right)]);
+            if (/hidden|clip/.test(cs.overflowX + ' ' + cs.overflow) && e.scrollWidth > e.clientWidth + 2 && cs.textOverflow !== 'ellipsis') bad.push(['잘림', own.slice(0, 16)]);
+          }
+        }
+        const clean = document.getElementById('su').cloneNode(true); for (const e of clean.querySelectorAll('[data-proper], svg, script, style')) e.remove();
+        const pageT = clean.textContent.replace(/\s+/g, ' '), sixT = sixE.filter(Boolean).map(e => { const c = e.cloneNode(true); for (const x of c.querySelectorAll('[data-proper]')) x.remove(); return c.innerText ?? c.textContent; }).join('\n');
+        const nowR = q('section.sj-cog .sj-cgp')?.getBoundingClientRect(), tabR = document.querySelector('#su .sj-tabs')?.getBoundingClientRect();
+        const drop = q('section.sj-cowr li.sj-cw[data-w="drop"]'), debt = q('section.sj-cowr li.sj-cw[data-w="debt"]');
+        return {kids, order, tiny, small, bad, red, over: document.documentElement.scrollWidth - innerWidth, pageT, sixT, firstIn: !!nowR && !!tabR && nowR.bottom <= tabR.top && nowR.top >= 0,
+          now: t(q('section.sj-cog .sj-cgp')), date: t(q('section.sj-cog .sj-cgd')), m: q('section.sj-cog .sj-cgm')?.getAttribute('data-m') ?? '', move: t(q('section.sj-cog .sj-cgmt')), yk: t(q('section.sj-cog .sj-cgyk')), lo: t(q('section.sj-cog .sj-cglo b')), hi: t(q('section.sj-cog .sj-cghi b')),
+          from: q('section.sj-cowk')?.getAttribute('data-from') ?? '', says: qa('section.sj-cowk p.sj-cwk').map(t), note: t(q('section.sj-cowk p.sj-cxs')),
+          fin: qa('section.sj-cofn div.sj-cfg').map(e => [e.getAttribute('data-k'), [...e.querySelectorAll('li.sj-cfr')].map(li => [li.getAttribute('data-year'), t(li.querySelector('.sj-cfv'))])]), shrink: t(q('section.sj-cofn .sj-cfs')),
+          drop: {title: t(drop?.querySelector('.sj-cwk > b')), v: t(drop?.querySelector('.sj-cwv > b')), lines: [...(drop?.querySelectorAll('p.sj-cwd') ?? [])].map(t)},
+          debt: [...(debt?.querySelectorAll('ul.sj-cwdb > li') ?? [])].map(li => [t(li.querySelector('span')), t(li.querySelector('b'))]), warn: [...(q('section.sj-cowr .sj-cwx')?.children ?? [])].map(t).join(' '),
+          spans: qa('section.sj-copa ul.sj-cpsp > li').map(li => [li.getAttribute('data-span'), t(li.querySelector('b')), li.getAttribute('data-m')]), news: qa('section.sj-copa ul.sj-cpnw > li').map(li => [li.getAttribute('data-k'), t(li.querySelector('.sj-cnwn')), t(li.querySelector('.sj-cnwd'))])};
+      }, [SIX, NEXT]);
+      const at = WW + '#/c/' + code + ' ';
+      if (!g) { check(false, at + '회사 쪽이 열림', ''); continue; }
+      check(g.order, at + '가) 차례 — 찾기 → 한눈에 → 하는 일 → 번 돈 세 해 → 조심할 것 셋 → 지나온 길과 요즘 소식(쪽 맨 위 여섯) → 고른 꾀 → 사기 전에 멈춤 → 더 알아보기 → 끝 줄(C05)', g.kids.join(' ').slice(0, 400));
+      check(g.over <= 0 && !g.bad.length, at + '나) 가로 넘침 · 글 무너짐 · 잘림 0(여섯 칸)', JSON.stringify({over: g.over, bad: g.bad.slice(0, 4)}));
+      check(!g.tiny.length && !g.small.length, at + '다) 글 17px 넘게 · 누르는 곳 48 × 48 넘게(여섯 칸)', JSON.stringify({tiny: g.tiny.slice(0, 3), small: g.small.slice(0, 3)}));
+      if (width !== 390) continue;
+      const w = await co6Want(code).catch(() => null), v = w?.view0, hits = [...screenHits(g.sixT), ...ruinHits(g.sixT).map(x => x.word)], extra = BAD55.exec(g.sixT)?.[0] ?? null;
+      const gotN = {now: g.now, date: g.date, m: g.m, move: g.move, yk: g.yk, lo: g.lo, hi: g.hi, fin: g.fin, shrink: g.shrink, drop: g.drop, debt: g.debt, spans: g.spans, news: g.news, warn: g.warn};
+      const wantN = w ? {now: w.nowT, date: w.dateT, m: w.m, move: w.moveT, yk: w.yk, lo: w.loT, hi: w.hiT, fin: w.fin, shrink: w.shrinkT, drop: w.drop, debt: w.debt, spans: w.spans, news: w.news, warn: w.warnT} : null;
+      const diff = wantN ? Object.keys(wantN).filter(k => JSON.stringify(wantN[k]) !== JSON.stringify(gotN[k])) : ['data'];
+      check(!diff.length, at + '라) 숫자 = 자료 — 지금 값 · 날 · 어제보다 · 1년 가장 낮을 때 · 높을 때 · 번 돈 세 해 · 줄어든 해 · 가장 크게 떨어진 때(날 둘 · 100원이) · 빚 · 1주 · 1달 · 1년 100원이 · 뉴스 · 회사 알림 수와 날 · 시장 조심 알림(이 검사가 co · days · 새 판으로 따로 셈)',
+        JSON.stringify(diff.map(k => [k, gotN[k], wantN?.[k]])).slice(0, 600));
+      const vOk = !v || w.src === 'co' || (g.now === new Intl.NumberFormat('ko-KR').format(v.close) + '원' && (w.n < 252 || (w.hi === v.info?.high52 && w.lo === v.info?.low52)));
+      check(vOk, at + '마) 새 판 자기 값과 같음 — 지금 값 = close · 1년 가장 높을 때 · 낮을 때 = info.high52 · low52(판 셈과 화면 셈이 같은 한 해)', JSON.stringify({src: w?.src, now: g.now, close: v?.close, hi: w?.hi, high52: v?.info?.high52, lo: w?.lo, low52: v?.info?.low52}));
+      const workOk = code === empty ? g.from === 'sector' && JSON.stringify(g.says) === JSON.stringify([w?.sector + ' 분야 회사예요.']) && g.note === '하는 일 자료가 없어 분야만 적었어요.'
+        : g.from === 'products' && g.says.length >= 1 && g.says.every(x => /요\.$/.test(x) && x.replace(/\s/g, '').length <= 30) && (w?.products !== SAM || JSON.stringify(g.says) === JSON.stringify(['무선 통신 기계, 반도체, 화면 부품, 영상 기계를 만들어요.']));
+      check(workOk, at + '바) 하는 일 — ' + (code === empty ? '자료가 빈 회사는 「' + (w?.sector ?? '?') + ' 분야 회사예요.」 + 까닭 한 줄(D04 ⑤ · 지어내지 않음)' : '회사가 쓴 말을 쉬운 말로(A04 ③ 표 · 한 문장 30자 안)'), JSON.stringify({from: g.from, says: g.says, note: g.note}));
+      const title = (w?.titles ?? []).find(x => g.sixT.includes(x)) ?? null;
+      check(!hits.length && !extra && !title && !/[A-Za-z%]|[㐀-䶿一-鿿]/.test(g.pageT), at + '사) 쓰지 않을 말 · 「전망」 · 「목표가」 · 「수익」 0(여섯 칸) · 남이 쓴 뉴스 · 알림 제목 0 · 한국어판 쪽 모두 한자 · 영어 글자 · 「%」 0(남의 이름 빼고)',
+        JSON.stringify({hits, extra, title, bad: (/[A-Za-z%]|[㐀-䶿一-鿿]/.exec(g.pageT) ?? [null])[0], at: g.pageT.slice(Math.max(0, g.pageT.search(/[A-Za-z%]|[㐀-䶿一-鿿]/) - 20), g.pageT.search(/[A-Za-z%]|[㐀-䶿一-鿿]/) + 20)}));
+      check(!g.red.length && g.firstIn, at + '아) 빨강은 오른 숫자에만(어제보다 · 1주 · 1달 · 1년) · 지금 값이 첫 화면 안(탭 줄 위)', JSON.stringify({red: g.red.slice(0, 3), firstIn: g.firstIn}));
+    }
+    check(!errs.length, WW + '화면 오류 0', errs.slice(0, 3).join(' / '));
+    await ctx.close();
+  }
+  { // 영어판 — 여섯 칸에 한글 0(회사 이름 같은 남의 이름 data-proper 빼고 · 주문 1127-2320 영어판 · D07 「새 글마다 짝」)
+    const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
+    await QUIET(ctx);
+    const p = await ctx.newPage(), left = [];
+    for (const code of CODES) {
+      await p.goto(base + '/su/?hl=en#/c/' + code, {waitUntil: 'networkidle', timeout: 30000}).catch(() => {});
+      await p.waitForFunction(() => document.documentElement.lang === 'en' && !!document.querySelector('#su main.sj-page[data-page="co"] > section.sj-cog'), null, {timeout: 15000}).catch(() => {}); await p.waitForTimeout(1200);
+      const g = await p.evaluate(SIX => { const out = []; for (const s of SIX) { const e = document.querySelector('#su main.sj-page[data-page="co"] > ' + s); if (!e) { out.push('칸 없음 ' + s); continue; } const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const x = n.nodeValue.trim(); if (x && /[가-힣]/.test(x) && !n.parentElement.closest('[data-proper]')) out.push(x.slice(0, 30)); } }
+        return {lang: document.documentElement.lang, out}; }, SIX);
+      if (g.lang !== 'en' || g.out.length) left.push(code + ' ' + g.lang + ' ' + JSON.stringify(g.out.slice(0, 6)));
+    }
+    check(!left.length, W + '[390 · 영어판] 여섯 칸에 한글 0(남의 이름 빼고 · 새 글마다 영어 짝 — su-en-dict.js · su-en.js)', left.join(' | ').slice(0, 500));
+    await ctx.close();
+  }
+}
+{ // 57 주문 1130-1243 둘째 판 바(사장님 2026-11-30(서울) 12:43 지인 두 분 제안 · 13:23 「어 맞아」 · 14:07 이어서 — 박승혁 님 「기록(매수 이유 · 금액 · 매수 가격 · 현재 수익률 · 판단)」 · 「과거 기록」 · prep36 C07 · B09 · C08)
+  //   가) 「왜 사?」 결과 — 「먼저, 잃을 수 있는 돈」 바로 밑 접힌 칸 「내 공책 한 장 · 적지 않아도 돼요」(처음엔 닫힘) · 칸 넷(왜 사요? 40자 · 넣을 돈 · 내가 산 값 · 값이 내리면 팔 곳) · 돈 칸 밑 읽기
+  //       적으면 이 휴대폰 열쇠 su-buy-v1 한 장(끈 = 방금 남긴 매매일지 줄 at) · 매매일지 줄 꼴 그대로 · 「다시 정해 보기」로 다시 끝내면 공책도 새 줄로(옛 줄은 지우지 않음)
+  //   나) 매매일지 — 줄마다 「샀어요 / 안 샀어요」(48 넘게) · 산 값을 적은 줄만 「지금 얼마?」 = 산 뒤 가장 낮을 때 먼저 · 그다음 지금(이 검사가 회사 값 · 장날로 따로 센 「100원이 ○원」 · 넣은 돈으로) · 내린 값만 파랑 · 빨강 0
+  //   다) 한 달 전 약속 — 그날 내가 쓴 글이 「그날 정한 대로 했어?」(글 그대로)보다 먼저
+  //   라) 기록 한눈에(#/l/a) — 「그때와 지금」이 7단 길 바로 아래(맨 위는 7단 길 · 주문 1127-1457) · 처음 = 가장 옛 기록 · 날 · 줄 = 이 검사가 su21.json sunLog × 정산 장부로 따로 센 것(회사 · 그날 값 · 지금 값 · 많이 내린 것부터)
+  //       · 내린 곳 · 오른 곳 · 그대로 수 · 모든 회사에 나눠 넣었으면(장부 길 mk) · 「다음 기록 ›」 · 기록이 없으면 까닭 한 줄(억지로 채우지 않음)
+  //   마) 새 칸 글 17 넘게 · 누르는 곳 48 넘게 · 쓰지 않는 말 · 매수 · 매도 · 수익률 0 · 한자 · 영어 · 「%」 0(회사 이름 · 내가 쓴 글 빼고) · 390 · 320 · 320 큰 글씨 쪽 넘침 0 · 오류 0
+  //   바) 영어판 — 그때와 지금 · 내 공책 · 지금 얼마? · 그날 내 글 칸에 한글 0(회사 이름 · 내가 쓴 글 빼고)
+  const W = '57 ', KEY57 = 'su-buy-v1', WK57 = 'atlas:godori-why', KR57 = /^g(0[1-9]|[12]\d|3[0-6])$/, D57 = /^\d{4}-\d{2}-\d{2}$/, QC57 = '005930';
+  const [T57, S57, DD57, CO57] = await Promise.all([J('/su/data/su21.json').catch(() => null), J('/su/data/su21-settle.json').catch(() => null), J('/atlas/data/days.json').then(x => (Array.isArray(x?.dates) ? x.dates : [])).catch(() => []), J('/atlas/data/co/' + QC57 + '.json').catch(() => null)]);
+  const F57 = v => Math.round(v).toLocaleString('ko-KR'), md57 = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', w57 = v => '100원이 ' + v.toLocaleString('ko-KR', {maximumFractionDigits: 1}) + '원', r57 = (x, b) => Math.round(x / b * 1000) / 10;
+  const BAN57 = /매수|매도|수익률|수익|%|[A-Za-z]|[一-鿿]/;
+  // 그때와 지금 — 화면 코드(su-note-core.js thenNowOf · su-sonja-kkoe.js settleRows)를 쓰지 않고 장부에서 따로 셈
+  const tnWant = (() => {
+    const sun = Array.isArray(T57?.sunLog?.rows) ? T57.sunLog.rows : [], days = [], seen = new Set();
+    for (const x of sun.filter(x => x && D57.test(String(x.day ?? '')) && KR57.test(String(x.k ?? ''))).sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : 0))) if (!seen.has(x.day)) { seen.add(x.day); days.push({day: x.day, k: x.k}); }
+    if (!S57 || !Array.isArray(S57.buys) || !Array.isArray(S57.kinds)) return [];
+    const mk = d => (S57.mk && typeof S57.mk[d] === 'number' && S57.mk[d] > 0 ? S57.mk[d] : null), avg = xs => Math.round(xs.reduce((s, x) => s + x, 0) / xs.length * 1000) / 10;
+    return days.map(({day, k}) => {
+      const got = new Set(), L = [];
+      for (const b of S57.buys) {
+        if (!Array.isArray(b) || b[0] !== day || S57.kinds[b[1]] !== k || !(typeof b[3] === 'number' && b[3] > 0)) continue;
+        const nw = S57.now?.[b[2]], ok = Array.isArray(nw) && typeof nw[0] === 'number' && nw[0] > 0, now = ok ? nw[0] : b[3], nd = ok ? nw[1] : day;
+        if (!(typeof nd === 'string' && D57.test(nd) && nd > day) || got.has(b[2])) continue;
+        got.add(b[2]);
+        const nm = Array.isArray(S57.co?.[b[2]]) && typeof S57.co[b[2]][0] === 'string' && S57.co[b[2]][0] ? S57.co[b[2]][0] : b[2];
+        L.push({code: b[2], name: nm, buy: b[3], now, nd, m: mk(day) && mk(nd) ? mk(nd) / mk(day) : null});
+      }
+      L.sort((a, b) => a.now / a.buy - b.now / b.buy || String(a.code).localeCompare(String(b.code)));
+      const both = L.filter(r => r.m != null), nowDay = L.reduce((a, r) => (r.nd > a ? r.nd : a), '');
+      return {day, k, L, nowDay, dn: L.filter(r => r.now < r.buy).length, up: L.filter(r => r.now > r.buy).length, eq: L.filter(r => r.now === r.buy).length, n: both.length, pick: both.length ? avg(both.map(r => r.now / r.buy)) : null, mkt: both.length ? avg(both.map(r => r.m)) : null};
+    }).filter(g => g.L.length);
+  })();
+  const tnRows = g => g.L.map(r => ({code: r.code, name: r.name, k: md57(g.day) + ' · ' + (+g.k.slice(1)) + '번째 꾀가 고름', v: '그날 ' + F57(r.buy) + '원 → 지금 ' + F57(r.now) + '원' + (r.nd !== g.nowDay ? ' · ' + md57(r.nd) + ' 마지막 값' : ''),
+    g: r.now === r.buy ? '그대로' : (r.now > r.buy ? '▲' : '▼') + F57(Math.abs(r.now - r.buy)) + '원'}));
+  // 지금 얼마? — 회사 값(co close · k0) × 장날(days.json)로 따로 셈 · 산 날 = 끝에서 스물한 번째 장날(그 뒤 값이 있게)
+  const cl57 = Array.isArray(CO57?.close) ? CO57.close : [], k057 = Number.isInteger(CO57?.k0) ? CO57.k0 : 0, d057 = DD57.length > 21 ? DD57[DD57.length - 21] : null;
+  const buy57 = (() => { const j = d057 ? DD57.indexOf(d057) - k057 : -1, v = cl57[j]; return typeof v === 'number' && v > 0 ? v : 10000; })(), amt57 = 1000000;
+  const worthWant = (() => { if (!d057 || !cl57.length) return null; let lo = null, loDay = null, now = null, nowDay = null;
+    cl57.forEach((c, j) => { const d = DD57[j + k057]; if (typeof d !== 'string' || d < d057 || !(typeof c === 'number' && c > 0)) return; if (lo == null || c < lo) { lo = c; loDay = d; } if (nowDay == null || d >= nowDay) { now = c; nowDay = d; } });
+    const st = v => (v < 100 ? 'dn' : v > 100 ? 'up' : 'eq'); // 「100원이 ○원」 반올림한 값으로(화면과 같은 잣대)
+    return now == null ? null : [['lo', '산 뒤 가장 낮을 때', w57(r57(lo, buy57)), md57(loDay), '넣은 돈으로 치면 ' + F57(amt57 * lo / buy57) + '원', st(r57(lo, buy57))],
+      ['now', '지금', w57(r57(now, buy57)), md57(nowDay) + ' 마지막 값', '넣은 돈으로 치면 ' + F57(amt57 * now / buy57) + '원', st(r57(now, buy57))]]; })();
+  /** 새 칸 잣대 — 보이는 글 17 넘게 · 누르는 곳 48 넘게 · 쓰지 않는 말 0(회사 이름 · 내가 쓴 글 data-proper 빼고) · 빨강 0(오른 값 줄 ▲ 빼고 — 그때와 지금만) · 쪽 넘침 */
+  const RULE57 = sels => {
+    const els = sels.flatMap(q => [...document.querySelectorAll(q)]), vis = e => { if (e.closest('details:not([open]) > :not(summary), [hidden]')) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+    const own = e => [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.nodeValue).join('').replace(/\s+/g, ' ').trim();
+    const texts = els.flatMap(r => [r, ...r.querySelectorAll('*')]).filter(e => !e.closest('svg') && own(e) && vis(e));
+    const small = texts.filter(e => parseFloat(getComputedStyle(e).fontSize) < 16.95).map(e => own(e).slice(0, 14) + ' ' + getComputedStyle(e).fontSize);
+    const taps = els.flatMap(r => [...r.querySelectorAll('a[href], button, summary, input')]).filter(vis), low = taps.filter(e => e.getBoundingClientRect().height < 47.5).map(e => (e.textContent || e.getAttribute('aria-label') || e.className).trim().slice(0, 14) + ' ' + Math.round(e.getBoundingClientRect().height));
+    const clean = els.map(r => { const k = r.cloneNode(true); for (const x of k.querySelectorAll('[data-proper], svg, [hidden]')) x.remove(); return (k.textContent ?? '').replace(/\s+/g, ' '); }).join(' ');
+    const red = els.flatMap(r => [r, ...r.querySelectorAll('*')]).filter(e => !e.closest('.sj-tng') && vis(e)).filter(e => { const q = /rgba?\((\d+), (\d+), (\d+)/.exec(getComputedStyle(e).color); return !!q && +q[1] > 170 && +q[2] < 90 && +q[3] < 90; }).map(e => own(e).slice(0, 12));
+    return {n: els.length, small: small.slice(0, 4), low: low.slice(0, 4), clean, red: red.slice(0, 3), over: document.documentElement.scrollWidth - innerWidth};
+  };
+  const okRule = g => g.n > 0 && !g.small.length && !g.low.length && !screenHits(g.clean).length && !BAN57.test(g.clean) && !g.red.length && g.over <= 0;
+  const whyR = g => JSON.stringify({small: g.small, low: g.low, words: screenHits(g.clean), ban: (g.clean.match(BAN57) ?? [])[0] ?? null, red: g.red, over: g.over}).slice(0, 300);
+  for (const [width, big] of [[390, false], [320, false], [320, true]]) {
+    const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: 'reduce'});
+    await QUIET(ctx);
+    await ctx.addInitScript(b => { try { localStorage.setItem('su-big-text', b ? '1' : '0'); } catch { /* 저장소 없음 */ } }, big);
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const Wd = W + width + (big ? ' 큰 글씨' : '') + ' ', main = width === 390 && !big;
+    // 가) 「왜 사?」 결과 — 답은 첫째씩 · 7번만 「안 정함」(쉬어 가는 답 → 「팔 곳 다시 정해 보기」)
+    await open(p, '#/q/' + QC57); await p.waitForSelector('#su .su-a', {timeout: 15000}).catch(() => {});
+    for (let i = 0; i < 11; i++) { const b = (await p.$$('#su .su-a'))[i === 6 ? 2 : 0]; if (!b) break; await b.click(); await p.waitForTimeout(200); }
+    await p.waitForTimeout(400);
+    const look = () => p.evaluate(k => { const d = document.querySelector('#su details.su-note1'), lf = document.querySelector('#su section.su-lossf'), t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim();
+      return {has: !!d, n: document.querySelectorAll('#su details.su-note1').length, after: !!d && !!lf && lf.nextElementSibling === d, open: !!d?.open, sum: t(d?.querySelector('summary > span')), sumH: Math.round(d?.querySelector('summary')?.getBoundingClientRect().height ?? 0),
+        labels: [...(d?.querySelectorAll('label.su-nbl > .su-nbt > span:first-child') ?? [])].map(t), max: d?.querySelector('input.su-nbw')?.getAttribute('maxlength') ?? null, reason: d?.querySelector('input.su-nbw')?.value ?? null, msg: t(d?.querySelector('.su-nbm')),
+        recs: (() => { try { return JSON.parse(localStorage.getItem(k[0]) || '[]'); } catch { return null; } })(), notes: (() => { try { return JSON.parse(localStorage.getItem(k[1]) || '[]'); } catch { return null; } })(), fix: !!document.querySelector('#su button.su-fix')}; }, [WK57, KEY57]);
+    const a0 = await look();
+    await p.click('#su details.su-note1 > summary').catch(() => {}); await p.waitForTimeout(250);
+    const rA = await p.evaluate(RULE57, ['#su details.su-note1', '#su section.su-lossf']);
+    check(a0.has && a0.n === 1 && a0.after && !a0.open && a0.sum === '내 공책 한 장 · 적지 않아도 돼요' && a0.sumH >= 47.5 && JSON.stringify(a0.labels) === JSON.stringify(['왜 사요?', '넣을 돈(원)', '내가 산 값(원)', '값이 내리면 팔 곳(원)']) && a0.max === '40' && okRule(rA) && !errs.length,
+      Wd + '가) 「왜 사?」 결과 — 「먼저, 잃을 수 있는 돈」 바로 밑 접힌 칸 「내 공책 한 장 · 적지 않아도 돼요」(처음 닫힘 · 48 넘게) · 칸 넷(왜 사요? 40자 · 넣을 돈 · 내가 산 값 · 값이 내리면 팔 곳) · 글 17 · 누르는 곳 48 · 쓰지 않는 말 · 「%」 · 영어 0 · 넘침 0', JSON.stringify({...a0, recs: undefined, notes: undefined}).slice(0, 300) + ' ' + whyR(rA) + ' ' + errs.slice(0, 2).join(' | '));
+    const REASON = '오래 지켜볼 회사라서 조금만 사 봐요';
+    await p.fill('#su details.su-note1 input.su-nbw', REASON).catch(() => {}); await p.fill('#su details.su-note1 input.su-nba', '1000000').catch(() => {}); await p.fill('#su details.su-note1 input.su-nbs', '50,000').catch(() => {});
+    const rd = await p.evaluate(() => [...document.querySelectorAll('#su details.su-note1 .su-nbh')].map(e => (e.textContent ?? '').trim()));
+    await p.click('#su details.su-note1 button.su-nbgo').catch(() => {}); await p.waitForTimeout(250);
+    const a1 = await look(), rec0 = a1.recs?.[0], note0 = (a1.notes ?? []).find(o => o?.from === rec0?.at);
+    const recKeys = rec0 ? Object.keys(rec0).sort().join() : '', RK = ['answers', 'asOf', 'at', 'bigDay', 'code', 'day', 'groups', 'name', 'picks', 'price', 'promise', 'reds', 'score', 'verdict', 'why'].join();
+    check(!!rec0 && !!note0 && note0.reason === REASON && note0.amt === 1000000 && note0.sell === 50000 && note0.buy == null && note0.act == null && note0.code === QC57 && recKeys === RK && rec0.why === null && rec0.promise === null
+        && a1.msg === '공책에 적었어요. 매매일지에서 다시 볼 수 있어요.' && JSON.stringify(rd) === JSON.stringify(['100만원', '', '5만원']),
+      Wd + '가) 공책에 적기 — 이 휴대폰 열쇠 su-buy-v1 한 장(끈 = 방금 남긴 매매일지 줄 · 까닭 · 넣을 돈 · 팔 곳 · 산 값 안 적으면 「샀어요」 아님) · 매매일지 줄 꼴 그대로(why · promise null) · 돈 칸 밑 읽기 「100만원」', JSON.stringify({note0, recKeys, msg: a1.msg, rd}).slice(0, 500));
+    if (main) { // 가-2) 「팔 곳 다시 정해 보기」(주문 1130-1243 · musk-1023b) — 다시 끝내면 새 매매일지 줄 · 공책도 새 줄로(옛 줄은 지우지 않음) · 칸이 열린 채 내 글 그대로
+      await p.click('#su button.su-fix').catch(() => {}); await p.waitForTimeout(300);
+      const b0 = (await p.$$('#su .su-a'))[0]; if (b0) { await b0.click(); await p.waitForTimeout(400); }
+      const a2 = await look(), rec1 = a2.recs?.[0], mv = (a2.notes ?? []).filter(o => o?.reason === REASON);
+      check(a1.fix && !!rec1 && rec1.at !== rec0.at && a2.recs.some(r => r?.at === rec0.at) && mv.length === 1 && mv[0].from === rec1.at && Array.isArray(mv[0].froms) && mv[0].froms.includes(rec0.at) && a2.open && a2.reason === REASON && a2.has,
+        Wd + '가-2) 「팔 곳 다시 정해 보기」로 다시 끝내면 — 새 매매일지 줄 · 적은 공책도 새 줄로 옮김(지우지 않음 · 옛 끈은 froms) · 칸은 열린 채 내 글 그대로', JSON.stringify({fix: a1.fix, rec0: rec0?.at, rec1: rec1?.at, mv: mv.map(o => [o.from, o.froms]), open: a2.open, reason: a2.reason}).slice(0, 400));
+    }
+    // 나) 매매일지 — 「샀어요 / 안 샀어요」 · 산 값 적기 · 지금 얼마?
+    const recA = (await look()).recs?.[0];
+    await open(p, '#/j'); await p.waitForTimeout(500);
+    const sel = '#su .su-jn[data-from="' + recA?.at + '"]';
+    const j0 = await p.evaluate(s => { const b = document.querySelector(s), t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(); return {has: !!b, rows: document.querySelectorAll('#su li.su-jr .su-jn').length, all: document.querySelectorAll('#su li.su-jr').length, reason: t(b?.querySelector('.su-jnr q')), nums: [...(b?.querySelectorAll('.su-jnn') ?? [])].map(t),
+      bt: [...(b?.querySelectorAll('button.su-jnb') ?? [])].map(e => [t(e), e.getAttribute('aria-pressed'), Math.round(e.getBoundingClientRect().height)]), jw: document.querySelectorAll('#su .su-jw').length}; }, sel);
+    await p.click(sel + ' button.su-jnb[data-act="buy"]').catch(() => {}); await p.waitForTimeout(300);
+    const j1 = await p.evaluate(s => ({form: !!document.querySelector(s + ' form.su-jnf'), pressed: document.querySelector(s + ' button.su-jnb[data-act="buy"]')?.getAttribute('aria-pressed'), focus: document.activeElement?.matches?.(s + ' button.su-jnb[data-act="buy"]') ?? false}), sel);
+    await p.fill(sel + ' form.su-jnf input.su-nbb', String(Math.round(buy57))).catch(() => {}); await p.click(sel + ' form.su-jnf button.su-nbgo').catch(() => {}); await p.waitForTimeout(500);
+    const j2 = await p.evaluate(([s, k]) => ({jw: document.querySelector(s + ' .su-jw')?.dataset.w ?? null, note: (() => { try { return JSON.parse(localStorage.getItem(k) || '[]').find(o => o?.from === s.match(/data-from="([^"]+)"/)[1]) ?? null; } catch { return null; } })()}), [sel, KEY57]);
+    const today57 = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10), rowDay = recA ? new Date(Date.parse(recA.at) + 9 * 36e5).toISOString().slice(0, 10) : null;
+    check(j0.has && j0.rows === j0.all && j0.all >= 1 && j0.reason === REASON && JSON.stringify(j0.nums) === JSON.stringify(['값이 내리면 팔 곳 50,000원', '넣을 돈 1,000,000원']) && JSON.stringify(j0.bt.map(x => [x[0], x[1]])) === JSON.stringify([['샀어요', 'false'], ['안 샀어요', 'false']]) && j0.bt.every(x => x[2] >= 47.5) && j0.jw === 0
+        && j1.form && j1.pressed === 'true' && j1.focus && !!j2.note && j2.note.act === 'buy' && j2.note.buy === Math.round(buy57) && j2.note.day === rowDay && rowDay === today57 && !!j2.jw,
+      Wd + '나) 매매일지 줄마다 「샀어요 / 안 샀어요」(48 넘게) · 내 까닭 · 팔 곳 · 넣을 돈 · 산 값을 적기 전엔 「지금 얼마?」 0 · 「샀어요」를 누르면 산 값 적기(누른 단추에 머묾) · 적으면 산 날 = 그 줄의 날', JSON.stringify({j0, j1, j2: {jw: j2.jw, act: j2.note?.act, buy: j2.note?.buy, day: j2.note?.day, rowDay}}).slice(0, 600));
+    // 산 날을 지난 장날로 옮겨 「지금 얼마?」 숫자를 맞댐(이 휴대폰 공책만 고침 · 매매일지 줄은 그대로)
+    await p.evaluate(([k, at, d0, b, a]) => { try { const L = JSON.parse(localStorage.getItem(k) || '[]'); const o = L.find(x => x?.from === at); if (o) { o.day = d0; o.buy = b; o.amt = a; } localStorage.setItem(k, JSON.stringify(L)); } catch { /* 저장소 없음 */ } }, [KEY57, recA?.at, d057, Math.round(buy57), amt57]);
+    await open(p, '#/j'); await p.waitForTimeout(700);
+    const j3 = await p.evaluate(s => { const b = document.querySelector(s + ' .su-jw'), t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim();
+      return {w: b?.dataset.w ?? null, head: t(b?.querySelector('.su-jwh')), buyL: t(b?.querySelector('.su-jwb')), rows: [...(b?.querySelectorAll('dl.su-jwl > .su-jwr') ?? [])].map(r => [r.dataset.f, t(r.querySelector('dt')), t(r.querySelector('.su-jwv')), t(r.querySelector('.su-jwd')), t(r.querySelector('.su-jwa')), r.dataset.st, getComputedStyle(r.querySelector('.su-jwv')).color]), note: t(b?.querySelector('.su-jwn'))}; }, sel);
+    const rJ = await p.evaluate(RULE57, ['#su .su-jn']);
+    const wv = worthWant ? worthWant.map(x => x.slice(0, 6)) : null, gv = j3.rows.map(x => x.slice(0, 6));
+    check(!!worthWant && j3.w === 'ok' && j3.head === '지금 얼마?' && j3.buyL === '내가 산 값 ' + F57(buy57) + '원 · ' + md57(d057) && JSON.stringify(gv) === JSON.stringify(wv) && j3.rows.every(x => x[5] !== 'dn' || x[6] === 'rgb(21, 101, 192)') && j3.note === '내가 산 값을 100원으로 놓고 셌어요.' && okRule(rJ) && !errs.length,
+      Wd + '나) 지금 얼마? — 산 뒤 가장 낮을 때 먼저 · 그다음 지금 · 「100원이 ○원」 · 넣은 돈으로 치면 = 이 검사가 회사 값 · 장날로 따로 셈 · 내린 값만 파랑 · 빨강 0 · 「%」 0 · 글 17 · 누르는 곳 48 · 넘침 0', JSON.stringify({w: j3.w, buyL: j3.buyL, got: gv, want: wv, note: j3.note}).slice(0, 600) + ' ' + whyR(rJ));
+    // 다) 한 달 전 약속 — 그날 내 글 먼저(45일 앞 기록 하나 + 공책 한 장을 이 휴대폰에 둠)
+    const OLD = '그때는 값이 많이 내려 싸다고 봤어요';
+    await p.evaluate(([wk, k, why]) => { try { const at = new Date(Date.now() - 45 * 864e5).toISOString(), R = JSON.parse(localStorage.getItem(wk) || '[]'), L = JSON.parse(localStorage.getItem(k) || '[]');
+      R.push({at, asOf: null, code: '005930', name: '삼성전자', price: null, day: null, answers: new Array(11).fill(0), score: 2, reds: 0, verdict: '준비됐어, 정해 둔 대로만', groups: {이유: 2, 돈: 0, 때: 0, 마음: 0}, bigDay: null, why: null, promise: null, picks: []});
+      L.push({id: 'b57', code: '005930', name: '삼성전자', buy: null, qty: null, day: null, at, from: at, reason: why, amt: null, sell: 50000, act: 'no', acts: [{a: 'no', at}]});
+      localStorage.setItem(wk, JSON.stringify(R)); localStorage.setItem(k, JSON.stringify(L)); } catch { /* 저장소 없음 */ } }, [WK57, KEY57, OLD]);
+    await open(p, '#/j'); await p.waitForTimeout(500);
+    const dv = await p.evaluate(() => { const s = document.querySelector('#su section.su-due'), t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), kids = s ? [...s.children] : [], im = kids.findIndex(e => e.matches('.su-dmine')), iq = kids.findIndex(e => e.matches('p.su-kq'));
+      return {has: !!s, im, iq, mine: t(s?.querySelector('.su-dmine .su-dmk')), why: t(s?.querySelector('.su-dmine .su-dmr q')), lines: [...(s?.querySelectorAll('.su-dmine .su-dmn') ?? [])].map(t), q: t(s?.querySelector('p.su-kq'))}; });
+    const rD = await p.evaluate(RULE57, ['#su section.su-due .su-dmine']);
+    check(dv.has && dv.im >= 0 && dv.iq > dv.im && dv.mine === '그날 내가 쓴 글이에요.' && dv.why === OLD && JSON.stringify(dv.lines) === JSON.stringify(['값이 내리면 팔 곳 50,000원', '그날은 안 샀어요.']) && dv.q === '그날 정한 대로 했어?' && okRule(rD),
+      Wd + '다) 한 달 전 약속 — 그날 내가 쓴 글(까닭 → 팔 곳 → 샀나)이 「그날 정한 대로 했어?」(글 그대로)보다 먼저 · 글 17 · 쓰지 않는 말 0', JSON.stringify(dv).slice(0, 400) + ' ' + whyR(rD));
+    // 라) 기록 한눈에 — 그때와 지금
+    await open(p, '#/l/a'); await p.waitForTimeout(700);
+    const tnLook = () => p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), m = document.querySelector('#su main.sj-page'), s = m?.querySelector(':scope > section.sj-tn'), secs = m ? [...m.querySelectorAll(':scope > section')] : [];
+      return {has: !!s, n1: m ? m.querySelectorAll(':scope > section.sj-tn').length : 0, prevWk: !!s?.previousElementSibling?.matches('section.sj-wk'), wkFirst: secs[0]?.matches('section.sj-wk') ?? false, h2: t(s?.querySelector(':scope > h2')), n: s?.dataset.n ?? null, day: s?.dataset.day ?? null, k: s?.dataset.k ?? null,
+        days: s?.querySelector('.sj-tnn')?.dataset.days ?? '', dayT: t(s?.querySelector('.sj-tnd')), nav: [...(s?.querySelectorAll('button.sj-tnp') ?? [])].map(b => [t(b), b.disabled]),
+        rows: [...(s?.querySelectorAll('li.sj-tnr') ?? [])].map(li => ({code: li.dataset.code, hid: li.hidden, name: t(li.querySelector('.sj-tnh')), k: t(li.querySelector('.sj-tnk')), v: t(li.querySelector('.sj-tnv')), g: t(li.querySelector('.sj-tng'))})),
+        cnt: [...(s?.querySelectorAll('ul.sj-tnc > li') ?? [])].map(li => [li.dataset.f, t(li.querySelector('span')), t(li.querySelector('b'))]), now: t(s?.querySelector('.sj-tnnow')),
+        cmp: [...(s?.querySelectorAll('dl.sj-tnm > div') ?? [])].map(d => [d.dataset.f, t(d.querySelector('dt')), t(d.querySelector('dd'))]), mk: t(s?.querySelector('.sj-tnmk')), none: t(s?.querySelector('.sj-tnnone')), fold: t(s?.querySelector('button.sj-tnf'))}; });
+    const tv = await tnLook(), g0 = tnWant[0] ?? null;
+    const viewOk = (v, g) => { if (!g) return false; const R = tnRows(g), open1 = Math.max(3, g.dn), fold = R.length > open1 + 1;
+      return v.day === g.day && v.k === g.k && v.dayT === md57(g.day) && JSON.stringify(v.rows.map(({hid, ...x}) => x)) === JSON.stringify(R) && v.rows.every((r, i) => r.hid === (fold && i >= open1))
+        && JSON.stringify(v.cnt) === JSON.stringify([['dn', '내린 곳', String(g.dn)], ['up', '오른 곳', String(g.up)], ['eq', '그대로', String(g.eq)]]) && v.now === '지금은 ' + md57(g.nowDay) + ' 마지막 값이에요.'
+        && JSON.stringify(v.cmp) === JSON.stringify(g.n ? [['pick', '이 꾀가 고른 곳에 넣었으면', w57(g.pick)], ['mkt', '모든 회사에 나눠 넣었으면', w57(g.mkt)]] : [])
+        && v.mk === (g.n ? (g.n < g.L.length ? '같은 날 같은 돈으로 쳤어요. 모든 회사 값이 있는 곳만 비교했어요.' : '같은 날 같은 돈으로 쳤어요.') : '모든 회사 값은 아직 없어요.') && v.fold === (fold ? '나머지 ' + (R.length - open1) + '곳 더 보기' : ''); };
+    let tOk = tv.has && tv.n1 === 1 && tv.prevWk && tv.wkFirst && tv.h2 === '그때와 지금' && tv.n === String(tnWant.length) && tv.days === tnWant.map(g => g.day).join(' ');
+    tOk = tOk && (tnWant.length ? viewOk(tv, g0) && (tnWant.length > 1 ? JSON.stringify(tv.nav) === JSON.stringify([['‹ 지난 기록', true], ['다음 기록 ›', false]]) : tv.nav.length === 0) : tv.none === '아직 비교할 기록이 없어요. 억지로 채우지 않았어요.' && !tv.rows.length);
+    const rT = await p.evaluate(RULE57, ['#su section.sj-tn']);
+    let tv2 = null;
+    if (tnWant.length > 1) { await p.click('#su section.sj-tn button.sj-tnp[data-go="1"]').catch(() => {}); await p.waitForTimeout(250); tv2 = await tnLook(); tOk = tOk && viewOk(tv2, tnWant[1]) && tv2.nav[0]?.[1] === false; }
+    check(tOk && okRule(rT) && !errs.length,
+      Wd + '라) 기록 한눈에 — 「그때와 지금」이 7단 길 바로 아래(7단 길이 맨 위) · 처음 = 가장 옛 기록 · 회사 · 「○월 ○일 · ○번째 꾀가 고름」 · 그날 값 → 지금 값 · 많이 내린 것부터(내린 줄은 모두 보임) · 내린 곳 · 오른 곳 · 그대로 수 · 모든 회사에 나눠 넣었으면 = 이 검사가 su21.json sunLog × 정산 장부로 따로 셈(' + tnWant.length + '날) · 「다음 기록 ›」 · 글 17 · 누르는 곳 48 · 쓰지 않는 말 0 · 넘침 0',
+      JSON.stringify({has: tv.has, prevWk: tv.prevWk, wkFirst: tv.wkFirst, n: tv.n, days: tv.days, want: tnWant.map(g => g.day).join(' '), day: tv.day, got: tv.rows.slice(0, 3), wantRows: g0 ? tnRows(g0).slice(0, 3) : null, cnt: tv.cnt, cmp: tv.cmp, wantCmp: g0 ? [g0.pick, g0.mkt, g0.n] : null, mk: tv.mk, fold: tv.fold, nav: tv.nav, day2: tv2?.day ?? null}).slice(0, 900) + ' ' + whyR(rT) + ' ' + errs.slice(0, 2).join(' | '));
+    if (main) { // 바) 영어판 — 새 칸 한글 0(회사 이름 · 내가 쓴 글 빼고)
+      const left = sels => p.evaluate(ss => { const out = []; for (const q of ss) for (const r of document.querySelectorAll(q)) { const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const x = n.nodeValue.trim(); if (x && /[가-힣]/.test(x) && !n.parentElement.closest('[data-proper], [hidden]')) out.push(x.slice(0, 30)); } } return {lang: document.documentElement.lang, out}; }, sels);
+      await p.goto(base + '/su/?hl=en#/l/a', {waitUntil: 'networkidle'}).catch(() => {}); await p.waitForTimeout(1500);
+      const e1 = await left(['#su section.sj-tn']);
+      await p.goto(base + '/su/?hl=en#/j', {waitUntil: 'networkidle'}).catch(() => {}); await p.waitForTimeout(1500);
+      const e2 = await left(['#su .su-jn', '#su .su-dmine']);
+      await p.goto(base + '/su/?hl=en#/q/' + QC57, {waitUntil: 'networkidle'}).catch(() => {}); await p.waitForSelector('#su .su-a', {timeout: 15000}).catch(() => {});
+      for (let i = 0; i < 11; i++) { const b = (await p.$$('#su .su-a'))[0]; if (!b) break; await b.click(); await p.waitForTimeout(220); }
+      await p.waitForTimeout(800); await p.evaluate(() => { const d = document.querySelector('#su details.su-note1'); if (d) d.open = true; }); await p.waitForTimeout(500);
+      const e3 = await left(['#su details.su-note1']);
+      check(e1.lang === 'en' && !e1.out.length && e2.lang === 'en' && !e2.out.length && e3.lang === 'en' && !e3.out.length && !errs.length, Wd + '바) 영어판 — 그때와 지금 · 매매일지 내 공책 · 지금 얼마? · 그날 내 글 · 「왜 사?」 공책 칸에 한글 0(회사 이름 · 내가 쓴 글 빼고 · su-en-dict.js 짝)', JSON.stringify({e1, e2, e3}).slice(0, 500));
+    }
     await ctx.close();
   }
 }

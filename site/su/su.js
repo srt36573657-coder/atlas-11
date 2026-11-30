@@ -42,13 +42,23 @@ function sonjaOn() {
   for (const m of document.querySelectorAll('meta[name="theme-color"]')) m.setAttribute('content', SJ_TC);
 }
 /** 지운 쪽(주문 1115-2328) — 옛 고리로 오면 첫 쪽(주소도 #/ 로 바꿈) · 옛 회사 고리 #/k/<번호> 는 그 회사 쪽 */
-const GONE_T = /^#\/(b|m|n|s|f|r|g)$/, GONE_M = /^#\/(m|i|r|g)\/.+$|^#\/c\/[0-9A-Z]{6}\/.+$/; // #/g · #/g/<묶음> = 옛 기능 쪽(주문 1114-1306 에서 버림)
+const GONE_T = /^#\/(b|n|s|f|r|g)$/, GONE_M = /^#\/(m|i|r|g)\/.+$|^#\/c\/[0-9A-Z]{6}\/.+$/; // #/g · #/g/<묶음> = 옛 기능 쪽(주문 1114-1306 에서 버림) // #/m = 명심(주문 1130-1243 — 옛 땅 지도 #/m 자리를 새 쪽으로 · 옛 #/m/<땅> 은 그대로 지운 쪽)
+let MD = null; const mindM = async () => (MD ??= await import('/su/su-mind-page.js')); // 명심 쪽은 그 쪽을 열 때 받음(첫 화면이 가볍게)
 /** 손자병법 판 쪽 그리기 — 머리 줄 · main · 이야기 막대 · 탭(옛 page() · afterPaint() 를 거치지 않음) */
 async function paintSj(hh, root, make) {
   const v = await make(); if (hh !== (location.hash || '#/')) return;
   sonjaOn(); document.title = v.title + ' · ' + NAME; root.replaceChildren(...v.dom); window.scrollTo(0, 0);
 }
 let KM = null; const kkoeM = async () => (KM ??= await import('/su/su-sonja-kkoe.js')); // 꾀 · 회사 · 정산 쪽은 그 쪽을 열 때 받음(첫 화면이 가볍게)
+/** 둘째 판 꾸밈(주문 1130-1243 명심 · 회사 쪽 · 내 공책 · 그때와 지금 — su-face2.css) — 첫 쪽에는 쓰지 않아 따로 받음(첫 쪽 느린 4G 첫 그림 2.5초 안)
+ *  첫 쪽이 아니면 그리기 전에 받고(받을 때까지 기다림 · 4초 넘으면 그냥 그림), 첫 쪽이면 그린 뒤에 받아 둠 */
+const FACE2_CSS = '/su/su-face2.css';
+const face2Css = () => new Promise(res => {
+  let l = document.querySelector(`link[href="${FACE2_CSS}"]`);
+  if (l && l.sheet) { res(); return; }
+  if (!l) { l = document.createElement('link'); l.rel = 'stylesheet'; l.href = FACE2_CSS; document.head.append(l); }
+  l.addEventListener('load', () => res(), {once: true}); l.addEventListener('error', () => res(), {once: true}); setTimeout(res, 4000);
+});
 async function route() {
   let hh = location.hash || '#/';
   const fw = forwardTo(location.search, hh);
@@ -57,6 +67,7 @@ async function route() {
   if (old) { history.replaceState(null, '', '#/c/' + old[1]); hh = '#/c/' + old[1]; }
   else if (GONE_T.test(hh) && hh !== '#/r/t' || GONE_M.test(hh) && hh !== '#/r/t') { history.replaceState(null, '', location.pathname + location.search + '#/'); hh = '#/'; }
   const root = document.getElementById('su');
+  if (hh !== '#/') await face2Css(); // 첫 쪽이 아니면 둘째 판 꾸밈을 먼저(주문 1130-1243)
   try {
     const kk = /^#\/k(?:\/(.+))?$/.exec(hh), co = /^#\/c\/([0-9A-Z]{6})$/.exec(hh), q = /^#\/(q|p)(?:\/(.+))?$/.exec(hh);
     if (kk) { const M = await kkoeM(); return await paintSj(hh, root, () => (kk[1] ? M.vKkoe(XS, kk[1]) : M.vKkoeAll(XS))); }
@@ -73,6 +84,7 @@ async function route() {
     if (wk) { const M = await kkoeM(); return await paintSj(hh, root, () => M.vWalk(XS, wk[1] ?? '')); }
     if (hh === '#/d') { const M = await kkoeM(); return await paintSj(hh, root, () => M.vDeal(XS)); } // 사고팔 차례(주문 1128-1501 · 16:09 「꾀 옆 그리고 멈춤 사이에 탭을 만들어 그곳에 넣어」)
     if (hh === '#/o') { const M = await kkoeM(); return await paintSj(hh, root, () => M.vPicks(XS)); } // 여러 꾀가 고른 회사(주문 1120-0950 · #/n 은 옛 쪽 이름이라 #/o)
+    if (hh === '#/m') { const M = await mindM(); return await paintSj(hh, root, () => M.vMind(XS)); } // 명심(주문 1130-1243 · 박승혁 님 「명심(원칙 · 용어 · 상식)」 — 멈춤 탭 안 · 켜진 탭 「멈춤」)
     if (q || hh === '#/j') { // 「왜 사?」 · 매매일지 — 손자병법 판(주문 1116-0300 · 옛 틀을 지움) · 걸음 4 / 5 · 5 / 5
       const [W, Y] = await Promise.all([sjWhy(), whyM()]), X = whyX(W);
       let v;
@@ -121,7 +133,7 @@ document.addEventListener('click', e => { // 탭 누름은 여기 한 곳(첫 �
   if (u.href === location.href) location.reload(); else location.replace(u.href);
 });
 window.addEventListener('hashchange', route);
-route().finally(fontsLater);
+route().finally(() => { fontsLater(); requestAnimationFrame(() => setTimeout(() => { face2Css(); }, 0)); }); // 첫 쪽이면 그린 뒤에 둘째 판 꾸밈을 받아 둠
 /* 새 판이 올라가면 스스로 새로 고침(주문 1708 · 사장님 2026-11-08 17:08 「왜? 이 디자인이 남아 있어!」 — 휴대폰이 전에 열어 둔 화면을 새로 받지 않고 그대로 보여 줌)
    판 표 /su/version.json = 올릴 때마다 새 표(scripts/atlas11/package.mjs 가 씀 · 저장소에는 「dev」) · 처음 연 때의 표를 기억
    화면이 다시 보일 때(다른 앱에서 돌아옴 · 뒤로 가기로 저장된 화면이 다시 뜸) 표를 새로 받아 바뀌었으면 한 번 새로 고침 · 같거나 못 받으면 그대로(읽는 중에는 바꾸지 않음) */

@@ -3,8 +3,9 @@
    화면(꽃잎 열하나 · 한 달 뒤 활 · 기록 시간 줄 · 판정 기둥)은 새로 씀(시안 11 「사기 전에 멈춤」) · 주문 1807: 값마다 「그래서」 뜻 줄 · 「전문가용 자세히」(점수 셈 · 판정 문턱 · 기록 줄) */
 import {CODE, won100, dateKo} from '/su/su-data.js';
 import {NEED, val, eQuizResult, eJournal} from '/su/su-six.js';
-import {h} from '/su/su-fig.js';
+import {h, s} from '/su/su-fig.js';
 import {whyPic, journalPic, groupInk, tallyInk} from '/su/su-sonja-ink.js'; // 먹그림(주문 1116-0300 — 옛 꽃잎 · 시간 줄 · 기둥 · 막대 그림을 지우고 손자병법 판으로)
+import {REASON_MAX, readBuys, noteOf, saveNote, setAct, moveNote, hasNote, worthOf, amtAt, w100Text, wonIn, wonKo, reasonIn} from '/su/su-note-core.js'; // 내 공책 · 지금 얼마?(주문 1130-1243 · 열쇠 su-buy-v1 · 이 휴대폰에만 · 매매일지 줄은 안 바꿈)
 import {tally} from '/next/tally.js'; // 합계 칸 신호(① 멈춤 · 약속) — 예전 앱 「왜 사?」와 같은 한 곳
 import {readStops, saveStop, stopDays} from '/su/su-stops.js'; // 「오늘은 안 사요」 멈춘 날(주문 1128-1038 · 이 휴대폰에만 · 신호 안 보냄 · 이어진 날은 세지 않음)
 
@@ -156,6 +157,106 @@ export function lossFirst(ans) {
     h('p', {class: 'su-lf1', 'data-say': '', text: LOSS_IN[a]}), h('p', {class: 'su-lf2', 'data-say': '', text: LOSS_OUT[b]}),
     h('p', {class: 'su-note', text: '내가 고른 답으로만 셌어요. 값이 어떻게 될지는 맞히지 않아요.'}));
 }
+
+/* ── 내 공책(주문 1130-1243 · 사장님 2026-11-30(서울) 12:43 · 13:23 「어 맞아」 — 박승혁 님 「기록(매수 이유 · 금액 · 매수 가격 · 현재 수익률 · 판단)」 · prep36 C07 · B09)
+   「왜 사?」 결과 쪽 = 「먼저, 잃을 수 있는 돈」 바로 밑 접힌 칸 「내 공책 한 장 · 적지 않아도 돼요」 — 왜 사요?(한 줄 40자) · 넣을 돈 · 내가 산 값 · 값이 내리면 팔 곳(모두 빈칸이어도 됨 · 예시 숫자 0 · 돈 칸 밑에 「100만원」 읽기)
+   매매일지 줄 = 내가 쓴 글 · 「샀어요 / 안 샀어요」(그날 = 그 줄의 날) · 내가 산 값을 적은 줄만 「지금 얼마?」(산 뒤 가장 낮을 때 먼저 · 그다음 지금 · 「100원이 ○원」 · 「%」 · 수익 자랑 0 · 오른 값도 검정)
+   한 달 뒤 약속 = 그날 내가 쓴 글을 먼저 · 그다음 「그날 정한 대로 했어?」(글 그대로) — 결과보다 그날 생각을 먼저(뒤늦게 「알았다」고 믿는 버릇 · Biais · Weber 2009)
+   말투 = 혼내지 않고 알려 주는 말(서우 님 「동네 할아버지한테 혼나는 기분」 · 사장님 14:07 「어」) — 왜 그런지 한 줄 · 어떻게 하는지 한 줄
+   이름: 내가 적은 것 = 「내 ~」(내 공책 · 내가 산 값 · 내 까닭) · 열쇠 su-buy-v1 하나(su-note-core.js · 이 휴대폰에만 · 서버로 안 감) · 매매일지 줄은 한 글자도 안 바꿈 · 내가 쓴 글은 남의 글 표시(data-proper) ── */
+const pos = v => Number.isFinite(v) && v > 0;
+const DAYRE = /^\d{4}-\d{2}-\d{2}$/;
+const chevS = () => s('svg', {class: 'sj-chev', viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false'}, s('path', {d: 'M5 9l7 7 7-7'}));
+const wonV = v => (pos(v) ? Math.round(v).toLocaleString('ko-KR') : null);
+/** 넣는 칸 하나 — [칸 묶음, 칸] · hint = 이름 옆 작은 글 · money = 숫자 자판 + 칸 밑 읽기(「100만원」 — 숫자를 한 자리 잘못 적지 않게) */
+function noteIn(cls, label, attrs = {}, v = null, {hint = null, money = false} = {}) {
+  const i = h('input', {class: 'su-nbi ' + cls, type: 'text', autocomplete: 'off', ...(money ? {inputmode: 'numeric'} : {}), ...attrs, value: v});
+  const rd = money ? h('span', {class: 'su-nbh'}) : null;
+  if (rd) { const say = () => { const n = wonIn(i.value); rd.textContent = n == null ? '' : Number.isNaN(n) ? '숫자만 적을 수 있어요.' : wonKo(n); }; i.addEventListener('input', say); say(); }
+  return [h('div', {class: 'su-nbc'}, h('label', {class: 'su-nbl'}, h('span', {class: 'su-nbt'}, h('span', {text: label}), hint ? h('span', {class: 'su-nbk', text: hint}) : null), i), rd), i];
+}
+/** 「왜 사?」 결과 쪽 접힌 칸 — from = 방금 남긴 매매일지 줄의 at(공책은 그 줄을 가리키기만 함) */
+function noteBox(from, code, name) {
+  const o = noteOf(readBuys() ?? [], from), M = {money: true};
+  const [l1, why] = noteIn('su-nbw', '왜 사요?', {maxlength: String(REASON_MAX), enterkeyhint: 'next'}, o?.reason ?? null, {hint: '한 줄 · 40자까지'});
+  const [l2, amt] = noteIn('su-nba', '넣을 돈(원)', {enterkeyhint: 'next'}, wonV(o?.amt), M), [l3, buy] = noteIn('su-nbb', '내가 산 값(원)', {enterkeyhint: 'next'}, wonV(o?.buy), M);
+  const [l4, sell] = noteIn('su-nbs', '값이 내리면 팔 곳(원)', {enterkeyhint: 'done'}, wonV(o?.sell), M);
+  const msg = h('p', {class: 'su-nbm', role: 'status'});
+  const f = h('form', {class: 'su-nbf', novalidate: true, 'aria-label': '내 공책 한 장'}, l1, l2, l3, l4, h('button', {class: 'su-nbgo', type: 'submit', text: '공책에 적기'}), msg);
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = {reason: reasonIn(why.value), amt: wonIn(amt.value), buy: wonIn(buy.value), sell: wonIn(sell.value)};
+    if ([v.amt, v.buy, v.sell].some(Number.isNaN)) { msg.textContent = '돈은 숫자만 적을 수 있어요.'; return; }
+    if (!v.reason && v.amt == null && v.buy == null && v.sell == null) { msg.textContent = '아직 적은 것이 없어요. 적지 않아도 돼요.'; return; }
+    msg.textContent = saveNote(from, {code, name, day: dayOf({at: from}), ...v}) ? '공책에 적었어요. 매매일지에서 다시 볼 수 있어요.' : '이 휴대폰은 공책을 남길 수 없어요.';
+  });
+  return h('details', {class: 'su-why su-note1', open: hasNote(o) || null}, h('summary', {}, h('span', {text: '내 공책 한 장 · 적지 않아도 돼요'}), chevS()),
+    h('p', {class: 'su-note', text: '값이 움직이면 그날 생각을 잊기 쉬워요. 적어 두면 한 달 뒤에 그대로 보여 줘요.'}), f,
+    h('p', {class: 'su-note', text: '적은 것은 이 휴대폰에만 남아요. 밖으로 보내지 않아요.'}));
+}
+/** 지금 얼마? 값 — 그 회사 그날 마지막 값(/atlas/data/co/<번호>.json close · laterOf 와 같은 길) · 장날(days.json) · 못 받으면 null · 회사가 없는 기록은 {nocode} · 산 날 뒤 값이 아직 없으면 {wait} */
+async function worthFor(o, r) {
+  const code = CODE.test(o?.code ?? '') ? o.code : CODE.test(r?.code ?? '') ? r.code : null;
+  if (!pos(o?.buy)) return null;
+  if (!code) return {nocode: true};
+  const [days, co] = await Promise.all([get('/atlas/data/days.json'), get(D.co(code))]);
+  if (!Array.isArray(days?.dates) || !Array.isArray(co?.close)) return null;
+  return worthOf(o.buy, DAYRE.test(String(o.day ?? '')) ? o.day : dayOf(r), days.dates, co.close, Number.isInteger(co.k0) ? co.k0 : 0) ?? {wait: true};
+}
+const st100 = v => (v < 100 ? 'dn' : v > 100 ? 'up' : 'eq');
+/** 지금 얼마?(박승혁 님 「현재 수익률」을 「%」 · 수익 자랑 없이) — 내가 산 값 · 산 뒤 가장 낮을 때 먼저(손실 먼저) · 그다음 지금 · 넣은 돈을 적었으면 그 돈으로도 */
+function worthEl(o, w) {
+  const amtL = x => (pos(o.amt) ? h('span', {class: 'su-jwa'}, h('span', {text: '넣은 돈으로 치면 '}), h('b', {text: won(amtAt(o.amt, x, o.buy))})) : null);
+  const row = (f, k, v, d, x) => h('div', {class: 'su-jwr', 'data-f': f, 'data-st': st100(v), 'data-v': String(v)}, h('dt', {text: k}), h('dd', {}, h('b', {class: 'su-jwv', text: w100Text(v)}), h('span', {class: 'su-jwd', text: d}), amtL(x)));
+  const ok = w != null && !w.nocode && !w.wait;
+  return h('div', {class: 'su-jw', 'data-w': ok ? 'ok' : w == null ? 'none' : w.nocode ? 'nocode' : 'wait'}, h('p', {class: 'su-jwh', text: '지금 얼마?'}),
+    h('p', {class: 'su-jwb'}, h('span', {text: '내가 산 값 '}), h('b', {text: won(o.buy)}), ...(DAYRE.test(String(o.day ?? '')) ? [h('span', {text: ' · '}), h('span', {class: 'su-jwbd', text: dateKo(o.day)})] : [])), // 「○월 ○일」은 한 덩이(날이 두 줄로 갈라지지 않게)
+    !ok ? h('p', {class: 'su-note', text: w == null ? '이 회사 값을 받지 못했어요.' : w.nocode ? '회사를 고르지 않은 기록이라 지금 값은 없어요.' : '아직 산 뒤 값이 없어요.'})
+      : h('dl', {class: 'su-jwl'}, row('lo', '산 뒤 가장 낮을 때', w.lo100, dateKo(w.loDay), w.lo), row('now', '지금', w.now100, dateKo(w.nowDay) + ' 마지막 값', w.now)),
+    ok ? h('p', {class: 'su-note su-jwn', text: '내가 산 값을 100원으로 놓고 셌어요.'}) : null);
+}
+/** 매매일지 줄 안 내 공책 — 내 까닭 · 팔 곳 · 넣을 돈 · 「샀어요 / 안 샀어요」 · 산 값 적기 · 지금 얼마? · 누르면 이 자리만 다시 그림(쪽 맨 위로 가지 않음 · 누른 단추에 그대로 머묾) */
+function noteArea(r, o0, w0) {
+  const box = h('div', {class: 'su-jn', 'data-from': r.at}), f0 = () => ({code: r.code ?? null, name: r.name ?? null, day: dayOf(r)}); // 그날 = 이 줄의 날(「그날 샀어요」)
+  let o = o0, w = w0;
+  const again = async (focus = null) => { w = o?.act === 'buy' && pos(o?.buy) ? await worthFor(o, r).catch(() => null) : null; draw(); if (focus) box.querySelector(focus)?.focus?.(); };
+  const buyForm = () => {
+    const [l1, buy] = noteIn('su-nbb', '내가 산 값(원)', {}, null, {money: true}), [l2, amt] = noteIn('su-nba', '넣은 돈(원)', {}, wonV(o?.amt), {money: true});
+    const msg = h('p', {class: 'su-nbm', role: 'status'}), f = h('form', {class: 'su-nbf su-jnf', novalidate: true, 'aria-label': '내가 산 값 적기'}, l1, l2, h('button', {class: 'su-nbgo', type: 'submit', text: '적기'}), msg);
+    f.addEventListener('submit', e => {
+      e.preventDefault(); const b = wonIn(buy.value), a = wonIn(amt.value);
+      if (Number.isNaN(b) || Number.isNaN(a)) { msg.textContent = '돈은 숫자만 적을 수 있어요.'; return; }
+      if (b == null) { msg.textContent = '내가 산 값이 비어 있어요.'; return; }
+      const n = saveNote(r.at, {...f0(), buy: b, ...(a != null ? {amt: a} : {})});
+      if (!n) { msg.textContent = '이 휴대폰은 공책을 남길 수 없어요.'; return; }
+      o = n; again('.su-jw');
+    });
+    return f;
+  };
+  const btn = (a, t) => { const b = h('button', {class: 'su-jnb', type: 'button', 'data-act': a, 'aria-pressed': String(o?.act === a), text: t});
+    b.addEventListener('click', () => { if (o?.act === a) return; const n = setAct(r.at, a, f0()); if (n) { o = n; again('button.su-jnb[data-act="' + a + '"]'); } }); return b; };
+  const draw = () => {
+    const nums = [pos(o?.sell) ? ['값이 내리면 팔 곳', o.sell] : null, pos(o?.amt) ? [o.act === 'buy' ? '넣은 돈' : '넣을 돈', o.amt] : null].filter(Boolean);
+    box.dataset.act = o?.act ?? '';
+    box.replaceChildren(...[
+      o?.reason ? h('p', {class: 'su-jnr'}, h('span', {class: 'su-jnk', text: '내 까닭'}), h('span', {text: ' '}), h('q', {'data-proper': '', text: o.reason})) : null,
+      ...nums.map(([k, v]) => h('p', {class: 'su-jnn'}, h('span', {text: k}), h('span', {text: ' '}), h('b', {text: won(v)}))), // 한 줄에 하나(휴대폰에서 숫자가 갈라지지 않게)
+      h('div', {class: 'su-jnbs', role: 'group', 'aria-label': '그날 샀어요?'}, btn('buy', '샀어요'), btn('no', '안 샀어요')),
+      o?.act === 'no' ? h('p', {class: 'su-jnx', text: '그날은 안 샀어요.'}) : null,
+      o?.act === 'buy' && !pos(o.buy) ? buyForm() : null,
+      o?.act === 'buy' && pos(o.buy) ? worthEl(o, w) : null].filter(Boolean));
+  };
+  draw();
+  return box;
+}
+/** 한 달 뒤 — 그날 내가 쓴 글을 먼저(prep36 C07 ④ · B09 ④ — 뒤늦게 「알았다」고 믿는 버릇을 막음) · 차례 = 까닭 → 팔 곳 → 샀나 → 값 → 돈 · 공책이 없으면 0 */
+const mineLine = (k, v) => h('p', {class: 'su-dmn'}, h('span', {text: k}), h('span', {text: ' '}), h('b', {text: won(v)}));
+const mineBox = o => (hasNote(o) ? h('div', {class: 'su-dmine'}, h('p', {class: 'su-dmk', text: '그날 내가 쓴 글이에요.'}),
+  o.reason ? h('p', {class: 'su-dmr'}, h('q', {'data-proper': '', text: o.reason})) : null,
+  pos(o.sell) ? mineLine('값이 내리면 팔 곳', o.sell) : null,
+  o.act ? h('p', {class: 'su-dmn', text: o.act === 'buy' ? '그날은 샀어요.' : '그날은 안 샀어요.'}) : null,
+  o.act === 'buy' && pos(o.buy) ? mineLine('내가 산 값', o.buy) : null,
+  pos(o.amt) ? mineLine(o.act === 'buy' ? '넣은 돈' : '넣을 돈', o.amt) : null) : null);
 /** 7 「왜 사?」 — 질문 하나씩 · 다 답하면 결과(같은 쪽에서 다시 그림) */
 export async function vQuiz(code0, X) {
   const {asOf, S} = await X.base();
@@ -192,10 +293,11 @@ export async function vQuiz(code0, X) {
       next: {href: '#/j', label: '내 기록은 몇 번?', step: 5}, asOf, S, note: '멈춘 날과 답은 이 휴대폰에만 남아요.'};
   };
   const finish = () => {
-    const J = judgeWhy(Q.ans), v = WHY_V[J.verdict], ok = Number.isFinite(c?.price) && c.price > 0;
-    Q.J = J;
-    Q.saved = saveWhy({at: new Date().toISOString(), asOf: asOf ?? null, code, name, price: ok ? c.price : null, day: ok && typeof c.priceDate === 'string' ? c.priceDate : null,
+    const J = judgeWhy(Q.ans), v = WHY_V[J.verdict], ok = Number.isFinite(c?.price) && c.price > 0, at = new Date().toISOString(), prev = Q.saved ? Q.at : null;
+    Q.J = J; Q.at = at; // 내 공책 끈(주문 1130-1243 — 공책 한 장이 이 매매일지 줄의 at 을 가리킴 · 줄 꼴은 그대로)
+    Q.saved = saveWhy({at, asOf: asOf ?? null, code, name, price: ok ? c.price : null, day: ok && typeof c.priceDate === 'string' ? c.priceDate : null,
       answers: [...Q.ans], score: J.score, reds: J.reds, verdict: J.verdict, groups: J.groups, bigDay: Q.ans[WHY_BIG[0]] === WHY_BIG[1] ? '' : null, why: null, promise: null, picks: []});
+    if (prev && Q.saved) moveNote(prev, at); // 같은 자리에서 다시 끝내면(다시 정해 보기 · 다시 하기) 적어 둔 공책도 새 줄로 옮김(지우지 않음 · 주문 1130-1243)
     tally(v === 'rest' ? 'stop_rest' : 'stop'); // 합계 칸 ① 멈춤 — 지금 수르 「왜 사?」 끝냄과 같은 신호
     Q.i = 'res'; redraw();
   };
@@ -234,6 +336,7 @@ export async function vQuiz(code0, X) {
         ...WHY_GROUPS.map(([g, qs]) => ({k: g + ' 묶음 점수', v: (J.groups[g] ?? 0) + ' / ' + qs.length * 2, how: '질문 ' + qs.join(' · ') + '번 · 낮을수록 준비됨'})),
         {k: '결과를 나누는 법', v: '쉬어 · 반만 · 준비됨', how: JUDGE_HOW}],
       body: [lossFirst(Q.ans), // 잃을 수 있는 돈 먼저(주문 1120-0001 · 참모 서른여섯 2차 표 m01 「잃을 돈 먼저」 — 4번 「얼마 넣어?」 · 7번 「떨어지면?」 내 답으로만 · 앞날이 아니라 내 계획의 셈)
+        Q.saved ? noteBox(Q.at, code, name) : null, // 내 공책 한 장(주문 1130-1243 · 박승혁 님 「기록」 — 접힌 칸 · 적지 않아도 됨 · 매매일지 줄을 남긴 때만 — 공책은 그 줄을 가리킴)
         h('p', {class: 'su-quote', text: '“' + (v === 'rest' && J.money ? T[2] : v === 'rest' && J.sell ? T[3] : T[1]) + '”'}), // 쉬어 가는 까닭 — 돈 답 · 팔 곳 안 정함 · 그 밖(점수 · 빨간 답)
         h('p', {class: 'su-note', text: '이 결과는 사도 된다는 뜻이 아니에요. 내 마음이 준비됐는지만 봐요.'}),
         h('section', {class: 'su-why', 'aria-label': '내 답'}, h('h2', {class: 'su-ft', text: '내 답 열한 개'}), h('ol', {class: 'su-myans'}, WHY_QS.map((q, k) => { const [tone, label] = WHY_A[k][Q.ans[k]];
@@ -249,7 +352,7 @@ export async function vQuiz(code0, X) {
   return model();
 }
 
-function dueBox(dues, X) {
+function dueBox(dues, X, notes = []) {
   const r = dues[0], b1 = h('button', {class: 'su-kb', type: 'button', text: '했어'}), b2 = h('button', {class: 'su-kb', type: 'button', text: '안 했어'});
   const ask = yes => () => { if (b1.disabled) return; b1.disabled = b2.disabled = true; keepWhy(r, yes); tally(yes ? 'promise_yes' : 'promise'); window.dispatchEvent(new HashChangeEvent('hashchange')); };
   b1.addEventListener('click', ask(true)); b2.addEventListener('click', ask(false));
@@ -257,17 +360,19 @@ function dueBox(dues, X) {
   return h('section', {class: 'su-why su-due', 'aria-label': '한 달 전 약속'}, h('h2', {class: 'su-ft', text: '한 달 전 약속'}),
     h('p', {class: 'su-lead'}, h('b', {text: dateKo(dayOf(r))}), r.name || r.code ? h('span', {text: ' · '}) : null, r.name || r.code ? h('span', {'data-proper': '', text: String(r.name || r.code)}) : null,
       h('span', {text: ' · 준비 ' + (rd ?? '?') + ' / ' + WHY_MAX + ' · ' + (shownV(r.verdict) ?? '?')})),
+    mineBox(noteOf(notes, r.at)), // 그날 내가 쓴 글 먼저(주문 1130-1243 · 공책이 없으면 0)
     h('p', {class: 'su-kq', text: '그날 정한 대로 했어?'}), h('div', {class: 'su-kbs', role: 'group', 'aria-label': '그날 정한 대로 했어?'}, b1, b2),
     dues.length > 1 ? h('p', {class: 'su-note', text: '한 달 지난 약속이 ' + (dues.length - 1) + '개 더 있어요.'}) : null);
 }
 /** 한 달 뒤 값 — 「100원이 ○원」(주문 1114-1306 ① · su-data.js won100 한 곳 · 쪽마다 같은 말) · 줄었으면 dn · 못 찾으면 「확인 필요」 */
 const wonSpan = x => h('b', {class: 'su-lv' + (x != null && x < 0 ? ' dn' : ''), text: x == null ? NEED : won100(x)});
-function recCard(r, W, L) {
+function recCard(r, W, L, o = null, w = null) {
   const rd = readyOfRec(r), tone = toneOf(WHY_V[r.verdict]);
   return h('li', {class: 'su-jr'},
     h('p', {class: 'su-jrh'}, h('b', {text: dateKo(dayOf(r))}), h('span', {class: 'su-ma ' + tone}, h('i', {'aria-hidden': 'true', text: SHAPE[tone]}), h('span', {text: shownV(r.verdict) ?? '?'}))),
     h('p', {class: 'su-jrs'}, h('span', {text: '준비 ' + (rd ?? '?') + ' / ' + WHY_MAX}), r.code || r.name ? h('span', {text: ' · '}) : null, r.code || r.name ? h('span', {'data-proper': '', text: String(r.name || r.code)}) : null,
       r.code || r.name ? h('span', {text: r.price > 0 ? ' · 그날 값 ' + won(r.price) : ' · 그날 값 ' + NEED}) : null),
+    typeof r.at === 'string' && r.at ? noteArea(r, o, w) : null, // 내 공책 · 샀어요 / 안 샀어요 · 지금 얼마?(주문 1130-1243)
     r.kept ? h('p', {class: 'su-jrk ' + (r.kept.a === 'yes' ? 'g' : 'r')}, h('i', {'aria-hidden': 'true', text: r.kept.a === 'yes' ? SHAPE.g : SHAPE.r}), h('span', {text: r.kept.a === 'yes' ? '한 달 뒤 — 정한 대로 했어요.' : '한 달 뒤 — 정한 대로 못 했어요.'})) : null,
     r.kept && L ? h('p', {class: 'su-jrv'}, h('span', {text: dateKo(L.s) + ' → ' + dateKo(L.e) + ' · '}), r.code || r.name ? h('span', {text: '이 회사 '}) : null, r.code || r.name ? wonSpan(L.co) : null,
       h('span', {text: ' · 코스피 '}), wonSpan(L.kospi), h('span', {text: ' · 모든 회사 가운데 값 '}), wonSpan(L.med)) : null,
@@ -285,6 +390,8 @@ export async function vJournal(X) {
   const metas = await Promise.all(full.map(async r => ({r, ...(await dueOfRec(r))})));
   const dues = metas.filter(m => m.due && !(m.r.kept?.a === 'yes' || m.r.kept?.a === 'no')).map(m => m.r).sort((a, b) => (Date.parse(a.at) || 0) - (Date.parse(b.at) || 0));
   const shown = metas.slice(0, 30), laters = await Promise.all(shown.map(m => (m.r.kept && m.W?.e ? laterOf(m.r, m.W).catch(() => null) : null)));
+  const notes = readBuys() ?? [], mineOf = r => noteOf(notes, r.at); // 내 공책(주문 1130-1243 · su-buy-v1) — 지금 얼마? 값은 내가 산 값을 적고 「샀어요」인 줄만 받음
+  const worths = await Promise.all(shown.map(m => { const o = mineOf(m.r); return o?.act === 'buy' && pos(o.buy) ? worthFor(o, m.r).catch(() => null) : null; }));
   const vc = {go: 0, wait: 0, rest: 0}; full.forEach(r => { const v = WHY_V[r.verdict]; if (v) vc[v]++; });
   const kept = full.filter(r => r.kept?.a === 'yes').length, asked = full.filter(r => r.kept?.a === 'yes' || r.kept?.a === 'no').length;
   const avg = {}; for (const [n] of WHY_GROUPS) { const v = full.map(r => r.groups?.[n]).filter(Number.isFinite); avg[n] = v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; }
@@ -293,13 +400,13 @@ export async function vJournal(X) {
   return {title: '매매일지', tab: 4, rec: 4, step: 5, kick: '내 기록 · 이 휴대폰에만', h1: '내 매매일지', big: e.big,
     seal: '일지', ink: journalPic(inkItems(metas)), say: [e.say].flat().filter(Boolean).slice(0, 2).join(' '),
     figs: full.length ? [tallyInk([{name: VSHORT.rest, v: vc.rest}, {name: VSHORT.wait, v: vc.wait}, {name: VSHORT.go, v: vc.go}]), groupFig(groupRowsOf(avg))] : [whyPic(new Array(WHY_QS.length).fill(null), null)], // 기록이 없으면 빈 돌 열하나(판정 칸은 첫 기록 뒤에)
-    act: dues.length ? [dueBox(dues, X)] : null, // 한 달 전 약속 — 답할 것이 있을 때만 그림 바로 아래(누르는 곳 · 주문 1023 [2] 3)
+    act: dues.length ? [dueBox(dues, X, notes)] : null, // 한 달 전 약속 — 답할 것이 있을 때만 그림 바로 아래(누르는 곳 · 주문 1023 [2] 3)
     body: [
       h('section', {class: 'su-why su-stops', 'aria-label': '사기 전에 멈춘 날'}, h('h2', {class: 'su-ft', text: '사기 전에 멈춘 날 ' + sd + '번'}),
         h('p', {class: 'su-note', text: sd ? '「왜 사?」에서 「오늘은 안 사요」를 누른 날이에요. 안 산 날도 내 돈을 지킨 날이에요. 며칠 잇달아 멈췄는지는 세지 않아요.' : '「왜 사?」 질문 어디서든 「오늘은 안 사요」를 눌러요. 그러면 그날이 여기에 남아요. 며칠 잇달아 멈췄는지는 세지 않아요.'})),
       full.length ? h('section', {class: 'su-why', 'aria-label': '쌓인 기록'}, h('h2', {class: 'su-ft', text: '쌓인 기록 ' + full.length + '번'}),
         h('p', {class: 'su-note', text: '틀린 것도 지우지 않아요. 한 달이 지나면 그날 정한 대로 했는지 먼저 물어요. 그다음 한 달 뒤 값을 보여 줘요. 같은 때 코스피와 모든 회사 가운데 값도 함께 보여 줘요.'}),
-        h('ol', {class: 'su-jl'}, shown.map((m, i) => recCard(m.r, m.W, laters[i]))),
+        h('ol', {class: 'su-jl'}, shown.map((m, i) => recCard(m.r, m.W, laters[i], mineOf(m.r), worths[i]))),
         h('p', {class: 'su-note', text: '한 달 뒤 값은 맞고 틀림을 가르는 표가 아니에요. 그날 정한 대로 했는지만 봐요.'}),
         full.length > 30 ? h('p', {class: 'su-note', text: '새 기록 서른 줄만 보여요. 나머지 ' + (full.length - 30) + '줄도 지우지 않고 그대로 있어요.'}) : null) : null,
       full.length ? h('a', {class: 'su-ask', href: '#/r/t'}, h('b', {text: '서른여섯 꾀 돈 셈과 함께 보기'}), h('span', {text: '꾀마다 10주씩 샀다고 쳐 봤어요. 그 결과와 한 달 뒤 값을 비교해 봐요.'})) : null, // 옛 꽃 기록 단추(주문 1115-2328 — 꽃 쪽은 지움)

@@ -2498,5 +2498,6 @@ html.sj-on #su main.sj-page[data-page="kkoes"] > section.sj-sun .sj-says > .sj-d
 #su .sj-page button.su-ask { width: 100%; border: 0; font: inherit; text-align: left; justify-items: start; cursor: pointer; }
 #su .sj-page .su-ask.su-ask2 { background: #FFFFFF; color: #1D1D1F; box-shadow: inset 0 0 0 1.5px #1D1D1F; }
 #su .sj-page button.su-ask:focus-visible { outline: 3px solid #8A5A12; outline-offset: 2px; }
+
 /* 주문 1130-1450 — 꾀 탭 시장 모습 칸 「한 달로 보면 …」 바로 아래 그날 하루 한 줄 */
 #su .sj-sun > .sj-today1 { margin: 6px 0 0; font-size: var(--j4-body); line-height: 1.45; font-weight: 700; }

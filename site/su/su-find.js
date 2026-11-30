@@ -5,22 +5,24 @@
 import {h} from '/su/su-fig.js';
 import {findCo, FIND_URL} from '/su/su-find-core.js';
 
-/** 찾기 칸 — get = 자료 받기(X.get) · 글을 쓰면 곧바로 줄을 바꿈 · 들어가기(엔터)는 맨 위 회사로 */
-export function findBox(get) {
+/** 찾기 칸 — get = 자료 받기(X.get) · 글을 쓰면 곧바로 줄을 바꿈 · 들어가기(엔터)는 맨 위 회사로
+ *  slim = 회사 쪽 맨 위 한 줄(주문 1130-1243 · A04 ④ — 제목 · 긴 풀이 없이 칸 하나 · 풀이는 찾는 회사가 없을 때만) */
+export function findBox(get, {slim = false} = {}) {
   let M = null, wait = null;
   const need = () => (M ? Promise.resolve(M) : (wait ??= Promise.resolve(get(FIND_URL)).catch(() => null).then(j => { M = j && j.companies ? j : null; wait = null; return M; })));
-  const inp = h('input', {class: 'sj-findi', type: 'search', name: 'q', placeholder: '회사 이름이나 번호', 'aria-label': '회사 찾기 — 이름이나 번호', enterkeyhint: 'search', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false'});
+  const inp = h('input', {class: 'sj-findi', type: 'search', name: 'q', placeholder: slim ? '다른 회사 찾기 · 이름이나 번호' : '회사 이름이나 번호', 'aria-label': '회사 찾기 — 이름이나 번호', enterkeyhint: 'search', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false'});
   const list = h('ol', {class: 'sj-findl', 'aria-live': 'polite'});
-  const HINT = '코스피(큰 회사 시장)와 코스닥(작은 회사 시장) 회사를 찾아요. 이름이나 번호를 써 보세요. 한 글자만 써도 돼요.'; // 쉬운 말(주문 1129-1340)
-  const note = h('p', {class: 'sj-findn', text: HINT});
+  const HINT = slim ? '' : '코스피(큰 회사 시장)와 코스닥(작은 회사 시장) 회사를 찾아요. 이름이나 번호를 써 보세요. 한 글자만 써도 돼요.'; // 쉬운 말(주문 1129-1340)
+  const note = h('p', {class: 'sj-findn', text: HINT, hidden: slim});
   const row = x => h('li', {class: 'sj-findr', 'data-code': x.code},
     h('a', {class: 'sj-finda', href: '#/c/' + x.code},
       h('b', {'data-proper': '', text: x.name}), h('span', {text: (x.ind ? x.ind + ' · ' : '') + x.code}), h('i', {'aria-hidden': 'true', text: '›'})));
   let ticket = 0;
   const run = async () => {
     const q = inp.value.trim(), my = ++ticket;
-    if (!q) { list.replaceChildren(); note.textContent = HINT; return; }
+    if (!q) { list.replaceChildren(); note.textContent = HINT; note.hidden = slim; return; }
     const D = await need(); if (my !== ticket) return;
+    note.hidden = false;
     if (!D) { list.replaceChildren(); note.textContent = '회사 목록을 받지 못했어요. 잠시 뒤 다시 써 주세요.'; return; }
     const hits = findCo(D, q);
     list.replaceChildren(...hits.map(row));
@@ -32,6 +34,7 @@ export function findBox(get) {
   form.addEventListener('submit', e => { e.preventDefault(); const a = list.querySelector('a.sj-finda'); if (a) location.hash = a.getAttribute('href'); else run(); });
   let go = false; try { go = sessionStorage.getItem('su-find') === '1'; if (go) sessionStorage.removeItem('su-find'); } catch { /* 저장소 없음 */ }
   if (go) { const t0 = Date.now(), tick = () => { if (inp.isConnected) { inp.scrollIntoView({block: 'center'}); inp.focus({preventScroll: true}); } else if (Date.now() - t0 < 4000) requestAnimationFrame(tick); }; requestAnimationFrame(tick); } // 맨 위 「찾기」로 왔으면 글 칸에 커서
-  return h('section', {class: 'sj-sec sj-find', 'aria-label': '회사 찾기'},
-    h('h2', {class: 'sj-h2'}, h('span', {class: 'sj-brush', text: '회사 찾기'})), form, note, list);
+  return slim ? h('section', {class: 'sj-sec sj-find sj-cofind', 'aria-label': '회사 찾기'}, form, note, list)
+    : h('section', {class: 'sj-sec sj-find', 'aria-label': '회사 찾기'},
+      h('h2', {class: 'sj-h2'}, h('span', {class: 'sj-brush', text: '회사 찾기'})), form, note, list);
 }

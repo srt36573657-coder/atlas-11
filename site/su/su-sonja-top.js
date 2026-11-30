@@ -168,6 +168,11 @@ export function recNav(cur = 0) {
   requestAnimationFrame(() => requestAnimationFrame(show));
   return nav;
 }
+/** 멈춤 갈래(주문 1130-1243 · 박승혁 님 「명심(원칙 · 용어 · 상식)」 — 멈춤 탭 안 새 쪽 #/m · C06 ①) — 「왜 사?」 · 명심 두 갈래 · 기록 갈래 줄과 같은 꼴(글자 탭 한 줄 · 48 넘게)
+ *  매매일지(#/j)는 기록 갈래에 이미 있어 넣지 않음(두 집 0) · cur 0 = 「왜 사?」 · 1 = 명심 · lc = 마지막에 본 회사(「왜 사?」가 그 회사로 — 아래 탭 「멈춤」과 같은 셈) */
+export const STOP2 = Object.freeze([['왜 사?', '#/q'], ['명심', '#/m']]);
+export const stopNav = (cur = 0, lc = null) => h('nav', {class: 'sj-stopnav', 'aria-label': '멈춤 갈래 — ' + STOP2.map(x => x[0]).join(' · ')}, STOP2.map(([t, href], i) =>
+  h('a', {class: 'sj-stopb' + (i === cur ? ' sj-stopon' : ''), href: i === 0 && lc ? '#/q/' + lc : href, 'aria-current': i === cur ? 'page' : null, text: t})));
 /** 탭 그림(주문 1117-1049 · 샘플 다) — 붓선 기호 다섯: 오늘 = 해 · 꾀 = 붓 · 멈춤 = 손바닥 · 일지 = 책 · 정산 = 엽전(글자는 그대로 · 그림은 읽지 않음) */
 const TABP = Object.freeze([
   ['M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4', 'c'],
@@ -177,7 +182,7 @@ const TABP = Object.freeze([
   ['M6 3h10l3 3v15H6zM9 8h7M9 12h7M9 16h4', '']]); // 기록(주문 1124-1942 — 장부 · 정산 · 분석 · 일지를 한 탭에) — 줄 친 장부 한 권 // 분석(주문 1124-0432) — 막대 셋
 const tabIco = i => { const [d, c] = TABP[i] ?? TABP[0]; return s('svg', {viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false'}, c ? s('circle', {cx: 12, cy: 12, r: 3.6}) : null, s('path', {d})); };
 /** 탭 넷(잡스 판 · 주문 1128-0755) — cur = 쪽이 넘기는 옛 차례(0 오늘 · 1 꾀 · 2 회사 · 3 멈춤 · 4 기록(장부 · 정산 · 분석 · 일지) · 탭 밖 쪽은 -1) · 회사 쪽은 켜진 탭 0 · lc = 마지막에 본 회사 번호(멈춤 탭이 그 회사로) */
-const C4 = Object.freeze([0, 1, -1, 3, 4, 2]); // 5 = 사고팔 쪽(#/d) → 켜진 탭 2 // 쪽이 넘기는 옛 차례(0 오늘 · 1 꾀 · 2 회사 · 3 멈춤 · 4 기록) → 탭 넷 차례(회사 쪽 = 켜진 탭 0)
+const C4 = Object.freeze([0, 1, -1, 3, 4, 2]); // 명심 쪽(#/m · 주문 1130-1243)은 3 을 넘김 → 「멈춤」 켜짐 // 5 = 사고팔 쪽(#/d) → 켜진 탭 2 // 쪽이 넘기는 옛 차례(0 오늘 · 1 꾀 · 2 회사 · 3 멈춤 · 4 기록) → 탭 넷 차례(회사 쪽 = 켜진 탭 0)
 export function tabNav(cur = 0, lc = null) {
   const on = Number.isInteger(cur) && cur >= 0 && cur < C4.length ? C4[cur] : -1;
   return h('nav', {class: 'sj-tabs', 'aria-label': '탭 — ' + TAB6.map(x => x[0]).join(' · ')}, TAB6.map(([t, href], i) =>
