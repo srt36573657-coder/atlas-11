@@ -1105,9 +1105,17 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
         return [li.getAttribute('data-k'), li.querySelectorAll('a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])').length, a?.getAttribute('href') ?? '', Math.round(r.height * 10) / 10, ar ? Math.round(Math.min(ar.width, ar.height)) : 0, fs.length ? Math.min(...fs) : 0]; }));
       if (fb25) { await fb25.click(); await p.waitForTimeout(150); }
       const badC25 = kc25.filter(([k, n, hr, hh, tap, fs]) => !/^g(0[1-9]|[12]\d|3[0-6])$/.test(k ?? '') || n !== 1 || hr !== '#/k/' + k || !(tap >= 48) || !(fs >= 16.95) || (width === 390 && !(hh > 0 && hh <= 110)));
-      check(kc25.length === 36 && new Set(kc25.map(x => x[0])).size === 36 && !badC25.length,
-        W + '가-3) 꾀 한 줄 카드(주문 1130-1243 C04) — 서른여섯 장 · 카드 하나 = 누르는 곳 하나(그 꾀 쪽 #/k/gNN) · 글 17 넘게 · 누르는 곳 48 넘게 · 390 폭 카드 높이 110 안',
-        JSON.stringify({n: kc25.length, hMax: kc25.length ? Math.max(...kc25.map(x => x[3])) : null, bad: badC25.slice(0, 3)}).slice(0, 400));
+      // 줄 세우는 단추(C04 제안 3 · 있으면) — 누를 때마다 주소 그대로 · 카드 서른여섯 장 그대로(고리 = 제 꾀) · 눌린 단추 하나 · 「많이 오른 차례」는 처음 차례 그대로
+      const so25 = [], up25 = kc25.map(x => x[0]).join();
+      for (const m of await p.$$eval('#su section.sj-krank .sj-kso > button[data-sort]', bs => bs.map(b => b.dataset.sort)).catch(() => [])) {
+        await p.click('#su section.sj-krank .sj-kso > button[data-sort="' + m + '"]'); await p.waitForTimeout(150);
+        so25.push(await p.evaluate(m => { const ol = document.querySelector('#su section.sj-krank ol.sj-kcl'), lis = [...(ol?.children ?? [])];
+          return [m, location.hash, ol?.getAttribute('data-sort') ?? '', lis.length, lis.every(li => li.querySelector(':scope > a.sj-kca')?.getAttribute('href') === '#/k/' + li.getAttribute('data-k')), lis.map(li => li.getAttribute('data-k')).join(), [...document.querySelectorAll('#su .sj-kso > button[aria-pressed="true"]')].map(b => b.dataset.sort).join()]; }, m)); }
+      if (so25.length) { await p.click('#su section.sj-krank .sj-kso > button[data-sort="up"]'); await p.waitForTimeout(150); }
+      const badS25 = so25.filter(([m, hh, sort, n, links, ord, pr]) => hh !== '#/k' || sort !== m || n !== 36 || !links || pr !== m || (m === 'up' && ord !== up25));
+      check(kc25.length === 36 && new Set(kc25.map(x => x[0])).size === 36 && !badC25.length && !badS25.length,
+        W + '가-3) 꾀 한 줄 카드(주문 1130-1243 C04) — 서른여섯 장 · 카드 하나 = 누르는 곳 하나(그 꾀 쪽 #/k/gNN) · 글 17 넘게 · 누르는 곳 48 넘게 · 390 폭 카드 높이 110 안 · 줄 세우는 단추는 주소 그대로 · 카드 그대로',
+        JSON.stringify({n: kc25.length, hMax: kc25.length ? Math.max(...kc25.map(x => x[3])) : null, bad: badC25.slice(0, 3), sorts: so25.map(x => x[0]), badS: badS25.map(x => x.slice(0, 5)).slice(0, 2)}).slice(0, 400));
     } else {
       const setsW = [0, 1, 2, 3, 4, 5].map(i => ({n: String(i + 1), h: G25.set[K36[i * 6]], rows: K36.slice(i * 6, i * 6 + 6).map(k => [k, '#/k/' + k, kn25(k) + '번째 꾀', G25.name[k], G25.han[k], RK36[k] ? RK36[k].i + '번째' : '', G25.mean[k]])}));
       check(okT25 && ga.main && ga.h1 === '병법 서른여섯 가지' && ga.tab === '꾀' && JSON.stringify(ga.sets) === JSON.stringify(setsW) && ga.next === '#/k/' + (sun25 ? ORD36[0] : 'g01'),

@@ -1,5 +1,62 @@
 /* 손자병법 둘째 판 꾸밈(주문 1130-1243 · 사장님 2026-11-30(서울) 12:43 지인 두 분 제안 · 13:23 「어 맞아」) — 명심(#/m) · 회사 쪽(#/c/<번호>) · 내 공책 · 그때와 지금
  * 첫 쪽(#/)에는 쓰지 않아 su-sonja.css 에서 떼어 둠(첫 쪽 느린 4G 첫 그림 2.5초 안 — 미리 보기 run 46374960045 에서 2556ms) · su.js 가 첫 쪽이 아니면 그리기 전에, 첫 쪽이면 그린 뒤에 받음 */
+/* ── 주문 1130-1243 C04 꾀 탭 한눈 — 꾀 한 줄 카드(#/k 「요즘 많이 오른 차례」 · su-sonja-kkoe.js rankCard) ──
+   카드 한 장 = 누르는 곳 하나(#/k/gNN) · 첫 줄 등 · 이름 19 · 값 19(늘어난 값 빨강 · 줄어든 값 파랑 — 빨강은 늘어난 값에만) · 둘째 줄 뜻 17(넘치면 「…」) · 셋째 줄 꺾은선 · 7일 17
+   글 색 넷(검정 · 회색 · 빨강 · 파랑) · 글씨 크기 19 · 17 둘 · 이름이 두 줄이어도 390 폭 110px 안 · 좁은 폭 · 「글씨 크게」(rem)면 셋째 줄이 접혀 내려감(가로 넘침 0) */
+html.sj-on #su ol.sj-kcl { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+html.sj-on #su ol.sj-kcl > li.sj-kc { margin: 0; padding: 0; border: 0; background: none; scroll-margin-top: 12px; } /* 「줄어든 꾀 ○ ›」로 내려올 때 카드 위 숨 */
+html.sj-on #su ol.sj-kcl a.sj-kca { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 8px; row-gap: 0; align-items: center; box-sizing: border-box; min-height: 48px; padding: 5px 10px 5px 8px;
+  border: 1.5px solid #DCE6E4; border-radius: 16px; background: #FFFFFF; color: #1D1D1F; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+html.sj-on #su ol.sj-kcl a.sj-kca:focus-visible { outline: 3px solid #E9B949; outline-offset: 2px; }
+@media (hover: hover) { html.sj-on #su ol.sj-kcl a.sj-kca:hover { border-color: #A6D0CD; } }
+html.sj-on #su ol.sj-kcl .sj-kcr { grid-row: 1 / span 3; grid-column: 1; align-self: start; min-width: 2.25em; text-align: center; font-size: 1.1875rem; font-weight: 800; line-height: 1.2; color: #1D1D1F; white-space: nowrap; }
+html.sj-on #su ol.sj-kcl .sj-kcn { grid-row: 1; grid-column: 2; min-width: 0; font-size: 1.1875rem; font-weight: 800; line-height: 1.2; color: #1D1D1F; word-break: keep-all; overflow-wrap: anywhere; }
+html.sj-on #su ol.sj-kcl .sj-kcv { grid-row: 1; grid-column: 3; align-self: start; display: inline-flex; align-items: center; gap: 4px; font-size: 1.1875rem; font-weight: 800; line-height: 1.2; color: #1D1D1F; white-space: nowrap; }
+html.sj-on #su ol.sj-kcl .sj-kcv[data-st="up"] > .sj-kcvv { color: #D32F2F; }
+html.sj-on #su ol.sj-kcl .sj-kcv[data-st="dn"] > .sj-kcvv { color: #1565C0; }
+html.sj-on #su ol.sj-kcl .sj-kcv > i { font-style: normal; font-weight: 700; color: #636366; }
+html.sj-on #su ol.sj-kcl .sj-kcm { grid-row: 2; grid-column: 2 / 4; min-width: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.35; color: #636366; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.sj-on #su ol.sj-kcl .sj-kcf { grid-row: 3; grid-column: 2 / 4; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; font-size: 1.0625rem; line-height: 24px; color: #636366; }
+html.sj-on #su ol.sj-kcl .sj-kcf:empty { display: none; }
+html.sj-on #su ol.sj-kcl svg.sj-kcsp { flex: none; display: block; width: 56px; height: 24px; overflow: visible; }
+html.sj-on #su ol.sj-kcl .sj-kcsp .sj-spe-up { fill: #D32F2F; } /* 끝 점 = 그 선 스스로 처음보다 늘었으면 빨강 · 줄었으면 파랑 */
+html.sj-on #su ol.sj-kcl .sj-kcsp .sj-spe-dn { fill: #1565C0; }
+html.sj-on #su ol.sj-kcl .sj-kcw { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+html.sj-on #su ol.sj-kcl .sj-kcwk { font-size: 1.0625rem; font-weight: 600; color: #636366; }
+html.sj-on #su ol.sj-kcl .sj-kcwl { display: inline-flex; align-items: center; gap: 1px; }
+html.sj-on #su ol.sj-kcl .sj-kcwa svg { display: block; width: 12px; height: 13px; fill: #636366; stroke: #636366; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+html.sj-on #su ol.sj-kcl .sj-kcd { font-size: 1.0625rem; font-weight: 800; color: #1D1D1F; }
+html.sj-on #su ol.sj-kcl .sj-kcx { font-size: 1.0625rem; font-weight: 600; color: #636366; }
+
+/* ── 주문 1130-1243 C04 제안 2 — 꾀 탭 맨 위 한눈 띠(su-sonja-kkoe.js glanceBand) — 날 · 가짜 돈 17 회색 · 한 줄 19 · 막대 서른여섯(늘어난 꾀 빨강 위 · 줄어든 꾀 파랑 아래) · 「늘어난 꾀 ○」 빨강 · 「줄어든 꾀 ○ ›」 파랑 단추(48 넘게)
+   큰 책 그림 · 긴 말은 띠 아래 「이렇게 셌어요」 서랍(기존 서랍 꼴 그대로) */
+html.sj-on #su .sj-kg { margin: 12px 0 0; padding: 12px 14px 4px; border: 1.5px solid #DCE6E4; border-radius: 18px; background: #FFFFFF; }
+html.sj-on #su .sj-kg .sj-kgd { margin: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.4; color: #636366; }
+html.sj-on #su .sj-kg .sj-kgl { margin: 2px 0 0; font-size: 1.1875rem; font-weight: 700; line-height: 1.45; color: #1D1D1F; word-break: keep-all; }
+html.sj-on #su .sj-kg .sj-kgbox { margin: 10px 0 0; }
+html.sj-on #su .sj-kg svg.sj-kgb { display: block; width: 100%; height: 48px; }
+html.sj-on #su .sj-kg .sj-kgb0 { fill: none; stroke: #636366; stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+html.sj-on #su .sj-kg .sj-kgbb { fill: #AEAEB2; }
+html.sj-on #su .sj-kg .sj-kgbb[data-st="up"] { fill: #D32F2F; }
+html.sj-on #su .sj-kg .sj-kgbb[data-st="dn"] { fill: #1565C0; }
+html.sj-on #su .sj-kg .sj-kgn { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin: 2px 0 0; font-size: 1.1875rem; font-weight: 800; line-height: 1.3; }
+html.sj-on #su .sj-kg .sj-kgup { color: #D32F2F; }
+html.sj-on #su .sj-kg .sj-kgdn0 { color: #636366; }
+html.sj-on #su .sj-kg button.sj-kgdn { min-height: 48px; min-width: 48px; margin: 0 -6px 0 0; padding: 0 6px; border: 0; border-radius: 12px; background: transparent; font: inherit; font-size: 1.1875rem; font-weight: 800; color: #1565C0; cursor: pointer; }
+html.sj-on #su .sj-kg button.sj-kgdn:focus-visible { outline: 3px solid #E9B949; outline-offset: 0; }
+html.sj-on #su details.sj-kgmore { margin-top: 16px; }
+html.sj-on #su main.sj-page[data-page="kkoes"] > section.sj-krank { flex: 1 1 100%; box-sizing: border-box; max-width: 100%; min-width: 0; padding-top: 12px; } /* 첫 화면에 카드가 보이게 차례 칸 위 여백만 줄임 · 쪽(main.sj-sub)이 줄 바꿈 판이라 칸 폭이 글 길이를 따라가던 것을 온 폭으로(줄을 바꿔 세워도 폭 그대로) */
+
+/* ── 주문 1130-1243 C04 제안 3 — 줄 세우는 단추(많이 오른 차례 · 덜 잃은 차례 · 오늘 고른 꾀) — 한 줄 · 52 · 글 17 · 눌린 단추는 먹 테두리 · 옅은 바탕(흰 글 없이 색 넷 그대로) ── */
+html.sj-on #su .sj-kso { display: grid; grid-template-columns: repeat(var(--kso-n, 3), minmax(0, 1fr)); gap: 6px; margin: 12px 0 0; }
+html.sj-on #su .sj-kso[data-n="2"] { --kso-n: 2; }
+html.sj-on #su .sj-kso > button.sj-ksob { min-height: 52px; min-width: 48px; padding: 4px 6px; border: 1.5px solid #DCE6E4; border-radius: 12px; background: #FFFFFF; color: #636366; font: inherit; font-size: 1.0625rem; font-weight: 700; line-height: 1.2; word-break: keep-all; overflow-wrap: anywhere; cursor: pointer; }
+html.sj-on #su .sj-kso > button.sj-ksob[aria-pressed="true"] { border: 2px solid #1D1D1F; background: #EFEFF4; color: #1D1D1F; font-weight: 800; }
+html.sj-on #su .sj-kso > button.sj-ksob:focus-visible { outline: 3px solid #E9B949; outline-offset: 2px; }
+html.sj-on #su ol.sj-kcl .sj-kcy { grid-row: 3; grid-column: 2 / 4; min-width: 0; font-size: 1.0625rem; font-weight: 700; line-height: 24px; color: #1D1D1F; word-break: keep-all; }
+html.sj-on #su ol.sj-kcl .sj-kcf[hidden], html.sj-on #su ol.sj-kcl .sj-kcy[hidden] { display: none; }
+
+
 /* ── 주문 1130-1243 명심 ── 박승혁 님 「명심(원칙 · 용어 · 상식)」 — 멈춤 탭 안 새 쪽 #/m(su-mind-page.js) · 멈춤 갈래 줄(su-sonja-top.js stopNav)
    카드 한 꼴(C06 ④): 이름표 17 · 큰 한 줄 22 굵게 · 풀이 19 · 단추 48 넘게 · 글은 먹 · 회색 · 갈색 이름표만(빨강 0) · 「글씨 크게」(html.su-lg)면 rem 으로 함께 커짐 */
 #su nav.sj-stopnav { position: relative; display: flex; flex-wrap: nowrap; align-items: stretch; gap: 10px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; padding-block: 0; padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); background: #FFFFFF; box-shadow: inset 0 -1px 0 #DCE6E4; } /* 기록 갈래 줄(nav.sj-rec)과 같은 꼴 — 흰 바탕 글자 탭 한 줄 · 줄 밑 가는 선 */
@@ -244,49 +301,3 @@ html.su-lg #su .sj-cowr .sj-cwdb > li { grid-template-columns: auto auto; justif
 #su .sj-tnm > div[data-st="dn"] dd { color: #1565C0; }
 #su .sj-tn .sj-tnf { margin: 0; }
 @media (max-width: 359px) { #su .sj-tnn { grid-template-columns: repeat(2, minmax(0, 1fr)); } #su .sj-tnn > .sj-tnd { grid-column: 1 / -1; grid-row: 1; } #su .sj-tnn > .sj-tnp { grid-row: 2; } }
-
-/* ── 주문 1130-1243 C04 꾀 탭 한눈 — 꾀 한 줄 카드(#/k 「요즘 많이 오른 차례」 · su-sonja-kkoe.js rankCard) ──
-   카드 한 장 = 누르는 곳 하나(#/k/gNN) · 첫 줄 등 · 이름 19 · 값 19(늘어난 값 빨강 · 줄어든 값 파랑 — 빨강은 늘어난 값에만) · 둘째 줄 뜻 17(넘치면 「…」) · 셋째 줄 꺾은선 · 7일 17
-   글 색 넷(검정 · 회색 · 빨강 · 파랑) · 글씨 크기 19 · 17 둘 · 이름이 두 줄이어도 390 폭 110px 안 · 좁은 폭 · 「글씨 크게」(rem)면 셋째 줄이 접혀 내려감(가로 넘침 0) */
-html.sj-on #su ol.sj-kcl { display: grid; gap: 8px; margin: 14px -12px 0; padding: 0; list-style: none; }
-html.sj-on #su ol.sj-kcl > li.sj-kc { margin: 0; padding: 0; border: 0; background: none; scroll-margin-top: 12px; } /* 「줄어든 꾀 ○ ›」로 내려올 때 카드 위 숨 */
-html.sj-on #su ol.sj-kcl a.sj-kca { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 8px; row-gap: 0; align-items: center; box-sizing: border-box; min-height: 48px; padding: 6px 10px 6px 8px;
-  border: 1.5px solid #DCE6E4; border-radius: 16px; background: #FFFFFF; color: #1D1D1F; text-decoration: none; -webkit-tap-highlight-color: transparent; }
-html.sj-on #su ol.sj-kcl a.sj-kca:focus-visible { outline: 3px solid #E9B949; outline-offset: 2px; }
-@media (hover: hover) { html.sj-on #su ol.sj-kcl a.sj-kca:hover { border-color: #A6D0CD; } }
-html.sj-on #su ol.sj-kcl .sj-kcr { grid-row: 1 / span 3; grid-column: 1; align-self: start; min-width: 2.25em; text-align: center; font-size: 1.1875rem; font-weight: 800; line-height: 1.2; color: #1D1D1F; white-space: nowrap; }
-html.sj-on #su ol.sj-kcl .sj-kcn { grid-row: 1; grid-column: 2; min-width: 0; font-size: 1.1875rem; font-weight: 800; line-height: 1.2; color: #1D1D1F; word-break: keep-all; overflow-wrap: anywhere; }
-html.sj-on #su ol.sj-kcl .sj-kcv { grid-row: 1; grid-column: 3; align-self: start; display: inline-flex; align-items: center; gap: 4px; font-size: 1.1875rem; font-weight: 800; line-height: 1.2; color: #1D1D1F; white-space: nowrap; }
-html.sj-on #su ol.sj-kcl .sj-kcv[data-st="up"] > .sj-kcvv { color: #D32F2F; }
-html.sj-on #su ol.sj-kcl .sj-kcv[data-st="dn"] > .sj-kcvv { color: #1565C0; }
-html.sj-on #su ol.sj-kcl .sj-kcv > i { font-style: normal; font-weight: 700; color: #636366; }
-html.sj-on #su ol.sj-kcl .sj-kcm { grid-row: 2; grid-column: 2 / 4; min-width: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.35; color: #636366; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-html.sj-on #su ol.sj-kcl .sj-kcf { grid-row: 3; grid-column: 2 / 4; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; font-size: 1.0625rem; line-height: 24px; color: #636366; }
-html.sj-on #su ol.sj-kcl .sj-kcf:empty { display: none; }
-html.sj-on #su ol.sj-kcl svg.sj-kcsp { flex: none; display: block; width: 56px; height: 24px; overflow: visible; }
-html.sj-on #su ol.sj-kcl .sj-kcsp .sj-spe-up { fill: #D32F2F; } /* 끝 점 = 그 선 스스로 처음보다 늘었으면 빨강 · 줄었으면 파랑 */
-html.sj-on #su ol.sj-kcl .sj-kcsp .sj-spe-dn { fill: #1565C0; }
-html.sj-on #su ol.sj-kcl .sj-kcw { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
-html.sj-on #su ol.sj-kcl .sj-kcwk { font-size: 1.0625rem; font-weight: 600; color: #636366; }
-html.sj-on #su ol.sj-kcl .sj-kcwl { display: inline-flex; align-items: center; gap: 1px; }
-html.sj-on #su ol.sj-kcl .sj-kcwa svg { display: block; width: 12px; height: 13px; fill: #636366; stroke: #636366; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
-html.sj-on #su ol.sj-kcl .sj-kcd { font-size: 1.0625rem; font-weight: 800; color: #1D1D1F; }
-html.sj-on #su ol.sj-kcl .sj-kcx { font-size: 1.0625rem; font-weight: 600; color: #636366; }
-
-/* ── 주문 1130-1243 C04 제안 2 — 꾀 탭 맨 위 한눈 띠(su-sonja-kkoe.js glanceBand) — 날 · 가짜 돈 17 회색 · 한 줄 19 · 막대 서른여섯(늘어난 꾀 빨강 위 · 줄어든 꾀 파랑 아래) · 「늘어난 꾀 ○」 빨강 · 「줄어든 꾀 ○ ›」 파랑 단추(48 넘게)
-   큰 책 그림 · 긴 말은 띠 아래 「이렇게 셌어요」 서랍(기존 서랍 꼴 그대로) */
-html.sj-on #su .sj-kg { margin: 12px 0 0; padding: 12px 14px 4px; border: 1.5px solid #DCE6E4; border-radius: 18px; background: #FFFFFF; }
-html.sj-on #su .sj-kg .sj-kgd { margin: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.4; color: #636366; }
-html.sj-on #su .sj-kg .sj-kgl { margin: 2px 0 0; font-size: 1.1875rem; font-weight: 700; line-height: 1.45; color: #1D1D1F; word-break: keep-all; }
-html.sj-on #su .sj-kg .sj-kgbox { margin: 10px 0 0; }
-html.sj-on #su .sj-kg svg.sj-kgb { display: block; width: 100%; height: 48px; }
-html.sj-on #su .sj-kg .sj-kgb0 { fill: none; stroke: #636366; stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
-html.sj-on #su .sj-kg .sj-kgbb { fill: #AEAEB2; }
-html.sj-on #su .sj-kg .sj-kgbb[data-st="up"] { fill: #D32F2F; }
-html.sj-on #su .sj-kg .sj-kgbb[data-st="dn"] { fill: #1565C0; }
-html.sj-on #su .sj-kg .sj-kgn { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin: 2px 0 0; font-size: 1.1875rem; font-weight: 800; line-height: 1.3; }
-html.sj-on #su .sj-kg .sj-kgup { color: #D32F2F; }
-html.sj-on #su .sj-kg .sj-kgdn0 { color: #636366; }
-html.sj-on #su .sj-kg button.sj-kgdn { min-height: 48px; min-width: 48px; margin: 0 -6px 0 0; padding: 0 6px; border: 0; border-radius: 12px; background: transparent; font: inherit; font-size: 1.1875rem; font-weight: 800; color: #1565C0; cursor: pointer; }
-html.sj-on #su .sj-kg button.sj-kgdn:focus-visible { outline: 3px solid #E9B949; outline-offset: 0; }
-html.sj-on #su details.sj-kgmore { margin-top: 10px; }

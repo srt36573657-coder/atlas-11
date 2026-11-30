@@ -104,6 +104,8 @@ const RULES = [
   [new RegExp(`^${MD} (\\d+)칸 (오름|내림)$`), (m, d, n, w) => `${d} ${w === '오름' ? 'up' : 'down'} ${n}`],
   [new RegExp(`^${MD} 그대로$`), (m, d) => `${d} unchanged`],
   [/^(\d+)일$/, (m, n) => plural(n, 'day', 'days')],
+  [/^열 번 가운데 (한|두|세|네|다섯|여섯|일곱|여덟|아홉|열) 번 잃었어요\.$/, (m, k) => `Lost ${({한: 'once', 두: 'twice', 세: 'three times', 네: 'four times', 다섯: 'five times', 여섯: 'six times', 일곱: 'seven times', 여덟: 'eight times', 아홉: 'nine times', 열: 'ten times'})[k]} out of ten.`], // 줄 세우는 단추 「덜 잃은 차례」 카드 셋째 줄(su-sonja.js lose10)
+  [/^회사 (\d+)곳$/, (m, n) => plural(n, 'company', 'companies')], // 「오늘 고른 꾀」 카드 셋째 줄
   [/^처음 넣은 ₩100이 지금 (₩[\d.,]+)이에요\.$/, (m, w) => `The first ₩100 is now ${w}.`],
   [/^처음 넣은 ₩100이 지금 (₩[\d.,]+)$/, (m, w) => `first ₩100 now ${w}`], // 차례 줄 이름표(aria-label) 끝 조각
   [/^그 가운데 점수가 높은 (\d+)곳을 골랐어요\.$/, (m, n) => `Of those, the ${n} with the highest scores were picked.`],
