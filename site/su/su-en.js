@@ -2,7 +2,7 @@
  *  맨 위 「한국어 · 영어」 탭에서 영어를 고르면(이 휴대폰에 기억) 화면을 다 그린 뒤 #su 안 글 · 이름표(aria-label · placeholder · title · alt)를 영어로 바꿈
  *  한국어판은 그대로(이 파일은 영어를 고른 때만 받음) · 바꾸는 차례 = ① 통째 말(EX) ② 숫자 바꾸기(원 → ₩ · 날 → Nov 18 · 프로 → %) ③ 문장 틀(RULES) ④ 낱말(PH · 꾀 이름 · 업종)
  *  못 바꾼 글은 한국어 그대로 둠(첫 판 = 기록 탭 · 위아래 길잡이 — 나머지 쪽은 이어서) */
-import {EX, NAMES_KO, SECTORS} from '/su/su-en-dict.js';
+import {EX, NAMES_KO, SECTORS, DO_WORDS} from '/su/su-en-dict.js';
 
 const HAN = /[가-힣]/, MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const WDAY = {월: 'Mon', 화: 'Tue', 수: 'Wed', 목: 'Thu', 금: 'Fri', 토: 'Sat', 일: 'Sun'};
@@ -17,6 +17,7 @@ export function normNum(s) {
     .replace(/(\d{4})년 (\d{1,2})월 (\d{1,2})일(?:\(([월화수목금토일])\))?/g, (m, y, mo, d, w) => MON[+mo - 1] + ' ' + +d + ', ' + y + (w ? ' (' + WDAY[w] + ')' : ''))
     .replace(/(\d{1,2})월 (\d{1,2})일(?:\(([월화수목금토일])\))?/g, (m, mo, d, w) => MON[+mo - 1] + ' ' + +d + (w ? ' (' + WDAY[w] + ')' : ''))
     .replace(/(\d[\d,]*\.\d+)원/g, '₩$1') // 「100원이 108.2원」(주문 1129-1340) — 소수 원은 그대로(「108.₩2」 0)
+    .replace(/(\d[\d,]*(?:\.\d+)?)조(?:\s?(\d[\d,]*)억)?\s?원/g, (m, jo, ek) => '₩' + (num(jo) + (ek ? num(ek) / 1e4 : 0)).toFixed(1).replace(/\.0$/, '') + 'T') // 「333.6조 원」 · 「1조 2,345억 원」 → ₩333.6T · ₩1.2T(주문 1130-1243 회사 번 돈 · D07 ④ — 320 폭 넘침 막기)
     .replace(/(?:(\d[\d,]*(?:\.\d+)?)억\s?)?(?:(\d[\d,]*)만\s?)?(\d[\d,]*)?원/g, (m, e, man, r) => (e || man || r ? wonOf(e, man, r) : m))
     .replace(/([+-]?\d[\d,]*(?:\.\d+)?)프로/g, '$1%')
     .replace(/(\d{1,2})시 (\d{1,2})분/g, (m, h, mi) => h + ':' + mi.padStart(2, '0')).replace(/(\d{1,2})시(?![가-힣\d])/g, '$1:00'); // 받은 때 「11월 28일 0시」(한국 시각 · essence.js kstText)
@@ -215,6 +216,7 @@ const RULES = [
   [new RegExp(`^판 것 (${N})번$`), (m, n) => `Sold ${n}`],
   [new RegExp(`^산 것 (${N})번$`), (m, n) => `Bought ${n}`],
   [new RegExp(`^(${N})개월$`), (m, n) => `${n} mo`],
+  [/^(\d{4})년$/, (m, y) => y], // 회사 쪽 해 이름 「2023년」(주문 1130-1243) — 「2023 yr」 아님
   [new RegExp(`^(${N})년$`), (m, n) => `${n} yr`],
   [new RegExp(`^(${N})억$`), (m, n) => `${n}00M`],
   [new RegExp(`^(${N})단 사고판 기록$`), (m, n) => `${n}-step trade record`],
@@ -280,7 +282,39 @@ const RULES = [
   [new RegExp(`^(보기|기간|동안|결과|차례) — (${N})가지$`), (m, a, n) => `${EX[a] ?? a} — ${n} options`],
   [new RegExp(`^거르개를 처음대로 — (.+)$`), (m, x) => `Reset filters — ${x.split(' · ').map(y => enText(y)).join(' · ')}`],
   [new RegExp(`^나눔 — (.+)$`), (m, rest) => 'Breakdown — ' + rest.split(' · ').map(x => { const q = /^(.+?) (\S+%)$/.exec(x); return q ? nameEn(q[1]) + ' ' + q[2] : nameEn(x); }).join(' · ')],
+  // 회사 쪽 여섯 칸(주문 1130-1243 · su-coval-core.js 화면 글 — 숫자 · 날은 normNum 뒤) · 하는 일 낱말은 su-en-dict.js DO_WORDS
+  [/^(.+?)( 등)?(?:을|를) (만들어요|팔아요|해요|지어요|거느려요)\.$/, (m, list, more, v) => { const ws = list.split(', ').map(w => DO_WORDS[w]); return ws.every(Boolean) ? `${DO_VERB_EN[v]} ${ws.join(', ')}${more ? ' and more' : ''}.` : null; }],
+  [/^(.+) 분야 회사예요\.$/, (m, s) => (SECTORS[s] ? `A company in the ${SECTORS[s]} sector.` : null)],
+  [/^(.+) 분야$/, (m, s) => (SECTORS[s] ? `${SECTORS[s]} sector` : null)],
+  [/^어제보다 (₩[\d,]+) (올랐어요|내렸어요)\.$/, (m, w, way) => `${way === '올랐어요' ? 'Up' : 'Down'} ${w} from yesterday.`],
+  [new RegExp(`^${MD}보다 (₩[\\d,]+) (올랐어요|내렸어요)\\.$`), (m, d, w, way) => `${way === '올랐어요' ? 'Up' : 'Down'} ${w} from ${d}.`],
+  [/^어제와 같아요\.$/, () => 'Same as yesterday.'],
+  [new RegExp(`^${MD}과 같아요\\.$`), (m, d) => `Same as ${d}.`],
+  [/^(?:1년|지난 (\d+)번 장날) 동안 가장 낮을 때 (₩[\d,]+)$/, (m, n, w) => `${n ? 'Last ' + n + ' trading days' : '1 year'}: lowest ${w}`],
+  [/^가장 높을 때 (₩[\d,]+)$/, (m, w) => `highest ${w}`],
+  [/^지금 (₩[\d,]+)$/, (m, w) => `now ${w}`],
+  [/^지난 (\d+)번 장날 동안$/, (m, n) => `Over the last ${n} trading days`],
+  [/^지난 (\d+)번 장날 동안 가장 많이 떨어진 때$/, (m, n) => `Biggest fall in the last ${n} trading days`],
+  [new RegExp(`^(?:${MD} )?(₩[\\d,]+)에서$`), (m, d, w) => `From ${w}${d ? ' on ' + d : ''}`],
+  [new RegExp(`^(?:${MD} )?(₩[\\d,]+)까지 내렸어요\\.$`), (m, d, w) => `down to ${w}${d ? ' on ' + d : ''}.`],
+  [/^잃음 (₩[\d.,]+T?)$/, (m, w) => `Loss ${w}`],
+  [/^줄어든 해 · ((?:\d{4}년(?:, )?)+)$/, (m, ys) => `Years that shrank · ${ys.replace(/년/g, '')}`],
+  [/^((?:\d{4}년(?:, )?)+)에 장사로 번 돈이 줄었어요\.$/, (m, ys) => `Operating profit shrank in ${ys.replace(/년/g, '')}.`],
+  [/^((?:\d{4}년(?:, )?)+)에는 장사로 돈을 잃었어요\.$/, (m, ys) => `Operating loss in ${ys.replace(/년/g, '')}.`],
+  [/^((?:\d{4}년(?:, )?)+)에는 한 해 동안 돈을 잃었어요\.$/, (m, ys) => `Net loss for the year in ${ys.replace(/년/g, '')}.`],
+  [/^(두|세) 해 동안 (늘었어요|줄었어요|늘었다가 줄었어요|줄었다가 늘었어요|그대로예요)\.$/, (m, k, w) => `Over ${k === '두' ? 'two' : 'three'} years: ${({늘었어요: 'it rose', 줄었어요: 'it fell', '늘었다가 줄었어요': 'it rose, then fell', '줄었다가 늘었어요': 'it fell, then rose', 그대로예요: 'unchanged'})[w]}.`],
+  [new RegExp(`^가장 늦은 날은 ${MD}이에요\\.$`), (m, d) => `The latest was ${d}.`],
+  [/^(\d[\d,]*)개$/, (m, n) => n],
+  [new RegExp(`^${MD}까지$`), (m, d) => `Until ${d}`],
+  [/^점선 = (\d+)번 장날 전 값$/, (m, n) => `Dashed line = price ${n} trading days ago`],
+  [/^지난 (\d+)번 장날 값 꺾은선$/, (m, n) => `Price line for the last ${n} trading days`],
+  [/^처음 (₩[\d,]+)$/, (m, w) => `start ${w}`],
+  [/^가장 크게 떨어진 바닥 (₩[\d,]+)$/, (m, w) => `bottom of the biggest fall ${w}`],
+  [new RegExp(`^네이버 증권이 ${MD} 값으로 센 수예요\\.$`), (m, d) => `Figures counted by Naver Finance with ${d} prices.`],
+  [/^회사 값은 한 해 남은 돈의 ([\d.]+)배였어요\.$/, (m, x) => `Company value was ${x} times a year's net profit.`],
+  [/^회사 값은 자기 돈의 ([\d.]+)배였어요\.$/, (m, x) => `Company value was ${x} times its own money.`],
 ];
+const DO_VERB_EN = Object.freeze({만들어요: 'It makes', 팔아요: 'It sells', 해요: 'It runs', 지어요: 'It builds', 거느려요: 'It owns'});
 /** 낱말 — 문장 틀에 안 맞을 때 남은 한국어 낱말을 바꿈(긴 것 먼저) */
 const PH = [['사고판 회사', 'traded stocks'], ['들고 있는 것', 'held'], ['들고 있는 날', 'days held'], ['들고 있은 날', 'days held'], ['판 것', 'sold'], ['산 돈', 'cost'], ['판 돈', 'proceeds'], ['지금 값', 'current value'],
   ['수익률', 'return'], ['산 비중', 'share of cost'], ['산 날', 'bought'], ['판 날', 'sold'], ['산 값', 'buy price'], ['판 값', 'sell price'], ['종가', 'close'], ['장날', 'trading days'], ['꺾은선', 'line chart'], ['가짜 돈', 'paper money'],

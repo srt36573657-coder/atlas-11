@@ -21,7 +21,8 @@ import {sunSec, trickSec, ok36} from '/su/su-sonja.js'; // 형세 · 서른여�
 import {stance3, STANCES} from '/su/su-stance.js'; // 세 태세(주문 1120-0728 · 꾀 쪽 맨 위 표지 — 주문 1120-0950)
 import {picksOf, monthLow, dayCounts} from '/su/su-picks.js';
 import {findBox} from '/su/su-find.js'; // 회사 찾기(주문 1120-1447 — 회사 탭 맨 위)
-import {coValSec, coLinkSec} from '/su/su-coval.js';
+import {coSix, coGlance, coWork, coMoney, coWatch, coPast, coLinkSec} from '/su/su-coval.js'; // 회사 쪽 여섯 칸(주문 1130-1243 · C05)
+import {seriesOf} from '/su/su-coval-core.js';
 import {ledgerOf, ledFind, tradesOf, ledgerView, LEDGER_VIEWS, LEDGER_SPANS, LEDGER_RES, LEDGER_SORTS, LEDGER_PICK0, judgeOf, judgeLines, judgeTail, JUDGE_DAYS, sameAgeOf, sameText} from '/su/su-ledger-core.js'; // 장부(주문 1120-1705) · 장부에서 회사 찾기(주문 1120-1804) // 회사 쪽 값과 실적 · 더 알아보기(주문 1120-1447) // 여러 꾀가 고른 회사(주문 1120-0950) · 회사 쪽 날마다 고른 꾀 수(주문 1120-1040)
 /** 그림 속 이야기 네 막(주문 1117-0102) — 큰 그림 바로 아래 · 그림이 그 막에 오면 그 줄이 밝아짐(꾸밈 sj-story) */
 const storyOl = k => STORY36[k] ? h('ol', {class: 'sj-story', 'aria-label': STORY_TAG}, ...STORY36[k].map((t, i) => h('li', {'data-act': String(i + 1)}, h('b', {class: 'sj-actt', text: ACTS[i]}), h('span', {class: 'sj-actb', text: t})))) : null;
@@ -32,6 +33,10 @@ const K36 = Object.freeze(Array.from({length: 36}, (_, i) => 'g' + String(i + 1)
 const SETW = ['이김', '맞섬', '공격', '혼란', '연합', '패배'], ORD4 = ['첫째', '둘째', '셋째', '넷째', '다섯째', '여섯째']; // 여섯 묶음 머리 붓 글씨(묶음 이름은 자료 set 그대로)
 const NF = new Intl.NumberFormat('ko-KR');
 const coUrl = c => '/atlas/data/co/' + c + '.json';
+/** 회사 쪽 새 판 자료(주문 1130-1243 · D04 ②) — 365곳만 있음 · 판 목록(manifest files)에 있는 회사만 받음(없는 회사에 404 를 부르지 않음) · co 값의 날짜 = days.json */
+const DAYS_URL = '/atlas/data/days.json', VIEW_MF = '/data/atlas11/view/manifest.json';
+const viewOf = async (get, code) => { const mf = await Promise.resolve(get(VIEW_MF)).catch(() => null), key = 'stocks/' + code + '.json';
+  return mf?.files && typeof mf.files === 'object' && Object.hasOwn(mf.files, key) ? Promise.resolve(get('/data/atlas11/view/' + key)).catch(() => null) : null; };
 
 /* ── 자료 ── */
 /** 꾀 칸 자료(su21-s36.json)가 쓸 만한가 — 이름 · 뜻 · 고르는 법 · 묶음이 서른여섯 모두 있음 */
@@ -381,28 +386,36 @@ function coPickBox(days, n) {
     goLink('#/o', '여러 꾀가 고른 회사 보기'));
 }
 export async function vCo36(X, code) {
-  const [T, co, {S}, D] = await Promise.all([load21(X.get), X.get(coUrl(code)), X.base(), Promise.resolve(X.get(DST)).catch(() => null)]), g = await g36Of(X, T);
+  const [T, co, {S}, D, days, view0] = await Promise.all([load21(X.get), X.get(coUrl(code)), X.base(), Promise.resolve(X.get(DST)).catch(() => null),
+    Promise.resolve(X.get(DAYS_URL)).catch(() => null), viewOf(X.get, code).catch(() => null)]), g = await g36Of(X, T); // 날짜 · 새 판(주문 1130-1243)
+  const view = view0?.code === code ? view0 : null;
   const DC = dayCounts(D, g.fallback ? null : g), pkN = DC.days.map(d => DC.cnt.get(d).get(code) ?? 0), pkBox = pkN.some(v => v > 0) ? coPickBox(DC.days, pkN) : null; // 날마다 고른 꾀 수(주문 1120-1040)
   const G = g, mine = G ? K36.filter(k => (G.lists[k] ?? []).slice(0, 7).some(c => String(c?.code) === code)) : [];
   const inList = mine.length ? (G.lists[mine[0]] ?? []).find(c => String(c?.code) === code) : null;
-  const c = co?.c ?? null, name = typeof c?.name === 'string' && c.name ? c.name : typeof inList?.name === 'string' ? inList.name : null;
+  const c = co?.c ?? null, name = typeof c?.name === 'string' && c.name ? c.name : typeof inList?.name === 'string' && inList.name ? inList.name : typeof view?.name === 'string' && view.name ? view.name : null;
   if (!name) return missPage(X, '찾지 못했어요', '이 회사를 찾지 못했어요.');
-  X.setCur?.({code, name, ind: typeof c?.i === 'string' ? c.i : null});
+  const sector = typeof c?.i === 'string' && c.i ? c.i : typeof view?.group?.label === 'string' && view.group.label ? view.group.label : null; // 회사 자료에 분야가 없으면 새 판의 쉬운 분야 이름(D04 ⑤)
+  X.setCur?.({code, name, ind: sector});
   const RB = rankOf(T), sun = okSun(T?.sun) ? T.sun : null, sorted = [...mine].sort((a, b) => (RB[a]?.i ?? 99) - (RB[b]?.i ?? 99) || kNo(a) - kNo(b));
   const sp = G ? sp36(G, code) : null, m = monOf(sp), bd = mday(G?.asOf?.board), mk = c?.market === 'KOSDAQ' ? '코스닥(작은 회사 시장)' : c?.market === 'KOSPI' ? '코스피(큰 회사 시장)' : null;
-  const kick = [mk, typeof c?.i === 'string' && c.i ? c.i + ' 분야' : null].filter(Boolean).join(' · ') || '회사';
+  const kick = [mk, sector ? sector + ' 분야' : null].filter(Boolean).join(' · ') || '회사';
+  const SR = seriesOf(co, days, view), X6 = coSix(co, view, SR); // 날짜는 하나로(C05 ⑥) — 새 판이 새것이면 지금 값 · 어제 · 한 달은 새 판 값
   const line = sp ? h('figure', {class: 'sj-coline', 'data-mon': m ?? 'na', 'aria-label': '한 달 꺾은선 · 한 달 전 ' + won(sp[0]) + ' · ' + (bd ? bd + ' ' : '') + '마지막 값 ' + won(sp[20]) + ' · ' + MONW[m]},
     ridgePic(sp, {down: m === 'dn'}), // 한 달 값 = 산등성이 먹선 · 마지막 봉우리에 작은 성(제4장 성을 살피다)
     h('figcaption', {}, h('span', {text: '한 달 전 ' + won(sp[0])}), h('span', {text: (bd ? bd + ' ' : '') + '마지막 값 ' + won(sp[20])}),
       h('b', {text: '한 달 동안 100원이 ' + w100(sp[20] / sp[0] - 1) + '이 됐어요.'}))) : null;
   const kids = [
-    pageHead({step: 3, dd: bd, kick, h1: name, proper: true, seal: m ? {dn: '내림', up: '오름', eq: '같음'}[m] : null, sealDn: m === 'dn',
-      say: mine.length ? '오늘 서른여섯 꾀 가운데 ' + mine.length + '가지가 이 회사를 골랐어요.' : '오늘은 서른여섯 꾀 가운데 어느 꾀도 이 회사를 고르지 않았어요.',
-      pic: h('figure', {class: 'sj-ink sj-herofig'}, meanCap(PM.castle, 'figcaption'), heroPic('castle')),
-      more: [ddCard(sp), line ? meanCap(PM.ridge) : null, line, sp ? null : h('p', {class: 'sj-note', text: '한 달 값 그림은 오늘 꾀가 고른 회사만 그려요.'})]}), // 손실 먼저 — 한 달 사이 가장 깊이 빠진 때(주문 1117-1120) // 산세 그림 뜻은 그림 바로 위(그림 아래 글 figcaption 은 값 셋 그대로)
-    coValSec(co), // 값과 실적(주문 1120-1447 — 지금 값 · 1년 흐름 손실 먼저 · 때마다 100원이 · 번 돈 세 해)
-    h('section', {class: 'sj-sec sj-cok', 'aria-label': '이 회사를 고른 꾀', 'data-n': String(mine.length)},
+    findBox(X.get, {slim: true}), // 회사 찾기 칸 맨 위(주문 1130-1243 · A04 ④ · 회사 이름이나 번호)
+    coGlance({name, kick, X6}), // ① 한눈에(옛 쪽 머리 · 성 그림 · 꾀 말 · 한 달 내림 카드는 ⑥ 꾀 칸으로 옮김 — C05 ①)
+    coWork(X6), // ② 하는 일
+    coMoney(X6, co), // ③ 번 돈 세 해
+    coWatch(X6), // ④ 조심할 것 셋(손실 먼저 · 옛 「위험」 자리)
+    coPast(X6, SR, code), // ⑤ 지나온 길과 요즘 소식(옛 「미래 전망」 자리 · 앞날은 적지 않음)
+    h('section', {class: 'sj-sec sj-cok', 'aria-label': '이 회사를 고른 꾀', 'data-n': String(mine.length)}, // ⑥ 그대로 둠(C05 ⑥ — 이 회사를 고른 꾀 → 사기 전에 멈춰요 → 더 알아보기)
       head('꾀', '첫째 장', h('h2', {class: 'sj-h2'}, h('span', {class: 'sj-brush', text: '이 회사를 고른 꾀'}), h('span', {class: 'sj-h2n', text: ' ' + mine.length + '가지'}))),
+      h('figure', {class: 'sj-ink sj-herofig'}, meanCap(PM.castle, 'figcaption'), heroPic('castle')), // 성 그림(제4장 성을 살피다 · 옛 쪽 머리에서 옮김)
+      h('div', {class: 'sj-says'}, h('p', {class: 'sj-do', 'data-say': '', text: mine.length ? '오늘 서른여섯 꾀 가운데 ' + mine.length + '가지가 이 회사를 골랐어요.' : '오늘은 서른여섯 꾀 가운데 어느 꾀도 이 회사를 고르지 않았어요.'})),
+      ddCard(sp), line ? meanCap(PM.ridge) : null, line, // 손실 먼저 — 한 달 사이 가장 깊이 빠진 때(주문 1117-1120) · 산세 그림 뜻은 그림 바로 위
       mine.length && sun ? h('p', {class: 'sj-rule', text: '꾀마다 지난 기록을 적었어요. 지금 같은 ' + sun.name + '에서 덜 잃은 꾀가 위에 있어요.'}) : null,
       pkBox, // 날마다 이 회사를 고른 꾀 수 꺾은선(주문 1120-1040)
       mine.length ? h('ol', {class: 'sj-tricks sj-cotricks'}, ...sorted.map(k => { const r = RB[k] ?? null;
@@ -411,13 +424,12 @@ export async function vCo36(X, code) {
           h('a', {class: 'sj-tkh', href: '#/k/' + k, 'aria-label': (r ? '차례 ' + r.i + ' · ' : '') + G.name[k] + ' · 이 꾀 자세히'}, r ? h('span', {class: 'sj-rk' + (r.i <= 3 ? ' sj-rk3' : ''), text: String(r.i)}) : null,
             h('p', {class: 'sj-tn'}, h('b', {text: G.name[k]}), h('span', {text: ' ' + G.han[k]})), h('i', {class: 'sj-tkgo', 'aria-hidden': 'true', text: '›'})),
           ...rec36(r), h('p', {class: 'sj-say', text: G.say[k]})); }))
-        : h('p', {class: 'sj-lead', text: '꾀가 고른 회사에만 꾀 이름이 나와요. 서른여섯 꾀는 꾀 모음에서 볼 수 있어요.'}),
-      mine.length ? null : goLink('#/k', '서른여섯 꾀 모두 보기'),
+        : goLink('#/k', '서른여섯 꾀 모두 보기'),
       h('p', {class: 'sj-safe', text: '꾀가 골랐다고 사도 된다는 뜻이 아니에요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.'}),
       endSeal('꾀')),
-    coLinkSec(code, c), // 더 알아보기(주문 1120-1447 — 옛 7단 분석 · 뉴스 · 공시 · 증권사 글은 바깥 고리만)
     h('section', {class: 'sj-sec sj-costop', 'aria-label': '사기 전에 한 번 멈춰요'},
       h('a', {class: 'sj-ask', href: '#/q/' + code}, h('b', {text: '사기 전에 한 번 멈춰요'}), h('span', {text: '「왜 사?」 질문 열한 개에 답해 봐요. 내가 사려는 이유부터 적어요.'}))),
+    coLinkSec(code, c), // 더 알아보기(주문 1120-1447 — 옛 단계 따져 보기 · 증권사 글은 바깥 고리만 · 뉴스 · 회사 알림 고리는 ⑤ 로 · 주문 1130-1243 차례 = 멈춤 다음)
     endSec(day(G?.asOf?.board ?? T?.asOf?.board), gotOf(S))];
   return frame({title: name, page: 'co', attrs: {'data-code': code}, kids, step: 3, tab: -1, lc: code,
     next: {href: '#/q/' + code, k: '4 / 5', label: '사기 전에 한 번 멈출까?'}});
