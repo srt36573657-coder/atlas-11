@@ -371,3 +371,19 @@ test('정규장 종가 수집기: 종가 단일가가 늘어난 날(15:32 봉)�
   assert.equal(row.close, 272500); assert.equal(row.closeBasis, 'krx_closing_auction_extended_minute_bar'); assert.equal(row.auctionAt, '15:32'); assert.equal(row.priceBasis, 'KRX_REGULAR');
   assert.match(r.observations[0].finalityBasis, /^15:32 종가 단일가 분봉\(변동성 완화장치로 늘어난 종가 단일가 · 체결 \d+주\)/);
 });
+
+test('정규장 종가 수집기: 빠진 날은 최근 일곱 장날까지 다시 받음(네이버 분봉 보관 약 6 ~ 7 장날 · 주문 1130-2326) — 여덟째 날은 받지 않음', async () => {
+  const {BACKFILL_SESSIONS} = await import('../../scripts/atlas11/collect_krx_close.mjs');
+  assert.equal(BACKFILL_SESSIONS, 7);
+  const input = await readJSON('tests/atlas11/fixtures/input-2026-09-28.json'), calendar = await readJSON('public/data/rolling-calendar.json');
+  const now = '2026-09-29T10:40:00.000Z', w = windowKrx(input, now, {calendar, runEndDate: null});
+  const days = calendar.sessions.filter(d => d <= w.cutoff), in7 = days.at(-7), out8 = days.at(-8);
+  const cut = structuredClone(input), a = cut.assets.find(x => x.code === '005930'); a.prices = a.prices.filter(p => p.date !== in7 && p.date !== out8);
+  const asked = [], fetch = async url => { asked.push(url); const m = /startDateTime=(\d{8})/.exec(url)[1]; const f = {'20260928': '005930-20260928.json', '20260929': '005930-20260929.json'}[m];
+    return {ok: true, status: 200, text: async () => (f ? await fs.readFile(path.join(NM, f), 'utf8') : '[]')}; };
+  const r = await collectKrx(cut, w, {now, calendar, codes: ['005930'], fetch, sleep: async () => {}});
+  const ymd8 = d => d.replaceAll('-', '');
+  assert.ok(asked.some(u => u.includes('startDateTime=' + ymd8(in7))), '일곱째 장날은 다시 받으려 함');
+  assert.ok(!asked.some(u => u.includes('startDateTime=' + ymd8(out8))), '여덟째 장날은 받지 않음');
+  assert.ok(r.errors.some(e => e.code === 'DAY_MISSING' && e.day === in7));
+});

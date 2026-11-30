@@ -15,7 +15,9 @@
  *   · 3회 재시도(1s/3s/8s) · 종목 사이 150ms · 한 종목 실패는 다른 종목에 번지지 않음
  *   · 넘기는 행은 종가만(시가·고가·저가·거래량 비움) — 다른 세션의 OHLC 를 섞지 않는다. 종가 단일가 체결량은 auctionVolume 으로 따로 남긴다
  *   · 오늘 행: 15:30 봉이 있고 거래량 > 0 이면 확정(finalClose) — 종가 단일가는 15:30 에 한 번 정해진다
- *   · 빠진 거래일(수집 실패 등)은 최근 5거래일까지 같은 방법으로 채운다(달력 거래일 · window.cutoff 이하)
+ *   · 빠진 거래일(수집 실패 등)은 최근 BACKFILL_SESSIONS(7)거래일까지 같은 방법으로 채운다(달력 거래일 · window.cutoff 이하)
+ *     — 주문 1130-2326(사장님 2026-11-30 23:26 「응」): 네이버 분봉은 약 6 ~ 7 장날만 남음(11/30 깃허브 실행기 확인 — 11/23 봉 있음 · 11/19 · 11/12 빈 응답)
+ *       옛 다섯 장날로는 11/23(늘어난 종가 단일가 15:32 봉 · 보로노이 · 아세아 · 미원상사)이 남아 있는데도 다시 받지 못했음
  *   · observedAt = 실행기 시계(options.now) · fetchedAt = 실제 수신 시각 · rawHash = 응답 원문 sha256
  *
  * 회사 일로 네이버가 지난 가격을 고쳐 적은 경우 (2026-10-03 16:11 사장님 「고쳐」)
@@ -32,6 +34,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 
 export const PROVIDER = 'naver_minute_1530_closing_auction';
+export const BACKFILL_SESSIONS = 7; // 빠진 날을 다시 받는 장날 수 — 네이버 분봉 보관(약 6 ~ 7 장날)에 맞춤(주문 1130-2326)
 export const ORIGIN = 'https://api.stock.naver.com';
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36 ATLAS11-collector/3.0';
 const sha = b => createHash('sha256').update(b).digest('hex');
@@ -131,8 +134,9 @@ export async function collect(input, window, options = {}) {
   for (const code of codes) {
     const asset = input.assets.find(a => a.code === code); if (!asset) { errors.push({code: 'UNKNOWN_CODE', stockCode: code}); continue; }
     const stored = new Map(asset.prices.map(p => [p.date, p]));
-    // 채울 날짜: cutoff 이하 최근 5거래일 중 정규장 종가 행이 없는 날
-    const recent = sessions.filter(d => d <= cutoff).slice(-5), need = recent.filter(d => stored.get(d)?.priceBasis !== 'KRX_REGULAR');
+    // 채울 날짜: cutoff 이하 최근 BACKFILL_SESSIONS 거래일 중 정규장 종가 행이 없는 날
+    const first = asset.prices.reduce((m, p) => (m === null || p.date < m ? p.date : m), null); // 기록이 시작되기 전 날은 채울 날이 아님(새 회사 · 시험 판)
+    const recent = sessions.filter(d => d <= cutoff && (first === null || d >= first)).slice(-BACKFILL_SESSIONS), need = recent.filter(d => stored.get(d)?.priceBasis !== 'KRX_REGULAR');
     // 교차 검증 날짜: 가장 최근의 검토 종가 날짜(오늘 제외) — 분봉 보관 기간(약 1~2주) 안이어야 한다
     const checkDay = sessions.filter(d => d <= cutoff && d !== today && stored.get(d)?.priceBasis === 'KRX_REGULAR').at(-1) ?? null;
     if (!need.length) { lastGoodDate[code] = cutoff; continue; }
