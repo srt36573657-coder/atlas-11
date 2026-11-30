@@ -276,6 +276,7 @@ const RULES = [
   [new RegExp(`^지금 값 몫 (${P})$`), (m, p) => `Share of value ${p}`], // 옛 38 「지금 값 비중」
   [new RegExp(`^가장 많이 고른 분야는 (.+?)(?:이에요|예요) · (${N})번 가운데 (${N})번$`), (m, s, a, b) => `Most picked sector: ${secEn(s)} · ${b} of ${a}`], // 옛 39 「업종은」
   [new RegExp(`^쓴 돈 (${W}) · 그날 값 (${W})$`), (m, a, b) => `Cost ${a} · value that day ${b}`], // 옛 44 「들인 돈」
+  [new RegExp(`^그날 산 돈 (${W}) · 그날 판 돈 (${W})$`), (m, a, b) => `Bought that day ${a} · sold that day ${b}`], // 하루에 산 돈 · 판 돈(주문 1201-0251)
   [new RegExp(`^쓴 돈보다 (${W}) (늘었어요|줄었어요)$`), (m, w, way) => `${signed(w, way)} vs. cost`], // 옛 50
   [new RegExp(`^장이 열린 날마다 센 값이에요\\. 그날 마지막 값으로 셌어요\\. 새 날이 위예요\\. 아직 기록이 (${N})일뿐이에요\\. 그래서 오르고 내린 것이 우연일 수 있어요\\.$`), (m, n) => `Counted on each trading day, at that day's closing price. Newest first. Only ${n} days of records so far, so ups and downs may be chance.`], // 옛 76
   [new RegExp(`^(.+?) 마지막 값으로 셌어요 · 모두 가짜 돈이에요$`), (m, d) => (d === '그날' ? "Counted at that day's close" : `Counted at the ${d} close`) + ' · all paper money'], // 옛 86 「종가로」

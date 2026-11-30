@@ -845,14 +845,16 @@ function glTrend(D) { // 최근 수익률 추이(보내 주신 본보기 그대�
    늘어난 날도 줄어든 날도 같은 크기 · 같은 모양(▲ · ▼ · ―) · 가장 좋은 날 뽐내기 없음 · 가짜 돈 · 앞날을 맞히지 않음 ── */
 const GL_WK = '일월화수목금토';
 export const glWk = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d ?? '')); return m ? GL_WK[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()] : ''; };
-/** [{d, c, v, g = v − c, dg = 앞 장날보다 바뀐 g(첫날 null), nBuy, nSell, nHeld, cHeld(곳)}] · 날 차례(옛 날 → 새 날) */
+/** [{d, c, v, g = v − c, dg = 앞 장날보다 바뀐 g(첫날 null), nBuy, nSell, nHeld, cHeld(곳), buyW · sellW = 그날 산 돈 · 그날 판 돈}] · 날 차례(옛 날 → 새 날)
+ *  그날 산 돈 = 그날 산 것마다 산 값 × 주 수 · 그날 판 돈 = 그날 판 것마다 판 값 × 주 수(주문 1201-0251 · 사장님 2026-12-01(서울) 02:51 「하루 매수한 금액 그리고 하로 매도한 금액 표기 되게 하라」) */
 export function glDays(D) {
   const TR = sellTrades(D), T = D?.sell?.tt;
   if (!TR || !T || !Array.isArray(T.days)) return [];
   const all = [...TR.hold, ...TR.sold], R = T.days.map((d, i) => [d, T.c?.[i], T.v?.[i]]).filter(([d, c, v]) => typeof d === 'string' && fin(c) && c > 0 && fin(v));
   return R.map(([d, c, v], j) => {
     const held = all.filter(t => t.d0 <= d && (t.how === 'h' || t.d1 > d));
-    return {d, c, v, g: v - c, dg: j ? (v - c) - (R[j - 1][2] - R[j - 1][1]) : null, nBuy: all.filter(t => t.d0 === d).length, nSell: TR.sold.filter(t => t.d1 === d).length, nHeld: held.length, cHeld: new Set(held.map(t => t.code)).size};
+    return {d, c, v, g: v - c, dg: j ? (v - c) - (R[j - 1][2] - R[j - 1][1]) : null, nBuy: all.filter(t => t.d0 === d).length, nSell: TR.sold.filter(t => t.d1 === d).length, nHeld: held.length, cHeld: new Set(held.map(t => t.code)).size,
+      buyW: all.filter(t => t.d0 === d).reduce((a, t) => a + t.p0 * TR.q, 0), sellW: TR.sold.filter(t => t.d1 === d).reduce((a, t) => a + t.p1 * TR.q, 0)};
   });
 }
 const GL_DAY0 = 5; // 처음 보이는 날 수(새 날부터) — 나머지는 「더 보기」
@@ -865,6 +867,7 @@ function glDaySec(R) {
       h('p', {class: 'sj-gldh'}, h('b', {text: mday(x.d) + '(' + glWk(x.d) + ')'}),
         sd ? h('span', {class: 'sj-gldd sj-res', 'data-st': sd}, shapeI(sd), h('span', {text: glVs('앞 장날', x.dg)})) : h('span', {class: 'sj-gldd', text: '첫날이에요'})),
       h('p', {class: 'sj-gldt', 'data-f': 'n', text: '산 것 ' + NF.format(x.nBuy) + '번 · 판 것 ' + NF.format(x.nSell) + '번 · 들고 있는 것 ' + NF.format(x.nHeld) + '번(' + NF.format(x.cHeld) + '곳)'}),
+      h('p', {class: 'sj-gldt', 'data-f': 'flow', text: '그날 산 돈 ' + won(x.buyW) + ' · 그날 판 돈 ' + won(x.sellW)}), // 하루에 산 돈 · 판 돈(주문 1201-0251)
       h('p', {class: 'sj-gldt', 'data-f': 'won', text: '쓴 돈 ' + won(x.c) + ' · 그날 값 ' + won(x.v)}),
       h('p', {class: 'sj-gldg sj-res', 'data-st': st}, shapeI(st), h('span', {text: glVs('쓴 돈', x.g)}))); };
   let shown = 0;
