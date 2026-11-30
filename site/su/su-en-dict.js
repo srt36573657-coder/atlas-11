@@ -805,7 +805,18 @@ export const EX = Object.freeze({
 "꾀가 고른 회사를 불러오고 있어요.": "Loading the company the ploy picked.",
 "지난 기록이에요. 사고팔기를 권하지 않아요.": "These are past records. It does not recommend buying or selling.",
 "그날 값이 그대로였어요.": "That day the price did not change.",
-"어제와 같아요": "Same as yesterday"
+"어제와 같아요": "Same as yesterday",
+"빌린 돈은 값이 내려도 갚아야 해요. 내 돈 열에 하나부터 해 봐요.": "Borrowed money must be paid back even if prices fall. Try starting with a tenth of your own money.",
+"정하지 않으면 내릴 때 버티다 더 잃기 쉬워요. 얼마에 팔지 숫자로 적어 봐요.": "Without a plan, people tend to hold on and lose more when prices fall. Write down the price you will sell at.",
+"곧 쓸 돈은 값이 내려도 기다릴 수 없어요. 한 해 넘게 안 쓸 돈으로 해 봐요.": "Money you need soon cannot wait if prices fall. Use money you will not need for over a year.",
+"되찾으려는 마음이 크면 더 많이 넣기 쉬워요. 하루 쉬고 다시 봐요.": "When you badly want to win it back, you tend to put in more. Rest a day and look again.",
+"준비가 덜 된 곳이 많아요. 한 곳씩 채우고 다시 봐요.": "Many parts are not ready yet. Fill them in one by one and look again.",
+"빌린 돈이나 곧 쓸 돈은 값이 내려도 기다릴 수 없어요. 넣을 돈부터 다시 정해요.": "Borrowed money or money you need soon cannot wait if prices fall. First decide again how much to put in.",
+"팔 곳을 정해 두면 값이 내려도 덜 흔들려요. 팔 곳부터 정하고 다시 봐요.": "With a selling point set, falling prices shake you less. Set it first and look again.",
+"넣을 돈 다시 정해 보기": "Decide the amount again",
+"팔 곳 다시 정해 보기": "Decide the selling point again",
+"쓸 날 다시 정해 보기": "Decide when you need the money again",
+"다른 답은 그대로 두고 이 질문만 다시 골라요.": "Keep your other answers and choose this one again."
 });
 export const NAMES_KO = Object.freeze({
 "몰래 바다 건너기": "Cross the Sea in Secret",
