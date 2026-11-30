@@ -387,3 +387,22 @@ test('정규장 종가 수집기: 빠진 날은 최근 일곱 장날까지 다�
   assert.ok(!asked.some(u => u.includes('startDateTime=' + ymd8(out8))), '여덟째 장날은 받지 않음');
   assert.ok(r.errors.some(e => e.code === 'DAY_MISSING' && e.day === in7));
 });
+
+test('정규장 종가 수집기: 직전 검토 종가 날이 분봉 보관 기간(일곱 장날) 밖이면 맞대기를 건너뛰고 새 날만 받음 — 예전에는 날마다 넘겨 값이 멈췄음(삼성바이오로직스 · 엘앤씨바이오 · 주문 1201-0143)', async () => {
+  const input = await readJSON('tests/atlas11/fixtures/input-2026-09-28.json'), calendar = await readJSON('public/data/rolling-calendar.json');
+  const now = '2026-09-29T10:40:00.000Z', w = windowKrx(input, now, {calendar, runEndDate: null});
+  const days = calendar.sessions.filter(d => d <= w.cutoff), old = days.at(-9);
+  const cut = structuredClone(input), a = cut.assets.find(x => x.code === '005930'); a.prices = a.prices.filter(p => p.date <= old);
+  assert.equal(a.prices.filter(p => p.priceBasis === 'KRX_REGULAR').at(-1)?.date ?? a.prices.at(-1).date, old);
+  const fetch = async url => { const m = /startDateTime=(\d{8})/.exec(url)[1], f = {'20260928': '005930-20260928.json', '20260929': '005930-20260929.json'}[m];
+    return {ok: true, status: 200, text: async () => (f ? await fs.readFile(path.join(NM, f), 'utf8') : '[]')}; };
+  const r = await collectKrx(cut, w, {now, calendar, codes: ['005930'], fetch, sleep: async () => {}});
+  assert.ok(!r.errors.some(e => e.code === 'REVIEWED_ROW_MISMATCH'), '맞댈 수 없는 옛 날 때문에 넘기지 않음');
+  assert.equal(r.observations.length, 1);
+  const o = r.observations[0];
+  const c28 = closingAuctionBar(await fs.readFile(path.join(NM, '005930-20260928.json'), 'utf8'), '2026-09-28').close;
+  assert.deepEqual(o.rows.map(x => [x.date, x.close]), [['2026-09-28', c28], ['2026-09-29', 272500]], '보관 기간 안의 새 날만 받음(나머지 다섯 날은 DAY_MISSING)');
+  assert.equal(o.crossCheck.skipped, 'minute_retention'); assert.equal(o.crossCheck.day, old); assert.equal(o.crossCheck.match, null);
+  assert.match(o.finalityBasis, /분봉 보관 기간 밖이라 맞대지 못함/);
+  assert.equal(r.stats.crossChecked, 0);
+});

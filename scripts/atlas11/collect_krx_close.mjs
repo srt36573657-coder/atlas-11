@@ -137,8 +137,13 @@ export async function collect(input, window, options = {}) {
     // 채울 날짜: cutoff 이하 최근 BACKFILL_SESSIONS 거래일 중 정규장 종가 행이 없는 날
     const first = asset.prices.reduce((m, p) => (m === null || p.date < m ? p.date : m), null); // 기록이 시작되기 전 날은 채울 날이 아님(새 회사 · 시험 판)
     const recent = sessions.filter(d => d <= cutoff && (first === null || d >= first)).slice(-BACKFILL_SESSIONS), need = recent.filter(d => stored.get(d)?.priceBasis !== 'KRX_REGULAR');
-    // 교차 검증 날짜: 가장 최근의 검토 종가 날짜(오늘 제외) — 분봉 보관 기간(약 1~2주) 안이어야 한다
-    const checkDay = sessions.filter(d => d <= cutoff && d !== today && stored.get(d)?.priceBasis === 'KRX_REGULAR').at(-1) ?? null;
+    // 교차 검증 날짜: 가장 최근의 검토 종가 날짜(오늘 제외) — 분봉 보관 기간(약 6 ~ 7 장날) 안이어야 맞댈 수 있다
+    //   보관 기간(최근 BACKFILL_SESSIONS 장날) 밖이면 그 날 분봉이 없어 같은 방법으로 맞대지 못함 — 예전에는 날마다 REVIEWED_ROW_MISMATCH 로 넘겨
+    //   그 회사 값이 멈췄음(삼성바이오로직스 10-01 · 엘앤씨바이오 10-23 뒤로 멈춤 — 주문 1201-0143 · 사장님 2026-12-01 01:43 「응」)
+    //   → 맞대기를 건너뛰고 새 날만 받음 · 건너뛴 날과 까닭을 crossCheck 에 남김 · 저장된 지난 기록은 고치지 않음
+    const lastReviewed = sessions.filter(d => d <= cutoff && d !== today && stored.get(d)?.priceBasis === 'KRX_REGULAR').at(-1) ?? null;
+    const keepFrom = sessions.filter(d => d <= cutoff).slice(-BACKFILL_SESSIONS)[0] ?? null;
+    const staleCheck = lastReviewed && keepFrom && lastReviewed < keepFrom ? lastReviewed : null, checkDay = staleCheck ? null : lastReviewed;
     if (!need.length) { lastGoodDate[code] = cutoff; continue; }
     const got = {}, raw = [];
     let failed = null;
@@ -183,9 +188,11 @@ export async function collect(input, window, options = {}) {
     if (t) finalizedToday++;
     lastGoodDate[code] = rows.at(-1).date;
     const main = tb ?? got[rows.at(-1).date];
-    const crossNote = adjusted ? ` · 직전 거래일(${adjusted.day}) 종가는 회사 일로 네이버가 ×${adjusted.ratio.toFixed(6)} 고쳐 적어 다름 — ${adjusted.secondDay} 도 같은 비율 확인 · 저장 기록은 고치지 않음(가격 조정 미검증)` : ' · 직전 거래일 검토 종가와 같은 방법으로 일치 확인';
+    const crossNote = adjusted ? ` · 직전 거래일(${adjusted.day}) 종가는 회사 일로 네이버가 ×${adjusted.ratio.toFixed(6)} 고쳐 적어 다름 — ${adjusted.secondDay} 도 같은 비율 확인 · 저장 기록은 고치지 않음(가격 조정 미검증)`
+      : staleCheck ? ` · 직전 검토 종가 날(${staleCheck})은 분봉 보관 기간 밖이라 맞대지 못함 — 새 날만 받음` : checkDay ? ' · 직전 거래일 검토 종가와 같은 방법으로 일치 확인' : '';
     observations.push({code, sourceUrl: main.url, rawHash: sha(raw.join('\n')), observedAt: now, fetchedAt: main.fetchedAt, priceBasis: 'KRX_REGULAR', adjustmentsVerified: false,
-      crossCheck: checkDay ? (adjusted ? {day: checkDay, reviewedClose: adjusted.reviewedClose, fetchedClose: adjusted.fetchedClose, match: false, corporateActionAdjusted: true, ratio: adjusted.ratio, secondDay: adjusted.secondDay, secondRatio: adjusted.secondRatio, disclosures: adjusted.disclosures, note: adjusted.note} : {day: checkDay, reviewedClose: stored.get(checkDay).close, fetchedClose: got[checkDay].close, match: true}) : null,
+      crossCheck: checkDay ? (adjusted ? {day: checkDay, reviewedClose: adjusted.reviewedClose, fetchedClose: adjusted.fetchedClose, match: false, corporateActionAdjusted: true, ratio: adjusted.ratio, secondDay: adjusted.secondDay, secondRatio: adjusted.secondRatio, disclosures: adjusted.disclosures, note: adjusted.note} : {day: checkDay, reviewedClose: stored.get(checkDay).close, fetchedClose: got[checkDay].close, match: true})
+        : staleCheck ? {day: staleCheck, reviewedClose: stored.get(staleCheck).close, fetchedClose: null, match: null, skipped: 'minute_retention', note: `분봉 보관 기간(최근 ${BACKFILL_SESSIONS} 장날) 밖이라 같은 방법으로 맞대지 못함 · 새 날만 받음 · 저장 기록은 그대로`} : null,
       ...(tb ? {finalClose: true, sessionDate: today, finalizedAt: new Date(Math.max(Date.parse(today + 'T15:30:00+09:00'), Math.min(Date.parse(now), Date.parse(tb.fetchedAt)))).toISOString(), finalitySourceUrl: tb.url, finalityBasis: `${tb.extended ? tb.auctionAt + ' 종가 단일가 분봉(변동성 완화장치로 늘어난 종가 단일가 · 체결 ' + tb.auctionVolume + '주)' : '15:30 종가 단일가 분봉(체결 ' + tb.auctionVolume + '주)'}${tb.afterCloseSamePrice ? ' · 15:40 이후 시간외 종가매매 봉도 같은 가격' : ''}${crossNote}`} : {}),
       rows});
   }
