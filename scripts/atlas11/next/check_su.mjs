@@ -2615,7 +2615,7 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
   const ok54 = !!G54 && G54.schema === 'su21-s36-1' && Array.isArray(G54.kinds) && G54.kinds.length === 36 && !!G54.lists && typeof G54.lists === 'object' && G54.asOf?.board === T54?.asOf?.board && G54.kinds.every(k => (G54.lists[k] ?? []).length === T54?.s36n?.[k]);
   const fin54 = v => typeof v === 'number' && Number.isFinite(v), ixF54 = new Intl.NumberFormat('ko-KR', {minimumFractionDigits: 2, maximumFractionDigits: 2}), md54 = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일';
   const NW54 = T54?.now, okN54 = !!NW54 && /^\d{4}-\d{2}-\d{2}$/.test(NW54.day ?? '') && /^\d{2}:\d{2}$/.test(NW54.hm ?? '') && !!NW54.index;
-  const ixWant = okN54 ? ['KOSPI', 'KOSDAQ'].filter(s => fin54(NW54.index[s]?.price) && NW54.index[s].price > 0).map(s => { const v = NW54.index[s]; return [s === 'KOSPI' ? '코스피' : '코스닥', ixF54.format(v.price), v.today === false && typeof v.date === 'string' ? md54(v.date) + ' 마지막 값이에요.' : !fin54(v.change) ? '' : v.change > 0 ? '어제보다 ' + ixF54.format(v.change) + ' 올랐어요.' : v.change < 0 ? '어제보다 ' + ixF54.format(-v.change) + ' 내렸어요.' : '어제와 같아요.']; }) : [];
+  const ixWant = okN54 ? ['KOSPI', 'KOSDAQ'].filter(s => fin54(NW54.index[s]?.price) && NW54.index[s].price > 0).map(s => { const v = NW54.index[s]; return [s === 'KOSPI' ? '코스피' : '코스닥', ixF54.format(v.price), v.today === false && typeof v.date === 'string' ? md54(v.date) + ' 마지막 값' : !fin54(v.change) ? '' : v.change > 0 ? ixF54.format(v.change) + ' 올랐어요' : v.change < 0 ? ixF54.format(-v.change) + ' 내렸어요' : '어제와 같아요']; }) : []; // 값 줄은 짧게(이름 · 값 · 오르내림 한 줄 — 온 문장 「어제보다 …」는 aria-label)
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
@@ -2650,7 +2650,7 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
     check(!words.length && !bad && g.no === '지난 기록이에요. 사고팔기를 권하지 않아요.' && g.taps.length === 1 && g.taps[0][1] === (k ? '이 꾀 보기' : '서른여섯 꾀 보기') && g.taps[0][2] >= 47.5,
       W + width + ' 다) 카드 글에 쓰지 않는 말 · 「%」 · 영어 · 한자 0 · 「지난 기록이에요. 사고팔기를 권하지 않아요.」 · 누르는 곳 「이 꾀 보기」 하나(48 넘게)', JSON.stringify({words, bad, no: g.no, taps: g.taps}).slice(0, 400));
     check(!g.red.length, W + width + ' 라) 빨강 0 — 그림 카드 · 지금 시장 칸의 글 · 칠 · 테 · 바탕(그림 속 칠까지)', JSON.stringify(g.red));
-    check(JSON.stringify(g.ix) === JSON.stringify(ixWant) && g.ixDn, W + width + ' 마) 지금 시장 값 둘 = su21.json now(소수 둘째 자리 · 어제보다 오르내림 · 그날 값이 아니면 그 날짜 마지막 값) · 내린 값만 파랑 · 자료가 없으면 값 칸 0', JSON.stringify({want: ixWant, got: g.ix, dn: g.ixDn}).slice(0, 400));
+    check(JSON.stringify(g.ix) === JSON.stringify(ixWant) && g.ixDn, W + width + ' 마) 지금 시장 값 둘 = su21.json now(소수 둘째 자리 · 「232.87 올랐어요」 한 줄 · 그날 값이 아니면 「○월 ○일 마지막 값」) · 내린 값만 파랑 · 자료가 없으면 값 줄 0', JSON.stringify({want: ixWant, got: g.ix, dn: g.ixDn}).slice(0, 400));
     await ctx.close();
   }
 }
