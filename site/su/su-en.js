@@ -317,6 +317,7 @@ const RULES = [
   [/^(?:1년|지난 (\d+)번 장날) 동안 가장 낮을 때 (₩[\d,]+)$/, (m, n, w) => `${n ? 'Last ' + n + ' trading days' : '1 year'}: lowest ${w}`],
   [/^가장 높을 때 (₩[\d,]+)$/, (m, w) => `highest ${w}`],
   [/^지금 (₩[\d,]+)$/, (m, w) => `now ${w}`],
+  [/^그날 (₩[\d,]+)$/, (m, w) => `that day ${w}`], // 주문 1130-1450 — 장중 회사 쪽 값은 앞 장날 값
   [/^지난 (\d+)번 장날 동안$/, (m, n) => `Over the last ${n} trading days`],
   [/^지난 (\d+)번 장날 동안 가장 많이 떨어진 때$/, (m, n) => `Biggest fall in the last ${n} trading days`],
   [new RegExp(`^(?:${MD} )?(₩[\\d,]+)에서$`), (m, d, w) => `From ${w}${d ? ' on ' + d : ''}`],

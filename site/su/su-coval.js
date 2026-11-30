@@ -44,23 +44,23 @@ export function coSix(co, view, S) {
 
 /** ① 한눈에 — 이름 · 시장 · 분야 → 지금 값 → 어제보다 → 1년 가장 낮을 때와 높을 때 막대 위 지금 점(C05 ①) */
 export function coGlance({name, kick, X6}) {
-  const G = X6.G, M = moveSay(G);
+  const G = X6.G, M = moveSay(G), td = G?.day === new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 주문 1130-1450 — 값이 오늘 것일 때만 「지금 값」(장중에는 앞 장날 마지막 값이라 「값」)
   return h('section', {class: 'sj-sec sj-ph sj-cog', 'aria-label': name, 'data-rule': COSIX_RULE, 'data-src': X6.src},
     stepTag(3), // 걸음(날짜는 값 아래 한 번만 — C05 ⑥ 「날짜는 하나로」)
     h('p', {class: 'sj-k', text: kick}),
     h('div', {class: 'sj-today'}, h('h1', {class: 'sj-h1', 'data-proper': ''}, h('b', {class: 'sj-land', text: name}))),
     G ? h('div', {class: 'sj-cgv'},
-      h('p', {class: 'sj-cgnow', 'data-say': ''}, h('span', {class: 'sj-cgk', text: '지금 값'}), ' ', h('b', {class: 'sj-cgp', text: wonText(G.now)})),
+      h('p', {class: 'sj-cgnow', 'data-say': ''}, h('span', {class: 'sj-cgk', text: td ? '지금 값' : '값'}), ' ', h('b', {class: 'sj-cgp', text: wonText(G.now)})),
       G.day ? h('p', {class: 'sj-cgd', text: dayText(G.day) + ' 마지막 값이에요.'}) : null,
       h('p', {class: 'sj-cgm', 'data-m': M.m}, h('span', {class: 'sj-cgsh', 'aria-hidden': 'true', text: M.m === 'up' ? '▲' : M.m === 'dn' ? '▼' : '―'}), h('span', {class: 'sj-cgmt', 'data-say': '', text: M.t})))
       : h('p', {class: 'sj-cgnone', text: '값 자료가 없어요. 억지로 채우지 않았어요.'}),
-    G ? h('div', {class: 'sj-cgy', role: 'img', 'aria-label': yearName(G.days) + ' 동안 가장 낮을 때 ' + wonText(G.lo) + ' · 가장 높을 때 ' + wonText(G.hi) + ' · 지금 ' + wonText(G.now)},
+    G ? h('div', {class: 'sj-cgy', role: 'img', 'aria-label': yearName(G.days) + ' 동안 가장 낮을 때 ' + wonText(G.lo) + ' · 가장 높을 때 ' + wonText(G.hi) + ' · ' + (td ? '지금 ' : '그날 ') + wonText(G.now)},
       h('p', {class: 'sj-cgyk', 'aria-hidden': 'true', text: yearName(G.days) + ' 동안'}),
       yearBar(G.pos),
       h('div', {class: 'sj-cgends', 'aria-hidden': 'true'},
         h('p', {class: 'sj-cglo'}, h('span', {text: '가장 낮을 때'}), h('b', {text: wonText(G.lo)})),
         h('p', {class: 'sj-cghi'}, h('span', {text: '가장 높을 때'}), h('b', {text: wonText(G.hi)}))),
-      h('p', {class: 'sj-cgcap', 'aria-hidden': 'true', text: '막대 위 점이 지금 값이에요.'})) : null);
+      h('p', {class: 'sj-cgcap', 'aria-hidden': 'true', text: td ? '막대 위 점이 지금 값이에요.' : '막대 위 점이 그날 값이에요.'})) : null);
 }
 
 /** ② 하는 일 — 회사가 쓴 말을 쉬운 말로(표에 없는 말이 남으면 분야 이름 · 지어내지 않음 · C05 ②) */
