@@ -800,7 +800,12 @@ export const EX = Object.freeze({
 "칠 때 쓰는 꾀": "Ploys for attacking",
 "어지러울 때 쓰는 꾀": "Ploys for confusing times",
 "함께 싸울 때 쓰는 꾀": "Ploys for fighting alongside others",
-"질 때 쓰는 꾀": "Ploys for when you are losing"
+"질 때 쓰는 꾀": "Ploys for when you are losing",
+"꾀가 고른 회사": "Company the ploy picked",
+"꾀가 고른 회사를 불러오고 있어요.": "Loading the company the ploy picked.",
+"지난 기록이에요. 사고팔기를 권하지 않아요.": "These are past records. It does not recommend buying or selling.",
+"그날 값이 그대로였어요.": "That day the price did not change.",
+"어제와 같아요": "Same as yesterday"
 });
 export const NAMES_KO = Object.freeze({
 "몰래 바다 건너기": "Cross the Sea in Secret",
