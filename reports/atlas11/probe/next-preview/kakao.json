@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-kakao-1",
- "at": "2026-12-01T11:39:26.899Z",
+ "at": "2026-12-01T12:35:41.549Z",
  "base": "http://127.0.0.1:8826",
  "all": true,
  "limit": null,
@@ -14,7 +14,7 @@
  "units": {
   "total": 241,
   "mine": 241,
-  "hash": "03f7ce6e51f6b682",
+  "hash": "2f5be211297654ce",
   "kinds": {
    "r": {
     "total": 241,
@@ -22,12 +22,12 @@
    }
   }
  },
- "seconds": 123,
+ "seconds": 119,
  "counts": {
   "routes": 241,
-  "rows": 5725,
-  "btns": 5725,
-  "links": 6588,
+  "rows": 5759,
+  "btns": 5759,
+  "links": 6622,
   "clicks": 461,
   "fail": 0,
   "places": {
@@ -53,9 +53,9 @@
     "routes": 1
    },
    "hold.news": {
-    "rows": 661,
-    "btns": 661,
-    "surge": 659,
+    "rows": 694,
+    "btns": 694,
+    "surge": 692,
     "share": 2,
     "routes": 1
    },
@@ -74,10 +74,10 @@
     "routes": 1
    },
    "me.hist": {
-    "rows": 3,
-    "btns": 3,
+    "rows": 4,
+    "btns": 4,
     "surge": 0,
-    "share": 3,
+    "share": 4,
     "routes": 1
    },
    "why.rec": {
@@ -155,17 +155,17 @@
    },
    {
     "route": "#/sub",
-    "rows": 663,
-    "btns": 663,
-    "links": 663,
+    "rows": 696,
+    "btns": 696,
+    "links": 696,
     "clicked": "hold.news",
     "fail": 0
    },
    {
     "route": "#/me",
-    "rows": 4,
-    "btns": 4,
-    "links": 4,
+    "rows": 5,
+    "btns": 5,
+    "links": 5,
     "clicked": "hold.card",
     "fail": 0
    },
@@ -986,7 +986,7 @@
     "fail": 0
    },
    {
-    "route": "#/w/267850",
+    "route": "#/w/115500",
     "rows": 6,
     "btns": 6,
     "links": 11,
