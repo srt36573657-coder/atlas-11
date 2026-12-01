@@ -295,7 +295,9 @@ for (const w of [320, 360, 390]) {
     if (hmo.li.length !== 3 || hmo.li.some(x => x.big !== 1 || x.why !== 1)) fail('오늘 시장 세 줄 = 큰 숫자 하나 + 까닭 한 줄([6] 4 · 9)', JSON.stringify(hmo.li));
     if (!hmo.today) fail('「전부 보기」 안 「오늘 시장 자세히」 = 손자병법 첫 쪽 /su/#/ 고리([6] 4 · 옛 #/today 닫음)', '');
     if (hmo.shut.length) fail('「전부 보기」 안 닫은 쪽 · 옛 /atlas/ 화면 고리(주문 1114-1306)', hmo.shut.join(' '));
-    for (const [k, nm] of hix) if (hmo.t.includes(P2(home.idx[k].day))) fail('띠 숫자가 「전부 보기」에 또 나옴([6] 3)', nm + ' ' + P2(home.idx[k].day));
+    // 미국 줄의 하루 오르내림(같은 둘째 자리 꼴)이 띠 숫자와 우연히 같은 날은 「또 나옴」이 아님 — 2026-12-01 13:01 코스닥 +0.65% = 11/30 S&P 500 +0.65%로 걸림(검사만 고침 · 화면 그대로 · 주문 1201-1316 미리 보기 back-keep 1/11)
+    const usP2 = new Set((Array.isArray(home?.us?.rows) ? home.us.rows : []).map(r => P2(r?.chg)));
+    for (const [k, nm] of hix) if (hmo.t.includes(P2(home.idx[k].day)) && !usP2.has(P2(home.idx[k].day))) fail('띠 숫자가 「전부 보기」에 또 나옴([6] 3)', nm + ' ' + P2(home.idx[k].day));
     if (home?.us?.date && bandDay && home.us.date !== bandDay && !hmo.li.find(x => x.k === 'us')?.tag) fail('띠 날과 다른 날 꼬리표([6] 2)', '미국 ' + home.us.date + ' ≠ ' + bandDay);
     if (hmo.cards) fail('「전부 보기」 안 큰 카드(한 줄 목록으로)', String(hmo.cards));
     if (core.time?.opens?.[0]?.date && hmo.mr !== '#/time') fail('봉인 줄', String(hmo.mr));

@@ -2006,9 +2006,10 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
         const wantN = dd => new Set(T2.filter(t => t.d0 === dd).map(t => t.code)).size + new Set(S2.filter(t => t.d1 === dd).map(t => t.code)).size;
         const badZ = dz.filter(z => { const n = wantN(z.day); return !DW.some(r => r[0] === z.day) || z.junk || z.rows.length !== n || JSON.stringify(z.hint) !== JSON.stringify(n ? [COTAP] : []) || z.rows.some(([c, href, hh, nm]) => !c || href !== '#/c/' + c || hh < 47.5 || !nm); });
         const sel0 = '#su section.sj-glday li.sj-gldr details.sj-gldx[data-day="' + d0 + '"] ol.sj-gldxl > li:first-child > a.sj-gldxa', code0 = dz.find(z => z.day === d0)?.rows[0]?.[0] ?? null;
-        let tap = null;
+        let tap = null, pos0 = null;
         if (code0) {
           await p.evaluate(s => document.querySelector(s)?.scrollIntoView({block: 'center'}), sel0); await p.waitForTimeout(80);
+          pos0 = await p.evaluate(s => { const a = document.querySelector(s); return a ? {top: a.getBoundingClientRect().top, f: a.closest('ol')?.dataset.f ?? null} : null; }, sel0); // 누를 때 높이 · 목록(아-4 에서 뒤로 온 뒤 견줌)
           const t0 = await p.click(sel0, {timeout: 10000}).then(() => null, e => String(e?.message ?? e).slice(0, 160));
           await p.waitForSelector('#su main[data-page="co"][data-code="' + code0 + '"]', {timeout: 20000}).catch(() => {});
           tap = {err: t0, ...(await p.evaluate(() => ({hash: location.hash, page: document.querySelector('#su main')?.dataset.page ?? null, code: document.querySelector('#su main')?.dataset.code ?? null, h1: (document.querySelector('#su main h1')?.textContent ?? '').trim()})))};
@@ -2016,6 +2017,33 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
         check(dz.length === DW.length && dz.length > 0 && !badZ.length && !!code0 && !!tap && !tap.err && tap.hash === '#/c/' + code0 && tap.page === 'co' && tap.code === code0 && tap.h1.length > 0,
           W + width + ' 아-3) 회사 줄을 누르면 그 회사 쪽 — 날마다 카드 모두 · 회사 줄마다 고리(#/c/번호) · 48 넘게 · 이름 · 줄 수 = 그날 산 곳 + 판 곳(자료에서 따로 셈) · 알림 한 줄 · 찌꺼기 글(null) 0 · 맨 위 날 첫 줄을 눌러 회사 쪽이 열림(주문 1201-1144)',
           JSON.stringify({n: dz.length, want: DW.length, bad: badZ.slice(0, 2).map(z => ({...z, rows: z.rows.slice(0, 2)})), code0, tap}).slice(0, 1200));
+        // 아-4) 회사 쪽에서 뒤로 오면 보던 날 카드가 열린 채 그 자리로(주문 1201-1316 · 사장님 2026-12-01(서울) 13:16 「응」 — 물음 「보던 카드가 열린 채 그 자리로 오게 할까요?」)
+        //   ① 아-3) 에서 누른 줄 → 뒤로 — 그 날 카드 열림 · 편 목록 그대로(아-3 에서 모두 폄) · 누른 줄이 누를 때 높이 ±8 · 열린 카드 하나
+        //   ② 탭처럼 새로 오면(#/l/b → #/l/a) 열린 카드 0 · 맨 위 ③ 처음 다섯 날 밖(가장 옛날) 날 첫 줄 → 뒤로 — 그 날까지 그려지고 열림 · 같은 높이 ±8
+        let bk = null;
+        if (tap && tap.page === 'co' && pos0?.f) {
+          const rowAt = (day, f, code) => p.evaluate(([dd, ff, cc]) => { const d = document.querySelector('#su section.sj-glday details.sj-gldx[data-day="' + dd + '"]'), o = d?.querySelector('ol.sj-gldxl[data-f="' + ff + '"]'), a = o?.querySelector(':scope > li[data-code="' + cc + '"] > a.sj-gldxa');
+            return {open: !!d?.open, full: !!o && o.children.length === +o.dataset.n, top: a ? Math.round(a.getBoundingClientRect().top) : null, y: Math.round(scrollY), opened: [...document.querySelectorAll('#su section.sj-glday details.sj-gldx')].filter(x => x.open).length, days: document.querySelectorAll('#su section.sj-glday li.sj-gldr').length}; }, [day, f, code]);
+          const backTo = async day => { const e = await p.goBack({timeout: 15000}).then(() => null, x => String(x?.message ?? x).slice(0, 120)); await p.waitForSelector('#su section.sj-glday details.sj-gldx[data-day="' + day + '"][open]', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(900); return e; };
+          const e1 = await backTo(d0), b1 = await rowAt(d0, pos0.f, code0);
+          await p.evaluate(() => { location.hash = '#/l/b'; }); await p.waitForSelector('#su main[data-page]:not([data-page="glance"])', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(400);
+          await p.evaluate(() => { location.hash = '#/l/a'; }); await p.waitForSelector('#su section.sj-glday', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(900);
+          const b2 = await p.evaluate(() => ({opened: [...document.querySelectorAll('#su section.sj-glday details.sj-gldx')].filter(x => x.open).length, y: Math.round(scrollY)}));
+          let b3 = null;
+          if (DW.length > 5) {
+            const dO = DW.at(-1)[0], selO = '#su section.sj-glday details.sj-gldx[data-day="' + dO + '"] ol.sj-gldxl > li:first-child > a.sj-gldxa';
+            const pO = await p.evaluate(async ([dd, s]) => { document.querySelector('#su section.sj-glday button.sj-gldmore:not(.sj-gldxm)')?.click(); await new Promise(r => setTimeout(r, 80)); const d = document.querySelector('#su section.sj-glday details.sj-gldx[data-day="' + dd + '"]'); if (!d) return null; d.open = true; await new Promise(r => setTimeout(r, 120));
+              const a = document.querySelector(s); if (!a) return null; a.scrollIntoView({block: 'center'}); await new Promise(r => setTimeout(r, 80)); return {top: Math.round(a.getBoundingClientRect().top), f: a.closest('ol')?.dataset.f ?? null, code: a.closest('li')?.dataset.code ?? null}; }, [dO, selO]);
+            if (pO?.code) { const tO = await p.click(selO, {timeout: 10000}).then(() => null, x => String(x?.message ?? x).slice(0, 120)); await p.waitForSelector('#su main[data-page="co"][data-code="' + pO.code + '"]', {timeout: 20000}).catch(() => {});
+              const eO = await backTo(dO); b3 = {day: dO, ...pO, err: tO ?? eO, ...(await rowAt(dO, pO.f, pO.code))}; b3.top0 = pO.top; }
+          }
+          bk = {e1, b1, b2, b3};
+        }
+        const near = (a, b) => a != null && b != null && Math.abs(a - b) <= 8;
+        check(!!bk && !bk.e1 && bk.b1.open && bk.b1.full && near(bk.b1.top, Math.round(pos0.top)) && bk.b1.opened === 1 && bk.b1.y > 0 && bk.b2.opened === 0 && bk.b2.y < 5
+          && (DW.length <= 5 || (!!bk.b3 && !bk.b3.err && bk.b3.open && bk.b3.days === DW.length && near(bk.b3.top, bk.b3.top0))),
+          W + width + ' 아-4) 회사 쪽에서 뒤로 오면 보던 날 카드가 열린 채 그 자리로 — 편 목록 그대로 · 누른 줄 높이 ±8 · 열린 카드 하나 · 탭처럼 새로 오면 닫힘 · 맨 위 · 처음 다섯 날 밖 날도 그려지고 열림(주문 1201-1316)',
+          JSON.stringify({pos0, bk}).slice(0, 1200));
       }
     }
     // 나) 꾀별 = 서른여섯 꾀 모두(주문 1127-0938 · 사장님 「지금은 몇개만 표현했다 36개 모두를 표기 하라」) — 이름표 줄마다 꾀 · 몫 · 금액 = 이 검사가 산 셈에서 따로 셈(같으면 꾀 차례 · 산 적 없는 꾀는 0원)
