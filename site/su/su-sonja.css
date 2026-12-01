@@ -1457,6 +1457,7 @@ html.sj-on #su .sj-find { display: grid; gap: 10px; }
 #su .sj-finda { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; min-height: 60px; padding: 8px 14px; border-radius: 14px; background: #E6F1EE; color: #20323A; text-decoration: none; }
 #su .sj-finda > b { grid-column: 1; font-size: 1.25rem; font-weight: 800; }
 #su .sj-finda > span { grid-column: 1; font-size: 1.0625rem; color: #4A6168; }
+#su .sj-finda > .sj-findst { grid-column: 1; font-size: 1.0625rem; font-weight: 800; color: var(--j4-dn); } /* 값이 멈춘 회사 꼬리표(주문 1202-0017 · 빨강 아님) */
 #su .sj-finda > i { grid-column: 2; grid-row: 1 / span 2; font-style: normal; font-size: 1.5rem; }
 #su .sj-cynow { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 2px; margin-top: 10px; font-size: 1.125rem; }
 #su .sj-cynow > b { font-size: 1.75rem; font-weight: 900; color: #20323A; }

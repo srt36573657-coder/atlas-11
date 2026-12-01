@@ -3070,6 +3070,14 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
     const qe = await p.evaluate(() => ({lang: document.documentElement.lang, t: (document.querySelector('#su .su-still')?.textContent ?? '').replace(/\s+/g, ' ').trim()}));
     check(qe.lang === 'en' && qe.t.length > 0 && !/[가-힣]/.test(qe.t), W + '자) 「왜 사?」 영어판 멈춤 칸 한글 0(주문 1201-2313)', JSON.stringify(qe));
     await p.evaluate(() => { try { localStorage.removeItem('su-lang'); } catch { /* 저장소 없음 */ } });
+    // 회사 찾기(주문 1202-0017) — 값이 멈춘 회사 줄에 「값이 멈춰 있어요」 꼬리표 · 한 달 줄만 같은 새로 들어온 회사(회사 값 줄 20번 장날 안)와 보통 회사(005930)는 꼬리표 0
+    const MK = await J('/atlas/data/mkt.json').catch(() => null), flatL = l => Array.isArray(l) && l.length > 20 && l.every(v => v === l[0]);
+    let fresh = null; for (const [code, o] of Object.entries(MK?.companies ?? {}).filter(([, o]) => flatL(o?.l)).slice(0, 40)) { const cl = (await J('/atlas/data/co/' + code + '.json').catch(() => null))?.close; if (!Array.isArray(cl)) continue; let j = cl.length - 1; while (j > 0 && cl[j - 1] === cl.at(-1)) j--; if (cl.length <= 21 || cl.length - 1 - j < 20) { fresh = code; break; } }
+    const tagOf = async qy => { await open(p, '#/c/005930'); await p.waitForSelector('#su input.sj-findi', {timeout: 15000}).catch(() => {}); await p.fill('#su input.sj-findi', qy).catch(() => {}); await p.waitForTimeout(2200);
+      return p.evaluate(() => { const li = document.querySelector('#su .sj-findl > li'); return li ? {code: li.getAttribute('data-code'), still: li.getAttribute('data-still'), tag: (li.querySelector('.sj-findst')?.textContent ?? '').trim(), h: Math.round(li.getBoundingClientRect().height)} : null; }); };
+    const nm = MK?.companies?.[still]?.n ?? null, f1 = nm ? await tagOf(nm) : null, f0 = await tagOf('005930'), fN = fresh ? await tagOf(fresh) : null;
+    check(!!f1 && f1.code === still && f1.tag === '값이 멈춰 있어요' && f1.still === stillW.still.since && f1.h >= 48 && !!f0 && f0.code === '005930' && !f0.tag && (!fresh || (fN?.code === fresh && !fN.tag)),
+      W + '자) 회사 찾기 — 「' + (nm ?? '?') + '」 줄 「값이 멈춰 있어요」(멈춘 날 = 자료) · 보통 회사 · 한 달 줄만 같은 새 회사(' + (fresh ?? '없음') + ') 꼬리표 0(주문 1202-0017)', JSON.stringify({f1, f0, fN, fresh}).slice(0, 500));
     check(!errs.length, W + '자) 화면 오류 0', errs.slice(0, 3).join(' / '));
     await ctx.close();
   } else check(true, W + '자) 값이 멈춘 회사 — 새 판 late 에 없어 건너뜀(주문 1201-2119)', '');

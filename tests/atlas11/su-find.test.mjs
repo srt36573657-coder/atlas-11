@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import {findCo, FIND_MAX} from '../../site/su/su-find-core.js';
+import {findCo, FIND_MAX, FIND_STILL_N, flatOf} from '../../site/su/su-find-core.js';
 import {yearOf, spans, eok, SPANS} from '../../site/su/su-coval-core.js';
 
 const M = {companies: {'005930': {n: '삼성전자', i: '반도체'}, '005935': {n: '삼성전자우', i: '반도체'}, '000660': {n: 'SK하이닉스', i: '반도체'}, '028260': {n: '삼성물산', i: '복합기업'}, '035720': {n: '카카오', i: '인터넷'}, BAD: {n: '틀린 번호'}, '123456': {i: '이름 없음'}}};
@@ -42,4 +42,16 @@ test('억 원 → 조 원 · 부호는 이름이 맡음', () => {
   assert.equal(eok(10000), '1조 원');
   assert.equal(eok(4360), '4,360억 원');
   assert.equal(eok(-1234), '1,234억 원');
+});
+
+test('값이 멈췄을 수 있는 후보(주문 1202-0017) — 한 달 줄 21점이 모두 같을 때만 · 꼬리표는 회사 값 줄로 다시 센 뒤(su-find.js)', () => {
+  assert.equal(FIND_STILL_N, 20);
+  assert.equal(flatOf(Array(21).fill(10000)), true);
+  assert.equal(flatOf(Array(20).fill(10000)), false, '20점은 짧음');
+  assert.equal(flatOf([10000, 9981, ...Array(19).fill(9900)]), false);
+  assert.equal(flatOf(null), false);
+  const F = {companies: {'066410': {n: '버킷스튜디오', i: '통신', l: Array(21).fill(10000)}, '005930': {n: '삼성전자', i: '반도체', l: [10000, 9981, ...Array(19).fill(9900)]}, '0010S0': {n: '와이즈플래닛컴퍼니', i: '광고'}}};
+  assert.deepEqual(findCo(F, '버킷').map(x => [x.code, x.flat]), [['066410', true]]);
+  assert.deepEqual(findCo(F, '삼성').map(x => [x.code, x.flat]), [['005930', false]]);
+  assert.deepEqual(findCo(F, '와이즈').map(x => [x.code, x.flat]), [['0010S0', false]], '한 달 줄이 없으면 후보 아님');
 });
