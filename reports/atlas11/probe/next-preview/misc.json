@@ -1,17 +1,17 @@
 {
- "when": "2026-12-01T16:19:32.867Z",
+ "when": "2026-12-01T18:07:29.176Z",
  "base": "http://127.0.0.1:8826",
- "sec": 41,
+ "sec": 75,
  "xCodes": 1750,
  "all": true,
  "time": {
-  "old": 13.7,
-  "new": 24.7,
-  "wall": 41.1,
+  "old": 24.9,
+  "new": 45.5,
+  "wall": 74.7,
   "opensOld": 1765,
   "opensNew": 1824,
   "oldPct": 33.3,
-  "oldShare": 35.6
+  "oldShare": 35.4
  },
  "net": {
   "req": 6,
