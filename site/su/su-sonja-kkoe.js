@@ -865,9 +865,12 @@ export const GL_FLOW0 = 10; // 누르면 처음 보이는 회사 수(돈 많은 
 export const glFlowCo = (L, amt, name) => { const m = new Map(); for (const t of L) { const o = m.get(t.code) ?? {code: t.code, name: name(t.code), n: 0, amt: 0}; o.n++; o.amt += amt(t); m.set(t.code, o); } return [...m.values()].sort((a, b) => b.amt - a.amt || a.name.localeCompare(b.name, 'ko')); };
 /* 날마다 카드의 「그날 산 돈 · 그날 판 돈」 줄 — 누르면 그날 산 회사 · 판 회사마다 몇 번 · 산 돈 · 판 돈(주문 1201-1021 · 사장님 2026-12-01(서울) 10:21 「그라고 그곳을 클릭하면 매수매도한 금액이 나오도록 해」)
    산 돈 = 산 값 × 주 수 · 판 돈 = 판 값 × 주 수 · 회사 이름은 남의 이름(영어판에서도 그대로) · 펼칠 때 한 번만 그림 */
+export const GL_COTAP = '회사 줄을 누르면 그 회사 쪽이 열려요.'; // 회사 줄 누르기 알림 한 줄(주문 1201-1144)
+/* 회사 줄 = 회사 쪽 고리(#/c/번호 · 주문 1201-1144 · 사장님 2026-12-01(서울) 11:44 「응」 — 물음 「목록에서 회사 이름을 누르면 그 회사 쪽이 열리게 할까요?」)
+   줄 하나가 통째로 고리(48 넘게 · 꺾쇠 ›) · 빈 칸(null)은 넣지 않음 — 회사가 열 곳 아래인 날은 「더 보기」가 없어 「null」 글이 붙던 것을 고침 */
 function glDayFlow(x) {
   const body = h('div', {class: 'sj-gldxb'});
-  const part = (label, L, lab, amt) => { const co = glFlowCo(L, amt, x.nm), li = o => h('li', {'data-code': o.code}, h('b', {'data-proper': '', text: o.name}), h('span', {text: NF.format(o.n) + '번 · ' + lab + ' ' + won(o.amt)}));
+  const part = (label, L, lab, amt) => { const co = glFlowCo(L, amt, x.nm), li = o => h('li', {'data-code': o.code}, h('a', {class: 'sj-gldxa', href: '#/c/' + o.code}, h('b', {'data-proper': '', text: o.name}), h('span', {text: NF.format(o.n) + '번 · ' + lab + ' ' + won(o.amt)}), h('i', {'aria-hidden': 'true', text: '›'})));
     if (!co.length) return [h('p', {class: 'sj-gldxh', text: '그날 ' + label + ' 0번 · 0곳'}), h('p', {class: 'sj-gldxn', text: '그날 ' + label + '이 없어요.'})];
     const ol = h('ol', {class: 'sj-gldxl', 'data-f': lab === '산 돈' ? 'buy' : 'sell', 'data-n': String(co.length)}, ...co.slice(0, GL_FLOW0).map(li)); // 돈 많은 열 곳 먼저 · 나머지는 단추로
     const more = co.length > GL_FLOW0 ? h('button', {class: 'sj-gldmore sj-gldxm', type: 'button', text: '나머지 ' + NF.format(co.length - GL_FLOW0) + '곳 더 보기'}) : null;
@@ -875,7 +878,8 @@ function glDayFlow(x) {
     return [h('p', {class: 'sj-gldxh', text: '그날 ' + label + ' ' + NF.format(L.length) + '번 · ' + NF.format(co.length) + '곳'}), ol, more]; };
   const d = h('details', {class: 'sj-gldx', 'data-day': x.d},
     h('summary', {}, h('span', {class: 'sj-gldt', 'data-f': 'flow', text: '그날 산 돈 ' + won(x.buyW) + ' · 그날 판 돈 ' + won(x.sellW)}), chev()), body);
-  d.addEventListener('toggle', () => { if (d.open && !body.childElementCount) body.append(...part('산 것', x.B, '산 돈', t => t.p0 * x.q), ...part('판 것', x.S, '판 돈', t => t.p1 * x.q)); });
+  d.addEventListener('toggle', () => { if (d.open && !body.childElementCount) body.append(...[x.B.length || x.S.length ? h('p', {class: 'sj-gldxn sj-gldxt', text: GL_COTAP}) : null,
+    ...part('산 것', x.B, '산 돈', t => t.p0 * x.q), ...part('판 것', x.S, '판 돈', t => t.p1 * x.q)].filter(Boolean)); });
   return d;
 }
 function glDaySec(R) {
