@@ -1,11 +1,11 @@
 {
  "schema": "atlas11-context-latest-1",
  "day": "2026-12-01",
- "fetchedAt": "2026-12-01T08:18:55Z",
- "file": "reports/atlas11/context/2026-12-01/2026-12-01T08-18-55Z.json",
+ "fetchedAt": "2026-12-01T10:28:49Z",
+ "file": "reports/atlas11/context/2026-12-01/2026-12-01T10-28-49Z.json",
  "summary": {
   "day": "2026-12-01",
-  "fetchedAt": "2026-12-01T08:18:55Z",
+  "fetchedAt": "2026-12-01T10:28:49Z",
   "index": {
    "KOSPI": {
     "date": "2026-12-01",
@@ -32,11 +32,11 @@
   "news": {
    "stocks": 365,
    "raw": 7216,
-   "distinct": 7147,
-   "republished": 69,
+   "distinct": 7153,
+   "republished": 63,
    "sameArticle": 0,
-   "stocksWithTodayNews": 201,
-   "todayDistinct": 1371
+   "stocksWithTodayNews": 208,
+   "todayDistinct": 1442
   },
   "disclosures": {
    "stocks": 365,
@@ -60,8 +60,8 @@
     "factorId": "F06",
     "latest": {
      "date": "2026-12-01",
-     "value": 1326.2,
-     "changePct": -0.06
+     "value": 1326.8,
+     "changePct": -0.02
     },
     "rows": 10
    },
@@ -241,6 +241,12 @@
    "corporateActions": 852,
    "recentActions": [
     {
+     "code": "066970",
+     "title": "(주)엘앤에프 전환사채권발행결정",
+     "publishedAt": "2026-12-01T18:33:56+09:00",
+     "word": "전환사채"
+    },
+    {
      "code": "003230",
      "title": "삼양식품(주) 변경상장(주식소각)",
      "publishedAt": "2026-12-01T17:09:01+09:00",
@@ -305,12 +311,6 @@
      "title": "(주)한컴 자기주식취득 신탁계약 체결 결정",
      "publishedAt": "2026-12-01T10:53:50+09:00",
      "word": "자기주식"
-    },
-    {
-     "code": "002310",
-     "title": "아세아제지(주) 변경상장(주식소각)",
-     "publishedAt": "2026-11-30T17:05:32+09:00",
-     "word": "소각"
     }
    ],
    "label": "기업행위 공시 제목(배당락·권리락·증자·분할·병합 등)",
@@ -339,7 +339,7 @@
      "series": "FX_USDKRW",
      "label": "원/달러(네이버 표기 · 은행 고시 기준)",
      "latestObservation": "2026-12-01",
-     "value": 1326.2,
+     "value": 1326.8,
      "unit": "KRW_per_USD",
      "sourceUrl": "https://api.stock.naver.com/marketindex/exchange/FX_USDKRW/prices?page=1&pageSize=10"
     }
