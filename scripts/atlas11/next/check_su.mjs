@@ -3084,7 +3084,7 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
     const inL = (L, c) => Object.values(L ?? {}).some(v => Array.isArray(v) && v.some(x => String(x?.code ?? x) === c));
     const badF = frozen.flatMap(([c, since]) => [inL(S36F?.lists, c) ? c + ' 꾀' : null, inL(S21F?.lists, c) ? c + ' 옛 목록' : null,
       (STF?.buys ?? []).some(b => Array.isArray(b) && b[2] === c && (!since || String(b[0]) >= since)) ? c + ' 가짜 돈' : null, JSON.stringify(STF?.noon ?? {}).includes('"' + c + '"') ? c + ' 오후 1시' : null].filter(Boolean));
-    check(!!S36F?.lists && Array.isArray(STF?.buys) && !badF.length, W + '자) 꾀 · 가짜 돈 — 값이 멈춘 회사(' + frozen.map(([c]) => c).join(' · ') + ')는 서른여섯 꾀 · 옛 목록 · 가짜 돈 장부(멈춘 날 뒤) · 오후 1시 꾀에 0(주문 1202-0051)',
+    check(Array.isArray(STF?.buys) && !badF.length, W + '자) 꾀 · 가짜 돈 — 값이 멈춘 회사(' + frozen.map(([c]) => c).join(' · ') + ')는 서른여섯 꾀(자료가 있을 때 · 미리 보기 판은 꾀 칸 자료가 없을 수 있음 — ㉔) · 옛 목록 · 가짜 돈 장부(멈춘 날 뒤) · 오후 1시 꾀에 0(주문 1202-0051)',
       JSON.stringify({badF, n36: Object.keys(S36F?.lists ?? {}).length, buys: STF?.buys?.length ?? null}).slice(0, 400));
     check(!errs.length, W + '자) 화면 오류 0', errs.slice(0, 3).join(' / '));
     await ctx.close();
