@@ -1,1 +1,1 @@
-{"name":"en","code":1,"seconds":208,"shards":12,"codes":[0,0,0,99,99,99,0,0,0,0,0,0],"shardSeconds":[203,201,202,0,0,0,208,206,205,197,196,195],"mode":"local","sha":"1f8070f431ebdf3b78c76f3ac2aec577d6c373d8","data":"live 2026-12-01","build":33}
+{"name":"en","code":0,"seconds":231,"shards":12,"codes":[0,0,0,0,0,0,0,0,0,0,0,0],"shardSeconds":[221,218,219,226,227,231,227,225,224,229,227,227],"mode":"local","sha":"1f8070f431ebdf3b78c76f3ac2aec577d6c373d8","data":"live 2026-12-01","build":47}
