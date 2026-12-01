@@ -1,68 +1,49 @@
 {
- "id": "u2-n365-v1-2026-10-14",
- "dir": "reports/atlas11/universe/2026-10-14-1209",
- "ok": true,
- "picked": 365,
- "createdAt": "2026-10-14T03:09:06Z",
+ "id": "u2-n365-v1-2026-12-02",
+ "dir": "reports/atlas11/universe/2026-12-02",
+ "ok": false,
+ "picked": 255,
+ "createdAt": "2026-12-01T17:25:31Z",
  "counts": {
-  "candidates": 2557,
-  "pool": 1193,
-  "withKsic": 1193,
+  "candidates": 1397,
+  "pool": 1179,
+  "withKsic": 0,
   "unknownIndustry": 0,
-  "industriesInPool": 77,
-  "industriesFilled": 74,
-  "industriesStrict": 65,
-  "industries": 73,
-  "picked": 365,
+  "industriesInPool": 52,
+  "industriesFilled": 51,
+  "industriesStrict": 37,
+  "industries": 51,
+  "picked": 255,
   "kinds": {
-   "quality": 212,
-   "trend": 128,
-   "profit": 21,
-   "size": 4
+   "quality": 167,
+   "trend": 53,
+   "profit": 25,
+   "size": 10
   },
-  "pickedQuality": 212,
-  "pickedTrend": 128,
-  "split": 121,
+  "pickedQuality": 167,
+  "pickedTrend": 53,
+  "split": 0,
   "chosen": [
    {
     "rank": 1,
     "industry": "반도체",
-    "size": 44,
+    "size": 122,
     "sectors": [
      "반도체와반도체장비"
     ],
-    "strict": 44,
+    "strict": 122,
     "filled": 0,
-    "capEok": 25882713,
+    "capEok": 21794625,
     "names": [
      "삼성전자",
      "SK하이닉스",
      "SK스퀘어",
-     "DB하이텍",
-     "파두"
+     "한미반도체",
+     "주성엔지니어링"
     ]
    },
    {
     "rank": 2,
-    "industry": "2차전지",
-    "size": 16,
-    "sectors": [
-     "전기제품",
-     "화학"
-    ],
-    "strict": 16,
-    "filled": 0,
-    "capEok": 1785775,
-    "names": [
-     "LG에너지솔루션",
-     "삼성SDI",
-     "포스코퓨처엠",
-     "에코프로비엠",
-     "엘앤에프"
-    ]
-   },
-   {
-    "rank": 3,
     "industry": "은행·카드",
     "size": 11,
     "sectors": [
@@ -71,7 +52,7 @@
     ],
     "strict": 10,
     "filled": 0,
-    "capEok": 1726951,
+    "capEok": 1651682,
     "names": [
      "KB금융",
      "신한지주",
@@ -81,134 +62,171 @@
     ]
    },
    {
-    "rank": 4,
-    "industry": "전자부품",
-    "size": 15,
+    "rank": 3,
+    "industry": "제약",
+    "size": 86,
     "sectors": [
-     "전자장비와기기"
+     "제약"
     ],
-    "strict": 15,
+    "strict": 86,
     "filled": 0,
-    "capEok": 1312136,
+    "capEok": 1345717,
     "names": [
-     "삼성전기",
-     "LG이노텍",
-     "대덕전자",
-     "심텍",
-     "롯데에너지머티리얼즈"
+     "삼성바이오로직스",
+     "셀트리온",
+     "SK바이오팜",
+     "한미약품",
+     "유한양행"
+    ]
+   },
+   {
+    "rank": 4,
+    "industry": "전기 부품",
+    "size": 36,
+    "sectors": [
+     "전기제품"
+    ],
+    "strict": 36,
+    "filled": 0,
+    "capEok": 1301336,
+    "names": [
+     "LG에너지솔루션",
+     "삼성SDI",
+     "에코프로비엠",
+     "엘앤에프",
+     "에스피지"
     ]
    },
    {
     "rank": 5,
+    "industry": "자동차",
+    "size": 8,
+    "sectors": [
+     "자동차"
+    ],
+    "strict": 4,
+    "filled": 1,
+    "capEok": 963875,
+    "names": [
+     "기아",
+     "KG모빌리티플랫폼",
+     "KG케미칼",
+     "KG에코솔루션",
+     "현대차"
+    ]
+   },
+   {
+    "rank": 6,
+    "industry": "전자장비",
+    "size": 41,
+    "sectors": [
+     "전자장비와기기",
+     "사무용전자제품",
+     "컴퓨터와주변기기"
+    ],
+    "strict": 39,
+    "filled": 0,
+    "capEok": 900618,
+    "names": [
+     "삼성전기",
+     "LG이노텍",
+     "심텍",
+     "대덕전자",
+     "롯데에너지머티리얼즈"
+    ]
+   },
+   {
+    "rank": 7,
     "industry": "조선",
-    "size": 11,
+    "size": 18,
     "sectors": [
      "조선"
     ],
-    "strict": 11,
+    "strict": 18,
     "filled": 0,
-    "capEok": 1110696,
+    "capEok": 842571,
     "names": [
      "HD현대중공업",
-     "한화오션",
      "HD한국조선해양",
+     "한화오션",
      "삼성중공업",
      "HD현대"
     ]
    },
    {
-    "rank": 6,
-    "industry": "자동차",
-    "size": 7,
-    "sectors": [
-     "자동차"
-    ],
-    "strict": 5,
-    "filled": 0,
-    "capEok": 1089952,
-    "names": [
-     "현대차",
-     "기아",
-     "KG모빌리티",
-     "KG모빌리티플랫폼",
-     "KG에코솔루션"
-    ]
-   },
-   {
-    "rank": 7,
-    "industry": "바이오 의약품",
-    "size": 24,
-    "sectors": [
-     "제약",
-     "생물공학"
-    ],
-    "strict": 24,
-    "filled": 0,
-    "capEok": 1048238,
-    "names": [
-     "삼성바이오로직스",
-     "셀트리온",
-     "SK바이오사이언스",
-     "에이비엘바이오",
-     "휴젤"
-    ]
-   },
-   {
     "rank": 8,
-    "industry": "복합기업",
-    "size": 12,
-    "sectors": [
-     "복합기업"
-    ],
-    "strict": 5,
-    "filled": 0,
-    "capEok": 724102,
-    "names": [
-     "삼성물산",
-     "두산",
-     "현대지에프홀딩스",
-     "효성",
-     "KX"
-    ]
-   },
-   {
-    "rank": 9,
-    "industry": "전력기기",
-    "size": 8,
-    "sectors": [
-     "전기장비"
-    ],
-    "strict": 8,
-    "filled": 0,
-    "capEok": 686248,
-    "names": [
-     "LS ELECTRIC",
-     "효성중공업",
-     "HD현대일렉트릭",
-     "지엔씨에너지",
-     "제룡전기"
-    ]
-   },
-   {
-    "rank": 10,
     "industry": "정유·가스",
-    "size": 9,
+    "size": 8,
     "sectors": [
      "석유와가스"
     ],
     "strict": 2,
     "filled": 3,
-    "capEok": 646767,
+    "capEok": 765881,
     "names": [
      "SK",
      "GS",
      "S-Oil",
      "SK디스커버리",
-     "극동유화"
+     "SK이노베이션"
+    ]
+   },
+   {
+    "rank": 9,
+    "industry": "방산",
+    "size": 16,
+    "sectors": [
+     "우주항공과국방"
+    ],
+    "strict": 16,
+    "filled": 0,
+    "capEok": 756815,
+    "names": [
+     "한화에어로스페이스",
+     "한화시스템",
+     "한국항공우주",
+     "LIG디펜스앤에어로스페이스",
+     "현대로템"
+    ]
+   },
+   {
+    "rank": 10,
+    "industry": "전선·전기장비",
+    "size": 21,
+    "sectors": [
+     "전기장비"
+    ],
+    "strict": 21,
+    "filled": 0,
+    "capEok": 715045,
+    "names": [
+     "LS ELECTRIC",
+     "효성중공업",
+     "HD현대일렉트릭",
+     "가온전선",
+     "LS"
     ]
    },
    {
     "rank": 11,
+    "industry": "복합기업",
+    "size": 11,
+    "sectors": [
+     "복합기업"
+    ],
+    "strict": 4,
+    "filled": 1,
+    "capEok": 649595,
+    "names": [
+     "삼성물산",
+     "효성",
+     "현대지에프홀딩스",
+     "KX",
+     "LG"
+    ]
+   },
+   {
+    "rank": 12,
     "industry": "증권",
     "size": 24,
     "sectors": [
@@ -216,7 +234,7 @@
     ],
     "strict": 18,
     "filled": 0,
-    "capEok": 618080,
+    "capEok": 622397,
     "names": [
      "메리츠금융지주",
      "미래에셋증권",
@@ -226,79 +244,25 @@
     ]
    },
    {
-    "rank": 12,
-    "industry": "항공·우주",
-    "size": 5,
-    "sectors": [
-     "우주항공과국방"
-    ],
-    "strict": 5,
-    "filled": 0,
-    "capEok": 559471,
-    "names": [
-     "한화에어로스페이스",
-     "한국항공우주",
-     "쎄트렉아이",
-     "아스트",
-     "켄코아에어로스페이스"
-    ]
-   },
-   {
     "rank": 13,
-    "industry": "일반 기계",
-    "size": 13,
+    "industry": "기계 부품",
+    "size": 48,
     "sectors": [
      "기계"
     ],
-    "strict": 13,
+    "strict": 48,
     "filled": 0,
-    "capEok": 504936,
+    "capEok": 562719,
     "names": [
      "두산에너빌리티",
-     "현대엘리베이터",
-     "현대무벡스",
-     "아스플로",
-     "에스비비테크"
+     "레인보우로보틱스",
+     "두산밥캣",
+     "로보티즈",
+     "HD건설기계"
     ]
    },
    {
     "rank": 14,
-    "industry": "반도체 장비",
-    "size": 40,
-    "sectors": [
-     "반도체와반도체장비"
-    ],
-    "strict": 40,
-    "filled": 0,
-    "capEok": 501509,
-    "names": [
-     "한미반도체",
-     "주성엔지니어링",
-     "원익IPS",
-     "이오테크닉스",
-     "HPSP"
-    ]
-   },
-   {
-    "rank": 15,
-    "industry": "자동차부품",
-    "size": 52,
-    "sectors": [
-     "자동차부품"
-    ],
-    "strict": 31,
-    "filled": 0,
-    "capEok": 496484,
-    "names": [
-     "현대모비스",
-     "한국타이어앤테크놀로지",
-     "한온시스템",
-     "한국앤컴퍼니",
-     "DN오토모티브"
-    ]
-   },
-   {
-    "rank": 16,
     "industry": "보험",
     "size": 12,
     "sectors": [
@@ -307,242 +271,90 @@
     ],
     "strict": 11,
     "filled": 0,
-    "capEok": 484542,
+    "capEok": 455695,
     "names": [
      "삼성화재",
      "DB손해보험",
      "한화생명",
-     "현대해상",
-     "코리안리"
+     "미래에셋생명",
+     "현대해상"
     ]
    },
    {
-    "rank": 17,
+    "rank": 15,
+    "industry": "자동차부품",
+    "size": 47,
+    "sectors": [
+     "자동차부품"
+    ],
+    "strict": 26,
+    "filled": 0,
+    "capEok": 445307,
+    "names": [
+     "현대모비스",
+     "한국타이어앤테크놀로지",
+     "DN오토모티브",
+     "삼현",
+     "에스엘"
+    ]
+   },
+   {
+    "rank": 16,
     "industry": "인터넷 플랫폼",
-    "size": 7,
+    "size": 8,
     "sectors": [
      "양방향미디어와서비스"
     ],
-    "strict": 7,
+    "strict": 8,
     "filled": 0,
-    "capEok": 429709,
+    "capEok": 409525,
     "names": [
      "NAVER",
      "카카오",
      "디어유",
      "SOOP",
-     "키다리스튜디오"
+     "플리토"
+    ]
+   },
+   {
+    "rank": 17,
+    "industry": "IT서비스",
+    "size": 38,
+    "sectors": [
+     "IT서비스"
+    ],
+    "strict": 38,
+    "filled": 0,
+    "capEok": 377507,
+    "names": [
+     "삼성에스디에스",
+     "현대오토에버",
+     "카카오페이",
+     "포스코DX",
+     "NHN"
     ]
    },
    {
     "rank": 18,
-    "industry": "방산",
-    "size": 10,
-    "sectors": [
-     "우주항공과국방"
-    ],
-    "strict": 10,
-    "filled": 0,
-    "capEok": 423569,
-    "names": [
-     "한화시스템",
-     "LIG디펜스앤에어로스페이스",
-     "현대로템",
-     "우리기술",
-     "스피어"
-    ]
-   },
-   {
-    "rank": 19,
-    "industry": "가전·생활용품",
-    "size": 17,
-    "sectors": [
-     "전자제품",
-     "가정용기기와용품",
-     "가구",
-     "레저용장비와제품",
-     "부동산"
-    ],
-    "strict": 10,
-    "filled": 0,
-    "capEok": 395016,
-    "names": [
-     "LG전자",
-     "코웨이",
-     "쿠쿠홀딩스",
-     "경동나비엔",
-     "한샘"
-    ]
-   },
-   {
-    "rank": 20,
-    "industry": "철강",
-    "size": 23,
-    "sectors": [
-     "철강"
-    ],
-    "strict": 2,
-    "filled": 3,
-    "capEok": 307573,
-    "names": [
-     "KG스틸",
-     "넥스틸",
-     "POSCO홀딩스",
-     "현대제철",
-     "세아베스틸지주"
-    ]
-   },
-   {
-    "rank": 21,
-    "industry": "화장품",
-    "size": 26,
-    "sectors": [
-     "화장품"
-    ],
-    "strict": 26,
-    "filled": 0,
-    "capEok": 286402,
-    "names": [
-     "에이피알",
-     "아모레퍼시픽",
-     "LG생활건강",
-     "코스맥스",
-     "한국콜마"
-    ]
-   },
-   {
-    "rank": 22,
-    "industry": "신약 개발",
-    "size": 23,
-    "sectors": [
-     "생물공학",
-     "제약",
-     "식품"
-    ],
-    "strict": 23,
-    "filled": 0,
-    "capEok": 281766,
-    "names": [
-     "알테오젠",
-     "SK바이오팜",
-     "리가켐바이오",
-     "보로노이",
-     "메지온"
-    ]
-   },
-   {
-    "rank": 23,
-    "industry": "전선·전기장비",
-    "size": 13,
-    "sectors": [
-     "전기장비"
-    ],
-    "strict": 13,
-    "filled": 0,
-    "capEok": 278015,
-    "names": [
-     "가온전선",
-     "LS",
-     "대한전선",
-     "일진전기",
-     "서진시스템"
-    ]
-   },
-   {
-    "rank": 24,
-    "industry": "해운",
-    "size": 5,
-    "sectors": [
-     "해운사"
-    ],
-    "strict": 4,
-    "filled": 1,
-    "capEok": 274454,
-    "names": [
-     "HMM",
-     "팬오션",
-     "대한해운",
-     "흥아해운",
-     "KSS해운"
-    ]
-   },
-   {
-    "rank": 25,
-    "industry": "전력·가스",
-    "size": 16,
-    "sectors": [
-     "전기유틸리티",
-     "가스유틸리티",
-     "복합유틸리티"
-    ],
-    "strict": 9,
-    "filled": 0,
-    "capEok": 258460,
-    "names": [
-     "한국전력",
-     "한전기술",
-     "한전KPS",
-     "삼천리",
-     "INVENI"
-    ]
-   },
-   {
-    "rank": 26,
     "industry": "식품",
-    "size": 21,
+    "size": 38,
     "sectors": [
      "담배",
      "식품"
     ],
-    "strict": 21,
+    "strict": 38,
     "filled": 0,
-    "capEok": 257782,
+    "capEok": 374478,
     "names": [
      "KT&G",
-     "동서",
-     "동원산업",
-     "오리온홀딩스",
-     "하림지주"
+     "삼양식품",
+     "오리온",
+     "CJ제일제당",
+     "동서"
     ]
    },
    {
-    "rank": 27,
-    "industry": "로봇·건설기계",
-    "size": 24,
-    "sectors": [
-     "기계"
-    ],
-    "strict": 24,
-    "filled": 0,
-    "capEok": 252576,
-    "names": [
-     "레인보우로보틱스",
-     "두산밥캣",
-     "HD건설기계",
-     "두산로보틱스",
-     "로보티즈"
-    ]
-   },
-   {
-    "rank": 28,
-    "industry": "비철금속",
-    "size": 18,
-    "sectors": [
-     "비철금속"
-    ],
-    "strict": 5,
-    "filled": 0,
-    "capEok": 235421,
-    "names": [
-     "고려아연",
-     "풍산",
-     "풍산홀딩스",
-     "태경산업",
-     "태경비케이"
-    ]
-   },
-   {
-    "rank": 29,
+    "rank": 19,
     "industry": "항공",
     "size": 7,
     "sectors": [
@@ -550,7 +362,7 @@
     ],
     "strict": 0,
     "filled": 5,
-    "capEok": 219406,
+    "capEok": 322776,
     "names": [
      "대한항공",
      "한진칼",
@@ -560,139 +372,137 @@
     ]
    },
    {
-    "rank": 30,
-    "industry": "제약",
-    "size": 66,
+    "rank": 20,
+    "industry": "화장품",
+    "size": 28,
     "sectors": [
-     "제약",
-     "비철금속"
+     "화장품"
     ],
-    "strict": 66,
+    "strict": 28,
     "filled": 0,
-    "capEok": 208993,
+    "capEok": 310044,
     "names": [
-     "유한양행",
-     "한미약품",
-     "삼천당제약",
-     "한미사이언스",
-     "한올바이오파마"
+     "에이피알",
+     "아모레퍼시픽",
+     "코스맥스",
+     "LG생활건강",
+     "한국콜마"
     ]
    },
    {
-    "rank": 31,
-    "industry": "반도체 부품",
-    "size": 19,
-    "sectors": [
-     "반도체와반도체장비"
-    ],
-    "strict": 19,
-    "filled": 0,
-    "capEok": 202531,
-    "names": [
-     "이수페타시스",
-     "리노공업",
-     "ISC",
-     "티엘비",
-     "에스앤에스텍"
-    ]
-   },
-   {
-    "rank": 32,
-    "industry": "IT서비스",
+    "rank": 21,
+    "industry": "철강",
     "size": 21,
     "sectors": [
-     "IT서비스"
+     "철강"
     ],
-    "strict": 21,
-    "filled": 0,
-    "capEok": 201232,
+    "strict": 2,
+    "filled": 3,
+    "capEok": 263992,
     "names": [
-     "현대오토에버",
-     "카카오페이",
-     "포스코DX",
-     "NHN",
-     "케이아이엔엑스"
+     "KG스틸",
+     "넥스틸",
+     "POSCO홀딩스",
+     "현대제철",
+     "세아베스틸지주"
     ]
    },
    {
-    "rank": 33,
-    "industry": "통신",
-    "size": 7,
+    "rank": 22,
+    "industry": "해운",
+    "size": 6,
     "sectors": [
-     "무선통신서비스",
-     "다각화된통신서비스",
-     "상업서비스와공급품",
-     "IT서비스"
+     "해운사"
     ],
     "strict": 5,
     "filled": 0,
-    "capEok": 193978,
+    "capEok": 255852,
     "names": [
-     "KT",
-     "LG유플러스",
-     "한국정보통신",
-     "버킷스튜디오",
-     "인포바인"
+     "HMM",
+     "팬오션",
+     "대한해운",
+     "흥아해운",
+     "와이엔텍"
     ]
    },
    {
-    "rank": 34,
+    "rank": 23,
+    "industry": "바이오 의약품",
+    "size": 26,
+    "sectors": [
+     "생물공학"
+    ],
+    "strict": 26,
+    "filled": 0,
+    "capEok": 228771,
+    "names": [
+     "알테오젠",
+     "에이비엘바이오",
+     "휴젤",
+     "펩트론",
+     "디앤디파마텍"
+    ]
+   },
+   {
+    "rank": 24,
+    "industry": "전력·가스",
+    "size": 12,
+    "sectors": [
+     "전기유틸리티",
+     "가스유틸리티",
+     "복합유틸리티"
+    ],
+    "strict": 7,
+    "filled": 0,
+    "capEok": 223285,
+    "names": [
+     "한국전력",
+     "한전기술",
+     "한전KPS",
+     "삼천리",
+     "INVENI"
+    ]
+   },
+   {
+    "rank": 25,
+    "industry": "비철금속",
+    "size": 10,
+    "sectors": [
+     "비철금속"
+    ],
+    "strict": 3,
+    "filled": 2,
+    "capEok": 199157,
+    "names": [
+     "고려아연",
+     "풍산",
+     "풍산홀딩스",
+     "SIMPAC",
+     "포스코스틸리온"
+    ]
+   },
+   {
+    "rank": 26,
     "industry": "게임",
-    "size": 18,
+    "size": 19,
     "sectors": [
      "게임엔터테인먼트"
     ],
-    "strict": 18,
+    "strict": 19,
     "filled": 0,
-    "capEok": 192946,
+    "capEok": 193077,
     "names": [
      "크래프톤",
      "NC",
      "넷마블",
      "펄어비스",
-     "더블유게임즈"
+     "카카오게임즈"
     ]
    },
    {
-    "rank": 35,
-    "industry": "가공식품",
-    "size": 13,
-    "sectors": [
-     "식품"
-    ],
-    "strict": 13,
-    "filled": 0,
-    "capEok": 191766,
-    "names": [
-     "삼양식품",
-     "오리온",
-     "CJ제일제당",
-     "농심",
-     "오뚜기"
-    ]
-   },
-   {
-    "rank": 36,
-    "industry": "IT 시스템 통합",
-    "size": 7,
-    "sectors": [
-     "IT서비스"
-    ],
-    "strict": 7,
-    "filled": 0,
-    "capEok": 173261,
-    "names": [
-     "삼성에스디에스",
-     "아이티센글로벌",
-     "DB",
-     "롯데이노베이트",
-     "신세계 I&C"
-    ]
-   },
-   {
-    "rank": 37,
+    "rank": 27,
     "industry": "물류·운송",
-    "size": 18,
+    "size": 17,
     "sectors": [
      "항공화물운송과물류",
      "운송인프라",
@@ -700,17 +510,72 @@
     ],
     "strict": 9,
     "filled": 0,
-    "capEok": 163271,
+    "capEok": 176877,
     "names": [
      "현대글로비스",
      "CJ대한통운",
      "한국공항",
-     "세방",
-     "서호전기"
+     "서호전기",
+     "세방"
     ]
    },
    {
-    "rank": 38,
+    "rank": 28,
+    "industry": "건설",
+    "size": 31,
+    "sectors": [
+     "건설"
+    ],
+    "strict": 13,
+    "filled": 0,
+    "capEok": 167893,
+    "names": [
+     "삼성E&A",
+     "DL이앤씨",
+     "IPARK현대산업개발",
+     "HDC",
+     "서희건설"
+    ]
+   },
+   {
+    "rank": 29,
+    "industry": "콘텐츠 제작",
+    "size": 18,
+    "sectors": [
+     "방송과엔터테인먼트"
+    ],
+    "strict": 18,
+    "filled": 0,
+    "capEok": 140020,
+    "names": [
+     "하이브",
+     "에스엠",
+     "JYP Ent.",
+     "CJ ENM",
+     "스튜디오드래곤"
+    ]
+   },
+   {
+    "rank": 30,
+    "industry": "상사",
+    "size": 10,
+    "sectors": [
+     "무역회사와판매업체",
+     "판매업체"
+    ],
+    "strict": 3,
+    "filled": 2,
+    "capEok": 117511,
+    "names": [
+     "포스코인터내셔널",
+     "LX홀딩스",
+     "지어소프트",
+     "LX인터내셔널",
+     "효성티앤씨"
+    ]
+   },
+   {
+    "rank": 31,
     "industry": "에너지 장비",
     "size": 15,
     "sectors": [
@@ -718,44 +583,64 @@
     ],
     "strict": 15,
     "filled": 0,
-    "capEok": 155541,
+    "capEok": 113053,
     "names": [
      "한화솔루션",
      "두산퓨얼셀",
      "씨에스윈드",
      "비에이치아이",
-     "HD현대에너지솔루션"
+     "SK이터닉스"
     ]
    },
    {
-    "rank": 39,
-    "industry": "상사",
-    "size": 9,
+    "rank": 32,
+    "industry": "의료기기",
+    "size": 36,
     "sectors": [
-     "무역회사와판매업체",
-     "판매업체"
+     "건강관리장비와용품"
     ],
-    "strict": 3,
-    "filled": 2,
-    "capEok": 142177,
+    "strict": 36,
+    "filled": 0,
+    "capEok": 105933,
     "names": [
-     "포스코인터내셔널",
-     "LX홀딩스",
-     "에스티큐브",
-     "LX인터내셔널",
-     "효성티앤씨"
+     "HLB",
+     "파마리서치",
+     "클래시스",
+     "엘앤씨바이오",
+     "에스디바이오센서"
     ]
    },
    {
-    "rank": 40,
+    "rank": 33,
+    "industry": "가전·생활용품",
+    "size": 15,
+    "sectors": [
+     "전자제품",
+     "가정용기기와용품",
+     "가구",
+     "레저용장비와제품"
+    ],
+    "strict": 8,
+    "filled": 0,
+    "capEok": 100041,
+    "names": [
+     "코웨이",
+     "경동나비엔",
+     "쿠쿠홀딩스",
+     "한샘",
+     "쿠쿠홈시스"
+    ]
+   },
+   {
+    "rank": 34,
     "industry": "의류·패션",
-    "size": 28,
+    "size": 23,
     "sectors": [
      "섬유,의류,신발,호화품"
     ],
-    "strict": 15,
+    "strict": 14,
     "filled": 0,
-    "capEok": 111171,
+    "capEok": 98746,
     "names": [
      "영원무역",
      "F&F",
@@ -765,182 +650,74 @@
     ]
    },
    {
-    "rank": 41,
-    "industry": "반도체 검사·측정",
-    "size": 10,
+    "rank": 35,
+    "industry": "사업 서비스·광고",
+    "size": 20,
     "sectors": [
-     "반도체와반도체장비"
-    ],
-    "strict": 10,
-    "filled": 0,
-    "capEok": 101390,
-    "names": [
-     "티에스이",
-     "두산테스나",
-     "케이씨텍",
-     "디아이",
-     "케이씨"
-    ]
-   },
-   {
-    "rank": 42,
-    "industry": "건설 엔지니어링",
-    "size": 13,
-    "sectors": [
-     "건설"
-    ],
-    "strict": 8,
-    "filled": 0,
-    "capEok": 99209,
-    "names": [
-     "삼성E&A",
-     "동아지질",
-     "세보엠이씨",
-     "한미글로벌",
-     "금화피에스시"
-    ]
-   },
-   {
-    "rank": 43,
-    "industry": "의료용품",
-    "size": 9,
-    "sectors": [
-     "건강관리장비와용품"
+     "상업서비스와공급품",
+     "광고"
     ],
     "strict": 9,
     "filled": 0,
-    "capEok": 98893,
-    "names": [
-     "HLB",
-     "파마리서치",
-     "바이오노트",
-     "HLB생명과학",
-     "티앤엘"
-    ]
-   },
-   {
-    "rank": 44,
-    "industry": "반도체 소재",
-    "size": 11,
-    "sectors": [
-     "반도체와반도체장비"
-    ],
-    "strict": 11,
-    "filled": 0,
-    "capEok": 85149,
-    "names": [
-     "솔브레인",
-     "동진쎄미켐",
-     "원익홀딩스",
-     "이엔에프테크놀로지",
-     "엘티씨"
-    ]
-   },
-   {
-    "rank": 45,
-    "industry": "전자장비",
-    "size": 26,
-    "sectors": [
-     "전자장비와기기",
-     "사무용전자제품",
-     "컴퓨터와주변기기"
-    ],
-    "strict": 24,
-    "filled": 0,
-    "capEok": 80100,
-    "names": [
-     "고영",
-     "파크시스템스",
-     "태성",
-     "필옵틱스",
-     "에스에이엠티"
-    ]
-   },
-   {
-    "rank": 46,
-    "industry": "전기 부품",
-    "size": 11,
-    "sectors": [
-     "전기제품"
-    ],
-    "strict": 11,
-    "filled": 0,
-    "capEok": 78318,
-    "names": [
-     "성호전자",
-     "에스피지",
-     "삼화콘덴서",
-     "LS머트리얼즈",
-     "솔브레인홀딩스"
-    ]
-   },
-   {
-    "rank": 47,
-    "industry": "사업 서비스·광고",
-    "size": 22,
-    "sectors": [
-     "상업서비스와공급품",
-     "광고",
-     "해운사"
-    ],
-    "strict": 12,
-    "filled": 0,
-    "capEok": 72641,
+    "capEok": 75611,
     "names": [
      "에스원",
      "제일기획",
      "NICE평가정보",
      "한국기업평가",
-     "드림시큐리티"
+     "사람인"
     ]
    },
    {
-    "rank": 48,
-    "industry": "조선 기자재",
-    "size": 6,
-    "sectors": [
-     "조선"
-    ],
-    "strict": 6,
-    "filled": 0,
-    "capEok": 68648,
-    "names": [
-     "한화엔진",
-     "HD현대마린엔진",
-     "한국카본",
-     "STX엔진",
-     "오리엔탈정공"
-    ]
-   },
-   {
-    "rank": 49,
-    "industry": "디스플레이",
+    "rank": 36,
+    "industry": "유통",
     "size": 16,
     "sectors": [
-     "디스플레이패널",
-     "디스플레이장비및부품"
+     "백화점과일반상점",
+     "인터넷과카탈로그소매",
+     "식품과기본식료품소매",
+     "전문소매"
     ],
-    "strict": 12,
-    "filled": 0,
-    "capEok": 60588,
+    "strict": 3,
+    "filled": 2,
+    "capEok": 72266,
     "names": [
-     "LG디스플레이",
-     "덕산네오룩스",
-     "LX세미콘",
-     "서울반도체",
-     "이녹스첨단소재"
+     "실리콘투",
+     "광주신세계",
+     "케이티알파",
+     "신세계",
+     "BGF리테일"
     ]
    },
    {
-    "rank": 50,
+    "rank": 37,
+    "industry": "건축자재",
+    "size": 20,
+    "sectors": [
+     "건축자재",
+     "건축제품"
+    ],
+    "strict": 3,
+    "filled": 2,
+    "capEok": 56541,
+    "names": [
+     "KCC",
+     "삼표시멘트",
+     "노루홀딩스",
+     "한일시멘트",
+     "한일홀딩스"
+    ]
+   },
+   {
+    "rank": 38,
     "industry": "바이오 도구·서비스",
-    "size": 9,
+    "size": 10,
     "sectors": [
      "생명과학도구및서비스"
     ],
-    "strict": 9,
+    "strict": 10,
     "filled": 0,
-    "capEok": 59891,
+    "capEok": 55940,
     "names": [
      "올릭스",
      "씨젠",
@@ -950,25 +727,7 @@
     ]
    },
    {
-    "rank": 51,
-    "industry": "건설",
-    "size": 20,
-    "sectors": [
-     "건설"
-    ],
-    "strict": 6,
-    "filled": 0,
-    "capEok": 59864,
-    "names": [
-     "DL이앤씨",
-     "IPARK현대산업개발",
-     "HDC",
-     "서희건설",
-     "자이에스앤디"
-    ]
-   },
-   {
-    "rank": 52,
+    "rank": 39,
     "industry": "호텔·레저",
     "size": 10,
     "sectors": [
@@ -976,7 +735,7 @@
     ],
     "strict": 5,
     "filled": 0,
-    "capEok": 55039,
+    "capEok": 50912,
     "names": [
      "강원랜드",
      "파라다이스",
@@ -986,421 +745,240 @@
     ]
    },
    {
-    "rank": 53,
-    "industry": "의료기기",
-    "size": 26,
-    "sectors": [
-     "건강관리장비와용품"
-    ],
-    "strict": 26,
-    "filled": 0,
-    "capEok": 53645,
-    "names": [
-     "클래시스",
-     "엘앤씨바이오",
-     "에스디바이오센서",
-     "인바디",
-     "아이센스"
-    ]
-   },
-   {
-    "rank": 54,
-    "industry": "건축자재",
-    "size": 11,
-    "sectors": [
-     "건축자재",
-     "건축제품"
-    ],
-    "strict": 2,
-    "filled": 3,
-    "capEok": 49215,
-    "names": [
-     "KCC",
-     "노루홀딩스",
-     "아세아",
-     "삼목에스폼",
-     "SP삼화"
-    ]
-   },
-   {
-    "rank": 55,
-    "industry": "석유화학",
-    "size": 28,
-    "sectors": [
-     "화학",
-     "자동차"
-    ],
-    "strict": 11,
-    "filled": 0,
-    "capEok": 47640,
-    "names": [
-     "한솔케미칼",
-     "미원에스씨",
-     "원익머트리얼즈",
-     "동성화인텍",
-     "유니드"
-    ]
-   },
-   {
-    "rank": 56,
-    "industry": "통신장비",
-    "size": 21,
-    "sectors": [
-     "통신장비"
-    ],
-    "strict": 19,
-    "filled": 0,
-    "capEok": 40431,
-    "names": [
-     "RFHIC",
-     "케이엠더블유",
-     "인텔리안테크",
-     "쏠리드",
-     "자화전자"
-    ]
-   },
-   {
-    "rank": 57,
-    "industry": "병원·헬스 서비스",
-    "size": 9,
-    "sectors": [
-     "건강관리업체및서비스"
-    ],
-    "strict": 6,
-    "filled": 0,
-    "capEok": 34820,
-    "names": [
-     "케어젠",
-     "차바이오텍",
-     "콜마비앤에이치",
-     "압타바이오",
-     "노바렉스"
-    ]
-   },
-   {
-    "rank": 58,
-    "industry": "시멘트",
-    "size": 10,
-    "sectors": [
-     "건축자재"
-    ],
-    "strict": 1,
-    "filled": 4,
-    "capEok": 31023,
-    "names": [
-     "삼표시멘트",
-     "한일시멘트",
-     "한일홀딩스",
-     "아세아시멘트",
-     "성신양회"
-    ]
-   },
-   {
-    "rank": 59,
-    "industry": "휴대폰 부품",
-    "size": 24,
-    "sectors": [
-     "핸드셋"
-    ],
-    "strict": 22,
-    "filled": 0,
-    "capEok": 30317,
-    "names": [
-     "제이앤티씨",
-     "드림텍",
-     "디케이티",
-     "파인엠텍",
-     "아모텍"
-    ]
-   },
-   {
-    "rank": 60,
-    "industry": "유통",
-    "size": 17,
-    "sectors": [
-     "백화점과일반상점",
-     "인터넷과카탈로그소매",
-     "식품과기본식료품소매",
-     "전문소매"
-    ],
-    "strict": 5,
-    "filled": 0,
-    "capEok": 30265,
-    "names": [
-     "실리콘투",
-     "광주신세계",
-     "CJ프레시웨이",
-     "케이티알파",
-     "현대코퍼레이션홀딩스"
-    ]
-   },
-   {
-    "rank": 61,
+    "rank": 40,
     "industry": "화학",
-    "size": 24,
+    "size": 60,
     "sectors": [
      "화학"
     ],
-    "strict": 12,
+    "strict": 24,
     "filled": 0,
-    "capEok": 26604,
+    "capEok": 45325,
     "names": [
+     "한솔케미칼",
+     "미원에스씨",
+     "미원상사",
      "한국쉘석유",
-     "파미셀",
-     "PI첨단소재",
-     "삼영무역",
-     "남해화학"
+     "파미셀"
     ]
    },
    {
-    "rank": 62,
-    "industry": "기계 부품",
-    "size": 13,
+    "rank": 41,
+    "industry": "소프트웨어",
+    "size": 16,
     "sectors": [
-     "기계"
+     "소프트웨어"
     ],
-    "strict": 13,
+    "strict": 9,
     "filled": 0,
-    "capEok": 26017,
+    "capEok": 37022,
     "names": [
-     "성광벤드",
-     "태광",
-     "와이지-원",
-     "하이록코리아",
-     "한선엔지니어링"
+     "안랩",
+     "엑스게이트",
+     "지니언스",
+     "한컴",
+     "라온시큐어"
     ]
    },
    {
-    "rank": 63,
+    "rank": 42,
+    "industry": "통신장비",
+    "size": 23,
+    "sectors": [
+     "통신장비"
+    ],
+    "strict": 7,
+    "filled": 0,
+    "capEok": 34187,
+    "names": [
+     "RFHIC",
+     "쏠리드",
+     "삼지전자",
+     "자화전자",
+     "유비쿼스"
+    ]
+   },
+   {
+    "rank": 43,
+    "industry": "병원·헬스 서비스",
+    "size": 10,
+    "sectors": [
+     "건강관리업체및서비스"
+    ],
+    "strict": 2,
+    "filled": 3,
+    "capEok": 29895,
+    "names": [
+     "케어젠",
+     "노바렉스",
+     "코스맥스비티아이",
+     "차바이오텍",
+     "콜마비앤에이치"
+    ]
+   },
+   {
+    "rank": 44,
+    "industry": "음료",
+    "size": 6,
+    "sectors": [
+     "음료"
+    ],
+    "strict": 3,
+    "filled": 2,
+    "capEok": 24925,
+    "names": [
+     "무학",
+     "진로발효",
+     "창해에탄올",
+     "하이트진로",
+     "롯데칠성"
+    ]
+   },
+   {
+    "rank": 45,
     "industry": "종이·포장재",
-    "size": 12,
+    "size": 10,
     "sectors": [
      "포장재",
      "종이와목재"
     ],
     "strict": 2,
     "filled": 3,
-    "capEok": 24847,
+    "capEok": 24196,
     "names": [
      "펌텍코리아",
      "동원시스템즈",
      "신대양제지",
-     "율촌화학",
-     "아세아제지"
+     "아세아제지",
+     "율촌화학"
     ]
    },
    {
-    "rank": 64,
-    "industry": "음료",
-    "size": 5,
-    "sectors": [
-     "음료"
-    ],
-    "strict": 4,
-    "filled": 1,
-    "capEok": 24724,
-    "names": [
-     "하이트진로",
-     "롯데칠성",
-     "무학",
-     "진로발효",
-     "하이트진로홀딩스"
-    ]
-   },
-   {
-    "rank": 65,
-    "industry": "소프트웨어",
-    "size": 15,
-    "sectors": [
-     "소프트웨어",
-     "판매업체",
-     "비철금속"
-    ],
-    "strict": 15,
-    "filled": 0,
-    "capEok": 23492,
-    "names": [
-     "안랩",
-     "엑스게이트",
-     "한컴",
-     "슈어소프트테크",
-     "지니언스"
-    ]
-   },
-   {
-    "rank": 66,
+    "rank": 46,
     "industry": "창투·캐피탈",
-    "size": 11,
+    "size": 13,
     "sectors": [
      "창업투자",
      "기타금융"
     ],
-    "strict": 9,
+    "strict": 10,
     "filled": 0,
-    "capEok": 22133,
+    "capEok": 23746,
     "names": [
      "미래에셋벤처투자",
-     "우리기술투자",
      "글로벌텍스프리",
+     "우리기술투자",
      "스틱인베스트먼트",
      "한국캐피탈"
     ]
    },
    {
-    "rank": 67,
-    "industry": "2차전지 장비",
-    "size": 8,
-    "sectors": [
-     "전기제품"
-    ],
-    "strict": 8,
-    "filled": 0,
-    "capEok": 20641,
-    "names": [
-     "피엔티",
-     "SFA넥셀",
-     "필에너지",
-     "아바코",
-     "나인테크"
-    ]
-   },
-   {
-    "rank": 68,
-    "industry": "콘텐츠 제작",
+    "rank": 47,
+    "industry": "헬스케어 기술",
     "size": 7,
     "sectors": [
-     "방송과엔터테인먼트"
+     "건강관리기술"
     ],
-    "strict": 7,
-    "filled": 0,
-    "capEok": 20025,
+    "strict": 3,
+    "filled": 2,
+    "capEok": 19281,
     "names": [
-     "CJ CGV",
-     "스튜디오드래곤",
-     "SAMG엔터",
-     "YG PLUS",
-     "쇼박스"
+     "인피니트헬스케어",
+     "솔본",
+     "이지케어텍",
+     "GC메디아이",
+     "루닛"
     ]
    },
    {
-    "rank": 69,
-    "industry": "정밀화학",
-    "size": 14,
+    "rank": 48,
+    "industry": "휴대폰 부품",
+    "size": 27,
     "sectors": [
-     "화학"
+     "핸드셋"
     ],
-    "strict": 5,
+    "strict": 13,
     "filled": 0,
-    "capEok": 19336,
+    "capEok": 18657,
     "names": [
-     "TKG휴켐스",
-     "미원상사",
-     "한국알콜",
-     "미원화학",
-     "그린케미칼"
+     "디케이티",
+     "KH바텍",
+     "엠씨넥스",
+     "나무가",
+     "슈피겐코리아"
     ]
    },
    {
-    "rank": 70,
-    "industry": "디스플레이 장비",
-    "size": 10,
+    "rank": 49,
+    "industry": "디스플레이",
+    "size": 28,
     "sectors": [
+     "디스플레이패널",
      "디스플레이장비및부품"
     ],
     "strict": 10,
     "filled": 0,
-    "capEok": 17254,
+    "capEok": 16104,
     "names": [
-     "선익시스템",
+     "덕산네오룩스",
+     "LX세미콘",
+     "이녹스첨단소재",
      "AP시스템",
-     "넥사다이내믹스",
-     "HB테크놀러지",
-     "디바이스"
+     "코텍"
     ]
    },
    {
-    "rank": 71,
-    "industry": "헬스케어 기술",
+    "rank": 50,
+    "industry": "부동산",
     "size": 5,
     "sectors": [
-     "건강관리기술"
+     "부동산"
     ],
-    "strict": 5,
-    "filled": 0,
-    "capEok": 15286,
+    "strict": 1,
+    "filled": 4,
+    "capEok": 14179,
     "names": [
-     "루닛",
-     "인피니트헬스케어",
-     "GC메디아이",
-     "솔본",
-     "제이엘케이"
+     "블루콤",
+     "한국자산신탁",
+     "이리츠코크렙",
+     "맵스리얼티",
+     "한국토지신탁"
     ]
    },
    {
-    "rank": 72,
-    "industry": "방송",
-    "size": 5,
-    "sectors": [
-     "방송과엔터테인먼트"
-    ],
-    "strict": 5,
-    "filled": 0,
-    "capEok": 14048,
-    "names": [
-     "CJ ENM",
-     "SBS",
-     "스카이라이프",
-     "LG헬로비전",
-     "한국경제TV"
-    ]
-   },
-   {
-    "rank": 73,
-    "industry": "사료·축산",
+    "rank": 51,
+    "industry": "교육",
     "size": 7,
     "sectors": [
-     "식품"
+     "교육서비스"
     ],
-    "strict": 7,
+    "strict": 6,
     "filled": 0,
-    "capEok": 11869,
+    "capEok": 11168,
     "names": [
-     "이지홀딩스",
-     "하림",
-     "선진",
-     "현대사료",
-     "이지바이오"
+     "메가스터디교육",
+     "디지털대성",
+     "멀티캠퍼스",
+     "메가스터디",
+     "아이비김영"
     ]
    }
   ],
-  "notChosenFilled": [
-   {
-    "industry": "교육",
-    "size": 5,
-    "capEok": 10787
-   }
-  ],
+  "notChosenFilled": [],
   "short": [
    {
-    "industry": "연예 기획사",
+    "industry": "통신",
     "have": 4
-   },
-   {
-    "industry": "부동산",
-    "have": 4
-   },
-   {
-    "industry": "출판",
-    "have": 1
    }
   ],
   "failReasons": {
-   "ROE 5% 미만": 1496,
-   "2년 연속 흑자 아님": 1333,
-   "시가총액 1300위 밖": 1257,
-   "부채비율 150% 초과": 463,
-   "가격 이력 부족": 202,
-   "결산 자료 없음": 5
+   "ROE 5% 미만": 608,
+   "2년 연속 흑자 아님": 520,
+   "부채비율 150% 초과": 219,
+   "가격 이력 부족": 121,
+   "결산 자료 없음": 100,
+   "시가총액 1300위 밖": 97,
+   "가격 이력 없음": 97
   }
  }
 }
