@@ -2523,3 +2523,8 @@ html.sj-on #su main.sj-page[data-page="kkoes"] > section.sj-sun .sj-says > .sj-d
 /* 회사 쪽 「가짜 돈으로 사고판 날」(주문 1201-1450) — 산 · 판 줄은 기록 탭 「산 회사 · 판 회사」 줄 꼴 그대로 · 오르내림은 먹색 모양만(회사 쪽 빨강은 오른 회사 값에만) */
 #su .sj-coled .sj-colsum { margin-top: 8px; }
 #su .sj-coled .sj-colres { margin-top: 4px; color: #20323A; }
+/* 사고판 줄을 누르면 그 회사 쪽(주문 1201-1538) — 줄 머리가 고리(48 넘게 · 꺾쇠는 오른쪽 가운데) · 줄 몸도 누름 */
+#su .sj-trgo { cursor: pointer; }
+#su .sj-trha { position: relative; flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; min-height: 48px; padding-right: 28px; color: #20323A; text-decoration: none; min-width: 0; }
+#su .sj-trha > i { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 1.375rem; line-height: 1; }
+#su .sj-trha:focus-visible { outline: 3px solid #E9B949; outline-offset: 2px; }

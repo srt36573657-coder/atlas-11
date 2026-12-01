@@ -1861,6 +1861,25 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
         W + nm + ' ' + width + ' 다) 누르면 서른 개 더(처음 일곱 다음) · 이어진 줄 = 자료 차례', JSON.stringify({n: g2.rows.length}));
     }
     check(!/%|매수|매도|추천/.test(g.text) && g.over <= 0 && !errs.length, W + nm + ' ' + width + ' 「%」 · 어려운 말 0 · 가로 넘침 0 · 화면 오류 0', JSON.stringify({over: g.over, errs: errs.slice(0, 2)}));
+    // 라) 줄을 누르면 그 회사 쪽(주문 1201-1538 · 사장님 2026-12-01(서울) 15:38 「응」 — 물음 「기록 탭 「산 회사 · 판 회사」 줄도 누르면 회사 쪽이 열리게 할까요?」)
+    //   보이는 줄마다 머리 고리 하나(#/c/번호 = 자료 그 줄 회사) · 48 넘게 · 꺾쇠 · 첫 줄 몸(산 날 줄)을 눌러도 그 회사 쪽이 열림 · 뒤로 오면 이 쪽 · 그동안 화면 오류 0
+    {
+      const e0n = errs.length;
+      const hd = await p.evaluate(() => [...document.querySelectorAll('#su section.sj-tr ol.sj-trl0 > li.sj-trow')].map(li => { const a = li.querySelectorAll('.sj-trh a.sj-trha'); return [li.dataset.code ?? '', a.length === 1 ? a[0].getAttribute('href') : null, a.length === 1 ? a[0].getBoundingClientRect().height : 0, a.length === 1 && !!a[0].querySelector(':scope > i[aria-hidden="true"]')]; }));
+      let tapR = null;
+      if (hd.length) {
+        const sel = '#su section.sj-tr ol.sj-trl0 > li.sj-trow:first-child p.sj-trl[data-f="buy"]';
+        await p.evaluate(s => document.querySelector(s)?.scrollIntoView({block: 'center'}), sel); await p.waitForTimeout(80);
+        const e1 = await p.click(sel, {timeout: 10000}).then(() => null, e => String(e?.message ?? e).slice(0, 120));
+        await p.waitForSelector('#su main.sj-page[data-page="co"][data-code="' + L[0].code + '"]', {timeout: 20000}).catch(() => {});
+        tapR = {err: e1, ...(await p.evaluate(() => ({hash: location.hash, page: document.querySelector('#su main')?.dataset.page ?? null, code: document.querySelector('#su main')?.dataset.code ?? null})))};
+        await p.goBack({timeout: 15000}).catch(() => {}); await p.waitForSelector('#su section.sj-tr', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(300);
+        tapR.back = await p.evaluate(() => location.hash);
+      }
+      const wantC = L.slice(0, hd.length).map(t => t.code), badH = hd.filter(([c, href, hh, chev]) => !(href === '#/c/' + c && hh >= 47.5 && chev));
+      check(n === 0 || (hd.length > 0 && JSON.stringify(hd.map(r => r[0])) === JSON.stringify(wantC) && !badH.length && !!tapR && !tapR.err && tapR.hash === '#/c/' + L[0].code && tapR.page === 'co' && tapR.code === L[0].code && tapR.back === hash && errs.length === e0n),
+        W + nm + ' ' + width + ' 라) 줄을 누르면 그 회사 쪽 — 줄마다 머리 고리(#/c/번호 = 자료) · 48 넘게 · 꺾쇠 · 첫 줄 몸을 눌러도 열림 · 뒤로 오면 이 쪽 · 화면 오류 0(주문 1201-1538)', JSON.stringify({n: hd.length, bad: badH.slice(0, 2), tapR, errs: errs.slice(e0n, e0n + 2)}).slice(0, 800));
+    }
     await ctx.close();
   }
 }
