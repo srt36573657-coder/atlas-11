@@ -1983,7 +1983,7 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
         const dx = await p.evaluate(async () => { const d = document.querySelector('#su section.sj-glday li.sj-gldr details.sj-gldx'); if (!d) return null; const sm = d.querySelector(':scope > summary'), smh = sm?.getBoundingClientRect().height ?? 0;
           d.open = true; await new Promise(r => setTimeout(r, 80)); const first = [...d.querySelectorAll('ol.sj-gldxl')].map(ol => ol.children.length), moreT = [...d.querySelectorAll('button.sj-gldxm')].map(b => [b.textContent.trim(), b.getBoundingClientRect().height]);
           for (const b of [...d.querySelectorAll('button.sj-gldxm')]) b.click(); await new Promise(r => setTimeout(r, 40));
-          const part = f => { const ol = d.querySelector('ol.sj-gldxl[data-f="' + f + '"]'); return ol ? [...ol.children].map(li => [li.dataset.code ?? '', li.querySelector(':scope > span')?.textContent.trim() ?? '']) : []; };
+          const part = f => { const ol = d.querySelector('ol.sj-gldxl[data-f="' + f + '"]'); return ol ? [...ol.children].map(li => [li.dataset.code ?? '', li.querySelector(':scope > a.sj-gldxa > span')?.textContent.trim() ?? '']) : []; }; // 회사 줄 = 고리 안(주문 1201-1144)
           const fs = [...d.querySelectorAll('.sj-gldxh, ol.sj-gldxl > li, .sj-gldxn')].map(e => parseFloat(getComputedStyle(e).fontSize));
           return {day: d.dataset.day, smh, heads: [...d.querySelectorAll('.sj-gldxh')].map(e => e.textContent.trim()), first, moreT, buy: part('buy'), sell: part('sell'), fs, sw: document.documentElement.scrollWidth}; });
         const d0 = DW[0][0], grp = (L, f) => { const m = new Map(); for (const t of L) { const o = m.get(t.code) ?? {n: 0, a: 0}; o.n++; o.a += f(t); m.set(t.code, o); } return m; };
@@ -1995,6 +1995,27 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
           && JSON.stringify(dx.moreT.map(x => x[0])) === JSON.stringify(moreW) && dx.moreT.every(x => x[1] >= 47.5) && okRows(dx.buy, Bm, '산 돈') && okRows(dx.sell, Sm, '판 돈') && dx.fs.length > 0 && dx.fs.every(f => f >= 16.9) && dx.sw <= width,
           W + width + ' 아-2) 날마다 카드를 누르면 그날 회사마다 몇 번 · 산 돈 · 판 돈(자료에서 따로 셈) · 돈 많은 차례 · 처음 열 곳 + 「나머지 ○곳 더 보기」(48 넘게) · 누르는 줄 48 넘게 · 글 17 넘게(주문 1201-1021)',
           JSON.stringify({dx: dx && {...dx, buy: dx.buy.slice(0, 3), sell: dx.sell.slice(0, 3)}, headsW, moreW}).slice(0, 1200));
+        // 아-3) 회사 줄을 누르면 그 회사 쪽(주문 1201-1144 · 사장님 2026-12-01(서울) 11:44 「응」 — 물음 「목록에서 회사 이름을 누르면 그 회사 쪽이 열리게 할까요?」)
+        //   날마다 카드를 모두 열어 「더 보기」까지 — 회사 줄마다 고리 하나(#/c/번호 = 줄 번호) · 48 넘게 · 이름 · 줄 수 = 그날 산 곳 + 판 곳(자료에서 따로 셈) · 알림 한 줄 · 「null」 같은 찌꺼기 글 0(회사가 열 곳 아래인 날)
+        //   맨 위 날 첫 줄을 진짜로 눌러 회사 쪽(main data-page co · data-code = 그 번호 · 제목 있음)이 열림 — 이 뒤로 이 쪽(p)은 쓰지 않음
+        const COTAP = '회사 줄을 누르면 그 회사 쪽이 열려요.';
+        const dz = await p.evaluate(async () => { const ds = [...document.querySelectorAll('#su section.sj-glday li.sj-gldr details.sj-gldx')]; for (const d of ds) d.open = true; await new Promise(r => setTimeout(r, 120));
+          for (const b of [...document.querySelectorAll('#su section.sj-glday button.sj-gldxm')]) b.click(); await new Promise(r => setTimeout(r, 60));
+          return ds.map(d => { const bd = d.querySelector(':scope > .sj-gldxb'); return {day: d.dataset.day, junk: /null|undefined|NaN/.test(bd?.textContent ?? 'null'), hint: [...(bd?.querySelectorAll(':scope > p.sj-gldxt') ?? [])].map(e => e.textContent.trim()),
+            rows: [...d.querySelectorAll('ol.sj-gldxl > li')].map(li => { const a = li.querySelectorAll(':scope > a.sj-gldxa'), a0 = a.length === 1 ? a[0] : null; return [li.dataset.code ?? '', a0?.getAttribute('href') ?? '', a0 ? a0.getBoundingClientRect().height : 0, a0?.querySelector(':scope > b[data-proper]')?.textContent.trim() ?? '']; })}; }); });
+        const wantN = dd => new Set(T2.filter(t => t.d0 === dd).map(t => t.code)).size + new Set(S2.filter(t => t.d1 === dd).map(t => t.code)).size;
+        const badZ = dz.filter(z => { const n = wantN(z.day); return !DW.some(r => r[0] === z.day) || z.junk || z.rows.length !== n || JSON.stringify(z.hint) !== JSON.stringify(n ? [COTAP] : []) || z.rows.some(([c, href, hh, nm]) => !c || href !== '#/c/' + c || hh < 47.5 || !nm); });
+        const sel0 = '#su section.sj-glday li.sj-gldr details.sj-gldx[data-day="' + d0 + '"] ol.sj-gldxl > li:first-child > a.sj-gldxa', code0 = dz.find(z => z.day === d0)?.rows[0]?.[0] ?? null;
+        let tap = null;
+        if (code0) {
+          await p.evaluate(s => document.querySelector(s)?.scrollIntoView({block: 'center'}), sel0); await p.waitForTimeout(80);
+          const t0 = await p.click(sel0, {timeout: 10000}).then(() => null, e => String(e?.message ?? e).slice(0, 160));
+          await p.waitForSelector('#su main[data-page="co"][data-code="' + code0 + '"]', {timeout: 20000}).catch(() => {});
+          tap = {err: t0, ...(await p.evaluate(() => ({hash: location.hash, page: document.querySelector('#su main')?.dataset.page ?? null, code: document.querySelector('#su main')?.dataset.code ?? null, h1: (document.querySelector('#su main h1')?.textContent ?? '').trim()})))};
+        }
+        check(dz.length === DW.length && dz.length > 0 && !badZ.length && !!code0 && !!tap && !tap.err && tap.hash === '#/c/' + code0 && tap.page === 'co' && tap.code === code0 && tap.h1.length > 0,
+          W + width + ' 아-3) 회사 줄을 누르면 그 회사 쪽 — 날마다 카드 모두 · 회사 줄마다 고리(#/c/번호) · 48 넘게 · 이름 · 줄 수 = 그날 산 곳 + 판 곳(자료에서 따로 셈) · 알림 한 줄 · 찌꺼기 글(null) 0 · 맨 위 날 첫 줄을 눌러 회사 쪽이 열림(주문 1201-1144)',
+          JSON.stringify({n: dz.length, want: DW.length, bad: badZ.slice(0, 2).map(z => ({...z, rows: z.rows.slice(0, 2)})), code0, tap}).slice(0, 1200));
       }
     }
     // 나) 꾀별 = 서른여섯 꾀 모두(주문 1127-0938 · 사장님 「지금은 몇개만 표현했다 36개 모두를 표기 하라」) — 이름표 줄마다 꾀 · 몫 · 금액 = 이 검사가 산 셈에서 따로 셈(같으면 꾀 차례 · 산 적 없는 꾀는 0원)
