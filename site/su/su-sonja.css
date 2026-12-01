@@ -1951,6 +1951,21 @@ html.sj-on #su .sj-krr a.sj-ka .sj-krn { color: #FFFFFF; }
 #su .sj-gldh > b { font-size: 1.125rem; font-weight: 800; color: #20323A; }
 #su .sj-gldd { font-size: 1.0625rem; color: #3E5560; }
 #su .sj-gldt { margin: 0; font-size: 1.0625rem; line-height: 1.45; color: #20323A; overflow-wrap: anywhere; word-break: keep-all; }
+/* 날마다 카드 「그날 산 돈 · 그날 판 돈」 — 누르면 회사마다 산 돈 · 판 돈(주문 1201-1021) · 누르는 줄 48 넘게 · 글 17 */
+#su .sj-gldx { margin: 2px 0; border-radius: 12px; background: #FFFFFF; }
+#su .sj-gldx > summary { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 10px; cursor: pointer; list-style: none; border-radius: 12px; }
+#su .sj-gldx > summary::-webkit-details-marker { display: none; }
+#su .sj-gldx > summary > .sj-gldt { flex: 1 1 auto; min-width: 0; }
+#su .sj-gldx > summary > .sj-chev { flex: none; width: 24px; height: 24px; }
+#su .sj-gldx[open] > summary .sj-chev { transform: rotate(180deg); }
+#su .sj-gldx > summary:focus-visible { outline: 3px solid #E9B949; outline-offset: 2px; }
+#su .sj-gldxb { display: grid; gap: 4px; padding: 0 10px 10px; min-width: 0; }
+#su .sj-gldxh { margin: 8px 0 0; font-size: 1.0625rem; line-height: 1.45; font-weight: 700; color: #20323A; }
+#su .sj-gldxl { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; min-width: 0; }
+#su .sj-gldxl > li { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 8px; padding-top: 4px; border-top: 1px solid #D7E3E0; font-size: 1.0625rem; line-height: 1.45; color: #20323A; min-width: 0; }
+#su .sj-gldxl > li > b { font-weight: 700; overflow-wrap: anywhere; word-break: keep-all; min-width: 0; }
+#su .sj-gldxl > li > span { margin-left: auto; white-space: nowrap; }
+#su .sj-gldxn { margin: 0; font-size: 1.0625rem; line-height: 1.45; color: #20323A; }
 #su .sj-gldg { margin: 2px 0 0; font-size: 1.0625rem; }
 #su .sj-gldmore { width: 100%; min-height: 48px; margin: 10px 0 0; padding: 0 12px; border: 1.5px solid #20323A; border-radius: 14px; background: #FFFFFF; color: #20323A; font-size: max(17px, 1.0625rem); font-weight: 800; cursor: pointer; }
 #su .sj-gldmore:focus-visible { outline: 3px solid #E9B949; outline-offset: 2px; }

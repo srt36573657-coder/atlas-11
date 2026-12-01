@@ -1977,6 +1977,25 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
       const nD0 = Math.min(5, DW.length);
       check(g.dN === DW.length && JSON.stringify(g.dRows0) === JSON.stringify(DW.slice(0, nD0)) && (DW.length > 5 ? g.dMoreT === '남은 ' + F2(DW.length - 5) + '날 더 보기' && g.dmh >= 47.5 && !g.dMoreAfter : g.dMoreT === '') && JSON.stringify(g.dRows1) === JSON.stringify(DW) && g.fs2.length > 0 && g.fs2.every(f => f >= 16.9),
         W + width + ' 아) 날마다 보기 — 장부 날마다(새 날이 위) · 처음 다섯 날 + 「남은 ○날 더 보기」(48 넘게) · 날마다 산 것 · 판 것 · 들고 있는 것(번 · 곳) · 그날 산 돈 · 그날 판 돈(주문 1201-0251) · 들인 돈 · 그날 값 · 들인 돈보다 · 앞 장날보다 = 자료에서 따로 셈 · 글 17 넘게(주문 1126-2137)', JSON.stringify({dN: g.dN, want: DW.length, r0: g.dRows0[0], w0: DW[0], more: g.dMoreT, mh: g.dmh, after: g.dMoreAfter, n1: g.dRows1.length, bad: g.dRows1.map((r, i) => (JSON.stringify(r) === JSON.stringify(DW[i]) ? null : [i, r, DW[i]])).filter(Boolean).slice(0, 1), fsMin: Math.min(...g.fs2)}).slice(0, 1500));
+      // 아-2) 날마다 카드 「그날 산 돈 · 그날 판 돈」을 누르면 회사마다 몇 번 · 산 돈 · 판 돈(주문 1201-1021 · 사장님 2026-12-01(서울) 10:21 「그라고 그곳을 클릭하면 매수매도한 금액이 나오도록 해」)
+      //   맨 위 날(새 날) 카드를 열어 「더 보기」까지 눌러 모두 펼침 — 머리 「그날 산 것 ○번 · ○곳」 · 회사마다 번 · 돈 = 자료에서 따로 셈 · 돈 많은 차례 · 처음 열 곳 · 누르는 줄 48 넘게 · 글 17 넘게
+      if (DW.length) {
+        const dx = await p.evaluate(async () => { const d = document.querySelector('#su section.sj-glday li.sj-gldr details.sj-gldx'); if (!d) return null; const sm = d.querySelector(':scope > summary'), smh = sm?.getBoundingClientRect().height ?? 0;
+          d.open = true; await new Promise(r => setTimeout(r, 80)); const first = [...d.querySelectorAll('ol.sj-gldxl')].map(ol => ol.children.length), moreT = [...d.querySelectorAll('button.sj-gldxm')].map(b => [b.textContent.trim(), b.getBoundingClientRect().height]);
+          for (const b of [...d.querySelectorAll('button.sj-gldxm')]) b.click(); await new Promise(r => setTimeout(r, 40));
+          const part = f => { const ol = d.querySelector('ol.sj-gldxl[data-f="' + f + '"]'); return ol ? [...ol.children].map(li => [li.dataset.code ?? '', li.querySelector(':scope > span')?.textContent.trim() ?? '']) : []; };
+          const fs = [...d.querySelectorAll('.sj-gldxh, ol.sj-gldxl > li, .sj-gldxn')].map(e => parseFloat(getComputedStyle(e).fontSize));
+          return {day: d.dataset.day, smh, heads: [...d.querySelectorAll('.sj-gldxh')].map(e => e.textContent.trim()), first, moreT, buy: part('buy'), sell: part('sell'), fs, sw: document.documentElement.scrollWidth}; });
+        const d0 = DW[0][0], grp = (L, f) => { const m = new Map(); for (const t of L) { const o = m.get(t.code) ?? {n: 0, a: 0}; o.n++; o.a += f(t); m.set(t.code, o); } return m; };
+        const B0 = T2.filter(t => t.d0 === d0), S0 = S2.filter(t => t.d1 === d0), Bm = grp(B0, t => t.p0 * q2), Sm = grp(S0, t => t.p1 * q2);
+        const okRows = (rows, m, lab) => rows.length === m.size && rows.every(([c, tx]) => m.has(c) && tx === F2(m.get(c).n) + '번 · ' + lab + ' ' + wonM(m.get(c).a)) && rows.every(([c], i) => !i || m.get(rows[i - 1][0]).a >= m.get(c).a - 0.5);
+        const headsW = ['그날 산 것 ' + F2(B0.length) + '번 · ' + F2(Bm.size) + '곳', '그날 판 것 ' + F2(S0.length) + '번 · ' + F2(Sm.size) + '곳'];
+        const moreW = [Bm, Sm].filter(m => m.size > 10).map(m => '나머지 ' + F2(m.size - 10) + '곳 더 보기');
+        check(!!dx && dx.day === d0 && dx.smh >= 47.5 && JSON.stringify(dx.heads) === JSON.stringify(headsW) && JSON.stringify(dx.first) === JSON.stringify([Bm, Sm].filter(m => m.size).map(m => Math.min(10, m.size)))
+          && JSON.stringify(dx.moreT.map(x => x[0])) === JSON.stringify(moreW) && dx.moreT.every(x => x[1] >= 47.5) && okRows(dx.buy, Bm, '산 돈') && okRows(dx.sell, Sm, '판 돈') && dx.fs.length > 0 && dx.fs.every(f => f >= 16.9) && dx.sw <= width,
+          W + width + ' 아-2) 날마다 카드를 누르면 그날 회사마다 몇 번 · 산 돈 · 판 돈(자료에서 따로 셈) · 돈 많은 차례 · 처음 열 곳 + 「나머지 ○곳 더 보기」(48 넘게) · 누르는 줄 48 넘게 · 글 17 넘게(주문 1201-1021)',
+          JSON.stringify({dx: dx && {...dx, buy: dx.buy.slice(0, 3), sell: dx.sell.slice(0, 3)}, headsW, moreW}).slice(0, 1200));
+      }
     }
     // 나) 꾀별 = 서른여섯 꾀 모두(주문 1127-0938 · 사장님 「지금은 몇개만 표현했다 36개 모두를 표기 하라」) — 이름표 줄마다 꾀 · 몫 · 금액 = 이 검사가 산 셈에서 따로 셈(같으면 꾀 차례 · 산 적 없는 꾀는 0원)
     //   주문 1127-1137(사장님 2026-11-27(서울) 11:37 「매수한 비중이라고 표기하고 그래서 수익률이 얼마인지도 표기하라」) — 몫 = 「산 비중 ○프로」(산 돈 몫) · 금액 = 「산 돈 ○원」 · 차례 = 산 돈 큰 차례 · 「수익률」 + 모양(▲ · ▼ · ―) + ○프로 = 그 꾀 지금 값 ÷ 산 돈 − 1 · 글 17 넘게
