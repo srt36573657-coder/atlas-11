@@ -87,13 +87,13 @@ export function dropOf(S) {
 /** 값이 멈춘 회사(주문 1201-2119 · 사장님 2026-12-01(서울) 21:19 「응」 — 물음 「값이 안 오는 세 회사가 화면에 어떻게 보이는지 살펴 고칠까요?」)
  *  끝에서부터 같은 값이 STILL_N 번 장날 넘게 이어지면 값이 멈춘 회사(사고팔기가 멈췄거나 값을 못 받음 · 2026-12 버킷스튜디오 2023-04-28 · 엔케이젠바이오텍코리아 2024-03-25 · 씨씨에스 2025-06-20부터 같은 값)
  *  — 「어제와 같아요」 · 「떨어진 날이 없었어요」 · 「100원이 100원」은 거짓 안심이라 그 자리에 멈춘 사실을 적음(지난 기록만 · 까닭은 짐작하지 않음)
- *  → null | {since: 그 값이 처음 나온 날 | null, n: 그 뒤 장날 수, now, first: 기록 첫날부터 같은가, got: 새 판이 마지막으로 값을 받은 날(바탕 날보다 7일 넘게 앞설 때만) | null} */
+ *  → null | {since: 그 값이 처음 나온 날 | null, n: 그 뒤 장날 수, now, first: 기록 첫날부터 같은가, got: 새 판이 마지막으로 값을 받은 날(바탕 날 · 값 줄 마지막 날 가운데 늦은 날보다 7일 넘게 앞설 때만) | null} */
 export const STILL_N = 20;
 export function stillOf(S, view = null, board = null) {
   const n = S?.c?.length ?? 0; if (n <= STILL_N) return null;
   const now = S.c[n - 1]; let j = n - 1; while (j > 0 && S.c[j - 1] === now) j--;
   if (n - 1 - j < STILL_N) return null;
-  const g = dayOf(view?.date), b = dayOf(board), old = !!g && !!b && (Date.parse(b) - Date.parse(g)) / 864e5 > 7;
+  const g = dayOf(view?.date), b = [dayOf(board), dayOf(S.d?.[n - 1])].filter(Boolean).sort().at(-1) ?? null, old = !!g && !!b && (Date.parse(b) - Date.parse(g)) / 864e5 > 7; // 바탕 날이 없어도 값 줄이 더 늦은 날까지 있으면 셈(미리 보기 1/11 — 바탕 날을 못 받은 판)
   return {since: S.d[j] ?? null, n: n - 1 - j, now, first: j === 0, got: old ? g : null};
 }
 /** 값이 멈춘 회사 글 → {since: '2023년 4월 28일부터 같은 값이에요.' | null, got: '10월 2일 뒤로는 값을 받지 못했어요.' | null} · ref = 마지막 값의 날(해가 다르면 해를 붙임) */

@@ -25,7 +25,8 @@ test('값을 받지 못한 날 — 새 판 날이 바탕 날보다 7일 넘게 �
   assert.equal(C.stillOf(S, {date: '2026-10-02'}, '2026-12-01').got, '2026-10-02');
   assert.equal(C.stillOf(S, {date: '2026-11-24'}, '2026-12-01').got, null, '꼭 7일 앞은 받지 못한 날이 아님');
   assert.equal(C.stillOf(S, {date: '2026-11-23'}, '2026-12-01').got, '2026-11-23');
-  assert.equal(C.stillOf(S, {date: '2026-10-02'}, null).got, null, '바탕 날을 모르면 적지 않음');
+  assert.equal(C.stillOf(S, {date: '2025-12-20'}, null).got, '2025-12-20', '바탕 날이 없어도 값 줄 마지막 날(1월 30일)보다 7일 넘게 앞서면 적음');
+  assert.equal(C.stillOf(S, {date: '2026-01-25'}, null).got, null, '값 줄 마지막 날과 가까우면 적지 않음');
   assert.equal(C.stillOf(S, {date: 'x'}, '2026-12-01').got, null);
 });
 

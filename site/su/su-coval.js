@@ -51,7 +51,7 @@ export function coGlance({name, kick, X6}) {
     h('p', {class: 'sj-k', text: kick}),
     h('div', {class: 'sj-today'}, h('h1', {class: 'sj-h1', 'data-proper': ''}, h('b', {class: 'sj-land', text: name}))),
     G ? h('div', {class: 'sj-cgv'},
-      h('p', {class: 'sj-cgnow', 'data-say': ''}, h('span', {class: 'sj-cgk', text: td ? '지금 값' : '값'}), ' ', h('b', {class: 'sj-cgp', text: wonText(G.now)})),
+      h('p', {class: 'sj-cgnow', 'data-say': ''}, h('span', {class: 'sj-cgk', text: td && !ST ? '지금 값' : '값'}), ' ', h('b', {class: 'sj-cgp', text: wonText(G.now)})),
       ST ? (SS.since ? h('p', {class: 'sj-cgd', 'data-still': 'since', text: SS.since}) : null) : G.day ? h('p', {class: 'sj-cgd', text: dayText(G.day) + ' 마지막 값이에요.'}) : null,
       ST ? (SS.got ? h('p', {class: 'sj-cgd', 'data-still': 'got', text: SS.got}) : null) : h('p', {class: 'sj-cgm', 'data-m': M.m}, h('span', {class: 'sj-cgsh', 'aria-hidden': 'true', text: M.m === 'up' ? '▲' : M.m === 'dn' ? '▼' : '―'}), h('span', {class: 'sj-cgmt', 'data-say': '', text: M.t})))
       : h('p', {class: 'sj-cgnone', text: '값 자료가 없어요. 억지로 채우지 않았어요.'}),
