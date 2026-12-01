@@ -1,21 +1,21 @@
 {
  "schema": "atlas11-next-rivals-1",
- "at": "2026-12-01T12:52:45.061Z",
+ "at": "2026-12-01T14:41:37.997Z",
  "base": "http://127.0.0.1:8826",
  "asOf": "2026-12-01",
  "companies": 2557,
  "missing": 7,
  "all": true,
  "limit": null,
- "seconds": 49,
+ "seconds": 50,
  "time": {
-  "old": 0.8,
-  "new": 45.2,
-  "wall": 49.2,
+  "old": 1,
+  "new": 45.7,
+  "wall": 50.1,
   "opensOld": 1,
   "opensNew": 5195,
-  "oldPct": 1.7,
-  "oldShare": 1.8
+  "oldPct": 2,
+  "oldShare": 2.1
  },
  "net": {
   "req": 5133,
@@ -45,7 +45,7 @@
   "oldSnap": {
    "use": true,
    "why": "",
-   "made": "2026-12-01T12:37:08.107Z",
+   "made": "2026-12-01T14:23:39.333Z",
    "inputs": 2572,
    "reads": 2564,
    "note": "기준값 다시 씀"
