@@ -774,6 +774,8 @@ export const EX = Object.freeze({
 "그날 산 것이 없어요.": "Nothing was bought that day.", // 날마다 카드를 누르면(주문 1201-1021)
 "그날 판 것이 없어요.": "Nothing was sold that day.",
 "회사 줄을 누르면 그 회사 쪽이 열려요.": "Tap a company row to open its page.", // 회사 줄 누르기(주문 1201-1144)
+"가짜 돈으로 사고판 날": "Paper-money trades", // 회사 쪽 가짜 돈 기록(주문 1201-1450)
+"가짜 돈으로 이 회사를 산 적이 없어요.": "The paper money has never bought this company.",
 "한 번도 잃지 않았어요.": "Never lost.",
 "잃은 때가 열 번에 한 번도 안 돼요.": "Lost less than once in ten times.",
 "책 여섯 권은 꾀 묶음 여섯 개예요. 한 권에 꾀가 여섯 가지씩 있어요.": "The six books are six groups of ploys. Each book holds six ploys.",

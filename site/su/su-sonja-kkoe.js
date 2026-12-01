@@ -455,6 +455,34 @@ function coPickBox(days, n) {
     h('p', {class: 'sj-cpkt', text: (c > 1 ? mday(days[0]) + '부터 ' + c + '일 동안 꾀가 모두 ' + tot + '번 골랐어요. ' : '아직 하루치예요. ') + '마지막 날에는 꾀 ' + n[c - 1] + '가지가 골랐어요.'}),
     goLink('#/o', '여러 꾀가 고른 회사 보기'));
 }
+/* 회사 쪽 「가짜 돈으로 사고판 날」(주문 1201-1450 · 사장님 2026-12-01(서울) 14:50 「응」 — 물음 「회사 쪽에도 가짜 돈으로 그 회사를 산 날과 판 날을 보이게 할까요?」)
+   사고 팔기 셈(sell-v1 · 그날 마지막 값 · 10주 · 가짜 돈)에서 이 회사 것만 — 산 날이 늦은 것부터 · 줄마다 꾀 · 들고 있는 것/판 것 · 산 날 · 산 값 · 판 날 · 판 값(들고 있으면 마지막 값) · 며칠 · 늘고 준 돈
+   자리 = 맨 위 여섯 칸(C05) 바로 아래 · 고른 꾀 위 · 처음 세 줄 + 「더 보기」 · 회사 쪽은 빨강을 오른 회사 값에만 써서 이 칸 오르내림은 먹색 모양(▲ · ▼ · ―)만 · 없으면 한 줄 */
+export const COLED_FIRST = 3;
+export const coLedOf = (D, code) => { const TR = D ? sellTrades(D) : null; if (!TR) return null;
+  return {q: TR.q, L: [...TR.hold, ...TR.sold].filter(t => t.code === code).sort((a, b) => String(b.d0).localeCompare(String(a.d0)) || String(b.d1).localeCompare(String(a.d1)) || a.k.localeCompare(b.k))}; };
+const coLedRow = (t, nameOf) => { const st = stOfD(t.diff), sold = t.how !== 'h', n = Number.isFinite(t.n) ? t.n : null;
+  return h('li', {class: 'sj-trow sj-colr', 'data-how': t.how, 'data-st': st, 'data-k': t.k, 'data-d0': t.d0},
+    h('p', {class: 'sj-trh'}, h('b', {text: nameOf(t.k)}), h('span', {class: 'sj-trk', text: sold ? '판 것' : '들고 있는 것'})),
+    h('p', {class: 'sj-trl', 'data-f': 'buy', text: '산 날 ' + mday(t.d0) + ' · 산 값 ' + won(t.p0)}),
+    h('p', {class: 'sj-trl', 'data-f': 'sell', text: sold ? '판 날 ' + mday(t.d1) + ' · 판 값 ' + won(t.p1) : mday(t.d1) + ' 마지막 값 ' + won(t.p1)}),
+    n == null ? null : h('p', {class: 'sj-trl', 'data-f': 'days', text: (sold ? '들고 있은 날 ' : '들고 있는 날 ') + t.days + '일 · ' + (sold ? (t.how === 'c' ? '88원 줄 밑으로 내려 팔았어요' : '정한 날(' + n + '일째)에 팔았어요') : '정한 날(' + n + '일째)까지 ' + Math.max(0, n - t.days) + '일')}),
+    h('p', {class: 'sj-trr sj-res', 'data-st': st}, shapeI(st), h('b', {text: pctText(t.r)}), pctText(t.r) === moved(t.diff) ? null : h('span', {class: 'sj-trm', text: moved(t.diff)}))); }; // 둘 다 「그대로예요」면 한 번만
+function coLedger(D, code, nameOf) {
+  const O = coLedOf(D, code); if (!O) return null;
+  const {L, q} = O, held = L.filter(t => t.how === 'h').length, sold = L.length - held, m = wkSum(L, q), st = stOfD(m.d);
+  const list = h('ol', {class: 'sj-trl0 sj-coll'}), more = h('button', {class: 'sj-trmore sj-colm', type: 'button'});
+  let shown = 0;
+  const fill = () => { const end = Math.min(L.length, shown + (shown ? TR_STEP : COLED_FIRST)); for (; shown < end; shown++) list.append(coLedRow(L[shown], nameOf)); const left = L.length - shown; more.hidden = left <= 0; more.textContent = left > 0 ? Math.min(TR_STEP, left) + '개 더 보기 · 남은 ' + NF.format(left) + '개' : ''; };
+  more.addEventListener('click', fill); fill();
+  return h('section', {class: 'sj-sec sj-coled', 'data-n': String(L.length), 'data-sold': String(sold), 'aria-label': '가짜 돈으로 사고판 날'},
+    head('삼', '가짜 돈 기록장', h('h2', {class: 'sj-h2'}, h('span', {class: 'sj-brush', text: '가짜 돈으로 사고판 날'}), h('span', {class: 'sj-h2n', text: ' ' + NF.format(L.length) + '번'}))),
+    L.length ? h('p', {class: 'sj-trl sj-colsum', text: '모두 ' + NF.format(L.length) + '번 · 산 돈 ' + won(m.c) + ' → ' + (held && sold ? '판 돈과 지금 값 ' : sold ? '판 돈 ' : '지금 ') + won(m.v)}) : null,
+    L.length ? h('p', {class: 'sj-res sj-res-big sj-colres', 'data-st': st}, shapeI(st), h('b', {text: moved(m.d)})) : null,
+    L.length ? list : h('p', {class: 'sj-svnote', text: '가짜 돈으로 이 회사를 산 적이 없어요.'}),
+    L.length ? more : null,
+    h('p', {class: 'sj-note', text: L.some(t => t.how === 'c') ? '날은 장이 열린 날만 셌어요. 88원 줄은 100원에 산 것이 88원까지 내려온 값이에요. 모두 그날 마지막 값으로 10주씩 샀다고 쳤어요. 진짜 돈이 아니에요.' : '날은 장이 열린 날만 셌어요. 모두 그날 마지막 값으로 10주씩 샀다고 쳤어요. 진짜 돈이 아니에요.'}));
+}
 export async function vCo36(X, code) {
   const [T, co, {S}, D, days, view0] = await Promise.all([load21(X.get), X.get(coUrl(code)), X.base(), Promise.resolve(X.get(DST)).catch(() => null),
     Promise.resolve(X.get(DAYS_URL)).catch(() => null), viewOf(X.get, code).catch(() => null)]), g = await g36Of(X, T); // 날짜 · 새 판(주문 1130-1243)
@@ -481,6 +509,7 @@ export async function vCo36(X, code) {
     coMoney(X6, co), // ③ 번 돈 세 해
     coWatch(X6), // ④ 조심할 것 셋(손실 먼저 · 옛 「위험」 자리)
     coPast(X6, SR, code), // ⑤ 지나온 길과 요즘 소식(옛 「미래 전망」 자리 · 앞날은 적지 않음)
+    coLedger(D, code, k => G?.name?.[k] ?? kNo(k) + '번째 꾀'), // 가짜 돈으로 사고판 날(주문 1201-1450 — 맨 위 여섯 칸 바로 아래 · 고른 꾀 위)
     h('section', {class: 'sj-sec sj-cok', 'aria-label': '이 회사를 고른 꾀', 'data-n': String(mine.length)}, // ⑥ 그대로 둠(C05 ⑥ — 이 회사를 고른 꾀 → 사기 전에 멈춰요 → 더 알아보기)
       head('꾀', '첫째 장', h('h2', {class: 'sj-h2'}, h('span', {class: 'sj-brush', text: '이 회사를 고른 꾀'}), h('span', {class: 'sj-h2n', text: ' ' + mine.length + '가지'}))),
       h('figure', {class: 'sj-ink sj-herofig'}, meanCap(PM.castle, 'figcaption'), heroPic('castle')), // 성 그림(제4장 성을 살피다 · 옛 쪽 머리에서 옮김)

@@ -2520,3 +2520,6 @@ html.sj-on #su main.sj-page[data-page="kkoes"] > section.sj-sun .sj-says > .sj-d
 
 /* 주문 1130-1450 — 꾀 탭 시장 모습 칸 「한 달로 보면 …」 바로 아래 그날 하루 한 줄 */
 #su .sj-sun > .sj-today1 { margin: 6px 0 0; font-size: var(--j4-body); line-height: 1.45; font-weight: 700; }
+/* 회사 쪽 「가짜 돈으로 사고판 날」(주문 1201-1450) — 산 · 판 줄은 기록 탭 「산 회사 · 판 회사」 줄 꼴 그대로 · 오르내림은 먹색 모양만(회사 쪽 빨강은 오른 회사 값에만) */
+#su .sj-coled .sj-colsum { margin-top: 8px; }
+#su .sj-coled .sj-colres { margin-top: 4px; color: #20323A; }

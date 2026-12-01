@@ -289,8 +289,8 @@ for (const width of [390, 360, 320]) {
     const shapeSj = () => p.evaluate(() => {
       const main = document.querySelector('#su main.sj-page'); if (!main) return null;
       const page = main.getAttribute('data-page') ?? '';
-      const kids = [...main.children].map(e => e.className.split(' ').find(c => /^sj-(jh|jl|jkk|j3|jst|jnot|jsafe|jmore|jend|mkt|greet|hero|coday|todo|cover|sun|s36|mind|count|up3|how|grp|quiet|mode|more|end|ph|kway|krec|kco|kst|kpn|cok|coval|colink|costop|cofind|cowk|cofn|cowr|copa|two|act|body|figs|whymore)$/.test(c)) ?? e.className); // 회사 쪽 여섯 칸(주문 1130-1243 · 찾기 · 하는 일 · 번 돈 · 조심할 것 · 지나온 길 — 한눈에 칸은 sj-ph)
-      const want = page === 'sonja' ? ['sj-jh', 'sj-jkk', 'sj-jst', 'sj-mkt', 'sj-mind', 'sj-jend', 'sj-jmore', 'sj-more', 'sj-jsafe', 'sj-end'] /* 주문 1130-1243 — 그림 카드(오늘의 꾀)가 오늘 바로 아래 맨 위 · 사기 전에 멈춤은 그 바로 아래(첫 화면 안) · 옛 1129-1955 — 사기 전에 멈춤이 첫 화면 맨 위(오늘 바로 아래) · 표지 · 형세 · 서른여섯 꾀는 꾀 탭으로 · 격언 열 가지는 멈춤 · 지금 시장 아래(주문 1120-2116 족자 그대로) */ : page === 'kkoe' ? ['sj-ph', 'sj-kway', 'sj-krec', 'sj-kco', 'sj-kst', 'sj-kpn', 'sj-end'] : page === 'co' ? ['sj-cofind', 'sj-ph', 'sj-cowk', 'sj-cofn', 'sj-cowr', 'sj-copa', 'sj-cok', 'sj-costop', 'sj-colink', 'sj-end'] /* 주문 1130-1243 — 찾기 → 한눈에 → 하는 일 → 번 돈 세 해 → 조심할 것 셋 → 지나온 길과 요즘 소식 → 고른 꾀 → 사기 전에 멈춤 → 더 알아보기 → 끝 줄(C05) */ : page === 'why' || page === 'journal' ? ['sj-ph', 'sj-two', 'sj-act', 'sj-body', 'sj-figs', 'sj-whymore', 'sj-end'] : [];
+      const kids = [...main.children].map(e => e.className.split(' ').find(c => /^sj-(jh|jl|jkk|j3|jst|jnot|jsafe|jmore|jend|mkt|greet|hero|coday|todo|cover|sun|s36|mind|count|up3|how|grp|quiet|mode|more|end|ph|kway|krec|kco|kst|kpn|cok|coval|colink|costop|cofind|cowk|cofn|cowr|copa|coled|two|act|body|figs|whymore)$/.test(c)) ?? e.className); // 회사 쪽 여섯 칸(주문 1130-1243 · 찾기 · 하는 일 · 번 돈 · 조심할 것 · 지나온 길 — 한눈에 칸은 sj-ph)
+      const want = page === 'sonja' ? ['sj-jh', 'sj-jkk', 'sj-jst', 'sj-mkt', 'sj-mind', 'sj-jend', 'sj-jmore', 'sj-more', 'sj-jsafe', 'sj-end'] /* 주문 1130-1243 — 그림 카드(오늘의 꾀)가 오늘 바로 아래 맨 위 · 사기 전에 멈춤은 그 바로 아래(첫 화면 안) · 옛 1129-1955 — 사기 전에 멈춤이 첫 화면 맨 위(오늘 바로 아래) · 표지 · 형세 · 서른여섯 꾀는 꾀 탭으로 · 격언 열 가지는 멈춤 · 지금 시장 아래(주문 1120-2116 족자 그대로) */ : page === 'kkoe' ? ['sj-ph', 'sj-kway', 'sj-krec', 'sj-kco', 'sj-kst', 'sj-kpn', 'sj-end'] : page === 'co' ? ['sj-cofind', 'sj-ph', 'sj-cowk', 'sj-cofn', 'sj-cowr', 'sj-copa', 'sj-coled', 'sj-cok', 'sj-costop', 'sj-colink', 'sj-end'] /* sj-coled = 가짜 돈으로 사고판 날(주문 1201-1450 · 여섯 칸 바로 아래 · 고른 꾀 위) */ /* 주문 1130-1243 — 찾기 → 한눈에 → 하는 일 → 번 돈 세 해 → 조심할 것 셋 → 지나온 길과 요즘 소식 → 고른 꾀 → 사기 전에 멈춤 → 더 알아보기 → 끝 줄(C05) */ : page === 'why' || page === 'journal' ? ['sj-ph', 'sj-two', 'sj-act', 'sj-body', 'sj-figs', 'sj-whymore', 'sj-end'] : [];
       const must = page === 'sonja' ? ['sj-jh', 'sj-jkk', 'sj-jst', 'sj-mkt', 'sj-mind', 'sj-jend', 'sj-jmore', 'sj-more', 'sj-jsafe', 'sj-end'] : page === 'kkoe' ? ['sj-ph', 'sj-kway', 'sj-krec', 'sj-kco', 'sj-kpn', 'sj-end'] : page === 'why' ? ['sj-ph', 'sj-two', 'sj-act', 'sj-end'] : page === 'journal' ? ['sj-ph', 'sj-two', 'sj-end'] : ['sj-cofind', 'sj-ph', 'sj-cowk', 'sj-cofn', 'sj-cowr', 'sj-copa', 'sj-cok', 'sj-costop', 'sj-colink', 'sj-end'];
       const order = kids.every(k => want.includes(k)) && kids.map(k => want.indexOf(k)).every((v, i, a) => !i || v > a[i - 1]) && must.every(k => kids.includes(k));
       const last = main.lastElementChild, more = main.querySelector(':scope > details.sj-more');
@@ -2044,6 +2044,36 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
           && (DW.length <= 5 || (!!bk.b3 && !bk.b3.err && bk.b3.open && bk.b3.days === DW.length && near(bk.b3.top, bk.b3.top0))),
           W + width + ' 아-4) 회사 쪽에서 뒤로 오면 보던 날 카드가 열린 채 그 자리로 — 편 목록 그대로 · 누른 줄 높이 ±8 · 열린 카드 하나 · 탭처럼 새로 오면 닫힘 · 맨 위 · 처음 다섯 날 밖 날도 그려지고 열림(주문 1201-1316)',
           JSON.stringify({pos0, bk}).slice(0, 1200));
+        // 아-5) 회사 쪽 「가짜 돈으로 사고판 날」(주문 1201-1450 · 사장님 2026-12-01(서울) 14:50 「응」 — 물음 「회사 쪽에도 가짜 돈으로 그 회사를 산 날과 판 날을 보이게 할까요?」)
+        //   들고 있는 것과 판 것이 다 있는 회사 가운데 가장 많이 산 곳의 회사 쪽 — 맨 위 여섯 칸 바로 아래 · 고른 꾀 위 · 머리 「○번」 · 「모두 ○번 · 산 돈 → 판 돈과 지금 값」 · 처음 세 줄 + 「○개 더 보기 · 남은 ○개」(48 넘게)
+        //   모두 펴면 줄 = 그 회사 산 셈 모두(산 날 늦은 차례) · 줄마다 꾀 · 산 날 · 산 값 · 판 날 · 판 값(들고 있으면 마지막 값) = 자료에서 따로 셈 · 빨강 0 · 글 17 넘게 · 넘침 0
+        {
+          const byC = new Map(); for (const t of T2) { if (!byC.has(t.code)) byC.set(t.code, []); byC.get(t.code).push(t); }
+          const ord = (a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]);
+          const [cP, LP] = [...byC.entries()].filter(([, L]) => L.some(t => t.how === 'h') && L.some(t => t.how !== 'h')).sort(ord)[0] ?? [...byC.entries()].sort(ord)[0] ?? [null, []];
+          let cl = null;
+          if (cP) {
+            await p.evaluate(c => { location.hash = '#/c/' + c; }, cP);
+            await p.waitForSelector('#su main.sj-page[data-page="co"][data-code="' + cP + '"] > section.sj-coled', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(300);
+            cl = await p.evaluate(async () => {
+              const txt = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), s = document.querySelector('#su main.sj-page[data-page="co"] > section.sj-coled'); if (!s) return null;
+              const first = s.querySelectorAll('ol.sj-coll > li').length, mb = s.querySelector('button.sj-colm'), moreT = mb && !mb.hidden ? [txt(mb), mb.getBoundingClientRect().height] : null;
+              for (let i = 0; i < 20; i++) { const b = s.querySelector('button.sj-colm'); if (!b || b.hidden) break; b.click(); await new Promise(r => setTimeout(r, 30)); }
+              const rows = [...s.querySelectorAll('ol.sj-coll > li')].map(li => [li.dataset.d0 ?? '', li.dataset.k ?? '', li.dataset.how ?? '', txt(li.querySelector('[data-f="buy"]')), txt(li.querySelector('[data-f="sell"]'))]);
+              const red = [...s.querySelectorAll('*')].filter(e => { const m = /rgba?\((\d+), (\d+), (\d+)/.exec(getComputedStyle(e).color); return m && +m[1] > 170 && +m[2] < 90 && +m[3] < 90 && txt(e); }).length;
+              const fs = [], w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { const e = n.parentElement; if (!n.nodeValue.trim() || !e || e.closest('[aria-hidden="true"]') || !e.getBoundingClientRect().height) continue; fs.push(parseFloat(getComputedStyle(e).fontSize)); }
+              return {prev: s.previousElementSibling?.matches('section.sj-copa') ?? false, next: s.nextElementSibling?.matches('section.sj-cok') ?? false, n: +s.dataset.n, h2n: txt(s.querySelector('.sj-h2n')), sum: txt(s.querySelector('.sj-colsum')), first, moreT, rows, red, fs, sw: document.documentElement.scrollWidth}; });
+          }
+          const LW = [...LP].sort((a, b) => String(b.d0).localeCompare(String(a.d0)) || String(b.d1).localeCompare(String(a.d1)) || a.k.localeCompare(b.k));
+          const rowsW = LW.map(t => [t.d0, t.k, t.how, '산 날 ' + md(t.d0) + ' · 산 값 ' + wonM(t.p0), t.how !== 'h' ? '판 날 ' + md(t.d1) + ' · 판 값 ' + wonM(t.p1) : md(t.d1) + ' 마지막 값 ' + wonM(t.p1)]);
+          const nH = LW.filter(t => t.how === 'h').length, nS = LW.length - nH, cW = sumOf(LW, t => t.p0 * q2), vW = sumOf(LW, t => t.p1 * q2);
+          const sumW = '모두 ' + F2(LW.length) + '번 · 산 돈 ' + wonM(cW) + ' → ' + (nH && nS ? '판 돈과 지금 값 ' : nS ? '판 돈 ' : '지금 ') + wonM(vW);
+          const moreW = LW.length > 3 ? Math.min(30, LW.length - 3) + '개 더 보기 · 남은 ' + F2(LW.length - 3) + '개' : null;
+          check(!!cP && !!cl && cl.prev && cl.next && cl.n === LW.length && cl.h2n === F2(LW.length) + '번' && cl.sum === sumW && cl.first === Math.min(3, LW.length) && (moreW ? !!cl.moreT && cl.moreT[0] === moreW && cl.moreT[1] >= 47.5 : !cl.moreT)
+            && JSON.stringify(cl.rows) === JSON.stringify(rowsW) && cl.red === 0 && cl.fs.length > 0 && cl.fs.every(f => f >= 16.9) && cl.sw <= width,
+            W + width + ' 아-5) 회사 쪽 「가짜 돈으로 사고판 날」 — 여섯 칸 바로 아래 · 고른 꾀 위 · 머리 번 수 · 모두 · 산 돈 → 판 돈과 지금 값 · 처음 세 줄 + 더 보기(48) · 줄마다 꾀 · 산 날 · 산 값 · 판 날 · 판 값 = 자료에서 따로 셈(산 날 늦은 차례) · 빨강 0 · 글 17 · 넘침 0(주문 1201-1450)',
+            JSON.stringify({cP, cl: cl && {...cl, rows: cl.rows.slice(0, 2), fs: cl.fs.length ? Math.min(...cl.fs) : null}, n: LW.length, sumW, moreW, bad: cl ? cl.rows.map((r, i) => (JSON.stringify(r) === JSON.stringify(rowsW[i]) ? null : [i, r, rowsW[i]])).filter(Boolean).slice(0, 2) : null}).slice(0, 1200));
+        }
       }
     }
     // 나) 꾀별 = 서른여섯 꾀 모두(주문 1127-0938 · 사장님 「지금은 몇개만 표현했다 36개 모두를 표기 하라」) — 이름표 줄마다 꾀 · 몫 · 금액 = 이 검사가 산 셈에서 따로 셈(같으면 꾀 차례 · 산 적 없는 꾀는 0원)
