@@ -1,21 +1,21 @@
 {
  "schema": "atlas11-next-chx-1",
- "at": "2026-12-01T15:27:33.339Z",
+ "at": "2026-12-01T15:59:57.457Z",
  "base": "http://127.0.0.1:8826",
  "asOf": "2026-12-01",
  "pages": 87,
  "of": 87,
  "widthPages": 87,
  "full": true,
- "seconds": 192,
+ "seconds": 186,
  "time": {
-  "old": 159.7,
-  "new": 21.3,
-  "wall": 191.5,
+  "old": 159.2,
+  "new": 18.9,
+  "wall": 185.7,
   "opensOld": 698,
   "opensNew": 703,
-  "oldPct": 83.4,
-  "oldShare": 88.2
+  "oldPct": 85.7,
+  "oldShare": 89.4
  },
  "net": {
   "req": 2,

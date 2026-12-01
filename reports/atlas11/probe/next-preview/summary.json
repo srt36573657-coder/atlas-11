@@ -1,32 +1,32 @@
 {
  "schema": "atlas11-next-full-1",
- "at": "2026-12-01T15:36:50.551Z",
+ "at": "2026-12-01T16:11:33.284Z",
  "base": "http://127.0.0.1:8826",
  "mode": "local",
- "ref": "find-still-1202",
- "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
- "run": 46678272036,
- "wallSeconds": 855,
+ "ref": "kkoe-still-1202",
+ "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
+ "run": 46684880635,
+ "wallSeconds": 970,
  "data": {
   "from": "live",
   "asOf": "2026-12-01",
-  "built": "2026-12-01T15:07:03.071Z",
-  "seconds": 34
+  "built": "2026-12-01T15:46:23.824Z",
+  "seconds": 48
  },
  "pages": [
   {
    "name": "chx",
    "code": 0,
-   "seconds": 192,
+   "seconds": 186,
    "mode": "local",
-   "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
-   "build": 33,
+   "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
+   "build": 32,
    "data": "live 2026-12-01"
   },
   {
    "name": "co",
    "code": 0,
-   "seconds": 120,
+   "seconds": 103,
    "shards": 3,
    "codes": [
     0,
@@ -34,28 +34,28 @@
     0
    ],
    "shardSeconds": [
-    120,
-    120,
-    120
+    103,
+    103,
+    103
    ],
    "mode": "local",
-   "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
+   "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
    "data": "live 2026-12-01",
-   "build": 35
+   "build": 31
   },
   {
    "name": "cond",
    "code": 0,
-   "seconds": 43,
+   "seconds": 31,
    "mode": "local",
-   "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
-   "build": 34,
+   "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
+   "build": 33,
    "data": "live 2026-12-01"
   },
   {
    "name": "en",
    "code": 0,
-   "seconds": 213,
+   "seconds": 233,
    "shards": 12,
    "codes": [
     0,
@@ -72,55 +72,55 @@
     0
    ],
    "shardSeconds": [
-    207,
+    228,
+    227,
+    227,
     206,
     206,
-    204,
-    204,
-    209,
-    213,
-    212,
+    210,
+    233,
+    231,
+    230,
     210,
     209,
-    206,
-    205
+    208
    ],
    "mode": "local",
-   "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
+   "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
    "data": "live 2026-12-01",
-   "build": 37
+   "build": 36
   },
   {
    "name": "essence",
    "code": 0,
    "seconds": 7,
    "mode": "local",
-   "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
-   "build": 33,
+   "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
+   "build": 32,
    "data": "live 2026-12-01"
   },
   {
    "name": "gdr",
    "code": 0,
-   "seconds": 189,
+   "seconds": 143,
    "mode": "local",
-   "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
-   "build": 34,
+   "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
+   "build": 33,
    "data": "live 2026-12-01"
   },
   {
    "name": "gift",
    "code": 0,
-   "seconds": 176,
+   "seconds": 174,
    "mode": "local",
-   "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
-   "build": 33,
+   "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
+   "build": 32,
    "data": "live 2026-12-01"
   },
   {
    "name": "grow",
    "code": 0,
-   "seconds": 76,
+   "seconds": 58,
    "shards": 3,
    "codes": [
     0,
@@ -128,73 +128,73 @@
     0
    ],
    "shardSeconds": [
-    76,
-    76,
-    76
+    58,
+    58,
+    58
    ],
    "mode": "local",
-   "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
+   "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
    "data": "live 2026-12-01",
-   "build": 37
+   "build": 35
   },
   {
    "name": "help",
    "code": 0,
    "seconds": 17,
    "mode": "local",
-   "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
-   "build": 33,
+   "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
+   "build": 32,
    "data": "live 2026-12-01"
   },
   {
    "name": "hold",
    "code": 0,
-   "seconds": 91,
+   "seconds": 77,
    "mode": "local",
-   "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
-   "build": 34,
+   "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
+   "build": 33,
    "data": "live 2026-12-01"
   },
   {
    "name": "jinhwa",
    "code": 0,
-   "seconds": 52,
+   "seconds": 45,
    "mode": "local",
-   "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
-   "build": 32,
+   "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
+   "build": 35,
    "data": "live 2026-12-01"
   },
   {
    "name": "kakao",
    "code": 0,
-   "seconds": 134,
+   "seconds": 120,
    "mode": "local",
-   "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
-   "build": 34,
+   "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
+   "build": 33,
    "data": "live 2026-12-01"
   },
   {
    "name": "misc",
    "code": 0,
-   "seconds": 61,
+   "seconds": 39,
    "mode": "local",
-   "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
-   "build": 32,
+   "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
+   "build": 35,
    "data": "live 2026-12-01"
   },
   {
    "name": "next",
    "code": 0,
-   "seconds": 187,
+   "seconds": 139,
    "mode": "local",
-   "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
-   "build": 34,
+   "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
+   "build": 33,
    "data": "live 2026-12-01"
   },
   {
    "name": "past",
    "code": 0,
-   "seconds": 167,
+   "seconds": 208,
    "shards": 3,
    "codes": [
     0,
@@ -202,19 +202,19 @@
     0
    ],
    "shardSeconds": [
-    165,
-    165,
-    167
+    205,
+    205,
+    208
    ],
    "mode": "local",
-   "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
+   "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
    "data": "live 2026-12-01",
-   "build": 32
+   "build": 38
   },
   {
    "name": "range",
    "code": 0,
-   "seconds": 83,
+   "seconds": 90,
    "shards": 3,
    "codes": [
     0,
@@ -222,96 +222,96 @@
     0
    ],
    "shardSeconds": [
-    82,
-    82,
-    83
+    88,
+    90,
+    88
    ],
    "mode": "local",
-   "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
+   "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
    "data": "live 2026-12-01",
-   "build": 30
+   "build": 35
   },
   {
    "name": "rivals",
    "code": 0,
-   "seconds": 91,
+   "seconds": 63,
    "mode": "local",
-   "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
-   "build": 32,
+   "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
+   "build": 35,
    "data": "live 2026-12-01"
   },
   {
    "name": "roman",
    "code": 0,
-   "seconds": 239,
+   "seconds": 266,
    "mode": "local",
-   "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
-   "build": 30,
+   "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
+   "build": 38,
    "data": "live 2026-12-01"
   },
   {
    "name": "sage",
    "code": 0,
-   "seconds": 134,
+   "seconds": 110,
    "mode": "local",
-   "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
-   "build": 32,
+   "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
+   "build": 35,
    "data": "live 2026-12-01"
   },
   {
    "name": "share",
    "code": 0,
-   "seconds": 117,
+   "seconds": 109,
    "mode": "local",
-   "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
-   "build": 32,
+   "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
+   "build": 35,
    "data": "live 2026-12-01"
   },
   {
    "name": "su",
-   "code": 0,
-   "seconds": 675,
+   "code": 1,
+   "seconds": 733,
    "mode": "local",
-   "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
-   "build": 31,
+   "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
+   "build": 44,
    "data": "live 2026-12-01"
   },
   {
    "name": "theme",
    "code": 0,
-   "seconds": 166,
+   "seconds": 162,
    "mode": "local",
-   "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
-   "build": 33,
+   "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
+   "build": 32,
    "data": "live 2026-12-01"
   },
   {
    "name": "white",
    "code": 0,
-   "seconds": 57,
+   "seconds": 66,
    "mode": "local",
-   "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
-   "build": 31,
+   "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
+   "build": 44,
    "data": "live 2026-12-01"
   },
   {
    "name": "why",
    "code": 0,
-   "seconds": 54,
+   "seconds": 51,
    "mode": "local",
-   "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
-   "build": 33,
+   "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
+   "build": 32,
    "data": "live 2026-12-01"
   },
   {
    "name": "why11",
    "code": 0,
-   "seconds": 74,
+   "seconds": 61,
    "mode": "local",
-   "sha": "d3d918c50714368c45a90e9c80d51eae0d7e3c57",
-   "build": 32,
+   "sha": "ff9d2a9250c3bdee646833adc0075d3bad8391f5",
+   "build": 35,
    "data": "live 2026-12-01"
   }
  ],
- "ok": true
+ "ok": false
 }
