@@ -49,3 +49,20 @@ test('글 — 쓰지 않을 말 · 「%」 · 한자 · 영어 글자 0 · 한 �
     if (!/\d+월 \d+일/.test(t)) { assert.equal(typeof EX[t], 'string', '영어판 짝 — ' + t); assert.doesNotMatch(EX[t], /[가-힣]/, t); } // 날 글 둘은 su-en.js 틀(검사 55 영어판이 화면으로 봄)
   }
 });
+
+test('새 판 manifest still — 거래가 오래 멈춘 회사(값이 안 온 장날 포함) · 그대로 둔 곳(held) · 바뀔 묶음에서 빠질 곳(next) · 감시 방은 둘 다 아닌 곳만 여쭘', async () => {
+  const {stillList} = await import('../../lib/atlas11/board.mjs');
+  const S = Array.from({length: 60}, (_, i) => new Date(Date.UTC(2026, 9, 1 + i)).toISOString().slice(0, 10)), asOf = S.at(-1);
+  const live = {code: '005930', name: '삼성전자', industry: '반도체', prices: S.map((date, i) => ({date, close: 1000 + (i % 7)}))};
+  const gone = {code: '066410', name: '버킷스튜디오', industry: '통신', prices: S.slice(0, 30).map((date, i) => ({date, close: i < 5 ? 900 + i : 1153}))};
+  const kept = {code: '066790', name: '씨씨에스', industry: '방송', prices: S.slice(0, 35).map((date, i) => ({date, close: i < 3 ? 2000 + i : 2205}))};
+  const fresh = {code: '111110', name: '새로멈춤', industry: '기계', prices: S.slice(0, 36).map((date, i) => ({date, close: 500 + (i % 5)}))};
+  const input = {calendar: {sessions: S.slice(0, 10)}, assets: [live, gone, kept, fresh]};
+  const L = stillList({input, sessions: S, asOf});
+  assert.deepEqual(L.map(x => [x.code, x.held, x.next, x.gone]), [['066410', false, null, 30], ['066790', false, null, 25], ['111110', false, null, 24]], '값이 안 온 장날도 셈(이어 붙인 달력)');
+  assert.equal(stillList({input, sessions: null, asOf}).length, 2, '옛 달력(앞 10날)만이면 값이 안 온 장날을 못 셈 — 그래서 이어 붙인 달력을 넘김');
+  const N = {dropped: [{code: '066410'}], held: [{code: '066790'}]};
+  assert.deepEqual(stillList({input, sessions: S, asOf, universeNext: N}).map(x => [x.code, x.next]), [['066410', 'out'], ['066790', 'held'], ['111110', null]]);
+  assert.deepEqual(stillList({input: {...input, universe: {held: [{code: '066790'}]}}, sessions: S, asOf}).map(x => [x.code, x.held]), [['066410', false], ['066790', true], ['111110', false]]);
+  assert.deepEqual(stillList({input, sessions: S, asOf: null}), []);
+});

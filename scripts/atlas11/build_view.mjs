@@ -72,7 +72,7 @@ export async function buildViewFiles({now = new Date().toISOString()} = {}) {
   }
   const mh = await marketHistory({input, snap, now});
   const indexHistory = mh ? {symbol: mh.stored.symbol, name: mh.stored.name, rows: mh.rows, source: {file: MARKET_FILE, seed: mh.stored.seed?.source ?? null, live: (snap?.index ?? []).find(i => i.symbol === mh.stored.symbol)?.sourceUrl ?? null}} : null;
-  return buildBoard({input, snap, contextFile: contextLatest?.file ?? null, events: schedule?.events ?? [], eventsSource: '확인된 일정표(public/data/atlas11/schedule-events.json · 일정마다 공식 출처 주소)', universeNext, evening, indexHistory, now});
+  return buildBoard({input, snap, contextFile: contextLatest?.file ?? null, events: schedule?.events ?? [], eventsSource: '확인된 일정표(public/data/atlas11/schedule-events.json · 일정마다 공식 출처 주소)', universeNext, evening, indexHistory, sessions: calendar?.sessions ?? null, now}); // sessions = 거래가 오래 멈춘 회사 셈(주문 1202-0214)
 }
 
 /** 이어 붙인 지수 줄을 쌓아 두는 파일에 다시 쓴다 — 새로 붙은 날이 있을 때만 · 쌓아 둔 줄은 그대로(mergeIndexRows 가 고치지 않음) */
