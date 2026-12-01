@@ -72,7 +72,8 @@ async function co6Want(code) {
   if (!(vp.length < 2 || (ps.length && cLast && vp.at(-1)[0] <= cLast) || (ps.length >= 2 && !cLast))) {
     if (dated && ps.length && vp[0][0] <= cLast) { const head = ps.filter(([d]) => d < vp[0][0]); ps = [...head, ...vp]; src = head.length ? 'mix' : 'view'; } else { ps = vp; src = 'view'; } }
   const secT = x => (x ? String(x).trim().replace(/IT\s?/g, '정보 기술 ').replace(/\s+/g, ' ').trim() : null); // 「IT서비스」 → 「정보 기술 서비스」(한국어 화면 영어 글자 0)
-  const n = ps.length, c = ps.map(x => x[1]), d = ps.map(x => x[0]), out = {view0: view, src, n, sector: secT((typeof co?.c?.i === 'string' && co.c.i) || (typeof view?.group?.label === 'string' && view.group.label) || null), products: co?.c?.products ?? null};
+  const n = ps.length, c = ps.map(x => x[1]), d = ps.map(x => x[0]), out = {view0: view, src, n, still: (() => { // 값이 멈춘 회사(주문 1201-2119) — 끝에서 같은 값이 20번 장날 넘게 → 그 값이 처음 나온 날
+    if (n <= 20) return null; let j = n - 1; while (j > 0 && c[j - 1] === c[n - 1]) j--; return n - 1 - j >= 20 ? {since: d[j] ?? null, sinceT: d[j] ? md(d[j], d[n - 1]) + '부터 같은 값이에요.' : null, got: DY.test(String(view?.date ?? '')) ? view.date : null, gotT: DY.test(String(view?.date ?? '')) ? md(view.date, d[n - 1]) + ' 뒤로는 값을 받지 못했어요.' : null} : null; })(), sector: secT((typeof co?.c?.i === 'string' && co.c.i) || (typeof view?.group?.label === 'string' && view.group.label) || null), products: co?.c?.products ?? null};
   if (n >= 2) {
     const now = c[n - 1], prev = c[n - 2], day = d[n - 1], gap = src !== 'co' && view?.prevGap === true && view?.prevDate === d[n - 2], mv = now - prev, base = gap ? md(d[n - 2], day) : null;
     Object.assign(out, {now, nowT: won(now), dateT: day ? md(day) + ' 마지막 값이에요.' : '', m: mv > 0 ? 'up' : mv < 0 ? 'dn' : 'eq',
@@ -92,7 +93,7 @@ async function co6Want(code) {
   out.debt = rows.filter(x => x.debt != null && x.debt >= 0).map(x => [x.t + '년', NFk.format(Math.round(x.debt)) + '원']);
   const cx = view?.context && typeof view.context === 'object' ? view.context : null, ds = arr => (Array.isArray(arr) ? arr.map(x => String(x?.publishedAt ?? '').slice(0, 10)).filter(x => DY.test(x)).sort() : []);
   out.news = cx ? [['news', cx.news], ['notes', cx.disclosures]].map(([kk, arr]) => { const q = ds(arr); return [kk, q.length + '개', q.length ? md(q.at(-1), d[n - 1]) + '까지' : '없어요']; }) : [];
-  const wd = cx ? ds((cx.disclosures ?? []).filter(x => /투자주의|투자경고|투자위험|단기과열|매매거래정지|관리종목/.test(String(x?.title ?? '')) && !/\([^()]*우[A-C]?\)\s*$/.test(String(x?.title ?? '')))) : [];
+  const wd = cx ? ds((cx.disclosures ?? []).filter(x => /투자주의|투자경고|투자위험|단기과열|매매거래정지|관리종목|상장폐지|상장적격성|정리매매/.test(String(x?.title ?? '')) && !/\([^()]*우[A-C]?\)\s*$/.test(String(x?.title ?? '')))) : [];
   out.warnT = wd.length ? '덧붙임 주식 시장이 조심하라고 알린 적이 있어요. 가장 늦은 날은 ' + md(wd.at(-1), d[n - 1]) + '이에요.' : '';
   out.titles = cx ? [...(cx.news ?? []), ...(cx.disclosures ?? [])].map(x => String(x?.title ?? '').trim()).filter(x => x.length >= 8) : [];
   return out;
@@ -3039,11 +3040,33 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
     check(!errs.length, WW + '화면 오류 0', errs.slice(0, 3).join(' / '));
     await ctx.close();
   }
+  // 자) 값이 멈춘 회사(주문 1201-2119 · 사장님 2026-12-01(서울) 21:19 「응」) — 새 판 manifest late 가운데 끝에서 같은 값이 20번 장날 넘게 이어진 회사 하나(이 검사가 자료로 따로 셈)
+  //    한눈에 = 값 · 「○부터 같은 값이에요.」(멈춘 날 = 자료) · (새 판 날이 열흘 넘게 앞서면) 「○ 뒤로는 값을 받지 못했어요.」 · 멈춤 칸 「값이 멈춰 있어요」 — 「마지막 값이에요」 · 「어제와 같아요」 · 1년 막대 0
+  //    조심할 것 하나 = 「값이 멈춰 있어 떨어진 때를 셀 수 없어요.」(「떨어진 날이 없었어요」 0) · 지나온 길 「100원이 100원」 0 · 보통 회사(005930)에는 멈춤 칸 0
+  const MF55 = await J('/data/atlas11/view/manifest.json').catch(() => null);
+  let still = null, stillW = null;
+  for (const x of Array.isArray(MF55?.late) ? MF55.late : []) { const code = String(x?.code ?? ''); if (!/^[0-9A-Z]{6}$/.test(code)) continue; const w = await co6Want(code).catch(() => null); if (w?.still) { still = code; stillW = w; break; } }
+  if (still) {
+    const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: 'reduce'});
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const look = async code => { await open(p, '#/c/' + code); await p.waitForFunction(() => !!document.querySelector('#su main.sj-page[data-page="co"] > section.sj-cog'), null, {timeout: 15000}).catch(() => {}); await p.waitForTimeout(300);
+      return p.evaluate(() => { const m = document.querySelector('#su main.sj-page[data-page="co"]'), t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), cog = m?.querySelector(':scope > section.sj-cog'), st = cog?.querySelector(':scope > .sj-cgst');
+        return {st: st ? t(st.querySelector('.sj-cgstk')) + '|' + t(st.querySelector('.sj-cgstt')) : '', since: st?.getAttribute('data-since') ?? null, sinceT: t(cog?.querySelector('.sj-cgd[data-still="since"]')), gotT: t(cog?.querySelector('.sj-cgd[data-still="got"]')), bar: !!cog?.querySelector('.sj-cgy'), move: !!cog?.querySelector('.sj-cgm'),
+          cog: t(cog), wr: t(m?.querySelector(':scope > section.sj-cowr li.sj-cw[data-w="drop"]')), sp: [...(m?.querySelectorAll(':scope > section.sj-copa ul.sj-cpsp > li b') ?? [])].map(t), spNote: t(m?.querySelector(':scope > section.sj-copa [data-still="span"]'))}; }); };
+    const g = await look(still), gap = stillW.still.got && MF55?.asOf ? (Date.parse(MF55.asOf) - Date.parse(stillW.still.got)) / 864e5 : 0;
+    const okS = g.st === '값이 멈춰 있어요|사고팔기가 멈췄는지 회사 알림에서 먼저 봐요.' && g.since === stillW.still.since && g.sinceT === stillW.still.sinceT && (gap <= 10 || g.gotT === stillW.still.gotT)
+      && !g.bar && !g.move && !/마지막 값이에요|어제와 같아요/.test(g.cog) && /값이 멈춰 있어 떨어진 때를 셀 수 없어요\./.test(g.wr) && !/떨어진 날이 없었어요/.test(g.wr) && !g.sp.includes('100원이 100원');
+    check(okS, W + '자) 값이 멈춘 회사(#/c/' + still + ') — 「' + (stillW.still.sinceT ?? '?') + '」 · 받지 못한 날 · 멈춤 칸 · 「마지막 값이에요」 · 「어제와 같아요」 · 1년 막대 · 「떨어진 날이 없었어요」 · 「100원이 100원」 0(주문 1201-2119)', JSON.stringify({g, want: stillW.still, gap}).slice(0, 600));
+    const n0 = await look('005930');
+    check(!n0.st && n0.bar && n0.move && !n0.spNote, W + '자) 보통 회사(005930)에는 멈춤 칸 0 · 1년 막대 · 어제보다 그대로', JSON.stringify(n0).slice(0, 300));
+    check(!errs.length, W + '자) 화면 오류 0', errs.slice(0, 3).join(' / '));
+    await ctx.close();
+  } else check(true, W + '자) 값이 멈춘 회사 — 새 판 late 에 없어 건너뜀(주문 1201-2119)', '');
   { // 영어판 — 여섯 칸에 한글 0(회사 이름 같은 남의 이름 data-proper 빼고 · 주문 1127-2320 영어판 · D07 「새 글마다 짝」)
     const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
     const p = await ctx.newPage(), left = [];
-    for (const code of CODES) {
+    for (const code of [...CODES, still].filter(Boolean)) { // 값이 멈춘 회사도(주문 1201-2119 · 새 글 넷 · 날 글 둘의 영어 짝)
       await p.goto(base + '/su/?hl=en#/c/' + code, {waitUntil: 'networkidle', timeout: 30000}).catch(() => {});
       await p.waitForFunction(() => document.documentElement.lang === 'en' && !!document.querySelector('#su main.sj-page[data-page="co"] > section.sj-cog'), null, {timeout: 15000}).catch(() => {}); await p.waitForTimeout(1200);
       const g = await p.evaluate(SIX => { const out = []; for (const s of SIX) { const e = document.querySelector('#su main.sj-page[data-page="co"] > ' + s); if (!e) { out.push('칸 없음 ' + s); continue; } const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const x = n.nodeValue.trim(); if (x && /[가-힣]/.test(x) && !n.parentElement.closest('[data-proper]')) out.push(x.slice(0, 30)); } }

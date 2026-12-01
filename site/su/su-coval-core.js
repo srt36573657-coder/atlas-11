@@ -84,6 +84,25 @@ export function dropOf(S) {
   for (let i = k + 1; i < n; i++) { if (S.c[i] > S.c[pk]) pk = i; const x = S.c[i] / S.c[pk] - 1; if (x < r) { r = x; a = pk; b = i; } }
   return {r, pk: S.c[a], pkDay: S.d[a] ?? null, pkI: a, lo: S.c[b], loDay: S.d[b] ?? null, loI: b, days: n - 1 - k};
 }
+/** 값이 멈춘 회사(주문 1201-2119 · 사장님 2026-12-01(서울) 21:19 「응」 — 물음 「값이 안 오는 세 회사가 화면에 어떻게 보이는지 살펴 고칠까요?」)
+ *  끝에서부터 같은 값이 STILL_N 번 장날 넘게 이어지면 값이 멈춘 회사(사고팔기가 멈췄거나 값을 못 받음 · 2026-12 버킷스튜디오 2023-04-28 · 엔케이젠바이오텍코리아 2024-03-25 · 씨씨에스 2025-06-20부터 같은 값)
+ *  — 「어제와 같아요」 · 「떨어진 날이 없었어요」 · 「100원이 100원」은 거짓 안심이라 그 자리에 멈춘 사실을 적음(지난 기록만 · 까닭은 짐작하지 않음)
+ *  → null | {since: 그 값이 처음 나온 날 | null, n: 그 뒤 장날 수, now, first: 기록 첫날부터 같은가, got: 새 판이 마지막으로 값을 받은 날(바탕 날보다 7일 넘게 앞설 때만) | null} */
+export const STILL_N = 20;
+export function stillOf(S, view = null, board = null) {
+  const n = S?.c?.length ?? 0; if (n <= STILL_N) return null;
+  const now = S.c[n - 1]; let j = n - 1; while (j > 0 && S.c[j - 1] === now) j--;
+  if (n - 1 - j < STILL_N) return null;
+  const g = dayOf(view?.date), b = dayOf(board), old = !!g && !!b && (Date.parse(b) - Date.parse(g)) / 864e5 > 7;
+  return {since: S.d[j] ?? null, n: n - 1 - j, now, first: j === 0, got: old ? g : null};
+}
+/** 값이 멈춘 회사 글 → {since: '2023년 4월 28일부터 같은 값이에요.' | null, got: '10월 2일 뒤로는 값을 받지 못했어요.' | null} · ref = 마지막 값의 날(해가 다르면 해를 붙임) */
+export const STILL_HEAD = '값이 멈춰 있어요', STILL_DO = '사고팔기가 멈췄는지 회사 알림에서 먼저 봐요.', STILL_DROP = '값이 멈춰 있어 떨어진 때를 셀 수 없어요.', STILL_SPAN = '값이 멈춘 뒤로는 견줄 값이 없어요.';
+export function stillSay(ST, ref = null) {
+  if (!ST) return null;
+  const a = dayText(ST.since, ref), b = dayText(ST.got, ref);
+  return {since: a ? a + '부터 같은 값이에요.' : null, got: b ? b + ' 뒤로는 값을 받지 못했어요.' : null};
+}
 /** 조심할 것 하나 글 → null | {none: true} | {v: '52.1원', from: '6월 18일 362,500원에서', to: '11월 6일 188,700원까지 내렸어요.'} · ref = 마지막 값의 날 */
 export function dropSay(D, ref = null) {
   if (!D) return null;
@@ -146,7 +165,7 @@ export function debtSay(DB) {
 /** 요즘 소식(C05 ⑤ · D04 ②) — 뉴스 · 회사 알림은 수와 날만(제목은 남이 쓴 글이라 쓰지 않을 말 · 한자 · 영어 · 앞날 짐작이 섞임 — 싣지 않음)
  *  시장이 조심하라고 낸 알림(회사 알림 제목에 아래 낱말 · D04 ③) 가운데 가장 늦은 날 · 없으면 null(있을 때만 적음)
  *  → null(새 판 자료 없음) | {news: {n, first, last}, notes: {n, first, last}, warn, day} */
-export const WARN_RE = /투자주의|투자경고|투자위험|단기과열|매매거래정지|관리종목/;
+export const WARN_RE = /투자주의|투자경고|투자위험|단기과열|매매거래정지|관리종목|상장폐지|상장적격성|정리매매/; // 뒤 셋 = 주문 1201-2119(값이 멈춘 회사의 「상장폐지」 · 「상장적격성 실질심사」 · 「정리매매」 알림)
 /** 우선주만 두고 낸 알림(제목 끝 「(한국금융지주우)」 「(대한항공우)」) — 보통주 쪽에는 적지 않음 */
 export const WARN_PREF = /\([^()]*우[A-C]?\)\s*$/;
 export const warnOf = t => WARN_RE.test(String(t ?? '')) && !WARN_PREF.test(String(t ?? ''));

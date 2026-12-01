@@ -9,7 +9,7 @@ import {h, s} from '/su/su-fig.js';
 import {head, endSeal, chev} from '/su/su-sonja.js';
 import {stepTag} from '/su/su-sonja-top.js';
 import {COSIX_RULE, glanceOf, moveSay, dropOf, dropSay, spansOf, finRows, FIN_K, finVal, shrinkOf, shrinkSay, opSays, debtOf, debtSay, newsOf, newsRow, warnSays,
-  doSay, doNote, dayText, wonText, yearName, YEAR_N, sectorText} from '/su/su-coval-core.js';
+  doSay, doNote, dayText, wonText, yearName, YEAR_N, sectorText, stillOf, stillSay, STILL_HEAD, STILL_DO, STILL_DROP, STILL_SPAN} from '/su/su-coval-core.js';
 const NF = new Intl.NumberFormat('ko-KR');
 const ok = v => typeof v === 'number' && Number.isFinite(v);
 
@@ -36,25 +36,27 @@ function yearBar(pos) {
 const cxHead = (t, sub = null) => h('div', {class: 'sj-cxhd'}, h('h2', {class: 'sj-cxh', text: t}), sub ? h('p', {class: 'sj-cxs', text: sub}) : null);
 
 /** 자료 묶음 → 여섯 칸이 쓰는 셈 한 벌(그리기 전에 한 번 · 검사 55 · 시험과 같은 셈) */
-export function coSix(co, view, S) {
+export function coSix(co, view, S, board = null) { // board = 바탕 날(값이 멈춘 회사의 「값을 받지 못한 날」 셈 · 주문 1201-2119)
   const c = co?.c ?? {}, F = finRows(co?.fin), G = glanceOf(S, view);
   const sector = sectorText(typeof c.i === 'string' && c.i ? c.i : typeof view?.group?.label === 'string' && view.group.label ? view.group.label : null); // 하는 일이 빈 회사는 쉬운 분야 이름(D04 ⑤) · 「IT」 → 「정보 기술」
-  return {G, D: dropOf(S), SP: spansOf(S), F, SH: shrinkOf(F), DB: debtOf(F), NW: newsOf(view), DO: doSay(c.products, sector), products: c.products, sector, src: S.src, ref: G?.day ?? null};
+  return {G, D: dropOf(S), SP: spansOf(S), F, SH: shrinkOf(F), DB: debtOf(F), NW: newsOf(view), DO: doSay(c.products, sector), products: c.products, sector, src: S.src, ref: G?.day ?? null, ST: stillOf(S, view, board)};
 }
 
 /** ① 한눈에 — 이름 · 시장 · 분야 → 지금 값 → 어제보다 → 1년 가장 낮을 때와 높을 때 막대 위 지금 점(C05 ①) */
 export function coGlance({name, kick, X6}) {
   const G = X6.G, M = moveSay(G), td = G?.day === new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 주문 1130-1450 — 값이 오늘 것일 때만 「지금 값」(장중에는 앞 장날 마지막 값이라 「값」)
+  const ST = X6.ST ?? null, SS = stillSay(ST, G?.day); // 값이 멈춘 회사(주문 1201-2119) — 「마지막 값」 날 · 「어제와 같아요」 · 1년 막대 대신 멈춘 날 · 값을 못 받은 날 · 멈춤 칸
   return h('section', {class: 'sj-sec sj-ph sj-cog', 'aria-label': name, 'data-rule': COSIX_RULE, 'data-src': X6.src},
     stepTag(3), // 걸음(날짜는 값 아래 한 번만 — C05 ⑥ 「날짜는 하나로」)
     h('p', {class: 'sj-k', text: kick}),
     h('div', {class: 'sj-today'}, h('h1', {class: 'sj-h1', 'data-proper': ''}, h('b', {class: 'sj-land', text: name}))),
     G ? h('div', {class: 'sj-cgv'},
       h('p', {class: 'sj-cgnow', 'data-say': ''}, h('span', {class: 'sj-cgk', text: td ? '지금 값' : '값'}), ' ', h('b', {class: 'sj-cgp', text: wonText(G.now)})),
-      G.day ? h('p', {class: 'sj-cgd', text: dayText(G.day) + ' 마지막 값이에요.'}) : null,
-      h('p', {class: 'sj-cgm', 'data-m': M.m}, h('span', {class: 'sj-cgsh', 'aria-hidden': 'true', text: M.m === 'up' ? '▲' : M.m === 'dn' ? '▼' : '―'}), h('span', {class: 'sj-cgmt', 'data-say': '', text: M.t})))
+      ST ? (SS.since ? h('p', {class: 'sj-cgd', 'data-still': 'since', text: SS.since}) : null) : G.day ? h('p', {class: 'sj-cgd', text: dayText(G.day) + ' 마지막 값이에요.'}) : null,
+      ST ? (SS.got ? h('p', {class: 'sj-cgd', 'data-still': 'got', text: SS.got}) : null) : h('p', {class: 'sj-cgm', 'data-m': M.m}, h('span', {class: 'sj-cgsh', 'aria-hidden': 'true', text: M.m === 'up' ? '▲' : M.m === 'dn' ? '▼' : '―'}), h('span', {class: 'sj-cgmt', 'data-say': '', text: M.t})))
       : h('p', {class: 'sj-cgnone', text: '값 자료가 없어요. 억지로 채우지 않았어요.'}),
-    G ? h('div', {class: 'sj-cgy', role: 'img', 'aria-label': yearName(G.days) + ' 동안 가장 낮을 때 ' + wonText(G.lo) + ' · 가장 높을 때 ' + wonText(G.hi) + ' · ' + (td ? '지금 ' : '그날 ') + wonText(G.now)},
+    ST ? h('div', {class: 'sj-cgst', role: 'note', 'data-since': ST.since ?? '', 'data-n': String(ST.n)}, h('b', {class: 'sj-cgstk', text: STILL_HEAD}), h('p', {class: 'sj-cgstt', text: STILL_DO}))
+    : G ? h('div', {class: 'sj-cgy', role: 'img', 'aria-label': yearName(G.days) + ' 동안 가장 낮을 때 ' + wonText(G.lo) + ' · 가장 높을 때 ' + wonText(G.hi) + ' · ' + (td ? '지금 ' : '그날 ') + wonText(G.now)},
       h('p', {class: 'sj-cgyk', 'aria-hidden': 'true', text: yearName(G.days) + ' 동안'}),
       yearBar(G.pos),
       h('div', {class: 'sj-cgends', 'aria-hidden': 'true'},
@@ -102,7 +104,7 @@ export function coWatch(X6) {
   const D = X6.D, DB = X6.DB, ref = X6.ref, DS = dropSay(D, ref), dbs = debtSay(DB), wn = warnSays(X6.NW?.warn ?? null, ref);
   const item = (k, n, t, ...kids) => h('li', {class: 'sj-cw', 'data-w': k}, h('p', {class: 'sj-cwk'}, h('span', {class: 'sj-cwn', text: n}), h('b', {text: t})), ...kids);
   const one = item('drop', '하나', (D ? yearName(D.days) : '1년') + ' 동안 가장 많이 떨어진 때',
-    ...(!DS ? [h('p', {class: 'sj-cwd', text: '값 자료가 없어요.'})] : DS.none ? [h('p', {class: 'sj-cwd', text: '떨어진 날이 없었어요.'})]
+    ...(!DS ? [h('p', {class: 'sj-cwd', text: '값 자료가 없어요.'})] : DS.none ? [h('p', {class: 'sj-cwd', ...(X6.ST ? {'data-still': ''} : {}), text: X6.ST ? STILL_DROP : '떨어진 날이 없었어요.'})]
       : [h('p', {class: 'sj-cwv', 'data-m': 'dn'}, '100원이 ', h('b', {text: DS.v}), '이 됐어요.'), h('p', {class: 'sj-cwd', text: DS.from}), h('p', {class: 'sj-cwd', text: DS.to})]));
   const two = item('debt', '둘', '자기 돈 100원마다 빚',
     ...(DB.length ? [h('ul', {class: 'sj-cwdb'}, ...DB.map(r => h('li', {'data-year': r.t, 'data-v': String(r.v)}, h('span', {text: r.t + '년'}), h('b', {text: NF.format(r.v) + '원'})))),
@@ -116,7 +118,8 @@ export function coWatch(X6) {
 
 /** ⑤ 지나온 길과 요즘 소식(옛 「미래 전망」 자리 · 「전망」 글자 0 · C05 ⑤) — 1년 꺾은선 · 1주 · 1달 · 1년 100원이 → 뉴스 · 회사 알림은 수와 날만(제목 0 · D04 ②) + 바깥 고리 → 「앞으로는 아무도 몰라요」 */
 export function coPast(X6, S, code) {
-  const SP = X6.SP, NW = X6.NW, n = S.c.length, D = X6.D, ref = X6.ref;
+  const NW = X6.NW, n = S.c.length, D = X6.D, ref = X6.ref, ST = X6.ST ?? null;
+  const SP = ST?.since ? X6.SP.filter(x => !(x.from && x.from >= ST.since)) : X6.SP, cut = X6.SP.length - SP.length; // 값이 멈춘 뒤 날과 견준 줄(「100원이 100원」)은 뺌(주문 1201-2119)
   const y = n >= 2 ? S.c.slice(-Math.min(n, YEAR_N)) : null, k0 = n - (y?.length ?? 0), dd = !!y && !!D && D.r < 0; // 꺾은선 = 조심할 것 하나 · 1년 동안 100원이와 같은 한 해(같은 줄 · 같은 자리)
   const fig = y ? h('figure', {class: 'sj-cyfig', 'aria-label': yearName(y.length - 1) + ' 값 꺾은선 · 처음 ' + wonText(y[0]) + ' · 지금 ' + wonText(y.at(-1)) + (dd ? ' · 가장 크게 떨어진 바닥 ' + wonText(D.lo) : '')},
     yearPic(y, dd ? D.pkI - k0 : null, dd ? D.loI - k0 : null),
@@ -126,6 +129,7 @@ export function coPast(X6, S, code) {
     cxHead('지나온 길과 요즘 소식'),
     fig,
     SP.length ? h('ul', {class: 'sj-cpsp'}, ...SP.map(x => h('li', {'data-span': x.k, 'data-m': x.m}, h('span', {text: x.k + ' 동안'}), h('b', {text: x.v})))) : null,
+    cut ? h('p', {class: 'sj-cxs', 'data-still': 'span', text: STILL_SPAN}) : null,
     h('h3', {class: 'sj-cxh3', text: '요즘 소식'}),
     NW ? h('ul', {class: 'sj-cpnw'}, nwRow('news', '뉴스', NW.news), nwRow('notes', '회사 알림', NW.notes)) : null,
     h('p', {class: 'sj-cxs', text: NW ? '모은 수와 날짜만 적었어요. 제목은 바깥 쪽에서 보세요.' : '뉴스와 회사 알림은 바깥 쪽에서 보세요.'}),

@@ -497,7 +497,7 @@ export async function vCo36(X, code) {
   const RB = rankOf(T), sun = okSun(T?.sun) ? T.sun : null, sorted = [...mine].sort((a, b) => (RB[a]?.i ?? 99) - (RB[b]?.i ?? 99) || kNo(a) - kNo(b));
   const sp = G ? sp36(G, code) : null, m = monOf(sp), bd = mday(G?.asOf?.board), mk = c?.market === 'KOSDAQ' ? '코스닥(작은 회사 시장)' : c?.market === 'KOSPI' ? '코스피(큰 회사 시장)' : null;
   const kick = [mk, sector ? sectorText(sector) + ' 분야' : null].filter(Boolean).join(' · ') || '회사'; // 「IT서비스」 → 「정보 기술 서비스」(한국어 화면 영어 글자 0 · 주문 1130-1243)
-  const SR = seriesOf(co, days, view), X6 = coSix(co, view, SR); // 날짜는 하나로(C05 ⑥) — 새 판이 새것이면 지금 값 · 어제 · 한 달은 새 판 값
+  const SR = seriesOf(co, days, view), X6 = coSix(co, view, SR, G?.asOf?.board); // 날짜는 하나로(C05 ⑥) · 바탕 날 = 값이 멈춘 회사의 「값을 받지 못한 날」 셈(주문 1201-2119) — 새 판이 새것이면 지금 값 · 어제 · 한 달은 새 판 값
   const line = sp ? h('figure', {class: 'sj-coline', 'data-mon': m ?? 'na', 'aria-label': '한 달 꺾은선 · 한 달 전 ' + won(sp[0]) + ' · ' + (bd ? bd + ' ' : '') + '마지막 값 ' + won(sp[20]) + ' · ' + MONW[m]},
     ridgePic(sp, {down: m === 'dn'}), // 한 달 값 = 산등성이 먹선 · 마지막 봉우리에 작은 성(제4장 성을 살피다)
     h('figcaption', {}, h('span', {text: '한 달 전 ' + won(sp[0])}), h('span', {text: (bd ? bd + ' ' : '') + '마지막 값 ' + won(sp[20])}),

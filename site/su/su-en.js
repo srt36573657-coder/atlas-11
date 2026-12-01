@@ -332,6 +332,8 @@ const RULES = [
   [/^어제보다 (₩[\d,]+) (올랐어요|내렸어요)\.$/, (m, w, way) => `${way === '올랐어요' ? 'Up' : 'Down'} ${w} from yesterday.`],
   [new RegExp(`^${MD}보다 (₩[\\d,]+) (올랐어요|내렸어요)\\.$`), (m, d, w, way) => `${way === '올랐어요' ? 'Up' : 'Down'} ${w} from ${d}.`],
   [/^어제와 같아요\.$/, () => 'Same as yesterday.'],
+  [new RegExp(`^${MD}부터 같은 값이에요\\.$`), (m, d) => `Same price since ${d}.`], // 값이 멈춘 회사(주문 1201-2119)
+  [new RegExp(`^${MD} 뒤로는 값을 받지 못했어요\\.$`), (m, d) => `No price came in after ${d}.`],
   [new RegExp(`^${MD}과 같아요\\.$`), (m, d) => `Same as ${d}.`],
   [/^(?:1년|지난 (\d+)번 장날) 동안 가장 낮을 때 (₩[\d,]+)$/, (m, n, w) => `${n ? 'Last ' + n + ' trading days' : '1 year'}: lowest ${w}`],
   [/^가장 높을 때 (₩[\d,]+)$/, (m, w) => `highest ${w}`],
