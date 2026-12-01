@@ -1,6 +1,6 @@
 {
  "schema": "godori-verify2-1",
- "at": "2026-11-27T20:07:41Z",
+ "at": "2026-12-01T00:18:25Z",
  "version": "gdr-v2",
  "by": "G4x verify2.py (결정표만 · 만든 쪽 코드 안 엶)",
  "readings": [
@@ -30,8 +30,8 @@
  "inputs": {
   "bundle": {
    "path": "../../_temp/gdr/bundle.json.gz",
-   "sha256": "ecab114cccae9f681896a93535b935a260bbe5f05784d90e9be9d2fa605368c2",
-   "last": "2026-11-27"
+   "sha256": "9a1f35693b3baa1b4632a3d2614653d8475af76a0931453b7297d287fffa9447",
+   "last": "2026-11-30"
   },
   "mkt": {
    "path": "site/atlas/data/mkt.json",
@@ -54,25 +54,25 @@
    "complete": false
   },
   "calendar": {
-   "n": 872,
+   "n": 873,
    "first": "2023-04-28",
-   "last": "2026-11-27",
+   "last": "2026-11-30",
    "k250": "2024-05-09"
   },
   "gdr": {
    "path": "site/next/data/gdr.json",
    "error": null,
-   "sha256": "a22c7b9869655aa6d497bfbdc1701f6263635747e7b1aadd765be0f1e5a23464"
+   "sha256": "ab3ae88c1dba1af3080f91962397db174cbbf676a8620210ec49116fe55b72d7"
   },
   "gates": {
    "path": "site/next/data/gates.json",
    "error": null,
-   "sha256": "ea71c0d0ea4b928e5f357edebd667875b7a6291ef75d0412820828002b6352da"
+   "sha256": "f70ea091f8919b28c7675902d027046f014d53ad11c2103cecc35b9ec0406ef3"
   },
   "private": {
    "path": "/home/runner/work/_temp/gdr/private.json",
    "error": null,
-   "sha256": "d019e2550976b08213b4e38e60628b8af735e173e1bc8347c3e223177efca4d7"
+   "sha256": "c6b4667f33811387025c2a793315c43c380532c2eacf4aa9cd45852d129caf7f"
   },
   "prev": {
    "path": "/home/runner/work/_temp/gdr/prev-gdr.json",
@@ -80,34 +80,34 @@
   }
  },
  "k": {
-  "k": 871,
-  "day": "2026-11-27",
+  "k": 872,
+  "day": "2026-11-30",
   "src": "--asof"
  },
  "mine": {
   "counts": {
    "listed": 4307,
    "companies": 2557,
-   "outThin": 1786,
-   "outThinQ": 36,
+   "outThin": 1785,
+   "outThinQ": 37,
    "outHalt": 1,
    "outList": 4,
-   "listQ": 766,
-   "afterOut": 766,
-   "g1": 245,
-   "g2": 431,
-   "g3": 27,
-   "g4": 631,
-   "g5": 22,
+   "listQ": 767,
+   "afterOut": 767,
+   "g1": 244,
+   "g2": 256,
+   "g3": 32,
+   "g4": 618,
+   "g5": 45,
    "passAll": 0,
    "cutInd": 0,
    "cutBig": 0,
    "picked": 0,
    "cash": 100.0,
-   "loss3": 757,
+   "loss3": 758,
    "why": "lists"
   },
-  "loss3Years": 757,
+  "loss3Years": 758,
   "status": {
    "lists": "partial",
    "quarters": "ok"
@@ -138,7 +138,7 @@
     ],
     [
      -5.0,
-     0
+     1
     ]
    ],
    "salesGrow": [
@@ -321,8 +321,8 @@
   "bigs": {},
   "score": {
    "src": "recomputed",
-   "from": "2026-10-30",
-   "to": "2026-11-27",
+   "from": "2026-11-02",
+   "to": "2026-11-30",
    "n": 0,
    "counted": 0,
    "up": 0,
@@ -378,10 +378,10 @@
   "counts_add_up": {
    "ok": true,
    "detail": [
-    1786,
+    1785,
     1,
     4,
-    766,
+    767,
     2557
    ]
   },
@@ -395,23 +395,23 @@
  "counts_theirs": {
   "listed": 4307,
   "companies": 2557,
-  "outThin": 1786,
-  "outThinQ": 36,
+  "outThin": 1785,
+  "outThinQ": 37,
   "outHalt": 1,
   "outList": 4,
-  "listQ": 766,
-  "afterOut": 766,
-  "g1": 245,
-  "g2": 431,
-  "g3": 27,
-  "g4": 631,
-  "g5": 22,
+  "listQ": 767,
+  "afterOut": 767,
+  "g1": 244,
+  "g2": 256,
+  "g3": 32,
+  "g4": 618,
+  "g5": 45,
   "passAll": 0,
   "cutInd": 0,
   "cutBig": 0,
   "picked": 0,
   "cash": 100,
-  "loss3": 757,
+  "loss3": 758,
   "why": "lists"
  },
  "compared": 2693,
@@ -421,9 +421,9 @@
  "ok": true,
  "exit": 0,
  "secs": {
-  "readBundle": 2.5,
-  "build": 1.7,
-  "recount": 0.7,
-  "total": 5.0
+  "readBundle": 3.2,
+  "build": 2.3,
+  "recount": 0.9,
+  "total": 6.4
  }
 }
