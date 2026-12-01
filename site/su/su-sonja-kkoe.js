@@ -670,15 +670,19 @@ function trPxLine(PX, t) {
     s('path', {class: 'sj-trspl', d: S.pts.map(([i, v], j) => (j ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join(' ')}),
     s('path', {class: 'sj-trspd', d: 'M' + X(lx).toFixed(1) + ' ' + Y(lv).toFixed(1) + ' h0.01'}));
 }
+/* 사고판 줄을 누르면 그 회사 쪽(주문 1201-1538 · 사장님 2026-12-01(서울) 15:38 「응」 — 물음 「기록 탭 「산 회사 · 판 회사」 줄도 누르면 회사 쪽이 열리게 할까요?」)
+   줄 머리(회사 이름 · 꾀 · 꺾쇠 ›)가 회사 쪽 고리(#/c/번호 · 48 넘게) · 줄 몸 어디를 눌러도 같은 곳 · 꺾은선(svg)은 줄 바로 아래 그대로(검사 · 짜임) · 「꾀 한 가지 사고판 회사」 쪽(#/l/k/…)도 같은 줄 */
 function trRow(t, mode, nameOf, PX = null) {
-  const st = stOfD(t.diff), sold = mode === 's';
-  return h('li', {class: 'sj-trow', 'data-how': t.how, 'data-st': st, 'data-i': String(t.i)},
-    h('p', {class: 'sj-trh'}, h('b', {'data-proper': '', text: t.co}), h('span', {class: 'sj-trk', text: nameOf(t.k)})), // 회사 이름 = 남의 이름(영어판에서도 그대로 · 주문 1127-2320)
+  const st = stOfD(t.diff), sold = mode === 's', go = '#/c/' + t.code;
+  const li = h('li', {class: 'sj-trow sj-trgo', 'data-how': t.how, 'data-st': st, 'data-i': String(t.i), 'data-code': t.code},
+    h('p', {class: 'sj-trh'}, h('a', {class: 'sj-trha', href: go}, h('b', {'data-proper': '', text: t.co}), h('span', {class: 'sj-trk', text: nameOf(t.k)}), h('i', {'aria-hidden': 'true', text: '›'}))), // 회사 이름 = 남의 이름(영어판에서도 그대로 · 주문 1127-2320) · 회사 쪽 고리(주문 1201-1538)
     h('p', {class: 'sj-trl', 'data-f': 'buy', text: '산 날 ' + mday(t.d0) + ' · 산 값 ' + won(t.p0)}),
     h('p', {class: 'sj-trl', 'data-f': 'sell', text: sold ? '판 날 ' + mday(t.d1) + ' · 판 값 ' + won(t.p1) : mday(t.d1) + ' 마지막 값 ' + won(t.p1)}),
     h('p', {class: 'sj-trl', 'data-f': 'days', text: (sold ? '들고 있은 날 ' : '들고 있는 날 ') + t.days + '일 · ' + (sold ? (t.how === 'c' ? '88원 줄 밑으로 내려 팔았어요' : '정한 날(' + t.n + '일째)에 팔았어요') : '정한 날(' + t.n + '일째)까지 ' + Math.max(0, t.n - t.days) + '일')}),
     trPxLine(PX, t), // 그 회사 값 꺾은선(주문 1127-2306)
     h('p', {class: 'sj-trr sj-res', 'data-st': st}, shapeI(st), h('b', {text: pctText(t.r)}), h('span', {class: 'sj-trm', text: moved(t.diff)})));
+  li.addEventListener('click', e => { if (!e.target?.closest?.('a')) location.hash = go; }); // 줄 몸을 눌러도 회사 쪽(주문 1201-1538)
+  return li;
 }
 export async function vTrades(X, mode = 's') {
   const [D, T, {S}] = await Promise.all([X.get(DST), load21(X.get), X.base()]), G = await g36Of(X, T), nameOf = k => G.name[k] ?? kNo(k) + '번째 꾀';
