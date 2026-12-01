@@ -3078,6 +3078,14 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
     const nm = MK?.companies?.[still]?.n ?? null, f1 = nm ? await tagOf(nm) : null, f0 = await tagOf('005930'), fN = fresh ? await tagOf(fresh) : null;
     check(!!f1 && f1.code === still && f1.tag === '값이 멈춰 있어요' && f1.still === stillW.still.since && f1.h >= 48 && !!f0 && f0.code === '005930' && !f0.tag && (!fresh || (fN?.code === fresh && !fN.tag)),
       W + '자) 회사 찾기 — 「' + (nm ?? '?') + '」 줄 「값이 멈춰 있어요」(멈춘 날 = 자료) · 보통 회사 · 한 달 줄만 같은 새 회사(' + (fresh ?? '없음') + ') 꼬리표 0(주문 1202-0017)', JSON.stringify({f1, f0, fN, fresh}).slice(0, 500));
+    // 꾀 · 가짜 돈(주문 1202-0051 · 사장님 2026-12-02(서울) 00:51 「지혜롭게 해」) — 값이 멈춘 회사는 오늘 서른여섯 꾀 · 옛 목록 · 가짜 돈 장부(멈춘 날 뒤 산 줄) · 오후 1시 꾀에 0(꾀 셈의 소거 「거래가 멈춘 날이 없는 회사」 · 「값이 늦지 않게 들어온 회사」)
+    const S36F = await J('/su/data/su21-s36.json').catch(() => null), S21F = await J('/su/data/su21.json').catch(() => null), STF = await J('/su/data/su21-settle.json').catch(() => null);
+    const frozen = [[still, stillW.still.since]]; for (const x of (MF55?.late ?? [])) { const c = String(x?.code ?? ''); if (c === still || !/^[0-9A-Z]{6}$/.test(c)) continue; const w = await co6Want(c).catch(() => null); if (w?.still) frozen.push([c, w.still.since]); }
+    const inL = (L, c) => Object.values(L ?? {}).some(v => Array.isArray(v) && v.some(x => String(x?.code ?? x) === c));
+    const badF = frozen.flatMap(([c, since]) => [inL(S36F?.lists, c) ? c + ' 꾀' : null, inL(S21F?.lists, c) ? c + ' 옛 목록' : null,
+      (STF?.buys ?? []).some(b => Array.isArray(b) && b[2] === c && (!since || String(b[0]) >= since)) ? c + ' 가짜 돈' : null, JSON.stringify(STF?.noon ?? {}).includes('"' + c + '"') ? c + ' 오후 1시' : null].filter(Boolean));
+    check(!!S36F?.lists && Array.isArray(STF?.buys) && !badF.length, W + '자) 꾀 · 가짜 돈 — 값이 멈춘 회사(' + frozen.map(([c]) => c).join(' · ') + ')는 서른여섯 꾀 · 옛 목록 · 가짜 돈 장부(멈춘 날 뒤) · 오후 1시 꾀에 0(주문 1202-0051)',
+      JSON.stringify({badF, n36: Object.keys(S36F?.lists ?? {}).length, buys: STF?.buys?.length ?? null}).slice(0, 400));
     check(!errs.length, W + '자) 화면 오류 0', errs.slice(0, 3).join(' / '));
     await ctx.close();
   } else check(true, W + '자) 값이 멈춘 회사 — 새 판 late 에 없어 건너뜀(주문 1201-2119)', '');

@@ -715,4 +715,10 @@ if __name__ == '__main__':   # 스스로 시험 — python3 su21_s36.py --selfte
             per[int(IX[at[c]])] = per.get(int(IX[at[c]]), 0) + 1; exp.append(c)
         assert [c for c, _, _ in cm] == exp[:7], ('흔들림 작은 차례', cm, exp[:7])
         assert calm7(codes, IX, P, T - 1, {'g01': codes[:3]}) == [] and calm7(codes, IX, None, 0, LL) == [], '두 꾀 넘게가 없으면 빈 목록(채우지 않음)'
+        # 값이 멈춘 회사(주문 1202-0051 · 사장님 2026-12-02(서울) 00:51 「지혜롭게 해」 — 물음 「꾀가 값이 멈춘 회사를 고를 수 있는지 살펴서 막아 둘까요?」)
+        #   같은 값이 이어지면(거래가 멈춘 회사 · 값을 못 받는 회사) 흔들림 0 · 폭 0 이라 「좁은 폭 · 덜 흔들림」 꾀에 가장 닮아 보이지만 소거 「거래가 멈춘 날이 없는 회사」(halt · 나흘 잇달아 같은 값)에 걸려 어느 꾀에도 들지 않음
+        for tail in (31, 4):
+            Pf = P.copy(); Pf[3, -tail:] = Pf[3, -tail - 1]                    # 3 = 몰래 바다 건너기 맨 앞이던 곳 — 끝 tail 날 같은 값
+            rf = lists36(codes, IX, Pf, T - 1, cap, dates=dates)
+            assert '000004' not in sum(rf['lists'].values(), []), ('값이 멈춘 회사는 어느 꾀에도 없음', tail, {k: v for k, v in rf['lists'].items() if '000004' in v})
         print('ok', sum(len(v) for v in Lk.values()), 'of', 7 * 31, '· vol', sum(len(r3['lists'][k]) for k in BY), '· full %.1fs' % took, '· ovl', len(ov))
