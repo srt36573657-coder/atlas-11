@@ -3059,6 +3059,17 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
     check(okS, W + '자) 값이 멈춘 회사(#/c/' + still + ') — 「' + (stillW.still.sinceT ?? '?') + '」 · 받지 못한 날 · 멈춤 칸 · 「마지막 값이에요」 · 「어제와 같아요」 · 1년 막대 · 「떨어진 날이 없었어요」 · 「100원이 100원」 0(주문 1201-2119)', JSON.stringify({g, want: stillW.still, gap}).slice(0, 600));
     const n0 = await look('005930');
     check(!n0.st && n0.bar && n0.move && !n0.spNote, W + '자) 보통 회사(005930)에는 멈춤 칸 0 · 1년 막대 · 어제보다 그대로', JSON.stringify(n0).slice(0, 300));
+    // 「왜 사?」(주문 1201-2313) — 첫 질문: 답 셋 바로 아래 멈춤 칸(「값이 멈춰 있어요」 · 멈춘 날) · 답 셋은 질문 바로 아래 · 첫 화면 안 그대로 · 보통 회사에는 칸 0
+    const q = async code => { await open(p, '#/q/' + code); await p.waitForFunction(() => !!document.querySelector('#su .su-ans'), null, {timeout: 15000}).catch(() => {}); await p.waitForTimeout(300);
+      return p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), st = document.querySelector('#su .su-still'), a = [...document.querySelectorAll('#su .su-a')].at(-1)?.getBoundingClientRect(), tb = document.querySelector('#su .sj-tabs')?.getBoundingClientRect();
+        return {k: t(st?.querySelector('.su-stillk')), lines: [...(st?.querySelectorAll('.su-stillt') ?? [])].map(t), since: st?.getAttribute('data-since') ?? null, afterAns: !!document.querySelector('#su ul.su-ans + .su-still'), low: a ? Math.round(a.bottom) : null, tabs: tb ? Math.round(tb.top) : null}; }); };
+    const q1 = await q(still), q0 = await q('005930');
+    check(q1.k === '값이 멈춰 있어요' && q1.lines.length === 1 && q1.lines[0] === stillW.still.sinceT && q1.since === stillW.still.since && q1.afterAns && q1.low != null && q1.tabs != null && q1.low <= q1.tabs && !q0.k && !q0.lines.length,
+      W + '자) 「왜 사?」 첫 질문(#/q/' + still + ') — 답 셋 바로 아래 「값이 멈춰 있어요」 · 「' + (stillW.still.sinceT ?? '?') + '」 · 답 셋 첫 화면 안 · 보통 회사(005930) 칸 0(주문 1201-2313)', JSON.stringify({q1, q0}).slice(0, 500));
+    await p.goto(base + '/su/?hl=en#/q/' + still, {waitUntil: 'networkidle', timeout: 30000}).catch(() => {}); await p.waitForFunction(() => document.documentElement.lang === 'en' && !!document.querySelector('#su .su-still'), null, {timeout: 15000}).catch(() => {}); await p.waitForTimeout(800);
+    const qe = await p.evaluate(() => ({lang: document.documentElement.lang, t: (document.querySelector('#su .su-still')?.textContent ?? '').replace(/\s+/g, ' ').trim()}));
+    check(qe.lang === 'en' && qe.t.length > 0 && !/[가-힣]/.test(qe.t), W + '자) 「왜 사?」 영어판 멈춤 칸 한글 0(주문 1201-2313)', JSON.stringify(qe));
+    await p.evaluate(() => { try { localStorage.removeItem('su-lang'); } catch { /* 저장소 없음 */ } });
     check(!errs.length, W + '자) 화면 오류 0', errs.slice(0, 3).join(' / '));
     await ctx.close();
   } else check(true, W + '자) 값이 멈춘 회사 — 새 판 late 에 없어 건너뜀(주문 1201-2119)', '');

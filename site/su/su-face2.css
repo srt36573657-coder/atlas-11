@@ -142,6 +142,9 @@ html.sj-on #su main.sj-page[data-page="co"] > section.sj-cog { padding-top: 10px
 #su .sj-cog .sj-cgm[data-m="dn"] { color: var(--j4-dn); }
 #su .sj-cog .sj-cgsh { flex: none; font-size: var(--j4-small); }
 #su .sj-cog .sj-cgnone { margin-top: 12px; font-size: var(--j4-body); color: var(--j4-ink); }
+#su .su-still { display: grid; gap: 2px; margin: 12px 0; padding: 10px 14px; border-left: 4px solid var(--j4-dn); border-radius: 0 16px 16px 0; background: #F3F8F6; } /* 「왜 사?」 값이 멈춘 회사(주문 1201-2313) */
+#su .su-still .su-stillk { font-size: var(--j4-body); font-weight: 800; color: var(--j4-ink); }
+#su .su-still .su-stillt { margin: 0; font-size: var(--j4-body); font-weight: 600; color: var(--j4-ink); }
 #su .sj-cog .sj-cgst { display: grid; gap: 4px; margin-top: 12px; padding: 10px 14px 12px; border-left: 4px solid var(--j4-dn); border-radius: 0 16px 16px 0; background: #F3F8F6; } /* 값이 멈춘 회사(주문 1201-2119) — 빨강 아님(빨강은 오른 값에만) */
 #su .sj-cog .sj-cgstk { font-size: var(--j4-body); font-weight: 800; color: var(--j4-ink); }
 #su .sj-cog .sj-cgstt { font-size: var(--j4-body); font-weight: 600; color: var(--j4-ink); }

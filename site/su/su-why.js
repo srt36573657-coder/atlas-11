@@ -6,6 +6,7 @@ import {NEED, val, eQuizResult, eJournal} from '/su/su-six.js';
 import {h, s} from '/su/su-fig.js';
 import {whyPic, journalPic, groupInk, tallyInk} from '/su/su-sonja-ink.js'; // 먹그림(주문 1116-0300 — 옛 꽃잎 · 시간 줄 · 기둥 · 막대 그림을 지우고 손자병법 판으로)
 import {REASON_MAX, readBuys, noteOf, saveNote, setAct, moveNote, hasNote, worthOf, amtAt, w100Text, wonIn, wonKo, reasonIn} from '/su/su-note-core.js'; // 내 공책 · 지금 얼마?(주문 1130-1243 · 열쇠 su-buy-v1 · 이 휴대폰에만 · 매매일지 줄은 안 바꿈)
+import {seriesOf, stillOf, stillSay, STILL_HEAD, STILL_DO} from '/su/su-coval-core.js'; // 값이 멈춘 회사(주문 1201-2313 — 회사 쪽과 같은 셈 · 같은 글)
 import {tally} from '/next/tally.js'; // 합계 칸 신호(① 멈춤 · 약속) — 예전 앱 「왜 사?」와 같은 한 곳
 import {readStops, saveStop, stopDays} from '/su/su-stops.js'; // 「오늘은 안 사요」 멈춘 날(주문 1128-1038 · 이 휴대폰에만 · 신호 안 보냄 · 이어진 날은 세지 않음)
 
@@ -261,7 +262,10 @@ const mineBox = o => (hasNote(o) ? h('div', {class: 'su-dmine'}, h('p', {class: 
 export async function vQuiz(code0, X) {
   const {asOf, S} = await X.base();
   const code = code0 && CODE.test(code0) ? code0 : null;
-  const co = code ? await get(D.co(code)) : null, c = co?.c ?? null, name = typeof c?.name === 'string' ? c.name : null;
+  const [co, days] = code ? await Promise.all([get(D.co(code)), get('/atlas/data/days.json')]) : [null, null], c = co?.c ?? null, name = typeof c?.name === 'string' ? c.name : null;
+  // 값이 멈춘 회사(주문 1201-2313 · 사장님 2026-12-01(서울) 23:13 「응」 — 물음 「「왜 사?」 쪽에도 값이 멈춘 회사라고 알릴까요?」) — 첫 질문 답 셋 바로 위 · 결과 맨 위(회사 쪽과 같은 셈 · 같은 글)
+  const SR = co ? seriesOf(co, days, null) : null, ST = SR ? stillOf(SR) : null, SS = ST ? stillSay(ST, SR.d.at(-1)) : null; // 회사 값 줄(co)만 — 새 판까지 받으면 첫 질문이 늦게 뜸(느린 휴대폰)
+  const stillBox = full => (ST ? h('div', {class: 'su-still', role: 'note', 'data-since': ST.since ?? ''}, h('b', {class: 'su-stillk', text: STILL_HEAD}), SS?.since ? h('p', {class: 'su-stillt', text: SS.since}) : null, full ? h('p', {class: 'su-stillt', text: STILL_DO}) : null) : null);
   if (code && name) X.setCur({code, name, ind: typeof c.i === 'string' ? c.i : null});
   const Q = {i: 0, ans: new Array(WHY_QS.length).fill(null), J: null, saved: false};
   const tonesNow = () => Q.ans.map((k, i) => (k == null ? null : WHY_A[i][k][0]));
@@ -315,6 +319,7 @@ export async function vQuiz(code0, X) {
       act: [ch ? h('div', {class: 'su-reply su-prev ' + ch[0], role: 'status'}, h('p', {class: 'su-rk'}, h('i', {'aria-hidden': 'true', text: SHAPE[ch[0]]}), h('b', {text: SEEN + ' · ' + TONE_W[ch[0]]})), h('p', {class: 'su-rt2', text: ch[2]})) : null,
         h('ul', {class: 'su-ans', 'aria-label': '답 셋 · 누르면 바로 다음 질문'}, WHY_A[i].map(([tone, label], k) => h('li', {}, // 누르는 곳은 질문 바로 아래 · 첫 화면 안(주문 1120-0001)
           btn('su-a' + (a === k ? ' on' : ''), [h('i', {class: 'su-shape ' + tone, 'aria-hidden': 'true', text: SHAPE[tone]}), h('span', {text: label})], () => choose(i, k))))),
+        i === 0 ? stillBox(false) : null, // 값이 멈춘 회사 — 첫 질문 답 셋 바로 아래(답 셋은 질문 바로 아래 · 첫 화면 안 그대로 · 주문 1120-0001 · 1201-2313)
         i > 0 ? btn('su-qback', [h('i', {'aria-hidden': 'true', text: '‹'}), h('span', {text: '앞 질문'})], () => { Q.i = i - 1; redraw(); }) : null,
         nobuy(i + 1)], // 질문 어디서든 그만두기(공부 서른 9 · 10 · 28 — 그만둔 것은 실패가 아니라 멈춘 날)
       body: [h('p', {class: 'su-qwhy', text: WHY_WHY[i]}), h('p', {class: 'su-note', text: '답을 누르면 바로 다음 질문으로 가요. 답을 고치고 싶으면 「앞 질문」을 눌러요.'})],
@@ -344,7 +349,8 @@ export async function vQuiz(code0, X) {
         h('p', {class: 'su-note', text: Q.saved ? '오늘 답을 날짜와 함께 매매일지에 남겼어요. 한 달 뒤에 「그날 정한 대로 했어?」를 물어요.' : '이 휴대폰은 기록을 남길 수 없어요. 답은 이 화면에만 있어요.'}),
         h('a', {class: 'su-ask', href: '#/j'}, h('b', {text: '내 매매일지 보기'}), h('span', {text: '쌓인 답과 한 달 뒤 약속이 한곳에 있어요.'})),
         btn('su-qback su-again', [h('i', {'aria-hidden': 'true', text: '↺'}), h('span', {text: '다시 하기'})], () => { Q.i = 0; Q.ans.fill(null); Q.J = null; redraw(); })],
-      act: [fixQ != null ? btn('su-ask su-ask1 su-fix', [h('b', {text: WHY_FIX[fixQ]}), h('span', {text: '다른 답은 그대로 두고 이 질문만 다시 골라요.'})], () => { Q.fix = true; Q.i = fixQ; redraw(); }) : null, // 끝내는 대신 「다시 정해 보기」를 먼저(주문 1130-1243 · 사장님 14:07 「어」)
+      act: [stillBox(true), fixQ != null ? btn( // 값이 멈춘 회사면 결과 바로 아래 맨 위(주문 1201-2313)
+        'su-ask su-ask1 su-fix', [h('b', {text: WHY_FIX[fixQ]}), h('span', {text: '다른 답은 그대로 두고 이 질문만 다시 골라요.'})], () => { Q.fix = true; Q.i = fixQ; redraw(); }) : null, // 끝내는 대신 「다시 정해 보기」를 먼저(주문 1130-1243 · 사장님 14:07 「어」)
         h('a', {class: 'su-ask' + (fixQ != null ? ' su-ask2' : ' su-ask1'), href: '#/j'}, h('b', {text: '내 매매일지 보기'})), nobuy(12)].filter(Boolean), // 누르는 곳 하나는 그림 바로 아래 · 답을 다 하고도 안 사기로 했으면 「오늘은 안 사요」(주문 1128-1038)
       next: {href: '#/j', label: '내 기록은 몇 번?', step: 5}, asOf, S, note: '답과 기록은 이 휴대폰에만 남아요.'};
   };
