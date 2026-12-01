@@ -868,7 +868,26 @@ export const glFlowCo = (L, amt, name) => { const m = new Map(); for (const t of
 export const GL_COTAP = '회사 줄을 누르면 그 회사 쪽이 열려요.'; // 회사 줄 누르기 알림 한 줄(주문 1201-1144)
 /* 회사 줄 = 회사 쪽 고리(#/c/번호 · 주문 1201-1144 · 사장님 2026-12-01(서울) 11:44 「응」 — 물음 「목록에서 회사 이름을 누르면 그 회사 쪽이 열리게 할까요?」)
    줄 하나가 통째로 고리(48 넘게 · 꺾쇠 ›) · 빈 칸(null)은 넣지 않음 — 회사가 열 곳 아래인 날은 「더 보기」가 없어 「null」 글이 붙던 것을 고침 */
-function glDayFlow(x) {
+/* 회사 쪽에서 뒤로 오면 보던 날 카드가 열린 채 그 자리로(주문 1201-1316 · 사장님 2026-12-01(서울) 13:16 「응」 — 물음 「보던 카드가 열린 채 그 자리로 오게 할까요?」)
+   회사 줄을 누를 때 지금 쪽 기록(history.state)에 적음 — 날 · 회사 번호 · 산 것/판 것 · 그 줄이 화면에서 있던 높이 · 「더 보기」를 편 목록
+   그 기록은 그 쪽 기록에만 붙어서 뒤로 올 때(또는 그 쪽을 새로 고칠 때)만 씀 · 탭으로 새로 오면 기록이 없어 맨 위부터 · 휴대폰 저장소는 쓰지 않음 */
+const GL_BACK_DAY = /^\d{4}-\d{2}-\d{2}$/, GL_BACK_CODE = /^[0-9A-Z]{6}$/;
+const glBackOf = () => { try { const g = history.state?.gld; return g && GL_BACK_DAY.test(g.day) && GL_BACK_CODE.test(g.code) && (g.f === 'buy' || g.f === 'sell') && Number.isFinite(g.top) ? {day: g.day, code: g.code, f: g.f, top: g.top, more: Array.isArray(g.more) ? g.more.filter(f => f === 'buy' || f === 'sell') : []} : null; } catch { return null; } };
+const glBackKeep = (day, a, body) => { try {
+  const code = a.closest('li')?.dataset.code, f = a.closest('ol')?.dataset.f;
+  if (!GL_BACK_DAY.test(day) || !GL_BACK_CODE.test(code ?? '') || (f !== 'buy' && f !== 'sell')) return;
+  const more = [...body.querySelectorAll('ol.sj-gldxl')].filter(o => +o.dataset.n > GL_FLOW0 && !o.nextElementSibling?.matches('button.sj-gldxm')).map(o => o.dataset.f); // 「더 보기」를 편 목록
+  history.replaceState({...(history.state ?? {}), gld: {day, code, f, top: Math.round(a.getBoundingClientRect().top), more}}, '');
+} catch { /* 적지 못하면 그냥 맨 위부터 */ } };
+/** 쪽이 화면에 붙은 뒤(쪽 그리기가 맨 위로 올린 다음) 그 줄을 누를 때 있던 높이로 — 0.3초 뒤 한 번 더 맞춤(그 사이 손으로 내리지 않았을 때만) */
+const glBackScroll = (sec, st) => {
+  const at = () => sec.querySelector('li.sj-gldr[data-day="' + st.day + '"] ol.sj-gldxl[data-f="' + st.f + '"] > li[data-code="' + st.code + '"] > a.sj-gldxa') ?? sec.querySelector('li.sj-gldr[data-day="' + st.day + '"] details.sj-gldx');
+  const put = () => { const a = at(); if (a) window.scrollBy(0, a.getBoundingClientRect().top - st.top); return a; };
+  let n = 0; const go = () => { if (!sec.isConnected) { if (++n < 200) setTimeout(go, 50); return; }
+    requestAnimationFrame(() => { if (!put()) return; const y = window.scrollY; setTimeout(() => { if (Math.abs(window.scrollY - y) < 2) put(); }, 300); }); };
+  setTimeout(go, 0);
+};
+function glDayFlow(x, back = null) {
   const body = h('div', {class: 'sj-gldxb'});
   const part = (label, L, lab, amt) => { const co = glFlowCo(L, amt, x.nm), li = o => h('li', {'data-code': o.code}, h('a', {class: 'sj-gldxa', href: '#/c/' + o.code}, h('b', {'data-proper': '', text: o.name}), h('span', {text: NF.format(o.n) + '번 · ' + lab + ' ' + won(o.amt)}), h('i', {'aria-hidden': 'true', text: '›'})));
     if (!co.length) return [h('p', {class: 'sj-gldxh', text: '그날 ' + label + ' 0번 · 0곳'}), h('p', {class: 'sj-gldxn', text: '그날 ' + label + '이 없어요.'})];
@@ -878,30 +897,36 @@ function glDayFlow(x) {
     return [h('p', {class: 'sj-gldxh', text: '그날 ' + label + ' ' + NF.format(L.length) + '번 · ' + NF.format(co.length) + '곳'}), ol, more]; };
   const d = h('details', {class: 'sj-gldx', 'data-day': x.d},
     h('summary', {}, h('span', {class: 'sj-gldt', 'data-f': 'flow', text: '그날 산 돈 ' + won(x.buyW) + ' · 그날 판 돈 ' + won(x.sellW)}), chev()), body);
-  d.addEventListener('toggle', () => { if (d.open && !body.childElementCount) body.append(...[x.B.length || x.S.length ? h('p', {class: 'sj-gldxn sj-gldxt', text: GL_COTAP}) : null,
-    ...part('산 것', x.B, '산 돈', t => t.p0 * x.q), ...part('판 것', x.S, '판 돈', t => t.p1 * x.q)].filter(Boolean)); });
+  const build = () => { if (!body.childElementCount) body.append(...[x.B.length || x.S.length ? h('p', {class: 'sj-gldxn sj-gldxt', text: GL_COTAP}) : null,
+    ...part('산 것', x.B, '산 돈', t => t.p0 * x.q), ...part('판 것', x.S, '판 돈', t => t.p1 * x.q)].filter(Boolean)); };
+  d.addEventListener('toggle', () => { if (d.open) build(); });
+  body.addEventListener('click', e => { const a = e.target?.closest?.('a.sj-gldxa'); if (a) glBackKeep(x.d, a, body); }); // 회사 줄을 누르면 뒤로 올 자리를 적음(주문 1201-1316)
+  if (back?.day === x.d) { d.open = true; build(); for (const f of back.more) body.querySelector('ol.sj-gldxl[data-f="' + f + '"] + button.sj-gldxm')?.click(); } // 뒤로 오면 그 날 카드를 열고 편 목록도 펴 둠
   return d;
 }
 function glDaySec(R) {
   if (!R.length) return null;
   const L = [...R].reverse(), ol = h('ol', {class: 'sj-gldl'}), more = h('button', {class: 'sj-gldmore', type: 'button'});
+  const back0 = glBackOf(), back = back0 && L.some(x => x.d === back0.day) ? back0 : null; // 회사 쪽에서 뒤로 온 때만(주문 1201-1316)
   const row = x => { const st = stOfD(x.g), sd = x.dg == null ? null : stOfD(x.dg);
     return h('li', {class: 'sj-gldr', 'data-day': x.d, 'data-st': st},
       h('p', {class: 'sj-gldh'}, h('b', {text: mday(x.d) + '(' + glWk(x.d) + ')'}),
         sd ? h('span', {class: 'sj-gldd sj-res', 'data-st': sd}, shapeI(sd), h('span', {text: glVs('앞 장날', x.dg)})) : h('span', {class: 'sj-gldd', text: '첫날이에요'})),
       h('p', {class: 'sj-gldt', 'data-f': 'n', text: '산 것 ' + NF.format(x.nBuy) + '번 · 판 것 ' + NF.format(x.nSell) + '번 · 들고 있는 것 ' + NF.format(x.nHeld) + '번(' + NF.format(x.cHeld) + '곳)'}),
-      glDayFlow(x), // 하루에 산 돈 · 판 돈(주문 1201-0251) — 누르면 그날 회사마다 산 돈 · 판 돈(주문 1201-1021)
+      glDayFlow(x, back), // 하루에 산 돈 · 판 돈(주문 1201-0251) — 누르면 그날 회사마다 산 돈 · 판 돈(주문 1201-1021) · 뒤로 오면 열린 채(주문 1201-1316)
       h('p', {class: 'sj-gldt', 'data-f': 'won', text: '쓴 돈 ' + won(x.c) + ' · 그날 값 ' + won(x.v)}),
       h('p', {class: 'sj-gldg sj-res', 'data-st': st}, shapeI(st), h('span', {text: glVs('쓴 돈', x.g)}))); };
   let shown = 0;
   const fill = all => { const end = all ? L.length : Math.min(L.length, GL_DAY0); for (; shown < end; shown++) ol.append(row(L[shown])); const left = L.length - shown; more.hidden = left <= 0; more.textContent = left > 0 ? '남은 ' + NF.format(left) + '날 더 보기' : ''; };
-  more.addEventListener('click', () => fill(true)); fill(false);
+  more.addEventListener('click', () => fill(true)); fill(!!back && L.findIndex(x => x.d === back.day) >= GL_DAY0); // 보던 날이 처음 다섯 날 밖이면 모두 펴 둠(주문 1201-1316)
   const short = R.length < 20 ? ' 아직 기록이 ' + NF.format(R.length) + '일뿐이에요. 그래서 오르고 내린 것이 우연일 수 있어요.' : '';
-  return h('section', {class: 'sj-sec sj-glday', 'data-n': String(R.length), 'aria-label': '날마다 보기'},
+  const sec = h('section', {class: 'sj-sec sj-glday', 'data-n': String(R.length), 'aria-label': '날마다 보기'},
     h('h2', {class: 'sj-pfh2', text: '날마다 보기'}),
     h('p', {class: 'sj-gllead', text: '장이 열린 날마다 센 값이에요. 그날 마지막 값으로 셌어요. 새 날이 위예요.' + short}),
     ol, more,
     h('p', {class: 'sj-gllead', text: '「그날 값」은 두 가지를 더한 값이에요. 그날 들고 있던 것의 마지막 값과, 그때까지 판 돈이에요. 모두 가짜 돈이에요.'}));
+  if (back) glBackScroll(sec, back); // 그 줄이 있던 높이로(주문 1201-1316)
+  return sec;
 }
 /* 꾀별 이름표 한 줄(주문 1127-1137 · 사장님 2026-11-27(서울) 11:37 「매수한 비중이라고 표기하고 그래서 수익률이 얼마인지도 표기하라」 · docs/design/record-2026-11-27/order-1137.txt)
    윗줄 = 점 · 꾀 이름 · 「산 비중 ○프로」(모든 산 돈 가운데 그 꾀가 쓴 몫 · 동그라미 조각과 같은 셈) · 아랫줄 = 「산 돈 ○원」 · 「수익률 ▲ ○프로」(그 꾀의 지금 값 ÷ 산 돈 − 1)
