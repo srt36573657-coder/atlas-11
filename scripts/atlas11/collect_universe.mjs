@@ -21,7 +21,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {fetchWithRetry, parseFchartXml} from './collect_naver.mjs';
-import {QUALITY52, QT180, I36, S365, N365, selectQualityTrend, selectIndustry36, selectSub365, selectSplit365, parseKindCorpList, industryNameFrom, parseIndustryList, BUNDLE_SCHEMA, UNIVERSE_SCHEMA, parseMarketValueJson, parseMarketSumHtml, parseUpjongList, parseIntegration, parseFinanceJson, notCommon, parseCopAnalysisHtml, financeMetrics, historyCheck, selectQuality52, buildNextInput, whyLine} from '../../lib/atlas11/universe.mjs';
+import {QUALITY52, QT180, I36, S365, N365, N365_V2, selectQualityTrend, selectIndustry36, selectSub365, selectSplit365, parseKindCorpList, industryNameFrom, parseIndustryList, BUNDLE_SCHEMA, UNIVERSE_SCHEMA, parseMarketValueJson, parseMarketSumHtml, parseUpjongList, parseIntegration, parseFinanceJson, notCommon, parseCopAnalysisHtml, financeMetrics, historyCheck, selectQuality52, buildNextInput, whyLine} from '../../lib/atlas11/universe.mjs';
 import {groupIdOfSector} from '../../lib/atlas11/groups.mjs';
 
 const sha = s => createHash('sha256').update(s).digest('hex');
@@ -194,7 +194,7 @@ export function lastCompletedSession(sessions, now) {
 
 /** bundle → proposal + 새 입력 (쓰지는 않음) */
 /** 규칙 판 이름 → 규칙(기본은 config/atlas11/universe.json 의 selectRules · 없으면 q52-v2) */
-export const RULE_SETS = Object.freeze({'q52-v2': QUALITY52, 'qt180-v1': QT180, 'i36-v1': I36, 's365-v1': S365, 'n365-v1': N365});
+export const RULE_SETS = Object.freeze({'q52-v2': QUALITY52, 'qt180-v1': QT180, 'i36-v1': I36, 's365-v1': S365, 'n365-v1': N365, 'n365-v2': N365_V2});
 export function proposeFromBundle(bundle, {input, now, rules = QUALITY52}) {
   const sessions = input.calendar.sessions, asOf = lastCompletedSession(sessions, bundle.now ?? now), day = kst(bundle.now ?? now).slice(0, 10);
   const candidates = candidatesFromBundle(bundle, {sessions, asOf, input});

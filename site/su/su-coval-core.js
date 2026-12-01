@@ -103,6 +103,32 @@ export function stillSay(ST, ref = null) {
   const a = dayText(ST.since, ref), b = dayText(ST.got, ref);
   return {since: a ? a + '부터 같은 값이에요.' : null, got: b ? b + ' 뒤로는 값을 받지 못했어요.' : null};
 }
+/** 365곳 빈자리 채우기(n365-v2 · 주문 1202-0214 · 사장님 2026-12-02 02:14 「… 토론해 그런 다음 최고에 선택을 해서 만들어내」 · 심판 결정 F′)
+ *  새 판 manifest — universeNext(바꾸기 전 · from = 바꿀 장날) · universeSet(바꾼 뒤) 의 refill = [{industry, out: {code, name, since}, in: {code, name}}] · held = [{industry, code, name}](대신할 회사가 없어 그대로 둔 회사)
+ *  → null | {side: 'out' | 'in' | 'held', when: 'soon' | 'done', on: 바꿀 장날 | null, other: 짝 회사 이름 | null, industry} */
+export function refillOf(mf, code) {
+  const c = String(code ?? ''), nm = x => typeof x === 'string' && x ? x : null;
+  for (const [U, when] of [[mf?.universeNext, 'soon'], [mf?.universeSet, 'done']]) {
+    if (!U || typeof U !== 'object') continue;
+    const rows = Array.isArray(U.refill) ? U.refill : [], o = rows.find(r => r?.out?.code === c), i = rows.find(r => r?.in?.code === c), h = (Array.isArray(U.held) ? U.held : []).find(x => x?.code === c);
+    const on = when === 'soon' ? dayOf(U.from) : null;
+    if (o) return {side: 'out', when, on, other: nm(o.in?.name), industry: o.industry ?? null};
+    if (i) return {side: 'in', when, on, other: nm(i.out?.name), industry: i.industry ?? null};
+    if (h) return {side: 'held', when, on: null, other: null, industry: h.industry ?? null};
+  }
+  return null;
+}
+/** 빈자리 글 — {head, lines[], pair: {k, name} | null, tail[]} · 쉬운 말 · 한 문장 30자 안 · 짝 회사 이름은 따로 한 줄(남의 이름 data-proper — 토씨를 붙이지 않음)
+ *  고르기를 권하는 말 없음(「좋아서 고른 게 아니라 순서대로예요」 — 토론 3번 초보·어르신 자리 · 심판: 「넣었어요」가 「사라」로 읽히지 않게) · ref = 마지막 값의 날(해가 다르면 해를 붙임) */
+export function refillSay(R, ref = null) {
+  if (!R) return null;
+  const soon = R.when === 'soon', on = soon && R.on ? dayText(R.on, ref) : null;
+  if (R.side === 'held') return {head: '365곳에 그대로 있어요', lines: ['같은 업종에 대신할 회사가 없어 그대로 둬요.', '꾀와 가짜 돈은 이 회사를 고르지 않아요.'], pair: null, tail: ['다음 점검 때 다시 봐요.']};
+  if (R.side === 'out') return {head: soon ? '곧 365곳에서 빠져요' : '365곳에서 빠졌어요', lines: [soon ? (on ? '거래가 오래 멈춰서 ' + on + '에 빠져요.' : '거래가 오래 멈춰서 곧 빠져요.') : '거래가 오래 멈춰서 목록에서 빠졌어요.'],
+    pair: R.other ? {k: soon ? '대신 들어올 회사' : '대신 들어온 회사', name: R.other} : null, tail: ['옛 기록은 그대로 볼 수 있어요.']};
+  return {head: soon ? '곧 365곳에 들어와요' : '365곳에 들어왔어요', lines: [soon ? (on ? '같은 업종 다음 차례라서 ' + on + '에 들어와요.' : '같은 업종 다음 차례라서 곧 들어와요.') : '같은 업종 다음 차례라서 들어왔어요.'],
+    pair: R.other ? {k: soon ? '거래가 멈춰 빠질 회사' : '거래가 멈춰 빠진 회사', name: R.other} : null, tail: ['좋아서 고른 게 아니라 순서대로예요.']};
+}
 /** 조심할 것 하나 글 → null | {none: true} | {v: '52.1원', from: '6월 18일 362,500원에서', to: '11월 6일 188,700원까지 내렸어요.'} · ref = 마지막 값의 날 */
 export function dropSay(D, ref = null) {
   if (!D) return null;

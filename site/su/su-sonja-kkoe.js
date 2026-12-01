@@ -22,7 +22,7 @@ import {stance3, STANCES} from '/su/su-stance.js'; // 세 태세(주문 1120-072
 import {picksOf, monthLow, dayCounts} from '/su/su-picks.js';
 import {findBox} from '/su/su-find.js'; // 회사 찾기(주문 1120-1447 — 회사 탭 맨 위)
 import {coSix, coGlance, coWork, coMoney, coWatch, coPast, coLinkSec} from '/su/su-coval.js'; // 회사 쪽 여섯 칸(주문 1130-1243 · C05)
-import {seriesOf, sectorText} from '/su/su-coval-core.js';
+import {seriesOf, sectorText, refillOf} from '/su/su-coval-core.js';
 import {thenNowOf, w100Text} from '/su/su-note-core.js'; // 그때와 지금(주문 1130-1243 · 한눈에 7단 길 바로 아래)
 import {ledgerOf, ledFind, tradesOf, ledgerView, LEDGER_VIEWS, LEDGER_SPANS, LEDGER_RES, LEDGER_SORTS, LEDGER_PICK0, judgeOf, judgeLines, judgeTail, JUDGE_DAYS, sameAgeOf, sameText} from '/su/su-ledger-core.js'; // 장부(주문 1120-1705) · 장부에서 회사 찾기(주문 1120-1804) // 회사 쪽 값과 실적 · 더 알아보기(주문 1120-1447) // 여러 꾀가 고른 회사(주문 1120-0950) · 회사 쪽 날마다 고른 꾀 수(주문 1120-1040)
 /** 그림 속 이야기 네 막(주문 1117-0102) — 큰 그림 바로 아래 · 그림이 그 막에 오면 그 줄이 밝아짐(꾸밈 sj-story) */
@@ -38,6 +38,8 @@ const coUrl = c => '/atlas/data/co/' + c + '.json';
 const DAYS_URL = '/atlas/data/days.json', VIEW_MF = '/data/atlas11/view/manifest.json';
 const viewOf = async (get, code) => { const mf = await Promise.resolve(get(VIEW_MF)).catch(() => null), key = 'stocks/' + code + '.json';
   return mf?.files && typeof mf.files === 'object' && Object.hasOwn(mf.files, key) ? Promise.resolve(get('/data/atlas11/view/' + key)).catch(() => null) : null; };
+/** 새 판 manifest — 바뀔 묶음(universeNext) · 지금 묶음(universeSet)의 빈자리 채우기 줄을 회사 쪽 알림이 씀(주문 1202-0214) · 같은 manifest 를 한 번만 받음(get 은 주소마다 한 번) */
+const mfOf = async get => (await Promise.resolve(get(VIEW_MF)).catch(() => null)) ?? null;
 
 /* ── 자료 ── */
 /** 꾀 칸 자료(su21-s36.json)가 쓸 만한가 — 이름 · 뜻 · 고르는 법 · 묶음이 서른여섯 모두 있음 */
@@ -485,7 +487,7 @@ function coLedger(D, code, nameOf) {
 }
 export async function vCo36(X, code) {
   const [T, co, {S}, D, days, view0] = await Promise.all([load21(X.get), X.get(coUrl(code)), X.base(), Promise.resolve(X.get(DST)).catch(() => null),
-    Promise.resolve(X.get(DAYS_URL)).catch(() => null), viewOf(X.get, code).catch(() => null)]), g = await g36Of(X, T); // 날짜 · 새 판(주문 1130-1243)
+    Promise.resolve(X.get(DAYS_URL)).catch(() => null), viewOf(X.get, code).catch(() => null)]), g = await g36Of(X, T), U = await mfOf(X.get).catch(() => null); // 날짜 · 새 판(주문 1130-1243) · 지금 묶음(빈자리 채우기 · 주문 1202-0214)
   const view = view0?.code === code ? view0 : null;
   const DC = dayCounts(D, g.fallback ? null : g), pkN = DC.days.map(d => DC.cnt.get(d).get(code) ?? 0), pkBox = pkN.some(v => v > 0) ? coPickBox(DC.days, pkN) : null; // 날마다 고른 꾀 수(주문 1120-1040)
   const G = g, mine = G ? K36.filter(k => (G.lists[k] ?? []).slice(0, 7).some(c => String(c?.code) === code)) : [];
@@ -497,7 +499,7 @@ export async function vCo36(X, code) {
   const RB = rankOf(T), sun = okSun(T?.sun) ? T.sun : null, sorted = [...mine].sort((a, b) => (RB[a]?.i ?? 99) - (RB[b]?.i ?? 99) || kNo(a) - kNo(b));
   const sp = G ? sp36(G, code) : null, m = monOf(sp), bd = mday(G?.asOf?.board), mk = c?.market === 'KOSDAQ' ? '코스닥(작은 회사 시장)' : c?.market === 'KOSPI' ? '코스피(큰 회사 시장)' : null;
   const kick = [mk, sector ? sectorText(sector) + ' 분야' : null].filter(Boolean).join(' · ') || '회사'; // 「IT서비스」 → 「정보 기술 서비스」(한국어 화면 영어 글자 0 · 주문 1130-1243)
-  const SR = seriesOf(co, days, view), X6 = coSix(co, view, SR, G?.asOf?.board); // 날짜는 하나로(C05 ⑥) · 바탕 날 = 값이 멈춘 회사의 「값을 받지 못한 날」 셈(주문 1201-2119) — 새 판이 새것이면 지금 값 · 어제 · 한 달은 새 판 값
+  const SR = seriesOf(co, days, view), X6 = {...coSix(co, view, SR, G?.asOf?.board), RF: refillOf(U, code)}; // 날짜는 하나로(C05 ⑥) · 바탕 날 = 값이 멈춘 회사의 「값을 받지 못한 날」 셈(주문 1201-2119) — 새 판이 새것이면 지금 값 · 어제 · 한 달은 새 판 값
   const line = sp ? h('figure', {class: 'sj-coline', 'data-mon': m ?? 'na', 'aria-label': '한 달 꺾은선 · 한 달 전 ' + won(sp[0]) + ' · ' + (bd ? bd + ' ' : '') + '마지막 값 ' + won(sp[20]) + ' · ' + MONW[m]},
     ridgePic(sp, {down: m === 'dn'}), // 한 달 값 = 산등성이 먹선 · 마지막 봉우리에 작은 성(제4장 성을 살피다)
     h('figcaption', {}, h('span', {text: '한 달 전 ' + won(sp[0])}), h('span', {text: (bd ? bd + ' ' : '') + '마지막 값 ' + won(sp[20])}),

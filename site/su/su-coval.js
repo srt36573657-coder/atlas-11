@@ -9,7 +9,7 @@ import {h, s} from '/su/su-fig.js';
 import {head, endSeal, chev} from '/su/su-sonja.js';
 import {stepTag} from '/su/su-sonja-top.js';
 import {COSIX_RULE, glanceOf, moveSay, dropOf, dropSay, spansOf, finRows, FIN_K, finVal, shrinkOf, shrinkSay, opSays, debtOf, debtSay, newsOf, newsRow, warnSays,
-  doSay, doNote, dayText, wonText, yearName, YEAR_N, sectorText, stillOf, stillSay, STILL_HEAD, STILL_DO, STILL_DROP, STILL_SPAN} from '/su/su-coval-core.js';
+  doSay, doNote, dayText, wonText, yearName, YEAR_N, sectorText, stillOf, stillSay, STILL_HEAD, STILL_DO, STILL_DROP, STILL_SPAN, refillSay} from '/su/su-coval-core.js';
 const NF = new Intl.NumberFormat('ko-KR');
 const ok = v => typeof v === 'number' && Number.isFinite(v);
 
@@ -62,7 +62,14 @@ export function coGlance({name, kick, X6}) {
       h('div', {class: 'sj-cgends', 'aria-hidden': 'true'},
         h('p', {class: 'sj-cglo'}, h('span', {text: '가장 낮을 때'}), h('b', {text: wonText(G.lo)})),
         h('p', {class: 'sj-cghi'}, h('span', {text: '가장 높을 때'}), h('b', {text: wonText(G.hi)}))),
-      h('p', {class: 'sj-cgcap', 'aria-hidden': 'true', text: td ? '막대 위 점이 지금 값이에요.' : '막대 위 점이 그날 값이에요.'})) : null);
+      h('p', {class: 'sj-cgcap', 'aria-hidden': 'true', text: td ? '막대 위 점이 지금 값이에요.' : '막대 위 점이 그날 값이에요.'})) : null,
+    refillNote(X6.RF, G?.day ?? null));
+}
+/** 365곳 빈자리 칸(주문 1202-0214) — 뺀 회사 · 들어온 회사 쪽 한눈에 맨 아래 · 파랑 왼쪽 줄(멈춤 칸과 같은 틀) · 고르기를 권하는 말 없음 */
+function refillNote(RF, ref = null) {
+  const R = refillSay(RF, ref);
+  return R ? h('div', {class: 'sj-cgrf', role: 'note', 'data-refill': RF.side, 'data-when': RF.when}, h('b', {class: 'sj-cgrfk', text: R.head}), ...R.lines.map(t => h('p', {class: 'sj-cgrft', text: t})),
+    R.pair ? h('p', {class: 'sj-cgrft sj-cgrfp'}, h('span', {class: 'sj-cgrfpk', text: R.pair.k}), ' ', h('b', {'data-proper': '', text: R.pair.name})) : null, ...R.tail.map(t => h('p', {class: 'sj-cgrft', text: t}))) : null;
 }
 
 /** ② 하는 일 — 회사가 쓴 말을 쉬운 말로(표에 없는 말이 남으면 분야 이름 · 지어내지 않음 · C05 ②) */

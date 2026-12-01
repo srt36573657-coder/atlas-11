@@ -3046,6 +3046,13 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
   const MF55 = await J('/data/atlas11/view/manifest.json').catch(() => null);
   let still = null, stillW = null;
   for (const x of Array.isArray(MF55?.late) ? MF55.late : []) { const code = String(x?.code ?? ''); if (!/^[0-9A-Z]{6}$/.test(code)) continue; const w = await co6Want(code).catch(() => null); if (w?.still) { still = code; stillW = w; break; } }
+  // 365곳 빈자리 채우기(주문 1202-0214) — 새 판 universeNext(바꾸기 전 · from = 바꿀 장날) · universeSet(바꾼 뒤)의 refill · held(대신할 회사가 없어 그대로 둔 회사)
+  //   뺀 회사는 바꾼 뒤 late 에 없으므로 멈춘 회사 검사도 뺀 회사로 이어 감(회사 쪽은 co 값 줄로 그대로)
+  const ok6 = c => /^[0-9A-Z]{6}$/.test(String(c ?? ''));
+  const RFU = [[MF55?.universeNext, 'soon'], [MF55?.universeSet, 'done']].filter(([U]) => U && typeof U === 'object');
+  const RF55 = RFU.flatMap(([U, when]) => (Array.isArray(U.refill) ? U.refill : []).filter(r => ok6(r?.out?.code) && ok6(r?.in?.code)).map(r => ({...r, when, on: when === 'soon' ? String(U.from ?? '') : null})));
+  const HD55 = RFU.flatMap(([U, when]) => (Array.isArray(U.held) ? U.held : []).filter(x => ok6(x?.code)).map(x => ({...x, when})));
+  if (!still) for (const r of RF55) { const w = await co6Want(r.out.code).catch(() => null); if (w?.still) { still = r.out.code; stillW = w; break; } }
   if (still) {
     const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: 'reduce'});
     await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
@@ -3089,11 +3096,31 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
     check(!errs.length, W + '자) 화면 오류 0', errs.slice(0, 3).join(' / '));
     await ctx.close();
   } else check(true, W + '자) 값이 멈춘 회사 — 새 판 late 에 없어 건너뜀(주문 1201-2119)', '');
+  if (RF55.length || HD55.length) { // 365곳 빈자리 칸(주문 1202-0214 · 사장님 2026-12-02 02:14 「… 토론해 그런 다음 최고에 선택을 해서 만들어내」 · 심판 결정 F′) — 뺄(뺀) 회사 · 들어올(들어온) 회사 · 그대로 둔 회사 · 보통 회사 칸 0
+    const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: 'reduce'});
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const rf = async code => { await open(p, '#/c/' + code); await p.waitForFunction(() => !!document.querySelector('#su main.sj-page[data-page="co"] > section.sj-cog'), null, {timeout: 15000}).catch(() => {}); await p.waitForTimeout(300);
+      return p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), b = document.querySelector('#su main.sj-page[data-page="co"] > section.sj-cog > .sj-cgrf'), r = b?.getBoundingClientRect();
+        return b ? {side: b.getAttribute('data-refill'), when: b.getAttribute('data-when'), k: t(b.querySelector('.sj-cgrfk')), lines: [...b.querySelectorAll('.sj-cgrft')].map(t), name: t(b.querySelector('[data-proper]')), w: r ? Math.round(r.right) : null, fs: parseFloat(getComputedStyle(b.querySelector('.sj-cgrft')).fontSize)} : null; }); };
+    const md = d => /^\d{4}-\d{2}-\d{2}$/.test(d ?? '') ? +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일' : null, bad = [], fit = g => g.w <= 390 && g.fs >= 17;
+    for (const r of RF55) {
+      const soon = r.when === 'soon', on = soon ? md(r.on) : null, o = await rf(r.out.code), i = await rf(r.in.code);
+      const wantO = soon ? ['곧 365곳에서 빠져요', on ? '거래가 오래 멈춰서 ' + on + '에 빠져요.' : '거래가 오래 멈춰서 곧 빠져요.', '대신 들어올 회사'] : ['365곳에서 빠졌어요', '거래가 오래 멈춰서 목록에서 빠졌어요.', '대신 들어온 회사'];
+      const wantI = soon ? ['곧 365곳에 들어와요', on ? '같은 업종 다음 차례라서 ' + on + '에 들어와요.' : '같은 업종 다음 차례라서 곧 들어와요.', '거래가 멈춰 빠질 회사'] : ['365곳에 들어왔어요', '같은 업종 다음 차례라서 들어왔어요.', '거래가 멈춰 빠진 회사'];
+      if (!(o && o.side === 'out' && o.when === r.when && o.k === wantO[0] && o.lines[0] === wantO[1] && o.lines[1] === wantO[2] + ' ' + r.in.name && o.name === r.in.name && o.lines.at(-1) === '옛 기록은 그대로 볼 수 있어요.' && fit(o))) bad.push(['뺀', r.out.code, o, wantO]);
+      if (!(i && i.side === 'in' && i.when === r.when && i.k === wantI[0] && i.lines[0] === wantI[1] && i.lines[1] === wantI[2] + ' ' + r.out.name && i.name === r.out.name && i.lines.at(-1) === '좋아서 고른 게 아니라 순서대로예요.' && fit(i))) bad.push(['들어온', r.in.code, i, wantI]);
+    }
+    for (const x of HD55) { const g = await rf(x.code); if (!(g && g.side === 'held' && g.k === '365곳에 그대로 있어요' && g.lines.join('|') === '같은 업종에 대신할 회사가 없어 그대로 둬요.|꾀와 가짜 돈은 이 회사를 고르지 않아요.|다음 점검 때 다시 봐요.' && fit(g))) bad.push(['그대로', x.code, g]); }
+    const n0 = await rf('005930');
+    check(!bad.length && !n0, W + '자) 365곳 빈자리 칸(' + [...RF55.map(r => r.out.code + ' → ' + r.in.code + ' ' + r.when), ...HD55.map(x => x.code + ' 그대로')].join(' · ') + ') — 뺄 · 뺀 회사 「곧 365곳에서 빠져요」 · 「365곳에서 빠졌어요」 + 대신 들어올 · 들어온 회사 · 들어올 · 들어온 회사 + 「좋아서 고른 게 아니라 순서대로예요.」 · 그대로 둔 회사 · 글 17 넘게 · 넘침 0 · 보통 회사(005930) 칸 0(주문 1202-0214)', JSON.stringify({bad, n0}).slice(0, 700));
+    check(!errs.length, W + '자) 빈자리 칸 화면 오류 0', errs.slice(0, 3).join(' / '));
+    await ctx.close();
+  } else check(true, W + '자) 365곳 빈자리 칸 — 새 판에 바뀔 · 바뀐 빈자리 없음 · 건너뜀(주문 1202-0214)', '');
   { // 영어판 — 여섯 칸에 한글 0(회사 이름 같은 남의 이름 data-proper 빼고 · 주문 1127-2320 영어판 · D07 「새 글마다 짝」)
     const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
     const p = await ctx.newPage(), left = [];
-    for (const code of [...CODES, still].filter(Boolean)) { // 값이 멈춘 회사도(주문 1201-2119 · 새 글 넷 · 날 글 둘의 영어 짝)
+    for (const code of [...new Set([...CODES, still, ...RF55.flatMap(r => [r.out.code, r.in.code]), ...HD55.map(x => x.code)].filter(Boolean))]) { // 값이 멈춘 회사도(주문 1201-2119 · 새 글 넷 · 날 글 둘의 영어 짝) · 빈자리 칸 회사도(주문 1202-0214)
       await p.goto(base + '/su/?hl=en#/c/' + code, {waitUntil: 'networkidle', timeout: 30000}).catch(() => {});
       await p.waitForFunction(() => document.documentElement.lang === 'en' && !!document.querySelector('#su main.sj-page[data-page="co"] > section.sj-cog'), null, {timeout: 15000}).catch(() => {}); await p.waitForTimeout(1200);
       const g = await p.evaluate(SIX => { const out = []; for (const s of SIX) { const e = document.querySelector('#su main.sj-page[data-page="co"] > ' + s); if (!e) { out.push('칸 없음 ' + s); continue; } const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const x = n.nodeValue.trim(); if (x && /[가-힣]/.test(x) && !n.parentElement.closest('[data-proper]')) out.push(x.slice(0, 30)); } }

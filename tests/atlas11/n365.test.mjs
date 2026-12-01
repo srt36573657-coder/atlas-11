@@ -53,18 +53,35 @@ test('실제 묶음: 10/5 09:11 원자료로 n365-v1 을 다시 고르면 저장
   assert.ok(ni.assets.every(a => a.prices.every(r => r.date <= '2026-10-02')));
 });
 
-test('지금 묶음: 설정·입력 = 365곳 제안 · 180곳 입력은 보관 · 업종마다 5곳 · 회사마다 한국거래소 업종 · 장부에 바꾼 기록', async () => {
+test('지금 묶음: 설정·입력 = 365곳 · 업종마다 5곳 · 회사마다 한국거래소 업종 · 장부에 바꾼 기록 — 빈자리 채우기(주문 1202-0214) 바꾸기 전 · 바꾼 뒤 모두', async () => {
+  // 주문 1202-0214(사장님 2026-12-02 02:14 「… 토론해 그런 다음 최고에 선택을 해서 만들어내」) — n365-v2 빈자리 채우기(reports/atlas11/universe/2026-12-02-refill)를 next 에 올림
+  //   바꾸기 전: current = 10-05 묶음(n365-v1) · next = 빈자리 채우기(바꾸는 날 2026-12-03 · 날마다 받기가 바꿈) · 입력 = 10-05 제안 365곳
+  //   바꾼 뒤: 입력 = 빈자리 채운 365곳(같은 차례 · 두 자리만 다름) · 옛 365곳 입력은 보관본 · 장부에 바꾼 기록(날마다 받기)
+  const V1 = 'u2-n365-v1-2026-10-05', V2 = 'u2-n365-v2-2026-12-02', REFILL = 'reports/atlas11/universe/2026-12-02-refill';
+  const sha = t => createHash('sha256').update(t).digest('hex');
   const cfg = await readJSON(UNIVERSE_CONFIG), text = await fs.readFile(path.join(root, 'public/data/input.json'), 'utf8'), input = JSON.parse(text);
-  assert.equal(cfg.current.id, 'u2-n365-v1-2026-10-05'); assert.equal(cfg.next, null); assert.equal(cfg.selectRules, 'n365-v1');
-  assert.equal(input.universe.id, cfg.current.id); assert.equal(input.assets.length, 365);
-  const ni = await readJSON(DIR + '/next-input.json');
-  assert.deepEqual(input.assets.map(a => a.code), ni.assets.map(a => a.code), '지금 입력의 회사 = 제안의 365곳(같은 차례)');
-  assert.equal(createHash('sha256').update(await fs.readFile(path.join(root, DIR + '/next-input.json'), 'utf8')).digest('hex'), cfg.current.inputSHA256, '설정이 가리키는 제안 입력 그대로');
+  const ni = await readJSON(DIR + '/next-input.json'), rnText = await fs.readFile(path.join(root, REFILL + '/next-input.json'), 'utf8'), rn = JSON.parse(rnText), rp = await readJSON(REFILL + '/proposal.json');
+  assert.equal(cfg.selectRules, 'n365-v2');
+  assert.ok([V1, V2].includes(cfg.current.id), cfg.current.id);
+  if (cfg.current.id === V1) {
+    assert.equal(cfg.next?.id, V2); assert.equal(cfg.next.switchOn, '2026-12-03'); assert.equal(cfg.next.count, 365); assert.equal(cfg.next.inputSHA256, sha(rnText), '설정이 가리키는 빈자리 채우기 입력 그대로');
+    assert.equal(sha(await fs.readFile(path.join(root, DIR + '/next-input.json'), 'utf8')), cfg.current.inputSHA256, '지금 묶음 = 10-05 제안 입력');
+    assert.equal(cfg.order.at, '2026-12-02 02:14 KST'); assert.ok(cfg.history.some(h => h.order?.at === '2026-10-05 09:22 KST'), '10-05 지시는 history 에 남음');
+  } else assert.equal(cfg.next, null);
+  // 빈자리 채우기 = 같은 차례 · 두 자리만 다름(통신 · 바이오 도구·서비스) · 방송 씨씨에스는 그대로(대신할 회사 없음 · 365곳을 지킴)
+  assert.equal(rp.id, V2); assert.equal(rp.ok, true); assert.equal(rn.universe.id, V2); assert.equal(rn.universe.previous, V1); assert.equal(rn.assets.length, 365);
+  assert.deepEqual(ni.assets.map((a, i) => [a.code, rn.assets[i].code]).filter(([x, y]) => x !== y), [['066410', '017670'], ['182400', '206640']]);
+  assert.deepEqual(rn.universe.held.map(h => [h.code, h.industry]), [['066790', '방송']]);
+  assert.deepEqual(rp.overlap.added, ['017670', '206640']); assert.deepEqual(rp.overlap.dropped, ['066410', '182400']); assert.deepEqual(rp.overlap.held, ['066790']);
+  // 지금 입력 = 바꾸기 전이면 10-05 제안 · 바꾼 뒤면 빈자리 채운 묶음(같은 차례)
+  assert.ok([V1, V2].includes(input.universe.id), input.universe.id); assert.equal(input.assets.length, 365);
+  assert.deepEqual(input.assets.map(a => a.code), (input.universe.id === V1 ? ni : rn).assets.map(a => a.code), '지금 입력의 회사 = 그 묶음 365곳(같은 차례)');
   const by = {}; for (const a of input.assets) by[a.industry] = (by[a.industry] ?? 0) + 1;
   assert.equal(Object.keys(by).length, 73); assert.ok(Object.values(by).every(v => v === 5));
   assert.ok(input.assets.every(a => a.ksic && a.sector), '회사마다 네이버 업종 · 한국거래소 업종');
   const retired = await readJSON(RETIRED_DIR + '/u2-i36-v1-2026-10-04.json'); assert.equal(retired.assets.length, 180);
   const ops = (await fs.readFile(path.join(root, 'reports/atlas11/ledger/operation/2026-10-05.jsonl'), 'utf8')).trim().split('\n').map(l => JSON.parse(l));
-  const sw = ops.find(r => r.body?.kind === 'universe_switch' && r.body.to === 'u2-n365-v1-2026-10-05');
+  const sw = ops.find(r => r.body?.kind === 'universe_switch' && r.body.to === V1);
   assert.ok(sw, '장부에 바꾼 기록'); assert.equal(sw.body.from, 'u2-i36-v1-2026-10-04'); assert.equal(sw.body.kept + sw.body.added, 365);
+  if (input.universe.id === V2) { const r1 = await readJSON(RETIRED_DIR + '/' + V1 + '.json'); assert.equal(r1.assets.length, 365, '옛 365곳 입력은 보관본'); assert.ok(r1.retiredOn >= '2026-12-03'); }
 });
