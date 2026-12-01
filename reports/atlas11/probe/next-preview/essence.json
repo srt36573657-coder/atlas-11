@@ -1,6 +1,6 @@
 {
  "schema": "kkolttori-essence-render-1",
- "at": "2026-12-01T16:17:56.287Z",
+ "at": "2026-12-01T18:25:15.414Z",
  "base": "http://127.0.0.1:8826",
  "shard": "1/1",
  "units": [
@@ -62,9 +62,9 @@
    "reasons": [],
    "notes": [],
    "counts": {
-    "old": "마지막으로 받은 때: ? 11월 2일 1시."
+    "old": "마지막으로 받은 때: ? 11월 2일 3시."
    }
   }
  ],
- "seconds": 8.4
+ "seconds": 12
 }
