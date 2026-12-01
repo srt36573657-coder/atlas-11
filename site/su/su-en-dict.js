@@ -771,6 +771,8 @@ export const EX = Object.freeze({
 "오늘 고른 꾀": "Picked today",
 "지난 기록이 없어요.": "No past record.",
 "오늘 고른 회사가 없어요.": "No company picked today.",
+"그날 산 것이 없어요.": "Nothing was bought that day.", // 날마다 카드를 누르면(주문 1201-1021)
+"그날 판 것이 없어요.": "Nothing was sold that day.",
 "한 번도 잃지 않았어요.": "Never lost.",
 "잃은 때가 열 번에 한 번도 안 돼요.": "Lost less than once in ten times.",
 "책 여섯 권은 꾀 묶음 여섯 개예요. 한 권에 꾀가 여섯 가지씩 있어요.": "The six books are six groups of ploys. Each book holds six ploys.",

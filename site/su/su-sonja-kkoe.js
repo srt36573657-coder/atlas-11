@@ -854,11 +854,30 @@ export function glDays(D) {
   return R.map(([d, c, v], j) => {
     const held = all.filter(t => t.d0 <= d && (t.how === 'h' || t.d1 > d));
     return {d, c, v, g: v - c, dg: j ? (v - c) - (R[j - 1][2] - R[j - 1][1]) : null, nBuy: all.filter(t => t.d0 === d).length, nSell: TR.sold.filter(t => t.d1 === d).length, nHeld: held.length, cHeld: new Set(held.map(t => t.code)).size,
-      buyW: all.filter(t => t.d0 === d).reduce((a, t) => a + t.p0 * TR.q, 0), sellW: TR.sold.filter(t => t.d1 === d).reduce((a, t) => a + t.p1 * TR.q, 0)};
+      buyW: all.filter(t => t.d0 === d).reduce((a, t) => a + t.p0 * TR.q, 0), sellW: TR.sold.filter(t => t.d1 === d).reduce((a, t) => a + t.p1 * TR.q, 0),
+      B: all.filter(t => t.d0 === d), S: TR.sold.filter(t => t.d1 === d), q: TR.q, nm: c => (Array.isArray(D.co?.[c]) && typeof D.co[c][0] === 'string' && D.co[c][0].trim() ? D.co[c][0].trim() : c)}; // 누르면 회사마다 산 돈 · 판 돈(주문 1201-1021)
   });
 }
 const GL_DAY0 = 5; // 처음 보이는 날 수(새 날부터) — 나머지는 「더 보기」
 const glVs = (lab, v) => (Math.round(v) === 0 ? lab + '과 같아요' : lab + '보다 ' + moved(v)); // 「앞 장날보다 ○원 늘었어요」 · 같으면 「앞 장날과 같아요」
+/** 그날 산 것 · 판 것을 회사마다 묶음 — [{code, name, n(번), amt(돈)}] · 돈 많은 차례(같으면 이름 차례) */
+export const GL_FLOW0 = 10; // 누르면 처음 보이는 회사 수(돈 많은 차례)
+export const glFlowCo = (L, amt, name) => { const m = new Map(); for (const t of L) { const o = m.get(t.code) ?? {code: t.code, name: name(t.code), n: 0, amt: 0}; o.n++; o.amt += amt(t); m.set(t.code, o); } return [...m.values()].sort((a, b) => b.amt - a.amt || a.name.localeCompare(b.name, 'ko')); };
+/* 날마다 카드의 「그날 산 돈 · 그날 판 돈」 줄 — 누르면 그날 산 회사 · 판 회사마다 몇 번 · 산 돈 · 판 돈(주문 1201-1021 · 사장님 2026-12-01(서울) 10:21 「그라고 그곳을 클릭하면 매수매도한 금액이 나오도록 해」)
+   산 돈 = 산 값 × 주 수 · 판 돈 = 판 값 × 주 수 · 회사 이름은 남의 이름(영어판에서도 그대로) · 펼칠 때 한 번만 그림 */
+function glDayFlow(x) {
+  const body = h('div', {class: 'sj-gldxb'});
+  const part = (label, L, lab, amt) => { const co = glFlowCo(L, amt, x.nm), li = o => h('li', {'data-code': o.code}, h('b', {'data-proper': '', text: o.name}), h('span', {text: NF.format(o.n) + '번 · ' + lab + ' ' + won(o.amt)}));
+    if (!co.length) return [h('p', {class: 'sj-gldxh', text: '그날 ' + label + ' 0번 · 0곳'}), h('p', {class: 'sj-gldxn', text: '그날 ' + label + '이 없어요.'})];
+    const ol = h('ol', {class: 'sj-gldxl', 'data-f': lab === '산 돈' ? 'buy' : 'sell', 'data-n': String(co.length)}, ...co.slice(0, GL_FLOW0).map(li)); // 돈 많은 열 곳 먼저 · 나머지는 단추로
+    const more = co.length > GL_FLOW0 ? h('button', {class: 'sj-gldmore sj-gldxm', type: 'button', text: '나머지 ' + NF.format(co.length - GL_FLOW0) + '곳 더 보기'}) : null;
+    more?.addEventListener('click', () => { ol.append(...co.slice(GL_FLOW0).map(li)); more.remove(); });
+    return [h('p', {class: 'sj-gldxh', text: '그날 ' + label + ' ' + NF.format(L.length) + '번 · ' + NF.format(co.length) + '곳'}), ol, more]; };
+  const d = h('details', {class: 'sj-gldx', 'data-day': x.d},
+    h('summary', {}, h('span', {class: 'sj-gldt', 'data-f': 'flow', text: '그날 산 돈 ' + won(x.buyW) + ' · 그날 판 돈 ' + won(x.sellW)}), chev()), body);
+  d.addEventListener('toggle', () => { if (d.open && !body.childElementCount) body.append(...part('산 것', x.B, '산 돈', t => t.p0 * x.q), ...part('판 것', x.S, '판 돈', t => t.p1 * x.q)); });
+  return d;
+}
 function glDaySec(R) {
   if (!R.length) return null;
   const L = [...R].reverse(), ol = h('ol', {class: 'sj-gldl'}), more = h('button', {class: 'sj-gldmore', type: 'button'});
@@ -867,7 +886,7 @@ function glDaySec(R) {
       h('p', {class: 'sj-gldh'}, h('b', {text: mday(x.d) + '(' + glWk(x.d) + ')'}),
         sd ? h('span', {class: 'sj-gldd sj-res', 'data-st': sd}, shapeI(sd), h('span', {text: glVs('앞 장날', x.dg)})) : h('span', {class: 'sj-gldd', text: '첫날이에요'})),
       h('p', {class: 'sj-gldt', 'data-f': 'n', text: '산 것 ' + NF.format(x.nBuy) + '번 · 판 것 ' + NF.format(x.nSell) + '번 · 들고 있는 것 ' + NF.format(x.nHeld) + '번(' + NF.format(x.cHeld) + '곳)'}),
-      h('p', {class: 'sj-gldt', 'data-f': 'flow', text: '그날 산 돈 ' + won(x.buyW) + ' · 그날 판 돈 ' + won(x.sellW)}), // 하루에 산 돈 · 판 돈(주문 1201-0251)
+      glDayFlow(x), // 하루에 산 돈 · 판 돈(주문 1201-0251) — 누르면 그날 회사마다 산 돈 · 판 돈(주문 1201-1021)
       h('p', {class: 'sj-gldt', 'data-f': 'won', text: '쓴 돈 ' + won(x.c) + ' · 그날 값 ' + won(x.v)}),
       h('p', {class: 'sj-gldg sj-res', 'data-st': st}, shapeI(st), h('span', {text: glVs('쓴 돈', x.g)}))); };
   let shown = 0;
