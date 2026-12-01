@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {buildBoard, validateBoard, universeNextOf, universeSetOf, companyOf, hidesPrediction, FORBIDDEN_KEYS} from '../../lib/atlas11/board.mjs';
+import {buildBoard, validateBoard, universeNextOf, universeSetOf, companyOf, hidesPrediction, FORBIDDEN_KEYS, stillAsks} from '../../lib/atlas11/board.mjs';
 import {buildViewFiles} from '../../scripts/atlas11/build_view.mjs';
 import {readJSON, INPUT_928} from './helpers.mjs';
 
@@ -35,6 +35,7 @@ test('판 묶음: 52곳(고른 차례 그대로) · 같은 판 이름 · 종가�
   assert.ok(m.market?.items?.length === 2 && m.market.items.every(i => Number.isFinite(i.close)), '시장 띠(코스피·코스닥)');
   assert.equal(validateBoard(files, {input, now: NOW}), true);
   assert.equal(universeSetOf(input).id, 'u1-sector52');
+  assert.ok(Array.isArray(m.still) && Array.isArray(m.asks)); assert.deepEqual(m.asks, stillAsks(m.still, m.asOf), '여쭐 일 = 오래 멈춘 곳 가운데 아직 아무도 정하지 않은 곳(주문 1202-0701)');
 });
 
 test('기사·공시 제목: 앞날을 짐작하는 말이 든 것은 싣지 않고 수만 적는다 · 실린 제목에는 그런 말이 하나도 없다', async () => {
