@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-kakao-1",
- "at": "2026-12-02T13:19:46.821Z",
+ "at": "2026-12-02T15:14:27.698Z",
  "base": "https://aaa7377.com",
  "all": true,
  "limit": null,
@@ -22,7 +22,7 @@
    }
   }
  },
- "seconds": 157,
+ "seconds": 141,
  "counts": {
   "routes": 241,
   "rows": 5810,
