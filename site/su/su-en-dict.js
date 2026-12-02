@@ -134,7 +134,7 @@ export const EX = Object.freeze({
 "살 차례": "To buy",
 "팔 차례": "To sell",
 "사고팔": "Trades",
-"사고팔 차례": "What to buy and sell",
+"사고팔 차례": "What the paper money buys and sells", // 「사라」로 읽히던 꼴을 뺌(주문 1202-1248 ⑤ · 본질 3)
 "탭 — 오늘 · 꾀 · 사고팔 · 멈춤 · 기록": "Tabs — Today · Ploys · Trades · Pause · Records",
 "살 차례와 팔 차례": "To buy and to sell",
 "이 꾀 기록 없음": "No record for this ploy",

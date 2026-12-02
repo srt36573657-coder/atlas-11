@@ -70,10 +70,11 @@ export function glanceOf(S, view = null) {
   const L = S.c[lo], H = S.c[hi];
   return {now, day, prev, prevDay, move: now - prev, gap, lo: L, loDay: S.d[lo] ?? null, hi: H, hiDay: S.d[hi] ?? null, pos: H > L ? (now - L) / (H - L) : 0.5, days: n - 1 - k};
 }
-/** 어제보다 한 줄 → null | {m: 'up' | 'dn' | 'eq', t} — 「어제보다 2,000원 내렸어요.」 · 새 판이 앞 장날을 빠뜨렸으면 「11월 11일보다 …」 */
-export function moveSay(G) {
+/** 어제보다 한 줄 → null | {m: 'up' | 'dn' | 'eq', t} — 「어제보다 2,000원 내렸어요.」 · 새 판이 앞 장날을 빠뜨렸으면 「11월 11일보다 …」 · today(한국 날)를 주면 값 날이 오늘이 아닐 때 「그날 2,000원 내렸어요.」 */
+export function moveSay(G, today = null) {
   if (!G) return null;
   const m = mOf(G.move), base = G.gap ? dayText(G.prevDay, G.day) : null;
+  if (!base && today && G.day && G.day !== today) return {m, t: m === 'eq' ? '그날은 값이 그대로였어요.' : '그날 ' + wonText(Math.abs(G.move)) + (m === 'up' ? ' 올랐어요.' : ' 내렸어요.')}; // 값 날이 오늘이 아니면 「어제보다」가 아니라 「그날」(주문 1202-1248 ② — 장날 오전 · 쉬는 날에 12월 1일 값을 11월 30일과 견주며 「어제보다」라 하던 것)
   return {m, t: m === 'eq' ? (base ? base + '과 같아요.' : '어제와 같아요.') : (base ? base + '보다 ' : '어제보다 ') + wonText(Math.abs(G.move)) + (m === 'up' ? ' 올랐어요.' : ' 내렸어요.')};
 }
 /** 조심할 것 하나(C05 ④ ⓐ · 손실 먼저) — 1년(또는 있는 만큼) 사이 가장 크게 떨어진 때: 그때까지 가장 높던 값(날)에서 바닥(날)까지 · 셈만(앞날 아님)

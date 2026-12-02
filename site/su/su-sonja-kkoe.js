@@ -279,7 +279,7 @@ function cardSparks(g, K, TK) {
 }
 /* ── 한눈 띠(주문 1130-1243 · C04 제안 2) — 쪽 맨 위: 날 · 가짜 돈 · 한 줄 설명 · 막대 서른여섯(늘어난 꾀 빨강 위 · 줄어든 꾀 파랑 아래 · 차례 그대로) · 「늘어난 꾀 ○ · 줄어든 꾀 ○ ›」
    큰 책 그림 · 긴 말(셈 풀이 · 세모 풀이 · 말씀)은 띠 아래 「이렇게 셌어요」 서랍으로 옮김(지우지 않음) · 「줄어든 꾀 ○ ›」 = 서랍(8등부터)을 열고 첫 줄어든 카드로 내려감(주소는 그대로) */
-function glanceBand(K, asOf) {
+function glanceBand(K, asOf, w = null) { // w = 맨 위 「몇 시 값」(whenOf · 주문 1202-1248 ①) — 장날 낮이면 띠 날 줄에 그때 시각
   const R = K.filter(x => rateOf(x) !== null), nUp = R.filter(x => x.st === 'up').length, nDn = R.filter(x => x.st === 'dn').length;
   const W = 340, H = 48, PX = 2, ds = R.map(x => rateOf(x) / 1e4), mU = Math.max(0, ...ds), mD = Math.max(0, ...ds.map(d => -d)), sc = mU + mD > 0 ? (H - 6) / (mU + mD) : 0, y0 = 3 + mU * sc;
   const bw = R.length ? (W - 2 * PX) / R.length : 0, f = v => Math.round(v * 10) / 10;
@@ -292,7 +292,7 @@ function glanceBand(K, asOf) {
     if (b && ol.hasAttribute('data-fold') && !ol.hasAttribute('data-open') && li.getBoundingClientRect().height === 0) b.click(); // 접힌 서랍(8등부터)을 먼저 엶
     li.scrollIntoView({block: 'start'}); li.querySelector('a')?.focus({preventScroll: true}); });
   return h('div', {class: 'sj-kg', 'data-up': String(nUp), 'data-dn': String(nDn)},
-    h('p', {class: 'sj-kgd', text: (mday(asOf) ? mday(asOf) + ' · ' : '') + '가짜 돈'}),
+    h('p', {class: 'sj-kgd', text: (w?.live ? mday(w.day) + ' ' + w.big + ' 값 · ' : mday(asOf) ? mday(asOf) + ' · ' : '') + '가짜 돈'}),
     h('p', {class: 'sj-kgl', 'data-say': '', text: '꾀마다 처음 넣은 100원이 지금 얼마인지 셌어요.'}),
     h('div', {class: 'sj-kgbox', role: 'img', 'aria-label': '서른여섯 꾀 가운데 늘어난 꾀 ' + nUp + ' · 줄어든 꾀 ' + nDn}, svg),
     h('p', {class: 'sj-kgn'}, h('span', {class: 'sj-kgup', text: '늘어난 꾀 ' + nUp}), low));
@@ -366,7 +366,7 @@ export async function vKkoeAll(X) {
   t36?.querySelector(':scope > a.sj-all')?.addEventListener('click', e => { const top = e.currentTarget.closest('main')?.querySelector(':scope > section.sj-krank, :scope > section.sj-kset'); if (!top) return; e.preventDefault(); top.scrollIntoView({block: 'start'}); });
   const homeTwo = T ? [sunSec(T), t36] : [];
   const kids = [
-    rated ? pageHead({kick: '삼십육계 · 요즘 많이 오른 차례', h1: '병법 서른여섯 가지', seal: '꾀', quote, more: [glanceBand(K, ST.asOf)]}) // 맨 위 한눈 띠(주문 1130-1243 C04 제안 2) — 큰 책 그림 · 긴 말은 차례 칸 끝 「이렇게 셌어요」 서랍(지우지 않고 옮김)
+    rated ? pageHead({kick: '삼십육계 · 요즘 많이 오른 차례', h1: '병법 서른여섯 가지', seal: '꾀', quote, more: [glanceBand(K, ST.asOf, whenOf(D))]}) // 맨 위 한눈 띠(주문 1130-1243 C04 제안 2) — 큰 책 그림 · 긴 말은 차례 칸 끝 「이렇게 셌어요」 서랍(지우지 않고 옮김)
     : pageHead({kick: '삼십육계 · 여섯 묶음', h1: '병법 서른여섯 가지', seal: '꾀', quote,
       say: '삼십육계는 옛날부터 전해 오는 꾀 서른여섯 가지예요. 여섯 묶음에 꾀가 여섯 가지씩 있어요.' + (sun ? ' 지금 같은 ' + sun.name + '에서 덜 잃은 차례도 함께 적었어요.' : ''),
       more: [fig, tap]}),

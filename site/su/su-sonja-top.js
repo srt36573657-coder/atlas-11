@@ -137,6 +137,8 @@ export function endSec(day, got = null, more = null) {
       h('a', {class: 'sj-fl', href: 'https://shin-yxy.gino.im/', target: '_blank', rel: 'noopener', 'aria-label': '천사 바로가기 · 새 창', text: '천사 ↗'})),
     h('p', {class: 'sj-safe sj-safe-end', text: SAFE}));
 }
+/** 쪽을 옮기면 읽기를 멈춤(주문 1202-1248 ④ — 앞 쪽 글을 계속 읽던 것 · 읽어 주기를 쓰는 곳은 이 파일 하나) */
+try { globalThis.addEventListener?.('hashchange', () => { try { globalThis.speechSynthesis?.cancel(); } catch { /* 읽어 주기가 없는 기기 */ } }); } catch { /* 창 없음 */ }
 /** 듣기 — 쪽의 큰 제목과 [data-say] 줄을 차례로 읽음(다시 누르면 멈춤) */
 function sayBtn() {
   const say = h('button', {class: 'sj-listen', type: 'button', 'aria-label': '읽어 주기', text: '듣기'});
@@ -145,7 +147,7 @@ function sayBtn() {
       const sy = window.speechSynthesis; if (!sy) return;
       if (sy.speaking) { sy.cancel(); return; }
       const t = [...document.querySelectorAll('#su .sj-h1, #su [data-say]')].map(e => e.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean).join('. ');
-      const u = new SpeechSynthesisUtterance(t); u.lang = 'ko-KR'; u.rate = 0.9; sy.speak(u);
+      const u = new SpeechSynthesisUtterance(t); u.lang = langNow() === 'en' || document.documentElement.lang === 'en' ? 'en-US' : 'ko-KR'; u.rate = 0.9; sy.speak(u); // 영어판은 영어 목소리(주문 1202-1248 ④)
     } catch { /* 읽어 주기가 없는 기기 */ }
   });
   return say;

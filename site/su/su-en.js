@@ -332,6 +332,8 @@ const RULES = [
   [/^어제보다 (₩[\d,]+) (올랐어요|내렸어요)\.$/, (m, w, way) => `${way === '올랐어요' ? 'Up' : 'Down'} ${w} from yesterday.`],
   [new RegExp(`^${MD}보다 (₩[\\d,]+) (올랐어요|내렸어요)\\.$`), (m, d, w, way) => `${way === '올랐어요' ? 'Up' : 'Down'} ${w} from ${d}.`],
   [/^어제와 같아요\.$/, () => 'Same as yesterday.'],
+  [/^그날 (₩[\d,]+) (올랐어요|내렸어요)\.$/, (m, w, way) => `${way === '올랐어요' ? 'Up' : 'Down'} ${w} that day.`], // 값 날이 오늘이 아닐 때(주문 1202-1248 ②)
+  [/^그날은 값이 그대로였어요\.$/, () => 'No change that day.'],
   [new RegExp(`^${MD}부터 같은 값이에요\\.$`), (m, d) => `Same price since ${d}.`], // 값이 멈춘 회사(주문 1201-2119)
   [new RegExp(`^${MD} 뒤로는 값을 받지 못했어요\\.$`), (m, d) => `No price came in after ${d}.`],
   [new RegExp(`^거래가 오래 멈춰서 ${MD}에 빠져요\\.$`), (m, d) => `Trading stopped for a long time, so it leaves on ${d}.`], // 365곳 빈자리 칸(주문 1202-0214)

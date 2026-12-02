@@ -71,3 +71,24 @@ test('영어판 — 띠 · 바꾼 글마다 영어(한국어 글 0)', async () =
   assert.equal(enText('오후 1시 1분'), '1:01 p.m.'); assert.equal(enText(w.kick), 'Price now · Dec 2');
   fs.rmSync(dir, {recursive: true, force: true});
 });
+
+// 스마트 진화 다섯(주문 1202-1248 · 사장님 2026-12-02(서울) 12:48 「진화를 스마트하개 하는방법을 학습한뒤 에이전트 360개 만들어 손자 병법을 중요한 곳들을 스마트하개 진화 시켜라」)
+//   공부 40 · 살피기 300 · 토론과 심판 20이 고른 「사실이 다른 곳」 고침 — 새 기능 0 · 고칠 때마다 막는 검사 하나(check_su 59 라) · 마) · 바) · 회사 쪽 moveT · 「왜 사?」 준비됨)
+test('진화 ② 회사 쪽 — 값 날이 오늘이 아니면 「어제보다」가 아니라 「그날」 · 오늘이면 그대로 · 앞 장날이 빠진 날은 그 날 이름 그대로', async () => {
+  const C = await import('../../site/su/su-coval-core.js');
+  assert.deepEqual(C.moveSay({move: -2000, gap: false, day: '2026-12-01'}, '2026-12-02'), {m: 'dn', t: '그날 2,000원 내렸어요.'});
+  assert.deepEqual(C.moveSay({move: 7800, gap: false, day: '2026-12-01'}, '2026-12-02'), {m: 'up', t: '그날 7,800원 올랐어요.'});
+  assert.deepEqual(C.moveSay({move: 0, gap: false, day: '2026-12-01'}, '2026-12-02'), {m: 'eq', t: '그날은 값이 그대로였어요.'});
+  assert.deepEqual(C.moveSay({move: -2000, gap: false, day: '2026-12-02'}, '2026-12-02'), {m: 'dn', t: '어제보다 2,000원 내렸어요.'}, '오늘 값이면 그대로');
+  assert.equal(C.moveSay({move: -50, gap: true, prevDay: '2026-11-11', day: '2026-11-13'}, '2026-12-02').t, '11월 11일보다 50원 내렸어요.', '빠진 날은 그 날 이름');
+  assert.deepEqual(C.moveSay({move: -2000, gap: false}), {m: 'dn', t: '어제보다 2,000원 내렸어요.'}, '오늘을 안 주면 옛 셈 그대로');
+  assert.ok(src('site/su/su-coval.js').includes("M = moveSay(G, today), td = G?.day === today;"));
+});
+
+test('진화 ① ③ ④ ⑤ — 꾀 탭 띠 시각 · 준비됨 머리 말 · 읽어 주기 멈춤 · 영어 목소리 · 영어 제목', () => {
+  const kk = src('site/su/su-sonja-kkoe.js'), why = src('site/su/su-why.js'), top = src('site/su/su-sonja-top.js'), dict = src('site/su/su-en-dict.js');
+  assert.ok(kk.includes("text: (w?.live ? mday(w.day) + ' ' + w.big + ' 값 · ' : mday(asOf) ? mday(asOf) + ' · ' : '') + '가짜 돈'") && kk.includes('more: [glanceBand(K, ST.asOf, whenOf(D))]'), '① 꾀 탭 띠');
+  assert.ok(why.includes("v === 'go' ? '그래서 정해 둔 대로만 해요. 사도 된다는 뜻이 아니에요.' :") && why.includes("'이 결과는 사도 된다는 뜻이 아니에요. 내 마음이 준비됐는지만 봐요.'"), '③ 머리 말 · 몸 글 그대로');
+  assert.ok(top.includes("globalThis.addEventListener?.('hashchange', () => { try { globalThis.speechSynthesis?.cancel(); }") && top.includes("u.lang = langNow() === 'en' || document.documentElement.lang === 'en' ? 'en-US' : 'ko-KR';") && !top.includes("u.lang = 'ko-KR';"), '④ 읽어 주기');
+  assert.ok(dict.includes('"사고팔 차례": "What the paper money buys and sells",') && !/What to buy/.test(dict), '⑤ 영어 제목');
+});

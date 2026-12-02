@@ -76,8 +76,9 @@ async function co6Want(code) {
     if (n <= 20) return null; let j = n - 1; while (j > 0 && c[j - 1] === c[n - 1]) j--; return n - 1 - j >= 20 ? {since: d[j] ?? null, sinceT: d[j] ? md(d[j], d[n - 1]) + '부터 같은 값이에요.' : null, got: DY.test(String(view?.date ?? '')) ? view.date : null, gotT: DY.test(String(view?.date ?? '')) ? md(view.date, d[n - 1]) + ' 뒤로는 값을 받지 못했어요.' : null, lastDay: d[n - 1] ?? null} : null; })(), sector: secT((typeof co?.c?.i === 'string' && co.c.i) || (typeof view?.group?.label === 'string' && view.group.label) || null), products: co?.c?.products ?? null};
   if (n >= 2) {
     const now = c[n - 1], prev = c[n - 2], day = d[n - 1], gap = src !== 'co' && view?.prevGap === true && view?.prevDate === d[n - 2], mv = now - prev, base = gap ? md(d[n - 2], day) : null;
+    const old = !base && !!day && day !== new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 값 날이 오늘(한국 날)이 아니면 「그날」(주문 1202-1248 ②)
     Object.assign(out, {now, nowT: won(now), dateT: day ? md(day) + ' 마지막 값이에요.' : '', m: mv > 0 ? 'up' : mv < 0 ? 'dn' : 'eq',
-      moveT: !mv ? (base ? base + '과 같아요.' : '어제와 같아요.') : (base ? base + '보다 ' : '어제보다 ') + won(Math.abs(mv)) + (mv > 0 ? ' 올랐어요.' : ' 내렸어요.')});
+      moveT: old ? (!mv ? '그날은 값이 그대로였어요.' : '그날 ' + won(Math.abs(mv)) + (mv > 0 ? ' 올랐어요.' : ' 내렸어요.')) : !mv ? (base ? base + '과 같아요.' : '어제와 같아요.') : (base ? base + '보다 ' : '어제보다 ') + won(Math.abs(mv)) + (mv > 0 ? ' 올랐어요.' : ' 내렸어요.')});
     const k = Math.max(0, n - 252); let lo = k, hi = k, pk = k, a = k, b = k, r = 0;
     for (let i = k + 1; i < n; i++) { if (c[i] < c[lo]) lo = i; if (c[i] > c[hi]) hi = i; if (c[i] > c[pk]) pk = i; const x = c[i] / c[pk] - 1; if (x < r) { r = x; a = pk; b = i; } }
     const yname = n - 1 - k >= 250 ? '1년' : '지난 ' + (n - 1 - k) + '번 장날';
@@ -261,6 +262,10 @@ for (const width of [390, 360, 320]) {
       check(WV.includes(res.h1) && !res.all.includes(WV_OLD) && !res.h1.startsWith('좋아'), W + '「왜 사?」 판정 이름 셋(준비됐어 · 반만 · 쉬어) · 「좋아, 정해 둔 대로만」 0(사도 된다는 말로 읽히지 않게 · 주문 1114-1306 ④) — ' + tag, res.h1);
       check(want.sell ? res.mean === SELL_SAY : !res.all.includes(SELL_SAY), W + '「왜 사?」 「떨어지면? → 안 정함」이면 큰 값 밑 「그래서」 줄 = 「' + SELL_SAY + '」 · 아니면 그 글 0 — ' + tag, res.mean);
       check(Array.isArray(res.rec?.answers) && res.rec.answers.length === 11 && res.rec.answers.every((k, i) => k === pick(i)) && res.rec.code === qc && res.rec.verdict === res.h1, W + '「왜 사?」 매매일지에 기록 한 줄(같은 열쇠 · 같은 꼴 · 누른 답 · 판정 글 = 화면) — ' + tag, JSON.stringify(res.rec ?? null).slice(0, 160));
+      if (want.v === WV[0]) { // 준비됨 — 머리 말 끝 「사도 된다는 뜻이 아니에요.」가 첫 화면 안 · 몸 글(같은 뜻 풀이)은 그대로(주문 1202-1248 ③)
+        const sd = await p.evaluate(() => { const s = document.querySelector('#su main section.sj-ph p.sj-do[data-say]'), r = s?.getBoundingClientRect(); return {t: (s?.textContent ?? '').trim(), bottom: r ? Math.round(r.bottom) : null, vh: innerHeight, body: [...document.querySelectorAll('#su main section.sj-body p.su-note')].some(e => (e.textContent ?? '').includes('이 결과는 사도 된다는 뜻이 아니에요.'))}; });
+        check(sd.t.endsWith('그래서 정해 둔 대로만 해요. 사도 된다는 뜻이 아니에요.') && sd.bottom != null && sd.bottom <= sd.vh && sd.body, W + '「왜 사?」 준비됨 결과 — 머리 말 끝 「사도 된다는 뜻이 아니에요.」 첫 화면 안 · 몸 글 풀이 그대로 — ' + tag, JSON.stringify(sd).slice(0, 300));
+      }
       pageRules(await measure(p), W + '「왜 사?」 결과 — ' + tag);
       return want;
     };
@@ -3266,7 +3271,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     // 라) 기록 한눈에 — 그때와 지금
     await open(p, '#/l/a'); await p.waitForTimeout(700);
     const tnLook = () => p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), m = document.querySelector('#su main.sj-page'), s = m?.querySelector(':scope > section.sj-tn'), secs = m ? [...m.querySelectorAll(':scope > section')] : [];
-      return {has: !!s, n1: m ? m.querySelectorAll(':scope > section.sj-tn').length : 0, prevWk: !!s?.previousElementSibling?.matches('section.sj-wk'), wkFirst: secs[0]?.matches('section.sj-wk') ?? false, h2: t(s?.querySelector(':scope > h2')), n: s?.dataset.n ?? null, day: s?.dataset.day ?? null, k: s?.dataset.k ?? null,
+      return {has: !!s, n1: m ? m.querySelectorAll(':scope > section.sj-tn').length : 0, prevWk: !!s?.previousElementSibling?.matches('section.sj-wk'), wkFirst: (secs[0]?.matches('section.sj-when') ? secs[1] : secs[0])?.matches('section.sj-wk') ?? false /* 맨 위 「몇 시 값」 띠 다음이 7단 길(주문 1202-1241) */, h2: t(s?.querySelector(':scope > h2')), n: s?.dataset.n ?? null, day: s?.dataset.day ?? null, k: s?.dataset.k ?? null,
         days: s?.querySelector('.sj-tnn')?.dataset.days ?? '', dayT: t(s?.querySelector('.sj-tnd')), nav: [...(s?.querySelectorAll('button.sj-tnp') ?? [])].map(b => [t(b), b.disabled]),
         rows: [...(s?.querySelectorAll('li.sj-tnr') ?? [])].map(li => ({code: li.dataset.code, hid: li.hidden, name: t(li.querySelector('.sj-tnh')), k: t(li.querySelector('.sj-tnk')), v: t(li.querySelector('.sj-tnv')), g: t(li.querySelector('.sj-tng'))})),
         cnt: [...(s?.querySelectorAll('ul.sj-tnc > li') ?? [])].map(li => [li.dataset.f, t(li.querySelector('span')), t(li.querySelector('b'))]), now: t(s?.querySelector('.sj-tnnow')),
@@ -3379,6 +3384,35 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     check(!off.length, W + width + ' 나) 띠가 없는 쪽 — ' + OFF.map(x => x[0]).join(' · ') + '(판 값뿐 · 정산 「지금」을 쓰지 않음)', JSON.stringify(off));
     check(!errs.length, W + width + ' 화면 오류 0', errs.slice(0, 3).join(' / '));
     await ctx.close();
+  }
+  { // 라) 꾀 탭 맨 위 띠 날 줄 — 장날 낮이면 기록 탭 띠와 같은 시각 「○월 ○일 오후 1시 1분 값 · 가짜 돈」 · 아니면 그대로 「○월 ○일 · 가짜 돈」(주문 1202-1248 ①)
+    const ctx = await browser.newContext({viewport: {width: 320, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
+    await QUIET(ctx); const p = await ctx.newPage();
+    await open(p, '#/k'); await p.waitForSelector('#su main.sj-page p.sj-kgd', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(200);
+    const g = await p.evaluate(() => { const e = document.querySelector('#su main.sj-page p.sj-kgd'), r = e?.getBoundingClientRect(); return {t: (e?.textContent ?? '').trim(), fs: e ? parseFloat(getComputedStyle(e).fontSize) : 0, w: r ? Math.round(r.right) : 0, over: document.documentElement.scrollWidth - innerWidth}; });
+    const wantK = L59 ? mdM(L59.day) + ' ' + hmM(L59.hm) + ' 값 · 가짜 돈' : DAYm.test(D59?.asOf ?? '') ? mdM(D59.asOf) + ' · 가짜 돈' : '가짜 돈';
+    check(g.t === wantK && g.fs >= 16.95 && g.over <= 0, W + '라) 꾀 탭 맨 위 띠 날 줄 = 「' + wantK + '」(기록 탭 띠와 같은 시각) · 17 넘게 · 넘침 0', JSON.stringify({g, wantK}));
+    await ctx.close();
+  }
+  { // 마) 읽어 주기 — 쪽을 옮기면 멈춤 · 한국어판 ko-KR · 영어판 en-US(가짜 읽기 장치로 셈 · 주문 1202-1248 ④)
+    const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
+    await QUIET(ctx);
+    await ctx.addInitScript(() => { const log = []; const fake = {speaking: false, speak(u) { log.push(['speak', u.lang]); this.speaking = true; }, cancel() { log.push(['cancel']); this.speaking = false; }};
+      Object.defineProperty(window, '__say', {value: log}); Object.defineProperty(window, 'speechSynthesis', {configurable: true, get: () => fake}); window.SpeechSynthesisUtterance = function (t) { this.text = t; this.lang = ''; }; });
+    const p = await ctx.newPage(), say = () => p.evaluate(() => ({log: window.__say.slice(), on: window.speechSynthesis.speaking}));
+    await open(p, '#/k'); await p.waitForSelector('#su .sj-dock .sj-listen', {timeout: 20000}).catch(() => {});
+    await p.click('#su .sj-dock .sj-listen').catch(() => {}); await p.waitForTimeout(200); const k1 = await say();
+    await p.evaluate(() => { location.hash = '#/l/a'; }); await p.waitForTimeout(600); const k2 = await say();
+    await p.goto(base + '/su/?hl=en#/k', {waitUntil: 'networkidle', timeout: 30000}).catch(() => {}); await p.waitForSelector('#su .sj-dock .sj-listen', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(1200);
+    await p.click('#su .sj-dock .sj-listen').catch(() => {}); await p.waitForTimeout(200); const e1 = await say();
+    const ok = JSON.stringify(k1.log) === JSON.stringify([['speak', 'ko-KR']]) && k1.on && k2.log.length >= 2 && JSON.stringify(k2.log.at(-1)) === JSON.stringify(['cancel']) && !k2.on && JSON.stringify(e1.log.at(-1)) === JSON.stringify(['speak', 'en-US']);
+    check(ok, W + '마) 읽어 주기 — 한국어판 ko-KR · 쪽을 옮기면 멈춤 · 영어판 en-US', JSON.stringify({k1, k2, e1}).slice(0, 400));
+    await ctx.close();
+  }
+  { // 바) 영어 사전 — 사라고 부추기는 꼴 0(「What to buy」 · 「buy now」 · 「you should buy」 · 주문 1202-1248 ⑤ · 본질 3)
+    const {EX: EX59} = await import(new URL('../../../site/su/su-en-dict.js', import.meta.url).href);
+    const pushy = Object.entries(EX59).filter(([, v]) => /\bwhat to buy\b|\byou should buy\b|\bbuy now\b|\bsell now\b/i.test(String(v)));
+    check(!pushy.length && EX59['사고팔 차례'] === 'What the paper money buys and sells', W + '바) 영어 사전 — 사라고 부추기는 꼴 0 · 「사고팔 차례」 = 가짜 돈이 사고파는 것', JSON.stringify(pushy.slice(0, 3)));
   }
   { // 다) 영어판
     const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});

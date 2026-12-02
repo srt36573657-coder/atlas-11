@@ -44,7 +44,7 @@ export function coSix(co, view, S, board = null) { // board = 바탕 날(값이 
 
 /** ① 한눈에 — 이름 · 시장 · 분야 → 지금 값 → 어제보다 → 1년 가장 낮을 때와 높을 때 막대 위 지금 점(C05 ①) */
 export function coGlance({name, kick, X6}) {
-  const G = X6.G, M = moveSay(G), td = G?.day === new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 주문 1130-1450 — 값이 오늘 것일 때만 「지금 값」(장중에는 앞 장날 마지막 값이라 「값」)
+  const G = X6.G, today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), M = moveSay(G, today), td = G?.day === today; // 주문 1130-1450 — 값이 오늘 것일 때만 「지금 값」(장중에는 앞 장날 마지막 값이라 「값」)
   const ST = X6.ST ?? null, SS = stillSay(ST, G?.day); // 값이 멈춘 회사(주문 1201-2119) — 「마지막 값」 날 · 「어제와 같아요」 · 1년 막대 대신 멈춘 날 · 값을 못 받은 날 · 멈춤 칸
   return h('section', {class: 'sj-sec sj-ph sj-cog', 'aria-label': name, 'data-rule': COSIX_RULE, 'data-src': X6.src},
     stepTag(3), // 걸음(날짜는 값 아래 한 번만 — C05 ⑥ 「날짜는 하나로」)
