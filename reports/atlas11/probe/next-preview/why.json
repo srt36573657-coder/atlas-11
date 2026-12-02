@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-why-4",
- "when": "2026-12-02T05:01:12.713Z",
+ "when": "2026-12-02T05:48:12.336Z",
  "base": "http://127.0.0.1:8826",
  "path": "/next/?dev=1",
  "all": true,
@@ -73,7 +73,7 @@
   "leftScreens": 113
  },
  "timing": {
-  "flowMs": 885,
+  "flowMs": 865,
   "taps": 23,
   "qTaps": 22,
   "qTapsOneTap1018": 11
