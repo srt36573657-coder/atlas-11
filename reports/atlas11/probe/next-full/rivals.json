@@ -1,58 +1,52 @@
 {
  "schema": "atlas11-next-rivals-1",
- "at": "2026-12-02T09:01:00.911Z",
+ "at": "2026-12-02T10:38:00.019Z",
  "base": "https://aaa7377.com",
  "asOf": "2026-12-02",
  "companies": 2557,
  "missing": 7,
  "all": true,
  "limit": null,
- "seconds": 513,
+ "seconds": 397,
  "time": {
-  "old": 281.9,
-  "new": 251.3,
-  "wall": 513.4,
+  "old": 93.9,
+  "new": 358.2,
+  "wall": 397.2,
   "opensOld": 5130,
   "opensNew": 5195,
-  "oldPct": 54.9,
-  "oldShare": 52.9
+  "oldPct": 23.6,
+  "oldShare": 20.8
  },
  "net": {
-  "req": 5163,
-  "retry": 30,
-  "waitSec": 520,
+  "req": 5137,
+  "retry": 4,
+  "waitSec": 4,
   "why": {
-   "HTTP 429": 8,
-   "ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR": 24
+   "HTTP 403": 4
   },
   "cut": 0,
   "page": {
-   "retry": 13,
-   "waitSec": 224,
+   "retry": 0,
+   "waitSec": 0,
    "blocked": 0,
-   "why": {
-    "net::ERR_SSL_PROTOCOL_ERROR": 2,
-    "다시 열기 망 탈": 2,
-    "오류 쪽": 9
-   }
+   "why": {}
   }
  },
  "counts": {
   "sec": {
    "pick": 0,
-   "compare": 509
+   "compare": 390
   },
   "글 마디": 54126,
   "숫자 낱말": 56493,
-  "막대 줄": 14881,
-  "회사": 2555,
-  "fail": 2,
-  "옛 쪽 화면 오류(참고 · 없는 번호의 회사 파일 404 등)": 8,
+  "막대 줄": 14892,
+  "회사": 2557,
   "경쟁 회사": 163,
   "없는 번호": 7,
+  "옛 쪽 화면 오류(참고 · 없는 번호의 회사 파일 404 등)": 7,
   "oldSnap": {
    "use": false,
-   "why": "바뀐 파일 2564개(/su/su-wrap.js · /atlas/data/core.json · /atlas/data/home.json)",
+   "why": "바뀐 파일 1828개(/atlas/data/core.json · /atlas/data/home.json · /atlas/data/comp.json)",
    "made": null,
    "inputs": 2572,
    "reads": 2564,
@@ -61,15 +55,6 @@
   "세 폭 화면": 30,
   "못 받은 파일 길": 6
  },
- "fails": [
-  [
-   "자료 없음",
-   "0001A0"
-  ],
-  [
-   "자료 없음",
-   "000210"
-  ]
- ],
- "ok": false
+ "fails": [],
+ "ok": true
 }
