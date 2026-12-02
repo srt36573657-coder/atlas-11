@@ -189,13 +189,13 @@ const RULES = [
   [/^([\d.,]+)억$/, (m, a) => '₩' + (num(a) / 10).toFixed(2) + 'B'],
   [/^([\d,]+)만$/, (m, a) => '₩' + (num(a) * 1e4).toLocaleString('en-US')],
   [new RegExp(`^그림 서른여섯 개 모두 눈금이 같아요\\. 맨 위가 (${P}), 점선이 0, 맨 아래가 (${P})예요\\.$`), (m, a, b) => `All 36 charts share one scale: top ${a}, dashed line 0, bottom ${b}.`],
-  [new RegExp(`^날마다 이 꾀가 쓴 돈이 몇 프로 늘거나 줄었는지 이은 꺾은선이에요\\. 맨 위가 (${P}), 점선이 0, 맨 아래가 (${P})예요\\.$`), (m, a, b) => `Each day, how many % this stratagem's money rose or fell. Top ${a}, dashed line 0, bottom ${b}.`],
+  [new RegExp(`^날마다 이 꾀의 산 돈이 몇 프로 늘거나 줄었는지 이은 꺾은선이에요\\. 맨 위가 (${P}), 점선이 0, 맨 아래가 (${P})예요\\.$`), (m, a, b) => `Each day, how many % this stratagem's money rose or fell. Top ${a}, dashed line 0, bottom ${b}.`],
   [new RegExp(`^장이 열린 날마다, 그날 종가로 센 값이에요\\. 새 날이 위예요\\. 기록이 (${N})일뿐이라, 오르고 내림이 우연일 수 있어요\\.$`), (m, n) => `Counted at each trading day's close. Newest first. Only ${n} days of records, so ups and downs may be chance.`],
   [new RegExp(`^(${N})번째 · (.+)$`), (m, a, t) => `Tab ${a} · ${EX[t] ?? t}`],
   [new RegExp(`^수익률 (${P}) · (${W}) (늘었어요|줄었어요)$`), (m, p, w, way) => `Return ${p} · ${signed(w, way)}`],
   [new RegExp(`^(.+?) 수익률$`), (m, d) => `Return on ${d}`],
   // 쉬운 말 기록 쪽(주문 1129-1340 · en-records) — 옛 틀은 그대로 두고 새 꼴을 더함
-  [new RegExp(`^날마다 이 꾀가 쓴 돈이 몇 프로 늘거나 줄었는지 이은 꺾은선이에요\\. 맨 위가 (${P})예요\\. 점선이 0이에요\\. 맨 아래가 (${P})예요\\.$`), (m, a, b) => `Each day, how many % this stratagem's money rose or fell. Top ${a}, dashed line 0, bottom ${b}.`],
+  [new RegExp(`^날마다 이 꾀의 산 돈이 몇 프로 늘거나 줄었는지 이은 꺾은선이에요\\. 맨 위가 (${P})예요\\. 점선이 0이에요\\. 맨 아래가 (${P})예요\\.$`), (m, a, b) => `Each day, how many % this stratagem's money rose or fell. Top ${a}, dashed line 0, bottom ${b}.`],
   [new RegExp(`^산 돈보다 (${P}) · (.+)$`), (m, p, rest) => `${p} vs. cost · ${enText(rest)}`],
   [/^([^가-힣]+)에는$/, (m, d) => `On ${d}`],
   [new RegExp(`^(${N})번째 꾀 (.+)$`), (m, a, k) => `Stratagem ${a} · ${nameEn(k)}`],
@@ -275,13 +275,13 @@ const RULES = [
   [new RegExp(`^산 몫 (${P})$`), (m, p) => `Share of cost ${p}`], // 옛 37 「산 비중」
   [new RegExp(`^지금 값 몫 (${P})$`), (m, p) => `Share of value ${p}`], // 옛 38 「지금 값 비중」
   [new RegExp(`^가장 많이 고른 분야는 (.+?)(?:이에요|예요) · (${N})번 가운데 (${N})번$`), (m, s, a, b) => `Most picked sector: ${secEn(s)} · ${b} of ${a}`], // 옛 39 「업종은」
-  [new RegExp(`^쓴 돈 (${W}) · 그날 값 (${W})$`), (m, a, b) => `Cost ${a} · value that day ${b}`], // 옛 44 「들인 돈」
+  [new RegExp(`^산 돈 (${W}) · 그날 값 (${W})$`), (m, a, b) => `Cost ${a} · value that day ${b}`], // 옛 44 「들인 돈」 · 옛 쉬운 말 이름(한 이름 「산 돈」 주문 1202-1919)
   [new RegExp(`^그날 산 돈 (${W}) · 그날 판 돈 (${W})$`), (m, a, b) => `Bought that day ${a} · sold that day ${b}`], // 하루에 산 돈 · 판 돈(주문 1201-0251)
   [new RegExp(`^그날 산 것 (${N})번 · (${N})곳$`), (m, a, b) => `Bought that day: ${a} · ${b} ${+b.replace(/,/g, '') === 1 ? 'company' : 'companies'}`], // 누르면 회사마다(주문 1201-1021)
   [new RegExp(`^그날 판 것 (${N})번 · (${N})곳$`), (m, a, b) => `Sold that day: ${a} · ${b} ${+b.replace(/,/g, '') === 1 ? 'company' : 'companies'}`],
   [new RegExp(`^(${N})번 · 산 돈 (${W})$`), (m, n, w) => `${n} · cost ${w}`],
   [new RegExp(`^(${N})번 · 판 돈 (${W})$`), (m, n, w) => `${n} · sold for ${w}`],
-  [new RegExp(`^쓴 돈보다 (${W}) (늘었어요|줄었어요)$`), (m, w, way) => `${signed(w, way)} vs. cost`], // 옛 50
+  [new RegExp(`^산 돈보다 (${W}) (늘었어요|줄었어요)$`), (m, w, way) => `${signed(w, way)} vs. cost`], // 옛 50 · 옛 쉬운 말 이름(한 이름 「산 돈」 주문 1202-1919)
   [new RegExp(`^장이 열린 날마다 센 값이에요\\. 그날 마지막 값으로 셌어요\\. 새 날이 위예요\\. 아직 기록이 (${N})일뿐이에요\\. 그래서 오르고 내린 것이 우연일 수 있어요\\.$`), (m, n) => `Counted on each trading day, at that day's closing price. Newest first. Only ${n} days of records so far, so ups and downs may be chance.`], // 옛 76
   [new RegExp(`^(.+?) 마지막 값으로 셌어요 · 모두 가짜 돈이에요$`), (m, d) => (d === '그날' ? "Counted at that day's close" : `Counted at the ${d} close`) + ' · all paper money'], // 옛 86 「종가로」
   [new RegExp(`^산 것 (${N})번 · 들고 있는 것 (${N})번 · 판 것 (${N})번\\. 모두 그날 마지막 값으로 (${N})주씩 샀다고 친 가짜 돈이에요\\.$`), (m, a, b, c, q) => `Bought ${a} · held ${b} · sold ${c}. All paper money: ${q} shares at that day's closing price.`], // 옛 91
@@ -339,8 +339,8 @@ const RULES = [
   [new RegExp(`^거래가 오래 멈춰서 ${MD}에 빠져요\\.$`), (m, d) => `Trading stopped for a long time, so it leaves on ${d}.`], // 365곳 빈자리 칸(주문 1202-0214)
   [new RegExp(`^같은 업종 다음 차례라서 ${MD}에 들어와요\\.$`), (m, d) => `It is next in line in the same industry, so it joins on ${d}.`],
   [new RegExp(`^「지금」은 ${MD} 값이에요\\. ${HM}에 받았어요\\. 장이 열린 날은 한 시간마다 새로 셈해요\\.$`), (m, d, ap, h, mm) => `"Now" is the price on ${d} (received ${tmEn(ap, h, mm)}). On market days it is recounted every hour.`], // 정산 한 시간마다(주문 1202-1033)
-  [new RegExp(`^두 셈은 (${W}) 달라요\\. 산 돈은 (${W})으로 같아요\\.$`), (m, a, b) => `The two counts differ by ${a}. The money spent is the same: ${b}.`], // 두 셈 띠(주문 1202-1655)
-  [new RegExp(`^두 셈이 같아요\\. 산 돈은 (${W})이에요\\.$`), (m, b) => `The two counts are the same. Money spent: ${b}.`],
+  [new RegExp(`^두 셈은 (${W}) 달라요\\. 산 돈은 (${W})으로 같아요\\.$`), (m, a, b) => `The two counts differ by ${a}. The cost is the same: ${b}.`], // 두 셈 띠(주문 1202-1655)
+  [new RegExp(`^두 셈이 같아요\\. 산 돈은 (${W})이에요\\.$`), (m, b) => `The two counts are the same. Cost: ${b}.`],
   [new RegExp(`^${HM}$`), (m, ap, h, mm) => tmEn(ap, h, mm)], // 맨 위 「몇 시 값」 띠 큰 글(주문 1202-1241 · 「오후 1시 1분」)
   [new RegExp(`^${MD} \\(([A-Z][a-z]{2})\\) ${HM} 값으로 셌어요 · 모두 가짜 돈이에요$`), (m, d, w, ap, h, mm) => `Counted at ${d} (${w}), ${tmEn(ap, h, mm)} prices · all paper money`], // 한눈에 기준 날 · 장날 낮
   [new RegExp(`^들고 있는 (${N})번을 지금 값으로$`), (m, n) => `${n} held, at the price now`],
@@ -380,7 +380,7 @@ const DO_VERB_EN = Object.freeze({만들어요: 'It makes', 팔아요: 'It sells
 const PH = [['사고판 회사', 'traded stocks'], ['들고 있는 것', 'held'], ['들고 있는 날', 'days held'], ['들고 있은 날', 'days held'], ['판 것', 'sold'], ['산 돈', 'cost'], ['판 돈', 'proceeds'], ['지금 값', 'current value'],
   ['수익률', 'return'], ['산 비중', 'share of cost'], ['산 날', 'bought'], ['판 날', 'sold'], ['산 값', 'buy price'], ['판 값', 'sell price'], ['종가', 'close'], ['장날', 'trading days'], ['꺾은선', 'line chart'], ['가짜 돈', 'paper money'],
   ['늘었어요', 'up'], ['줄었어요', 'down'], ['올랐어요', 'up'], ['내렸어요', 'down'], ['그대로', 'unchanged'], ['모두', 'all'], ['지금', 'now'], ['오늘', 'today'], ['꾀', 'stratagem'], ['회사', 'companies'], ['업종', 'sector'], ['분야', 'sector'], ['마지막 값', 'close'], ['늘고 준 돈', 'gain or loss'], ['기록', 'records'],
-  ['가짜 돈 주머니', 'paper portfolio'], ['지금 값 몫', 'share of value'], ['산 몫', 'share of cost'], ['쓴 돈', 'cost'], ['마지막 값', 'close'], ['들고 있는 회사', 'held stocks'], ['주식 시장', 'stock market'], ['분야', 'sector'], // 쉬운 말(주문 1129-1340)
+  ['가짜 돈 주머니', 'paper portfolio'], ['지금 값 몫', 'share of value'], ['산 몫', 'share of cost'], ['마지막 값', 'close'], ['들고 있는 회사', 'held stocks'], ['주식 시장', 'stock market'], ['분야', 'sector'], // 쉬운 말(주문 1129-1340)
   ['코스피', 'KOSPI'], ['코스닥', 'KOSDAQ'], // 지수 이름(주문 1129-1955 · 지금 시장 한 줄)
   ['부터', ' from'], ['까지', ' to'], ['번', '×'], ['곳', ' cos'], ['가지', ''], ['일째', 'th day'], ['일', ' days']].sort((a, b) => b[0].length - a[0].length);
 
