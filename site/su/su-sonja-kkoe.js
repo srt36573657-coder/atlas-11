@@ -1076,6 +1076,10 @@ function glKRow(x, tot) {
    줄 = 회사 / 「○월 ○일 · ○번째 꾀가 고름」 / 「그날 ○원 → 지금 ○원」 · 많이 내린 것부터 · 내린 줄은 모두 보임(나머지는 「더 보기」)
    모든 회사와 비교 — 같은 날 같은 돈을 모든 회사에 나눠 넣었으면(장부 길 mk · 장부 맨 위 「모든 회사에 나눠 넣었으면」과 같은 말) · 오름 ▲ 빨강 · 내림 ▼ 파랑(7단 길과 같은 꼴 sj-wkg)
    회사 이름은 남의 이름(data-proper) · 「%」 0 · 영어판: 글 조각마다 짝(su-en-dict.js — 날 · 원은 su-en.js 가 바꿈) ── */
+/** 「지금」 풀이 한 줄(주문 1202-1033 · 사장님 2026-12-02 10:33 「… 정산을 6시에만 한ㄴ데 매시간 하는걸로변경해」 — 장날 9:01 ~ 16:01 한 시간마다 지금 시장 값 · su21_settle.mjs liveOf)
+ *  정산 자료에 live 가 있으면 받은 날 · 때 · 「한 시간마다」 · 없으면 옛 글 그대로(사고팔기 · 장부는 종가 그대로) */
+const hmKo = hm => { const m = /^(\d{2}):(\d{2})$/.exec(hm ?? ''); if (!m) return null; const H = +m[1], M = +m[2]; return (H < 12 ? '오전 ' : '오후 ') + (H % 12 || 12) + '시' + (M ? ' ' + M + '분' : ''); };
+export const nowNote = (D, old) => (D?.live && mday(D.live.day) && hmKo(D.live.hm) ? '「지금」은 ' + mday(D.live.day) + ' 값이에요. ' + hmKo(D.live.hm) + '에 받았어요. 장이 열린 날은 한 시간마다 새로 셈해요.' : old);
 const TN_OPEN = 3; // 처음 보이는 줄 수(내린 줄이 더 많으면 내린 줄은 모두)
 const tnSt = v => (v < 100 ? 'dn' : v > 100 ? 'up' : 'eq');
 function thenNowSec(D, T) {
@@ -1216,7 +1220,7 @@ export async function vSettle36(X) {
       h('p', {class: 'sj-safe', text: '가짜 돈으로 지난 기록을 센 표예요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.'}),
       endSeal('셈')),
     M ? rankRace(M, nameOf) : null, // 날마다 바뀐 차례(주문 1119-0243)
-    endSec(ST.asOf ? day(ST.asOf) : day(T?.asOf?.board), gotOf(S), '「지금」은 그 회사의 가장 최근 마지막 값이에요. 산 날 뒤에 값이 아직 없으면, 하루밖에 안 지난 것으로 셈해요.')];
+    endSec(ST.asOf ? day(ST.asOf) : day(T?.asOf?.board), gotOf(S), nowNote(D, '「지금」은 그 회사의 가장 최근 마지막 값이에요. 산 날 뒤에 값이 아직 없으면, 하루밖에 안 지난 것으로 셈해요.'))];
   return frame({title: '돈 셈', page: 'settle', kids, tab: 4, rec: 2, lc: X.cur?.()?.code ?? null, next: {href: '#/k', label: '서른여섯 꾀는 어떤 꾀일까?'}});
 }
 /* ── 장부(#/l · 탭 「장부」 · 주문 1120-1705 · 사장님 2026-11-20(마카오) 17:05 「그동안 날짜별로 어떤종목을 … 얼마나 … 그래서 어떻게 됐는지 그래프와 데이타로 … 하단에 … 탭을 만들어서 한눈에 …
@@ -1375,7 +1379,7 @@ export async function vLedger(X) {
       endSeal('돈')),
     TT.days ? filtSec() : null, // 거르개 열여덟(주문 1120-1817) — 날마다 · 회사마다 줄을 한곳에
     h('p', {class: 'sj-safe sj-sec', text: '가짜 돈으로 지난 기록을 적은 기록장이에요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.'}),
-    endSec(D.asOf ? day(D.asOf) : day(T?.asOf?.board), gotOf(S), '「지금」은 그 회사의 가장 새 마지막 값이에요. 산 뒤에 값이 아직 없으면 하루밖에 안 지난 것으로 적어요.')];
+    endSec(D.asOf ? day(D.asOf) : day(T?.asOf?.board), gotOf(S), nowNote(D, '「지금」은 그 회사의 가장 새 마지막 값이에요. 산 뒤에 값이 아직 없으면 하루밖에 안 지난 것으로 적어요.'))];
     return frame({title: '기록장', page: 'ledger', kids, tab: 4, rec: 1, lc: X.cur?.()?.code ?? null, next: {href: '#/r/t', label: '꾀마다 돈 셈은 어떻게 됐을까?'}});
 }
 

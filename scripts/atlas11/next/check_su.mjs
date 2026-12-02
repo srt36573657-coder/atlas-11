@@ -31,7 +31,7 @@ const base = String(arg('--base', 'http://127.0.0.1:8826')).replace(/\/$/, ''), 
 const R = {schema: 'su-check-1', at: new Date().toISOString(), base, counts: {pass: 0, fail: 0}, fails: [], m: {}};
 const check = (ok, name, why = '') => { if (ok) R.counts.pass++; else { R.counts.fail++; R.fails.push([name, String(why).slice(0, 300)]); console.log('실패', name, why ? '— ' + String(why).slice(0, 300) : ''); } };
 const SAFE = '지난 기록만 보여 줘요. 앞날을 맞히지 않고 사고팔기를 권하지 않아요.';
-const LINK_OK = /^(https:\/\/finance\.naver\.com\/item\/(news|coinfo)\.naver\?code=[0-9A-Z]{6}|#\/|#\/[kqpjoldm]|#\/l\/[abds]|#\/[cqp]\/[0-9A-Z]{6}|#\/k\/g(0[1-9]|[12]\d|3[0-6])|#\/r\/t|#\/gift|\/next\/|\/next\/\?lang=en|\/next\/#\/(why|share|gift|me|jinhwa|find)(\/[0-9A-Z]{6})?|\/hello\.html|https:\/\/shin-yxy\.gino\.im\/|\/next\/\?(lang=en&)?su=[a-z]+#\/(?!(talk|surge|cal|today)(\/|$))[\w\/.%-]*|\/(hello|letter|invite|privacy)\.html\?su=[a-z]+(#[\w-]+)?|\/su\/privacy\.html(#[\w-]+)?)$/; // 주문 1115-2328 — 손자병법 길뿐: 첫 쪽 #/ · 꾀 모음 #/k · 사고팔 #/d(주문 1128-1609) · 꾀 #/k/g01 ~ g36 · 회사 #/c/<번호> · 멈춤 #/q(/<번호>) · #/p · 일지 #/j · 정산 #/r/t · 선물 · /next/ 옛 쪽(찾기 · 고객센터 …) · 지운 쪽(#/b · #/m · #/n · #/s · #/f · #/r · #/r/<서랍> · #/i/<업종> · #/c/<번호>/more · t · y)으로 가는 고리 0 // 주문 1114-1306 ⑧ · ② — 옛 기능 쪽 #/g · 닫히는 옛 쪽(#/talk · #/surge · #/cal · #/today)과 /atlas/ 화면으로 가는 고리 0
+const LINK_OK = /^(https:\/\/finance\.naver\.com\/item\/(news|coinfo)\.naver\?code=[0-9A-Z]{6}|#\/|#\/[kqpjoldm]|#\/l\/[abds]|#\/[cqp]\/[0-9A-Z]{6}|#\/q\/all|#\/k\/g(0[1-9]|[12]\d|3[0-6])|#\/r\/t|#\/gift|\/next\/|\/next\/\?lang=en|\/next\/#\/(why|share|gift|me|jinhwa|find)(\/[0-9A-Z]{6})?|\/hello\.html|https:\/\/shin-yxy\.gino\.im\/|\/next\/\?(lang=en&)?su=[a-z]+#\/(?!(talk|surge|cal|today)(\/|$))[\w\/.%-]*|\/(hello|letter|invite|privacy)\.html\?su=[a-z]+(#[\w-]+)?|\/su\/privacy\.html(#[\w-]+)?)$/; // 주문 1115-2328 — 손자병법 길뿐: 첫 쪽 #/ · 꾀 모음 #/k · 사고팔 #/d(주문 1128-1609) · 꾀 #/k/g01 ~ g36 · 회사 #/c/<번호> · 멈춤 #/q(/<번호>) · #/p · 일지 #/j · 정산 #/r/t · 선물 · /next/ 옛 쪽(찾기 · 고객센터 …) · 지운 쪽(#/b · #/m · #/n · #/s · #/f · #/r · #/r/<서랍> · #/i/<업종> · #/c/<번호>/more · t · y)으로 가는 고리 0 // 주문 1114-1306 ⑧ · ② — 옛 기능 쪽 #/g · 닫히는 옛 쪽(#/talk · #/surge · #/cal · #/today)과 /atlas/ 화면으로 가는 고리 0
 
 /** 자료에서 따로 셈(화면 코드 site/su/su-data.js 를 쓰지 않음) */
 const J = async u => { const r = await fetch(base + u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
@@ -649,7 +649,7 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
     const [d, ki, code, px] = b ?? [];
     if (!DAYs.test(d ?? '') || d > ST.asOf || !Number.isInteger(ki) || ki < 0 || ki >= KS.length || !CODEs.test(code ?? '') || !(Number.isFinite(px) && px > 0)) { bad0.push('꼴 ' + JSON.stringify(b).slice(0, 40)); continue; }
     const key = d + ki + code; if (seen.has(key)) bad0.push('겹침 ' + d + ' ' + KS[ki] + ' ' + code); seen.add(key);
-    const nw = ST.now?.[code]; if (!Array.isArray(nw) || !(nw[0] > 0) || !DAYs.test(nw[1] ?? '') || nw[1] < d || nw[1] > ST.asOf) bad0.push('지금 ' + code);
+    const nw = ST.now?.[code]; if (!Array.isArray(nw) || !(nw[0] > 0) || !DAYs.test(nw[1] ?? '') || nw[1] < d || (nw[1] > ST.asOf && !(ST.live && nw[1] === ST.live.day))) bad0.push('지금 ' + code); // 지금 시장 값(주문 1202-1033 · 판 날 뒤 장날 · live 날만)
     if (!Array.isArray(ST.co?.[code]) || typeof ST.co[code][0] !== 'string') bad0.push('이름 ' + code);
   }
   const per36 = new Map(); for (const [d, ki] of ST?.buys ?? []) if (ki >= 8 && ki < 8 + 36) per36.set(d + ki, (per36.get(d + ki) ?? 0) + 1); // 겹친 곳(ki 44)은 곳 수가 날마다 다름 — 일곱 잣대 밖
@@ -2025,7 +2025,8 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
             rows: [...d.querySelectorAll('ol.sj-gldxl > li')].map(li => { const a = li.querySelectorAll(':scope > a.sj-gldxa'), a0 = a.length === 1 ? a[0] : null; return [li.dataset.code ?? '', a0?.getAttribute('href') ?? '', a0 ? a0.getBoundingClientRect().height : 0, a0?.querySelector(':scope > b[data-proper]')?.textContent.trim() ?? '']; })}; }); });
         const wantN = dd => new Set(T2.filter(t => t.d0 === dd).map(t => t.code)).size + new Set(S2.filter(t => t.d1 === dd).map(t => t.code)).size;
         const badZ = dz.filter(z => { const n = wantN(z.day); return !DW.some(r => r[0] === z.day) || z.junk || z.rows.length !== n || JSON.stringify(z.hint) !== JSON.stringify(n ? [COTAP] : []) || z.rows.some(([c, href, hh, nm]) => !c || href !== '#/c/' + c || hh < 47.5 || !nm); });
-        const sel0 = '#su section.sj-glday li.sj-gldr details.sj-gldx[data-day="' + d0 + '"] ol.sj-gldxl > li:first-child > a.sj-gldxa', code0 = dz.find(z => z.day === d0)?.rows[0]?.[0] ?? null;
+        const dT = (DW.find(r => wantN(r[0]) > 0) ?? DW[0])?.[0] ?? d0; // 회사 줄이 있는 가장 새 날 — 장날 낮에는 맨 위 날이 지금 시장 값 한 점(산 것 · 판 것 없음 · 주문 1202-1033)
+        const sel0 = '#su section.sj-glday li.sj-gldr details.sj-gldx[data-day="' + dT + '"] ol.sj-gldxl > li:first-child > a.sj-gldxa', code0 = dz.find(z => z.day === dT)?.rows[0]?.[0] ?? null;
         let tap = null, pos0 = null;
         if (code0) {
           await p.evaluate(s => document.querySelector(s)?.scrollIntoView({block: 'center'}), sel0); await p.waitForTimeout(80);
@@ -2045,7 +2046,7 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
           const rowAt = (day, f, code) => p.evaluate(([dd, ff, cc]) => { const d = document.querySelector('#su section.sj-glday details.sj-gldx[data-day="' + dd + '"]'), o = d?.querySelector('ol.sj-gldxl[data-f="' + ff + '"]'), a = o?.querySelector(':scope > li[data-code="' + cc + '"] > a.sj-gldxa');
             return {open: !!d?.open, full: !!o && o.children.length === +o.dataset.n, top: a ? Math.round(a.getBoundingClientRect().top) : null, y: Math.round(scrollY), opened: [...document.querySelectorAll('#su section.sj-glday details.sj-gldx')].filter(x => x.open).length, days: document.querySelectorAll('#su section.sj-glday li.sj-gldr').length}; }, [day, f, code]);
           const backTo = async day => { const e = await p.goBack({timeout: 15000}).then(() => null, x => String(x?.message ?? x).slice(0, 120)); await p.waitForSelector('#su section.sj-glday details.sj-gldx[data-day="' + day + '"][open]', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(900); return e; };
-          const e1 = await backTo(d0), b1 = await rowAt(d0, pos0.f, code0);
+          const e1 = await backTo(dT), b1 = await rowAt(dT, pos0.f, code0);
           await p.evaluate(() => { location.hash = '#/l/b'; }); await p.waitForSelector('#su main[data-page]:not([data-page="glance"])', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(400);
           await p.evaluate(() => { location.hash = '#/l/a'; }); await p.waitForSelector('#su section.sj-glday', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(900);
           const b2 = await p.evaluate(() => ({opened: [...document.querySelectorAll('#su section.sj-glday details.sj-gldx')].filter(x => x.open).length, y: Math.round(scrollY)}));
@@ -2911,7 +2912,7 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
     const v = await look56(p), lg = await p.evaluate(() => document.documentElement.classList.contains('su-lg'));
     check(v.page && JSON.stringify(v.kids) === JSON.stringify(ORDER56) && (!big || lg), tag + '가) #/m 명심 쪽 — 머리 → 오늘의 명심 → 원칙 열 가지 → 낱말 찾기 → 초보 상식 → 우리가 하지 않는 일 → 끝 줄', JSON.stringify({kids: v.kids, lg}));
     check(v.tabs.length === 5 && v.tabs.filter(x => x.on).length === 1 && v.tabs.find(x => x.on)?.t === '멈춤', tag + '가) 켜진 탭 「멈춤」 하나(탭 다섯 그대로)', JSON.stringify(v.tabs));
-    check(!!v.sub && v.sub.n === 1 && JSON.stringify(v.sub.t) === JSON.stringify(['왜 사?', '명심']) && /^#\/q(\/[0-9A-Z]{6})?$/.test(v.sub.href[0] ?? '') && v.sub.href[1] === '#/m' && JSON.stringify(v.sub.on) === JSON.stringify(['명심']) && v.sub.main && v.sub.under && v.sub.h.every(x => x >= 48) && v.sub.fs.every(x => x >= 16.95),
+    check(!!v.sub && v.sub.n === 1 && JSON.stringify(v.sub.t) === JSON.stringify(['왜 사?', '명심']) && v.sub.href[0] === '#/q/all' && v.sub.href[1] === '#/m' && JSON.stringify(v.sub.on) === JSON.stringify(['명심']) && v.sub.main && v.sub.under && v.sub.h.every(x => x >= 48) && v.sub.fs.every(x => x >= 16.95),
       tag + '가) 맨 위 갈래 줄 「왜 사? · 명심」 — 명심 켜짐 · 머리 줄 아래 · main 바로 위 · 48 · 17 넘게(C06 ①)', JSON.stringify(v.sub));
     check(!v.tiny.length && !v.small.length && v.over <= 0 && !v.red.length, tag + '나) 글 17 넘게(서랍을 열어도) · 누르는 곳 48 넘게 · 가로 넘침 0 · 빨강 글 0', JSON.stringify({tiny: v.tiny.slice(0, 4), small: v.small.slice(0, 4), over: v.over, red: v.red.slice(0, 3)}));
     const words56 = [...screenHits(v.text), ...ruinHits(v.text).map(x => x.word), ...screenHits(v.attrs)];
@@ -3292,6 +3293,49 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
       const e3 = await left(['#su details.su-note1']);
       check(e1.lang === 'en' && !e1.out.length && e2.lang === 'en' && !e2.out.length && e3.lang === 'en' && !e3.out.length && !errs.length, Wd + '바) 영어판 — 그때와 지금 · 매매일지 내 공책 · 지금 얼마? · 그날 내 글 · 「왜 사?」 공책 칸에 한글 0(회사 이름 · 내가 쓴 글 빼고 · su-en-dict.js 짝)', JSON.stringify({e1, e2, e3}).slice(0, 500));
     }
+    await ctx.close();
+  }
+}
+{ // 58 멈춤 탭 — 365곳 회사를 업종별로 모두(주문 1202-1015 · 사장님 2026-12-02(서울) 10:15 「멈춤탭을 365개 종목을 다 나열하고 업종별로 해」)
+  //   가) #/q/all — 회사 줄 = 새 판 board.json 회사 모두 한 번씩(이 검사가 자료로 따로 셈 · 업종 이름 가나다 · 업종 안은 판 차례) · 칸마다 「n곳」 = 줄 수 · 줄 = #/q/<번호> · 이름 = 판 이름
+  //       업종 이름 영어 글자 0 · 글 17 넘게 · 누르는 곳 48 넘게 · 가로 넘침 0(390 · 320) · 켜진 탭 「멈춤」 = #/q/all · 갈래 줄 「왜 사?」 켜짐 = #/q/all · 회사 없이 물어보기 = #/q
+  //   나) 업종으로 바로 가기 — 고르면 그 업종 칸이 화면 위쪽 · 회사를 누르면 그 회사 「왜 사?」 첫 물음(머리 글에 회사 이름) · 화면 오류 0
+  const W = '58 ', OTHER = '그 밖 분야';
+  const B58 = await J('/data/atlas11/view/board.json').catch(() => null), cos = new Map((Array.isArray(B58?.companies) ? B58.companies : []).filter(c => /^[0-9A-Z]{6}$/.test(String(c?.code ?? ''))).map(c => [c.code, String(c.name ?? '').trim() || c.code]));
+  const want = (() => { const by = new Map(), seen = new Set();
+    for (const g of Array.isArray(B58?.groups) ? B58.groups : []) { const lab = String(g?.label ?? g?.industry ?? '').trim().replace(/IT\s?/g, '정보 기술 ').replace(/\s+/g, ' ').trim() || OTHER, rows = (Array.isArray(g?.codes) ? g.codes : []).filter(c => cos.has(c) && !seen.has(c)); rows.forEach(c => seen.add(c)); if (rows.length) by.set(lab, [...(by.get(lab) ?? []), ...rows]); }
+    const rest = [...cos.keys()].filter(c => !seen.has(c)); if (rest.length) by.set(OTHER, [...(by.get(OTHER) ?? []), ...rest]);
+    return [...by.entries()].sort((a, b) => (a[0] === OTHER) - (b[0] === OTHER) || a[0].localeCompare(b[0], 'ko')); })();
+  for (const width of [390, 320]) {
+    const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: 'reduce'});
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await open(p, '#/q/all'); await p.waitForSelector('#su main.sj-page[data-page="stop365"] section.su-sind a.su-sco', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(300);
+    const v = await p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), m = document.querySelector('#su main.sj-page[data-page="stop365"]');
+      const secs = [...(m?.querySelectorAll('section.su-sind') ?? [])].map(s => ({lab: t(s.querySelector('h2.su-sindh > b')), n: t(s.querySelector('h2.su-sindh > .su-sindn')), id: s.id,
+        rows: [...s.querySelectorAll('ul.su-sindl > li > a.su-sco')].map(a => [a.getAttribute('href') ?? '', t(a), a.getAttribute('data-code') ?? '', Math.round(a.getBoundingClientRect().height), parseFloat(getComputedStyle(a.querySelector('b') ?? a).fontSize)])}));
+      const sb = [...document.querySelectorAll('#su > nav.sj-stopnav a.sj-stopb')], tb = [...document.querySelectorAll('#su .sj-tabs a.sj-tab')], sel = m?.querySelector('select.su-sjump');
+      return {has: !!m, h1: t(document.querySelector('#su h1')), secs, wide: document.documentElement.scrollWidth <= innerWidth + 1,
+        stop: sb.map(a => [t(a), a.getAttribute('href'), a.getAttribute('aria-current') === 'page']), tab: tb.map(a => [t(a.querySelector('span')), a.getAttribute('href'), a.getAttribute('aria-current') === 'page']),
+        free: m?.querySelector('a.su-sfree')?.getAttribute('href') ?? null, freeH: Math.round(m?.querySelector('a.su-sfree')?.getBoundingClientRect().height ?? 0),
+        sel: sel ? {n: sel.options.length, h: Math.round(sel.getBoundingClientRect().height), fs: parseFloat(getComputedStyle(sel).fontSize)} : null,
+        big: t(m?.querySelector('.su-two .su-bv')), en: [...(m?.querySelectorAll('h2.su-sindh > b') ?? [])].map(t).filter(x => /[A-Za-z]/.test(x))}; });
+    const got = v.secs.map(s => [s.lab, s.rows.map(r => r[2])]), wantJ = JSON.stringify(want), rows = v.secs.flatMap(s => s.rows);
+    const rowsOk = rows.every(r => r[0] === '#/q/' + r[2] && r[1] === cos.get(r[2]) && r[3] >= 47.5 && r[4] >= 16.95) && v.secs.every(s => s.n === s.rows.length + '곳');
+    const tabOk = v.tab.length === 5 && v.tab[3]?.[0] === '멈춤' && v.tab[3]?.[1] === '#/q/all' && v.tab[3]?.[2] && v.stop.length === 2 && v.stop[0][1] === '#/q/all' && v.stop[0][2] && v.stop[1][1] === '#/m';
+    check(!!B58 && cos.size > 0 && v.has && JSON.stringify(got) === wantJ && rows.length === cos.size && new Set(rows.map(r => r[2])).size === cos.size && rowsOk && tabOk && v.free === '#/q' && v.freeH >= 47.5 && v.sel && v.sel.n === want.length + 1 && v.sel.h >= 47.5 && v.sel.fs >= 16.95 && v.big === cos.size + '곳' && !v.en.length && v.wide,
+      W + width + ' 가) 멈춤 탭 #/q/all — 회사 ' + cos.size + '곳 모두 한 번씩 · 업종 ' + want.length + '칸 가나다 · 칸마다 「n곳」 · 줄 = 그 회사 「왜 사?」 · 48 · 17 넘게 · 탭 「멈춤」 · 갈래 「왜 사?」 = #/q/all · 회사 없이 물어보기 = #/q · 넘침 0',
+      JSON.stringify({n: rows.length, want: cos.size, secs: v.secs.length, wantSecs: want.length, firstGot: got.slice(0, 2), firstWant: want.slice(0, 2), bad: rows.filter(r => !(r[0] === '#/q/' + r[2] && r[1] === cos.get(r[2]) && r[3] >= 47.5 && r[4] >= 16.95)).slice(0, 3), tab: v.tab, stop: v.stop, free: v.free, sel: v.sel, big: v.big, en: v.en, wide: v.wide}).slice(0, 700));
+    if (width === 390 && want.length > 2) { // 나) 바로 가기 · 회사 누르기
+      const k = Math.min(want.length - 1, Math.floor(want.length / 2));
+      await p.selectOption('#su select.su-sjump', String(k)).catch(() => {}); await p.waitForTimeout(500);
+      const j = await p.evaluate(i => { const s = document.getElementById('su-sind-' + i), r = s?.getBoundingClientRect(); return {lab: (s?.querySelector('h2.su-sindh > b')?.textContent ?? '').trim(), top: r ? Math.round(r.top) : null, h: innerHeight, sel: document.querySelector('#su select.su-sjump')?.value ?? null}; }, k);
+      const code = want[k][1][0];
+      await p.click('#su section#su-sind-' + k + ' a.su-sco[data-code="' + code + '"]').catch(() => {}); await p.waitForFunction(c => location.hash === '#/q/' + c && !!document.querySelector('#su .su-ans'), code, {timeout: 15000}).catch(() => {}); await p.waitForTimeout(300);
+      const q = await p.evaluate(() => ({hash: location.hash, kick: (document.querySelector('#su main.sj-page .sj-k')?.textContent ?? '').replace(/\s+/g, ' ').trim(), h1: (document.querySelector('#su h1')?.textContent ?? '').trim(), ans: document.querySelectorAll('#su .su-ans .su-a').length}));
+      check(j.lab === want[k][0] && j.top != null && j.top >= -2 && j.top < j.h / 2 && j.sel === '' && q.hash === '#/q/' + code && q.kick.includes(cos.get(code)) && q.h1 === '왜 사?' && q.ans === 3,
+        W + '390 나) 업종으로 바로 가기 — 고른 업종 칸이 화면 위쪽(고르기 칸은 다시 비움) · 회사를 누르면 그 회사 「왜 사?」 첫 물음(머리 글에 회사 이름 · 답 셋)', JSON.stringify({j, want: want[k][0], code, q}));
+    }
+    check(!errs.length, W + width + ' 화면 오류 0', errs.slice(0, 3).join(' / '));
     await ctx.close();
   }
 }
