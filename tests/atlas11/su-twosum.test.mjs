@@ -30,6 +30,6 @@ test('영어판 — 띠 글 · 차이 줄 · 돈 셈 한 줄에 한국어 0', as
     '두 셈은 9,131만 2,470원 달라요. 산 돈은 19억 4,468만 9,540원으로 같아요.', '두 셈이 같아요. 산 돈은 19억 4,468만 9,540원이에요.', '사기만 셈이에요. 판 것도 팔지 않았다고 쳤어요. 아래 견줌 칸에 사고 팔기 셈이 있어요.']) {
     const y = enText(x); assert.doesNotMatch(y, /[가-힣]/, x + ' → ' + y);
   }
-  assert.equal(enText('두 셈은 9,131만 2,470원 달라요. 산 돈은 19억 4,468만 9,540원으로 같아요.'), 'The two counts differ by ₩91,312,470. The money spent is the same: ₩1,944,689,540.');
+  assert.equal(enText('두 셈은 9,131만 2,470원 달라요. 산 돈은 19억 4,468만 9,540원으로 같아요.'), 'The two counts differ by ₩91,312,470. The cost is the same: ₩1,944,689,540.');
   fs.rmSync(dir, {recursive: true, force: true});
 });

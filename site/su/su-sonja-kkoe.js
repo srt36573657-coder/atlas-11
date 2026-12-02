@@ -871,8 +871,8 @@ function glTrend(D) { // 최근 수익률 추이(보내 주신 본보기 그대�
     svg.append(s('line', {class: 'sj-glpkl', x1: x, x2: x, y1: 0, y2: 150}), s('path', {class: 'sj-glpkc', d: 'M' + x + ' ' + y + ' l0 0'}));
     pick.dataset.day = d; pick.dataset.i = String(sel);
     dayB.textContent = mday(d) + '(' + glWk(d) + ')';
-    pkh.replaceChildren(h('span', {class: 'sj-glpkk', text: '쓴 돈보다'}), h('span', {class: 'sj-wkg sj-res', 'data-st': st}, shapeI(st), h('b', {text: glRateT(r)}), h('span', {class: 'sj-wkgm', text: moved(v - c)})));
-    pkt.textContent = '쓴 돈 ' + won(c) + ' · 그날 값 ' + won(v);
+    pkh.replaceChildren(h('span', {class: 'sj-glpkk', text: '산 돈보다'}), h('span', {class: 'sj-wkg sj-res', 'data-st': st}, shapeI(st), h('b', {text: glRateT(r)}), h('span', {class: 'sj-wkgm', text: moved(v - c)})));
+    pkt.textContent = '산 돈 ' + won(c) + ' · 그날 값 ' + won(v);
     prev.disabled = sel <= 0; next.disabled = sel >= L.length - 1;
   };
   const go = i => { sel = Math.max(0, Math.min(L.length - 1, i)); mark(); };
@@ -898,7 +898,7 @@ function glTrend(D) { // 최근 수익률 추이(보내 주신 본보기 그대�
   return h('section', {class: 'sj-sec sj-pftr', 'data-n': String(P.length), 'aria-label': '요즘 돈이 걸어온 길'},
     h('div', {class: 'sj-pftrhd'}, h('h2', {class: 'sj-pfh2', text: '요즘 돈이 걸어온 길'}), h('div', {class: 'sj-glsps', role: 'group', 'aria-label': '동안 고르기'}, ...btns)),
     last, h('div', {class: 'sj-pfch'}, yl, svg, h('i', {class: 'sj-pfxs', 'aria-hidden': 'true'}), xl), cap, pick,
-    h('p', {class: 'sj-gllead', text: '꾀 서른여섯이 사고판 것을 날마다 모두 합쳤어요. 쓴 돈보다 몇 프로 늘고 줄었는지 그렸어요. 점선이 0이에요. 그림의 점을 누르면 그날 숫자가 나와요. 「앞 장날」 「뒤 장날」을 눌러도 돼요. 긴 동안 단추는 날이 더 쌓이면 눌려요.'}));
+    h('p', {class: 'sj-gllead', text: '꾀 서른여섯이 사고판 것을 날마다 모두 합쳤어요. 산 돈보다 몇 프로 늘고 줄었는지 그렸어요. 점선이 0이에요. 그림의 점을 누르면 그날 숫자가 나와요. 「앞 장날」 「뒤 장날」을 눌러도 돼요. 긴 동안 단추는 날이 더 쌓이면 눌려요.'}));
 }
 /* ── 날마다 보기 · 총 보유 금액 · 보유 종목(주문 1126-2137 · 사장님 2026-11-26(서울) 21:37 「총 매수 금액은 표기 되어 있는대 총 보유 금액은 표기가 되어 있지 않아 그리고 몇종목 보유하고 있는지
    수자가 나타나지 않고 있고 날짜별 표기와 기타등등은 에이전트 50개 가동해서 뭐가 더 필요한지 찾아내서 더 채워라」 — docs/design/record-2026-11-26/order-2137.txt · 일꾼 50명의 답 rec50-sum.md)
@@ -975,8 +975,8 @@ function glDaySec(R, D = null) { // D = 정산 자료 — 맨 위 날이 장날 
         sd ? h('span', {class: 'sj-gldd sj-res', 'data-st': sd}, shapeI(sd), h('span', {text: glVs('앞 장날', x.dg)})) : h('span', {class: 'sj-gldd', text: '첫날이에요'})),
       h('p', {class: 'sj-gldt', 'data-f': 'n', text: '산 것 ' + NF.format(x.nBuy) + '번 · 판 것 ' + NF.format(x.nSell) + '번 · 들고 있는 것 ' + NF.format(x.nHeld) + '번(' + NF.format(x.cHeld) + '곳)'}),
       glDayFlow(x, back), // 하루에 산 돈 · 판 돈(주문 1201-0251) — 누르면 그날 회사마다 산 돈 · 판 돈(주문 1201-1021) · 뒤로 오면 열린 채(주문 1201-1316)
-      h('p', {class: 'sj-gldt', 'data-f': 'won', text: '쓴 돈 ' + won(x.c) + ' · 그날 값 ' + won(x.v)}),
-      h('p', {class: 'sj-gldg sj-res', 'data-st': st}, shapeI(st), h('span', {text: glVs('쓴 돈', x.g)}))); };
+      h('p', {class: 'sj-gldt', 'data-f': 'won', text: '산 돈 ' + won(x.c) + ' · 그날 값 ' + won(x.v)}),
+      h('p', {class: 'sj-gldg sj-res', 'data-st': st}, shapeI(st), h('span', {text: glVs('산 돈', x.g)}))); };
   let shown = 0;
   const fill = all => { const end = all ? L.length : Math.min(L.length, GL_DAY0); for (; shown < end; shown++) ol.append(row(L[shown])); const left = L.length - shown; more.hidden = left <= 0; more.textContent = left > 0 ? '남은 ' + NF.format(left) + '날 더 보기' : ''; };
   more.addEventListener('click', () => fill(true)); fill(!!back && L.findIndex(x => x.d === back.day) >= GL_DAY0); // 보던 날이 처음 다섯 날 밖이면 모두 펴 둠(주문 1201-1316)
@@ -1023,7 +1023,7 @@ function ktrChart(D, k, name) {
   const d = pts.map(([i, v], j) => (j ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join(' ');
   return h('section', {class: 'sj-sec sj-ktc', 'data-k': k, 'data-st': st, 'data-n': String(pts.length), 'data-mx': String(mx)},
     h('h2', {class: 'sj-pfh2', text: '이 꾀가 걸어온 길'}),
-    h('p', {class: 'sj-gllead', text: '날마다 이 꾀가 쓴 돈이 몇 프로 늘거나 줄었는지 이은 꺾은선이에요. 맨 위가 +' + glRateT(mx) + '예요. 점선이 0이에요. 맨 아래가 -' + glRateT(mx) + '예요.'}),
+    h('p', {class: 'sj-gllead', text: '날마다 이 꾀의 산 돈이 몇 프로 늘거나 줄었는지 이은 꺾은선이에요. 맨 위가 +' + glRateT(mx) + '예요. 점선이 0이에요. 맨 아래가 -' + glRateT(mx) + '예요.'}),
     s('svg', {class: 'sj-ktcs', 'data-st': st, viewBox: '0 0 320 128', preserveAspectRatio: 'none', role: 'img', 'aria-label': name + ' 날마다 번 몫 — ' + mday(G.days[0]) + '부터 ' + mday(G.days[N - 1]) + '까지 · 끝 ' + (last < 0 ? '-' : '+') + glRateT(last)},
       s('rect', {class: 'sj-ktcb', x: 0, y: 0, width: 320, height: 128, rx: 10}),
       s('line', {class: 'sj-ktcz', x1: 8, x2: 312, y1: 64, y2: 64}),
@@ -1183,11 +1183,11 @@ export async function vGlance(X) {
         d1 ? h('p', {class: 'sj-res sj-glday1', 'data-st': stOfD(d1.dg)}, shapeI(stOfD(d1.dg)), h('span', {text: glVs('앞 장날', d1.dg)})) : null)),
     asOf ? h('p', {class: 'sj-glasof', text: mday(asOf) + '(' + glWk(asOf) + ') ' + (isLiveDay(asOf, D) ? whenHm(D.live.hm) + ' 값으로 셌어요' : '마지막 값으로 셌어요') + ' · 모두 가짜 돈이에요'}) : null, // 장날 낮은 그때 시각(주문 1202-1241)
     twoSumSec(sellSum(D), 'sell'), // 두 셈 띠 — 이 쪽 = 사고 팔기 셈(주문 1202-1655)
-    h('dl', {class: 'sj-glsum'}, // 지금 들고 있는 것 값 · 들고 있는 회사 · 판 돈 · 쓴 돈(주문 1126-2137 · 쉬운 말 주문 1129-1340)
+    h('dl', {class: 'sj-glsum'}, // 지금 들고 있는 것 값 · 들고 있는 회사 · 판 돈 · 산 돈(주문 1126-2137 · 쉬운 말 주문 1129-1340 · 한 이름 「산 돈」 주문 1202-1919)
       h('div', {class: 'sj-glsc', 'data-f': 'held'}, h('dt', {text: '지금 들고 있는 것 값'}), h('dd', {text: won(A.held)}), h('dd', {class: 'sj-glss', text: '들고 있는 ' + NF.format(A.nHold) + '번을 지금 값으로'})), // 「지금 값」 = 맨 위 띠(주문 1202-1241)
       h('div', {class: 'sj-glsc', 'data-f': 'cos'}, h('dt', {text: '들고 있는 회사'}), h('dd', {text: NF.format(nCo) + '곳'}), h('dd', {class: 'sj-glss', text: '같은 회사를 여러 번 산 것은 한 곳으로 셌어요'})),
       h('div', {class: 'sj-glsc', 'data-f': 'cash'}, h('dt', {text: '판 돈'}), h('dd', {text: won(A.cash)}), h('dd', {class: 'sj-glss', text: '판 것 ' + NF.format(A.nSold) + '번'})),
-      h('div', {class: 'sj-glsc', 'data-f': 'cost'}, h('dt', {text: '쓴 돈'}), h('dd', {text: won(A.cost)}), h('dd', {class: 'sj-glss', text: '산 것 ' + NF.format(A.n) + '번'}))),
+      h('div', {class: 'sj-glsc', 'data-f': 'cost'}, h('dt', {text: '산 돈'}), h('dd', {text: won(A.cost)}), h('dd', {class: 'sj-glss', text: '산 것 ' + NF.format(A.n) + '번'}))),
     h('ul', {class: 'sj-glsplit', 'aria-label': '늘고 준 돈 나눠 보기'}, // 들고 있는 것 · 판 것 · 모두 — 같은 크기(줄어든 것을 숨기지 않음)
       ...[['hold', '들고 있는 것', TR.H.diff, '산 돈 ' + won(TR.H.cost) + ' → 지금 ' + won(A.held), '오른 것 ' + NF.format(TR.H.up) + '번 · 내린 것 ' + NF.format(TR.H.dn) + '번 · 그대로 ' + NF.format(TR.H.n - TR.H.up - TR.H.dn) + '번'],
         ['sold', '판 것', TR.S.diff, '산 돈 ' + won(TR.S.cost) + ' → 판 돈 ' + won(A.cash), '정한 날에 판 것 ' + NF.format(TR.sold.filter(t => t.how !== 'c').length) + '번 · 88원 줄 밑으로 판 것 ' + NF.format(TR.sold.filter(t => t.how === 'c').length) + '번'],
