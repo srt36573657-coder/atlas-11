@@ -1,19 +1,19 @@
 {
   "schema": "atlas11-site-deploy-1",
-  "at": "2026-12-02T17:09:08.945Z",
-  "state": "ready",
+  "at": "2026-12-02T17:24:14.497Z",
+  "state": "failed",
   "siteSource": "env",
   "siteCreated": false,
   "siteId": "db92732d-6f92-48e5-8b70-6b39c42dd405",
-  "url": "https://aaa7377.com",
-  "deployUrl": "https://6b1050db951da58a3364c0c7--mulgil.netlify.app",
-  "deployId": "6b1050db951da58a3364c0c7",
+  "url": null,
+  "deployUrl": null,
+  "deployId": null,
   "noindex": false,
   "files": 3764,
-  "exitCode": 0,
-  "error": null,
+  "exitCode": 1,
+  "error": "npm error code ETARGET\nnpm error notarget No matching version found for @babel/helper-string-parser@^7.29.17.\nnpm error notarget In most cases you or one of your dependencies are requesting\nnpm error notarget a package version that doesn't exist.\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-02T17_24_31_720Z-debug-0.log\n",
   "functions": {
-    "state": "deployed",
+    "state": "failed",
     "names": [
       "auto",
       "gift",
@@ -73,6 +73,6 @@
       "urlpattern-polyfill",
       "when-exit"
     ],
-    "error": null
+    "error": "npm error code ETARGET\nnpm error notarget No matching version found for @babel/helper-string-parser@^7.29.17.\nnpm error notarget In most cases you or one of your dependencies are requesting\nnpm error notarget a package version that doesn't exist.\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-02T17_24_16_182Z-debug-0.log\n"
   }
 }
