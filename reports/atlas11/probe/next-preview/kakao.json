@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-kakao-1",
- "at": "2026-12-02T12:01:57.372Z",
+ "at": "2026-12-02T14:06:39.886Z",
  "base": "http://127.0.0.1:8826",
  "all": true,
  "limit": null,
@@ -14,7 +14,7 @@
  "units": {
   "total": 241,
   "mine": 241,
-  "hash": "ca2d2511978e7780",
+  "hash": "d5be8202540a5d69",
   "kinds": {
    "r": {
     "total": 241,
@@ -22,12 +22,12 @@
    }
   }
  },
- "seconds": 130,
+ "seconds": 122,
  "counts": {
   "routes": 241,
-  "rows": 5759,
-  "btns": 5759,
-  "links": 6622,
+  "rows": 5810,
+  "btns": 5810,
+  "links": 6673,
   "clicks": 461,
   "fail": 0,
   "places": {
@@ -53,9 +53,9 @@
     "routes": 1
    },
    "hold.news": {
-    "rows": 696,
-    "btns": 696,
-    "surge": 694,
+    "rows": 747,
+    "btns": 747,
+    "surge": 745,
     "share": 2,
     "routes": 1
    },
@@ -155,9 +155,9 @@
    },
    {
     "route": "#/sub",
-    "rows": 698,
-    "btns": 698,
-    "links": 698,
+    "rows": 749,
+    "btns": 749,
+    "links": 749,
     "clicked": "hold.news",
     "fail": 0
    },
@@ -746,18 +746,18 @@
     "fail": 0
    },
    {
-    "route": "#/ch/i/%EA%B1%B4%EC%B6%95%EC%9E%90%EC%9E%AC",
-    "rows": 54,
-    "btns": 54,
-    "links": 54,
-    "clicked": "chx.row",
-    "fail": 0
-   },
-   {
     "route": "#/ch/i/%EB%B9%84%EC%B2%A0%EA%B8%88%EC%86%8D",
     "rows": 56,
     "btns": 56,
     "links": 56,
+    "clicked": "chx.row",
+    "fail": 0
+   },
+   {
+    "route": "#/ch/i/%EA%B1%B4%EC%B6%95%EC%9E%90%EC%9E%AC",
+    "rows": 54,
+    "btns": 54,
+    "links": 54,
     "clicked": "chx.row",
     "fail": 0
    },
@@ -1322,7 +1322,7 @@
     "fail": 0
    },
    {
-    "route": "#/w/244920",
+    "route": "#/w/085620",
     "rows": 6,
     "btns": 6,
     "links": 11,
@@ -1434,7 +1434,7 @@
     "fail": 0
    },
    {
-    "route": "#/w/109610",
+    "route": "#/w/295310",
     "rows": 6,
     "btns": 6,
     "links": 11,
@@ -1442,7 +1442,7 @@
     "fail": 0
    },
    {
-    "route": "#/w/295310",
+    "route": "#/w/109610",
     "rows": 6,
     "btns": 6,
     "links": 11,
