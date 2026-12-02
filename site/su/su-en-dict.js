@@ -537,7 +537,7 @@ export const EX = Object.freeze({
 "눌러서 한 단씩 들어가요. 수익률이 높은 차례예요.": "Tap to go one step deeper. Highest return first.",
 "오르면 빨강 ▲, 내리면 파랑 ▼이에요. 모두 종가로 10주씩 샀다고 친 가짜 돈이에요.": "Red ▲ is up, blue ▼ is down. All paper money: 10 shares at the closing price.",
 /* 첫 쪽(주문 1129-1955 — 두 화면 · 멈춤 문 맨 위 · 오늘 더 보기 서랍) */
-"한사장 화이팅 힘내!": "Go for it, Boss Han! Stay strong!",
+"한사장 힘내 된다 한다 알겠지?": "Boss Han, stay strong. It will work, we will do it. Got it?",
 "이름을 쓰면 「왜 사?」 물음 열한 개를 물어요.": "Type a name and we will ask the eleven “Why buy?” questions.",
 "여는 중이에요…": "Opening…",
 "사기 전에 멈춤": "Pause before buying",

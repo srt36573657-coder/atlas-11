@@ -479,7 +479,8 @@ const nextOf = T => { const k = firstKkoe(T); return {href: '#/k/' + (k ?? 'g01'
    장 상태 넷(쉬는 날 · 열리기 전 · 열려 있음 · 닫힘 — su-mkt.js) · 다음 일(여는 때 · 닫는 때 · 다음 장날) · 자료 때(오늘 받은 값이면 그 시각 · 아니면 판 날)
    모양으로도 가름(빈 동그라미 · 찬 동그라미 · 네모 · 줄 — 붉은색 없음) · 30초마다 다시 셈(말이 바뀔 때만 고침) ── */
 // 사장님 응원 한 줄(주문 1125-2019 · 사장님 2026-11-25(서울) 20:19 「한사장 화이팅 힘내! 첫페이지에 너어라」) — 「오늘」 맨 위 · 글은 여기 한 곳만 고치면 됨
-export const CHEER = '한사장 화이팅 힘내!';
+//   글 바꿈(주문 1203-0509 · 사장님 2026-12-03(서울) 05:09 「한사장 힘내 된다 한다 알겠지? 로 변경한다 20분 안에」) — 옛 글 「한사장 화이팅 힘내!」
+export const CHEER = '한사장 힘내 된다 한다 알겠지?';
 export const cheerLine = () => h('div', {class: 'sj-cheer', role: 'note'}, h('i', {class: 'sj-cheeri', 'aria-hidden': 'true'}), h('p', {class: 'sj-cheerp', text: CHEER}));
 
 export function mktLine(T) {
