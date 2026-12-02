@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-kakao-1",
- "at": "2026-12-02T06:53:27.501Z",
+ "at": "2026-12-02T08:06:48.089Z",
  "base": "http://127.0.0.1:8826",
  "all": true,
  "limit": null,
@@ -14,7 +14,7 @@
  "units": {
   "total": 241,
   "mine": 241,
-  "hash": "0aa61ec25a1327e3",
+  "hash": "15a42470f2d12981",
   "kinds": {
    "r": {
     "total": 241,
@@ -371,18 +371,18 @@
     "fail": 0
    },
    {
-    "route": "#/ch/i/%EC%A1%B0%EC%84%A0",
-    "rows": 38,
-    "btns": 38,
-    "links": 38,
-    "clicked": "chx.row",
-    "fail": 0
-   },
-   {
     "route": "#/ch/i/%EC%A1%B0%EC%84%A0%20%EA%B8%B0%EC%9E%90%EC%9E%AC",
     "rows": 22,
     "btns": 22,
     "links": 22,
+    "clicked": "chx.row",
+    "fail": 0
+   },
+   {
+    "route": "#/ch/i/%EC%A1%B0%EC%84%A0",
+    "rows": 38,
+    "btns": 38,
+    "links": 38,
     "clicked": "chx.row",
     "fail": 0
    },
@@ -627,18 +627,18 @@
     "fail": 0
    },
    {
-    "route": "#/ch/i/%EB%B3%B4%ED%97%98",
-    "rows": 26,
-    "btns": 26,
-    "links": 26,
-    "clicked": "chx.row",
-    "fail": 0
-   },
-   {
     "route": "#/ch/i/%EC%B0%BD%ED%88%AC%C2%B7%EC%BA%90%ED%94%BC%ED%83%88",
     "rows": 44,
     "btns": 44,
     "links": 45,
+    "clicked": "chx.row",
+    "fail": 0
+   },
+   {
+    "route": "#/ch/i/%EB%B3%B4%ED%97%98",
+    "rows": 26,
+    "btns": 26,
+    "links": 26,
     "clicked": "chx.row",
     "fail": 0
    },
@@ -675,18 +675,18 @@
     "fail": 0
    },
    {
-    "route": "#/ch/i/%EC%A0%84%EC%9E%90%EB%B6%80%ED%92%88",
-    "rows": 52,
-    "btns": 52,
-    "links": 52,
-    "clicked": "chx.row",
-    "fail": 0
-   },
-   {
     "route": "#/ch/i/%EA%B0%80%EC%A0%84%C2%B7%EC%83%9D%ED%99%9C%EC%9A%A9%ED%92%88",
     "rows": 87,
     "btns": 87,
     "links": 90,
+    "clicked": "chx.row",
+    "fail": 0
+   },
+   {
+    "route": "#/ch/i/%EC%A0%84%EC%9E%90%EB%B6%80%ED%92%88",
+    "rows": 52,
+    "btns": 52,
+    "links": 52,
     "clicked": "chx.row",
     "fail": 0
    },
@@ -811,18 +811,18 @@
     "fail": 0
    },
    {
-    "route": "#/ch/i/%EB%B0%98%EB%8F%84%EC%B2%B4%20%EB%B6%80%ED%92%88",
-    "rows": 44,
-    "btns": 44,
-    "links": 45,
-    "clicked": "chx.row",
-    "fail": 0
-   },
-   {
     "route": "#/ch/i/%EB%B0%98%EB%8F%84%EC%B2%B4",
     "rows": 88,
     "btns": 88,
     "links": 88,
+    "clicked": "chx.row",
+    "fail": 0
+   },
+   {
+    "route": "#/ch/i/%EB%B0%98%EB%8F%84%EC%B2%B4%20%EB%B6%80%ED%92%88",
+    "rows": 44,
+    "btns": 44,
+    "links": 45,
     "clicked": "chx.row",
     "fail": 0
    },
@@ -1011,7 +1011,7 @@
     "fail": 0
    },
    {
-    "route": "#/w/181710",
+    "route": "#/w/307950",
     "rows": 6,
     "btns": 6,
     "links": 11,
@@ -1059,7 +1059,7 @@
     "fail": 0
    },
    {
-    "route": "#/w/0008Z0",
+    "route": "#/w/103230",
     "rows": 6,
     "btns": 6,
     "links": 11,
@@ -1067,7 +1067,7 @@
     "fail": 0
    },
    {
-    "route": "#/w/103230",
+    "route": "#/w/101930",
     "rows": 6,
     "btns": 6,
     "links": 11,
@@ -1107,7 +1107,7 @@
     "fail": 0
    },
    {
-    "route": "#/w/133750",
+    "route": "#/w/053290",
     "rows": 6,
     "btns": 6,
     "links": 11,
@@ -1115,7 +1115,7 @@
     "fail": 0
    },
    {
-    "route": "#/w/476080",
+    "route": "#/w/253450",
     "rows": 6,
     "btns": 6,
     "links": 11,
@@ -1123,7 +1123,7 @@
     "fail": 0
    },
    {
-    "route": "#/w/127710",
+    "route": "#/w/263720",
     "rows": 6,
     "btns": 6,
     "links": 11,
@@ -1179,7 +1179,7 @@
     "fail": 0
    },
    {
-    "route": "#/w/468530",
+    "route": "#/w/476830",
     "rows": 6,
     "btns": 6,
     "links": 11,
@@ -1219,7 +1219,7 @@
     "fail": 0
    },
    {
-    "route": "#/w/298380",
+    "route": "#/w/388610",
     "rows": 6,
     "btns": 6,
     "links": 11,
@@ -1315,7 +1315,7 @@
     "fail": 0
    },
    {
-    "route": "#/w/085620",
+    "route": "#/w/100790",
     "rows": 6,
     "btns": 6,
     "links": 11,
@@ -1323,7 +1323,7 @@
     "fail": 0
    },
    {
-    "route": "#/w/100790",
+    "route": "#/w/085620",
     "rows": 6,
     "btns": 6,
     "links": 11,
@@ -1363,7 +1363,7 @@
     "fail": 0
    },
    {
-    "route": "#/w/084850",
+    "route": "#/w/005360",
     "rows": 6,
     "btns": 6,
     "links": 11,
@@ -1371,7 +1371,7 @@
     "fail": 0
    },
    {
-    "route": "#/w/005360",
+    "route": "#/w/084850",
     "rows": 6,
     "btns": 6,
     "links": 11,
@@ -1387,7 +1387,7 @@
     "fail": 0
    },
    {
-    "route": "#/w/251970",
+    "route": "#/w/000180",
     "rows": 6,
     "btns": 6,
     "links": 11,
@@ -1411,7 +1411,7 @@
     "fail": 0
    },
    {
-    "route": "#/w/011560",
+    "route": "#/w/036190",
     "rows": 6,
     "btns": 6,
     "links": 11,
@@ -1499,7 +1499,7 @@
     "fail": 0
    },
    {
-    "route": "#/w/093520",
+    "route": "#/w/036710",
     "rows": 6,
     "btns": 6,
     "links": 11,
@@ -1507,7 +1507,7 @@
     "fail": 0
    },
    {
-    "route": "#/w/036710",
+    "route": "#/w/093520",
     "rows": 6,
     "btns": 6,
     "links": 11,
