@@ -3618,6 +3618,45 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   check(N62 >= 10000 && bad62.length === 0, W + '마) 산 돈 교차 검증 — 맞댄 수 ' + N62.toLocaleString('ko-KR') + '번(1만 넘게) · 다른 곳 0', JSON.stringify({N: N62, bad: bad62.filter(Boolean).slice(0, 4), nBad: bad62.length}).slice(0, 600));
   R.m.money62 = {checks: N62, bad: bad62.length, trades: V62.length, days: days62.length, cost: tot62};
 }
+{ // 63 꾀가 사는 법 글 한 곳(주문 1202-2048 · 사장님 2026-12-02(서울) 20:48 「어 맞춰」 — 물음 「다음으로, 꾀 사는 법 글 네 곳을 하나로 맞출까요?」의 답)
+  //   가) 네 곳 — 꾀 탭 셈 풀이(#/k p.sj-rule) · 꾀 쪽 첫 글(#/k/g01 p.sj-lead) · 돈 셈 머리 글(#/r/t p.sj-do) · 돈 셈 「이렇게 사고 팔아요」 1. 사요(li.sj-svst 1)에
+  //       이 검사가 정산 자료 buy5 에서 따로 만든 사는 법 글이 한 번씩 · 네 곳 글이 서로 같음 · 손으로 적던 옛 말씨(「꾀마다 고른 회사를 샀다고 쳤어요」 · 「값은 그날 마지막 값이에요」) 0
+  //   나) 글이 말한 법 = 장부가 산 것 — 날 · 회사마다 함께 산 꾀 수가 그날 법(앞 법 · 지금 법)의 꾀 수 이상(장이 끝난 뒤 고르던 날은 하나 이상)
+  //   다) 영어판 네 곳 — 같은 법의 영어 글 · 한국어 0
+  const W = '63 ', D63 = await J('/su/data/su21-settle.json').catch(() => null), DAY63 = /^\d{4}-\d{2}-\d{2}$/, KR63 = /^g(0[1-9]|[12]\d|3[0-6])$/;
+  const okB63 = b => !!b && DAY63.test(String(b.from ?? '')) && Number.isInteger(b.need) && b.need > 0;
+  const B63 = okB63(D63?.buy5) ? D63.buy5 : {from: '2026-11-30', need: 5, on: 'noon', next: {from: '2026-12-01', need: 3}}, q63 = Number.isInteger(D63?.qty) && D63.qty > 0 ? D63.qty : 10;
+  const nx63 = okB63(B63.next) && B63.next.from > B63.from ? B63.next : null, now63 = nx63 ?? B63;
+  const one63 = nx63 ? (() => { const a = new Date(B63.from + 'T00:00:00Z'), n = Math.round((new Date(nx63.from + 'T00:00:00Z') - a) / 864e5); return n === 1 || (n === 3 && a.getUTCDay() === 5); })() : false;
+  const NW63 = ['영', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열'], NWE63 = {셋: 'three', 다섯: 'five', 하나: 'one', 둘: 'two', 넷: 'four', 여섯: 'six', 일곱: 'seven', 여덟: 'eight', 아홉: 'nine', 열: 'ten'};
+  const MON63 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], mdE63 = d => MON63[+d.slice(5, 7) - 1] + ' ' + +d.slice(8, 10), en63 = n => NWE63[NW63[n]] ?? String(n);
+  const ruleKo = ['오후 1시 값을 보고 꾀 ' + NW63[now63.need] + ' 이상이 함께 고른 회사를 사요.', '그날 마지막 값으로 꾀마다 ' + q63 + '주씩 사요.', mdM(now63.from) + '부터예요.',
+    ...(nx63 ? [mdM(B63.from) + (one63 ? ' 하루는' : '부터 ' + mdM(nx63.from) + ' 전까지는') + ' 꾀 ' + NW63[B63.need] + ' 이상이었어요.'] : []), '그 전에는 장이 끝난 뒤 꾀가 고른 회사를 모두 샀어요.', '그때도 그날 마지막 값으로 샀어요.'].join(' ');
+  const ruleEn = `Looking at the 1 PM prices, it buys companies picked by ${en63(now63.need)} or more stratagems together, ${q63} shares per stratagem at that day's closing price. This starts ${mdE63(now63.from)}.`
+    + (nx63 ? (one63 ? ` On ${mdE63(B63.from)} alone it was ${en63(B63.need)} or more.` : ` From ${mdE63(B63.from)} until before ${mdE63(nx63.from)} it was ${en63(B63.need)} or more.`) : '') + ` Before that, it bought every company the stratagems picked after the market closed, also at that day's closing price.`;
+  { // 나) 글이 말한 법 = 장부가 산 것
+    const by = new Map(); for (const b of D63?.buys ?? []) { if (!Array.isArray(b) || !KR63.test(D63.kinds?.[b[1]] ?? '')) continue; const key = b[0] + ' ' + b[2]; if (!by.has(key)) by.set(key, new Set()); by.get(key).add(b[1]); }
+    const bad = []; for (const [key, ks] of by) { const d = key.slice(0, 10), need = nx63 && d >= nx63.from ? nx63.need : d >= B63.from ? B63.need : 1; if (ks.size < need) bad.push(key + ' 꾀 ' + ks.size + ' < ' + need); }
+    check(by.size > 0 && !bad.length, W + '나) 글이 말한 법 = 장부가 산 것 — 날 · 회사마다 함께 산 꾀 수 ≥ 그날 법(맞댄 ' + by.size + '번)', JSON.stringify({n: by.size, bad: bad.slice(0, 4), rule: B63}).slice(0, 500));
+    R.m.buy63 = {pairs: by.size, bad: bad.length};
+  }
+  const four = p => p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), pick = (sel, has) => [...document.querySelectorAll(sel)].map(t).filter(x => x.includes(has));
+    return {lang: document.documentElement.lang, rule: pick('#su p.sj-rule', '날마다 셌어요').concat(pick('#su p.sj-rule', 'Counted every day')), lead: pick('#su p.sj-lead', '날마다 셌어요').concat(pick('#su p.sj-lead', 'Counted every day')),
+      say: t(document.querySelector('#su section.sj-ph p.sj-do')), step: t(document.querySelector('#su li.sj-svst[data-step="1"] > span'))}; });
+  for (const en of [false, true]) for (const width of en ? [390] : [390, 320]) {
+    const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const go = async hash => { await p.goto(base + '/su/?v=' + Date.now() + (en ? '&hl=en' : '') + hash, {waitUntil: 'networkidle', timeout: 30000}).catch(() => {});
+      await p.waitForFunction(() => !document.querySelector('#su .su-boot') && !document.querySelector('#su main.sj-page[data-wait]'), null, {timeout: 20000}).catch(() => {}); await p.waitForTimeout(en ? 600 : 150); };
+    await go('#/k'); const a = await four(p); await go('#/k/g01'); const b = await four(p); await go('#/r/t'); const c = await four(p);
+    const want = en ? ruleEn : ruleKo, got = [['꾀 탭', a.rule[0] ?? ''], ['꾀 쪽', b.lead[0] ?? ''], ['돈 셈 머리', c.say], ['돈 셈 1. 사요', c.step]];
+    const bad = got.filter(([, x]) => !x.includes(want) || x.split(want).length !== 2 || (en && /[가-힣]/.test(x)) || (!en && /꾀마다 고른 회사를 샀다고 쳤어요|값은 그날 마지막 값이에요/.test(x))).map(([k, x]) => k + ' 「' + x.slice(0, 120) + '」');
+    const cut = got.map(([, x]) => (x.includes(want) ? want : null)), same = cut.every(x => x === want);
+    check(a.rule.length === 1 && b.lead.length === 1 && c.step === want && !bad.length && same && !errs.length, W + (en ? '다) 영어판' : '가) ' + width) + ' 사는 법 네 곳 — 꾀 탭 · 꾀 쪽 · 돈 셈 머리 · 돈 셈 1. 사요 = 정산 자료 buy5 에서 따로 만든 글 한 벌 · 네 곳 같음' + (en ? ' · 한국어 0' : ' · 옛 말씨 0'),
+      JSON.stringify({bad, n: [a.rule.length, b.lead.length], want: want.slice(0, 90), lang: [a.lang, b.lang, c.lang], errs: errs.slice(0, 2)}).slice(0, 700));
+    await ctx.close();
+  }
+}
 await browser.close();
 R.ok = R.counts.fail === 0;
 console.log(`손자병법 두 길 검사 — 통과 ${R.counts.pass} · 실패 ${R.counts.fail}`);
