@@ -9,6 +9,7 @@ import {REASON_MAX, readBuys, noteOf, saveNote, setAct, moveNote, hasNote, worth
 import {seriesOf, stillOf, stillSay, STILL_HEAD, STILL_DO} from '/su/su-coval-core.js'; // 값이 멈춘 회사(주문 1201-2313 — 회사 쪽과 같은 셈 · 같은 글)
 import {tally} from '/next/tally.js'; // 합계 칸 신호(① 멈춤 · 약속) — 예전 앱 「왜 사?」와 같은 한 곳
 import {readStops, saveStop, stopDays} from '/su/su-stops.js'; // 「오늘은 안 사요」 멈춘 날(주문 1128-1038 · 이 휴대폰에만 · 신호 안 보냄 · 이어진 날은 세지 않음)
+import {STOP365_URL, STOP_T, stopMean, stopGroups} from '/su/su-stop365-core.js'; // 멈춤 탭 365곳 업종별(주문 1202-1015)
 
 const cache = new Map();
 const get = url => { if (!cache.has(url)) cache.set(url, fetch(url).then(r => (r.ok ? r.json() : null)).catch(() => null)); return cache.get(url); };
@@ -258,6 +259,30 @@ const mineBox = o => (hasNote(o) ? h('div', {class: 'su-dmine'}, h('p', {class: 
   o.act ? h('p', {class: 'su-dmn', text: o.act === 'buy' ? '그날은 샀어요.' : '그날은 안 샀어요.'}) : null,
   o.act === 'buy' && pos(o.buy) ? mineLine('내가 산 값', o.buy) : null,
   pos(o.amt) ? mineLine(o.act === 'buy' ? '넣은 돈' : '넣을 돈', o.amt) : null) : null);
+/** 멈춤 탭 — 365곳 회사를 업종별로 모두(주문 1202-1015 · 사장님 2026-12-02(서울) 10:15 「멈춤탭을 365개 종목을 다 나열하고 업종별로 해」 · su-stop365-core.js)
+ *  맨 위 = 마지막에 본 회사(있으면) · 회사 없이 물어보기 → 분야로 바로 가기(고르기 칸 하나) → 분야마다 제목 · 회사 줄(누르면 그 회사 「왜 사?」 #/q/<번호>)
+ *  업종 이름 · 회사 이름은 고유 이름(data-proper — 쉬운 말 셈 · 영어판이 건드리지 않음) · lc = 마지막에 본 회사 {code, name} */
+export async function vStop365(X, lc = null) {
+  const [{asOf, S}, board] = await Promise.all([X.base(), get(STOP365_URL)]);
+  const G = stopGroups(board), T = STOP_T, n = G.groups.length;
+  const big = G.total ? val(G.total, '곳', T.bigLabel, {누가: '손자병법', 언제: G.asOf ? dateKo(G.asOf) : '오늘', 어디서: '이 판', 무엇을: '살피는 회사 모두', 어떻게: '분야 이름 가나다 차례 · 분야 안은 큰 회사부터', 왜: '사기 전에 한 번 멈추려고'}, {mean: stopMean(n)}) : null;
+  const last = lc?.code && CODE.test(lc.code) ? h('a', {class: 'su-ask su-ask1 su-slast', href: '#/q/' + lc.code}, h('b', {}, h('span', {text: T.lastK}), h('span', {text: ' · '}), h('span', {'data-proper': '', text: typeof lc.name === 'string' && lc.name ? lc.name : lc.code})), h('span', {text: T.lastGo})) : null;
+  const free = h('a', {class: 'su-ask su-sfree', href: '#/q'}, h('b', {text: T.free}), h('span', {text: T.freeGo}));
+  let jump = null;
+  if (n > 1) {
+    const sel = h('select', {class: 'su-sjump', 'aria-label': T.jump}, h('option', {value: '', text: T.jump0}), ...G.groups.map((g, i) => h('option', {value: String(i), 'data-proper': '', text: g.label})));
+    sel.addEventListener('change', () => { const sec = document.getElementById('su-sind-' + sel.value); if (sec) sec.scrollIntoView({block: 'start'}); sel.value = ''; });
+    jump = h('label', {class: 'su-sjumpl'}, h('span', {class: 'su-sjumpk', text: T.jump}), sel);
+  }
+  const secs = G.groups.map((g, i) => h('section', {class: 'su-sind', id: 'su-sind-' + i, 'data-ind': g.label, 'aria-label': g.label},
+    h('h2', {class: 'su-sindh'}, h('b', {'data-proper': '', text: g.label}), h('span', {class: 'su-sindn', text: g.rows.length + '곳'})),
+    h('ul', {class: 'su-sindl'}, ...g.rows.map(r => h('li', {}, h('a', {class: 'su-sco', href: '#/q/' + r.code, 'data-code': r.code}, h('b', {'data-proper': '', text: r.name})))))));
+  return {title: T.title, page: 'stop365', tab: 3, step: 4, kick: T.kick, h1: T.h1, big, seal: '멈춤', say: T.say, act: [last, free],
+    body: G.total ? [jump, ...secs, h('p', {class: 'su-note su-sorder', text: T.order})] : [h('p', {class: 'su-note', text: T.none})],
+    pro: [{k: '회사 수', v: G.total ? G.total + '곳' : NEED, how: '손자병법이 날마다 살피는 회사 모두 · 날마다 새 판'}, {k: '분야', v: n ? n + '개' : NEED, how: '분야 이름 가나다 차례 · 분야 안은 큰 회사부터(좋고 나쁨이 아님)'}],
+    next: {href: '#/j', label: '내 기록은 몇 번?', step: 5}, asOf: G.asOf ?? asOf, S, note: '회사를 누르면 그 회사로 「왜 사?」 열한 질문에 답해요. 답은 이 휴대폰에만 남아요.'};
+}
+
 /** 7 「왜 사?」 — 질문 하나씩 · 다 답하면 결과(같은 쪽에서 다시 그림) */
 export async function vQuiz(code0, X) {
   const {asOf, S} = await X.base();

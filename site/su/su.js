@@ -90,7 +90,7 @@ async function route() {
       let v;
       if (hh === '#/j') v = await Y.vJournal(X);
       else { let a = q[2] ?? null; try { a = a == null ? null : decodeURIComponent(a); } catch { /* 그대로 */ }
-        v = a == null ? await Y.vQuiz(lastCo?.code ?? null, X) : CODE.test(a) ? await Y.vQuiz(a, X) : W.missModel('이 회사를 찾지 못했어요.'); }
+        v = a == null ? await Y.vQuiz(lastCo?.code ?? null, X) : a === 'all' ? await Y.vStop365(X, lastCo) : CODE.test(a) ? await Y.vQuiz(a, X) : W.missModel('이 회사를 찾지 못했어요.'); } // #/q/all = 멈춤 탭 365곳 업종별(주문 1202-1015)
       if (hh !== (location.hash || '#/')) return;
       const pg = W.sjPage(v, lastCo?.code ?? null);
       sonjaOn(); document.title = pg.title + ' · ' + NAME; root.replaceChildren(...pg.dom); window.scrollTo(0, 0);

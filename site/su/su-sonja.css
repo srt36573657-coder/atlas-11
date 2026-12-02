@@ -2529,3 +2529,17 @@ html.sj-on #su main.sj-page[data-page="kkoes"] > section.sj-sun .sj-says > .sj-d
 #su .sj-trha { position: relative; flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; min-height: 48px; padding-right: 28px; color: #20323A; text-decoration: none; min-width: 0; }
 #su .sj-trha > i { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 1.375rem; line-height: 1; }
 #su .sj-trha:focus-visible { outline: 3px solid #E9B949; outline-offset: 2px; }
+/* 멈춤 탭 — 365곳 회사를 업종별로 모두(주문 1202-1015 · 사장님 2026-12-02 10:15 「멈춤탭을 365개 종목을 다 나열하고 업종별로 해」)
+   업종으로 바로 가기(고르기 칸 하나 · 52) → 업종마다 제목(이름 · 몇 곳) · 회사 줄(휴대폰 두 칸 · 누르는 자리 52 · 글 17 넘게 · 이름이 길면 줄을 바꿈 · 옆 넘침 0) */
+#su .su-sjumpl { display: grid; gap: 6px; margin: 2px 0 6px; }
+#su .su-sjumpk { font-size: var(--j4-body); font-weight: 800; color: var(--j4-ink); }
+#su .su-sjump { width: 100%; min-height: 52px; padding: 8px 12px; border: 2px solid #9DB8B1; border-radius: 12px; background: #FFFFFF; color: var(--j4-ink); font-size: var(--j4-small); }
+#su .su-sind { margin-top: 18px; scroll-margin-top: 76px; }
+#su .su-sindh { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 0 8px; padding-bottom: 6px; border-bottom: 2px solid #C9DCD6; font-size: var(--j4-sub); }
+#su .su-sindh > b { min-width: 0; font-weight: 800; color: var(--j4-ink); overflow-wrap: anywhere; }
+#su .su-sindn { flex: none; font-size: var(--j4-small); font-weight: 700; color: var(--j4-grey); }
+#su .su-sindl { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+#su .su-sindl > li { min-width: 0; }
+#su .su-sco { display: flex; align-items: center; min-height: 52px; padding: 8px 12px; border-radius: 12px; background: #E6F1EE; color: #20323A; text-decoration: none; }
+#su .su-sco > b { min-width: 0; font-size: var(--j4-small); font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+#su .su-sorder { margin-top: 16px; }

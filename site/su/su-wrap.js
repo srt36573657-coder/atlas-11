@@ -8,7 +8,7 @@
      옛 쪽 머리가 색 파일을 처음부터 받고 <html> 에 su-jobs 를 두면 첫 그림부터 흰 판(깜빡임 없음) · 머리에 없으면 여기서 붙이고 받은 뒤에 바꿈 · 수르 틀(아래 수르 막대)은 수르에서 넘어온 때만 */
 const KEY = 'su:wrap';
 export const GROUPS = Object.freeze({hot: '불장', bloom: '꽃이 될', money: '돈이 몰리는', stop: '사기 전에 멈춤', guide: '길잡이', guest: '손님 부르기', back: '뒤에서 도는 것', sky: '하늘'});
-export const TABS = [['오늘', '/su/#/', 'M4 11l8-7 8 7v9H4z'], ['꾀', '/su/#/k', 'M5 4h14v16H5zM9 8h6M9 12h6M9 16h4'], ['멈춤', '/su/#/q', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 9v6M14 9v6'], ['일지', '/su/#/j', 'M6 3h12v18H6zM9 7h6M9 11h6M9 15h4'], ['정산', '/su/#/r/t', 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h4']]; // 손자병법 탭 다섯(주문 1115-2328 — 옛 21곳 · 지도 · 기록 지움 · 짝: su-sonja-top.js TAB5)
+export const TABS = [['오늘', '/su/#/', 'M4 11l8-7 8 7v9H4z'], ['꾀', '/su/#/k', 'M5 4h14v16H5zM9 8h6M9 12h6M9 16h4'], ['멈춤', '/su/#/q/all', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 9v6M14 9v6'], ['일지', '/su/#/j', 'M6 3h12v18H6zM9 7h6M9 11h6M9 15h4'], ['정산', '/su/#/r/t', 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h4']]; // 손자병법 탭 다섯(주문 1115-2328 — 옛 21곳 · 지도 · 기록 지움 · 짝: su-sonja-top.js TAB5)
 const NS = 'http://www.w3.org/2000/svg';
 export const JOBS_CSS = '/su/su-wrap-jobs.css'; // 색 이름 · 위 막대 · 아래 단추 · 밤 판 자리 지킴 — 쪽 머리가 처음부터 받음
 export const APP_CSS = '/su/su-wrap-app.css'; // 옛 앱(/next/) 쪽마다 남은 색 — 첫 그림을 늦추지 않게 여기서 뒤에 붙임
