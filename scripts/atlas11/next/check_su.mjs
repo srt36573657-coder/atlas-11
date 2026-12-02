@@ -3657,6 +3657,31 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     await ctx.close();
   }
 }
+{ // 64 기록 탭 세 쪽 끝 칸 한 틀(주문 1202-2259 · 사장님 2026-12-02(서울) 22:59 「어 맞춰라」 — 물음 「다음으로, 한눈에 맨 아래 날짜 줄을 기록장과 같게 맞출까요?」의 답)
+  //   한눈에 #/l/a · 기록장 #/l · 돈 셈 #/r/t 끝 칸(footer.sj-end) — 「조사 날짜」 줄 셋이 같음 · 그 날 = 정산 장부 끝 날(su21-settle.json asOf) · 「지금」 줄 셋이 같음
+  //   「지금」 줄 = 장날 낮이면 그때 시각(정산 자료 live) · 장 뒤면 한 말 — 이 검사가 자료에서 따로 만든 글 · 영어판도 셋이 같음 · 한국어 0
+  const W = '64 ', D64 = await J('/su/data/su21-settle.json').catch(() => null), L64 = liveM(D64), asOf64 = typeof D64?.asOf === 'string' && DAYm.test(D64.asOf) ? D64.asOf : null;
+  const nowW = L64 ? '「지금」은 ' + mdM(L64.day) + ' 값이에요. ' + hmM(L64.hm) + '에 받았어요. 장이 열린 날은 한 시간마다 새로 셈해요.' : '「지금」은 그 회사의 가장 새 마지막 값이에요. 산 뒤에 값이 아직 없으면 하루밖에 안 지난 것으로 적어요.';
+  const foot = p => p.evaluate(() => { const f = document.querySelector('#su main.sj-page footer.sj-end'), t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), ps = [...(f?.querySelectorAll(':scope > p') ?? [])].map(t);
+    const day = ps.find(x => /^(조사 날짜|Survey date)/.test(x)) ?? null, i = ps.indexOf(day); return {page: document.querySelector('#su main.sj-page')?.dataset.page ?? null, day, now: i >= 0 ? ps[i + 1] ?? null : null, lang: document.documentElement.lang}; });
+  for (const en of [false, true]) for (const width of en ? [390] : [390, 320]) {
+    const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const got = [];
+    for (const [hash, page] of [['#/l/a', 'glance'], ['#/l', 'ledger'], ['#/r/t', 'settle']]) {
+      await p.goto(base + '/su/?v=' + Date.now() + (en ? '&hl=en' : '') + hash, {waitUntil: 'networkidle', timeout: 30000}).catch(() => {});
+      await p.waitForSelector('#su main.sj-page[data-page="' + page + '"] footer.sj-end', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(en ? 600 : 150);
+      got.push(await foot(p));
+    }
+    const [a, b, c] = got, sameDay = !!a.day && a.day === b.day && b.day === c.day, sameNow = !!a.now && a.now === b.now && b.now === c.now;
+    const dayOk = en ? !!a.day && !/[가-힣]/.test(a.day + a.now) : !!asOf64 && a.day?.startsWith('조사 날짜 ') && a.day.includes(+asOf64.slice(5, 7) + '월 ' + +asOf64.slice(8, 10) + '일');
+    const nowOk = en ? !!a.now && /^["“]Now["”]/.test(a.now) : a.now === nowW;
+    check(got.map(g => g.page).join(' ') === 'glance ledger settle' && sameDay && sameNow && dayOk && nowOk && !errs.length,
+      W + (en ? '영어판 ' : width + ' ') + '기록 탭 세 쪽 끝 칸 — 한눈에 · 기록장 · 돈 셈 「조사 날짜」 같음' + (en ? '' : '(정산 장부 끝 날)') + ' · 「지금」 줄 같음' + (en ? ' · 한국어 0' : '(장날 낮 그때 시각 · 장 뒤 한 말 = 자료에서 따로 만든 글)'),
+      JSON.stringify({got, asOf64, nowW: nowW.slice(0, 60), errs: errs.slice(0, 2)}).slice(0, 800));
+    await ctx.close();
+  }
+}
 await browser.close();
 R.ok = R.counts.fail === 0;
 console.log(`손자병법 두 길 검사 — 통과 ${R.counts.pass} · 실패 ${R.counts.fail}`);

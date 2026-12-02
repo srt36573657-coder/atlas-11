@@ -1100,6 +1100,11 @@ function glKRow(x, tot) {
 // 「지금」 풀이 한 줄(주문 1202-1033) — 「그때와 지금」 칸 밖(영어판 짝 시험 su-note.test 가 그 칸 글만 셈 · 조각 글이 섞이지 않게 · 주문 1202-1241 때 옮김)
 const hmKo = hm => { const m = /^(\d{2}):(\d{2})$/.exec(hm ?? ''); if (!m) return null; const H = +m[1], M = +m[2]; return (H < 12 ? '오전 ' : '오후 ') + (H % 12 || 12) + '시' + (M ? ' ' + M + '분' : ''); };
 export const nowNote = (D, old) => (D?.live && mday(D.live.day) && hmKo(D.live.hm) ? '「지금」은 ' + mday(D.live.day) + ' 값이에요. ' + hmKo(D.live.hm) + '에 받았어요. 장이 열린 날은 한 시간마다 새로 셈해요.' : old);
+/** 기록 탭 세 쪽(한눈에 · 기록장 · 돈 셈) 끝 칸 한 틀(주문 1202-2259 · 사장님 2026-12-02(서울) 22:59 「어 맞춰라」 — 물음 「다음으로, 한눈에 맨 아래 날짜 줄을 기록장과 같게 맞출까요?」의 답)
+ *   조사 날짜 = 정산 장부 끝 날(D.asOf · 없으면 첫 쪽 판 날) · 「지금」 줄 = 장날 낮 그때 시각(nowNote) · 장 뒤 NOW_OLD 한 말
+ *   옛 판: 한눈에만 첫 쪽 판 날 · 「지금」 줄 없음 · 기록장 · 돈 셈 「지금」 줄 말씨 둘(「가장 새」 · 「가장 최근」 — 스마트 진화 360 a08-1 · 심판 H) */
+export const NOW_OLD = '「지금」은 그 회사의 가장 새 마지막 값이에요. 산 뒤에 값이 아직 없으면 하루밖에 안 지난 것으로 적어요.';
+const recEnd = (D, T, S) => endSec(D?.asOf ? day(D.asOf) : day(T?.asOf?.board), gotOf(S), nowNote(D, NOW_OLD));
 /* ── 그때와 지금(주문 1130-1243 · 사장님 2026-11-30(서울) 12:43 · 13:23 「어 맞아」 — 박승혁 님 「과거 기록(지난 주가와 판단을 지금과 견줌)」 · prep36 C08)
    자리 = 한눈에 7단 길 바로 아래(맨 위는 주문 1127-1457 「기록을 누르면 바로 7단 길」) · 가짜 돈 주머니 위
    그날 오늘의 꾀(su21.json sunLog — 첫 쪽에 적힌 그대로) × 그 꾀가 그날 고른 회사(정산 장부 산 셈 · settleRows) — 셈은 su-note-core.js thenNowOf
@@ -1215,7 +1220,7 @@ export async function vGlance(X) {
       h('p', {class: 'sj-gllead', text: '막대 하나가 꾀 하나예요. 진한 칸이 길면, 그 꾀가 한 분야를 많이 고른 거예요.'}),
       h('ul', {class: 'sj-glleg'}, ...keys.map(x => h('li', {class: 'sj-gllegi'}, glDot(x.col), h('b', {text: x.name})))),
       ...fold7(h('ol', {class: 'sj-glks'}, ...A.kk.map(kkRow)), (o, n) => '나머지 꾀 ' + (n - o) + '가지 더 보기')), // 위 일곱만(주문 1127-1922 · 다음 정리 ③)
-    endSec(day(T?.asOf?.board), gotOf(S))];
+    recEnd(D, T, S)]; // 끝 칸 = 기록장 · 돈 셈과 한 틀(주문 1202-2259)
   return frame({title: '한눈에', page: 'glance', kids, tab: 4, rec: 0, next: {href: '#/l/b', label: '산 회사도 볼까?'}, when: D});
 }
 export async function vSettle36(X) {
@@ -1251,7 +1256,7 @@ export async function vSettle36(X) {
       h('p', {class: 'sj-safe', text: '가짜 돈으로 지난 기록을 센 표예요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.'}),
       endSeal('셈')),
     M ? rankRace(M, nameOf) : null, // 날마다 바뀐 차례(주문 1119-0243)
-    endSec(ST.asOf ? day(ST.asOf) : day(T?.asOf?.board), gotOf(S), nowNote(D, '「지금」은 그 회사의 가장 최근 마지막 값이에요. 산 날 뒤에 값이 아직 없으면, 하루밖에 안 지난 것으로 셈해요.'))];
+    recEnd(D, T, S)]; // 끝 칸 = 한눈에 · 기록장과 한 틀(주문 1202-2259 — 옛 「지금」 줄 말씨 「가장 최근 … 셈해요」)
   return frame({title: '돈 셈', page: 'settle', kids, tab: 4, rec: 2, lc: X.cur?.()?.code ?? null, next: {href: '#/k', label: '서른여섯 꾀는 어떤 꾀일까?'}, when: D});
 }
 /* ── 장부(#/l · 탭 「장부」 · 주문 1120-1705 · 사장님 2026-11-20(마카오) 17:05 「그동안 날짜별로 어떤종목을 … 얼마나 … 그래서 어떻게 됐는지 그래프와 데이타로 … 하단에 … 탭을 만들어서 한눈에 …
@@ -1411,7 +1416,7 @@ export async function vLedger(X) {
       endSeal('돈')),
     TT.days ? filtSec() : null, // 거르개 열여덟(주문 1120-1817) — 날마다 · 회사마다 줄을 한곳에
     h('p', {class: 'sj-safe sj-sec', text: '가짜 돈으로 지난 기록을 적은 기록장이에요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.'}),
-    endSec(D.asOf ? day(D.asOf) : day(T?.asOf?.board), gotOf(S), nowNote(D, '「지금」은 그 회사의 가장 새 마지막 값이에요. 산 뒤에 값이 아직 없으면 하루밖에 안 지난 것으로 적어요.'))];
+    recEnd(D, T, S)]; // 끝 칸 = 한눈에 · 돈 셈과 한 틀(주문 1202-2259)
     return frame({title: '기록장', page: 'ledger', kids, tab: 4, rec: 1, lc: X.cur?.()?.code ?? null, next: {href: '#/r/t', label: '꾀마다 돈 셈은 어떻게 됐을까?'}, when: D});
 }
 

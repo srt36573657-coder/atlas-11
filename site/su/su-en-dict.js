@@ -76,7 +76,6 @@ export const EX = Object.freeze({
 "꾀마다 돈 셈은 어떻게 됐을까?": "How did each stratagem's settlement turn out?",
 "「모든 회사」는 이 사이트가 늘 보는 튼튼한 회사들을 다 합친 거예요.": "“All companies” means all the solid companies this site always watches, added together.",
 "「지금」은 그 회사의 가장 새 마지막 값이에요. 산 뒤에 값이 아직 없으면 하루밖에 안 지난 것으로 적어요.": "“Now” is the company's latest closing price. If there is no price yet after the purchase, it is written as only one day passed.",
-"「지금」은 그 회사의 가장 최근 마지막 값이에요. 산 날 뒤에 값이 아직 없으면, 하루밖에 안 지난 것으로 셈해요.": "“Now” is the company's latest closing price. If there is no price yet after the purchase day, it is counted as only one day passed.",
 "파란 점은 가장 낮을 때예요. 점선은 처음 100원이에요.": "The blue dot is the lowest point. The dotted line is the starting 100 won.",
 "회사 이름을 쓰고 단추를 눌러요. 「왜 사?」 물음 열한 개를 하나씩 물어볼게요. 내 이유가 먼저예요.": "Type a company name and tap the button. We will ask the eleven “Why buy?” questions one by one. Your own reason comes first.",
 "「왜 사?」 답과 사고판 기록은 이 휴대폰에만 남아요.": "Your “Why buy?” answers and trade records stay only on this phone.",
