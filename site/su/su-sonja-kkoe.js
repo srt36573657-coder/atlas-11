@@ -24,6 +24,7 @@ import {findBox} from '/su/su-find.js'; // 회사 찾기(주문 1120-1447 — �
 import {coSix, coGlance, coWork, coMoney, coWatch, coPast, coLinkSec} from '/su/su-coval.js'; // 회사 쪽 여섯 칸(주문 1130-1243 · C05)
 import {seriesOf, sectorText, refillOf} from '/su/su-coval-core.js';
 import {thenNowOf, w100Text} from '/su/su-note-core.js'; // 그때와 지금(주문 1130-1243 · 한눈에 7단 길 바로 아래)
+import {WHEN_T, whenOf, whenHm, liveOfD, isLiveDay, heldLab} from '/su/su-when-core.js'; // 정산 쪽 맨 위 「몇 시 값」 띠 · 들고 있는 것 값 이름(주문 1202-1241)
 import {ledgerOf, ledFind, tradesOf, ledgerView, LEDGER_VIEWS, LEDGER_SPANS, LEDGER_RES, LEDGER_SORTS, LEDGER_PICK0, judgeOf, judgeLines, judgeTail, JUDGE_DAYS, sameAgeOf, sameText} from '/su/su-ledger-core.js'; // 장부(주문 1120-1705) · 장부에서 회사 찾기(주문 1120-1804) // 회사 쪽 값과 실적 · 더 알아보기(주문 1120-1447) // 여러 꾀가 고른 회사(주문 1120-0950) · 회사 쪽 날마다 고른 꾀 수(주문 1120-1040)
 /** 그림 속 이야기 네 막(주문 1117-0102) — 큰 그림 바로 아래 · 그림이 그 막에 오면 그 줄이 밝아짐(꾸밈 sj-story) */
 const storyOl = k => STORY36[k] ? h('ol', {class: 'sj-story', 'aria-label': STORY_TAG}, ...STORY36[k].map((t, i) => h('li', {'data-act': String(i + 1)}, h('b', {class: 'sj-actt', text: ACTS[i]}), h('span', {class: 'sj-actb', text: t})))) : null;
@@ -196,9 +197,17 @@ function rankRace(M, nameOf) {
 }
 
 /* ── 쪽 틀 ── */
+/** 맨 위 「몇 시 값」 띠(주문 1202-1241) — 작은 머리 「지금 값 · ○월 ○일」 · 큰 글 「오후 1시 1분」(장날 낮 그때 값) 또는 「마지막 값」 · 한 줄 풀이 · 날을 모르면 null */
+function whenSec(D) {
+  const w = whenOf(D); if (!w) return null;
+  return h('section', {class: 'sj-sec sj-when', 'data-live': w.live ? '1' : '0', 'data-day': w.day, 'aria-label': WHEN_T.aria},
+    h('p', {class: 'sj-whenk'}, s('svg', {class: 'sj-wheni', viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false'}, s('circle', {cx: 12, cy: 12, r: 9}), s('path', {d: 'M12 7v5l3.5 2'})), h('span', {text: w.kick})),
+    h('p', {class: 'sj-whenb'}, h('b', {text: w.big})),
+    h('p', {class: 'sj-whens', text: w.say}));
+}
 /** 쪽 하나 — 머리 줄 · main(쪽 이름 data-page) · 이야기 막대 · 탭 · 풀이 없이 남은 어려운 낱말 셈(main data-hard) */
-function frame({title, page, kids, step = null, next = null, tab = -1, rec = null, lc = null, attrs = {}}) {
-  const main = h('main', {class: 'sj-page sj-sub', 'data-page': page, ...attrs}, ...kids);
+function frame({title, page, kids, step = null, next = null, tab = -1, rec = null, lc = null, attrs = {}, when = null}) {
+  const main = h('main', {class: 'sj-page sj-sub', 'data-page': page, ...attrs}, when ? whenSec(when) : null, ...kids); // when = 정산 자료 — 맨 위 「몇 시 값」 띠(주문 1202-1241)
   const c = main.cloneNode(true); for (const e of c.querySelectorAll('svg, [aria-hidden="true"], [data-proper]')) e.remove();
   const left = hardLeft(c.textContent ?? '', []); main.dataset.hard = String(left.length); main.dataset.hardWords = left.join(','); main.dataset.glossed = '';
   return {title, dom: [topBar(), toolBar(), rec == null ? null : recNav(rec), main, dockNav(step, next), tabNav(tab, lc)].filter(Boolean)}; // 도구 줄(글씨 크게 · 읽어 주기 · 주문 1130-0209) // 기록 탭 쪽은 맨 위 갈래 줄(주문 1124-1942)
@@ -463,11 +472,11 @@ function coPickBox(days, n) {
 export const COLED_FIRST = 3;
 export const coLedOf = (D, code) => { const TR = D ? sellTrades(D) : null; if (!TR) return null;
   return {q: TR.q, L: [...TR.hold, ...TR.sold].filter(t => t.code === code).sort((a, b) => String(b.d0).localeCompare(String(a.d0)) || String(b.d1).localeCompare(String(a.d1)) || a.k.localeCompare(b.k))}; };
-const coLedRow = (t, nameOf) => { const st = stOfD(t.diff), sold = t.how !== 'h', n = Number.isFinite(t.n) ? t.n : null;
+const coLedRow = (t, nameOf, D = null) => { const st = stOfD(t.diff), sold = t.how !== 'h', n = Number.isFinite(t.n) ? t.n : null; // D = 정산 자료(들고 있는 것 값 이름 — 주문 1202-1241)
   return h('li', {class: 'sj-trow sj-colr', 'data-how': t.how, 'data-st': st, 'data-k': t.k, 'data-d0': t.d0},
     h('p', {class: 'sj-trh'}, h('b', {text: nameOf(t.k)}), h('span', {class: 'sj-trk', text: sold ? '판 것' : '들고 있는 것'})),
     h('p', {class: 'sj-trl', 'data-f': 'buy', text: '산 날 ' + mday(t.d0) + ' · 산 값 ' + won(t.p0)}),
-    h('p', {class: 'sj-trl', 'data-f': 'sell', text: sold ? '판 날 ' + mday(t.d1) + ' · 판 값 ' + won(t.p1) : mday(t.d1) + ' 마지막 값 ' + won(t.p1)}),
+    h('p', {class: 'sj-trl', 'data-f': 'sell', text: sold ? '판 날 ' + mday(t.d1) + ' · 판 값 ' + won(t.p1) : heldLab(t.d1, D) + ' ' + won(t.p1)}), // 들고 있으면 그때 값 날은 「지금 값」(맨 위 띠 · 주문 1202-1241)
     n == null ? null : h('p', {class: 'sj-trl', 'data-f': 'days', text: (sold ? '들고 있은 날 ' : '들고 있는 날 ') + t.days + '일 · ' + (sold ? (t.how === 'c' ? '88원 줄 밑으로 내려 팔았어요' : '정한 날(' + n + '일째)에 팔았어요') : '정한 날(' + n + '일째)까지 ' + Math.max(0, n - t.days) + '일')}),
     h('p', {class: 'sj-trr sj-res', 'data-st': st}, shapeI(st), h('b', {text: pctText(t.r)}), pctText(t.r) === moved(t.diff) ? null : h('span', {class: 'sj-trm', text: moved(t.diff)}))); }; // 둘 다 「그대로예요」면 한 번만
 function coLedger(D, code, nameOf) {
@@ -475,7 +484,7 @@ function coLedger(D, code, nameOf) {
   const {L, q} = O, held = L.filter(t => t.how === 'h').length, sold = L.length - held, m = wkSum(L, q), st = stOfD(m.d);
   const list = h('ol', {class: 'sj-trl0 sj-coll'}), more = h('button', {class: 'sj-trmore sj-colm', type: 'button'});
   let shown = 0;
-  const fill = () => { const end = Math.min(L.length, shown + (shown ? TR_STEP : COLED_FIRST)); for (; shown < end; shown++) list.append(coLedRow(L[shown], nameOf)); const left = L.length - shown; more.hidden = left <= 0; more.textContent = left > 0 ? Math.min(TR_STEP, left) + '개 더 보기 · 남은 ' + NF.format(left) + '개' : ''; };
+  const fill = () => { const end = Math.min(L.length, shown + (shown ? TR_STEP : COLED_FIRST)); for (; shown < end; shown++) list.append(coLedRow(L[shown], nameOf, D)); const left = L.length - shown; more.hidden = left <= 0; more.textContent = left > 0 ? Math.min(TR_STEP, left) + '개 더 보기 · 남은 ' + NF.format(left) + '개' : ''; };
   more.addEventListener('click', fill); fill();
   return h('section', {class: 'sj-sec sj-coled', 'data-n': String(L.length), 'data-sold': String(sold), 'aria-label': '가짜 돈으로 사고판 날'},
     head('삼', '가짜 돈 기록장', h('h2', {class: 'sj-h2'}, h('span', {class: 'sj-brush', text: '가짜 돈으로 사고판 날'}), h('span', {class: 'sj-h2n', text: ' ' + NF.format(L.length) + '번'}))),
@@ -581,7 +590,7 @@ function svCompare(SV, nameOf) {
     h('figure', {class: 'sj-svfig', 'aria-label': '두 셈의 늘고 준 돈'}, svBar('buy', '사기만', dB, mx), svBar('sell', '사고 팔기', dS, mx),
       h('figcaption', {class: 'sj-svcap', text: '가운데 줄보다 오른쪽은 늘어난 돈, 왼쪽은 줄어든 돈이에요.'})),
     h('p', {class: 'sj-svsay', 'data-say': '', text: Math.round(gap) === 0 ? '두 셈이 같아요.' : '사고 팔기 셈이 사기만 셈보다 ' + won(Math.abs(gap)) + (gap > 0 ? ' 더 많아요.' : ' 더 적어요.')}),
-    h('p', {class: 'sj-svnote', text: '정한 날에 판 것은 ' + NF.format(T.d) + '번이에요. 88원 줄에서 판 것은 ' + NF.format(T.c) + '번이에요. 판 돈으로 다시 사지 않아요. 아직 정한 날이 안 온 것도 있어요. 그것은 가장 늦은 날 마지막 값으로 셌어요.'}),
+    h('p', {class: 'sj-svnote', text: '정한 날에 판 것은 ' + NF.format(T.d) + '번이에요. 88원 줄에서 판 것은 ' + NF.format(T.c) + '번이에요. 판 돈으로 다시 사지 않아요. 아직 정한 날이 안 온 것도 있어요. 그것은 지금 값으로 셌어요.'}), // 「지금 값」 = 맨 위 띠(주문 1202-1241)
     h('div', {class: 'sj-svgo'}, goLink('#/l/s', '판 회사 낱낱이 보기'), goLink('#/l/b', '산 회사 낱낱이 보기')), // 주문 1125-1144
     h('details', {class: 'sj-svk'}, h('summary', {class: 'sj-svks'}, h('span', {text: '꾀마다 견줘 보기'}), h('span', {class: 'sj-svksn', text: kd.length + '가지'})),
       h('ol', {class: 'sj-svkl'}, ...kd.map(g => h('li', {class: 'sj-svkr', 'data-k': g.k},
@@ -674,12 +683,12 @@ function trPxLine(PX, t) {
 }
 /* 사고판 줄을 누르면 그 회사 쪽(주문 1201-1538 · 사장님 2026-12-01(서울) 15:38 「응」 — 물음 「기록 탭 「산 회사 · 판 회사」 줄도 누르면 회사 쪽이 열리게 할까요?」)
    줄 머리(회사 이름 · 꾀 · 꺾쇠 ›)가 회사 쪽 고리(#/c/번호 · 48 넘게) · 줄 몸 어디를 눌러도 같은 곳 · 꺾은선(svg)은 줄 바로 아래 그대로(검사 · 짜임) · 「꾀 한 가지 사고판 회사」 쪽(#/l/k/…)도 같은 줄 */
-function trRow(t, mode, nameOf, PX = null) {
+function trRow(t, mode, nameOf, PX = null, D = null) { // D = 정산 자료(들고 있는 것 값 이름 — 주문 1202-1241)
   const st = stOfD(t.diff), sold = mode === 's', go = '#/c/' + t.code;
   const li = h('li', {class: 'sj-trow sj-trgo', 'data-how': t.how, 'data-st': st, 'data-i': String(t.i), 'data-code': t.code},
     h('p', {class: 'sj-trh'}, h('a', {class: 'sj-trha', href: go}, h('b', {'data-proper': '', text: t.co}), h('span', {class: 'sj-trk', text: nameOf(t.k)}), h('i', {'aria-hidden': 'true', text: '›'}))), // 회사 이름 = 남의 이름(영어판에서도 그대로 · 주문 1127-2320) · 회사 쪽 고리(주문 1201-1538)
     h('p', {class: 'sj-trl', 'data-f': 'buy', text: '산 날 ' + mday(t.d0) + ' · 산 값 ' + won(t.p0)}),
-    h('p', {class: 'sj-trl', 'data-f': 'sell', text: sold ? '판 날 ' + mday(t.d1) + ' · 판 값 ' + won(t.p1) : mday(t.d1) + ' 마지막 값 ' + won(t.p1)}),
+    h('p', {class: 'sj-trl', 'data-f': 'sell', text: sold ? '판 날 ' + mday(t.d1) + ' · 판 값 ' + won(t.p1) : heldLab(t.d1, D) + ' ' + won(t.p1)}), // 들고 있으면 그때 값 날은 「지금 값」(맨 위 띠 · 주문 1202-1241)
     h('p', {class: 'sj-trl', 'data-f': 'days', text: (sold ? '들고 있은 날 ' : '들고 있는 날 ') + t.days + '일 · ' + (sold ? (t.how === 'c' ? '88원 줄 밑으로 내려 팔았어요' : '정한 날(' + t.n + '일째)에 팔았어요') : '정한 날(' + t.n + '일째)까지 ' + Math.max(0, t.n - t.days) + '일')}),
     trPxLine(PX, t), // 그 회사 값 꺾은선(주문 1127-2306)
     h('p', {class: 'sj-trr sj-res', 'data-st': st}, shapeI(st), h('b', {text: pctText(t.r)}), h('span', {class: 'sj-trm', text: moved(t.diff)})));
@@ -693,7 +702,7 @@ export async function vTrades(X, mode = 's') {
   const L = sold ? TR.sold : TR.hold, M = sold ? TR.S : TR.H, st = stOfD(M.diff);
   const list = h('ol', {class: 'sj-trl0', 'aria-label': title + ' 목록'}), more = h('button', {class: 'sj-trmore', type: 'button'});
   let shown = 0;
-  const fill = () => { const end = Math.min(L.length, shown + (shown ? TR_STEP : TR_FIRST)); for (; shown < end; shown++) list.append(trRow(L[shown], mode, nameOf, D?.sell?.px)); const left = L.length - shown; more.hidden = left <= 0; more.textContent = left > 0 ? Math.min(TR_STEP, left) + '개 더 보기 · 남은 ' + NF.format(left) + '개' : ''; };
+  const fill = () => { const end = Math.min(L.length, shown + (shown ? TR_STEP : TR_FIRST)); for (; shown < end; shown++) list.append(trRow(L[shown], mode, nameOf, D?.sell?.px, D)); const left = L.length - shown; more.hidden = left <= 0; more.textContent = left > 0 ? Math.min(TR_STEP, left) + '개 더 보기 · 남은 ' + NF.format(left) + '개' : ''; };
   more.addEventListener('click', fill); fill();
   const kids = [
     pageHead({kick: '기록 · ' + (sold ? '판 회사' : '산 회사'), h1: sold ? '판 회사' : '산 회사 · 들고 있는 것', seal: sold ? '팖' : '삼', sealDn: st === 'dn',
@@ -712,7 +721,7 @@ export async function vTrades(X, mode = 's') {
       L.length ? list : h('p', {class: 'sj-svnote', text: sold ? '아직 판 회사가 없어요.' : '지금 들고 있는 회사가 없어요.'}),
       L.length ? more : null),
     endSec(day(T?.asOf?.board), gotOf(S))];
-  return frame({title, page: sold ? 'sold' : 'held', kids, tab: 4, rec: sold ? 6 : 5, next: {href: '#/r/t', label: '두 셈 견줌도 볼까?'}});
+  return frame({title, page: sold ? 'sold' : 'held', kids, tab: 4, rec: sold ? 6 : 5, next: {href: '#/r/t', label: '두 셈 견줌도 볼까?'}, when: sold ? null : D}); // 산 회사만 맨 위 「몇 시 값」 띠(판 회사는 판 날 마지막 값뿐 · 주문 1202-1241)
 }
 /* ── 7단 사고판 기록(#/l/t · 주문 1127-1457 · 사장님 2026-11-27(서울) 14:57 「그리고 기록을 누르면 어떤 종목들 매매했고 얼마에 사서 얼마에 매도해서 얼마 수익났는지도 하고 7단 클릭 구조로 만들어」
    · docs/design/record-2026-11-27/order-1457.txt) — 1단 기록 → 2단 판 것 · 들고 있는 것 → 3단 꾀 → 4단 업종 → 5단 종목 → 6단 사고판 건 → 7단 한 건(산 값 · 판 값 · 수익)
@@ -754,11 +763,11 @@ export async function vWalk(X, rest = '') {
       return h('li', {class: on ? 'sj-wkon' : done ? 'sj-wkdone' : 'sj-wknext', 'aria-current': on ? 'step' : null}, done ? h('a', {href: i === 0 ? '#/l/a' : hrefs[i - 1], text: t}) : h('span', {text: t})); }));
   const all = wkSum(L, q);
   let body;
-  if (lv === 0) body = h('ol', {class: 'sj-wkl'}, wkRow(wkHref(['s']), '판 것', '정한 날이나 88원 줄 밑에서 판 것', wkSum(TR.sold, q), false), wkRow(wkHref(['h']), '들고 있는 것', '아직 들고 있는 것(그날 마지막 값으로 셈)', wkSum(TR.hold, q), true));
+  if (lv === 0) body = h('ol', {class: 'sj-wkl'}, wkRow(wkHref(['s']), '판 것', '정한 날이나 88원 줄 밑에서 판 것', wkSum(TR.sold, q), false), wkRow(wkHref(['h']), '들고 있는 것', '아직 들고 있는 것(지금 값으로 셈)', wkSum(TR.hold, q), true)); // 「지금 값」 = 맨 위 띠의 몇 시 값(주문 1202-1241)
   else if (lv === 1) body = h('ol', {class: 'sj-wkl'}, ...wkGroup(L, t => t.k, q, nameOf).map(([kk, , m]) => wkRow(wkHref([st, kk]), nameOf(kk), null, m, held)));
   else if (lv === 2) body = h('ol', {class: 'sj-wkl'}, ...wkGroup(L, t => ind(t.code), q, x => x).map(([x, , m]) => wkRow(wkHref([st, k, x]), x, null, m, held)));
   else if (lv === 3) body = h('ol', {class: 'sj-wkl'}, ...wkGroup(L, t => t.code, q, coOf).map(([c, , m]) => wkRow(wkHref([st, k, iv, c]), coOf(c), c, m, held)));
-  else if (lv === 4) body = h('ol', {class: 'sj-wkl'}, ...[...L].sort((a, b) => String(b.d0).localeCompare(String(a.d0)) || a.i - b.i).map(t => wkRow(wkHref([st, k, iv, code, String(t.i)]), mday(t.d0) + ' 산 것', held ? mday(t.d1) + ' 마지막 값까지' : mday(t.d1) + ' 판 것', wkSum([t], q), held)));
+  else if (lv === 4) body = h('ol', {class: 'sj-wkl'}, ...[...L].sort((a, b) => String(b.d0).localeCompare(String(a.d0)) || a.i - b.i).map(t => wkRow(wkHref([st, k, iv, code, String(t.i)]), mday(t.d0) + ' 산 것', held ? (isLiveDay(t.d1, D) ? '지금까지' : mday(t.d1) + ' 마지막 값까지') : mday(t.d1) + ' 판 것', wkSum([t], q), held)));
   else { const t = L[0], m = wkSum([t], q);
     body = h('div', {class: 'sj-wk1'},
       h('dl', {class: 'sj-wkdl'},
@@ -766,7 +775,7 @@ export async function vWalk(X, rest = '') {
         h('dt', {text: '꾀 · 분야'}), h('dd', {text: nameOf(t.k) + ' · ' + ind(t.code)}),
         h('dt', {text: '산 날 · 산 값'}), h('dd', {text: mday(t.d0) + ' · 한 주 ' + won(t.p0)}),
         h('dt', {text: '산 돈'}), h('dd', {text: won(t.p0 * q) + '(' + q + '주)'}),
-        h('dt', {text: held ? '지금 값' : '판 날 · 판 값'}), h('dd', {text: mday(t.d1) + (held ? ' 마지막 값 · 한 주 ' : ' · 한 주 ') + won(t.p1)}),
+        h('dt', {text: held ? '지금 값' : '판 날 · 판 값'}), h('dd', {text: (held ? heldLab(t.d1, D) : mday(t.d1)) + ' · 한 주 ' + won(t.p1)}),
         h('dt', {text: held ? '지금 값 모두' : '판 돈'}), h('dd', {text: won(t.p1 * q) + '(' + q + '주)'}),
         h('dt', {text: held ? '들고 있는 날' : '들고 있은 날'}), h('dd', {text: t.days + '일 · ' + (held ? '정한 날(' + t.n + '일째)까지 ' + Math.max(0, t.n - t.days) + '일' : t.how === 'c' ? '88원 줄 밑으로 내려 팔았어요' : '정한 날(' + t.n + '일째)에 팔았어요')})),
       h('p', {class: 'sj-wkbig', 'data-st': stOfD(m.d)}, h('span', {class: 'sj-wkbk', text: '늘고 준 돈'}), wkRes(m))); }
@@ -782,7 +791,7 @@ export async function vWalk(X, rest = '') {
       lv > 0 ? h('a', {class: 'sj-go sj-wkback', href: hrefs[lv - 1]}, h('span', {text: '한 단 위로'}), h('i', {'aria-hidden': 'true', text: '›'})) : null,
       h('p', {class: 'sj-note', text: '오르면 빨강 ▲, 내리면 파랑 ▼이에요. 모두 그날 마지막 값으로 10주씩 샀다고 쳤어요. 진짜 돈이 아니에요.'})),
     endSec(day(T?.asOf?.board), gotOf(S))];
-  return frame({title: '7단 사고판 기록', page: 'walk', kids, tab: 4, rec: 7, next: lv < 5 ? null : {href: '#/l/t', label: '처음 단으로 볼까?'}});
+  return frame({title: '7단 사고판 기록', page: 'walk', kids, tab: 4, rec: 7, next: lv < 5 ? null : {href: '#/l/t', label: '처음 단으로 볼까?'}, when: lv === 0 || held ? D : null}); // 판 것 길은 띠 없음(판 값뿐 · 주문 1202-1241)
 }
 /* ── 한눈에(#/l/a · 주문 1125-2101 · 사장님 2026-11-25(서울) 20:52 「전체 투자 자산, 수익률, 자산 배분, 기간별 추이까지 한 화면에서 … 어떠한 꾀가 많이 골랐던 업종이 어떠한 분야였는지 그림으로도 한 눈에」 · 21:01 「응 한시간 이내 만들어」) ──
  *  사고 팔기 셈(sell-v1 · 종가 · 10주) 모두 — 들인 돈 · 지금 값(판 돈 + 들고 있는 회사 가장 늦은 종가) · 늘고 준 돈 · 프로
@@ -939,7 +948,7 @@ function glDayFlow(x, back = null) {
   if (back?.day === x.d) { d.open = true; build(); for (const f of back.more) body.querySelector('ol.sj-gldxl[data-f="' + f + '"] + button.sj-gldxm')?.click(); } // 뒤로 오면 그 날 카드를 열고 편 목록도 펴 둠
   return d;
 }
-function glDaySec(R) {
+function glDaySec(R, D = null) { // D = 정산 자료 — 맨 위 날이 장날 낮 그때 값이면 한 줄(주문 1202-1241)
   if (!R.length) return null;
   const L = [...R].reverse(), ol = h('ol', {class: 'sj-gldl'}), more = h('button', {class: 'sj-gldmore', type: 'button'});
   const back0 = glBackOf(), back = back0 && L.some(x => x.d === back0.day) ? back0 : null; // 회사 쪽에서 뒤로 온 때만(주문 1201-1316)
@@ -958,6 +967,7 @@ function glDaySec(R) {
   const sec = h('section', {class: 'sj-sec sj-glday', 'data-n': String(R.length), 'aria-label': '날마다 보기'},
     h('h2', {class: 'sj-pfh2', text: '날마다 보기'}),
     h('p', {class: 'sj-gllead', text: '장이 열린 날마다 센 값이에요. 그날 마지막 값으로 셌어요. 새 날이 위예요.' + short}),
+    isLiveDay(R[R.length - 1]?.d, D) ? h('p', {class: 'sj-gllead sj-glnow', text: '맨 위 ' + mday(D.live.day) + '은 ' + whenHm(D.live.hm) + ' 값이에요. 장이 끝난 뒤 마지막 값으로 바뀌어요.'}) : null,
     ol, more,
     h('p', {class: 'sj-gllead', text: '「그날 값」은 두 가지를 더한 값이에요. 그날 들고 있던 것의 마지막 값과, 그때까지 판 돈이에요. 모두 가짜 돈이에요.'}));
   if (back) glBackScroll(sec, back); // 그 줄이 있던 높이로(주문 1201-1316)
@@ -1019,17 +1029,17 @@ export async function vKkoeTr(X, k) {
           h('dt', {text: '산 돈'}), h('dd', {text: won(cost)}),
           h('dt', {text: '판 돈과 지금 값'}), h('dd', {text: won(val)})),
         h('p', {class: 'sj-res sj-res-big', 'data-st': st}, shapeI(st), h('b', {text: '산 돈보다 ' + (cost > 0 ? glRateT(val / cost - 1) : '0.0프로') + ' · ' + moved(diff)})),
-        h('p', {class: 'sj-note', text: '모두 그날 마지막 값으로 10주씩 샀다고 쳤어요. 진짜 돈이 아니에요. 들고 있는 것은 가장 늦은 날 마지막 값으로 셌어요.'})] : []}),
+        h('p', {class: 'sj-note', text: '모두 그날 마지막 값으로 10주씩 샀다고 쳤어요. 진짜 돈이 아니에요. 들고 있는 것은 지금 값으로 셌어요.'})] : []}), // 「지금 값」 = 맨 위 띠(주문 1202-1241)
     ktrChart(D, k, name),
     h('section', {class: 'sj-sec sj-tr sj-ktl', 'data-k': k, 'data-n': String(L.length), 'aria-label': name + ' 사고판 회사'},
       h('h2', {class: 'sj-pfh2', text: '사고판 회사 · 들고 있는 회사'}),
-      L.length ? h('p', {class: 'sj-gllead', text: '산 돈보다 많이 늘어난 차례예요. 줄마다 산 날과 산 값이 있어요. 판 날과 판 값도 있어요. 아직 들고 있으면 가장 늦은 날 마지막 값이에요.'}) : null,
-      ...(L.length ? fold7(h('ol', {class: 'sj-trl0', 'aria-label': name + ' 사고판 회사 목록'}, ...L.map(x => trRow(x.t, x.m, nameOf, D?.sell?.px))), (o, n) => '나머지 ' + (n - o) + '개 더 보기')
+      L.length ? h('p', {class: 'sj-gllead', text: '산 돈보다 많이 늘어난 차례예요. 줄마다 산 날과 산 값이 있어요. 판 날과 판 값도 있어요. 아직 들고 있으면 지금 값이에요.'}) : null,
+      ...(L.length ? fold7(h('ol', {class: 'sj-trl0', 'aria-label': name + ' 사고판 회사 목록'}, ...L.map(x => trRow(x.t, x.m, nameOf, D?.sell?.px, D))), (o, n) => '나머지 ' + (n - o) + '개 더 보기')
         : [h('p', {class: 'sj-tnone', text: '이 꾀는 아직 산 회사가 없어요. 억지로 채우지 않았어요.'})]),
       h('a', {class: 'sj-go', href: '#/k/' + k}, h('span', {text: '이 꾀는 어떤 꾀일까?'}), h('i', {'aria-hidden': 'true', text: '›'}))),
     h('p', {class: 'sj-safe sj-sec', text: '지난 기록을 센 것이에요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.'}),
     endSec(day(T?.asOf?.board), gotOf(S))];
-  return frame({title: name + ' · 사고판 회사', page: 'ktr', kids, tab: 4, rec: 0, next: {href: '#/l/a', label: '한눈에 쪽으로 돌아갈까?'}});
+  return frame({title: name + ' · 사고판 회사', page: 'ktr', kids, tab: 4, rec: 0, next: {href: '#/l/a', label: '한눈에 쪽으로 돌아갈까?'}, when: D});
 }
 function glKTrends(D, P) { // P = 꾀별 이름표 차례(kParts)
   const G = glKSeries(D, P.map(x => x.k)); if (!G) return null;
@@ -1069,6 +1079,9 @@ function glKRow(x, tot) {
     h('p', {class: 'sj-glkm'}, h('span', {class: 'sj-pfam', text: '산 돈 ' + glWonS(x.v) + '원'}),
       r == null ? h('span', {class: 'sj-glkr', text: '산 적 없음'}) : h('span', {class: 'sj-glkr sj-res', 'data-st': st}, h('span', {class: 'sj-glkrl', text: '100원이'}), shapeI(st), h('b', {text: glW100(r)}))));
 }
+// 「지금」 풀이 한 줄(주문 1202-1033) — 「그때와 지금」 칸 밖(영어판 짝 시험 su-note.test 가 그 칸 글만 셈 · 조각 글이 섞이지 않게 · 주문 1202-1241 때 옮김)
+const hmKo = hm => { const m = /^(\d{2}):(\d{2})$/.exec(hm ?? ''); if (!m) return null; const H = +m[1], M = +m[2]; return (H < 12 ? '오전 ' : '오후 ') + (H % 12 || 12) + '시' + (M ? ' ' + M + '분' : ''); };
+export const nowNote = (D, old) => (D?.live && mday(D.live.day) && hmKo(D.live.hm) ? '「지금」은 ' + mday(D.live.day) + ' 값이에요. ' + hmKo(D.live.hm) + '에 받았어요. 장이 열린 날은 한 시간마다 새로 셈해요.' : old);
 /* ── 그때와 지금(주문 1130-1243 · 사장님 2026-11-30(서울) 12:43 · 13:23 「어 맞아」 — 박승혁 님 「과거 기록(지난 주가와 판단을 지금과 견줌)」 · prep36 C08)
    자리 = 한눈에 7단 길 바로 아래(맨 위는 주문 1127-1457 「기록을 누르면 바로 7단 길」) · 가짜 돈 주머니 위
    그날 오늘의 꾀(su21.json sunLog — 첫 쪽에 적힌 그대로) × 그 꾀가 그날 고른 회사(정산 장부 산 셈 · settleRows) — 셈은 su-note-core.js thenNowOf
@@ -1078,8 +1091,6 @@ function glKRow(x, tot) {
    회사 이름은 남의 이름(data-proper) · 「%」 0 · 영어판: 글 조각마다 짝(su-en-dict.js — 날 · 원은 su-en.js 가 바꿈) ── */
 /** 「지금」 풀이 한 줄(주문 1202-1033 · 사장님 2026-12-02 10:33 「… 정산을 6시에만 한ㄴ데 매시간 하는걸로변경해」 — 장날 9:01 ~ 16:01 한 시간마다 지금 시장 값 · su21_settle.mjs liveOf)
  *  정산 자료에 live 가 있으면 받은 날 · 때 · 「한 시간마다」 · 없으면 옛 글 그대로(사고팔기 · 장부는 종가 그대로) */
-const hmKo = hm => { const m = /^(\d{2}):(\d{2})$/.exec(hm ?? ''); if (!m) return null; const H = +m[1], M = +m[2]; return (H < 12 ? '오전 ' : '오후 ') + (H % 12 || 12) + '시' + (M ? ' ' + M + '분' : ''); };
-export const nowNote = (D, old) => (D?.live && mday(D.live.day) && hmKo(D.live.hm) ? '「지금」은 ' + mday(D.live.day) + ' 값이에요. ' + hmKo(D.live.hm) + '에 받았어요. 장이 열린 날은 한 시간마다 새로 셈해요.' : old);
 const TN_OPEN = 3; // 처음 보이는 줄 수(내린 줄이 더 많으면 내린 줄은 모두)
 const tnSt = v => (v < 100 ? 'dn' : v > 100 ? 'up' : 'eq');
 function thenNowSec(D, T) {
@@ -1153,9 +1164,9 @@ export async function vGlance(X) {
       h('div', {class: 'sj-pftot'}, h('span', {class: 'sj-pftl', text: '모두 합친 값'}), h('b', {class: 'sj-pfval sj-glval', text: won(A.val)}),
         h('p', {class: 'sj-res sj-glres', 'data-st': st}, shapeI(st), h('b', {text: moved(A.diff)})), h('p', {class: 'sj-glpct', 'data-st': st}, h('b', {text: pctText(A.r)})),
         d1 ? h('p', {class: 'sj-res sj-glday1', 'data-st': stOfD(d1.dg)}, shapeI(stOfD(d1.dg)), h('span', {text: glVs('앞 장날', d1.dg)})) : null)),
-    asOf ? h('p', {class: 'sj-glasof', text: mday(asOf) + '(' + glWk(asOf) + ') 마지막 값으로 셌어요 · 모두 가짜 돈이에요'}) : null,
+    asOf ? h('p', {class: 'sj-glasof', text: mday(asOf) + '(' + glWk(asOf) + ') ' + (isLiveDay(asOf, D) ? whenHm(D.live.hm) + ' 값으로 셌어요' : '마지막 값으로 셌어요') + ' · 모두 가짜 돈이에요'}) : null, // 장날 낮은 그때 시각(주문 1202-1241)
     h('dl', {class: 'sj-glsum'}, // 지금 들고 있는 것 값 · 들고 있는 회사 · 판 돈 · 쓴 돈(주문 1126-2137 · 쉬운 말 주문 1129-1340)
-      h('div', {class: 'sj-glsc', 'data-f': 'held'}, h('dt', {text: '지금 들고 있는 것 값'}), h('dd', {text: won(A.held)}), h('dd', {class: 'sj-glss', text: '들고 있는 ' + NF.format(A.nHold) + '번을 그날 마지막 값으로'})),
+      h('div', {class: 'sj-glsc', 'data-f': 'held'}, h('dt', {text: '지금 들고 있는 것 값'}), h('dd', {text: won(A.held)}), h('dd', {class: 'sj-glss', text: '들고 있는 ' + NF.format(A.nHold) + '번을 지금 값으로'})), // 「지금 값」 = 맨 위 띠(주문 1202-1241)
       h('div', {class: 'sj-glsc', 'data-f': 'cos'}, h('dt', {text: '들고 있는 회사'}), h('dd', {text: NF.format(nCo) + '곳'}), h('dd', {class: 'sj-glss', text: '같은 회사를 여러 번 산 것은 한 곳으로 셌어요'})),
       h('div', {class: 'sj-glsc', 'data-f': 'cash'}, h('dt', {text: '판 돈'}), h('dd', {text: won(A.cash)}), h('dd', {class: 'sj-glss', text: '판 것 ' + NF.format(A.nSold) + '번'})),
       h('div', {class: 'sj-glsc', 'data-f': 'cost'}, h('dt', {text: '쓴 돈'}), h('dd', {text: won(A.cost)}), h('dd', {class: 'sj-glss', text: '산 것 ' + NF.format(A.n) + '번'}))),
@@ -1178,15 +1189,15 @@ export async function vGlance(X) {
   const walk = h('section', {class: 'sj-sec sj-wk sj-wkin', 'data-lv': '1', 'aria-label': '7단 사고판 기록'}, // 기록을 누르면 바로 7단 길(주문 1127-1457 · 1단 기록 → 2단 판 것 · 들고 있는 것 …)
     h('h2', {class: 'sj-pfh2', text: '7단 사고판 기록'}),
     h('p', {class: 'sj-gllead', text: '어떤 회사를 얼마에 사서 얼마에 팔았는지 봐요. 누를 때마다 한 단씩 들어가요. 판 것, 꾀, 분야, 회사, 사고판 것, 한 번 차례예요.'}),
-    h('ol', {class: 'sj-wkl'}, wkRow('#/l/t/s', '판 것', '정한 날이나 88원 줄 밑에서 판 것', wkSum(TR.sold, TR.q), false), wkRow('#/l/t/h', '들고 있는 것', '아직 들고 있는 것(그날 마지막 값으로 셈)', wkSum(TR.hold, TR.q), true)));
-  const kids = [walk, thenNowSec(D, T), seg, sec, glTrend(D), glKTrends(D, kParts), glDaySec(DY), // 그때와 지금 = 7단 길 바로 아래(주문 1130-1243) // 꾀마다 수익률 추이(주문 1127-1412) · 날마다 보기(주문 1126-2137)
+    h('ol', {class: 'sj-wkl'}, wkRow('#/l/t/s', '판 것', '정한 날이나 88원 줄 밑에서 판 것', wkSum(TR.sold, TR.q), false), wkRow('#/l/t/h', '들고 있는 것', '아직 들고 있는 것(지금 값으로 셈)', wkSum(TR.hold, TR.q), true)));
+  const kids = [walk, thenNowSec(D, T), seg, sec, glTrend(D), glKTrends(D, kParts), glDaySec(DY, D), // 그때와 지금 = 7단 길 바로 아래(주문 1130-1243) // 꾀마다 수익률 추이(주문 1127-1412) · 날마다 보기(주문 1126-2137)
     h('section', {class: 'sj-sec sj-glkk', 'data-n': String(A.kk.length), 'aria-label': '꾀마다 많이 고른 분야'},
       h('h2', {class: 'sj-pfh2', text: '꾀마다 많이 고른 분야'}),
       h('p', {class: 'sj-gllead', text: '막대 하나가 꾀 하나예요. 진한 칸이 길면, 그 꾀가 한 분야를 많이 고른 거예요.'}),
       h('ul', {class: 'sj-glleg'}, ...keys.map(x => h('li', {class: 'sj-gllegi'}, glDot(x.col), h('b', {text: x.name})))),
       ...fold7(h('ol', {class: 'sj-glks'}, ...A.kk.map(kkRow)), (o, n) => '나머지 꾀 ' + (n - o) + '가지 더 보기')), // 위 일곱만(주문 1127-1922 · 다음 정리 ③)
     endSec(day(T?.asOf?.board), gotOf(S))];
-  return frame({title: '한눈에', page: 'glance', kids, tab: 4, rec: 0, next: {href: '#/l/b', label: '산 회사도 볼까?'}});
+  return frame({title: '한눈에', page: 'glance', kids, tab: 4, rec: 0, next: {href: '#/l/b', label: '산 회사도 볼까?'}, when: D});
 }
 export async function vSettle36(X) {
   const [D, T, {S}] = await Promise.all([X.get(DST), load21(X.get), X.base()]), G = await g36Of(X, T), nameOf = k => G.name[k] ?? kNo(k) + '번째 꾀';
@@ -1201,7 +1212,7 @@ export async function vSettle36(X) {
       say: (first ? mday(first) + '부터 셌어요. ' : '') + '날마다 꾀가 고른 회사를 10주씩 샀다고 쳤어요. 11월 30일부터는 꾀 다섯 이상, 12월 1일부터는 꾀 셋 이상이 함께 고른 회사를 사요. 고르는 때는 오후 1시예요. 사는 값은 그날 마지막 값이에요. 진짜 돈이 아니에요. 돈이 줄어든 꾀도 숨기지 않아요.',
       more: [h('dl', {class: 'sj-money sj-money-big', 'data-st': TT.st}, h('dt', {text: '산 돈'}), h('dd', {text: won(TT.cost)}), h('dt', {text: '지금'}), h('dd', {text: TT.n ? won(TT.val) : SAID.none})),
         h('p', {class: 'sj-res sj-res-big', 'data-st': TT.st}, shapeI(TT.st), h('b', {text: resText(TT)})),
-        h('p', {class: 'sj-note', text: (first ? mday(first) + '부터 · ' : '') + '산 횟수 ' + NF.format(rows.length) + '번 · 고른 날 ' + NF.format(TT.days) + '일' + (ST.miss ? ' · 값이 없어 못 센 ' + NF.format(ST.miss) + '번' : '') + (ST.asOf ? ' · ' + mday(ST.asOf) + ' 값까지' : '')})]}),
+        h('p', {class: 'sj-note', text: (first ? mday(first) + '부터 · ' : '') + '산 횟수 ' + NF.format(rows.length) + '번 · 고른 날 ' + NF.format(TT.days) + '일' + (ST.miss ? ' · 값이 없어 못 센 ' + NF.format(ST.miss) + '번' : '') + (liveOfD(D) ? ' · ' + mday(D.live.day) + ' ' + whenHm(D.live.hm) + ' 값까지' : ST.asOf ? ' · ' + mday(ST.asOf) + ' 값까지' : '')})]}), // 장날 낮은 그때 시각까지(주문 1202-1241)
     ...(SVS ? [svCompare(SVS, nameOf), svExplain(SVS, D, nameOf)] : []), // 사고 팔기 견줌 · 설명칸(주문 1125-0049)
     h('section', {class: 'sj-sec sj-st36', 'aria-label': '꾀마다 돈 셈', 'data-n': String(K.length)},
       head('셈', '첫째 장', h('h2', {class: 'sj-h2'}, h('span', {class: 'sj-brush', text: '꾀마다 돈 셈'}), h('span', {class: 'sj-h2n', text: ' ' + K.length + '가지'}))),
@@ -1221,7 +1232,7 @@ export async function vSettle36(X) {
       endSeal('셈')),
     M ? rankRace(M, nameOf) : null, // 날마다 바뀐 차례(주문 1119-0243)
     endSec(ST.asOf ? day(ST.asOf) : day(T?.asOf?.board), gotOf(S), nowNote(D, '「지금」은 그 회사의 가장 최근 마지막 값이에요. 산 날 뒤에 값이 아직 없으면, 하루밖에 안 지난 것으로 셈해요.'))];
-  return frame({title: '돈 셈', page: 'settle', kids, tab: 4, rec: 2, lc: X.cur?.()?.code ?? null, next: {href: '#/k', label: '서른여섯 꾀는 어떤 꾀일까?'}});
+  return frame({title: '돈 셈', page: 'settle', kids, tab: 4, rec: 2, lc: X.cur?.()?.code ?? null, next: {href: '#/k', label: '서른여섯 꾀는 어떤 꾀일까?'}, when: D});
 }
 /* ── 장부(#/l · 탭 「장부」 · 주문 1120-1705 · 사장님 2026-11-20(마카오) 17:05 「그동안 날짜별로 어떤종목을 … 얼마나 … 그래서 어떻게 됐는지 그래프와 데이타로 … 하단에 … 탭을 만들어서 한눈에 …
    이름이 너무 길어 … 적당한 이름 … 그동안 약 8억 정도를 … 모든 거래내역 추적하고 기록하는 것이다」) — 정산 장부(su21-settle.json)의 모든 산 셈을 날마다 · 회사마다
@@ -1380,7 +1391,7 @@ export async function vLedger(X) {
     TT.days ? filtSec() : null, // 거르개 열여덟(주문 1120-1817) — 날마다 · 회사마다 줄을 한곳에
     h('p', {class: 'sj-safe sj-sec', text: '가짜 돈으로 지난 기록을 적은 기록장이에요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.'}),
     endSec(D.asOf ? day(D.asOf) : day(T?.asOf?.board), gotOf(S), nowNote(D, '「지금」은 그 회사의 가장 새 마지막 값이에요. 산 뒤에 값이 아직 없으면 하루밖에 안 지난 것으로 적어요.'))];
-    return frame({title: '기록장', page: 'ledger', kids, tab: 4, rec: 1, lc: X.cur?.()?.code ?? null, next: {href: '#/r/t', label: '꾀마다 돈 셈은 어떻게 됐을까?'}});
+    return frame({title: '기록장', page: 'ledger', kids, tab: 4, rec: 1, lc: X.cur?.()?.code ?? null, next: {href: '#/r/t', label: '꾀마다 돈 셈은 어떻게 됐을까?'}, when: D});
 }
 
 /* ── 오름 날수(#/l/d · 장부 옆 · 주문 1124-0432 — 사장님 2026-11-24(서울) 04:32 「어 그래」(물음 「이 분석 창을 사이트 장부 옆에 넣어 볼까요?」의 답) · 04:39 「1시간내에 작업 마무리해」

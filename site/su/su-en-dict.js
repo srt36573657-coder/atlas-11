@@ -393,6 +393,14 @@ export const EX = Object.freeze({
 "이 꾀가 사고판 회사예요. 아직 들고 있는 회사도 있어요. 산 돈보다 많이 늘어난 차례로 놓았어요.": "Companies this stratagem traded, including ones it still holds. Ordered by biggest gain over cost.",
 "모두 그날 마지막 값으로 10주씩 샀다고 쳤어요. 진짜 돈이 아니에요. 들고 있는 것은 가장 늦은 날 마지막 값으로 셌어요.": "All as if 10 shares were bought at that day's closing price. Not real money. Held stocks are valued at the latest day's closing price.",
 "산 돈보다 많이 늘어난 차례예요. 줄마다 산 날과 산 값이 있어요. 판 날과 판 값도 있어요. 아직 들고 있으면 가장 늦은 날 마지막 값이에요.": "Biggest gain over cost first. Each row shows the day and price bought, and the day and price sold. If still held, it shows the latest day's closing price.",
+"모두 그날 마지막 값으로 10주씩 샀다고 쳤어요. 진짜 돈이 아니에요. 들고 있는 것은 지금 값으로 셌어요.": "All as if 10 shares were bought at that day's closing price. Not real money. Held stocks are valued at the price now.", // 주문 1202-1241 — 「지금 값」 = 맨 위 띠
+"산 돈보다 많이 늘어난 차례예요. 줄마다 산 날과 산 값이 있어요. 판 날과 판 값도 있어요. 아직 들고 있으면 지금 값이에요.": "Biggest gain over cost first. Each row shows the day and price bought, and the day and price sold. If still held, it shows the price now.",
+"아직 들고 있는 것(지금 값으로 셈)": "Still held (valued at the price now)",
+"지금까지": "Up to now",
+"마지막 값": "Closing price", // 맨 위 「몇 시 값」 띠(주문 1202-1241)
+"몇 시 값인지": "What time the prices are from",
+"장이 열린 날은 한 시간마다 새로 셈해요.": "On market days it is recounted every hour.",
+"장이 끝날 때 값이에요. 장이 열리면 한 시간마다 새로 셈해요.": "This is the closing price. When the market opens, it is recounted every hour.",
 "이 꾀가 걸어온 길": "This stratagem's path so far",
 "한눈에 쪽으로 돌아갈까?": "Back to Overview?",
 "따져 보기 · 지난 기록": "Analysis · past records",

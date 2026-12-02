@@ -223,7 +223,7 @@ const RULES = [
   [new RegExp(`^(.+?), 「(.+?)」 꾀가 (.+?)[을를] 골랐어요\\. 그날 마지막 값 (${W})에 (${N})주 샀어요\\.$`), (m, d, k, co, w, q) => `On ${d}, the "${nameEn(k)}" stratagem picked ${EX[co] ?? nameEn(co)}. It bought ${q} shares at that day's closing price of ${w}.`],
   [new RegExp(`^돈이 줄어든 꾀는 (${N})가지예요\\. 가장 많이 줄어든 꾀는 「(.+?)」로, (${W}) 줄었어요\\.$`), (m, a, k, w) => `${a} stratagems lost money. The one that lost the most is "${nameEn(k)}", down ${w}.`],
   [new RegExp(`^사고 팔기 셈이 사기만 셈보다 (${W}) 더 (적어요|많아요)\\.?$`), (m, w, way) => `The buy-and-sell count is ${w} ${way === '적어요' ? 'less' : 'more'} than the buy-only count.`],
-  [new RegExp(`^정한 날에 판 것은 (${N})번이에요\\. 88% line에서 판 것은 (${N})번이에요\\. 판 돈으로 다시 사지 않아요\\. 아직 정한 날이 안 온 것도 있어요\\. 그것은 가장 늦은 날 마지막 값으로 셌어요\\.$`), (m, a, b) => `Sold on the set day: ${a}. Sold at the 88% line: ${b}. Sale money is not used to buy again. Some have not reached their set day yet; those are valued at the latest day's closing price.`],
+  [new RegExp(`^정한 날에 판 것은 (${N})번이에요\\. 88% line에서 판 것은 (${N})번이에요\\. 판 돈으로 다시 사지 않아요\\. 아직 정한 날이 안 온 것도 있어요\\. 그것은 지금 값으로 셌어요\\.$`), (m, a, b) => `Sold on the set day: ${a}. Sold at the 88% line: ${b}. Sale money is not used to buy again. Some have not reached their set day yet; those are valued at the price now.`], // 「지금 값」 = 맨 위 띠(주문 1202-1241)
   [new RegExp(`^판 돈과 남은 것 (${W})$`), (m, w) => `Proceeds and remaining ${w}`],
   [/^([^가-힣]+)부터$/, (m, d) => `From ${d}`],
   [new RegExp(`^산 횟수 (${N})번$`), (m, n) => `${n} buys`],
@@ -337,6 +337,13 @@ const RULES = [
   [new RegExp(`^거래가 오래 멈춰서 ${MD}에 빠져요\\.$`), (m, d) => `Trading stopped for a long time, so it leaves on ${d}.`], // 365곳 빈자리 칸(주문 1202-0214)
   [new RegExp(`^같은 업종 다음 차례라서 ${MD}에 들어와요\\.$`), (m, d) => `It is next in line in the same industry, so it joins on ${d}.`],
   [new RegExp(`^「지금」은 ${MD} 값이에요\\. ${HM}에 받았어요\\. 장이 열린 날은 한 시간마다 새로 셈해요\\.$`), (m, d, ap, h, mm) => `"Now" is the price on ${d} (received ${tmEn(ap, h, mm)}). On market days it is recounted every hour.`], // 정산 한 시간마다(주문 1202-1033)
+  [new RegExp(`^${HM}$`), (m, ap, h, mm) => tmEn(ap, h, mm)], // 맨 위 「몇 시 값」 띠 큰 글(주문 1202-1241 · 「오후 1시 1분」)
+  [new RegExp(`^${MD} \\(([A-Z][a-z]{2})\\) ${HM} 값으로 셌어요 · 모두 가짜 돈이에요$`), (m, d, w, ap, h, mm) => `Counted at ${d} (${w}), ${tmEn(ap, h, mm)} prices · all paper money`], // 한눈에 기준 날 · 장날 낮
+  [new RegExp(`^들고 있는 (${N})번을 지금 값으로$`), (m, n) => `${n} held, at the price now`],
+  [new RegExp(`^${MD} ${HM} 값까지$`), (m, d, ap, h, mm) => `Prices to ${d}, ${tmEn(ap, h, mm)}`], // 돈 셈 작은 줄 · 장날 낮
+  [new RegExp(`^지금 값 (${W})$`), (m, w) => `Price now ${w}`], // 들고 있는 줄 · 그때 값 날
+  [new RegExp(`^지금 값 · 한 주 (${W})$`), (m, w) => `Price now · ${w} per share`],
+  [new RegExp(`^맨 위 ${MD}은 ${HM} 값이에요\\. 장이 끝난 뒤 마지막 값으로 바뀌어요\\.$`), (m, d, ap, h, mm) => `The top day, ${d}, uses the ${tmEn(ap, h, mm)} price. It switches to the closing price after the market closes.`],
   [/^분야 (\d+)개로 나눴어요\. 분야는 가나다 차례예요\.$/, (m, n) => `Split into ${plural(n, 'industry', 'industries')}, in Korean alphabetical order.`], // 멈춤 탭 365곳 업종별(주문 1202-1015)
   [new RegExp(`^${MD}과 같아요\\.$`), (m, d) => `Same as ${d}.`],
   [/^(?:1년|지난 (\d+)번 장날) 동안 가장 낮을 때 (₩[\d,]+)$/, (m, n, w) => `${n ? 'Last ' + n + ' trading days' : '1 year'}: lowest ${w}`],

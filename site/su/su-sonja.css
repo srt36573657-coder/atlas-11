@@ -2543,3 +2543,13 @@ html.sj-on #su main.sj-page[data-page="kkoes"] > section.sj-sun .sj-says > .sj-d
 #su .su-sco { display: flex; align-items: center; min-height: 52px; padding: 8px 12px; border-radius: 12px; background: #E6F1EE; color: #20323A; text-decoration: none; }
 #su .su-sco > b { min-width: 0; font-size: var(--j4-small); font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
 #su .su-sorder { margin-top: 16px; }
+/* 맨 위 「몇 시 값」 띠(주문 1202-1241 · 사장님 2026-12-02(서울) 12:41 「응」 — 물음 「정산 쪽 맨 위에 몇 시 값인지 크게 보여 드릴까요?」의 답)
+   기록 탭에서 정산 「지금」 값을 쓰는 쪽(한눈에 · 기록장 · 돈 셈 · 산 회사 · 7단 · 꾀 사고판 회사)의 main 첫 칸 · 쪽 폭 가득(main 이 흐름 줄이어도) · 작은 머리(시계 + 「지금 값 · ○월 ○일」) · 큰 시각 · 한 줄 풀이 · 빨강 없음 · 글 17 넘게 */
+#su main.sj-page > section.sj-when { box-sizing: border-box; flex: 1 1 100%; width: 100%; max-width: 100%; display: grid; gap: 2px; margin: 12px 0 4px; padding: 12px 16px 14px; border: 1.5px solid #A6D0CD; border-radius: 16px; background: #FCFEFD; color: #20323A; }
+#su main.sj-page > section.sj-when > p { margin: 0; }
+#su .sj-when .sj-whenk { display: flex; align-items: center; gap: 6px; font-size: max(17px, 1.0625rem); font-weight: 700; line-height: 1.4; color: #20323A; }
+#su .sj-when .sj-wheni { width: 22px; height: 22px; flex: none; fill: none; stroke: #20323A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#su .sj-when .sj-whenb { line-height: 1.15; }
+#su .sj-when .sj-whenb > b { font-size: max(30px, 1.875rem); font-weight: 800; color: #20323A; letter-spacing: -0.01em; }
+#su .sj-when[data-live="0"] .sj-whenb > b { font-size: max(26px, 1.625rem); }
+#su .sj-when .sj-whens { font-size: max(17px, 1.0625rem); line-height: 1.45; color: #4A6168; }
