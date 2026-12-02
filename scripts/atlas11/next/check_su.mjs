@@ -3400,11 +3400,12 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     await ctx.addInitScript(() => { const log = []; const fake = {speaking: false, speak(u) { log.push(['speak', u.lang]); this.speaking = true; }, cancel() { log.push(['cancel']); this.speaking = false; }};
       Object.defineProperty(window, '__say', {value: log}); Object.defineProperty(window, 'speechSynthesis', {configurable: true, get: () => fake}); window.SpeechSynthesisUtterance = function (t) { this.text = t; this.lang = ''; }; });
     const p = await ctx.newPage(), say = () => p.evaluate(() => ({log: window.__say.slice(), on: window.speechSynthesis.speaking}));
-    await open(p, '#/k'); await p.waitForSelector('#su .sj-dock .sj-listen', {timeout: 20000}).catch(() => {});
-    await p.click('#su .sj-dock .sj-listen').catch(() => {}); await p.waitForTimeout(200); const k1 = await say();
+    const tap = () => p.evaluate(() => { const b = document.querySelector('#su .sj-tbar button.sj-saytop'); b?.click(); return !!b; }); // 맨 위 도구 줄 「읽어 주기」(쪽 끝 듣기 단추는 숨김 — 사람이 누르는 단추 그대로)
+    await open(p, '#/k'); await p.waitForSelector('#su .sj-tbar button.sj-saytop', {timeout: 20000}).catch(() => {});
+    const t1 = await tap(); await p.waitForTimeout(200); const k1 = {...await say(), tap: t1};
     await p.evaluate(() => { location.hash = '#/l/a'; }); await p.waitForTimeout(600); const k2 = await say();
-    await p.goto(base + '/su/?hl=en#/k', {waitUntil: 'networkidle', timeout: 30000}).catch(() => {}); await p.waitForSelector('#su .sj-dock .sj-listen', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(1200);
-    await p.click('#su .sj-dock .sj-listen').catch(() => {}); await p.waitForTimeout(200); const e1 = await say();
+    await p.goto(base + '/su/?hl=en#/k', {waitUntil: 'networkidle', timeout: 30000}).catch(() => {}); await p.waitForSelector('#su .sj-tbar button.sj-saytop', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(1200);
+    const t2 = await tap(); await p.waitForTimeout(200); const e1 = {...await say(), tap: t2};
     const ok = JSON.stringify(k1.log) === JSON.stringify([['speak', 'ko-KR']]) && k1.on && k2.log.length >= 2 && JSON.stringify(k2.log.at(-1)) === JSON.stringify(['cancel']) && !k2.on && JSON.stringify(e1.log.at(-1)) === JSON.stringify(['speak', 'en-US']);
     check(ok, W + '마) 읽어 주기 — 한국어판 ko-KR · 쪽을 옮기면 멈춤 · 영어판 en-US', JSON.stringify({k1, k2, e1}).slice(0, 400));
     await ctx.close();
