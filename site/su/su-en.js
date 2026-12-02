@@ -32,7 +32,17 @@ const LAND = '((?:내리는|흔들리는|오르는|쏠린|잔잔한|그) (?:시�
 const tmEn = (ap, h, mm) => h + (mm ? ':' + mm : '') + (ap === '오전' ? ' a.m.' : ' p.m.');
 const plural = (n, one, many) => n + ' ' + (n === '1' ? one : many);
 /** 문장 틀 — 숫자를 바꾼 뒤의 글에 맞춤(처음부터 끝까지 맞을 때만) · 틀이 null 을 돌려주면 다음 틀로 */
+/** 꾀가 사는 법(주문 1202-2048) — su-buy-core.js buyRule 글 꼴(지금 법 꾀 수 · 몇 주 · 언제부터 · 앞 법 하루 또는 동안 · 꾀 수) · 날은 normNum 이 바꾼 영어 날 그대로 · 「1시」는 normNum 뒤 「1:00」 */
+const BUY_KO = `오후 (?:1시|1:00) 값을 보고 꾀 (\\S+) 이상이 함께 고른 회사를 사요\\. 그날 마지막 값으로 꾀마다 (${N})주씩 사요\\. (.+?)부터예요\\.(?: (.+?)(?: 하루는|부터 (.+?) 전까지는) 꾀 (\\S+) 이상이었어요\\.)? 그 전에는 장이 끝난 뒤 꾀가 고른 회사를 모두 샀어요\\. 그때도 그날 마지막 값으로 샀어요\\.`;
+const NWE = {하나: 'one', 둘: 'two', 셋: 'three', 넷: 'four', 다섯: 'five', 여섯: 'six', 일곱: 'seven', 여덟: 'eight', 아홉: 'nine', 열: 'ten'};
+const buyEn = (n, q, f, pf, pt, pn) => `Looking at the 1 PM prices, it buys companies picked by ${NWE[n] ?? n} or more stratagems together, ${q} shares per stratagem at that day's closing price. This starts ${f}.`
+  + (pf ? (pt ? ` From ${pf} until before ${pt} it was ${NWE[pn] ?? pn} or more.` : ` On ${pf} alone it was ${NWE[pn] ?? pn} or more.`) : '') + ' Before that, it bought every company the stratagems picked after the market closed, also at that day\'s closing price.';
 const RULES = [
+  // 꾀가 사는 법(한 곳 su-buy-core.js buyRule · 주문 1202-2048 「어 맞춰」) — 돈 셈 「사요」 칸 · 꾀 탭 셈 풀이 · 꾀 쪽 첫 글 · 돈 셈 머리 네 곳이 같은 글 · 날 · 꾀 수는 자료 법(buy5)대로
+  [new RegExp(`^${BUY_KO}$`), (m, ...g) => buyEn(...g)],
+  [new RegExp(`^(?:(.+?)부터 )?날마다 셌어요\\. ${BUY_KO} 처음 넣은 ₩100이 가장 많이 늘어난 꾀가 1등이에요\\. 날마다 다시 줄을 세워요\\. 진짜 돈이 아니라 가짜 돈이에요\\.$`), (m, a, ...g) => `Counted every day${a ? ' since ' + a : ''}. ` + buyEn(...g) + ' The stratagem whose first ₩100 grew the most is #1. The ranking is redone every day. This is paper money, not real money.'],
+  [new RegExp(`^(?:(.+?)부터 )?날마다 셌어요\\. ${BUY_KO} 진짜 돈이 아니에요\\.$`), (m, a, ...g) => `Counted every day${a ? ' since ' + a : ''}. ` + buyEn(...g) + ' Not real money.'],
+  [new RegExp(`^(?:(.+?)부터 셌어요\\. )?${BUY_KO} 진짜 돈이 아니에요\\. 돈이 줄어든 꾀도 숨기지 않아요\\.$`), (m, a, ...g) => (a ? `Counted from ${a}. ` : '') + buyEn(...g) + ' Not real money. Stratagems that lost money are not hidden.'],
   [new RegExp(`^${MD} ([월화수목금토일])요일$`), (m, d, w) => `${WDAYL[w]}, ${d}`], // 「11월 29일 일요일」
   [new RegExp(`^${MD} 값$`), (m, d) => `${d} prices`], // 걸음 「11월 6일 값」
   [new RegExp(`^${MD} ([월화수목금토일])요일 ${HM}에 다시 열려요$`), (m, d, w, ap, h, mm) => `It opens again on ${WDAYL[w]}, ${d} at ${tmEn(ap, h, mm)}`], // 주문 1130-1450 머리 뗀 꼴
@@ -133,8 +143,6 @@ const RULES = [
   [new RegExp(`^시장이 열린 지난 (${N})일 가운데 (${N})일이 ${LAND}이었어요\\. 그림 오른쪽 끝 돌이 오늘이에요\\.$`), (m, a, b, l) => `Of the last ${a} market days, ${b} were days of ${LANDS[l]}. The stone at the right end of the picture is today.`],
   [/^「([^「」]+)」 손자병법 (\d+)편 말을 쉽게 풀었어요$/, (m, q, n) => (EX[q] != null ? `“${EX[q]}” Sun Tzu, chapter ${n}, in plain words` : null)],
   [/^(.+?) 그림$/, (m, k) => (NAMES_KO[k] != null ? `Picture of ${NAMES_KO[k]}` : null)],
-  [/^(.+?)부터 날마다 셌어요\. 꾀마다 고른 회사를 샀다고 쳤어요\.(?: (.+?)부터는 오후 1시에 회사를 골라요\. 꾀 (\S+) 이상이 함께 고른 회사만 사요\.)? 값은 그날 마지막 값이에요\. 처음 넣은 ₩100이 가장 많이 늘어난 꾀가 1등이에요\. 날마다 다시 줄을 세워요\. 진짜 돈이 아니라 가짜 돈이에요\.$/,
-    (m, a, b, k) => `Counted every day since ${a}. As if each ploy bought the companies it picked.` + (b ? ` From ${b}, companies are picked at 1 p.m. Only companies picked by ${({둘: 'two', 셋: 'three', 넷: 'four', 다섯: 'five', 여섯: 'six', 일곱: 'seven'})[k] ?? k} or more ploys are bought.` : '') + ` The price is that day's closing price. The ploy whose first ₩100 grew the most is #1. The ranking is redone every day. This is paper money, not real money.`],
   [new RegExp(`^산 날 (.+?) · 산 값 (${W})$`), (m, d, w) => `Bought ${d} · at ${w}`],
   [new RegExp(`^판 날 (.+?) · 판 값 (${W})$`), (m, d, w) => `Sold ${d} · at ${w}`],
   [new RegExp(`^(.+?) 종가 (${W})$`), (m, d, w) => `${d} close ${w}`],
@@ -215,8 +223,6 @@ const RULES = [
   [new RegExp(`^오른 날이 (${N})번이 안 되는 꾀가 (${N})가지예요\\. 이 꾀는 아직 가르지 않았어요\\.$`), (m, a, b) => `${b} stratagem${b === '1' ? ' has' : 's have'} fewer than ${a} up days, so ${b === '1' ? 'it is' : 'they are'} not judged yet.`],
   [/^사고판 주식 수는 (.+?)부터 받은 기록으로 셌어요\.$/, (m, d) => `Trading volume was counted from records starting ${d}.`],
   [new RegExp(`^오른 날이 (${N})번이 안 되는 꾀가 (${N})가지예요\\. 이 꾀는 아직 가르지 않았어요\\. 사고판 주식 수 기록이 없는 꾀가 (${N})가지예요\\. 이 꾀는 셀 수 없었어요\\.$`), (m, a, b, c) => `${b} stratagem${b === '1' ? ' has' : 's have'} fewer than ${a} up days, so ${b === '1' ? 'it is' : 'they are'} not judged yet. ${c} stratagem${c === '1' ? ' has' : 's have'} no trading-volume record, so ${c === '1' ? 'it' : 'they'} could not be counted.`],
-  [new RegExp(`^(?:(.+?)부터 셌어요\\. )?날마다 꾀가 고른 회사를 (${N})주씩 샀다고 쳤어요\\. (.+?)부터는 꾀 다섯 이상이 함께 고른 회사를 사요\\. 고르는 때는 오후 1시예요\\. 사는 값은 그날 마지막 값이에요\\. 진짜 돈이 아니에요\\. 돈이 줄어든 꾀도 숨기지 않아요\\.$`), (m, a, q, b) => (a ? `Counted from ${a}. ` : '') + `Each day, as if ${q} shares of each company a stratagem picked were bought. From ${b}, it buys companies picked by five or more stratagems together. The picking time is 1 PM. The buy price is that day's closing price. Not real money. Stratagems that lost money are not hidden.`],
-  [new RegExp(`^(?:(.+?)부터 셌어요\\. )?날마다 꾀가 고른 회사를 (${N})주씩 샀다고 쳤어요\\. (.+?)부터는 꾀 다섯 이상, (.+?)부터는 꾀 셋 이상이 함께 고른 회사를 사요\\. 고르는 때는 오후 1시예요\\. 사는 값은 그날 마지막 값이에요\\. 진짜 돈이 아니에요\\. 돈이 줄어든 꾀도 숨기지 않아요\\.$`), (m, a, q, b, c) => (a ? `Counted from ${a}. ` : '') + `Each day, as if ${q} shares of each company a stratagem picked were bought. From ${b}, it buys companies picked by five or more stratagems together; from ${c}, three or more. The picking time is 1 PM. The buy price is that day's closing price. Not real money. Stratagems that lost money are not hidden.`], // 주문 1130-1529
   [new RegExp(`^(${N})일째에 팔아요$`), (m, n) => `Sold on day ${n}`],
   [new RegExp(`^(${N})일째인 (.+?), 마지막 값이 (${W})이었어요\\. 88% line인 (${W})보다 낮아서 바로 팔았어요\\.$`), (m, n, d, w, c) => `On day ${n}, ${d}, the closing price was ${w}. That was below the 88% line of ${c}, so it was sold right away.`],
   [new RegExp(`^이 꾀는 (${N})일째에 팔아요\\. (${N})일째인 (.+?), 마지막 값 (${W})에 팔았어요\\.$`), (m, a, b, d, w) => `This stratagem sells on day ${a}. On day ${b}, ${d}, it was sold at the closing price of ${w}.`],

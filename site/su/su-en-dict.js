@@ -461,8 +461,6 @@ export const EX = Object.freeze({
 "2. 날을 세요": "2. Count the days",
 "3. 정한 날에 팔아요": "3. Sell on the set day",
 "4. 많이 내리면 바로 팔아요": "4. Sell right away after a big drop",
-"오후 1시 값을 보고 꾀 다섯 이상이 함께 고른 회사를 사요. 그날 마지막 값으로 꾀마다 10주씩 사요. 11월 30일부터예요. 그 전에는 장이 끝난 뒤 꾀가 고른 회사를 모두 샀어요. 그때도 그날 마지막 값으로 샀어요.": "Looking at the 1 PM prices, it buys companies picked by five or more stratagems together, 10 shares per stratagem at that day's closing price. This starts Nov 30. Before that, it bought every company the stratagems picked after the market closed, also at that day's closing price.",
-"오후 1시 값을 보고 꾀 셋 이상이 함께 고른 회사를 사요. 그날 마지막 값으로 꾀마다 10주씩 사요. 12월 1일부터예요. 11월 30일 하루는 꾀 다섯 이상이었어요. 그 전에는 장이 끝난 뒤 꾀가 고른 회사를 모두 샀어요. 그때도 그날 마지막 값으로 샀어요.": "Looking at the 1 PM prices, it buys companies picked by three or more stratagems together, 10 shares per stratagem at that day's closing price. This starts Dec 1. On Nov 30 alone it was five or more. Before that, it bought every company the stratagems picked after the market closed, also at that day's closing price.",
 "정한 날이 되면 그날 마지막 값으로 팔아요. 올랐든 안 올랐든 팔아요.": "On the set day it sells at that day's closing price, whether the price went up or not.",
 "100원에 산 것이 그날 88원이거나 더 낮게 끝나면 팔아요. 정한 날 전이라도 그날 마지막 값으로 팔아요.": "If something bought at ₩100 ends a day at ₩88 or lower, it is sold at that day's closing price, even before the set day.",
 "가운데 줄보다 오른쪽은 늘어난 돈, 왼쪽은 줄어든 돈이에요.": "Right of the center line is money gained; left is money lost.",
