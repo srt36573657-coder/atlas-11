@@ -51,3 +51,15 @@ test('「모든 회사에 나눠 넣었으면」 한 칸 — 판 날 종가가 �
   const st = src('scripts/atlas11/next/su21_settle.mjs');
   assert.ok(st.includes('const r = liveMk(board, live); if (r && fin(site.mk?.[board.asOf]) && site.mk[live.day] == null) site.mk[live.day] = Math.round(site.mk[board.asOf] * r * 1e6) / 1e6;'));
 });
+
+test('사고 팔기 셈 — 「들고 있음」만 그때 값(같은 때 견줌 · 검사 ㊲ 「들고 있음 값 = 지금」) · 판 것(88원 줄 · 정한 날)은 종가 그대로 · 며칠째 그대로 · 그때 값이 없는 회사는 그대로', () => {
+  const site = {now: {'000001': [1000, '2026-12-01'], '000003': [3000, '2026-11-28'], '000009': [900, '2026-12-01']},
+    buys: [['2026-11-20', 0, '000001', 900], ['2026-11-21', 0, '000001', 950], ['2026-11-20', 1, '000003', 3100], ['2026-11-25', 2, '000009', 1000]],
+    sell: {s: [['h', '2026-12-01', 1000, 7], ['c', '2026-11-27', 830, 4], ['h', '2026-11-28', 3000, 6], ['h', '2026-12-01', 900, 4]], px: {d: ['2026-11-28', '2026-12-01'], c: {'000001': [980, 1000], '000003': [3000, null], '000009': [880, 900]}}}};
+  const n = applyLive(site, liveOf({...NOW, prices: {...NOW.prices, p: {'000001': 1200, '000003': 3300}}}, '2026-12-01'));
+  assert.equal(n, 2);
+  assert.deepEqual(site.sell.s, [['h', '2026-12-02', 1200, 7], ['c', '2026-11-27', 830, 4], ['h', '2026-12-02', 3300, 6], ['h', '2026-12-01', 900, 4]]);
+  for (const [i, b] of site.buys.entries()) { const x = site.sell.s[i]; if (x[0] === 'h') assert.equal(x[2], site.now[b[2]][0], '들고 있음 값 = 지금 ' + i); }
+  assert.deepEqual(site.sell.px, {d: ['2026-11-28', '2026-12-01', '2026-12-02'], c: {'000001': [980, 1000, 1200], '000003': [3000, null, 3300], '000009': [880, 900, null]}}, '꺾은선도 그때 값 한 점(없으면 빈 점)');
+  const again = applyLive(site, liveOf({...NOW, prices: {...NOW.prices, p: {'000001': 1210}}}, '2026-12-01')); assert.equal(again, 0, '같은 날 두 번은 안 바꿈'); assert.equal(site.sell.px.d.length, 3);
+});

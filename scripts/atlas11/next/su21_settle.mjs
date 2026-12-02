@@ -430,6 +430,15 @@ export function applyLive(site, live) {
     if (!fin(v) || !(v > 0) || !Array.isArray(cur) || !(live.day > cur[1])) continue;
     site.now[code] = [v, live.day]; n++;
   }
+  // 사고 팔기 셈의 「들고 있음」도 같은 값으로(「사기만」 · 「사고 팔기」 견줌이 같은 때 값 — 미리 보기 1/11 검사 ㊲) · 판 것(88원 줄 · 정한 날)은 그대로 종가 · 며칠째도 그대로
+  const S = site?.sell?.s;
+  if (n && Array.isArray(S) && Array.isArray(site?.buys)) site.buys.forEach((b, i) => { const x = S[i], cur = site.now?.[b?.[2]]; if (Array.isArray(x) && x[0] === 'h' && Array.isArray(cur) && cur[1] === live.day && live.day > x[1]) S[i] = ['h', live.day, cur[0], x[3]]; });
+  // 회사 줄 값 꺾은선(sell.px · 주문 1127-2306)도 그때 값 한 점 더 — 들고 있는 줄이 「○월 ○일 마지막 값」과 같은 날 · 같은 값에서 끝남(판 줄은 판 날에서 끝나 그대로)
+  const PX = site?.sell?.px;
+  if (n && Array.isArray(PX?.d) && PX.c && typeof PX.c === 'object' && live.day > (PX.d.at(-1) ?? '')) {
+    PX.d.push(live.day);
+    for (const [code, arr] of Object.entries(PX.c)) if (Array.isArray(arr)) arr.push(fin(live.p?.[code]) ? live.p[code] : null);
+  }
   return n;
 }
 
