@@ -415,6 +415,35 @@ export function storedBoards(dir) {
   return out;
 }
 
+/** 지금 시장 값(주문 1202-1033 · reports/atlas11/su-now/latest.json — 「지금 시장 받기」가 장날 9:01 ~ 16:01 한 시간마다 365곳 그때 값을 받음)
+ *  → {day, hm, p} — 판 날(asOf)보다 새 장날 값일 때만(판이 그날 종가를 받으면 종가가 앞섬) · 꼴이 틀리면 null */
+export function liveOf(j, asOf) {
+  const p = j?.prices?.p;
+  if (!p || typeof p !== 'object' || Array.isArray(p) || !DAY.test(j?.day ?? '') || !/^\d{2}:\d{2}$/.test(j?.hm ?? '') || (j.prices.day != null && j.prices.day !== j.day)) return null;
+  return asOf && j.day <= asOf ? null : {day: j.day, hm: j.hm, p};
+}
+/** 화면 「지금」을 지금 시장 값으로(그 회사 가장 새 종가 날보다 새 날 값 · 0 넘는 수일 때만) — 바꾼 회사 수 · 장부 · 날마다 기록 · 사고팔기 · 산 값은 그대로 종가(주문 1125-0049 「모든 거래는 종가 기준」) */
+export function applyLive(site, live) {
+  let n = 0;
+  for (const [code, cur] of Object.entries(site?.now ?? {})) {
+    const v = live?.p?.[code];
+    if (!fin(v) || !(v > 0) || !Array.isArray(cur) || !(live.day > cur[1])) continue;
+    site.now[code] = [v, live.day]; n++;
+  }
+  return n;
+}
+
+/** 그때 모든 회사 고른 평균(주문 1202-1033) — 판 날 종가가 있는 회사의 그때 값 ÷ 종가(0.7 ~ 1.3 · 장부 mk 와 같은 거름 · MK_MIN 곳 넘을 때만) · 아니면 null */
+export function liveMk(board, live) {
+  const xs = [];
+  for (const c of Array.isArray(board?.companies) ? board.companies : []) {
+    const v = live?.p?.[c?.code];
+    if (c?.date !== board.asOf || !fin(c.close) || !fin(v)) continue;
+    const r = v / c.close; if (r > 0.7 && r < 1.3) xs.push(r);
+  }
+  return xs.length >= MK_MIN ? Math.round(xs.reduce((s, x) => s + x, 0) / xs.length * 1e6) / 1e6 : null;
+}
+
 function main() {
   const a = process.argv.slice(2), arg = k => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
   const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -435,6 +464,12 @@ function main() {
   site.rk = rankOf(A); // 날마다 바뀐 차례(주문 1119-0243) — 적은 줄 차례 그대로
   site.tr = {...trackSite(T, TD), broken, diff}; // 쌓인 값 꺾은선(주문 1119-0829)
   site.tt = trackTotal(T, TD); // 쌓인 장부 전체(주문 1123-2358 · 장부 잣대 3번 「가장 깊이 빠진 때」)
+  // 한 시간마다 지금 값(주문 1202-1033 · 사장님 2026-12-02(서울) 10:33 「그리고 지금 정산을 6시에만 한ㄴ데 매시간 하는걸로변경해」) — 장부 · 날마다 기록 · 사고팔기를 다 센 뒤 화면 「지금」만
+  const live = liveOf(arg('--now') ? readJson(arg('--now')) : null, board.asOf), nLive = live ? applyLive(site, live) : 0;
+  if (nLive) { // 「모든 회사에 나눠 넣었으면」 줄도 그때 값으로 한 칸 더(판 회사 그때 값 ÷ 판 날 종가의 고른 평균 — 장부 mk 와 같은 셈 · 장부에는 적지 않음)
+    site.live = {day: live.day, hm: live.hm, n: nLive};
+    const r = liveMk(board, live); if (r && fin(site.mk?.[board.asOf]) && site.mk[live.day] == null) site.mk[live.day] = Math.round(site.mk[board.asOf] * r * 1e6) / 1e6;
+  }
   if (out) fs.writeFileSync(out, JSON.stringify(site) + '\n');
   if (keep) { const tmp = bookF + '.tmp' + process.pid; fs.writeFileSync(tmp, JSON.stringify(book, null, 1) + '\n'); fs.renameSync(tmp, bookF); }
   // 며칠째(주문 1114-0151) — 서른여섯 꾀(su21-s36.json) · 조용한 힘(su21.json)에 회사마다 days · found · since

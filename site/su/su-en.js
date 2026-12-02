@@ -336,6 +336,7 @@ const RULES = [
   [new RegExp(`^${MD} 뒤로는 값을 받지 못했어요\\.$`), (m, d) => `No price came in after ${d}.`],
   [new RegExp(`^거래가 오래 멈춰서 ${MD}에 빠져요\\.$`), (m, d) => `Trading stopped for a long time, so it leaves on ${d}.`], // 365곳 빈자리 칸(주문 1202-0214)
   [new RegExp(`^같은 업종 다음 차례라서 ${MD}에 들어와요\\.$`), (m, d) => `It is next in line in the same industry, so it joins on ${d}.`],
+  [new RegExp(`^「지금」은 ${MD} 값이에요\\. ${HM}에 받았어요\\. 장이 열린 날은 한 시간마다 새로 셈해요\\.$`), (m, d, ap, h, mm) => `"Now" is the price on ${d} (received ${tmEn(ap, h, mm)}). On market days it is recounted every hour.`], // 정산 한 시간마다(주문 1202-1033)
   [/^분야 (\d+)개로 나눴어요\. 분야는 가나다 차례예요\.$/, (m, n) => `Split into ${plural(n, 'industry', 'industries')}, in Korean alphabetical order.`], // 멈춤 탭 365곳 업종별(주문 1202-1015)
   [new RegExp(`^${MD}과 같아요\\.$`), (m, d) => `Same as ${d}.`],
   [/^(?:1년|지난 (\d+)번 장날) 동안 가장 낮을 때 (₩[\d,]+)$/, (m, n, w) => `${n ? 'Last ' + n + ' trading days' : '1 year'}: lowest ${w}`],

@@ -649,7 +649,7 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
     const [d, ki, code, px] = b ?? [];
     if (!DAYs.test(d ?? '') || d > ST.asOf || !Number.isInteger(ki) || ki < 0 || ki >= KS.length || !CODEs.test(code ?? '') || !(Number.isFinite(px) && px > 0)) { bad0.push('꼴 ' + JSON.stringify(b).slice(0, 40)); continue; }
     const key = d + ki + code; if (seen.has(key)) bad0.push('겹침 ' + d + ' ' + KS[ki] + ' ' + code); seen.add(key);
-    const nw = ST.now?.[code]; if (!Array.isArray(nw) || !(nw[0] > 0) || !DAYs.test(nw[1] ?? '') || nw[1] < d || nw[1] > ST.asOf) bad0.push('지금 ' + code);
+    const nw = ST.now?.[code]; if (!Array.isArray(nw) || !(nw[0] > 0) || !DAYs.test(nw[1] ?? '') || nw[1] < d || (nw[1] > ST.asOf && !(ST.live && nw[1] === ST.live.day))) bad0.push('지금 ' + code); // 지금 시장 값(주문 1202-1033 · 판 날 뒤 장날 · live 날만)
     if (!Array.isArray(ST.co?.[code]) || typeof ST.co[code][0] !== 'string') bad0.push('이름 ' + code);
   }
   const per36 = new Map(); for (const [d, ki] of ST?.buys ?? []) if (ki >= 8 && ki < 8 + 36) per36.set(d + ki, (per36.get(d + ki) ?? 0) + 1); // 겹친 곳(ki 44)은 곳 수가 날마다 다름 — 일곱 잣대 밖
