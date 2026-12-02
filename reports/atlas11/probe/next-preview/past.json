@@ -15,7 +15,7 @@
   "323280",
   "000040"
  ],
- "made": "2026-12-02T04:16:29.328Z",
+ "made": "2026-12-02T04:36:43.893Z",
  "shard": "all/3",
  "units": {
   "total": 2562,
@@ -36,17 +36,17 @@
    }
   }
  },
- "sec": 240,
- "secondsSum": 714,
+ "sec": 178,
+ "secondsSum": 528,
  "time": {
-  "old": 315.6,
-  "new": 535.1,
-  "wall": 240.1,
-  "wallSum": 714.5,
+  "old": 180.8,
+  "new": 389.7,
+  "wall": 177.9,
+  "wallSum": 528.6,
   "opensOld": 25569,
   "opensNew": 33282,
-  "oldPct": 44.2,
-  "oldShare": 37.1
+  "oldPct": 34.2,
+  "oldShare": 31.7
  },
  "net": {
   "req": 2566,
@@ -63,7 +63,7 @@
  },
  "counts": {
   "맞댄 칸": 191725,
-  "숫자 낱말": 430289,
+  "숫자 낱말": 430240,
   "맨 위 결 한 줄": 7669,
   "선 누르기": 7669,
   "화면(기간)": 7671,
@@ -84,7 +84,7 @@
    "shard": "1/3",
    "ok": true,
    "fails": 0,
-   "seconds": 237,
+   "seconds": 175,
    "mine": 854,
    "kinds": {
     "c": 853,
@@ -96,7 +96,7 @@
    "shard": "2/3",
    "ok": true,
    "fails": 0,
-   "seconds": 237,
+   "seconds": 175,
    "mine": 854,
    "kinds": {
     "c": 852,
@@ -108,7 +108,7 @@
    "shard": "3/3",
    "ok": true,
    "fails": 0,
-   "seconds": 240,
+   "seconds": 178,
    "mine": 854,
    "kinds": {
     "c": 852,
