@@ -304,7 +304,10 @@ const RULES = [
   [new RegExp(`^그 돈의 지금 값 (${W})$`), (m, w) => `Its current value ${w}`],
   [new RegExp(`^(.+?)까지 산 돈 (${W})$`), (m, d, w) => `Cost up to ${d} ${w}`],
   // 장부(#/l) 머리 · 100원을 넣었다면 · 날마다 산 돈(주문 1129-1340)
-  [new RegExp(`^(?:(.+?)부터 )?날마다 적었어요\\. 서른여섯 꾀가 고른 회사를 (${N})주씩 샀다고 쳤어요\\. 하루도 빠짐없이 적었어요\\. 진짜 돈이 아니에요\\. 돈이 줄어든 것도 숨기지 않아요\\.$`), (m, d, q) => `Recorded every day${d ? ' since ' + d : ''}. As if ${q} shares were bought of each company the 36 stratagems picked. Not a single day was skipped. This is not real money. Losses are not hidden either.`],
+  // 기록장 머리 글 — 「빠짐없이」는 못 센 것이 0일 때만 · 아니면 못 센 수(주문 1203-0144 · 옛 줄: 「하루도 빠짐없이 적었어요」만)
+  [new RegExp(`^(?:(.+?)부터 )?날마다 적었어요\\. 서른여섯 꾀가 고른 회사를 (${N})주씩 샀다고 쳤어요\\. 하루도 빠짐없이 적었어요\\. 값이 없어 못 센 것은 없어요\\. 진짜 돈이 아니에요\\. 돈이 줄어든 것도 숨기지 않아요\\.$`), (m, d, q) => `Recorded every day${d ? ' since ' + d : ''}. As if ${q} shares were bought of each company the 36 stratagems picked. Not a single day was skipped. Nothing was left uncounted for lack of a price. This is not real money. Losses are not hidden either.`],
+  [new RegExp(`^(?:(.+?)부터 )?날마다 적었어요\\. 서른여섯 꾀가 고른 회사를 (${N})주씩 샀다고 쳤어요\\. 값이 없어 못 센 것이 (${N})번 있어요\\. 진짜 돈이 아니에요\\. 돈이 줄어든 것도 숨기지 않아요\\.$`), (m, d, q, n) => `Recorded every day${d ? ' since ' + d : ''}. As if ${q} shares were bought of each company the 36 stratagems picked. ${n} purchase${n === '1' ? '' : 's'} could not be counted because there was no price. This is not real money. Losses are not hidden either.`],
+  [new RegExp(`^값이 없어 못 센 (${N})번$`), (m, n) => `${n} not counted (no price)`], // 기록장 · 돈 셈 작은 줄 조각(주문 1203-0144)
   [new RegExp(`^우리 꾀가 산 회사에 넣었으면 지금 (${W})이에요\\.$`), (m, w) => `Put into the companies our stratagems bought, it would be ${w} now.`],
   [new RegExp(`^모든 회사에 나눠 넣었으면 (${W})이에요\\.$`), (m, w) => `Spread across all companies, it would be ${w}.`],
   [new RegExp(`^우리가 (${W}) 더 (많아요|적어요)\\.$`), (m, w, way) => `Ours is ${w} ${way === '많아요' ? 'more' : 'less'}.`],

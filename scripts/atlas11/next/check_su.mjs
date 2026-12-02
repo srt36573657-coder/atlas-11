@@ -3682,6 +3682,38 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     await ctx.close();
   }
 }
+{ // 65 기록장도 못 센 수(주문 1203-0144 · 사장님 2026-12-03(서울) 01:44 「어 적어」 — 물음 「다음으로, 기록장도 값이 없어 못 센 수를 적을까요?」의 답)
+  //   가) 기록장(#/l) 머리 글 · 작은 줄 · 돈 셈(#/r/t) 작은 줄 = 이 검사가 정산 자료 miss(서른여섯 꾀만)에서 따로 센 못 센 수 · 두 쪽 수 같음 · 못 센 것이 있는데 「빠짐없이」 0
+  //   나) 못 센 것이 있는 판 — 정산 자료 miss 에 못 센 수를 넣은 판(브라우저 길 가로채기 · 꾀 서른여섯 밖 top3 는 세지 않음)으로 두 쪽이 같은 수를 적고 「빠짐없이」가 사라짐
+  //   다) 영어판(지금 판 · 못 센 판) 기록장 · 돈 셈 머리 글 · 작은 줄 한국어 0
+  const W = '65 ', D65 = await J('/su/data/su21-settle.json').catch(() => null), KR65 = /^g(0[1-9]|[12]\d|3[0-6])$/, NF65 = new Intl.NumberFormat('ko-KR');
+  const missOf65 = D => Object.entries(D?.miss ?? {}).reduce((a, [k, v]) => a + (KR65.test(k) && Number.isInteger(v) && v > 0 ? v : 0), 0);
+  const fake65 = D65 ? {...D65, miss: {...(D65.miss ?? {}), g01: 2, g07: 1, top3: 5}} : null;
+  const look65 = p => p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), m = document.querySelector('#su main.sj-page');
+    return {page: m?.dataset.page ?? null, lang: document.documentElement.lang, say: t(m?.querySelector('section.sj-ph p.sj-do')), notes: [...(m?.querySelectorAll('section.sj-ph p.sj-note') ?? [])].map(t)}; });
+  for (const [mode, D] of [['지금 판', D65], ['못 센 판', fake65]]) for (const en of [false, true]) {
+    const n = missOf65(D), ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    if (mode === '못 센 판' && D) await p.route('**/su/data/su21-settle.json*', r => r.fulfill({status: 200, contentType: 'application/json', body: JSON.stringify(D)}));
+    const got = {};
+    for (const [hash, page] of [['#/l', 'ledger'], ['#/r/t', 'settle']]) {
+      await p.goto(base + '/su/?v=' + Date.now() + (en ? '&hl=en' : '') + hash, {waitUntil: 'networkidle', timeout: 30000}).catch(() => {});
+      await p.waitForSelector('#su main.sj-page[data-page="' + page + '"] section.sj-ph p.sj-note', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(en ? 600 : 150);
+      got[page] = await look65(p);
+    }
+    const lg = got.ledger ?? {}, sv = got.settle ?? {}, lgNote = (lg.notes ?? []).find(x => /산 날 |buying days/.test(x)) ?? '', svNote = (sv.notes ?? []).find(x => /산 횟수 |buys · /.test(x)) ?? '';
+    let ok;
+    if (en) ok = !!D && lg.lang === 'en' && !!lg.say && !!lgNote && !!svNote && !/[가-힣]/.test(lg.say + lgNote + svNote) && (n ? lgNote.includes(n + ' not counted') && svNote.includes(n + ' not counted') && /could not be counted/.test(lg.say) : !/not counted/.test(lgNote + svNote) && /Nothing was left uncounted/.test(lg.say));
+    else {
+      const piece = ' · 값이 없어 못 센 ' + NF65.format(n) + '번', sayW = n ? '값이 없어 못 센 것이 ' + NF65.format(n) + '번 있어요.' : '하루도 빠짐없이 적었어요. 값이 없어 못 센 것은 없어요.';
+      const cnt = x => (/값이 없어 못 센 ([\d,]+)번/.exec(x) ?? [])[1] ?? null;
+      ok = !!D && lg.page === 'ledger' && sv.page === 'settle' && lg.say.includes(sayW) && (n ? !lg.say.includes('빠짐없이') && lgNote.endsWith(piece) && svNote.includes(piece) && cnt(lgNote) === cnt(svNote) : !lgNote.includes('못 센') && !svNote.includes('못 센'));
+    }
+    check(ok && !errs.length, W + (mode === '지금 판' ? '가) ' : '나) ') + (en ? '영어판 ' : '') + mode + '(못 센 ' + n + '번) — 기록장 머리 글 · 작은 줄 · 돈 셈 작은 줄' + (en ? ' 한국어 0' : ' = 자료에서 따로 센 못 센 수 · 두 쪽 같음 · 못 센 것이 있으면 「빠짐없이」 0'),
+      JSON.stringify({n, say: (lg.say ?? '').slice(0, 160), lgNote, svNote, errs: errs.slice(0, 2)}).slice(0, 800));
+    await ctx.close();
+  }
+}
 await browser.close();
 R.ok = R.counts.fail === 0;
 console.log(`손자병법 두 길 검사 — 통과 ${R.counts.pass} · 실패 ${R.counts.fail}`);

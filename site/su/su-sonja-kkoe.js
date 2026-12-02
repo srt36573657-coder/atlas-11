@@ -84,13 +84,15 @@ export function sumOf(rs) {
 }
 /** 늘고 준 몫(산 돈에 견줘 · 백만에 하나까지) — 하루치 · 산 셈 없음은 null */
 export const rateOf = g => (g.n && g.cost > 0 && !g.one ? Math.round((g.val - g.cost) / g.cost * 1e6) : null);
+/** 값이 없어 못 센 산 셈 수 — 서른여섯 꾀(정산 자료 miss) · 돈 셈 · 기록장이 같이 씀(주문 1203-0144 · 사장님 2026-12-03(서울) 01:44 「어 적어」 — 물음 「다음으로, 기록장도 값이 없어 못 센 수를 적을까요?」의 답) */
+export const missOf = D => K36.reduce((a, k) => a + (Number.isInteger(D?.miss?.[k]) && D.miss[k] > 0 ? D.miss[k] : 0), 0);
 /** 꾀마다 — 서른여섯 모두(산 셈이 없는 꾀도) · 수익이 높은 차례(본질 8번 · 주문 1113-2224 「정산표에는 수익율이 높은 순으로」) · 같으면 꾀 차례 · 하루치 · 산 셈 없음은 맨 아래 */
 export function settle36(D) {
   const rows = settleRows(D), by = new Map(K36.map(k => [k, []]));
   for (const r of rows) by.get(r.k)?.push(r);
   const K = K36.map(k => ({key: k, ...sumOf(by.get(k))}));
   K.sort((a, b) => (rateOf(a) === null) - (rateOf(b) === null) || (rateOf(b) ?? 0) - (rateOf(a) ?? 0) || K36.indexOf(a.key) - K36.indexOf(b.key));
-  const miss = K36.reduce((a, k) => a + (Number.isInteger(D?.miss?.[k]) ? D.miss[k] : 0), 0);
+  const miss = missOf(D);
   return {rows, K, T: sumOf(rows), miss, asOf: typeof D?.asOf === 'string' ? D.asOf : null};
 }
 const resText = g => (g.st === 'none' ? SAID.none : g.st === 'one' ? SAID.one : moved(g.diff));
@@ -1328,7 +1330,7 @@ const ledRes = (cost, val, one) => (one ? SAID.one : moved(val - cost));
 export async function vLedger(X) {
   const [D, T, {S}] = await Promise.all([X.get(DST), load21(X.get), X.base()]), G = await g36Of(X, T), nameOf = k => G.name[k] ?? kNo(k) + '번째 꾀';
   if (!D || !Array.isArray(D.buys) || !Array.isArray(D.kinds)) return missPage(X, '기록장', '돈 셈 기록장을 받지 못했어요. 잠시 뒤 다시 열어 주세요.', true);
-  const q = Number.isFinite(D.qty) ? D.qty : 10, RW = settleRows(D), L = ledgerOf(RW, q), TT = L.T, st = TT.days ? ledSt(TT.cost, TT.val, TT.one) : 'none', first = L.days[0]?.day ?? null;
+  const q = Number.isFinite(D.qty) ? D.qty : 10, RW = settleRows(D), L = ledgerOf(RW, q), TT = L.T, st = TT.days ? ledSt(TT.cost, TT.val, TT.one) : 'none', first = L.days[0]?.day ?? null, miss = missOf(D); // 못 센 수 = 돈 셈과 한 셈(주문 1203-0144)
   const dn = L.cos.filter(c => !c.one && Math.round(c.val - c.cost) < 0).sort((a, b) => (a.val - a.cost) - (b.val - b.cost)), last = L.days[L.days.length - 1] ?? null;
   const filtSec = () => { // 거르개 열여덟(주문 1120-1817 · 사장님 18:17 「날짜별 이익별 꾀별 많은순 수익율 필터를 18가지로 … 잡스라면」) — 묶음 넷 · 고르면 아래 줄이 바로 바뀜 · 처음은 손실 먼저
     const P = {...LEDGER_PICK0}, chips = [], list = h('div', {class: 'sj-ldlist', 'aria-live': 'polite'}), sum = h('p', {class: 'sj-ldsum'}), mk = h('p', {class: 'sj-ldmk'});
@@ -1397,12 +1399,12 @@ export async function vLedger(X) {
   };
   const kids = [
     pageHead({kick: '가짜 돈 기록장 · 꾀가 산 모든 회사', h1: '기록장', seal: '장', sealDn: st === 'dn', pic: h('figure', {class: 'sj-ink sj-herofig'}, meanCap(PM.ledger, 'figcaption'), heroPic('ledger')),
-      say: (first ? mday(first) + '부터 날마다 적었어요. ' : '날마다 적었어요. ') + '서른여섯 꾀가 고른 회사를 ' + q + '주씩 샀다고 쳤어요. 하루도 빠짐없이 적었어요. 진짜 돈이 아니에요. 돈이 줄어든 것도 숨기지 않아요.',
+      say: (first ? mday(first) + '부터 날마다 적었어요. ' : '날마다 적었어요. ') + '서른여섯 꾀가 고른 회사를 ' + q + '주씩 샀다고 쳤어요. ' + (miss ? '값이 없어 못 센 것이 ' + NF.format(miss) + '번 있어요.' : '하루도 빠짐없이 적었어요. 값이 없어 못 센 것은 없어요.') + ' 진짜 돈이 아니에요. 돈이 줄어든 것도 숨기지 않아요.', // 「빠짐없이」는 못 센 것이 0일 때만(주문 1203-0144)
       more: [h('dl', {class: 'sj-money sj-money-big', 'data-st': st}, h('dt', {text: '산 돈'}), h('dd', {text: won(TT.cost)}), h('dt', {text: '지금'}), h('dd', {text: TT.days ? won(TT.val) : SAID.none})),
         h('p', {class: 'sj-res sj-res-big', 'data-st': st}, shapeI(st), h('b', {text: TT.days ? ledRes(TT.cost, TT.val, TT.one) : SAID.none})),
         TT.days ? judgeBox(RW, D.tt) : null, // 판정 한 줄(주문 1123-2358) — 시장과 나란히 · 가장 깊이 빠진 때 · 아직 일러요
         h('p', {class: 'sj-loss', 'data-say': '', text: dn.length ? '돈이 줄어든 회사는 ' + dn.length + '곳이에요. 가장 많이 줄어든 회사는 「' + dn[0].name + '」로, ' + won(dn[0].cost - dn[0].val) + ' 줄었어요.' : '아직 돈이 줄어든 회사는 없어요.'}),
-        h('p', {class: 'sj-note', text: (first ? mday(first) + '부터 · ' : '') + '산 날 ' + TT.days + '일 · 산 횟수 ' + NF.format(TT.buys) + '번 · 회사 ' + NF.format(TT.cos) + '곳'}),
+        h('p', {class: 'sj-note', text: (first ? mday(first) + '부터 · ' : '') + '산 날 ' + TT.days + '일 · 산 횟수 ' + NF.format(TT.buys) + '번 · 회사 ' + NF.format(TT.cos) + '곳' + (miss ? ' · 값이 없어 못 센 ' + NF.format(miss) + '번' : '')}), // 돈 셈 작은 줄과 같은 꼴(주문 1203-0144)
         twoSumSec(sellSum(D), 'buy')]}), // 두 셈 띠 — 이 쪽 = 사기만 셈(주문 1202-1655)
     TT.cos ? findSec() : null, // 장부에서 회사 찾기(주문 1120-1804) — 머리 바로 아래
     h('section', {class: 'sj-sec sj-ldg', 'aria-label': '날마다 산 돈', 'data-rule': L.rule, 'data-days': String(TT.days), 'data-cost': String(Math.round(TT.cost)), 'data-val': String(Math.round(TT.val))},
