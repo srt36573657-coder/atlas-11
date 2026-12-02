@@ -1,39 +1,39 @@
-합침: {"ok":true,"shards":3,"got":3,"units":{"total":2562,"mine":2562,"hash":"1876294baef63f85","kinds":{"c":{"total":2557,"mine":2557},"x":{"total":1,"mine":1},"w":{"total":4,"mine":4}}},"fails":0,"seconds":212,"secondsSum":631,"pieces":["1/3 ok 210s 854","2/3 ok 209s 854","3/3 ok 212s 854"],"problems":[]}
+합침: {"ok":true,"shards":3,"got":3,"units":{"total":2562,"mine":2562,"hash":"1876294baef63f85","kinds":{"c":{"total":2557,"mine":2557},"x":{"total":1,"mine":1},"w":{"total":4,"mine":4}}},"fails":0,"seconds":157,"secondsSum":465,"pieces":["1/3 ok 154s 854","2/3 ok 154s 854","3/3 ok 157s 854"],"problems":[]}
 ── past1/3 ──
-… 100곳 · 실패 0 · 28초
-… 200곳 · 실패 0 · 52초
-… 300곳 · 실패 0 · 76초
-… 400곳 · 실패 0 · 99초
-… 500곳 · 실패 0 · 124초
-… 600곳 · 실패 0 · 147초
-… 700곳 · 실패 0 · 171초
-… 800곳 · 실패 0 · 195초
-{"time":{"old":86,"new":160.1,"wall":209.8,"opensOld":8529,"opensNew":11099,"oldPct":41,"oldShare":34.9},"net":{"req":856,"retry":0,"waitSec":0,"why":{},"cut":0,"page":{"retry":0,"waitSec":0,"blocked":0,"why":{}}}}
-4단 지나온 길 맞대기 — 회사 853곳 · 기간 화면 2559 · 맞댄 칸 63950 · 숫자 낱말 143499 · 선 누르기 2558 · 폭 화면 30(세 폭 + 아주 큰 글씨 × 10곳) · 210초
+… 100곳 · 실패 0 · 20초
+… 200곳 · 실패 0 · 38초
+… 300곳 · 실패 0 · 55초
+… 400곳 · 실패 0 · 73초
+… 500곳 · 실패 0 · 90초
+… 600곳 · 실패 0 · 108초
+… 700곳 · 실패 0 · 125초
+… 800곳 · 실패 0 · 142초
+{"time":{"old":46.5,"new":114.8,"wall":154,"opensOld":8529,"opensNew":11099,"oldPct":30.2,"oldShare":28.8},"net":{"req":856,"retry":0,"waitSec":0,"why":{},"cut":0,"page":{"retry":0,"waitSec":0,"blocked":0,"why":{}}}}
+4단 지나온 길 맞대기 — 회사 853곳 · 기간 화면 2559 · 맞댄 칸 63950 · 숫자 낱말 143499 · 선 누르기 2558 · 폭 화면 30(세 폭 + 아주 큰 글씨 × 10곳) · 154초
 알림(옛 쪽): 2 기간 값 없음(옛 쪽 맞대기 건너뜀) 005110 20거래일 / 옛 쪽 화면 오류 005110 Error: <rect> attribute height: Expected length, "NaN". | Error: <rect> attribute y: Expected length, "NaN". | Error: <rect> attribute height: Expected length, "NaN". | Error: <linearGradient> attribu
 실패 0
 ── past2/3 ──
-… 100곳 · 실패 0 · 28초
-… 200곳 · 실패 0 · 52초
-… 300곳 · 실패 0 · 75초
-… 400곳 · 실패 0 · 99초
-… 500곳 · 실패 0 · 123초
-… 600곳 · 실패 0 · 146초
-… 700곳 · 실패 0 · 170초
-… 800곳 · 실패 0 · 193초
-{"time":{"old":86.8,"new":159.8,"wall":208.9,"opensOld":8519,"opensNew":11086,"oldPct":41.5,"oldShare":35.2},"net":{"req":855,"retry":0,"waitSec":0,"why":{},"cut":0,"page":{"retry":0,"waitSec":0,"blocked":0,"why":{}}}}
-4단 지나온 길 맞대기 — 회사 852곳 · 기간 화면 2556 · 맞댄 칸 63875 · 숫자 낱말 143341 · 선 누르기 2555 · 폭 화면 30(세 폭 + 아주 큰 글씨 × 10곳) · 209초
+… 100곳 · 실패 0 · 20초
+… 200곳 · 실패 0 · 38초
+… 300곳 · 실패 0 · 55초
+… 400곳 · 실패 0 · 73초
+… 500곳 · 실패 0 · 91초
+… 600곳 · 실패 0 · 108초
+… 700곳 · 실패 0 · 125초
+… 800곳 · 실패 0 · 142초
+{"time":{"old":46.7,"new":113.7,"wall":153.9,"opensOld":8519,"opensNew":11086,"oldPct":30.3,"oldShare":29.1},"net":{"req":855,"retry":0,"waitSec":0,"why":{},"cut":0,"page":{"retry":0,"waitSec":0,"blocked":0,"why":{}}}}
+4단 지나온 길 맞대기 — 회사 852곳 · 기간 화면 2556 · 맞댄 칸 63875 · 숫자 낱말 143341 · 선 누르기 2555 · 폭 화면 30(세 폭 + 아주 큰 글씨 × 10곳) · 154초
 알림(옛 쪽): 2 기간 값 없음(옛 쪽 맞대기 건너뜀) 028080 20거래일 / 옛 쪽 화면 오류 028080 Error: <rect> attribute height: Expected length, "NaN". | Error: <rect> attribute y: Expected length, "NaN". | Error: <rect> attribute height: Expected length, "NaN". | Error: <linearGradient> attribu
 실패 0
 ── past3/3 ──
-… 100곳 · 실패 0 · 28초
-… 200곳 · 실패 0 · 51초
-… 300곳 · 실패 0 · 75초
-… 400곳 · 실패 0 · 99초
-… 500곳 · 실패 0 · 123초
-… 600곳 · 실패 0 · 147초
-… 700곳 · 실패 0 · 170초
-… 800곳 · 실패 0 · 193초
-{"time":{"old":86.4,"new":160,"wall":211.8,"opensOld":8521,"opensNew":11097,"oldPct":40.8,"oldShare":35.1},"net":{"req":855,"retry":0,"waitSec":0,"why":{},"cut":0,"page":{"retry":0,"waitSec":0,"blocked":0,"why":{}}}}
-4단 지나온 길 맞대기 — 회사 852곳 · 기간 화면 2556 · 맞댄 칸 63900 · 숫자 낱말 143445 · 선 누르기 2556 · 폭 화면 60(세 폭 + 아주 큰 글씨 × 10곳) · 212초
+… 100곳 · 실패 0 · 20초
+… 200곳 · 실패 0 · 38초
+… 300곳 · 실패 0 · 55초
+… 400곳 · 실패 0 · 73초
+… 500곳 · 실패 0 · 90초
+… 600곳 · 실패 0 · 107초
+… 700곳 · 실패 0 · 125초
+… 800곳 · 실패 0 · 142초
+{"time":{"old":46.4,"new":114.2,"wall":156.5,"opensOld":8521,"opensNew":11097,"oldPct":29.6,"oldShare":28.9},"net":{"req":855,"retry":0,"waitSec":0,"why":{},"cut":0,"page":{"retry":0,"waitSec":0,"blocked":0,"why":{}}}}
+4단 지나온 길 맞대기 — 회사 852곳 · 기간 화면 2556 · 맞댄 칸 63900 · 숫자 낱말 143445 · 선 누르기 2556 · 폭 화면 60(세 폭 + 아주 큰 글씨 × 10곳) · 157초
 실패 0

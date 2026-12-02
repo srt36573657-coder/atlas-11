@@ -1,14 +1,14 @@
 {
- "sec": 97,
+ "sec": 68,
  "xCodes": 1750,
  "time": {
-  "old": 32,
-  "new": 59.5,
-  "wall": 97.2,
+  "old": 22.1,
+  "new": 42,
+  "wall": 68.3,
   "opensOld": 1765,
   "opensNew": 1824,
-  "oldPct": 32.9,
-  "oldShare": 34.9
+  "oldPct": 32.3,
+  "oldShare": 34.5
  },
  "net": {
   "req": 6,
