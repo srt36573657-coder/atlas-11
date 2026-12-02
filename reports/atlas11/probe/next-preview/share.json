@@ -1,6 +1,6 @@
 {
  "schema": "godori-check-share-1",
- "at": "2026-12-02T04:25:47.783Z",
+ "at": "2026-12-02T04:42:45.937Z",
  "base": "http://127.0.0.1:8826",
  "path": "/next/?dev=1",
  "all": true,
@@ -43,7 +43,7 @@
   "taps": 2,
   "picker": true,
   "after": {
-   "y": 2579,
+   "y": 2657,
    "top": 550,
    "sameSpot": true,
    "fireworks": 0
