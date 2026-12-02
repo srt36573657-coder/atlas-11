@@ -3715,6 +3715,62 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     await ctx.close();
   }
 }
+{ // 66 첫 화면 비번 칸(주문 1203-0611 · 사장님 2026-12-03(서울) 06:11 「첫화면에 비번을 설정해 … 그래서 비번 입력하는 칸을 만들어 놓아라」 · 06:14 「응」 — su-gate.js)
+  //   자동 검사 브라우저는 ?sjgate=1 일 때만 사람처럼 잠김(다른 검사는 그대로) — 가) 잠김: 비번 칸만 · #su 가려짐 · 글 17 넘게 · 칸 48 넘게 · 붉은 글 0 · 넘침 0
+  //   나) 틀린 비번 → 「비번이 달라요」 · 그대로 잠김 · 다) 맞는 비번 → 첫 쪽이 보임 · 이 휴대폰에 기억 · 다시 열면 안 물음 · 라) 다른 쪽 주소(#/k)도 잠김 · 마) ?sjgate 없는 검사 브라우저는 안 잠김
+  //   비번은 이 검사에도 적지 않음 — su-gate.js 의 지문(SHA-256)에 맞는 수를 네 자리부터 찾아 씀(가벼운 잠금 · 사장님께 알림) · 찾은 수는 어디에도 남기지 않음
+  const W = '66 ', {createHash} = await import('node:crypto');
+  const GS = await fetch(base + '/su/su-gate.js?v=' + Date.now()).then(r => (r.ok ? r.text() : '')).catch(() => '');
+  const SALT = (/SALT = '([^']+)'/.exec(GS) ?? [])[1] ?? null, HASH = (/HASH = '([0-9a-f]{64})'/.exec(GS) ?? [])[1] ?? null, MARK = HASH ? HASH.slice(0, 12) : null;
+  let PIN = null;
+  if (SALT && HASH) for (let len = 4; len <= 6 && PIN === null; len++) for (let n = 0; n < 10 ** len; n++) { const t = String(n).padStart(len, '0'); if (createHash('sha256').update(SALT + t).digest('hex') === HASH) { PIN = t; break; } }
+  check(!!PIN, W + '비번 칸 파일 · 지문 · 지문에 맞는 비번 하나(비번은 적지 않음)', JSON.stringify({file: GS.length, salt: !!SALT, hash: !!HASH, found: !!PIN}));
+  const WRONG = PIN === '0000' ? '1111' : '0000';
+  const lookG = p => p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), g = document.getElementById('sj-gate'), su = document.getElementById('su'), r = g?.getBoundingClientRect();
+    const red = x => { const m = /rgba?\((\d+), (\d+), (\d+)/.exec(x ?? ''); return !!m && +m[1] >= 170 && +m[2] <= 90 && +m[3] <= 90; };
+    const txt = g ? [...g.querySelectorAll('h1, p, label, button')].filter(e => t(e)) : [], inp = g?.querySelector('input'), btn = g?.querySelector('button');
+    return {lock: document.documentElement.classList.contains('sj-lock'), gate: !!g, full: !!r && r.width >= innerWidth - 1 && r.height >= innerHeight - 1, suHidden: !!su && getComputedStyle(su).visibility === 'hidden',
+      name: t(g?.querySelector('h1')), say: t(g?.querySelector('.sj-gsay')), lab: t(g?.querySelector('label')), btn: t(btn), note: t(g?.querySelector('.sj-gnote')), err: t(g?.querySelector('.sj-gerr')), all: t(g),
+      minFs: txt.length ? Math.min(...txt.map(e => parseFloat(getComputedStyle(e).fontSize))) : 0, inH: inp ? Math.round(inp.getBoundingClientRect().height) : 0, btnH: btn ? Math.round(btn.getBoundingClientRect().height) : 0,
+      type: inp?.type ?? null, mode: inp?.getAttribute('inputmode') ?? null, val: inp ? inp.value.length : -1, red: txt.some(e => red(getComputedStyle(e).color)), over: document.documentElement.scrollWidth - innerWidth,
+      page: document.querySelector('#su main.sj-page')?.dataset.page ?? null, mainH: Math.round(document.querySelector('#su main.sj-page')?.getBoundingClientRect().height ?? 0), kept: (() => { try { return localStorage.getItem('su-gate'); } catch { return null; } })()}; });
+  const KO = {name: '손자병법', say: '비번을 넣어 주세요.', lab: '비번', btn: '열기', note: '한 번 넣으면 이 휴대폰은 다시 묻지 않아요.', bad: '비번이 달라요. 다시 넣어 주세요.'};
+  for (const [width, en] of [[390, false], [320, false], [390, true]]) {
+    const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const U = hash => base + '/su/?sjgate=1' + (en ? '&hl=en' : '') + '&v=' + Date.now() + hash, tag = W + width + (en ? ' 영어판' : '') + ' ';
+    await p.goto(U('#/'), {waitUntil: 'networkidle', timeout: 30000}).catch(() => {});
+    await p.waitForSelector('#sj-gate input', {timeout: 15000}).catch(() => {});
+    const a = await lookG(p);
+    const words = en ? !/[가-힣]/.test(a.all) && a.btn === 'Open' && a.lab === 'Password' && /password/i.test(a.say) : a.name === KO.name && a.say === KO.say && a.lab === KO.lab && a.btn === KO.btn && a.note === KO.note;
+    check(a.lock && a.gate && a.full && a.suHidden && words && a.minFs >= 16.95 && a.inH >= 47.5 && a.btnH >= 47.5 && a.type === 'password' && a.mode === 'numeric' && !a.red && a.over <= 0 && !errs.length,
+      tag + '가) 잠김 — 비번 칸만 · 첫 쪽 가려짐 · ' + (en ? '영어 · 한국어 0' : '글 그대로') + ' · 글 17 넘게 · 칸 48 넘게 · 붉은 글 0 · 넘침 0 · 오류 0', JSON.stringify({...a, all: a.all.slice(0, 120), errs: errs.slice(0, 2)}));
+    if (PIN) {
+      await p.fill('#sj-gate input', WRONG).catch(() => {}); await p.press('#sj-gate input', 'Enter').catch(() => {}); await p.waitForTimeout(300);
+      const b = await lookG(p);
+      check(b.lock && b.gate && b.suHidden && b.val === 0 && (en ? /wrong password/i.test(b.err) && !/[가-힣]/.test(b.err) : b.err === KO.bad) && !b.red, tag + '나) 틀린 비번 — 「' + (en ? 'Wrong password' : KO.bad) + '」 · 그대로 잠김 · 칸 비움', JSON.stringify({lock: b.lock, gate: b.gate, err: b.err, val: b.val, red: b.red}));
+      await p.fill('#sj-gate input', PIN).catch(() => {}); await p.click('#sj-gate button').catch(() => {});
+      await p.waitForFunction(() => !document.getElementById('sj-gate'), null, {timeout: 8000}).catch(() => {});
+      await p.waitForSelector('#su main.sj-page[data-page="sonja"]', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(300);
+      const c = await lookG(p);
+      check(!c.lock && !c.gate && !c.suHidden && c.page === 'sonja' && c.mainH > 200 && c.kept === MARK && c.over <= 0 && !errs.length, tag + '다) 맞는 비번 — 첫 쪽이 보임 · 이 휴대폰에 기억', JSON.stringify({lock: c.lock, gate: c.gate, suHidden: c.suHidden, page: c.page, mainH: c.mainH, kept: c.kept === MARK, errs: errs.slice(0, 2)}));
+      await p.goto(U('#/'), {waitUntil: 'networkidle', timeout: 30000}).catch(() => {}); await p.waitForSelector('#su main.sj-page', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(300);
+      const d2 = await lookG(p);
+      check(!d2.lock && !d2.gate && !d2.suHidden && d2.page === 'sonja', tag + '다) 다시 열면 묻지 않음(이 휴대폰 기억)', JSON.stringify({lock: d2.lock, gate: d2.gate, page: d2.page}));
+    }
+    await ctx.close();
+    if (width === 390 && !en) {
+      const c2 = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'}); await QUIET(c2);
+      const q = await c2.newPage(); await q.goto(base + '/su/?sjgate=1&v=' + Date.now() + '#/k', {waitUntil: 'networkidle', timeout: 30000}).catch(() => {}); await q.waitForSelector('#sj-gate input', {timeout: 15000}).catch(() => {});
+      const k = await lookG(q);
+      check(k.lock && k.gate && k.suHidden && k.btn === KO.btn, W + '라) 다른 쪽 주소(꾀 #/k)도 잠김 — 안의 모든 쪽', JSON.stringify({lock: k.lock, gate: k.gate, suHidden: k.suHidden}));
+      await q.goto(base + '/su/?v=' + Date.now() + '#/', {waitUntil: 'networkidle', timeout: 30000}).catch(() => {}); await q.waitForSelector('#su main.sj-page', {timeout: 20000}).catch(() => {}); await q.waitForTimeout(200);
+      const m = await lookG(q);
+      check(!m.lock && !m.gate && !m.suHidden && m.page === 'sonja', W + '마) ?sjgate 없는 자동 검사 브라우저는 안 잠김 — 다른 검사를 가리지 않음', JSON.stringify({lock: m.lock, gate: m.gate, page: m.page}));
+      await c2.close();
+    }
+  }
+}
 await browser.close();
 R.ok = R.counts.fail === 0;
 console.log(`손자병법 두 길 검사 — 통과 ${R.counts.pass} · 실패 ${R.counts.fail}`);
