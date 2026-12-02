@@ -439,6 +439,14 @@ export function applyLive(site, live) {
     PX.d.push(live.day);
     for (const [code, arr] of Object.entries(PX.c)) if (Array.isArray(arr)) arr.push(fin(live.p?.[code]) ? live.p[code] : null);
   }
+  // 수익률 추이(sell.tt · 꾀마다 sell.tk · 주문 1125-2248 · 1127-1412)도 그때 한 점 더 — 끝 점 = 총 평가 금액 · 꾀 이름표 줄과 같은 셈(판 것 = 판 값 · 들고 있음 = 그때 값 · 없으면 마지막 종가)
+  const TT = site?.sell?.tt, TK = site?.sell?.tk;
+  if (n && Array.isArray(TT?.days) && Array.isArray(TT.c) && Array.isArray(TT.v) && live.day > (TT.days.at(-1) ?? '') && Array.isArray(S) && Array.isArray(site?.buys)) {
+    const q = Number.isFinite(site.qty) ? site.qty : QTY, ks = Array.isArray(TK?.k) ? TK.k : [], kAt = new Map(ks.map((k, j) => [(site.kinds ?? []).indexOf(k), j]));
+    let c = 0, v = 0, m = 0; const cK = ks.map(() => 0), vK = ks.map(() => 0);
+    site.buys.forEach((b, i) => { const x = S[i]; if (!Array.isArray(b) || !Array.isArray(x) || !(b[3] > 0) || b[0] > live.day) return; const cb = b[3] * q, vb = x[2] * q, j = kAt.get(b[1]); c += cb; v += vb; m++; if (j != null) { cK[j] += cb; vK[j] += vb; } });
+    if (m) { TT.days.push(live.day); TT.c.push(Math.round(c)); TT.v.push(Math.round(v)); if (Array.isArray(TK?.c) && Array.isArray(TK?.v)) ks.forEach((_, j) => { TK.c[j]?.push(cK[j] > 0 ? Math.round(cK[j]) : null); TK.v[j]?.push(cK[j] > 0 ? Math.round(vK[j]) : null); }); }
+  }
   return n;
 }
 
