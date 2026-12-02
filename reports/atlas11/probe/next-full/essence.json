@@ -1,6 +1,6 @@
 {
  "schema": "kkolttori-essence-render-1",
- "at": "2026-12-02T21:10:21.406Z",
+ "at": "2026-12-02T22:07:56.240Z",
  "base": "https://aaa7377.com",
  "shard": "1/1",
  "units": [
@@ -62,9 +62,9 @@
    "reasons": [],
    "notes": [],
    "counts": {
-    "old": "마지막으로 받은 때: ? 11월 3일 6시."
+    "old": "마지막으로 받은 때: ? 11월 3일 7시."
    }
   }
  ],
- "seconds": 11.7
+ "seconds": 11.9
 }
