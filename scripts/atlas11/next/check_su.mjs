@@ -2025,7 +2025,8 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
             rows: [...d.querySelectorAll('ol.sj-gldxl > li')].map(li => { const a = li.querySelectorAll(':scope > a.sj-gldxa'), a0 = a.length === 1 ? a[0] : null; return [li.dataset.code ?? '', a0?.getAttribute('href') ?? '', a0 ? a0.getBoundingClientRect().height : 0, a0?.querySelector(':scope > b[data-proper]')?.textContent.trim() ?? '']; })}; }); });
         const wantN = dd => new Set(T2.filter(t => t.d0 === dd).map(t => t.code)).size + new Set(S2.filter(t => t.d1 === dd).map(t => t.code)).size;
         const badZ = dz.filter(z => { const n = wantN(z.day); return !DW.some(r => r[0] === z.day) || z.junk || z.rows.length !== n || JSON.stringify(z.hint) !== JSON.stringify(n ? [COTAP] : []) || z.rows.some(([c, href, hh, nm]) => !c || href !== '#/c/' + c || hh < 47.5 || !nm); });
-        const sel0 = '#su section.sj-glday li.sj-gldr details.sj-gldx[data-day="' + d0 + '"] ol.sj-gldxl > li:first-child > a.sj-gldxa', code0 = dz.find(z => z.day === d0)?.rows[0]?.[0] ?? null;
+        const dT = (DW.find(r => wantN(r[0]) > 0) ?? DW[0])?.[0] ?? d0; // 회사 줄이 있는 가장 새 날 — 장날 낮에는 맨 위 날이 지금 시장 값 한 점(산 것 · 판 것 없음 · 주문 1202-1033)
+        const sel0 = '#su section.sj-glday li.sj-gldr details.sj-gldx[data-day="' + dT + '"] ol.sj-gldxl > li:first-child > a.sj-gldxa', code0 = dz.find(z => z.day === dT)?.rows[0]?.[0] ?? null;
         let tap = null, pos0 = null;
         if (code0) {
           await p.evaluate(s => document.querySelector(s)?.scrollIntoView({block: 'center'}), sel0); await p.waitForTimeout(80);
@@ -2045,7 +2046,7 @@ const mdM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일', SHM = {up: '
           const rowAt = (day, f, code) => p.evaluate(([dd, ff, cc]) => { const d = document.querySelector('#su section.sj-glday details.sj-gldx[data-day="' + dd + '"]'), o = d?.querySelector('ol.sj-gldxl[data-f="' + ff + '"]'), a = o?.querySelector(':scope > li[data-code="' + cc + '"] > a.sj-gldxa');
             return {open: !!d?.open, full: !!o && o.children.length === +o.dataset.n, top: a ? Math.round(a.getBoundingClientRect().top) : null, y: Math.round(scrollY), opened: [...document.querySelectorAll('#su section.sj-glday details.sj-gldx')].filter(x => x.open).length, days: document.querySelectorAll('#su section.sj-glday li.sj-gldr').length}; }, [day, f, code]);
           const backTo = async day => { const e = await p.goBack({timeout: 15000}).then(() => null, x => String(x?.message ?? x).slice(0, 120)); await p.waitForSelector('#su section.sj-glday details.sj-gldx[data-day="' + day + '"][open]', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(900); return e; };
-          const e1 = await backTo(d0), b1 = await rowAt(d0, pos0.f, code0);
+          const e1 = await backTo(dT), b1 = await rowAt(dT, pos0.f, code0);
           await p.evaluate(() => { location.hash = '#/l/b'; }); await p.waitForSelector('#su main[data-page]:not([data-page="glance"])', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(400);
           await p.evaluate(() => { location.hash = '#/l/a'; }); await p.waitForSelector('#su section.sj-glday', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(900);
           const b2 = await p.evaluate(() => ({opened: [...document.querySelectorAll('#su section.sj-glday details.sj-gldx')].filter(x => x.open).length, y: Math.round(scrollY)}));
