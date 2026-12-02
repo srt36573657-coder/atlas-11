@@ -10,7 +10,7 @@ import {h, s} from '/su/su-fig.js';
 import {NAME, josa} from '/next/brand.js';
 import {kstText} from '/next/essence.js';
 import {hardLeft} from '/su/su-word.js';
-import {topBar, toolBar, stepTag, endSec, dockNav, tabNav, recNav, meanCap} from '/su/su-sonja-top.js';
+import {topBar, toolBar, stepTag, endSec, dockNav, tabNav, recNav, meanCap, retryBtn} from '/su/su-sonja-top.js';
 import {PIC, PM} from '/su/su-sonja-mean.js'; // 그림 뜻 한 줄(주문 1116-1313 — 그림마다 맨 위)
 import {STORY36, ACTS, STORY_TAG} from '/su/su-sonja-story.js'; // 그림 속 이야기 네 막(주문 1117-0102 — 36초짜리 한 편 · 막마다 한 줄 · 감정)
 import {D36, DST, load21, n36of, okSun, sp36, rec36, chip, spark, head, endSeal, chev, mday, ym, day, w100, monOf, MONW, none36, fin, funnel36, eqBox, trSpark} from '/su/su-sonja.js';
@@ -228,8 +228,8 @@ function pageHead({step = null, dd = null, kick, h1, proper = false, seal = null
 const goLink = (href, t) => h('a', {class: 'sj-go', href}, h('span', {text: t}), h('i', {'aria-hidden': 'true', text: '›'}));
 const gotOf = S => (S?.fetchedAt ? kstText(S.fetchedAt) : null);
 /** 자료를 못 받은 쪽 · 없는 쪽 — 같은 판 · 처음으로 */
-function missPage(X, title, say) {
-  return frame({title, page: 'miss', tab: -1, lc: X.cur?.()?.code ?? null, kids: [pageHead({kick: NAME, h1: '찾지 못했어요', say}), h('section', {class: 'sj-sec'}, goLink('#/', '처음으로 · 오늘 시장 보기')), endSec(NEED_DAY)]});
+function missPage(X, title, say, retry = false) { // retry = 자료를 못 받은 쪽 — 큰 제목 「받지 못했어요」 · 다시 받기 단추(주문 1202-1543)
+  return frame({title, page: 'miss', tab: -1, lc: X.cur?.()?.code ?? null, attrs: retry ? {'data-retry': ''} : {}, kids: [pageHead({kick: NAME, h1: retry ? '받지 못했어요' : '찾지 못했어요', say}), h('section', {class: 'sj-sec'}, retry ? retryBtn() : null, goLink('#/', '처음으로 · 오늘 시장 보기')), endSec(NEED_DAY)]});
 }
 const NEED_DAY = '확인 필요';
 
@@ -698,7 +698,7 @@ function trRow(t, mode, nameOf, PX = null, D = null) { // D = 정산 자료(들�
 export async function vTrades(X, mode = 's') {
   const [D, T, {S}] = await Promise.all([X.get(DST), load21(X.get), X.base()]), G = await g36Of(X, T), nameOf = k => G.name[k] ?? kNo(k) + '번째 꾀';
   const sold = mode === 's', title = sold ? '판 회사' : '산 회사', TR = D ? sellTrades(D) : null;
-  if (!TR) return missPage(X, title, '사고 팔기 기록장을 받지 못했어요. 잠시 뒤 다시 열어 주세요.');
+  if (!TR) return missPage(X, title, '사고 팔기 기록장을 받지 못했어요. 잠시 뒤 다시 열어 주세요.', true);
   const L = sold ? TR.sold : TR.hold, M = sold ? TR.S : TR.H, st = stOfD(M.diff);
   const list = h('ol', {class: 'sj-trl0', 'aria-label': title + ' 목록'}), more = h('button', {class: 'sj-trmore', type: 'button'});
   let shown = 0;
@@ -744,7 +744,7 @@ const wkGroup = (L, key, q, name) => { const m = new Map(); for (const t of L) {
 export async function vWalk(X, rest = '') {
   const [D, T, {S}] = await Promise.all([X.get(DST), load21(X.get), X.base()]), G = await g36Of(X, T), nameOf = k => G.name[k] ?? kNo(k) + '번째 꾀';
   const TR = D ? sellTrades(D) : null;
-  if (!TR) return missPage(X, '7단 사고판 기록', '사고 팔기 기록장을 받지 못했어요. 잠시 뒤 다시 열어 주세요.');
+  if (!TR) return missPage(X, '7단 사고판 기록', '사고 팔기 기록장을 받지 못했어요. 잠시 뒤 다시 열어 주세요.', true);
   const q = TR.q, ind = wkInd(D), seg = String(rest ?? '').split('/').filter(Boolean).map(x => { try { return decodeURIComponent(x); } catch { return x; } }).slice(0, 5);
   const [st, k, iv, code, ix] = seg, held = st === 'h';
   // 단마다 거르기 — 맞는 것이 없으면 그 앞 단까지만
@@ -1137,7 +1137,7 @@ function thenNowSec(D, T) {
 export async function vGlance(X) {
   const [D, T, {S}] = await Promise.all([X.get(DST), load21(X.get), X.base()]), G = await g36Of(X, T), nameOf = k => G.name[k] ?? kNo(k) + '번째 꾀';
   const A = D ? glanceOf(D) : null;
-  if (!A || !A.n) return missPage(X, '한눈에', '사고 팔기 장부를 받지 못했어요. 잠시 뒤 다시 열어 주세요.');
+  if (!A || !A.n) return missPage(X, '한눈에', '사고 팔기 장부를 받지 못했어요. 잠시 뒤 다시 열어 주세요.', true);
   const st = stOfD(A.diff);
   // 꾀별 나눔(본보기의 「상품별 분포」) — 서른여섯 꾀 모두(주문 1127-0938) · 꾀마다 산 돈(조각 · 산 비중) + 지금 값(들고 있는 것 + 판 돈 → 수익률)(주문 1127-1137)
   const TR = sellTrades(D), byK = new Map(), byKV = new Map(); for (const t of [...TR.hold, ...TR.sold]) { byK.set(t.k, (byK.get(t.k) ?? 0) + t.p0 * TR.q); byKV.set(t.k, (byKV.get(t.k) ?? 0) + t.p1 * TR.q); }
@@ -1201,7 +1201,7 @@ export async function vGlance(X) {
 }
 export async function vSettle36(X) {
   const [D, T, {S}] = await Promise.all([X.get(DST), load21(X.get), X.base()]), G = await g36Of(X, T), nameOf = k => G.name[k] ?? kNo(k) + '번째 꾀';
-  if (!D || !Array.isArray(D.buys) || !Array.isArray(D.kinds)) return missPage(X, '돈 셈', '돈 셈 기록장을 받지 못했어요. 잠시 뒤 다시 열어 주세요.');
+  if (!D || !Array.isArray(D.buys) || !Array.isArray(D.kinds)) return missPage(X, '돈 셈', '돈 셈 기록장을 받지 못했어요. 잠시 뒤 다시 열어 주세요.', true);
   const ST = settle36(D), {K, T: TT, rows} = ST, first = rows.map(r => r.day).sort()[0] ?? null, rated = K.some(x => rateOf(x) !== null), M = rankMoves(D, K), TK = trackOf(D, K); // M = 날마다 바뀐 차례(주문 1119-0243) · TK = 쌓인 값(주문 1119-0829)
   const mx = Math.max(0, ...K.map(rateOf).filter(v => v !== null).map(Math.abs));
   const dn = K.filter(x => x.st === 'dn').sort((a, b) => a.diff - b.diff);
@@ -1302,7 +1302,7 @@ function judgeBox(RW, tt) {
 const ledRes = (cost, val, one) => (one ? SAID.one : moved(val - cost));
 export async function vLedger(X) {
   const [D, T, {S}] = await Promise.all([X.get(DST), load21(X.get), X.base()]), G = await g36Of(X, T), nameOf = k => G.name[k] ?? kNo(k) + '번째 꾀';
-  if (!D || !Array.isArray(D.buys) || !Array.isArray(D.kinds)) return missPage(X, '기록장', '돈 셈 기록장을 받지 못했어요. 잠시 뒤 다시 열어 주세요.');
+  if (!D || !Array.isArray(D.buys) || !Array.isArray(D.kinds)) return missPage(X, '기록장', '돈 셈 기록장을 받지 못했어요. 잠시 뒤 다시 열어 주세요.', true);
   const q = Number.isFinite(D.qty) ? D.qty : 10, RW = settleRows(D), L = ledgerOf(RW, q), TT = L.T, st = TT.days ? ledSt(TT.cost, TT.val, TT.one) : 'none', first = L.days[0]?.day ?? null;
   const dn = L.cos.filter(c => !c.one && Math.round(c.val - c.cost) < 0).sort((a, b) => (a.val - a.cost) - (b.val - b.cost)), last = L.days[L.days.length - 1] ?? null;
   const filtSec = () => { // 거르개 열여덟(주문 1120-1817 · 사장님 18:17 「날짜별 이익별 꾀별 많은순 수익율 필터를 18가지로 … 잡스라면」) — 묶음 넷 · 고르면 아래 줄이 바로 바뀜 · 처음은 손실 먼저
@@ -1417,7 +1417,7 @@ const FALL_GH = {long: '더 오래 버틴 꾀', like: '차이가 없던 꾀', sh
 const dots10 = (n, cls) => h('span', {class: 'sj-fdots ' + cls, 'aria-hidden': 'true'}, ...Array.from({length: 10}, (_, i) => h('i', {class: i < n ? 'on' : 'off'})));
 export async function vFall(X) {
   const [F, T, {S}] = await Promise.all([X.get(FALLD).catch(() => null), load21(X.get), X.base()]), G = await g36Of(X, T), nameOf = k => G.name[k] ?? kNo(k) + '번째 꾀';
-  if (!okFall(F)) return missPage(X, '따져 보기', '따져 본 기록을 받지 못했어요. 잠시 뒤 다시 열어 주세요.');
+  if (!okFall(F)) return missPage(X, '따져 보기', '따져 본 기록을 받지 못했어요. 잠시 뒤 다시 열어 주세요.', true);
   const st = F.steps, rd = F.rand, rows = F.rows, cnt = rows.filter(r => ['long', 'like', 'short'].includes(r.cls)).sort((a, b) => kNo(a.k) - kNo(b.k));
   const allB = cnt.reduce((a, r) => a.map((x, i) => x + r.b[i]), [0, 0, 0, 0, 0]), allN = cnt.reduce((a, r) => a + r.rose, 0), randSv = svRand(rd.share), nLike = st.counted - st.sureLong - st.sureShort;
   const pickOf = k => { const r = cnt.find(x => x.k === k);

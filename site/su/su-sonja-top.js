@@ -137,6 +137,14 @@ export function endSec(day, got = null, more = null) {
       h('a', {class: 'sj-fl', href: 'https://shin-yxy.gino.im/', target: '_blank', rel: 'noopener', 'aria-label': '천사 바로가기 · 새 창', text: '천사 ↗'})),
     h('p', {class: 'sj-safe sj-safe-end', text: SAFE}));
 }
+/** 다시 받기 단추(주문 1202-1543 · 사장님 2026-12-02(서울) 15:43 「응」 — 물음 「다음으로, 「받지 못했어요」 화면에 「다시 받기」 단추를 둘까요?」의 답)
+ *  자료를 못 받은 쪽(「…받지 못했어요」) 그 자리에서 다시 받음 — 누르면 「다시 받는 중이에요」(한 번만 눌림) · 같은 주소를 새로 그림(hashchange) · 못 받은 자료는 기억하지 않아(su.js get) 새로 받음 · 새로 고침 없음 */
+export const RETRY_T = Object.freeze({go: '다시 받기', wait: '다시 받는 중이에요'});
+export function retryBtn() {
+  const b = h('button', {class: 'sj-retry', type: 'button'}, h('span', {text: RETRY_T.go}), h('i', {'aria-hidden': 'true', text: '↻'}));
+  b.addEventListener('click', () => { if (b.disabled) return; b.disabled = true; b.firstChild.textContent = RETRY_T.wait; try { window.dispatchEvent(new HashChangeEvent('hashchange')); } catch { window.dispatchEvent(new Event('hashchange')); } });
+  return b;
+}
 /** 쪽을 옮기면 읽기를 멈춤(주문 1202-1248 ④ — 앞 쪽 글을 계속 읽던 것 · 읽어 주기를 쓰는 곳은 이 파일 하나) */
 try { globalThis.addEventListener?.('hashchange', () => { try { globalThis.speechSynthesis?.cancel(); } catch { /* 읽어 주기가 없는 기기 */ } }); } catch { /* 창 없음 */ }
 /** 듣기 — 쪽의 큰 제목과 [data-say] 줄을 차례로 읽음(다시 누르면 멈춤) */

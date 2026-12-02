@@ -8,15 +8,14 @@
    지운 쪽(옛 고리로 오면 첫 쪽 · #/k/<번호> 는 그 회사 쪽): 옛 처음 #/b · 땅 지도 #/m · #/m/<땅> · 될 듯 21곳 #/n · 조용한 힘 #/s · 친구에게 #/f · 기록 #/r · 달마다 · 못 된 까닭 · 날마다 · 해마다 · 한국 시장 일곱 · 투자자 열하나 · 1 · 2 · 3등 달력 · 조용한 힘 달력 #/r/(m · w · d · y · k · i · c · s) · #/r/<번호> · 업종 #/i/<업종> · 회사 자세히 #/c/<번호>/more · 1 · 2 · 3등 회사 #/c/<번호>/t · 「왜?」 #/c/<번호>/y/<칸>
    보안 규칙: innerHTML 없음 · 글 속 style 없음 */
 import {NAME} from '/next/brand.js';
-import {CODE, forwardTo} from '/su/su-data.js';
+import {CODE, forwardTo, get as getData} from '/su/su-data.js'; // 받기 한 곳(주문 1202-1543 — 못 받은 것은 기억하지 않음 · 15초)
 import {brand} from '/su/su-six.js';
 import {h} from '/su/su-fig.js';
-import {sonjaShell} from '/su/su-sonja-top.js'; // 머리 줄 · 표지(먼저 칠함) — 본문 su-sonja.js 는 첫 쪽을 열 때 받음(주문 1115-1836 · 느린 휴대폰 첫 화면)
+import {sonjaShell, retryBtn} from '/su/su-sonja-top.js'; // 머리 줄 · 표지(먼저 칠함) — 본문 su-sonja.js 는 첫 쪽을 열 때 받음(주문 1115-1836 · 느린 휴대폰 첫 화면)
 let WHYM = null; const whyM = async () => (WHYM ??= await import('/su/su-why.js')); // 「왜 사?」 · 매매일지는 그 쪽에서 받음(첫 화면이 가볍게 — 주문 2044 느린 휴대폰)
 
 brand(NAME);
-const cache = new Map();
-export const get = url => { if (!cache.has(url)) cache.set(url, fetch(url).then(r => (r.ok ? r.json() : null)).catch(() => null)); return cache.get(url); };
+export const get = getData; // 자료 받기 = su-data.js 한 곳(su-why.js 와 같은 기억 · 주문 1202-1543)
 export const D = {S: '/next/data/home-summary.json', co: c => '/atlas/data/co/' + c + '.json'};
 /** 쪽 바탕 자료 — 받은 때(home-summary) · 판 날(su21.json) · 옛 꽃 · 돈 자료는 받지 않음(주문 1115-2328) */
 export async function base() {
@@ -105,12 +104,12 @@ async function route() {
     const sj = await (await import('/su/su-sonja.js')).vSonja(XS, sh);
     if (hh !== (location.hash || '#/')) return;
     if (sj) { document.title = sj.title + ' · ' + NAME; if (sj.keep) root.append(...sj.rest); else root.replaceChildren(...sj.dom); sj.after().catch(e => console.error(e)); return; }
-    sh.main.removeAttribute('data-wait'); sh.main.querySelector('.sj-tc0')?.remove(); sh.main.append(h('section', {class: 'sj-sec'}, h('p', {class: 'sj-lead', text: '오늘 자료를 받지 못했어요. 잠시 뒤 다시 열어 주세요.'}), h('p', {class: 'sj-safe', text: SAFE})));
+    sh.main.removeAttribute('data-wait'); sh.main.querySelector('.sj-tc0')?.remove(); sh.main.append(h('section', {class: 'sj-sec'}, h('p', {class: 'sj-lead', text: '오늘 자료를 받지 못했어요. 잠시 뒤 다시 열어 주세요.'}), retryBtn(), h('p', {class: 'sj-safe', text: SAFE})));
   } catch (e) {
     console.error(e);
     if (hh !== (location.hash || '#/')) return;
     const W = await sjWhy().catch(() => null); if (!W) return;
-    const pg = W.sjPage(W.missModel('화면을 그리다 멈췄어요. 다시 열어 주세요.'), lastCo?.code ?? null);
+    const pg = W.sjPage(W.missModel('화면을 그리다 멈췄어요. 다시 열어 주세요.', true), lastCo?.code ?? null); // 다시 받기(주문 1202-1543)
     sonjaOn(); document.title = pg.title + ' · ' + NAME; root.replaceChildren(...pg.dom);
   }
 }

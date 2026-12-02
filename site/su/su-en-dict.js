@@ -401,6 +401,9 @@ export const EX = Object.freeze({
 "몇 시 값인지": "What time the prices are from",
 "장이 열린 날은 한 시간마다 새로 셈해요.": "On market days it is recounted every hour.",
 "장이 끝날 때 값이에요. 장이 열리면 한 시간마다 새로 셈해요.": "This is the closing price. When the market opens, it is recounted every hour.",
+"다시 받기": "Try again", // 주문 1202-1543
+"다시 받는 중이에요": "Trying again",
+"받지 못했어요": "Could not load",
 "이 꾀가 걸어온 길": "This stratagem's path so far",
 "한눈에 쪽으로 돌아갈까?": "Back to Overview?",
 "따져 보기 · 지난 기록": "Analysis · past records",

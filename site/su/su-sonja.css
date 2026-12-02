@@ -2553,3 +2553,8 @@ html.sj-on #su main.sj-page[data-page="kkoes"] > section.sj-sun .sj-says > .sj-d
 #su .sj-when .sj-whenb > b { font-size: max(30px, 1.875rem); font-weight: 800; color: #20323A; letter-spacing: -0.01em; }
 #su .sj-when[data-live="0"] .sj-whenb > b { font-size: max(26px, 1.625rem); }
 #su .sj-when .sj-whens { font-size: max(17px, 1.0625rem); line-height: 1.45; color: #4A6168; }
+/* 다시 받기 단추(주문 1202-1543 · 사장님 2026-12-02(서울) 15:43 「응」 — 「받지 못했어요」 화면에서 그 자리에서 다시 받기) — 쪽 폭 가득 · 52 넘게 · 글 17 넘게 · 먹색 바탕 흰 글(누를 곳 하나) · 받는 중에는 회청 · 빨강 없음 */
+#su button.sj-retry { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 52px; margin: 14px 0 4px; padding: 8px 18px; border: 2px solid #20323A; border-radius: 16px; background: #20323A; color: #FCFEFD; font: inherit; font-size: max(17px, 1.125rem); font-weight: 800; text-align: left; cursor: pointer; }
+#su button.sj-retry i { font-style: normal; font-size: 1.5rem; line-height: 1; }
+#su button.sj-retry:disabled { background: #4A6168; border-color: #4A6168; cursor: progress; }
+#su button.sj-retry:focus-visible { outline: 3px solid #E9B949; outline-offset: 2px; }

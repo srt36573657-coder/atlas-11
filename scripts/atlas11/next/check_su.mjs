@@ -3427,6 +3427,56 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     await ctx.close();
   }
 }
+{ // 60 다시 받기(주문 1202-1543 · 사장님 2026-12-02(서울) 15:43 「응」 — 물음 「다음으로, 「받지 못했어요」 화면에 「다시 받기」 단추를 둘까요?」의 답)
+  //   가) 자료를 일부러 못 받게 함(정산 자료 끊음) → 돈 셈 #/r/t = 「받지 못했어요」 쪽(data-retry) · 「다시 받기」 단추(48 · 17 넘게 · 첫 화면 안) → 자료를 다시 이어 누르면 새로 고침 없이 그 쪽이 그려짐 · 같은 자료를 다시 받음(못 받은 것은 기억하지 않음)
+  //   나) 첫 쪽 #/ — 판 자료(su21.json) 끊음 → 「오늘 자료를 받지 못했어요」 + 다시 받기 → 이으면 첫 쪽(격언 · 그림 카드)
+  //   다) 끝없는 기다림 0 — 정산 자료가 답하지 않으면 15초 뒤 「받지 못했어요」 + 다시 받기(한눈에 #/l/a) · 라) 영어판 단추 글 영어 · 화면 오류는 끊은 자료 탓만
+  const W = '60 ', SET = '**/su/data/su21-settle.json', S21 = '**/su/data/su21.json';
+  const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
+  await QUIET(ctx); const p = await ctx.newPage(); let nSet = 0, nS21 = 0;
+  p.on('request', r => { const u = r.url(); if (u.includes('/su/data/su21-settle.json')) nSet++; else if (/\/su\/data\/su21\.json(\?|$)/.test(u)) nS21++; });
+  const btnOf = () => p.evaluate(() => { const b = document.querySelector('#su button.sj-retry'), r = b?.getBoundingClientRect(), m = document.querySelector('#su main.sj-page'), t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim();
+    return {has: !!b, t: t(b?.querySelector('span')), h: r ? Math.round(r.height) : 0, bottom: r ? Math.round(r.bottom) : 9999, vh: innerHeight, fs: b ? parseFloat(getComputedStyle(b).fontSize) : 0, page: m?.dataset.page ?? null, retry: m?.hasAttribute('data-retry') ?? false,
+      h1: t(document.querySelector('#su main h1')), say: t(document.querySelector('#su main .sj-do, #su main .sj-lead')), over: document.documentElement.scrollWidth - innerWidth, n: document.querySelectorAll('#su button.sj-retry').length}; });
+  // 가) 돈 셈
+  await p.route(SET, r => r.abort());
+  await open(p, '#/r/t'); await p.waitForSelector('#su button.sj-retry', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(200);
+  const a1 = await btnOf(), n1 = nSet;
+  await p.unroute(SET); await p.evaluate(() => { window.__retry60 = 1; });
+  await p.click('#su button.sj-retry').catch(() => {}); const a2t = await p.evaluate(() => (document.querySelector('#su button.sj-retry span')?.textContent ?? '').trim()).catch(() => '');
+  await p.waitForSelector('#su main.sj-page[data-page="settle"]', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(300);
+  const a3 = await p.evaluate(() => ({page: document.querySelector('#su main.sj-page')?.dataset.page ?? null, kept: window.__retry60 === 1, hash: location.hash, retry: document.querySelectorAll('#su button.sj-retry').length}));
+  check(a1.has && a1.n === 1 && a1.page === 'miss' && a1.retry && a1.h1 === '받지 못했어요' && a1.say.includes('받지 못했어요') && a1.t === '다시 받기' && a1.h >= 47.5 && a1.fs >= 16.95 && a1.bottom <= a1.vh && a1.over <= 0
+    && (a2t === '다시 받는 중이에요' || a3.page === 'settle') && a3.page === 'settle' && a3.kept && a3.hash === '#/r/t' && a3.retry === 0 && nSet > n1,
+    W + '가) 돈 셈 — 정산 자료를 못 받으면 「받지 못했어요」 · 다시 받기(48 · 17 · 첫 화면 안) → 누르면 새로 고침 없이 그 자리에서 다시 받아 돈 셈 · 못 받은 자료는 기억하지 않음', JSON.stringify({a1, a2t, a3, n1, nSet}).slice(0, 600));
+  // 나) 첫 쪽
+  await p.route(S21, r => r.abort()); await p.goto('about:blank').catch(() => {}); // 새 문서로(같은 쪽 주소의 # 만 바뀌면 받아 둔 자료를 그대로 씀)
+  await p.goto(base + '/su/#/', {waitUntil: 'networkidle', timeout: 30000}).catch(() => {}); await p.waitForSelector('#su button.sj-retry', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(200);
+  const b1 = await btnOf(), m1 = nS21;
+  await p.unroute(S21); await p.evaluate(() => { window.__retry60 = 2; });
+  await p.click('#su button.sj-retry').catch(() => {});
+  await p.waitForSelector('#su main.sj-page[data-page="sonja"] > section.sj-jkk', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(400);
+  const b3 = await p.evaluate(() => ({kept: window.__retry60 === 2, mind: document.querySelectorAll('#su main > section.sj-mind').length, jkk: document.querySelectorAll('#su main > section.sj-jkk').length, retry: document.querySelectorAll('#su button.sj-retry').length, lead: (document.querySelector('#su main .sj-lead')?.textContent ?? '').includes('받지 못했어요')}));
+  check(b1.has && b1.n === 1 && b1.say.includes('받지 못했어요') && b1.t === '다시 받기' && b1.h >= 47.5 && b1.fs >= 16.95 && b1.bottom <= b1.vh && b1.over <= 0 && b3.kept && b3.mind === 1 && b3.jkk === 1 && b3.retry === 0 && !b3.lead && nS21 > m1,
+    W + '나) 첫 쪽 — 판 자료를 못 받으면 「오늘 자료를 받지 못했어요」 · 다시 받기 → 누르면 새로 고침 없이 첫 쪽(격언 하나 · 그림 카드 하나 · 못 받음 글 0)', JSON.stringify({b1, b3, m1, nS21}).slice(0, 600));
+  // 다) 15초 끝 — 정산 자료가 답하지 않음(한눈에)
+  await p.route(SET, () => {}); await p.goto('about:blank').catch(() => {}); const t0 = Date.now();
+  await p.goto(base + '/su/#/l/a', {waitUntil: 'domcontentloaded', timeout: 30000}).catch(() => {}); await p.waitForSelector('#su button.sj-retry', {timeout: 25000}).catch(() => {});
+  const c1 = await btnOf(), sec = Math.round((Date.now() - t0) / 1000);
+  await p.unroute(SET); await p.click('#su button.sj-retry').catch(() => {});
+  await p.waitForSelector('#su main.sj-page[data-page="glance"]', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(300);
+  const c3 = await p.evaluate(() => document.querySelector('#su main.sj-page')?.dataset.page ?? null);
+  check(c1.has && c1.page === 'miss' && c1.retry && c1.t === '다시 받기' && sec >= 12 && sec <= 24 && c3 === 'glance', W + '다) 끝없는 기다림 0 — 정산 자료가 답하지 않으면 15초 뒤 「받지 못했어요」 · 다시 받기 → 누르면 한눈에', JSON.stringify({c1, sec, c3}).slice(0, 400));
+  await ctx.close();
+  { // 라) 영어판 단추 글
+    const c2 = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
+    await QUIET(c2); const q = await c2.newPage(); await q.route(SET, r => r.abort());
+    await q.goto(base + '/su/?hl=en#/r/t', {waitUntil: 'networkidle', timeout: 30000}).catch(() => {}); await q.waitForSelector('#su button.sj-retry', {timeout: 20000}).catch(() => {}); await q.waitForTimeout(1500);
+    const e = await q.evaluate(() => ({lang: document.documentElement.lang, t: (document.querySelector('#su button.sj-retry')?.innerText ?? '').replace(/\s+/g, ' ').trim(), h1: (document.querySelector('#su main h1')?.innerText ?? '').trim()}));
+    check(e.lang === 'en' && /Try again/.test(e.t) && !/[가-힣]/.test(e.t + e.h1), W + '라) 영어판 — 다시 받기 단추 「Try again」 · 큰 제목 한국어 0', JSON.stringify(e));
+    await c2.close();
+  }
+}
 await browser.close();
 R.ok = R.counts.fail === 0;
 console.log(`손자병법 두 길 검사 — 통과 ${R.counts.pass} · 실패 ${R.counts.fail}`);

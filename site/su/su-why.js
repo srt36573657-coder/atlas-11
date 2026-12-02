@@ -1,9 +1,10 @@
 /* 큐피트 — 「왜 사?」 열한 질문(7) · 내 매매일지(8 · 끝) — 빈 파일에서 새로 쓴 쪽(주문 1616 · docs/design/su-full-2026-11-04/order-1616.txt)
    질문 · 답 · 한마디 · 왜 묻나 · 판정 셈 · 기록 열쇠와 꼴 · 한 달 뒤 셈은 예전 앱 /next/p-why.js · why-look.js 와 글자 그대로(시험 tests/atlas11/su.test.mjs 가 맞댐 — 바꾸면 안 되는 약속)
    화면(꽃잎 열하나 · 한 달 뒤 활 · 기록 시간 줄 · 판정 기둥)은 새로 씀(시안 11 「사기 전에 멈춤」) · 주문 1807: 값마다 「그래서」 뜻 줄 · 「전문가용 자세히」(점수 셈 · 판정 문턱 · 기록 줄) */
-import {CODE, won100, dateKo} from '/su/su-data.js';
+import {CODE, won100, dateKo, get} from '/su/su-data.js'; // get = 받기 한 곳(su.js 와 같은 기억 · 못 받은 것은 기억하지 않음 · 15초 — 주문 1202-1543)
 import {NEED, val, eQuizResult, eJournal} from '/su/su-six.js';
 import {h, s} from '/su/su-fig.js';
+import {retryBtn} from '/su/su-sonja-top.js'; // 다시 받기(주문 1202-1543)
 import {whyPic, journalPic, groupInk, tallyInk} from '/su/su-sonja-ink.js'; // 먹그림(주문 1116-0300 — 옛 꽃잎 · 시간 줄 · 기둥 · 막대 그림을 지우고 손자병법 판으로)
 import {REASON_MAX, readBuys, noteOf, saveNote, setAct, moveNote, hasNote, worthOf, amtAt, w100Text, wonIn, wonKo, reasonIn} from '/su/su-note-core.js'; // 내 공책 · 지금 얼마?(주문 1130-1243 · 열쇠 su-buy-v1 · 이 휴대폰에만 · 매매일지 줄은 안 바꿈)
 import {seriesOf, stillOf, stillSay, STILL_HEAD, STILL_DO} from '/su/su-coval-core.js'; // 값이 멈춘 회사(주문 1201-2313 — 회사 쪽과 같은 셈 · 같은 글)
@@ -11,8 +12,6 @@ import {tally} from '/next/tally.js'; // 합계 칸 신호(① 멈춤 · 약속)
 import {readStops, saveStop, stopDays} from '/su/su-stops.js'; // 「오늘은 안 사요」 멈춘 날(주문 1128-1038 · 이 휴대폰에만 · 신호 안 보냄 · 이어진 날은 세지 않음)
 import {STOP365_URL, STOP_T, stopMean, stopGroups} from '/su/su-stop365-core.js'; // 멈춤 탭 365곳 업종별(주문 1202-1015)
 
-const cache = new Map();
-const get = url => { if (!cache.has(url)) cache.set(url, fetch(url).then(r => (r.ok ? r.json() : null)).catch(() => null)); return cache.get(url); };
 const D = {H: '/atlas/data/home.json', co: c => '/atlas/data/co/' + c + '.json'};
 
 /* 「왜 사?」 열한 질문 — 예전 앱 site/next/p-why.js QS · GROUPS 글자 그대로(시험 tests/atlas11/su.test.mjs 가 맞댐) · 답하기와 기록은 예전 앱 쪽과 같은 열쇠(합계 칸 ① 멈춤 · ② 약속 셈이 그쪽) */
@@ -179,7 +178,7 @@ export async function vStop365(X, lc = null) {
     h('h2', {class: 'su-sindh'}, h('b', {'data-proper': '', text: g.label}), h('span', {class: 'su-sindn', text: g.rows.length + '곳'})),
     h('ul', {class: 'su-sindl'}, ...g.rows.map(r => h('li', {}, h('a', {class: 'su-sco', href: '#/q/' + r.code, 'data-code': r.code}, h('b', {'data-proper': '', text: r.name})))))));
   return {title: T.title, page: 'stop365', tab: 3, step: 4, kick: T.kick, h1: T.h1, big, seal: '멈춤', say: T.say, act: [last, free],
-    body: G.total ? [jump, ...secs, h('p', {class: 'su-note su-sorder', text: T.order})] : [h('p', {class: 'su-note', text: T.none})],
+    body: G.total ? [jump, ...secs, h('p', {class: 'su-note su-sorder', text: T.order})] : [h('p', {class: 'su-note', text: T.none}), retryBtn()],
     pro: [{k: '회사 수', v: G.total ? G.total + '곳' : NEED, how: '손자병법이 날마다 살피는 회사 모두 · 날마다 새 판'}, {k: '분야', v: n ? n + '개' : NEED, how: '분야 이름 가나다 차례 · 분야 안은 큰 회사부터(좋고 나쁨이 아님)'}],
     next: {href: '#/j', label: '내 기록은 몇 번?', step: 5}, asOf: G.asOf ?? asOf, S, note: '회사를 누르면 그 회사로 「왜 사?」 열한 질문에 답해요. 답은 이 휴대폰에만 남아요.'};
 }

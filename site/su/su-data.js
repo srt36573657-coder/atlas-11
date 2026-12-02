@@ -4,6 +4,24 @@
    새 셈은 없다 — 지금 사이트 자료(theme-bloom · theme · flow-why · atlas/data)를 그대로 골라 보일 줄로만 바꿈 */
 
 export const CODE = /^[0-9A-Z]{6}$/;
+/** 자료 받기 한 곳(주문 1202-1543 · 사장님 2026-12-02(서울) 15:43 「응」 — 「받지 못했어요」 화면의 「다시 받기」) — su.js · su-why.js 가 같이 씀(같은 주소 두 번 받기 0)
+ *  같은 주소는 한 번만 받아 기억 · 못 받은 것(null · 끊김 · 404)은 기억하지 않음 → 다시 열거나 「다시 받기」를 누르면 새로 받음(옛 셈은 실패도 기억해 그 창에서는 다시 안 받았음)
+ *  받기 한 번 15초까지(끝없는 「여는 중」 0) · makeGet(받기, 끝 ms) = 시험이 가짜 받기로 셈(tests/atlas11/su-retry.test.mjs) */
+export const GET_MS = 15000;
+export function makeGet(fetchFn = (u, o) => fetch(u, o), ms = GET_MS) {
+  const cache = new Map();
+  const get = url => {
+    if (!cache.has(url)) {
+      const ac = typeof AbortController === 'function' ? new AbortController() : null, tm = ac ? setTimeout(() => ac.abort(), ms) : null;
+      const p = Promise.resolve().then(() => fetchFn(url, ac ? {signal: ac.signal} : undefined)).then(r => (r && r.ok ? r.json() : null)).catch(() => null).finally(() => { if (tm) clearTimeout(tm); });
+      cache.set(url, p); p.then(v => { if (v == null && cache.get(url) === p) cache.delete(url); });
+    }
+    return cache.get(url);
+  };
+  get.cache = cache;
+  return get;
+}
+export const get = makeGet();
 const fin = v => typeof v === 'number' && Number.isFinite(v);
 const str = v => (typeof v === 'string' && v ? v : null);
 
