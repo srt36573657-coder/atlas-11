@@ -1,6 +1,6 @@
 {
  "schema": "golttori-check-white-1",
- "at": "2026-12-02T11:11:06.153Z",
+ "at": "2026-12-02T13:17:27.048Z",
  "base": "https://aaa7377.com",
  "mock": null,
  "counts": {
@@ -13,11 +13,11 @@
    "bodyLum": 1,
    "chars": 121,
    "blocks": {
-    "ess": 5797,
+    "ess": 5554,
     "find": 776,
-    "today": 3754,
-    "gdr": 5091,
-    "all": 5527
+    "today": 3646,
+    "gdr": 4874,
+    "all": 5285
    },
    "tabsTop": 776,
    "lowContrast": [],
@@ -182,7 +182,7 @@
     [
      1,
      "- b.num",
-     "24% 더"
+     "25% 더"
     ]
    ],
    "thumbTop": 711,
@@ -217,11 +217,11 @@
    "bodyLum": 1,
    "chars": 121,
    "blocks": {
-    "ess": 5674,
+    "ess": 5431,
     "find": 776,
-    "today": 3754,
-    "gdr": 5091,
-    "all": 5527
+    "today": 3646,
+    "gdr": 4874,
+    "all": 5285
    },
    "tabsTop": 776,
    "lowContrast": [],
@@ -386,7 +386,7 @@
     [
      1,
      "- b.num",
-     "24% 더"
+     "25% 더"
     ]
    ],
    "thumbTop": 711,
@@ -667,17 +667,14 @@
    }
   },
   "speed": {
-   "lcp": 1336,
-   "inp": 40,
+   "lcp": 1256,
+   "inp": 72,
    "cls": 0.003
   }
  },
  "net": {
-  "retry": 3,
-  "why": {
-   "HTTP 403": 1,
-   "열기 실패": 2
-  }
+  "retry": 0,
+  "why": {}
  },
  "ok": true,
  "enforced": true
