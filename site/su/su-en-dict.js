@@ -404,6 +404,15 @@ export const EX = Object.freeze({
 "다시 받기": "Try again", // 주문 1202-1543
 "다시 받는 중이에요": "Trying again",
 "받지 못했어요": "Could not load",
+"같은 가짜 돈을 두 가지로 셌어요": "The same paper money, counted two ways", // 두 셈 띠(주문 1202-1655)
+"두 가지 셈": "Two ways of counting",
+"사고 팔기 셈": "Buy-and-sell count",
+"정한 날에 판 셈": "Sold on the set day",
+"사기만 셈": "Buy-only count",
+"하나도 안 판 셈": "Never sold",
+"이 쪽 셈": "This page",
+"두 셈 견줌 자세히 보기": "See the two counts compared",
+"사기만 셈이에요. 판 것도 팔지 않았다고 쳤어요. 아래 견줌 칸에 사고 팔기 셈이 있어요.": "This is the buy-only count: sold stocks are treated as never sold. The buy-and-sell count is in the comparison below.",
 "이 꾀가 걸어온 길": "This stratagem's path so far",
 "한눈에 쪽으로 돌아갈까?": "Back to Overview?",
 "따져 보기 · 지난 기록": "Analysis · past records",

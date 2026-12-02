@@ -3477,6 +3477,47 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     await c2.close();
   }
 }
+{ // 61 두 셈 띠(주문 1202-1655 · 사장님 2026-12-02(서울) 16:55 「더 지혜롭게 더 현명하데 더 슬기롭게 해」 — 물음 「다음으로, 한눈에와 기록장 값이 왜 다른지 한 줄씩 붙일까요?」의 답)
+  //   가) 한눈에 #/l/a · 기록장 #/l — 띠 하나 · 줄 둘(사고 팔기 셈 · 사기만 셈) · 이 쪽 셈(한눈에 = 사고 팔기 · 기록장 = 사기만) · 값 = 이 검사가 정산 자료에서 따로 센 값 · 차이 줄
+  //       그 쪽 큰 값(한눈에 「모두 합친 값」 · 기록장 「지금」)과 같은 셈 값이 같음(차이 0원) · 고리 #/r/t 48 · 글 17 · 빨강 0 · 넘침 0(390 · 320)
+  //   나) 돈 셈 #/r/t — 머리 「지금」 = 사기만 셈 값 · 「사기만 셈이에요 …」 한 줄 · 다) 영어판 띠에 한국어 0
+  const W = '61 ', D61 = await J('/su/data/su21-settle.json').catch(() => null), KR61 = /^g(0[1-9]|[12]\d|3[0-6])$/, q61 = Number.isFinite(D61?.qty) ? D61.qty : 10;
+  let cost61 = 0, vB61 = 0, vS61 = 0, n61 = 0;
+  (D61?.buys ?? []).forEach((b, i) => { const x = D61?.sell?.s?.[i]; if (!Array.isArray(b) || !Array.isArray(x) || !KR61.test(D61.kinds?.[b[1]] ?? '') || !(b[3] > 0) || !(x[2] > 0)) return;
+    const nw = Array.isArray(D61.now?.[b[2]]) && D61.now[b[2]][0] > 0 ? D61.now[b[2]][0] : b[3]; cost61 += b[3] * q61; vB61 += nw * q61; vS61 += x[2] * q61; n61++; });
+  const gap61 = vS61 - vB61, diffW = Math.round(gap61) === 0 ? '두 셈이 같아요. 산 돈은 ' + wonM(cost61) + '이에요.' : '두 셈은 ' + wonM(Math.abs(gap61)) + ' 달라요. 산 돈은 ' + wonM(cost61) + '으로 같아요.';
+  const rowsW = cur => [['sell', '사고 팔기 셈', cur === 'sell', '정한 날에 판 셈', wonM(vS61)], ['buy', '사기만 셈', cur === 'buy', '하나도 안 판 셈', wonM(vB61)]];
+  const look61 = p => p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), s = document.querySelector('#su section.sj-t2'), a = s?.querySelector('a.sj-go'), r = a?.getBoundingClientRect();
+    const fs = []; if (s) { const w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { const e = n.parentElement; if (n.nodeValue.trim() && e && !e.closest('[aria-hidden="true"]') && e.getBoundingClientRect().height) fs.push(parseFloat(getComputedStyle(e).fontSize)); } }
+    const red = s ? [...s.querySelectorAll('*')].filter(e => { const m = /rgba?\((\d+), (\d+), (\d+)/.exec(getComputedStyle(e).color); return m && +m[1] > 170 && +m[2] < 90 && +m[3] < 90; }).length : -1;
+    return {n: document.querySelectorAll('#su section.sj-t2').length, cur: s?.dataset.cur ?? null, head: t(s?.querySelector('.sj-t2k')),
+      rows: [...(s?.querySelectorAll('li.sj-t2r') ?? [])].map(li => [li.dataset.m, t(li.querySelector('.sj-t2n b')), li.classList.contains('sj-t2on') && !!li.querySelector('.sj-t2cur'), t(li.querySelector('.sj-t2s')), t(li.querySelector('.sj-t2v'))]),
+      diff: t(s?.querySelector('.sj-t2d')), go: a?.getAttribute('href') ?? null, goH: r ? Math.round(r.height) : 0, fs: fs.length ? Math.min(...fs) : 0, red, tag: t(document.querySelector('#su p.sj-t2tag')),
+      big: t(document.querySelector('#su .sj-pftot .sj-pfval')), money: [...document.querySelectorAll('#su section.sj-ph dl.sj-money dd')].map(t), over: document.documentElement.scrollWidth - innerWidth}; });
+  for (const width of [390, 320]) {
+    const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const bad = [];
+    for (const [hash, page, cur] of [['#/l/a', 'glance', 'sell'], ['#/l', 'ledger', 'buy']]) {
+      await open(p, hash); await p.waitForSelector('#su main.sj-page[data-page="' + page + '"] section.sj-t2', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(200);
+      const g = await look61(p), own = cur === 'sell' ? g.big === wonM(vS61) : g.money[1] === wonM(vB61);
+      if (!(n61 > 0 && g.n === 1 && g.cur === cur && g.head === '같은 가짜 돈을 두 가지로 셌어요' && JSON.stringify(g.rows) === JSON.stringify(rowsW(cur)) && g.diff === diffW && g.go === '#/r/t' && g.goH >= 47.5 && g.fs >= 16.95 && g.red === 0 && g.over <= 0 && own)) bad.push({hash, g, own});
+    }
+    await open(p, '#/r/t'); await p.waitForSelector('#su main.sj-page[data-page="settle"] p.sj-t2tag', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(200);
+    const st = await look61(p), stOk = st.tag === '사기만 셈이에요. 판 것도 팔지 않았다고 쳤어요. 아래 견줌 칸에 사고 팔기 셈이 있어요.' && st.money[1] === wonM(vB61) && st.n === 0;
+    check(!bad.length && stOk && !errs.length, W + width + ' 가) 나) 두 셈 띠 — 한눈에 = 사고 팔기 셈 · 기록장 = 사기만 셈(이 쪽 셈) · 두 값 = 정산 자료에서 따로 센 값 · 그 쪽 큰 값과 같은 셈 차이 0원 · 차이 줄 · 견줌 고리 48 · 17 · 빨강 0 · 넘침 0 · 돈 셈 머리 「사기만 셈이에요」',
+      JSON.stringify({bad: bad.slice(0, 1), st: {tag: st.tag, money: st.money, n: st.n}, want: {vS: wonM(vS61), vB: wonM(vB61), diffW}, errs: errs.slice(0, 2)}).slice(0, 900));
+    await ctx.close();
+  }
+  { // 다) 영어판
+    const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
+    await QUIET(ctx); const p = await ctx.newPage();
+    await p.goto(base + '/su/?hl=en#/l', {waitUntil: 'networkidle', timeout: 30000}).catch(() => {}); await p.waitForSelector('#su section.sj-t2', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(1500);
+    const e = await p.evaluate(() => ({lang: document.documentElement.lang, t: (document.querySelector('#su section.sj-t2')?.innerText ?? '').replace(/\s+/g, ' ').trim(), a: document.querySelector('#su section.sj-t2')?.getAttribute('aria-label') ?? ''}));
+    check(e.lang === 'en' && !!e.t && !/[가-힣]/.test(e.t + e.a), W + '다) 영어판 기록장 — 두 셈 띠에 한국어 글 0', JSON.stringify(e).slice(0, 400));
+    await ctx.close();
+  }
+}
 await browser.close();
 R.ok = R.counts.fail === 0;
 console.log(`손자병법 두 길 검사 — 통과 ${R.counts.pass} · 실패 ${R.counts.fail}`);

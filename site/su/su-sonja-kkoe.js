@@ -564,6 +564,23 @@ export function sellSum(D) {
   });
   return {q, tot, per, days: SV.days ?? {}, ex: Array.isArray(SV.ex) ? SV.ex : [], cut: SV.cut ?? 88};
 }
+/** 두 셈 띠(주문 1202-1655 · 사장님 2026-12-02(서울) 16:55 「더 지혜롭게 더 현명하데 더 슬기롭게 해」 — 물음 「다음으로, 한눈에와 기록장 값이 왜 다른지 한 줄씩 붙일까요?」의 답)
+ *  같은 가짜 돈(같은 날 · 같은 회사 · 같은 값에 산 것)을 두 가지로 센 값 — 사고 팔기 셈(정한 날 · 88원 줄에 판 셈 = 한눈에 「모두 합친 값」) · 사기만 셈(하나도 안 판 셈 = 기록장 · 돈 셈 「지금」)
+ *  한 곳(sellSum)에서 셈 · 이 쪽 셈에 「이 쪽 셈」 · 두 셈 차이 · 산 돈은 같음 · 자세한 견줌은 돈 셈 「사기만 · 사고 팔기」 칸 · 값은 먹색(빨강 0 — 수익 자랑 아님) */
+export const TWO_T = Object.freeze({head: '같은 가짜 돈을 두 가지로 셌어요', aria: '두 가지 셈', sell: '사고 팔기 셈', sellSub: '정한 날에 판 셈', buy: '사기만 셈', buySub: '하나도 안 판 셈', cur: '이 쪽 셈', go: '두 셈 견줌 자세히 보기',
+  tag: '사기만 셈이에요. 판 것도 팔지 않았다고 쳤어요. 아래 견줌 칸에 사고 팔기 셈이 있어요.'});
+export const twoDiff = (T, wonF = won) => { const g = T.valS - T.valB; return Math.round(g) === 0 ? '두 셈이 같아요. 산 돈은 ' + wonF(T.cost) + '이에요.' : '두 셈은 ' + wonF(Math.abs(g)) + ' 달라요. 산 돈은 ' + wonF(T.cost) + '으로 같아요.'; };
+function twoSumSec(SV, cur) {
+  if (!SV?.tot?.n) return null;
+  const T = SV.tot, row = (m, name, sub, v) => h('li', {class: 'sj-t2r' + (m === cur ? ' sj-t2on' : ''), 'data-m': m},
+    h('p', {class: 'sj-t2n'}, h('b', {text: name}), m === cur ? h('span', {class: 'sj-t2cur', text: TWO_T.cur}) : null),
+    h('p', {class: 'sj-t2s', text: sub}), h('p', {class: 'sj-t2v', text: won(v)}));
+  return h('section', {class: 'sj-t2', 'data-cur': cur, 'aria-label': TWO_T.aria},
+    h('p', {class: 'sj-t2k', text: TWO_T.head}),
+    h('ul', {class: 'sj-t2l'}, row('sell', TWO_T.sell, TWO_T.sellSub, T.valS), row('buy', TWO_T.buy, TWO_T.buySub, T.valB)),
+    h('p', {class: 'sj-t2d', text: twoDiff(T)}),
+    goLink('#/r/t', TWO_T.go));
+}
 const svBar = (m, label, d, mx) => { // 붓 막대 — 가운데 줄에서 늘면 오른쪽(먹) · 줄면 왼쪽(남빛) · 그림 속 값(글은 밖) · 인라인 꾸밈 없음(보안 규칙 style-src 'self')
   const st = stOfD(d), f = mx > 0 ? Math.min(1, Math.abs(d) / mx) : 0, w = 100 * f;
   return h('div', {class: 'sj-svbr', 'data-m': m, 'data-st': st},
@@ -1165,6 +1182,7 @@ export async function vGlance(X) {
         h('p', {class: 'sj-res sj-glres', 'data-st': st}, shapeI(st), h('b', {text: moved(A.diff)})), h('p', {class: 'sj-glpct', 'data-st': st}, h('b', {text: pctText(A.r)})),
         d1 ? h('p', {class: 'sj-res sj-glday1', 'data-st': stOfD(d1.dg)}, shapeI(stOfD(d1.dg)), h('span', {text: glVs('앞 장날', d1.dg)})) : null)),
     asOf ? h('p', {class: 'sj-glasof', text: mday(asOf) + '(' + glWk(asOf) + ') ' + (isLiveDay(asOf, D) ? whenHm(D.live.hm) + ' 값으로 셌어요' : '마지막 값으로 셌어요') + ' · 모두 가짜 돈이에요'}) : null, // 장날 낮은 그때 시각(주문 1202-1241)
+    twoSumSec(sellSum(D), 'sell'), // 두 셈 띠 — 이 쪽 = 사고 팔기 셈(주문 1202-1655)
     h('dl', {class: 'sj-glsum'}, // 지금 들고 있는 것 값 · 들고 있는 회사 · 판 돈 · 쓴 돈(주문 1126-2137 · 쉬운 말 주문 1129-1340)
       h('div', {class: 'sj-glsc', 'data-f': 'held'}, h('dt', {text: '지금 들고 있는 것 값'}), h('dd', {text: won(A.held)}), h('dd', {class: 'sj-glss', text: '들고 있는 ' + NF.format(A.nHold) + '번을 지금 값으로'})), // 「지금 값」 = 맨 위 띠(주문 1202-1241)
       h('div', {class: 'sj-glsc', 'data-f': 'cos'}, h('dt', {text: '들고 있는 회사'}), h('dd', {text: NF.format(nCo) + '곳'}), h('dd', {class: 'sj-glss', text: '같은 회사를 여러 번 산 것은 한 곳으로 셌어요'})),
@@ -1212,7 +1230,8 @@ export async function vSettle36(X) {
       say: (first ? mday(first) + '부터 셌어요. ' : '') + '날마다 꾀가 고른 회사를 10주씩 샀다고 쳤어요. 11월 30일부터는 꾀 다섯 이상, 12월 1일부터는 꾀 셋 이상이 함께 고른 회사를 사요. 고르는 때는 오후 1시예요. 사는 값은 그날 마지막 값이에요. 진짜 돈이 아니에요. 돈이 줄어든 꾀도 숨기지 않아요.',
       more: [h('dl', {class: 'sj-money sj-money-big', 'data-st': TT.st}, h('dt', {text: '산 돈'}), h('dd', {text: won(TT.cost)}), h('dt', {text: '지금'}), h('dd', {text: TT.n ? won(TT.val) : SAID.none})),
         h('p', {class: 'sj-res sj-res-big', 'data-st': TT.st}, shapeI(TT.st), h('b', {text: resText(TT)})),
-        h('p', {class: 'sj-note', text: (first ? mday(first) + '부터 · ' : '') + '산 횟수 ' + NF.format(rows.length) + '번 · 고른 날 ' + NF.format(TT.days) + '일' + (ST.miss ? ' · 값이 없어 못 센 ' + NF.format(ST.miss) + '번' : '') + (liveOfD(D) ? ' · ' + mday(D.live.day) + ' ' + whenHm(D.live.hm) + ' 값까지' : ST.asOf ? ' · ' + mday(ST.asOf) + ' 값까지' : '')})]}), // 장날 낮은 그때 시각까지(주문 1202-1241)
+        h('p', {class: 'sj-note', text: (first ? mday(first) + '부터 · ' : '') + '산 횟수 ' + NF.format(rows.length) + '번 · 고른 날 ' + NF.format(TT.days) + '일' + (ST.miss ? ' · 값이 없어 못 센 ' + NF.format(ST.miss) + '번' : '') + (liveOfD(D) ? ' · ' + mday(D.live.day) + ' ' + whenHm(D.live.hm) + ' 값까지' : ST.asOf ? ' · ' + mday(ST.asOf) + ' 값까지' : '')}),
+        SVS ? h('p', {class: 'sj-t2tag', text: TWO_T.tag}) : null]}), // 장날 낮은 그때 시각까지(주문 1202-1241) · 이 쪽 = 사기만 셈(주문 1202-1655)
     ...(SVS ? [svCompare(SVS, nameOf), svExplain(SVS, D, nameOf)] : []), // 사고 팔기 견줌 · 설명칸(주문 1125-0049)
     h('section', {class: 'sj-sec sj-st36', 'aria-label': '꾀마다 돈 셈', 'data-n': String(K.length)},
       head('셈', '첫째 장', h('h2', {class: 'sj-h2'}, h('span', {class: 'sj-brush', text: '꾀마다 돈 셈'}), h('span', {class: 'sj-h2n', text: ' ' + K.length + '가지'}))),
@@ -1377,7 +1396,8 @@ export async function vLedger(X) {
         h('p', {class: 'sj-res sj-res-big', 'data-st': st}, shapeI(st), h('b', {text: TT.days ? ledRes(TT.cost, TT.val, TT.one) : SAID.none})),
         TT.days ? judgeBox(RW, D.tt) : null, // 판정 한 줄(주문 1123-2358) — 시장과 나란히 · 가장 깊이 빠진 때 · 아직 일러요
         h('p', {class: 'sj-loss', 'data-say': '', text: dn.length ? '돈이 줄어든 회사는 ' + dn.length + '곳이에요. 가장 많이 줄어든 회사는 「' + dn[0].name + '」로, ' + won(dn[0].cost - dn[0].val) + ' 줄었어요.' : '아직 돈이 줄어든 회사는 없어요.'}),
-        h('p', {class: 'sj-note', text: (first ? mday(first) + '부터 · ' : '') + '산 날 ' + TT.days + '일 · 산 횟수 ' + NF.format(TT.buys) + '번 · 회사 ' + NF.format(TT.cos) + '곳'})]}),
+        h('p', {class: 'sj-note', text: (first ? mday(first) + '부터 · ' : '') + '산 날 ' + TT.days + '일 · 산 횟수 ' + NF.format(TT.buys) + '번 · 회사 ' + NF.format(TT.cos) + '곳'}),
+        twoSumSec(sellSum(D), 'buy')]}), // 두 셈 띠 — 이 쪽 = 사기만 셈(주문 1202-1655)
     TT.cos ? findSec() : null, // 장부에서 회사 찾기(주문 1120-1804) — 머리 바로 아래
     h('section', {class: 'sj-sec sj-ldg', 'aria-label': '날마다 산 돈', 'data-rule': L.rule, 'data-days': String(TT.days), 'data-cost': String(Math.round(TT.cost)), 'data-val': String(Math.round(TT.val))},
       head('돈', '첫째 장', h('h2', {class: 'sj-h2'}, h('span', {class: 'sj-brush', text: '날마다 산 돈'}))),

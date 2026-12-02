@@ -2558,3 +2558,19 @@ html.sj-on #su main.sj-page[data-page="kkoes"] > section.sj-sun .sj-says > .sj-d
 #su button.sj-retry i { font-style: normal; font-size: 1.5rem; line-height: 1; }
 #su button.sj-retry:disabled { background: #4A6168; border-color: #4A6168; cursor: progress; }
 #su button.sj-retry:focus-visible { outline: 3px solid #E9B949; outline-offset: 2px; }
+/* 두 셈 띠(주문 1202-1655 · 사장님 2026-12-02(서울) 16:55 「더 지혜롭게 더 현명하데 더 슬기롭게 해」) — 한눈에 · 기록장 · 같은 가짜 돈의 사고 팔기 셈 · 사기만 셈 · 이 쪽 셈 = 먹색 띠와 알약 · 값은 먹색(빨강 없음) · 줄마다 한 줄씩 쌓음(320 폭) · 글 17 넘게 · 고리 48 넘게 */
+#su .sj-t2 { box-sizing: border-box; width: 100%; max-width: 100%; margin: 14px 0 6px; padding: 12px 14px 4px; border: 1.5px solid #A6D0CD; border-radius: 16px; background: #FCFEFD; color: #20323A; }
+#su .sj-t2 > p { margin: 0; }
+#su .sj-t2k { font-size: max(17px, 1.0625rem); font-weight: 800; line-height: 1.4; }
+#su .sj-t2l { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+#su .sj-t2r { display: block; padding: 8px 12px; border-radius: 12px; border-left: 4px solid transparent; background: #F3F8F6; }
+#su .sj-t2r.sj-t2on { border-left-color: #20323A; background: #E6F1EE; }
+#su .sj-t2r > p { margin: 0; min-width: 0; }
+#su .sj-t2n { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: max(17px, 1.0625rem); line-height: 1.4; }
+#su .sj-t2n b { font-weight: 800; }
+#su .sj-t2cur { display: inline-block; padding: 1px 10px; border-radius: 999px; background: #20323A; color: #FCFEFD; font-size: max(17px, 1.0625rem); font-weight: 700; line-height: 1.5; }
+#su .sj-t2s { font-size: max(17px, 1.0625rem); line-height: 1.4; color: #4A6168; }
+#su .sj-t2v { margin-top: 2px !important; font-size: max(19px, 1.1875rem); font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
+#su .sj-t2d { margin-top: 8px !important; font-size: max(17px, 1.0625rem); line-height: 1.5; }
+#su .sj-t2 .sj-go { margin-top: 6px; }
+#su .sj-t2tag { margin: 6px 0 0; font-size: max(17px, 1.0625rem); line-height: 1.5; color: #20323A; }
