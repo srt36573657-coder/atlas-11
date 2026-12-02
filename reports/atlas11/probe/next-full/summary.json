@@ -1,12 +1,12 @@
 {
  "schema": "atlas11-next-full-1",
- "at": "2026-12-02T16:00:28.404Z",
+ "at": "2026-12-02T18:53:27.803Z",
  "base": "https://aaa7377.com",
  "mode": "live",
  "ref": "main",
- "sha": "b376cdd93750e81d358937b10795a93a920cc127",
- "run": 46911448426,
- "wallSeconds": 2961,
+ "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4",
+ "run": 46936564549,
+ "wallSeconds": 2475,
  "pages": [
   {
    "name": "cal",
@@ -18,28 +18,28 @@
   {
    "name": "chx",
    "code": 0,
-   "seconds": 195,
+   "seconds": 187,
    "mode": "live",
-   "sha": "b376cdd93750e81d358937b10795a93a920cc127"
+   "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4"
   },
   {
    "name": "co",
    "code": 0,
-   "seconds": 1104,
+   "seconds": 649,
    "mode": "live",
-   "sha": "b376cdd93750e81d358937b10795a93a920cc127"
+   "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4"
   },
   {
    "name": "cond",
    "code": 0,
-   "seconds": 35,
+   "seconds": 36,
    "mode": "live",
-   "sha": "b376cdd93750e81d358937b10795a93a920cc127"
+   "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4"
   },
   {
    "name": "en",
    "code": 0,
-   "seconds": 1087,
+   "seconds": 1023,
    "shards": 3,
    "codes": [
     0,
@@ -47,131 +47,131 @@
     0
    ],
    "shardSeconds": [
-    1069,
-    1087,
-    1079
+    1016,
+    938,
+    1023
    ],
    "mode": "live",
-   "sha": "b376cdd93750e81d358937b10795a93a920cc127"
+   "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4"
   },
   {
    "name": "essence",
    "code": 0,
-   "seconds": 12,
+   "seconds": 14,
    "mode": "live",
-   "sha": "b376cdd93750e81d358937b10795a93a920cc127"
+   "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4"
   },
   {
    "name": "gdr",
    "code": 0,
-   "seconds": 157,
+   "seconds": 119,
    "mode": "live",
-   "sha": "b376cdd93750e81d358937b10795a93a920cc127"
+   "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4"
   },
   {
    "name": "gift",
    "code": 0,
-   "seconds": 114,
+   "seconds": 109,
    "mode": "live",
-   "sha": "b376cdd93750e81d358937b10795a93a920cc127"
+   "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4"
   },
   {
    "name": "grow",
    "code": 0,
-   "seconds": 886,
+   "seconds": 652,
    "mode": "live",
-   "sha": "b376cdd93750e81d358937b10795a93a920cc127"
+   "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4"
   },
   {
    "name": "help",
    "code": 0,
-   "seconds": 22,
+   "seconds": 19,
    "mode": "live",
-   "sha": "b376cdd93750e81d358937b10795a93a920cc127"
+   "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4"
   },
   {
    "name": "hold",
    "code": 0,
-   "seconds": 106,
+   "seconds": 87,
    "mode": "live",
-   "sha": "b376cdd93750e81d358937b10795a93a920cc127"
+   "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4"
   },
   {
    "name": "jinhwa",
    "code": 0,
-   "seconds": 49,
+   "seconds": 39,
    "mode": "live",
-   "sha": "b376cdd93750e81d358937b10795a93a920cc127"
+   "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4"
   },
   {
    "name": "kakao",
    "code": 0,
-   "seconds": 141,
+   "seconds": 135,
    "mode": "live",
-   "sha": "b376cdd93750e81d358937b10795a93a920cc127"
+   "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4"
   },
   {
    "name": "misc",
    "code": 0,
    "seconds": 48,
    "mode": "live",
-   "sha": "b376cdd93750e81d358937b10795a93a920cc127"
+   "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4"
   },
   {
    "name": "next",
    "code": 0,
-   "seconds": 420,
+   "seconds": 294,
    "mode": "live",
-   "sha": "b376cdd93750e81d358937b10795a93a920cc127"
+   "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4"
   },
   {
    "name": "past",
    "code": 0,
-   "seconds": 903,
+   "seconds": 594,
    "mode": "live",
-   "sha": "b376cdd93750e81d358937b10795a93a920cc127"
+   "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4"
   },
   {
    "name": "range",
    "code": 0,
-   "seconds": 784,
+   "seconds": 382,
    "mode": "live",
-   "sha": "b376cdd93750e81d358937b10795a93a920cc127"
+   "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4"
   },
   {
    "name": "rivals",
    "code": 0,
-   "seconds": 421,
+   "seconds": 199,
    "mode": "live",
-   "sha": "b376cdd93750e81d358937b10795a93a920cc127"
+   "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4"
   },
   {
    "name": "roman",
    "code": 0,
-   "seconds": 277,
+   "seconds": 281,
    "mode": "live",
-   "sha": "b376cdd93750e81d358937b10795a93a920cc127"
+   "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4"
   },
   {
    "name": "sage",
    "code": 0,
-   "seconds": 112,
+   "seconds": 116,
    "mode": "live",
-   "sha": "b376cdd93750e81d358937b10795a93a920cc127"
+   "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4"
   },
   {
    "name": "share",
    "code": 0,
-   "seconds": 66,
+   "seconds": 74,
    "mode": "live",
-   "sha": "b376cdd93750e81d358937b10795a93a920cc127"
+   "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4"
   },
   {
    "name": "su",
    "code": 0,
-   "seconds": 1160,
+   "seconds": 1146,
    "mode": "live",
-   "sha": "b376cdd93750e81d358937b10795a93a920cc127"
+   "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4"
   },
   {
    "name": "surge",
@@ -183,9 +183,9 @@
   {
    "name": "theme",
    "code": 0,
-   "seconds": 217,
+   "seconds": 198,
    "mode": "live",
-   "sha": "b376cdd93750e81d358937b10795a93a920cc127"
+   "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4"
   },
   {
    "name": "today",
@@ -197,23 +197,23 @@
   {
    "name": "white",
    "code": 0,
-   "seconds": 90,
+   "seconds": 125,
    "mode": "live",
-   "sha": "b376cdd93750e81d358937b10795a93a920cc127"
+   "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4"
   },
   {
    "name": "why",
    "code": 0,
-   "seconds": 126,
+   "seconds": 104,
    "mode": "live",
-   "sha": "b376cdd93750e81d358937b10795a93a920cc127"
+   "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4"
   },
   {
    "name": "why11",
    "code": 0,
-   "seconds": 61,
+   "seconds": 104,
    "mode": "live",
-   "sha": "b376cdd93750e81d358937b10795a93a920cc127"
+   "sha": "7b47091d69cae542bae981d0c5ba58f8d83ae9c4"
   }
  ],
  "ok": true

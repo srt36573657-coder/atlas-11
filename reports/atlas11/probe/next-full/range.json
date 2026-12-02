@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-range-check-1",
- "at": "2026-12-02T15:46:21.642Z",
+ "at": "2026-12-02T18:36:58.043Z",
  "base": "https://aaa7377.com",
  "asOf": "2026-12-02",
  "rangeAsOf": "2026-12-02",
@@ -67,15 +67,15 @@
   "045390": "회사 글에 쓰지 않을 말",
   "080160": "회사 글에 쓰지 않을 말"
  },
- "seconds": 784,
+ "seconds": 381,
  "time": {
-  "old": 313,
-  "new": 464.6,
-  "wall": 784.4,
+  "old": 198.4,
+  "new": 176.4,
+  "wall": 381.3,
   "opensOld": 5130,
   "opensNew": 10405,
-  "oldPct": 39.9,
-  "oldShare": 40.3
+  "oldPct": 52,
+  "oldShare": 52.9
  },
  "net": {
   "req": 11,

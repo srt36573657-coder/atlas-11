@@ -1,9 +1,9 @@
 {
  "schema": "su-check-1",
- "at": "2026-12-02T15:17:35.182Z",
+ "at": "2026-12-02T18:15:51.296Z",
  "base": "https://aaa7377.com",
  "counts": {
-  "pass": 928,
+  "pass": 932,
   "fail": 0
  },
  "fails": [],
@@ -116,9 +116,9 @@
    "주식"
   ],
   "speed": {
-   "lcp": 780,
+   "lcp": 796,
    "cls": 0.634,
-   "pic": 771
+   "pic": 792
   },
   "white": {
    "light #/": {
@@ -397,7 +397,7 @@
     "tc": [
      "#E8F1EE"
     ],
-    "darkMax": 0.014,
+    "darkMax": 0.011,
     "darkSel": "b.hpi-b.b1",
     "low": [],
     "lowN": 0
@@ -1028,6 +1028,17 @@
     ]
    }
   },
+  "reopen": [
+   {
+    "hash": "#/k/g07",
+    "try": 1,
+    "status": 403,
+    "err": null,
+    "url": "https://aaa7377.com/su/?v=1796235623270#/k/g07",
+    "title": "aaa7377.com",
+    "body": "aaa7377.com\n\nWe are verifying your connection.\nThis will only take a few seconds.\n\nSecurity by Netlify\n\nChallenge ID: 01M8VZRYVQ1TWYGHAAKNH1NMR9"
+   }
+  ],
   "home1955": {
    "H": 1660,
    "fonts": [
