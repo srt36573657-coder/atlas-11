@@ -7,7 +7,7 @@
  "all": true,
  "limit": null,
  "wide": 10,
- "at": "2026-12-02T05:11:36.515Z",
+ "at": "2026-12-02T05:58:27.577Z",
  "shard": "all/3",
  "units": {
   "total": 2569,
@@ -32,20 +32,20 @@
    }
   }
  },
- "seconds": 51,
- "secondsSum": 152,
+ "seconds": 56,
+ "secondsSum": 168,
  "time": {
-  "old": 5.4,
-  "new": 131.7,
-  "wall": 50.6,
-  "wallSum": 151.4,
-  "opensOld": 13,
+  "old": 135.6,
+  "new": 140.3,
+  "wall": 56.3,
+  "wallSum": 168.8,
+  "opensOld": 7684,
   "opensNew": 10286,
-  "oldPct": 3.6,
-  "oldShare": 3.9
+  "oldPct": 80.3,
+  "oldShare": 49.1
  },
  "net": {
-  "req": 5280,
+  "req": 2684,
   "retry": 0,
   "waitSec": 0,
   "why": {},
@@ -65,12 +65,12 @@
   "손가락 이름표": 8477,
   "회사": 2557,
   "oldSnap": {
-   "use": true,
-   "why": "",
-   "made": "2026-12-02T04:26:21.781Z | 2026-12-02T04:26:22.507Z | 2026-12-02T04:26:22.395Z",
+   "use": false,
+   "why": "기준값 파일 없음",
+   "made": null,
    "inputs": 2596,
    "reads": 2557,
-   "note": "기준값 다시 씀"
+   "note": "기준값 새로 씀(파일 866개 · 값 853개) | 기준값 새로 씀(파일 865개 · 값 852개)"
   },
   "아주 크게": 9,
   "세 폭 화면": 30,
@@ -82,7 +82,7 @@
    "shard": "1/3",
    "ok": true,
    "fails": 0,
-   "seconds": 50,
+   "seconds": 56,
    "mine": 857,
    "kinds": {
     "c": 853,
@@ -95,7 +95,7 @@
    "shard": "2/3",
    "ok": true,
    "fails": 0,
-   "seconds": 51,
+   "seconds": 56,
    "mine": 856,
    "kinds": {
     "c": 852,
@@ -108,7 +108,7 @@
    "shard": "3/3",
    "ok": true,
    "fails": 0,
-   "seconds": 51,
+   "seconds": 56,
    "mine": 856,
    "kinds": {
     "c": 852,
