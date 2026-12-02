@@ -1335,3 +1335,4 @@
 {"at":"2026-12-01T22:33:24.425Z","kst":"2026-12-02 07:33","slot":null,"result":"그대로","served":"rolled","asOf":"2026-12-01","base":"2026-11-03","in":0,"out":0,"inspectFail":0,"surge":"carry","why":"새 값 없음 — 앞 회차와 같은 값으로 다시 만듦"}
 {"at":"2026-12-01T22:53:48.081Z","kst":"2026-12-02 07:53","slot":null,"result":"그대로","served":"rolled","asOf":"2026-12-01","base":"2026-11-03","in":0,"out":0,"inspectFail":0,"surge":"carry","why":"새 값 없음 — 앞 회차와 같은 값으로 다시 만듦"}
 {"at":"2026-12-01T23:59:52.684Z","kst":"2026-12-02 08:59","slot":null,"result":"실패","served":"live","asOf":null,"base":null,"in":null,"out":null,"inspectFail":0,"surge":null,"why":"사이트 자료 멈춤: site_build: 365곳 마지막 종가 날 2026-12-01 이 고르는 날 2026-12-02 과 다름 — 지금 사이트 자료 그대로 다시 올림"}
+{"at":"2026-12-02T00:09:49.705Z","kst":"2026-12-02 09:09","slot":null,"result":"바꿈","served":"rolled","asOf":"2026-12-02","base":"2026-11-04","in":0,"out":0,"inspectFail":0,"surge":"carry","why":null}
