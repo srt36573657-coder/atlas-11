@@ -1,0 +1,3656 @@
+{
+"universe": "u2-n365-v2-2026-12-02",
+"n": 365,
+"items": [
+{
+"code": "005930",
+"name": "삼성전자",
+"market": "KOSPI",
+"sector": "반도체와반도체장비",
+"industry": "반도체",
+"capEok": 16135729,
+"kind": "quality",
+"capRank": 1
+},
+{
+"code": "000660",
+"name": "SK하이닉스",
+"market": "KOSPI",
+"sector": "반도체와반도체장비",
+"industry": "반도체",
+"capEok": 13455669,
+"kind": "quality",
+"capRank": 2
+},
+{
+"code": "402340",
+"name": "SK스퀘어",
+"market": "KOSPI",
+"sector": "반도체와반도체장비",
+"industry": "반도체",
+"capEok": 1525041,
+"kind": "quality",
+"capRank": 3
+},
+{
+"code": "000990",
+"name": "DB하이텍",
+"market": "KOSPI",
+"sector": "반도체와반도체장비",
+"industry": "반도체",
+"capEok": 61472,
+"kind": "quality",
+"capRank": 99
+},
+{
+"code": "440110",
+"name": "파두",
+"market": "KOSDAQ",
+"sector": "반도체와반도체장비",
+"industry": "반도체",
+"capEok": 43546,
+"kind": "trend",
+"capRank": 122
+},
+{
+"code": "105560",
+"name": "KB금융",
+"market": "KOSPI",
+"sector": "은행",
+"industry": "은행·카드",
+"capEok": 597294,
+"kind": "quality",
+"capRank": 8
+},
+{
+"code": "055550",
+"name": "신한지주",
+"market": "KOSPI",
+"sector": "은행",
+"industry": "은행·카드",
+"capEok": 497148,
+"kind": "quality",
+"capRank": 13
+},
+{
+"code": "086790",
+"name": "하나금융지주",
+"market": "KOSPI",
+"sector": "은행",
+"industry": "은행·카드",
+"capEok": 351177,
+"kind": "quality",
+"capRank": 19
+},
+{
+"code": "316140",
+"name": "우리금융지주",
+"market": "KOSPI",
+"sector": "은행",
+"industry": "은행·카드",
+"capEok": 248665,
+"kind": "quality",
+"capRank": 28
+},
+{
+"code": "024110",
+"name": "기업은행",
+"market": "KOSPI",
+"sector": "은행",
+"industry": "은행·카드",
+"capEok": 161877,
+"kind": "quality",
+"capRank": 49
+},
+{
+"code": "373220",
+"name": "LG에너지솔루션",
+"market": "KOSPI",
+"sector": "전기제품",
+"industry": "2차전지",
+"capEok": 863460,
+"kind": "trend",
+"capRank": 5
+},
+{
+"code": "006400",
+"name": "삼성SDI",
+"market": "KOSPI",
+"sector": "전기제품",
+"industry": "2차전지",
+"capEok": 426297,
+"kind": "trend",
+"capRank": 16
+},
+{
+"code": "003670",
+"name": "포스코퓨처엠",
+"market": "KOSPI",
+"sector": "화학",
+"industry": "2차전지",
+"capEok": 166152,
+"kind": "trend",
+"capRank": 48
+},
+{
+"code": "247540",
+"name": "에코프로비엠",
+"market": "KOSDAQ",
+"sector": "전기제품",
+"industry": "2차전지",
+"capEok": 113092,
+"kind": "trend",
+"capRank": 63
+},
+{
+"code": "066970",
+"name": "엘앤에프",
+"market": "KOSPI",
+"sector": "전기제품",
+"industry": "2차전지",
+"capEok": 46423,
+"kind": "trend",
+"capRank": 116
+},
+{
+"code": "009150",
+"name": "삼성전기",
+"market": "KOSPI",
+"sector": "전자장비와기기",
+"industry": "전자부품",
+"capEok": 1177920,
+"kind": "quality",
+"capRank": 4
+},
+{
+"code": "011070",
+"name": "LG이노텍",
+"market": "KOSPI",
+"sector": "전자장비와기기",
+"industry": "전자부품",
+"capEok": 135849,
+"kind": "quality",
+"capRank": 55
+},
+{
+"code": "353200",
+"name": "대덕전자",
+"market": "KOSPI",
+"sector": "전자장비와기기",
+"industry": "전자부품",
+"capEok": 73730,
+"kind": "quality",
+"capRank": 84
+},
+{
+"code": "222800",
+"name": "심텍",
+"market": "KOSDAQ",
+"sector": "전자장비와기기",
+"industry": "전자부품",
+"capEok": 65501,
+"kind": "trend",
+"capRank": 94
+},
+{
+"code": "020150",
+"name": "롯데에너지머티리얼즈",
+"market": "KOSPI",
+"sector": "전자장비와기기",
+"industry": "전자부품",
+"capEok": 26759,
+"kind": "trend",
+"capRank": 173
+},
+{
+"code": "329180",
+"name": "HD현대중공업",
+"market": "KOSPI",
+"sector": "조선",
+"industry": "조선",
+"capEok": 447135,
+"kind": "trend",
+"capRank": 14
+},
+{
+"code": "042660",
+"name": "한화오션",
+"market": "KOSPI",
+"sector": "조선",
+"industry": "조선",
+"capEok": 241147,
+"kind": "trend",
+"capRank": 31
+},
+{
+"code": "009540",
+"name": "HD한국조선해양",
+"market": "KOSPI",
+"sector": "조선",
+"industry": "조선",
+"capEok": 231074,
+"kind": "quality",
+"capRank": 32
+},
+{
+"code": "010140",
+"name": "삼성중공업",
+"market": "KOSPI",
+"sector": "조선",
+"industry": "조선",
+"capEok": 175296,
+"kind": "trend",
+"capRank": 43
+},
+{
+"code": "267250",
+"name": "HD현대",
+"market": "KOSPI",
+"sector": "조선",
+"industry": "조선",
+"capEok": 158381,
+"kind": "trend",
+"capRank": 50
+},
+{
+"code": "005380",
+"name": "현대차",
+"market": "KOSPI",
+"sector": "자동차",
+"industry": "자동차",
+"capEok": 706029,
+"kind": "trend",
+"capRank": 6
+},
+{
+"code": "000270",
+"name": "기아",
+"market": "KOSPI",
+"sector": "자동차",
+"industry": "자동차",
+"capEok": 441948,
+"kind": "quality",
+"capRank": 15
+},
+{
+"code": "003620",
+"name": "KG모빌리티",
+"market": "KOSPI",
+"sector": "자동차",
+"industry": "자동차",
+"capEok": 5150,
+"kind": "trend",
+"capRank": 474
+},
+{
+"code": "381970",
+"name": "KG모빌리티플랫폼",
+"market": "KOSPI",
+"sector": "자동차",
+"industry": "자동차",
+"capEok": 3061,
+"kind": "quality",
+"capRank": 668
+},
+{
+"code": "151860",
+"name": "KG에코솔루션",
+"market": "KOSDAQ",
+"sector": "자동차",
+"industry": "자동차",
+"capEok": 2571,
+"kind": "quality",
+"capRank": 752
+},
+{
+"code": "207940",
+"name": "삼성바이오로직스",
+"market": "KOSPI",
+"sector": "제약",
+"industry": "바이오 의약품",
+"capEok": 632334,
+"kind": "quality",
+"capRank": 7
+},
+{
+"code": "068270",
+"name": "셀트리온",
+"market": "KOSPI",
+"sector": "제약",
+"industry": "바이오 의약품",
+"capEok": 424759,
+"kind": "quality",
+"capRank": 17
+},
+{
+"code": "087010",
+"name": "펩트론",
+"market": "KOSDAQ",
+"sector": "생물공학",
+"industry": "바이오 의약품",
+"capEok": 30452,
+"kind": "trend",
+"capRank": 152
+},
+{
+"code": "298380",
+"name": "에이비엘바이오",
+"market": "KOSDAQ",
+"sector": "생물공학",
+"industry": "바이오 의약품",
+"capEok": 29002,
+"kind": "trend",
+"capRank": 162
+},
+{
+"code": "302440",
+"name": "SK바이오사이언스",
+"market": "KOSPI",
+"sector": "제약",
+"industry": "바이오 의약품",
+"capEok": 28637,
+"kind": "trend",
+"capRank": 164
+},
+{
+"code": "034730",
+"name": "SK",
+"market": "KOSPI",
+"sector": "석유와가스",
+"industry": "정유·가스",
+"capEok": 419066,
+"kind": "quality",
+"capRank": 18
+},
+{
+"code": "078930",
+"name": "GS",
+"market": "KOSPI",
+"sector": "석유와가스",
+"industry": "정유·가스",
+"capEok": 97633,
+"kind": "quality",
+"capRank": 70
+},
+{
+"code": "010950",
+"name": "S-Oil",
+"market": "KOSPI",
+"sector": "석유와가스",
+"industry": "정유·가스",
+"capEok": 185649,
+"kind": "profit",
+"capRank": 39
+},
+{
+"code": "006120",
+"name": "SK디스커버리",
+"market": "KOSPI",
+"sector": "석유와가스",
+"industry": "정유·가스",
+"capEok": 11772,
+"kind": "profit",
+"capRank": 287
+},
+{
+"code": "096770",
+"name": "SK이노베이션",
+"market": "KOSPI",
+"sector": "석유와가스",
+"industry": "정유·가스",
+"capEok": 255777,
+"kind": "size",
+"capRank": 27
+},
+{
+"code": "010120",
+"name": "LS ELECTRIC",
+"market": "KOSPI",
+"sector": "전기장비",
+"industry": "전력기기",
+"capEok": 313500,
+"kind": "quality",
+"capRank": 22
+},
+{
+"code": "298040",
+"name": "효성중공업",
+"market": "KOSPI",
+"sector": "전기장비",
+"industry": "전력기기",
+"capEok": 260155,
+"kind": "trend",
+"capRank": 25
+},
+{
+"code": "267260",
+"name": "HD현대일렉트릭",
+"market": "KOSPI",
+"sector": "전기장비",
+"industry": "전력기기",
+"capEok": 244400,
+"kind": "quality",
+"capRank": 30
+},
+{
+"code": "119850",
+"name": "지엔씨에너지",
+"market": "KOSDAQ",
+"sector": "전기장비",
+"industry": "전력기기",
+"capEok": 8784,
+"kind": "quality",
+"capRank": 334
+},
+{
+"code": "033100",
+"name": "제룡전기",
+"market": "KOSDAQ",
+"sector": "전기장비",
+"industry": "전력기기",
+"capEok": 7983,
+"kind": "quality",
+"capRank": 350
+},
+{
+"code": "028260",
+"name": "삼성물산",
+"market": "KOSPI",
+"sector": "복합기업",
+"industry": "복합기업",
+"capEok": 562722,
+"kind": "quality",
+"capRank": 10
+},
+{
+"code": "000150",
+"name": "두산",
+"market": "KOSPI",
+"sector": "복합기업",
+"industry": "복합기업",
+"capEok": 216674,
+"kind": "trend",
+"capRank": 34
+},
+{
+"code": "004800",
+"name": "효성",
+"market": "KOSPI",
+"sector": "복합기업",
+"industry": "복합기업",
+"capEok": 26450,
+"kind": "quality",
+"capRank": 177
+},
+{
+"code": "005440",
+"name": "현대지에프홀딩스",
+"market": "KOSPI",
+"sector": "복합기업",
+"industry": "복합기업",
+"capEok": 23273,
+"kind": "quality",
+"capRank": 193
+},
+{
+"code": "122450",
+"name": "KX",
+"market": "KOSDAQ",
+"sector": "복합기업",
+"industry": "복합기업",
+"capEok": 1136,
+"kind": "quality",
+"capRank": 1169
+},
+{
+"code": "012450",
+"name": "한화에어로스페이스",
+"market": "KOSPI",
+"sector": "우주항공과국방",
+"industry": "항공·우주",
+"capEok": 551213,
+"kind": "trend",
+"capRank": 11
+},
+{
+"code": "047810",
+"name": "한국항공우주",
+"market": "KOSPI",
+"sector": "우주항공과국방",
+"industry": "항공·우주",
+"capEok": 129934,
+"kind": "trend",
+"capRank": 57
+},
+{
+"code": "099320",
+"name": "쎄트렉아이",
+"market": "KOSDAQ",
+"sector": "우주항공과국방",
+"industry": "항공·우주",
+"capEok": 9035,
+"kind": "trend",
+"capRank": 323
+},
+{
+"code": "067390",
+"name": "아스트",
+"market": "KOSDAQ",
+"sector": "우주항공과국방",
+"industry": "항공·우주",
+"capEok": 2405,
+"kind": "trend",
+"capRank": 780
+},
+{
+"code": "274090",
+"name": "켄코아에어로스페이스",
+"market": "KOSDAQ",
+"sector": "우주항공과국방",
+"industry": "항공·우주",
+"capEok": 1835,
+"kind": "trend",
+"capRank": 938
+},
+{
+"code": "138040",
+"name": "메리츠금융지주",
+"market": "KOSPI",
+"sector": "증권",
+"industry": "증권",
+"capEok": 215543,
+"kind": "quality",
+"capRank": 35
+},
+{
+"code": "006800",
+"name": "미래에셋증권",
+"market": "KOSPI",
+"sector": "증권",
+"industry": "증권",
+"capEok": 171595,
+"kind": "quality",
+"capRank": 44
+},
+{
+"code": "071050",
+"name": "한국금융지주",
+"market": "KOSPI",
+"sector": "증권",
+"industry": "증권",
+"capEok": 100530,
+"kind": "quality",
+"capRank": 67
+},
+{
+"code": "005940",
+"name": "NH투자증권",
+"market": "KOSPI",
+"sector": "증권",
+"industry": "증권",
+"capEok": 99132,
+"kind": "quality",
+"capRank": 69
+},
+{
+"code": "016360",
+"name": "삼성증권",
+"market": "KOSPI",
+"sector": "증권",
+"industry": "증권",
+"capEok": 80638,
+"kind": "quality",
+"capRank": 81
+},
+{
+"code": "034020",
+"name": "두산에너빌리티",
+"market": "KOSPI",
+"sector": "기계",
+"industry": "일반 기계",
+"capEok": 521417,
+"kind": "trend",
+"capRank": 12
+},
+{
+"code": "017800",
+"name": "현대엘리베이터",
+"market": "KOSPI",
+"sector": "기계",
+"industry": "일반 기계",
+"capEok": 28577,
+"kind": "trend",
+"capRank": 165
+},
+{
+"code": "319400",
+"name": "현대무벡스",
+"market": "KOSDAQ",
+"sector": "기계",
+"industry": "일반 기계",
+"capEok": 23278,
+"kind": "quality",
+"capRank": 192
+},
+{
+"code": "159010",
+"name": "아스플로",
+"market": "KOSDAQ",
+"sector": "기계",
+"industry": "일반 기계",
+"capEok": 4280,
+"kind": "trend",
+"capRank": 544
+},
+{
+"code": "389500",
+"name": "에스비비테크",
+"market": "KOSDAQ",
+"sector": "기계",
+"industry": "일반 기계",
+"capEok": 2975,
+"kind": "trend",
+"capRank": 679
+},
+{
+"code": "042700",
+"name": "한미반도체",
+"market": "KOSPI",
+"sector": "반도체와반도체장비",
+"industry": "반도체 장비",
+"capEok": 259249,
+"kind": "quality",
+"capRank": 26
+},
+{
+"code": "036930",
+"name": "주성엔지니어링",
+"market": "KOSDAQ",
+"sector": "반도체와반도체장비",
+"industry": "반도체 장비",
+"capEok": 111322,
+"kind": "quality",
+"capRank": 64
+},
+{
+"code": "240810",
+"name": "원익IPS",
+"market": "KOSDAQ",
+"sector": "반도체와반도체장비",
+"industry": "반도체 장비",
+"capEok": 68423,
+"kind": "quality",
+"capRank": 89
+},
+{
+"code": "039030",
+"name": "이오테크닉스",
+"market": "KOSDAQ",
+"sector": "반도체와반도체장비",
+"industry": "반도체 장비",
+"capEok": 66156,
+"kind": "quality",
+"capRank": 93
+},
+{
+"code": "403870",
+"name": "HPSP",
+"market": "KOSDAQ",
+"sector": "반도체와반도체장비",
+"industry": "반도체 장비",
+"capEok": 54483,
+"kind": "quality",
+"capRank": 103
+},
+{
+"code": "012330",
+"name": "현대모비스",
+"market": "KOSPI",
+"sector": "자동차부품",
+"industry": "자동차부품",
+"capEok": 346258,
+"kind": "quality",
+"capRank": 21
+},
+{
+"code": "161390",
+"name": "한국타이어앤테크놀로지",
+"market": "KOSPI",
+"sector": "자동차부품",
+"industry": "자동차부품",
+"capEok": 74325,
+"kind": "quality",
+"capRank": 83
+},
+{
+"code": "018880",
+"name": "한온시스템",
+"market": "KOSPI",
+"sector": "자동차부품",
+"industry": "자동차부품",
+"capEok": 39408,
+"kind": "trend",
+"capRank": 133
+},
+{
+"code": "007340",
+"name": "DN오토모티브",
+"market": "KOSPI",
+"sector": "자동차부품",
+"industry": "자동차부품",
+"capEok": 29548,
+"kind": "quality",
+"capRank": 158
+},
+{
+"code": "005850",
+"name": "에스엘",
+"market": "KOSPI",
+"sector": "자동차부품",
+"industry": "자동차부품",
+"capEok": 24385,
+"kind": "quality",
+"capRank": 185
+},
+{
+"code": "000810",
+"name": "삼성화재",
+"market": "KOSPI",
+"sector": "손해보험",
+"industry": "보험",
+"capEok": 280833,
+"kind": "quality",
+"capRank": 24
+},
+{
+"code": "005830",
+"name": "DB손해보험",
+"market": "KOSPI",
+"sector": "손해보험",
+"industry": "보험",
+"capEok": 119538,
+"kind": "quality",
+"capRank": 61
+},
+{
+"code": "088350",
+"name": "한화생명",
+"market": "KOSPI",
+"sector": "생명보험",
+"industry": "보험",
+"capEok": 46206,
+"kind": "quality",
+"capRank": 117
+},
+{
+"code": "001450",
+"name": "현대해상",
+"market": "KOSPI",
+"sector": "손해보험",
+"industry": "보험",
+"capEok": 40621,
+"kind": "quality",
+"capRank": 129
+},
+{
+"code": "085620",
+"name": "미래에셋생명",
+"market": "KOSPI",
+"sector": "생명보험",
+"industry": "보험",
+"capEok": 26333,
+"kind": "quality",
+"capRank": 178
+},
+{
+"code": "079550",
+"name": "LIG디펜스앤에어로스페이스",
+"market": "KOSPI",
+"sector": "우주항공과국방",
+"industry": "방산",
+"capEok": 166980,
+"kind": "trend",
+"capRank": 47
+},
+{
+"code": "272210",
+"name": "한화시스템",
+"market": "KOSPI",
+"sector": "우주항공과국방",
+"industry": "방산",
+"capEok": 154914,
+"kind": "quality",
+"capRank": 51
+},
+{
+"code": "064350",
+"name": "현대로템",
+"market": "KOSPI",
+"sector": "우주항공과국방",
+"industry": "방산",
+"capEok": 126387,
+"kind": "trend",
+"capRank": 59
+},
+{
+"code": "032820",
+"name": "우리기술",
+"market": "KOSDAQ",
+"sector": "우주항공과국방",
+"industry": "방산",
+"capEok": 22116,
+"kind": "trend",
+"capRank": 204
+},
+{
+"code": "347700",
+"name": "스피어",
+"market": "KOSDAQ",
+"sector": "우주항공과국방",
+"industry": "방산",
+"capEok": 12733,
+"kind": "trend",
+"capRank": 274
+},
+{
+"code": "035420",
+"name": "NAVER",
+"market": "KOSPI",
+"sector": "양방향미디어와서비스",
+"industry": "인터넷 플랫폼",
+"capEok": 292325,
+"kind": "quality",
+"capRank": 23
+},
+{
+"code": "035720",
+"name": "카카오",
+"market": "KOSPI",
+"sector": "양방향미디어와서비스",
+"industry": "인터넷 플랫폼",
+"capEok": 147962,
+"kind": "trend",
+"capRank": 53
+},
+{
+"code": "376300",
+"name": "디어유",
+"market": "KOSDAQ",
+"sector": "양방향미디어와서비스",
+"industry": "인터넷 플랫폼",
+"capEok": 4460,
+"kind": "quality",
+"capRank": 529
+},
+{
+"code": "067160",
+"name": "SOOP",
+"market": "KOSDAQ",
+"sector": "양방향미디어와서비스",
+"industry": "인터넷 플랫폼",
+"capEok": 4061,
+"kind": "quality",
+"capRank": 560
+},
+{
+"code": "020120",
+"name": "키다리스튜디오",
+"market": "KOSPI",
+"sector": "양방향미디어와서비스",
+"industry": "인터넷 플랫폼",
+"capEok": 3050,
+"kind": "trend",
+"capRank": 670
+},
+{
+"code": "066570",
+"name": "LG전자",
+"market": "KOSPI",
+"sector": "전자제품",
+"industry": "가전·생활용품",
+"capEok": 351016,
+"kind": "trend",
+"capRank": 20
+},
+{
+"code": "021240",
+"name": "코웨이",
+"market": "KOSPI",
+"sector": "가정용기기와용품",
+"industry": "가전·생활용품",
+"capEok": 72466,
+"kind": "quality",
+"capRank": 86
+},
+{
+"code": "192400",
+"name": "쿠쿠홀딩스",
+"market": "KOSPI",
+"sector": "가정용기기와용품",
+"industry": "가전·생활용품",
+"capEok": 9584,
+"kind": "quality",
+"capRank": 314
+},
+{
+"code": "009240",
+"name": "한샘",
+"market": "KOSPI",
+"sector": "가구",
+"industry": "가전·생활용품",
+"capEok": 9308,
+"kind": "quality",
+"capRank": 317
+},
+{
+"code": "009450",
+"name": "경동나비엔",
+"market": "KOSPI",
+"sector": "가정용기기와용품",
+"industry": "가전·생활용품",
+"capEok": 8931,
+"kind": "quality",
+"capRank": 329
+},
+{
+"code": "000500",
+"name": "가온전선",
+"market": "KOSPI",
+"sector": "전기장비",
+"industry": "전선·전기장비",
+"capEok": 97522,
+"kind": "trend",
+"capRank": 71
+},
+{
+"code": "006260",
+"name": "LS",
+"market": "KOSPI",
+"sector": "전기장비",
+"industry": "전선·전기장비",
+"capEok": 93288,
+"kind": "trend",
+"capRank": 74
+},
+{
+"code": "001440",
+"name": "대한전선",
+"market": "KOSPI",
+"sector": "전기장비",
+"industry": "전선·전기장비",
+"capEok": 61738,
+"kind": "quality",
+"capRank": 98
+},
+{
+"code": "103590",
+"name": "일진전기",
+"market": "KOSPI",
+"sector": "전기장비",
+"industry": "전선·전기장비",
+"capEok": 41009,
+"kind": "trend",
+"capRank": 127
+},
+{
+"code": "178320",
+"name": "서진시스템",
+"market": "KOSDAQ",
+"sector": "전기장비",
+"industry": "전선·전기장비",
+"capEok": 26668,
+"kind": "trend",
+"capRank": 174
+},
+{
+"code": "196170",
+"name": "알테오젠",
+"market": "KOSDAQ",
+"sector": "생물공학",
+"industry": "신약 개발",
+"capEok": 180755,
+"kind": "quality",
+"capRank": 42
+},
+{
+"code": "326030",
+"name": "SK바이오팜",
+"market": "KOSPI",
+"sector": "제약",
+"industry": "신약 개발",
+"capEok": 59831,
+"kind": "quality",
+"capRank": 100
+},
+{
+"code": "141080",
+"name": "리가켐바이오",
+"market": "KOSDAQ",
+"sector": "제약",
+"industry": "신약 개발",
+"capEok": 30726,
+"kind": "trend",
+"capRank": 150
+},
+{
+"code": "310210",
+"name": "보로노이",
+"market": "KOSDAQ",
+"sector": "제약",
+"industry": "신약 개발",
+"capEok": 26975,
+"kind": "trend",
+"capRank": 171
+},
+{
+"code": "140410",
+"name": "메지온",
+"market": "KOSDAQ",
+"sector": "식품",
+"industry": "신약 개발",
+"capEok": 20823,
+"kind": "trend",
+"capRank": 211
+},
+{
+"code": "278470",
+"name": "에이피알",
+"market": "KOSPI",
+"sector": "화장품",
+"industry": "화장품",
+"capEok": 137398,
+"kind": "quality",
+"capRank": 54
+},
+{
+"code": "090430",
+"name": "아모레퍼시픽",
+"market": "KOSPI",
+"sector": "화장품",
+"industry": "화장품",
+"capEok": 77503,
+"kind": "trend",
+"capRank": 82
+},
+{
+"code": "051900",
+"name": "LG생활건강",
+"market": "KOSPI",
+"sector": "화장품",
+"industry": "화장품",
+"capEok": 40659,
+"kind": "trend",
+"capRank": 128
+},
+{
+"code": "161890",
+"name": "한국콜마",
+"market": "KOSPI",
+"sector": "화장품",
+"industry": "화장품",
+"capEok": 32363,
+"kind": "quality",
+"capRank": 142
+},
+{
+"code": "192820",
+"name": "코스맥스",
+"market": "KOSPI",
+"sector": "화장품",
+"industry": "화장품",
+"capEok": 30757,
+"kind": "trend",
+"capRank": 149
+},
+{
+"code": "016380",
+"name": "KG스틸",
+"market": "KOSPI",
+"sector": "철강",
+"industry": "철강",
+"capEok": 5721,
+"kind": "quality",
+"capRank": 440
+},
+{
+"code": "092790",
+"name": "넥스틸",
+"market": "KOSPI",
+"sector": "철강",
+"industry": "철강",
+"capEok": 3645,
+"kind": "quality",
+"capRank": 604
+},
+{
+"code": "005490",
+"name": "POSCO홀딩스",
+"market": "KOSPI",
+"sector": "철강",
+"industry": "철강",
+"capEok": 246837,
+"kind": "profit",
+"capRank": 29
+},
+{
+"code": "004020",
+"name": "현대제철",
+"market": "KOSPI",
+"sector": "철강",
+"industry": "철강",
+"capEok": 40167,
+"kind": "profit",
+"capRank": 132
+},
+{
+"code": "001430",
+"name": "세아베스틸지주",
+"market": "KOSPI",
+"sector": "철강",
+"industry": "철강",
+"capEok": 16819,
+"kind": "profit",
+"capRank": 245
+},
+{
+"code": "277810",
+"name": "레인보우로보틱스",
+"market": "KOSDAQ",
+"sector": "기계",
+"industry": "로봇·건설기계",
+"capEok": 87008,
+"kind": "trend",
+"capRank": 79
+},
+{
+"code": "267270",
+"name": "HD건설기계",
+"market": "KOSPI",
+"sector": "기계",
+"industry": "로봇·건설기계",
+"capEok": 56047,
+"kind": "quality",
+"capRank": 101
+},
+{
+"code": "241560",
+"name": "두산밥캣",
+"market": "KOSPI",
+"sector": "기계",
+"industry": "로봇·건설기계",
+"capEok": 53200,
+"kind": "quality",
+"capRank": 107
+},
+{
+"code": "454910",
+"name": "두산로보틱스",
+"market": "KOSPI",
+"sector": "기계",
+"industry": "로봇·건설기계",
+"capEok": 47383,
+"kind": "trend",
+"capRank": 114
+},
+{
+"code": "108490",
+"name": "로보티즈",
+"market": "KOSDAQ",
+"sector": "기계",
+"industry": "로봇·건설기계",
+"capEok": 45761,
+"kind": "trend",
+"capRank": 118
+},
+{
+"code": "015760",
+"name": "한국전력",
+"market": "KOSPI",
+"sector": "전기유틸리티",
+"industry": "전력·가스",
+"capEok": 193231,
+"kind": "trend",
+"capRank": 37
+},
+{
+"code": "052690",
+"name": "한전기술",
+"market": "KOSPI",
+"sector": "전기유틸리티",
+"industry": "전력·가스",
+"capEok": 48425,
+"kind": "quality",
+"capRank": 113
+},
+{
+"code": "051600",
+"name": "한전KPS",
+"market": "KOSPI",
+"sector": "전기유틸리티",
+"industry": "전력·가스",
+"capEok": 20273,
+"kind": "quality",
+"capRank": 215
+},
+{
+"code": "004690",
+"name": "삼천리",
+"market": "KOSPI",
+"sector": "가스유틸리티",
+"industry": "전력·가스",
+"capEok": 4617,
+"kind": "quality",
+"capRank": 515
+},
+{
+"code": "130660",
+"name": "한전산업",
+"market": "KOSPI",
+"sector": "전기유틸리티",
+"industry": "전력·가스",
+"capEok": 4046,
+"kind": "trend",
+"capRank": 563
+},
+{
+"code": "010130",
+"name": "고려아연",
+"market": "KOSPI",
+"sector": "비철금속",
+"industry": "비철금속",
+"capEok": 226054,
+"kind": "quality",
+"capRank": 33
+},
+{
+"code": "103140",
+"name": "풍산",
+"market": "KOSPI",
+"sector": "비철금속",
+"industry": "비철금속",
+"capEok": 22167,
+"kind": "quality",
+"capRank": 202
+},
+{
+"code": "005810",
+"name": "풍산홀딩스",
+"market": "KOSPI",
+"sector": "비철금속",
+"industry": "비철금속",
+"capEok": 5327,
+"kind": "quality",
+"capRank": 463
+},
+{
+"code": "009160",
+"name": "SIMPAC",
+"market": "KOSPI",
+"sector": "비철금속",
+"industry": "비철금속",
+"capEok": 3223,
+"kind": "profit",
+"capRank": 648
+},
+{
+"code": "058430",
+"name": "포스코스틸리온",
+"market": "KOSPI",
+"sector": "비철금속",
+"industry": "비철금속",
+"capEok": 2760,
+"kind": "profit",
+"capRank": 713
+},
+{
+"code": "033780",
+"name": "KT&G",
+"market": "KOSPI",
+"sector": "담배",
+"industry": "식품",
+"capEok": 183537,
+"kind": "quality",
+"capRank": 41
+},
+{
+"code": "026960",
+"name": "동서",
+"market": "KOSPI",
+"sector": "식품",
+"industry": "식품",
+"capEok": 27467,
+"kind": "quality",
+"capRank": 168
+},
+{
+"code": "006040",
+"name": "동원산업",
+"market": "KOSPI",
+"sector": "식품",
+"industry": "식품",
+"capEok": 15648,
+"kind": "quality",
+"capRank": 254
+},
+{
+"code": "001800",
+"name": "오리온홀딩스",
+"market": "KOSPI",
+"sector": "식품",
+"industry": "식품",
+"capEok": 13896,
+"kind": "quality",
+"capRank": 266
+},
+{
+"code": "003380",
+"name": "하림지주",
+"market": "KOSDAQ",
+"sector": "식품",
+"industry": "식품",
+"capEok": 12668,
+"kind": "trend",
+"capRank": 275
+},
+{
+"code": "011200",
+"name": "HMM",
+"market": "KOSPI",
+"sector": "해운사",
+"industry": "해운",
+"capEok": 201853,
+"kind": "quality",
+"capRank": 36
+},
+{
+"code": "028670",
+"name": "팬오션",
+"market": "KOSPI",
+"sector": "해운사",
+"industry": "해운",
+"capEok": 33411,
+"kind": "quality",
+"capRank": 138
+},
+{
+"code": "005880",
+"name": "대한해운",
+"market": "KOSPI",
+"sector": "해운사",
+"industry": "해운",
+"capEok": 6955,
+"kind": "quality",
+"capRank": 396
+},
+{
+"code": "003280",
+"name": "흥아해운",
+"market": "KOSPI",
+"sector": "해운사",
+"industry": "해운",
+"capEok": 4467,
+"kind": "quality",
+"capRank": 528
+},
+{
+"code": "044450",
+"name": "KSS해운",
+"market": "KOSPI",
+"sector": "해운사",
+"industry": "해운",
+"capEok": 2698,
+"kind": "profit",
+"capRank": 724
+},
+{
+"code": "128940",
+"name": "한미약품",
+"market": "KOSPI",
+"sector": "제약",
+"industry": "제약",
+"capEok": 64567,
+"kind": "quality",
+"capRank": 96
+},
+{
+"code": "000100",
+"name": "유한양행",
+"market": "KOSPI",
+"sector": "제약",
+"industry": "제약",
+"capEok": 54623,
+"kind": "quality",
+"capRank": 102
+},
+{
+"code": "000250",
+"name": "삼천당제약",
+"market": "KOSDAQ",
+"sector": "제약",
+"industry": "제약",
+"capEok": 49261,
+"kind": "trend",
+"capRank": 110
+},
+{
+"code": "008930",
+"name": "한미사이언스",
+"market": "KOSPI",
+"sector": "제약",
+"industry": "제약",
+"capEok": 37615,
+"kind": "quality",
+"capRank": 135
+},
+{
+"code": "009420",
+"name": "한올바이오파마",
+"market": "KOSPI",
+"sector": "제약",
+"industry": "제약",
+"capEok": 24240,
+"kind": "trend",
+"capRank": 186
+},
+{
+"code": "003490",
+"name": "대한항공",
+"market": "KOSPI",
+"sector": "항공사",
+"industry": "항공",
+"capEok": 113596,
+"kind": "profit",
+"capRank": 62
+},
+{
+"code": "180640",
+"name": "한진칼",
+"market": "KOSPI",
+"sector": "항공사",
+"industry": "항공",
+"capEok": 88660,
+"kind": "size",
+"capRank": 78
+},
+{
+"code": "020560",
+"name": "아시아나항공",
+"market": "KOSPI",
+"sector": "항공사",
+"industry": "항공",
+"capEok": 16932,
+"kind": "size",
+"capRank": 243
+},
+{
+"code": "089590",
+"name": "제주항공",
+"market": "KOSPI",
+"sector": "항공사",
+"industry": "항공",
+"capEok": 3645,
+"kind": "size",
+"capRank": 603
+},
+{
+"code": "272450",
+"name": "진에어",
+"market": "KOSPI",
+"sector": "항공사",
+"industry": "항공",
+"capEok": 3085,
+"kind": "size",
+"capRank": 664
+},
+{
+"code": "007660",
+"name": "이수페타시스",
+"market": "KOSPI",
+"sector": "반도체와반도체장비",
+"industry": "반도체 부품",
+"capEok": 89559,
+"kind": "quality",
+"capRank": 77
+},
+{
+"code": "058470",
+"name": "리노공업",
+"market": "KOSDAQ",
+"sector": "반도체와반도체장비",
+"industry": "반도체 부품",
+"capEok": 64856,
+"kind": "quality",
+"capRank": 95
+},
+{
+"code": "095340",
+"name": "ISC",
+"market": "KOSDAQ",
+"sector": "반도체와반도체장비",
+"industry": "반도체 부품",
+"capEok": 44514,
+"kind": "quality",
+"capRank": 119
+},
+{
+"code": "252990",
+"name": "샘씨엔에스",
+"market": "KOSDAQ",
+"sector": "반도체와반도체장비",
+"industry": "반도체 부품",
+"capEok": 11995,
+"kind": "quality",
+"capRank": 283
+},
+{
+"code": "356860",
+"name": "티엘비",
+"market": "KOSDAQ",
+"sector": "반도체와반도체장비",
+"industry": "반도체 부품",
+"capEok": 11543,
+"kind": "quality",
+"capRank": 288
+},
+{
+"code": "307950",
+"name": "현대오토에버",
+"market": "KOSPI",
+"sector": "IT서비스",
+"industry": "IT서비스",
+"capEok": 105171,
+"kind": "quality",
+"capRank": 65
+},
+{
+"code": "377300",
+"name": "카카오페이",
+"market": "KOSPI",
+"sector": "IT서비스",
+"industry": "IT서비스",
+"capEok": 54323,
+"kind": "trend",
+"capRank": 104
+},
+{
+"code": "022100",
+"name": "포스코DX",
+"market": "KOSPI",
+"sector": "IT서비스",
+"industry": "IT서비스",
+"capEok": 31851,
+"kind": "quality",
+"capRank": 147
+},
+{
+"code": "181710",
+"name": "NHN",
+"market": "KOSPI",
+"sector": "IT서비스",
+"industry": "IT서비스",
+"capEok": 18524,
+"kind": "trend",
+"capRank": 227
+},
+{
+"code": "093320",
+"name": "케이아이엔엑스",
+"market": "KOSDAQ",
+"sector": "IT서비스",
+"industry": "IT서비스",
+"capEok": 6149,
+"kind": "quality",
+"capRank": 422
+},
+{
+"code": "259960",
+"name": "크래프톤",
+"market": "KOSPI",
+"sector": "게임엔터테인먼트",
+"industry": "게임",
+"capEok": 91603,
+"kind": "quality",
+"capRank": 75
+},
+{
+"code": "036570",
+"name": "NC",
+"market": "KOSPI",
+"sector": "게임엔터테인먼트",
+"industry": "게임",
+"capEok": 52675,
+"kind": "trend",
+"capRank": 109
+},
+{
+"code": "251270",
+"name": "넷마블",
+"market": "KOSPI",
+"sector": "게임엔터테인먼트",
+"industry": "게임",
+"capEok": 29313,
+"kind": "trend",
+"capRank": 160
+},
+{
+"code": "263750",
+"name": "펄어비스",
+"market": "KOSDAQ",
+"sector": "게임엔터테인먼트",
+"industry": "게임",
+"capEok": 21021,
+"kind": "trend",
+"capRank": 209
+},
+{
+"code": "192080",
+"name": "더블유게임즈",
+"market": "KOSPI",
+"sector": "게임엔터테인먼트",
+"industry": "게임",
+"capEok": 12238,
+"kind": "quality",
+"capRank": 280
+},
+{
+"code": "030200",
+"name": "KT",
+"market": "KOSPI",
+"sector": "다각화된통신서비스",
+"industry": "통신",
+"capEok": 131051,
+"kind": "quality",
+"capRank": 56
+},
+{
+"code": "032640",
+"name": "LG유플러스",
+"market": "KOSPI",
+"sector": "무선통신서비스",
+"industry": "통신",
+"capEok": 61839,
+"kind": "quality",
+"capRank": 97
+},
+{
+"code": "025770",
+"name": "한국정보통신",
+"market": "KOSDAQ",
+"sector": "IT서비스",
+"industry": "통신",
+"capEok": 2928,
+"kind": "quality",
+"capRank": 688
+},
+{
+"code": "017670",
+"name": "SK텔레콤",
+"market": "KOSPI",
+"sector": "무선통신서비스",
+"industry": "통신",
+"capEok": 144768,
+"kind": "profit",
+"capRank": 44
+},
+{
+"code": "115310",
+"name": "인포바인",
+"market": "KOSDAQ",
+"sector": "IT서비스",
+"industry": "통신",
+"capEok": 1453,
+"kind": "quality",
+"capRank": 1058
+},
+{
+"code": "003230",
+"name": "삼양식품",
+"market": "KOSPI",
+"sector": "식품",
+"industry": "가공식품",
+"capEok": 91526,
+"kind": "quality",
+"capRank": 76
+},
+{
+"code": "271560",
+"name": "오리온",
+"market": "KOSPI",
+"sector": "식품",
+"industry": "가공식품",
+"capEok": 41782,
+"kind": "quality",
+"capRank": 124
+},
+{
+"code": "097950",
+"name": "CJ제일제당",
+"market": "KOSPI",
+"sector": "식품",
+"industry": "가공식품",
+"capEok": 27037,
+"kind": "trend",
+"capRank": 170
+},
+{
+"code": "004370",
+"name": "농심",
+"market": "KOSPI",
+"sector": "식품",
+"industry": "가공식품",
+"capEok": 24452,
+"kind": "quality",
+"capRank": 183
+},
+{
+"code": "007310",
+"name": "오뚜기",
+"market": "KOSPI",
+"sector": "식품",
+"industry": "가공식품",
+"capEok": 12745,
+"kind": "trend",
+"capRank": 273
+},
+{
+"code": "018260",
+"name": "삼성에스디에스",
+"market": "KOSPI",
+"sector": "IT서비스",
+"industry": "IT 시스템 통합",
+"capEok": 169457,
+"kind": "quality",
+"capRank": 45
+},
+{
+"code": "124500",
+"name": "아이티센글로벌",
+"market": "KOSDAQ",
+"sector": "IT서비스",
+"industry": "IT 시스템 통합",
+"capEok": 6857,
+"kind": "trend",
+"capRank": 400
+},
+{
+"code": "012030",
+"name": "DB",
+"market": "KOSPI",
+"sector": "IT서비스",
+"industry": "IT 시스템 통합",
+"capEok": 4064,
+"kind": "quality",
+"capRank": 559
+},
+{
+"code": "286940",
+"name": "롯데이노베이트",
+"market": "KOSPI",
+"sector": "IT서비스",
+"industry": "IT 시스템 통합",
+"capEok": 2623,
+"kind": "trend",
+"capRank": 741
+},
+{
+"code": "035510",
+"name": "신세계 I&C",
+"market": "KOSPI",
+"sector": "IT서비스",
+"industry": "IT 시스템 통합",
+"capEok": 2160,
+"kind": "quality",
+"capRank": 847
+},
+{
+"code": "086280",
+"name": "현대글로비스",
+"market": "KOSPI",
+"sector": "항공화물운송과물류",
+"industry": "물류·운송",
+"capEok": 150750,
+"kind": "quality",
+"capRank": 52
+},
+{
+"code": "000120",
+"name": "CJ대한통운",
+"market": "KOSPI",
+"sector": "항공화물운송과물류",
+"industry": "물류·운송",
+"capEok": 16128,
+"kind": "quality",
+"capRank": 252
+},
+{
+"code": "005430",
+"name": "한국공항",
+"market": "KOSPI",
+"sector": "운송인프라",
+"industry": "물류·운송",
+"capEok": 3094,
+"kind": "quality",
+"capRank": 663
+},
+{
+"code": "004360",
+"name": "세방",
+"market": "KOSPI",
+"sector": "항공화물운송과물류",
+"industry": "물류·운송",
+"capEok": 2571,
+"kind": "quality",
+"capRank": 751
+},
+{
+"code": "065710",
+"name": "서호전기",
+"market": "KOSDAQ",
+"sector": "운송인프라",
+"industry": "물류·운송",
+"capEok": 2233,
+"kind": "quality",
+"capRank": 825
+},
+{
+"code": "009830",
+"name": "한화솔루션",
+"market": "KOSPI",
+"sector": "에너지장비및서비스",
+"industry": "에너지 장비",
+"capEok": 81186,
+"kind": "trend",
+"capRank": 80
+},
+{
+"code": "336260",
+"name": "두산퓨얼셀",
+"market": "KOSPI",
+"sector": "에너지장비및서비스",
+"industry": "에너지 장비",
+"capEok": 30094,
+"kind": "trend",
+"capRank": 153
+},
+{
+"code": "112610",
+"name": "씨에스윈드",
+"market": "KOSPI",
+"sector": "에너지장비및서비스",
+"industry": "에너지 장비",
+"capEok": 23321,
+"kind": "trend",
+"capRank": 191
+},
+{
+"code": "083650",
+"name": "비에이치아이",
+"market": "KOSDAQ",
+"sector": "에너지장비및서비스",
+"industry": "에너지 장비",
+"capEok": 18412,
+"kind": "trend",
+"capRank": 229
+},
+{
+"code": "475150",
+"name": "SK이터닉스",
+"market": "KOSPI",
+"sector": "에너지장비및서비스",
+"industry": "에너지 장비",
+"capEok": 16965,
+"kind": "trend",
+"capRank": 242
+},
+{
+"code": "047050",
+"name": "포스코인터내셔널",
+"market": "KOSPI",
+"sector": "무역회사와판매업체",
+"industry": "상사",
+"capEok": 99572,
+"kind": "quality",
+"capRank": 68
+},
+{
+"code": "383800",
+"name": "LX홀딩스",
+"market": "KOSPI",
+"sector": "무역회사와판매업체",
+"industry": "상사",
+"capEok": 6133,
+"kind": "quality",
+"capRank": 425
+},
+{
+"code": "052020",
+"name": "에스티큐브",
+"market": "KOSDAQ",
+"sector": "판매업체",
+"industry": "상사",
+"capEok": 5330,
+"kind": "trend",
+"capRank": 462
+},
+{
+"code": "001120",
+"name": "LX인터내셔널",
+"market": "KOSPI",
+"sector": "무역회사와판매업체",
+"industry": "상사",
+"capEok": 16996,
+"kind": "profit",
+"capRank": 241
+},
+{
+"code": "298020",
+"name": "효성티앤씨",
+"market": "KOSPI",
+"sector": "무역회사와판매업체",
+"industry": "상사",
+"capEok": 11879,
+"kind": "profit",
+"capRank": 284
+},
+{
+"code": "352820",
+"name": "하이브",
+"market": "KOSPI",
+"sector": "방송과엔터테인먼트",
+"industry": "연예 기획사",
+"capEok": 66988,
+"kind": "trend",
+"capRank": 92
+},
+{
+"code": "041510",
+"name": "에스엠",
+"market": "KOSDAQ",
+"sector": "방송과엔터테인먼트",
+"industry": "연예 기획사",
+"capEok": 18041,
+"kind": "quality",
+"capRank": 232
+},
+{
+"code": "035900",
+"name": "JYP Ent.",
+"market": "KOSDAQ",
+"sector": "방송과엔터테인먼트",
+"industry": "연예 기획사",
+"capEok": 13325,
+"kind": "quality",
+"capRank": 271
+},
+{
+"code": "122870",
+"name": "와이지엔터테인먼트",
+"market": "KOSDAQ",
+"sector": "방송과엔터테인먼트",
+"industry": "연예 기획사",
+"capEok": 7607,
+"kind": "trend",
+"capRank": 365
+},
+{
+"code": "182360",
+"name": "큐브엔터",
+"market": "KOSDAQ",
+"sector": "방송과엔터테인먼트",
+"industry": "연예 기획사",
+"capEok": 996,
+"kind": "trend",
+"capRank": 1241
+},
+{
+"code": "111770",
+"name": "영원무역",
+"market": "KOSPI",
+"sector": "섬유,의류,신발,호화품",
+"industry": "의류·패션",
+"capEok": 29822,
+"kind": "quality",
+"capRank": 155
+},
+{
+"code": "383220",
+"name": "F&F",
+"market": "KOSPI",
+"sector": "섬유,의류,신발,호화품",
+"industry": "의류·패션",
+"capEok": 26508,
+"kind": "quality",
+"capRank": 176
+},
+{
+"code": "009970",
+"name": "영원무역홀딩스",
+"market": "KOSPI",
+"sector": "섬유,의류,신발,호화품",
+"industry": "의류·패션",
+"capEok": 21322,
+"kind": "quality",
+"capRank": 207
+},
+{
+"code": "081660",
+"name": "미스토홀딩스",
+"market": "KOSPI",
+"sector": "섬유,의류,신발,호화품",
+"industry": "의류·패션",
+"capEok": 20732,
+"kind": "quality",
+"capRank": 212
+},
+{
+"code": "093050",
+"name": "LF",
+"market": "KOSPI",
+"sector": "섬유,의류,신발,호화품",
+"industry": "의류·패션",
+"capEok": 7076,
+"kind": "quality",
+"capRank": 392
+},
+{
+"code": "028050",
+"name": "삼성E&A",
+"market": "KOSPI",
+"sector": "건설",
+"industry": "건설 엔지니어링",
+"capEok": 93786,
+"kind": "quality",
+"capRank": 73
+},
+{
+"code": "011560",
+"name": "세보엠이씨",
+"market": "KOSDAQ",
+"sector": "건설",
+"industry": "건설 엔지니어링",
+"capEok": 2486,
+"kind": "quality",
+"capRank": 766
+},
+{
+"code": "053690",
+"name": "한미글로벌",
+"market": "KOSPI",
+"sector": "건설",
+"industry": "건설 엔지니어링",
+"capEok": 2279,
+"kind": "quality",
+"capRank": 810
+},
+{
+"code": "028100",
+"name": "동아지질",
+"market": "KOSPI",
+"sector": "건설",
+"industry": "건설 엔지니어링",
+"capEok": 2229,
+"kind": "quality",
+"capRank": 826
+},
+{
+"code": "036190",
+"name": "금화피에스시",
+"market": "KOSDAQ",
+"sector": "건설",
+"industry": "건설 엔지니어링",
+"capEok": 2094,
+"kind": "quality",
+"capRank": 861
+},
+{
+"code": "028300",
+"name": "HLB",
+"market": "KOSDAQ",
+"sector": "건강관리장비와용품",
+"industry": "의료용품",
+"capEok": 54145,
+"kind": "trend",
+"capRank": 105
+},
+{
+"code": "214450",
+"name": "파마리서치",
+"market": "KOSDAQ",
+"sector": "건강관리장비와용품",
+"industry": "의료용품",
+"capEok": 31896,
+"kind": "quality",
+"capRank": 146
+},
+{
+"code": "377740",
+"name": "바이오노트",
+"market": "KOSPI",
+"sector": "건강관리장비와용품",
+"industry": "의료용품",
+"capEok": 4784,
+"kind": "trend",
+"capRank": 501
+},
+{
+"code": "340570",
+"name": "티앤엘",
+"market": "KOSDAQ",
+"sector": "건강관리장비와용품",
+"industry": "의료용품",
+"capEok": 4435,
+"kind": "quality",
+"capRank": 534
+},
+{
+"code": "067630",
+"name": "HLB생명과학",
+"market": "KOSDAQ",
+"sector": "건강관리장비와용품",
+"industry": "의료용품",
+"capEok": 4359,
+"kind": "trend",
+"capRank": 539
+},
+{
+"code": "357780",
+"name": "솔브레인",
+"market": "KOSDAQ",
+"sector": "반도체와반도체장비",
+"industry": "반도체 소재",
+"capEok": 33176,
+"kind": "quality",
+"capRank": 140
+},
+{
+"code": "005290",
+"name": "동진쎄미켐",
+"market": "KOSDAQ",
+"sector": "반도체와반도체장비",
+"industry": "반도체 소재",
+"capEok": 26759,
+"kind": "quality",
+"capRank": 172
+},
+{
+"code": "030530",
+"name": "원익홀딩스",
+"market": "KOSDAQ",
+"sector": "반도체와반도체장비",
+"industry": "반도체 소재",
+"capEok": 22669,
+"kind": "trend",
+"capRank": 198
+},
+{
+"code": "102710",
+"name": "이엔에프테크놀로지",
+"market": "KOSDAQ",
+"sector": "반도체와반도체장비",
+"industry": "반도체 소재",
+"capEok": 6944,
+"kind": "quality",
+"capRank": 397
+},
+{
+"code": "170920",
+"name": "엘티씨",
+"market": "KOSDAQ",
+"sector": "반도체와반도체장비",
+"industry": "반도체 소재",
+"capEok": 4611,
+"kind": "trend",
+"capRank": 516
+},
+{
+"code": "131290",
+"name": "티에스이",
+"market": "KOSDAQ",
+"sector": "반도체와반도체장비",
+"industry": "반도체 검사·측정",
+"capEok": 32355,
+"kind": "quality",
+"capRank": 143
+},
+{
+"code": "131970",
+"name": "두산테스나",
+"market": "KOSDAQ",
+"sector": "반도체와반도체장비",
+"industry": "반도체 검사·측정",
+"capEok": 21067,
+"kind": "trend",
+"capRank": 208
+},
+{
+"code": "281820",
+"name": "케이씨텍",
+"market": "KOSPI",
+"sector": "반도체와반도체장비",
+"industry": "반도체 검사·측정",
+"capEok": 18235,
+"kind": "quality",
+"capRank": 230
+},
+{
+"code": "003160",
+"name": "디아이",
+"market": "KOSPI",
+"sector": "반도체와반도체장비",
+"industry": "반도체 검사·측정",
+"capEok": 12028,
+"kind": "trend",
+"capRank": 282
+},
+{
+"code": "029460",
+"name": "케이씨",
+"market": "KOSPI",
+"sector": "반도체와반도체장비",
+"industry": "반도체 검사·측정",
+"capEok": 4860,
+"kind": "quality",
+"capRank": 492
+},
+{
+"code": "043260",
+"name": "성호전자",
+"market": "KOSDAQ",
+"sector": "전기제품",
+"industry": "전기 부품",
+"capEok": 23692,
+"kind": "quality",
+"capRank": 189
+},
+{
+"code": "058610",
+"name": "에스피지",
+"market": "KOSDAQ",
+"sector": "전기제품",
+"industry": "전기 부품",
+"capEok": 22931,
+"kind": "trend",
+"capRank": 195
+},
+{
+"code": "001820",
+"name": "삼화콘덴서",
+"market": "KOSPI",
+"sector": "전기제품",
+"industry": "전기 부품",
+"capEok": 16403,
+"kind": "trend",
+"capRank": 250
+},
+{
+"code": "417200",
+"name": "LS머트리얼즈",
+"market": "KOSDAQ",
+"sector": "전기제품",
+"industry": "전기 부품",
+"capEok": 10351,
+"kind": "trend",
+"capRank": 304
+},
+{
+"code": "036830",
+"name": "솔브레인홀딩스",
+"market": "KOSDAQ",
+"sector": "전기제품",
+"industry": "전기 부품",
+"capEok": 10037,
+"kind": "quality",
+"capRank": 306
+},
+{
+"code": "098460",
+"name": "고영",
+"market": "KOSDAQ",
+"sector": "전자장비와기기",
+"industry": "전자장비",
+"capEok": 23496,
+"kind": "trend",
+"capRank": 190
+},
+{
+"code": "140860",
+"name": "파크시스템스",
+"market": "KOSDAQ",
+"sector": "전자장비와기기",
+"industry": "전자장비",
+"capEok": 20937,
+"kind": "quality",
+"capRank": 210
+},
+{
+"code": "323280",
+"name": "태성",
+"market": "KOSDAQ",
+"sector": "전자장비와기기",
+"industry": "전자장비",
+"capEok": 18445,
+"kind": "trend",
+"capRank": 228
+},
+{
+"code": "161580",
+"name": "필옵틱스",
+"market": "KOSDAQ",
+"sector": "전자장비와기기",
+"industry": "전자장비",
+"capEok": 9623,
+"kind": "trend",
+"capRank": 311
+},
+{
+"code": "031330",
+"name": "에스에이엠티",
+"market": "KOSDAQ",
+"sector": "전자장비와기기",
+"industry": "전자장비",
+"capEok": 8830,
+"kind": "trend",
+"capRank": 333
+},
+{
+"code": "082740",
+"name": "한화엔진",
+"market": "KOSPI",
+"sector": "조선",
+"industry": "조선 기자재",
+"capEok": 40555,
+"kind": "trend",
+"capRank": 131
+},
+{
+"code": "071970",
+"name": "HD현대마린엔진",
+"market": "KOSPI",
+"sector": "조선",
+"industry": "조선 기자재",
+"capEok": 16638,
+"kind": "quality",
+"capRank": 246
+},
+{
+"code": "017960",
+"name": "한국카본",
+"market": "KOSPI",
+"sector": "조선",
+"industry": "조선 기자재",
+"capEok": 10671,
+"kind": "quality",
+"capRank": 299
+},
+{
+"code": "077970",
+"name": "STX엔진",
+"market": "KOSPI",
+"sector": "조선",
+"industry": "조선 기자재",
+"capEok": 9134,
+"kind": "trend",
+"capRank": 321
+},
+{
+"code": "014940",
+"name": "오리엔탈정공",
+"market": "KOSDAQ",
+"sector": "조선",
+"industry": "조선 기자재",
+"capEok": 2092,
+"kind": "quality",
+"capRank": 862
+},
+{
+"code": "012750",
+"name": "에스원",
+"market": "KOSPI",
+"sector": "상업서비스와공급품",
+"industry": "사업 서비스·광고",
+"capEok": 31957,
+"kind": "quality",
+"capRank": 145
+},
+{
+"code": "030000",
+"name": "제일기획",
+"market": "KOSPI",
+"sector": "광고",
+"industry": "사업 서비스·광고",
+"capEok": 21593,
+"kind": "quality",
+"capRank": 206
+},
+{
+"code": "030190",
+"name": "NICE평가정보",
+"market": "KOSPI",
+"sector": "상업서비스와공급품",
+"industry": "사업 서비스·광고",
+"capEok": 9591,
+"kind": "quality",
+"capRank": 312
+},
+{
+"code": "034950",
+"name": "한국기업평가",
+"market": "KOSDAQ",
+"sector": "상업서비스와공급품",
+"industry": "사업 서비스·광고",
+"capEok": 4677,
+"kind": "quality",
+"capRank": 508
+},
+{
+"code": "203650",
+"name": "드림시큐리티",
+"market": "KOSDAQ",
+"sector": "상업서비스와공급품",
+"industry": "사업 서비스·광고",
+"capEok": 2955,
+"kind": "trend",
+"capRank": 682
+},
+{
+"code": "034220",
+"name": "LG디스플레이",
+"market": "KOSPI",
+"sector": "디스플레이패널",
+"industry": "디스플레이",
+"capEok": 42850,
+"kind": "trend",
+"capRank": 123
+},
+{
+"code": "213420",
+"name": "덕산네오룩스",
+"market": "KOSDAQ",
+"sector": "디스플레이장비및부품",
+"industry": "디스플레이",
+"capEok": 7487,
+"kind": "quality",
+"capRank": 369
+},
+{
+"code": "046890",
+"name": "서울반도체",
+"market": "KOSDAQ",
+"sector": "디스플레이장비및부품",
+"industry": "디스플레이",
+"capEok": 6379,
+"kind": "trend",
+"capRank": 413
+},
+{
+"code": "108320",
+"name": "LX세미콘",
+"market": "KOSPI",
+"sector": "디스플레이장비및부품",
+"industry": "디스플레이",
+"capEok": 6115,
+"kind": "quality",
+"capRank": 427
+},
+{
+"code": "272290",
+"name": "이녹스첨단소재",
+"market": "KOSDAQ",
+"sector": "디스플레이장비및부품",
+"industry": "디스플레이",
+"capEok": 4536,
+"kind": "quality",
+"capRank": 523
+},
+{
+"code": "226950",
+"name": "올릭스",
+"market": "KOSDAQ",
+"sector": "생명과학도구및서비스",
+"industry": "바이오 도구·서비스",
+"capEok": 26573,
+"kind": "trend",
+"capRank": 175
+},
+{
+"code": "096530",
+"name": "씨젠",
+"market": "KOSDAQ",
+"sector": "생명과학도구및서비스",
+"industry": "바이오 도구·서비스",
+"capEok": 17175,
+"kind": "trend",
+"capRank": 238
+},
+{
+"code": "127120",
+"name": "제이에스링크",
+"market": "KOSDAQ",
+"sector": "생명과학도구및서비스",
+"industry": "바이오 도구·서비스",
+"capEok": 11076,
+"kind": "trend",
+"capRank": 294
+},
+{
+"code": "445680",
+"name": "큐리옥스바이오시스템즈",
+"market": "KOSDAQ",
+"sector": "생명과학도구및서비스",
+"industry": "바이오 도구·서비스",
+"capEok": 9732,
+"kind": "trend",
+"capRank": 310
+},
+{
+"code": "206640",
+"name": "바디텍메드",
+"market": "KOSDAQ",
+"sector": "생명과학도구및서비스",
+"industry": "바이오 도구·서비스",
+"capEok": 2159,
+"kind": "quality",
+"capRank": 776
+},
+{
+"code": "375500",
+"name": "DL이앤씨",
+"market": "KOSPI",
+"sector": "건설",
+"industry": "건설",
+"capEok": 29291,
+"kind": "quality",
+"capRank": 161
+},
+{
+"code": "294870",
+"name": "IPARK현대산업개발",
+"market": "KOSPI",
+"sector": "건설",
+"industry": "건설",
+"capEok": 14730,
+"kind": "quality",
+"capRank": 259
+},
+{
+"code": "012630",
+"name": "HDC",
+"market": "KOSPI",
+"sector": "건설",
+"industry": "건설",
+"capEok": 14039,
+"kind": "quality",
+"capRank": 264
+},
+{
+"code": "035890",
+"name": "서희건설",
+"market": "KOSDAQ",
+"sector": "건설",
+"industry": "건설",
+"capEok": 4629,
+"kind": "quality",
+"capRank": 514
+},
+{
+"code": "317400",
+"name": "자이에스앤디",
+"market": "KOSPI",
+"sector": "건설",
+"industry": "건설",
+"capEok": 3874,
+"kind": "quality",
+"capRank": 578
+},
+{
+"code": "257720",
+"name": "실리콘투",
+"market": "KOSDAQ",
+"sector": "인터넷과카탈로그소매",
+"industry": "유통",
+"capEok": 24394,
+"kind": "quality",
+"capRank": 184
+},
+{
+"code": "037710",
+"name": "광주신세계",
+"market": "KOSPI",
+"sector": "백화점과일반상점",
+"industry": "유통",
+"capEok": 2589,
+"kind": "quality",
+"capRank": 745
+},
+{
+"code": "051500",
+"name": "CJ프레시웨이",
+"market": "KOSDAQ",
+"sector": "식품과기본식료품소매",
+"industry": "유통",
+"capEok": 2576,
+"kind": "trend",
+"capRank": 749
+},
+{
+"code": "036030",
+"name": "케이티알파",
+"market": "KOSDAQ",
+"sector": "인터넷과카탈로그소매",
+"industry": "유통",
+"capEok": 2451,
+"kind": "quality",
+"capRank": 773
+},
+{
+"code": "004170",
+"name": "신세계",
+"market": "KOSPI",
+"sector": "백화점과일반상점",
+"industry": "유통",
+"capEok": 31358,
+"kind": "profit",
+"capRank": 148
+},
+{
+"code": "214150",
+"name": "클래시스",
+"market": "KOSDAQ",
+"sector": "건강관리장비와용품",
+"industry": "의료기기",
+"capEok": 20125,
+"kind": "quality",
+"capRank": 216
+},
+{
+"code": "290650",
+"name": "엘앤씨바이오",
+"market": "KOSDAQ",
+"sector": "건강관리장비와용품",
+"industry": "의료기기",
+"capEok": 14564,
+"kind": "trend",
+"capRank": 260
+},
+{
+"code": "137310",
+"name": "에스디바이오센서",
+"market": "KOSPI",
+"sector": "건강관리장비와용품",
+"industry": "의료기기",
+"capEok": 7655,
+"kind": "trend",
+"capRank": 363
+},
+{
+"code": "041830",
+"name": "인바디",
+"market": "KOSDAQ",
+"sector": "건강관리장비와용품",
+"industry": "의료기기",
+"capEok": 7024,
+"kind": "quality",
+"capRank": 395
+},
+{
+"code": "099190",
+"name": "아이센스",
+"market": "KOSDAQ",
+"sector": "건강관리장비와용품",
+"industry": "의료기기",
+"capEok": 4998,
+"kind": "trend",
+"capRank": 482
+},
+{
+"code": "035250",
+"name": "강원랜드",
+"market": "KOSPI",
+"sector": "호텔,레스토랑,레저",
+"industry": "호텔·레저",
+"capEok": 30658,
+"kind": "quality",
+"capRank": 151
+},
+{
+"code": "034230",
+"name": "파라다이스",
+"market": "KOSPI",
+"sector": "호텔,레스토랑,레저",
+"industry": "호텔·레저",
+"capEok": 8698,
+"kind": "quality",
+"capRank": 337
+},
+{
+"code": "006730",
+"name": "서부T&D",
+"market": "KOSDAQ",
+"sector": "호텔,레스토랑,레저",
+"industry": "호텔·레저",
+"capEok": 7328,
+"kind": "quality",
+"capRank": 379
+},
+{
+"code": "114090",
+"name": "GKL",
+"market": "KOSPI",
+"sector": "호텔,레스토랑,레저",
+"industry": "호텔·레저",
+"capEok": 5295,
+"kind": "quality",
+"capRank": 465
+},
+{
+"code": "215000",
+"name": "골프존",
+"market": "KOSDAQ",
+"sector": "호텔,레스토랑,레저",
+"industry": "호텔·레저",
+"capEok": 2247,
+"kind": "quality",
+"capRank": 822
+},
+{
+"code": "002380",
+"name": "KCC",
+"market": "KOSPI",
+"sector": "건축자재",
+"industry": "건축자재",
+"capEok": 40558,
+"kind": "quality",
+"capRank": 130
+},
+{
+"code": "000320",
+"name": "노루홀딩스",
+"market": "KOSPI",
+"sector": "건축자재",
+"industry": "건축자재",
+"capEok": 2061,
+"kind": "quality",
+"capRank": 871
+},
+{
+"code": "002030",
+"name": "아세아",
+"market": "KOSPI",
+"sector": "건축자재",
+"industry": "건축자재",
+"capEok": 4179,
+"kind": "profit",
+"capRank": 550
+},
+{
+"code": "018310",
+"name": "삼목에스폼",
+"market": "KOSDAQ",
+"sector": "건축제품",
+"industry": "건축자재",
+"capEok": 2205,
+"kind": "profit",
+"capRank": 833
+},
+{
+"code": "000390",
+"name": "SP삼화",
+"market": "KOSPI",
+"sector": "건축자재",
+"industry": "건축자재",
+"capEok": 1931,
+"kind": "profit",
+"capRank": 897
+},
+{
+"code": "014680",
+"name": "한솔케미칼",
+"market": "KOSPI",
+"sector": "화학",
+"industry": "석유화학",
+"capEok": 29953,
+"kind": "quality",
+"capRank": 154
+},
+{
+"code": "268280",
+"name": "미원에스씨",
+"market": "KOSPI",
+"sector": "화학",
+"industry": "석유화학",
+"capEok": 6455,
+"kind": "quality",
+"capRank": 410
+},
+{
+"code": "104830",
+"name": "원익머트리얼즈",
+"market": "KOSDAQ",
+"sector": "화학",
+"industry": "석유화학",
+"capEok": 5251,
+"kind": "quality",
+"capRank": 468
+},
+{
+"code": "033500",
+"name": "동성화인텍",
+"market": "KOSDAQ",
+"sector": "화학",
+"industry": "석유화학",
+"capEok": 4912,
+"kind": "quality",
+"capRank": 489
+},
+{
+"code": "014830",
+"name": "유니드",
+"market": "KOSPI",
+"sector": "화학",
+"industry": "석유화학",
+"capEok": 4135,
+"kind": "quality",
+"capRank": 556
+},
+{
+"code": "218410",
+"name": "RFHIC",
+"market": "KOSDAQ",
+"sector": "통신장비",
+"industry": "통신장비",
+"capEok": 16530,
+"kind": "quality",
+"capRank": 247
+},
+{
+"code": "032500",
+"name": "케이엠더블유",
+"market": "KOSDAQ",
+"sector": "통신장비",
+"industry": "통신장비",
+"capEok": 8860,
+"kind": "trend",
+"capRank": 332
+},
+{
+"code": "189300",
+"name": "인텔리안테크",
+"market": "KOSDAQ",
+"sector": "통신장비",
+"industry": "통신장비",
+"capEok": 7903,
+"kind": "trend",
+"capRank": 353
+},
+{
+"code": "050890",
+"name": "쏠리드",
+"market": "KOSDAQ",
+"sector": "통신장비",
+"industry": "통신장비",
+"capEok": 6495,
+"kind": "quality",
+"capRank": 409
+},
+{
+"code": "033240",
+"name": "자화전자",
+"market": "KOSPI",
+"sector": "통신장비",
+"industry": "통신장비",
+"capEok": 6114,
+"kind": "quality",
+"capRank": 428
+},
+{
+"code": "214370",
+"name": "케어젠",
+"market": "KOSDAQ",
+"sector": "건강관리업체및서비스",
+"industry": "병원·헬스 서비스",
+"capEok": 22829,
+"kind": "quality",
+"capRank": 197
+},
+{
+"code": "085660",
+"name": "차바이오텍",
+"market": "KOSDAQ",
+"sector": "건강관리업체및서비스",
+"industry": "병원·헬스 서비스",
+"capEok": 7931,
+"kind": "trend",
+"capRank": 351
+},
+{
+"code": "200130",
+"name": "콜마비앤에이치",
+"market": "KOSDAQ",
+"sector": "건강관리업체및서비스",
+"industry": "병원·헬스 서비스",
+"capEok": 2314,
+"kind": "trend",
+"capRank": 805
+},
+{
+"code": "293780",
+"name": "압타바이오",
+"market": "KOSDAQ",
+"sector": "건강관리업체및서비스",
+"industry": "병원·헬스 서비스",
+"capEok": 2219,
+"kind": "trend",
+"capRank": 829
+},
+{
+"code": "194700",
+"name": "노바렉스",
+"market": "KOSDAQ",
+"sector": "건강관리업체및서비스",
+"industry": "병원·헬스 서비스",
+"capEok": 1904,
+"kind": "quality",
+"capRank": 907
+},
+{
+"code": "204270",
+"name": "제이앤티씨",
+"market": "KOSDAQ",
+"sector": "핸드셋",
+"industry": "휴대폰 부품",
+"capEok": 12611,
+"kind": "trend",
+"capRank": 277
+},
+{
+"code": "192650",
+"name": "드림텍",
+"market": "KOSPI",
+"sector": "핸드셋",
+"industry": "휴대폰 부품",
+"capEok": 6193,
+"kind": "trend",
+"capRank": 418
+},
+{
+"code": "290550",
+"name": "디케이티",
+"market": "KOSDAQ",
+"sector": "핸드셋",
+"industry": "휴대폰 부품",
+"capEok": 4780,
+"kind": "quality",
+"capRank": 502
+},
+{
+"code": "332570",
+"name": "PS일렉트로닉스",
+"market": "KOSDAQ",
+"sector": "핸드셋",
+"industry": "휴대폰 부품",
+"capEok": 4263,
+"kind": "trend",
+"capRank": 549
+},
+{
+"code": "441270",
+"name": "파인엠텍",
+"market": "KOSDAQ",
+"sector": "핸드셋",
+"industry": "휴대폰 부품",
+"capEok": 3975,
+"kind": "trend",
+"capRank": 569
+},
+{
+"code": "038500",
+"name": "삼표시멘트",
+"market": "KOSDAQ",
+"sector": "건축자재",
+"industry": "시멘트",
+"capEok": 7392,
+"kind": "quality",
+"capRank": 374
+},
+{
+"code": "300720",
+"name": "한일시멘트",
+"market": "KOSPI",
+"sector": "건축자재",
+"industry": "시멘트",
+"capEok": 11841,
+"kind": "profit",
+"capRank": 285
+},
+{
+"code": "003300",
+"name": "한일홀딩스",
+"market": "KOSPI",
+"sector": "건축자재",
+"industry": "시멘트",
+"capEok": 5494,
+"kind": "profit",
+"capRank": 455
+},
+{
+"code": "183190",
+"name": "아세아시멘트",
+"market": "KOSPI",
+"sector": "건축자재",
+"industry": "시멘트",
+"capEok": 3663,
+"kind": "profit",
+"capRank": 598
+},
+{
+"code": "004980",
+"name": "성신양회",
+"market": "KOSPI",
+"sector": "건축자재",
+"industry": "시멘트",
+"capEok": 2001,
+"kind": "profit",
+"capRank": 883
+},
+{
+"code": "014620",
+"name": "성광벤드",
+"market": "KOSDAQ",
+"sector": "기계",
+"industry": "기계 부품",
+"capEok": 8140,
+"kind": "quality",
+"capRank": 347
+},
+{
+"code": "023160",
+"name": "태광",
+"market": "KOSDAQ",
+"sector": "기계",
+"industry": "기계 부품",
+"capEok": 7269,
+"kind": "quality",
+"capRank": 386
+},
+{
+"code": "019210",
+"name": "와이지-원",
+"market": "KOSDAQ",
+"sector": "기계",
+"industry": "기계 부품",
+"capEok": 4791,
+"kind": "trend",
+"capRank": 499
+},
+{
+"code": "013030",
+"name": "하이록코리아",
+"market": "KOSDAQ",
+"sector": "기계",
+"industry": "기계 부품",
+"capEok": 4278,
+"kind": "quality",
+"capRank": 547
+},
+{
+"code": "105840",
+"name": "우진",
+"market": "KOSPI",
+"sector": "기계",
+"industry": "기계 부품",
+"capEok": 2765,
+"kind": "trend",
+"capRank": 709
+},
+{
+"code": "005690",
+"name": "파미셀",
+"market": "KOSPI",
+"sector": "화학",
+"industry": "화학",
+"capEok": 7440,
+"kind": "quality",
+"capRank": 371
+},
+{
+"code": "002960",
+"name": "한국쉘석유",
+"market": "KOSPI",
+"sector": "화학",
+"industry": "화학",
+"capEok": 6721,
+"kind": "quality",
+"capRank": 405
+},
+{
+"code": "178920",
+"name": "PI첨단소재",
+"market": "KOSPI",
+"sector": "화학",
+"industry": "화학",
+"capEok": 5917,
+"kind": "quality",
+"capRank": 435
+},
+{
+"code": "002810",
+"name": "삼영무역",
+"market": "KOSPI",
+"sector": "화학",
+"industry": "화학",
+"capEok": 3897,
+"kind": "quality",
+"capRank": 574
+},
+{
+"code": "900290",
+"name": "GRT",
+"market": "KOSDAQ",
+"sector": "화학",
+"industry": "화학",
+"capEok": 3228,
+"kind": "quality",
+"capRank": 647
+},
+{
+"code": "069260",
+"name": "TKG휴켐스",
+"market": "KOSPI",
+"sector": "화학",
+"industry": "정밀화학",
+"capEok": 6536,
+"kind": "quality",
+"capRank": 407
+},
+{
+"code": "002840",
+"name": "미원상사",
+"market": "KOSPI",
+"sector": "화학",
+"industry": "정밀화학",
+"capEok": 6107,
+"kind": "quality",
+"capRank": 429
+},
+{
+"code": "017890",
+"name": "한국알콜",
+"market": "KOSDAQ",
+"sector": "화학",
+"industry": "정밀화학",
+"capEok": 3264,
+"kind": "quality",
+"capRank": 644
+},
+{
+"code": "134380",
+"name": "미원화학",
+"market": "KOSPI",
+"sector": "화학",
+"industry": "정밀화학",
+"capEok": 2228,
+"kind": "quality",
+"capRank": 827
+},
+{
+"code": "281740",
+"name": "레이크머티리얼즈",
+"market": "KOSDAQ",
+"sector": "화학",
+"industry": "정밀화학",
+"capEok": 8302,
+"kind": "profit",
+"capRank": 345
+},
+{
+"code": "000080",
+"name": "하이트진로",
+"market": "KOSPI",
+"sector": "음료",
+"industry": "음료",
+"capEok": 10387,
+"kind": "trend",
+"capRank": 301
+},
+{
+"code": "005300",
+"name": "롯데칠성",
+"market": "KOSPI",
+"sector": "음료",
+"industry": "음료",
+"capEok": 8861,
+"kind": "trend",
+"capRank": 331
+},
+{
+"code": "033920",
+"name": "무학",
+"market": "KOSPI",
+"sector": "음료",
+"industry": "음료",
+"capEok": 2115,
+"kind": "quality",
+"capRank": 857
+},
+{
+"code": "018120",
+"name": "진로발효",
+"market": "KOSDAQ",
+"sector": "음료",
+"industry": "음료",
+"capEok": 1108,
+"kind": "quality",
+"capRank": 1183
+},
+{
+"code": "000140",
+"name": "하이트진로홀딩스",
+"market": "KOSPI",
+"sector": "음료",
+"industry": "음료",
+"capEok": 1810,
+"kind": "profit",
+"capRank": 948
+},
+{
+"code": "251970",
+"name": "펌텍코리아",
+"market": "KOSDAQ",
+"sector": "포장재",
+"industry": "종이·포장재",
+"capEok": 7552,
+"kind": "quality",
+"capRank": 367
+},
+{
+"code": "014820",
+"name": "동원시스템즈",
+"market": "KOSPI",
+"sector": "포장재",
+"industry": "종이·포장재",
+"capEok": 6190,
+"kind": "quality",
+"capRank": 420
+},
+{
+"code": "016590",
+"name": "신대양제지",
+"market": "KOSPI",
+"sector": "포장재",
+"industry": "종이·포장재",
+"capEok": 3699,
+"kind": "profit",
+"capRank": 592
+},
+{
+"code": "008730",
+"name": "율촌화학",
+"market": "KOSPI",
+"sector": "포장재",
+"industry": "종이·포장재",
+"capEok": 3683,
+"kind": "profit",
+"capRank": 595
+},
+{
+"code": "002310",
+"name": "아세아제지",
+"market": "KOSPI",
+"sector": "포장재",
+"industry": "종이·포장재",
+"capEok": 3117,
+"kind": "profit",
+"capRank": 657
+},
+{
+"code": "100790",
+"name": "미래에셋벤처투자",
+"market": "KOSDAQ",
+"sector": "창업투자",
+"industry": "창투·캐피탈",
+"capEok": 9588,
+"kind": "quality",
+"capRank": 313
+},
+{
+"code": "041190",
+"name": "우리기술투자",
+"market": "KOSDAQ",
+"sector": "창업투자",
+"industry": "창투·캐피탈",
+"capEok": 5115,
+"kind": "quality",
+"capRank": 475
+},
+{
+"code": "204620",
+"name": "글로벌텍스프리",
+"market": "KOSDAQ",
+"sector": "기타금융",
+"industry": "창투·캐피탈",
+"capEok": 3978,
+"kind": "quality",
+"capRank": 568
+},
+{
+"code": "026890",
+"name": "스틱인베스트먼트",
+"market": "KOSPI",
+"sector": "창업투자",
+"industry": "창투·캐피탈",
+"capEok": 3071,
+"kind": "quality",
+"capRank": 666
+},
+{
+"code": "241520",
+"name": "DSC인베스트먼트",
+"market": "KOSDAQ",
+"sector": "창업투자",
+"industry": "창투·캐피탈",
+"capEok": 2274,
+"kind": "quality",
+"capRank": 813
+},
+{
+"code": "053800",
+"name": "안랩",
+"market": "KOSDAQ",
+"sector": "소프트웨어",
+"industry": "소프트웨어",
+"capEok": 8723,
+"kind": "quality",
+"capRank": 335
+},
+{
+"code": "356680",
+"name": "엑스게이트",
+"market": "KOSDAQ",
+"sector": "소프트웨어",
+"industry": "소프트웨어",
+"capEok": 5497,
+"kind": "quality",
+"capRank": 454
+},
+{
+"code": "030520",
+"name": "한컴",
+"market": "KOSDAQ",
+"sector": "소프트웨어",
+"industry": "소프트웨어",
+"capEok": 4159,
+"kind": "quality",
+"capRank": 552
+},
+{
+"code": "298830",
+"name": "슈어소프트테크",
+"market": "KOSDAQ",
+"sector": "소프트웨어",
+"industry": "소프트웨어",
+"capEok": 2363,
+"kind": "quality",
+"capRank": 790
+},
+{
+"code": "058970",
+"name": "엠로",
+"market": "KOSDAQ",
+"sector": "소프트웨어",
+"industry": "소프트웨어",
+"capEok": 2088,
+"kind": "trend",
+"capRank": 863
+},
+{
+"code": "137400",
+"name": "피엔티",
+"market": "KOSDAQ",
+"sector": "전기제품",
+"industry": "2차전지 장비",
+"capEok": 7735,
+"kind": "quality",
+"capRank": 358
+},
+{
+"code": "222080",
+"name": "SFA넥셀",
+"market": "KOSDAQ",
+"sector": "전기제품",
+"industry": "2차전지 장비",
+"capEok": 6502,
+"kind": "quality",
+"capRank": 408
+},
+{
+"code": "378340",
+"name": "필에너지",
+"market": "KOSDAQ",
+"sector": "전기제품",
+"industry": "2차전지 장비",
+"capEok": 2786,
+"kind": "trend",
+"capRank": 706
+},
+{
+"code": "083930",
+"name": "아바코",
+"market": "KOSDAQ",
+"sector": "전기제품",
+"industry": "2차전지 장비",
+"capEok": 1864,
+"kind": "quality",
+"capRank": 927
+},
+{
+"code": "267320",
+"name": "나인테크",
+"market": "KOSDAQ",
+"sector": "전기제품",
+"industry": "2차전지 장비",
+"capEok": 1625,
+"kind": "trend",
+"capRank": 1011
+},
+{
+"code": "079160",
+"name": "CJ CGV",
+"market": "KOSPI",
+"sector": "방송과엔터테인먼트",
+"industry": "콘텐츠 제작",
+"capEok": 8296,
+"kind": "trend",
+"capRank": 346
+},
+{
+"code": "253450",
+"name": "스튜디오드래곤",
+"market": "KOSDAQ",
+"sector": "방송과엔터테인먼트",
+"industry": "콘텐츠 제작",
+"capEok": 6192,
+"kind": "trend",
+"capRank": 419
+},
+{
+"code": "037270",
+"name": "YG PLUS",
+"market": "KOSPI",
+"sector": "방송과엔터테인먼트",
+"industry": "콘텐츠 제작",
+"capEok": 1974,
+"kind": "trend",
+"capRank": 885
+},
+{
+"code": "419530",
+"name": "SAMG엔터",
+"market": "KOSDAQ",
+"sector": "방송과엔터테인먼트",
+"industry": "콘텐츠 제작",
+"capEok": 1835,
+"kind": "trend",
+"capRank": 939
+},
+{
+"code": "310200",
+"name": "애니플러스",
+"market": "KOSDAQ",
+"sector": "방송과엔터테인먼트",
+"industry": "콘텐츠 제작",
+"capEok": 1140,
+"kind": "quality",
+"capRank": 1168
+},
+{
+"code": "171090",
+"name": "선익시스템",
+"market": "KOSDAQ",
+"sector": "디스플레이장비및부품",
+"industry": "디스플레이 장비",
+"capEok": 7748,
+"kind": "trend",
+"capRank": 357
+},
+{
+"code": "265520",
+"name": "AP시스템",
+"market": "KOSDAQ",
+"sector": "디스플레이장비및부품",
+"industry": "디스플레이 장비",
+"capEok": 3108,
+"kind": "quality",
+"capRank": 659
+},
+{
+"code": "078150",
+"name": "HB테크놀러지",
+"market": "KOSDAQ",
+"sector": "디스플레이장비및부품",
+"industry": "디스플레이 장비",
+"capEok": 2197,
+"kind": "trend",
+"capRank": 836
+},
+{
+"code": "187870",
+"name": "디바이스",
+"market": "KOSDAQ",
+"sector": "디스플레이장비및부품",
+"industry": "디스플레이 장비",
+"capEok": 1794,
+"kind": "quality",
+"capRank": 954
+},
+{
+"code": "068790",
+"name": "DMS",
+"market": "KOSDAQ",
+"sector": "디스플레이장비및부품",
+"industry": "디스플레이 장비",
+"capEok": 1790,
+"kind": "trend",
+"capRank": 955
+},
+{
+"code": "328130",
+"name": "루닛",
+"market": "KOSDAQ",
+"sector": "건강관리기술",
+"industry": "헬스케어 기술",
+"capEok": 7870,
+"kind": "trend",
+"capRank": 354
+},
+{
+"code": "071200",
+"name": "인피니트헬스케어",
+"market": "KOSDAQ",
+"sector": "건강관리기술",
+"industry": "헬스케어 기술",
+"capEok": 2859,
+"kind": "quality",
+"capRank": 695
+},
+{
+"code": "032620",
+"name": "GC메디아이",
+"market": "KOSDAQ",
+"sector": "건강관리기술",
+"industry": "헬스케어 기술",
+"capEok": 1670,
+"kind": "trend",
+"capRank": 1003
+},
+{
+"code": "035610",
+"name": "솔본",
+"market": "KOSDAQ",
+"sector": "건강관리기술",
+"industry": "헬스케어 기술",
+"capEok": 1339,
+"kind": "quality",
+"capRank": 1098
+},
+{
+"code": "322510",
+"name": "제이엘케이",
+"market": "KOSDAQ",
+"sector": "건강관리기술",
+"industry": "헬스케어 기술",
+"capEok": 1327,
+"kind": "trend",
+"capRank": 1105
+},
+{
+"code": "035760",
+"name": "CJ ENM",
+"market": "KOSDAQ",
+"sector": "방송과엔터테인먼트",
+"industry": "방송",
+"capEok": 7697,
+"kind": "trend",
+"capRank": 360
+},
+{
+"code": "034120",
+"name": "SBS",
+"market": "KOSPI",
+"sector": "방송과엔터테인먼트",
+"industry": "방송",
+"capEok": 2154,
+"kind": "trend",
+"capRank": 848
+},
+{
+"code": "053210",
+"name": "스카이라이프",
+"market": "KOSPI",
+"sector": "방송과엔터테인먼트",
+"industry": "방송",
+"capEok": 1903,
+"kind": "trend",
+"capRank": 909
+},
+{
+"code": "039340",
+"name": "한국경제TV",
+"market": "KOSDAQ",
+"sector": "방송과엔터테인먼트",
+"industry": "방송",
+"capEok": 1062,
+"kind": "trend",
+"capRank": 1207
+},
+{
+"code": "066790",
+"name": "씨씨에스",
+"market": "KOSDAQ",
+"sector": "방송과엔터테인먼트",
+"industry": "방송",
+"capEok": 974,
+"kind": "trend",
+"capRank": 1250
+}
+]
+}

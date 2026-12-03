@@ -1,0 +1,51 @@
+{
+ "id": 1,
+ "name": "독립 다시 세기",
+ "definitions": "Korea time. Hourly bars are stamped at their start (09:00-14:00); no 15:00 bar exists except on the unfinished last day, and the official day high/low often lies outside all bars without being the close, so the bars stop at 15:00. 09:00 = official open from the daily bar; 10:00-14:00 = open of the bar starting at that hour; 15:00 = close of the 14:00 bar (last trade before 15:00); 15:30 = official close from the daily bar, which must equal input.json close. Value = (price / close - 1) x 100, pooled over stock-days; cheaper = share of stock-days with price < close (0-1). Bootstrap: 1000 resamples of the 224 trading days with rng.integers, pooled mean per time, lowest mean wins. Kept as fine: zero-volume 09:00 bars on the first day of each week and half-tick hourly prices (midpoint trades). Checks: using the previous bar's close for 10:00-15:00 still gives 15:00 (61% of resamples); keeping the stock-days that survive on the 15 flagged glitch days flips the winner to 12:00 (-0.0969 vs -0.0949), so 12:00 and 15:00 are close to a tie.",
+ "excluded": "9290 of 88816 stock-days excluded (364 stocks x 244 trading days, 2025-12-04 to 2026-12-03; 066790 has no Yahoo data). Whole days (20 days, 7280): partial last day 2026-12-03, daily bar empty (364); late open 2026-01-02 and 2026-11-19, no 09:00 bar (728); hourly bars missing for every stock 2026-02-02 and 2026-04-20 (728); Yahoo close differs from input.json for more than 10% of stocks (74-305 stocks vs at most 16 on normal days) on 2026-03-27, 04-01, 09-14, 09-15, 09-16, 09-17, 09-18, 09-21, 09-22, 09-23, 09-28 (4004); hourly bars inconsistent with the daily bar for more than 10% of stocks (official open outside the 09:00 bar or a bar outside the day high/low; 91-188 stocks vs at most 1 normally) on 2026-01-13, 01-19, 07-16, 11-23 (1456). Single stock-days (2010): missing bars 318 (251 with no hourly rows, 67 with a null bar); close differs from input.json 1553 (1542 of them from 14 stocks whose history is adjusted differently, e.g. 290650 at about half price, 196170 with decimal prices); no input.json close 134; official open off the exchange price grid 3; official open outside the 09:00 bar 2; bar outside day range 0; no volume 0.",
+ "rows": 79526,
+ "days": 224,
+ "mean": [
+  0.2837,
+  0.0939,
+  -0.0009,
+  -0.0855,
+  -0.056,
+  -0.0617,
+  -0.096,
+  0.0
+ ],
+ "median": [
+  0.3024,
+  0.0837,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  -0.0902,
+  0.0
+ ],
+ "cheaper": [
+  0.4406,
+  0.4633,
+  0.4757,
+  0.4943,
+  0.488,
+  0.493,
+  0.5145,
+  0.0
+ ],
+ "win": "15:00",
+ "boot_win": {
+  "09:00": 0.0,
+  "10:00": 0.003,
+  "11:00": 0.011,
+  "12:00": 0.35,
+  "13:00": 0.024,
+  "14:00": 0.038,
+  "15:00": 0.574,
+  "15:30": 0.0
+ },
+ "open_worst": true,
+ "note_ko": "1년 동안 같은 날 같은 종목을 살 때 가장 싸게 산 때는 오후 3시였고 낮 12시가 거의 같은 2등이었습니다. 아침 9시 시작 값은 종가보다 평균 0.28퍼센트 비싸서 여덟 때 가운데 가장 비쌌습니다."
+}
