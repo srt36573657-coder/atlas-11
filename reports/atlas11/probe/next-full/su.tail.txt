@@ -1,3 +1,2 @@
-느린 4G 첫 화면 — 가장 큰 칠함 796ms · 무하 큰 그림 791ms
-실패 ㉟ 다) 홈 화면 앱 — 설명 파일(이름 · 주소창 없이 · 먹 바탕) · 앱 얼굴 그림 다섯(둥근 네모 · 휴대폰 · 설명 파일) — {"man":{"name":"손자병법","start":"/su/","display":"standalone","bg":"#20323A","n":4},"links":{"m":"/su/su.webmanifest","t":"/su/su-icon-180.png","i":"/su/su-icon.svg"},"pics":[false,true,true,true,true]}
-손자병법 두 길 검사 — 통과 946 · 실패 1
+느린 4G 첫 화면 — 가장 큰 칠함 800ms · 무하 큰 그림 796ms
+손자병법 두 길 검사 — 통과 958 · 실패 0

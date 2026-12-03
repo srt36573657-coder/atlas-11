@@ -1,21 +1,21 @@
 {
  "schema": "atlas11-next-rivals-1",
- "at": "2026-12-03T05:03:55.794Z",
+ "at": "2026-12-03T09:31:15.714Z",
  "base": "https://aaa7377.com",
  "asOf": "2026-12-03",
  "companies": 2557,
  "missing": 7,
  "all": true,
  "limit": null,
- "seconds": 448,
+ "seconds": 180,
  "time": {
-  "old": 401.8,
-  "new": 375,
-  "wall": 447.5,
+  "old": 150.6,
+  "new": 129.5,
+  "wall": 179.8,
   "opensOld": 5130,
   "opensNew": 5195,
-  "oldPct": 89.8,
-  "oldShare": 51.7
+  "oldPct": 83.8,
+  "oldShare": 53.8
  },
  "net": {
   "req": 5133,
@@ -33,7 +33,7 @@
  "counts": {
   "sec": {
    "pick": 0,
-   "compare": 439
+   "compare": 174
   },
   "글 마디": 54126,
   "숫자 낱말": 56493,
@@ -44,7 +44,7 @@
   "옛 쪽 화면 오류(참고 · 없는 번호의 회사 파일 404 등)": 7,
   "oldSnap": {
    "use": false,
-   "why": "바뀐 파일 2563개(/atlas/data/core.json · /atlas/data/surge.json · /atlas/data/lines.json)",
+   "why": "바뀐 파일 1715개(/atlas/data/core.json · /atlas/data/home.json · /atlas/data/comp.json)",
    "made": null,
    "inputs": 2572,
    "reads": 2564,
