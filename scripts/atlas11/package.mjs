@@ -43,7 +43,8 @@ export async function buildDist() {
   await copyDir(path.join(root, 'site'), dist);
   // 큐피트 쪽 js 설명 빼기(주문 1114-1306 · 사장님 2026-11-14 13:46 「속도를 3배 빠르게 해」 — 느린 휴대폰 첫 화면 2.5초) · 저장소 원본은 그대로 · 묶음 사본만
   //   글 · 셈은 그대로(설명 줄만 · 문법 검사가 실패한 파일은 원본 그대로 — scripts/atlas11/next/slim_js.mjs · 시험 tests/atlas11/slim.test.mjs 가 뼈대가 같은지 봄)
-  { const r = slimDir(path.join(dist, 'su')); console.log(`큐피트 js 설명 빼기 — 파일 ${r.files}개 · ${Math.round(r.saved / 1024)}KB 아낌${r.kept.length ? ' · 원본 그대로 ' + r.kept.join(' ') : ''}`); }
+  //   · 꾸밈(css)도 같은 길(주문 1204-0557 — 느린 4G 첫 화면 검사 2.5초 줄 · su-sonja.css 설명 약 50KB · 따옴표 · url 안 · 뼈대가 다르면 원본 그대로)
+  { const r = slimDir(path.join(dist, 'su')); console.log(`큐피트 js · css 설명 빼기 — 파일 ${r.files}개 · ${Math.round(r.saved / 1024)}KB 아낌${r.kept.length ? ' · 원본 그대로 ' + r.kept.join(' ') : ''}`); }
   // 수르 판 표(주문 1708 · 사장님 2026-11-08 17:08 「왜? 이 디자인이 남아 있어!」) — 묶을 때마다 새 표 · 휴대폰이 화면을 다시 볼 때 표가 바뀌었으면 스스로 새로 고침(site/su/su.js fresh) · 저장소 판은 「dev」
   await fs.writeFile(path.join(dist, 'su/version.json'), JSON.stringify({v: (process.env.GITHUB_SHA ?? 'local').slice(0, 12) + '-' + Date.now().toString(36)}) + '\n');
   // 새 ATLAS 날마다 굴리기(2026-10-11 09:37 사장님 「기준일을 항상 현재 날짜에서 지난 20일 거래로 … 항상 그렇게 하라」) — 이어 받은 종가로 dist/atlas/data 를 다시 셈

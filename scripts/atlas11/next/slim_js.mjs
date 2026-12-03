@@ -78,7 +78,46 @@ export function slimJs(src) {
   return {code: out.join(''), cut};
 }
 
-/** 폴더 안 *.js(맨 위 칸만) 줄이기 — 줄인 파일 수 · 아낀 글자 수 · 원본으로 둔 파일 */
+/** 꾸밈(css) 설명 빼기(주문 1204-0557 · 느린 4G 첫 화면 검사가 2.5초 줄에 걸림 — su-sonja.css 320KB 가운데 설명 약 50KB · 첫 화면을 막는 파일) — {code, cut, risky}
+ *  따옴표 글 · url( ) 안은 건드리지 않음 · 두 낱말 사이 설명은 빈칸 하나로(0/**\/auto → 0 auto) · /*! 는 남김 · 설명만 있던 줄은 줄째 뺌
+ *  risky = 따옴표 글 · url( ) 안에서 /* 를 만났음(아래 맞대기를 건너뛰지 않고 원본 그대로 두는 쪽으로 씀) */
+export function slimCss(src) {
+  const s = String(src), n = s.length, out = [];
+  let i = 0, cut = 0, risky = false;
+  const sep = ch => ch === undefined || ch === '' || /[\s{};:,>()+~]/.test(ch);
+  while (i < n) {
+    const c = s[i];
+    if (c === '"' || c === "'") { let j = i + 1; while (j < n && s[j] !== c && s[j] !== '\n') j += s[j] === '\\' ? 2 : 1; const t = s.slice(i, j + 1); if (t.includes('/*')) risky = true; out.push(t); i = j + 1; continue; }
+    if ((c === 'u' || c === 'U') && /^url\(/i.test(s.slice(i, i + 4)) && (i === 0 || !/[\w-]/.test(s[i - 1]))) { // url( 따옴표 없는 주소 ) — 그 안의 /* 는 설명이 아님
+      let j = i + 4; while (j < n && /\s/.test(s[j])) j++;
+      if (s[j] === '"' || s[j] === "'") { out.push(s.slice(i, j)); i = j; continue; } // 따옴표 주소는 위 따옴표 길로
+      while (j < n && s[j] !== ')') j += s[j] === '\\' ? 2 : 1;
+      const t = s.slice(i, j + 1); if (t.includes('/*')) risky = true; out.push(t); i = j + 1; continue;
+    }
+    if (c === '/' && s[i + 1] === '*') {
+      const j = s.indexOf('*/', i + 2); if (j < 0) { out.push(s.slice(i)); break; }
+      if (s.startsWith('/*!', i)) { out.push(s.slice(i, j + 2)); i = j + 2; continue; }
+      const prev = out.length ? out[out.length - 1].slice(-1) : undefined;
+      if (!sep(prev) && !sep(s[j + 2])) out.push(' ');
+      cut++; i = j + 2; continue;
+    }
+    out.push(c); i++;
+  }
+  const lines = out.join('').split('\n'), keep = [];
+  for (const l of lines) { // 빈 줄은 뺌 · 줄 끝 빈칸은 뺌 — 앞 줄이 \ 로 끝나면(따옴표 글이 다음 줄로 이어짐) 그대로
+    const cont = keep.length > 0 && keep[keep.length - 1].endsWith('\\');
+    if (!l.trim() && !cont) continue;
+    keep.push(/\\[ \t]+$/.test(l) ? l : l.replace(/[ \t]+$/, ''));
+  }
+  return {code: keep.join('\n') + (s.endsWith('\n') ? '\n' : ''), cut, risky};
+}
+/** 꾸밈 뼈대 맞대기 — 설명을 모두 빼고(따옴표 · url 안 /* 가 없을 때만 바른 셈) 빈칸을 모두 지운 글이 같고 { } ; 수가 같은가 */
+export function sameCss(a, b) {
+  const plain = t => String(t).replace(/\/\*(?!!)[\s\S]*?\*\//g, ' ').replace(/\s+/g, ''), cnt = (t, ch) => plain(t).split(ch).length;
+  return plain(a) === plain(b) && ['{', '}', ';'].every(ch => cnt(a, ch) === cnt(b, ch));
+}
+
+/** 폴더 안 *.js · *.css(맨 위 칸만) 줄이기 — 줄인 파일 수 · 아낀 글자 수 · 원본으로 둔 파일 */
 export function slimDir(dir, {check = true} = {}) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'slim-')), kept = [];
   let files = 0, saved = 0;
@@ -86,6 +125,13 @@ export function slimDir(dir, {check = true} = {}) {
     const p = path.join(dir, f), src = fs.readFileSync(p, 'utf8'), {code, cut} = slimJs(src);
     if (!cut || code.length >= src.length) continue;
     if (check) { const t = path.join(tmp, f.replace(/\.js$/, '.mjs')); fs.writeFileSync(t, code); try { execFileSync(process.execPath, ['--check', t], {stdio: 'pipe'}); } catch { kept.push(f); continue; } }
+    fs.writeFileSync(p, code); files++; saved += Buffer.byteLength(src) - Buffer.byteLength(code);
+  }
+  // 꾸밈(주문 1204-0557) — 따옴표 · url 안에 /* 가 있던 파일 · 뼈대가 다른 파일은 원본 그대로(닫힌 쪽으로 실패)
+  for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.css')).sort()) {
+    const p = path.join(dir, f), src = fs.readFileSync(p, 'utf8'), {code, cut, risky} = slimCss(src);
+    if (!cut || code.length >= src.length) continue;
+    if (risky || (check && !sameCss(src, code))) { kept.push(f); continue; }
     fs.writeFileSync(p, code); files++; saved += Buffer.byteLength(src) - Buffer.byteLength(code);
   }
   fs.rmSync(tmp, {recursive: true, force: true});
