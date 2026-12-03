@@ -4,6 +4,7 @@
 //   3시에 찾아낸 종목을 당일 종가로 매수 하게 하자」 · 00:21 「응」 — 주문 1129-0018 · docs/design/noon-pick-2026-11-29/)
 //   장날 오후 1시 — 지금 시장 값(13:00 ~ 13:59)으로 꾀가 다시 고름(su21.py noon · 거래량 꾀 다섯 뺌) → 장부(reports/atlas11/su21/settle.json noon)에 그날 처음 한 번 적힘
 //   → 오후 2시 이 글로 알림 → 장부는 그날 종가로 삼(su21_settle.mjs BUY5_ON noon · 꾀 다섯 이상 · 꾀마다 10주)
+//   · 12월 4일부터 그날 오후 3시 바로 전 값으로 삼(주문 1204-0557 · su21_settle.mjs TIME_FROM · 바뀐 첫날 한 줄)
 //   카톡 「나에게 보내기」 글 묶음(한 통 200자 안)을 JSON 한 줄로 냄 — 보내기는 예약 작업의 카톡 도구가 함 · 이 파일은 글만 만듦(kakao_digest.mjs 와 같은 꼴)
 //   상태: buy(살 회사 있음) · none(꾀 다섯 이상이 고른 회사 없음 — 그렇다고 한 통) · holiday(장이 쉬는 날 — 0통)
 //         · wait(오늘 오후 1시 꾀가 아직 장부에 없음 — 0통 · 예약 작업이 기다렸다 다시 부름) · miss(--final 로 불렀는데도 없음 — 그렇다고 한 통)
@@ -12,7 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {BUY5_FROM, BUY5_NEED, BUY3_FROM, needOf, pick5, S36} from '../next/su21_settle.mjs';
+import {BUY5_FROM, BUY5_NEED, BUY3_FROM, needOf, pick5, S36, TIME_FROM} from '../next/su21_settle.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 export const MAX = 200, LINK = 'aaa7377.com/su/#/d';
@@ -72,11 +73,12 @@ export function buildKakao({B, day, cal = null, ops = null, sample = false, fina
   const lines = [head];
   if (day < from) lines.push(`${mdw(from).split(' ')[0]}부터 이렇게 사요.`);
   if (day === BUY3_FROM && need === needOf(day)) lines.push(`오늘부터 꾀 ${nw} 이상이면 사요. 전에는 꾀 다섯 이상이었어요.`); // 바뀐 첫날 한 줄(주문 1130-1529)
+  if (day === TIME_FROM) lines.push('오늘부터 오후 3시 바로 전 값으로 사요. 전에는 종가로 샀어요.'); // 바뀐 첫날 한 줄(주문 1204-0557)
   if (!L.rows.length) {
     lines.push(`${hmSay(r.hm)} 값으로 꾀 ${nw} 이상이 함께 고른 회사가 없어요. 그래서 오늘은 사지 않아요.`, `거래량을 보는 꾀 다섯은 빼고, 꾀 ${L.kn}가지가 골랐어요.`);
     return {ok: true, day, hm: r.hm, state: 'none', n: 0, lots: 0, kn: L.kn, messages: pack([...lines, '', ...tail])};
   }
-  lines.push(`${hmSay(r.hm)} 값으로 꾀 ${nw} 이상이 함께 고른 회사 ${L.rows.length}곳이에요.`, '오늘 종가로, 고른 꾀마다 10주씩 사요.', '');
+  lines.push(`${hmSay(r.hm)} 값으로 꾀 ${nw} 이상이 함께 고른 회사 ${L.rows.length}곳이에요.`, day >= TIME_FROM ? '오늘 오후 3시 바로 전 값으로, 고른 꾀마다 10주씩 사요.' : '오늘 종가로, 고른 꾀마다 10주씩 사요.', ''); // 주문 1204-0557
   L.rows.forEach((x, i) => lines.push(`${i + 1}. ${x.name} · 꾀 ${x.n}`));
   lines.push('', `모두 ${L.lots}번 사요.`, `거래량을 보는 꾀 다섯은 빼고, 꾀 ${L.kn}가지가 골랐어요.`);
   return {ok: true, day, hm: r.hm, state: 'buy', n: L.rows.length, lots: L.lots, kn: L.kn, messages: pack([...lines, ...tail])};

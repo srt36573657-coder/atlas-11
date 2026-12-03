@@ -182,7 +182,7 @@ test('꾀 다섯 이상만 사기(주문 1128-2046) · 오후 1시 꾀를 그날
   const S1 = siteSettle(book, L, D0, {days: {}}, '2026-11-12');
   assert.equal(S1.buys.filter(b => b[0] === D1).length, 0, '장이 끝나기 전(판 날이 11월 27일) — 오후 1시 꾀는 그날 종가가 올 때까지 기다림');
   assert.deepEqual(S1.noon, {[D1]: {hm: '13:03', g: noonG}}, '화면 자료에는 오늘 오후 1시 꾀가 먼저 보임');
-  assert.deepEqual(S.buy5, {from: '2026-11-30', need: 5, on: 'noon', next: {from: '2026-12-01', need: 3}});
+  assert.deepEqual(S.buy5, {from: '2026-11-30', need: 5, on: 'noon', next: {from: '2026-12-01', need: 3}, at: {from: '2026-12-04', hm: '14:59', prev: D1}}); // at = 12월 4일부터 오후 3시 바로 전 값(주문 1204-0557) · prev = 그날 종가로 산 마지막 오후 1시 꾀 날
   assert.deepEqual(S.pk, {[D1]: {g01: [A, Bc], g02: [A, Bc], g03: [A, Bc], g04: [A, Bc], g05: [A]}}, '장이 끝난 뒤 고른 곳(11월 30일 판부터만) — 꾀마다 그날 고른 곳 모두');
   assert.ok(Bc in S.co && A in S.co, '고른 곳 이름도 실음');
   assert.deepEqual([...pick5({g01: [A, A], g02: [A], g03: [A], g04: [A], quiet: [A, A, A]})], [], '꾀마다 한 번 · 다른 묶음은 안 셈');
@@ -204,7 +204,8 @@ test('꾀 셋 이상(주문 1130-1529 · 사장님 2026-11-30 15:29 「꾀가 3�
   assert.deepEqual(on(D2, A), ['g01', 'g02', 'g03', 'g04', 'g05']); assert.deepEqual(on(D2, Bc), ['g01', 'g02', 'g03'], '12월 1일 — 꾀 셋이 고른 회사도 꾀마다 10주');
   assert.ok(S.buys.filter(b => b[0] === D2 && b[2] === Bc).every(b => b[3] === 2020), '그날 종가');
   assert.deepEqual(on(D2, C), [], '꾀 하나가 고른 회사는 안 삼');
-  assert.deepEqual(S.buy5, {from: '2026-11-30', need: 5, on: 'noon', next: {from: '2026-12-01', need: 3}});
+  assert.deepEqual(S.buy5, {from: '2026-11-30', need: 5, on: 'noon', next: {from: '2026-12-01', need: 3}, at: {from: '2026-12-04', hm: '14:59', prev: D2}});
+  assert.ok(S.buys.filter(b => KINDS[b[1]].startsWith('g')).every(b => b[4] === '15:30'), '12월 4일 전 꾀 산 셈은 산 때 15:30(그날 종가 · 주문 1204-0557)');
 });
 
 test('오후 1시 꾀 적기(주문 1129-0018) — su21-s36.json noon · 13:00 ~ 13:59 · 판 날 뒤 장중 날 · 11월 30일부터 · 그날 처음 한 번 · 고른 회사 이름도 적음', () => {

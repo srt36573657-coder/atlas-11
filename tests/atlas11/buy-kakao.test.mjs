@@ -54,6 +54,15 @@ test('12월 1일부터 꾀 셋 이상(주문 1130-1529) — 꾀 넷 · 셋이 �
   const b3 = book(); b3.noon = {'2026-12-03': {...b3.noon[T]}};
   const r3 = buildKakao({B: b3, day: '2026-12-03', cal: {...CAL, sessions: [...CAL.sessions, '2026-12-03']}});
   assert.equal(r3.n, 3); assert.ok(!r3.messages.join('\n').includes('오늘부터 꾀 셋'), '바뀐 첫날만 한 줄');
+  assert.ok(r3.messages.join('\n').includes('오늘 종가로, 고른 꾀마다 10주씩 사요.'), '12월 3일까지는 종가');
+  // 12월 4일부터 오후 3시 바로 전 값(주문 1204-0557) · 바뀐 첫날 한 줄
+  const b4 = book(); b4.noon = {'2026-12-04': {...b4.noon[T]}, '2026-12-07': {...b4.noon[T]}};
+  const C4 = {...CAL, sessions: [...CAL.sessions, '2026-12-04', '2026-12-07']};
+  const r4 = buildKakao({B: b4, day: '2026-12-04', cal: C4}), t4 = r4.messages.join('\n');
+  assert.ok(t4.includes('오늘부터 오후 3시 바로 전 값으로 사요. 전에는 종가로 샀어요.') && t4.includes('오늘 오후 3시 바로 전 값으로, 고른 꾀마다 10주씩 사요.') && !t4.includes('오늘 종가로'), t4);
+  assert.ok(r4.messages.every(m => m.length <= MAX));
+  const t7 = buildKakao({B: b4, day: '2026-12-07', cal: C4}).messages.join('\n');
+  assert.ok(t7.includes('오늘 오후 3시 바로 전 값으로, 고른 꾀마다 10주씩 사요.') && !t7.includes('오늘부터 오후 3시'), '바뀐 첫날만 한 줄');
 });
 
 test('회사가 많으면 여러 통으로 — 둘째 통부터 「📋 이어서」 · 줄을 자르지 않음', () => {

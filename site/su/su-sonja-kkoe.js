@@ -25,6 +25,7 @@ import {coSix, coGlance, coWork, coMoney, coWatch, coPast, coLinkSec} from '/su/
 import {seriesOf, sectorText, refillOf} from '/su/su-coval-core.js';
 import {thenNowOf, w100Text} from '/su/su-note-core.js'; // 그때와 지금(주문 1130-1243 · 한눈에 7단 길 바로 아래)
 import {BUY5, ruleOf, buyRule, qtyOf} from '/su/su-buy-core.js'; // 꾀가 사는 법 글 한 곳(주문 1202-2048 — 네 곳이 같이 씀 · 법 = 정산 자료 buy5)
+import {atLine, atDay} from '/su/su-buy-core.js'; // 사고판 때 말(주문 1204-0557 — 산 때 · 판 때를 줄마다 · 날마다 카드에)
 import {WHEN_T, whenOf, whenHm, liveOfD, isLiveDay, heldLab} from '/su/su-when-core.js'; // 정산 쪽 맨 위 「몇 시 값」 띠 · 들고 있는 것 값 이름(주문 1202-1241)
 import {ledgerOf, ledFind, tradesOf, ledgerView, LEDGER_VIEWS, LEDGER_SPANS, LEDGER_RES, LEDGER_SORTS, LEDGER_PICK0, judgeOf, judgeLines, judgeTail, JUDGE_DAYS, sameAgeOf, sameText} from '/su/su-ledger-core.js'; // 장부(주문 1120-1705) · 장부에서 회사 찾기(주문 1120-1804) // 회사 쪽 값과 실적 · 더 알아보기(주문 1120-1447) // 여러 꾀가 고른 회사(주문 1120-0950) · 회사 쪽 날마다 고른 꾀 수(주문 1120-1040)
 /** 그림 속 이야기 네 막(주문 1117-0102) — 큰 그림 바로 아래 · 그림이 그 막에 오면 그 줄이 밝아짐(꾸밈 sj-story) */
@@ -480,6 +481,7 @@ const coLedRow = (t, nameOf, D = null) => { const st = stOfD(t.diff), sold = t.h
     h('p', {class: 'sj-trh'}, h('b', {text: nameOf(t.k)}), h('span', {class: 'sj-trk', text: sold ? '판 것' : '들고 있는 것'})),
     h('p', {class: 'sj-trl', 'data-f': 'buy', text: '산 날 ' + mday(t.d0) + ' · 산 값 ' + won(t.p0)}),
     h('p', {class: 'sj-trl', 'data-f': 'sell', text: sold ? '판 날 ' + mday(t.d1) + ' · 판 값 ' + won(t.p1) : heldLab(t.d1, D) + ' ' + won(t.p1)}), // 들고 있으면 그때 값 날은 「지금 값」(맨 위 띠 · 주문 1202-1241)
+    h('p', {class: 'sj-trw', 'data-f': 'when', text: atLine(t.hb, sold, t.hs, t.due)}), // 산 때 · 판 때(주문 1204-0557)
     n == null ? null : h('p', {class: 'sj-trl', 'data-f': 'days', text: (sold ? '들고 있은 날 ' : '들고 있는 날 ') + t.days + '일 · ' + (sold ? (t.how === 'c' ? '88원 줄 밑으로 내려 팔았어요' : '정한 날(' + n + '일째)에 팔았어요') : '정한 날(' + n + '일째)까지 ' + Math.max(0, n - t.days) + '일')}),
     h('p', {class: 'sj-trr sj-res', 'data-st': st}, shapeI(st), h('b', {text: pctText(t.r)}), pctText(t.r) === moved(t.diff) ? null : h('span', {class: 'sj-trm', text: moved(t.diff)}))); }; // 둘 다 「그대로예요」면 한 번만
 function coLedger(D, code, nameOf) {
@@ -495,7 +497,7 @@ function coLedger(D, code, nameOf) {
     L.length ? h('p', {class: 'sj-res sj-res-big sj-colres', 'data-st': st}, shapeI(st), h('b', {text: moved(m.d)})) : null,
     L.length ? list : h('p', {class: 'sj-svnote', text: '가짜 돈으로 이 회사를 산 적이 없어요.'}),
     L.length ? more : null,
-    h('p', {class: 'sj-note', text: L.some(t => t.how === 'c') ? '날은 장이 열린 날만 셌어요. 88원 줄은 100원에 산 것이 88원까지 내려온 값이에요. 모두 그날 마지막 값으로 10주씩 샀다고 쳤어요. 진짜 돈이 아니에요.' : '날은 장이 열린 날만 셌어요. 모두 그날 마지막 값으로 10주씩 샀다고 쳤어요. 진짜 돈이 아니에요.'}));
+    h('p', {class: 'sj-note', text: L.some(t => t.how === 'c') ? '날은 장이 열린 날만 셌어요. 88원 줄은 100원에 산 것이 88원까지 내려온 값이에요. 모두 10주씩 샀다고 쳤어요. 산 때와 판 때는 줄마다 적었어요. 진짜 돈이 아니에요.' : '날은 장이 열린 날만 셌어요. 모두 10주씩 샀다고 쳤어요. 산 때와 판 때는 줄마다 적었어요. 진짜 돈이 아니에요.'})); // 산 때 · 판 때(주문 1204-0557)
 }
 export async function vCo36(X, code) {
   const [T, co, {S}, D, days, view0] = await Promise.all([load21(X.get), X.get(coUrl(code)), X.base(), Promise.resolve(X.get(DST)).catch(() => null),
@@ -620,8 +622,8 @@ function svCompare(SV, nameOf) {
 const SV_STEPS = Object.freeze([
   ['buy', '사요', null], // 글 = 사는 법 한 곳 buyRule(정산 자료 buy5 · 주문 1202-2048) — 옛 판은 손으로 적음(주문 1128-2046 · 1129-0018 · 쉬운 말 주문 1129-1340)
   ['count', '날을 세요', '산 다음 장날이 1일째예요. 꾀마다 파는 날이 정해져 있어요.'],
-  ['day', '정한 날에 팔아요', '정한 날이 되면 그날 마지막 값으로 팔아요. 올랐든 안 올랐든 팔아요.'],
-  ['cut', '많이 내리면 바로 팔아요', '100원에 산 것이 그날 88원이거나 더 낮게 끝나면 팔아요. 정한 날 전이라도 그날 마지막 값으로 팔아요.']]);
+  ['day', '정한 날에 팔아요', '정한 날이 되면 그날 아침 9시 시초가로 팔아요. 올랐든 안 올랐든 팔아요. 시초가는 장이 열릴 때 처음 정해지는 값이에요.'], // 주문 1204-0557 — 12월 4일부터(그 전은 그날 마지막 값)
+  ['cut', '많이 내리면 바로 팔아요', '100원에 산 것이 그날 88원이거나 더 낮게 끝나면 팔아요. 정한 날 전이라도 다음 장날 아침 9시 시초가로 팔아요.']]);
 const SV_ICON = Object.freeze({buy: 'M5 12h14M12 5v14', count: 'M7 4v4M17 4v4M4 9h16M5 6h14v14H5zM9 13h2M13 13h2M9 17h2', day: 'M5 13l4 4L19 7', cut: 'M4 7l6 6 4-4 6 6M20 10v5h-5'});
 const svIcon = k => s('svg', {class: 'sj-svic', viewBox: '0 0 24 24', 'aria-hidden': 'true'}, s('path', {d: SV_ICON[k] ?? '', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}));
 function svExPic(e, buy, cutAt) { // 산 날부터 판 날까지 종가 꺾은선 — 산 날 동그라미 · 판 날 네모 · 88원 줄(점선)
@@ -642,14 +644,16 @@ function svExplain(SV, D, nameOf) {
   const exs = SV.ex.map(e => {
     const b = D.buys[e.i], x = SV.s?.[e.i] ?? D.sell?.s?.[e.i];
     if (!Array.isArray(b) || !Array.isArray(x)) return null;
-    const [dd, ki, code, buy] = b, k = D.kinds[ki], co = D.co?.[code]?.[0] ?? code, cutAt = Math.ceil(buy * SV.cut / 100), d = (x[2] - buy) * SV.q;
+    const [dd, ki, code, buy, hb] = b, k = D.kinds[ki], co = D.co?.[code]?.[0] ?? code, cutAt = Math.ceil(buy * SV.cut / 100), d = (x[2] - buy) * SV.q;
+    const open9 = x[4] === '09:00', pv = open9 ? (e.ser ?? []).filter(([, v]) => v > 0).slice(-2)[0] ?? null : null; // 9시 시초가에 판 것(주문 1204-0557) · 88원 줄 밑으로 끝난 날 = 판 날 바로 앞 종가
     return h('li', {class: 'sj-svex', 'data-kind': e.kind, 'data-k': k},
       h('p', {class: 'sj-svexh'}, h('b', {text: KIND[e.kind] ?? ''})),
       svExPic(e, buy, e.kind === 'cut' ? cutAt : null),
-      h('p', {class: 'sj-svexl', text: mday(dd) + ', 「' + nameOf(k) + '」 꾀가 ' + josa(co, '를') + ' 골랐어요. 그날 마지막 값 ' + won(buy) + '에 10주 샀어요.'}),
+      h('p', {class: 'sj-svexl', text: mday(dd) + ', 「' + nameOf(k) + '」 꾀가 ' + josa(co, '를') + ' 골랐어요. ' + (hb === '14:59' ? '오후 3시 바로 전 값 ' : '그날 마지막 값 ') + won(buy) + '에 10주 샀어요.'}),
       e.kind === 'cut'
-        ? h('p', {class: 'sj-svexl', text: x[3] + '일째인 ' + mday(x[1]) + ', 마지막 값이 ' + won(x[2]) + '이었어요. 88원 줄인 ' + won(cutAt) + '보다 낮아서 바로 팔았어요.'})
-        : h('p', {class: 'sj-svexl', text: '이 꾀는 ' + (SV.days[k] ?? x[3]) + '일째에 팔아요. ' + x[3] + '일째인 ' + mday(x[1]) + ', 마지막 값 ' + won(x[2]) + '에 팔았어요.'}),
+        ? h('p', {class: 'sj-svexl', text: open9 && pv ? mday(pv[0]) + ', 마지막 값이 ' + won(pv[1]) + '이었어요. 88원 줄인 ' + won(cutAt) + '보다 낮았어요. 그래서 ' + x[3] + '일째인 ' + mday(x[1]) + ' 아침 9시 시초가 ' + won(x[2]) + '에 팔았어요.'
+          : x[3] + '일째인 ' + mday(x[1]) + ', 마지막 값이 ' + won(x[2]) + '이었어요. 88원 줄인 ' + won(cutAt) + '보다 낮아서 바로 팔았어요.'})
+        : h('p', {class: 'sj-svexl', text: '이 꾀는 ' + (SV.days[k] ?? x[3]) + '일째에 팔아요. ' + x[3] + '일째인 ' + mday(x[1]) + ', ' + (open9 ? '아침 9시 시초가 ' : '마지막 값 ') + won(x[2]) + '에 팔았어요.'}),
       h('p', {class: 'sj-svexr sj-res', 'data-st': stOfD(d)}, shapeI(stOfD(d)), h('b', {text: moved(d)})));
   }).filter(Boolean);
   return h('section', {class: 'sj-sec sj-svx', 'aria-label': '사고 팔기 설명칸'},
@@ -662,7 +666,7 @@ function svExplain(SV, D, nameOf) {
     exs.length ? h('h3', {class: 'sj-svh3', text: '실제 보기'}) : null,
     exs.length ? h('ol', {class: 'sj-svexs'}, ...exs) : h('p', {class: 'sj-svnote', text: '아직 판 셈이 없어요. 정한 날이 지나면 실제 보기가 생겨요.'}),
     exs.length ? h('p', {class: 'sj-svlg', text: '동그라미는 산 날, 네모는 판 날이에요. 가로줄은 산 값이고, 점선은 88원 줄이에요.'}) : null,
-    h('p', {class: 'sj-svnote', text: '정한 날에 마지막 값 기록이 빠질 때가 있어요. 그러면 다음 장날 마지막 값으로 팔아요.'})));
+    h('p', {class: 'sj-svnote', text: '정한 날에 9시 시초가 기록이 빠질 때가 있어요. 거래가 멈춘 날이 그래요. 그러면 다음 장날 9시 시초가로 팔아요.'}))); // 주문 1204-0557
 }
 /** 산 회사 · 판 회사(주문 1125-1144 · 사장님 2026-11-25(서울) 11:44 「기록 탭에 말이야 그안안 탭을 두개 만들어줘 매수한종목 매동한 종목 그리고 언제 얼망에 매수해고 매도 했는지 그래서 보유기간은 몇일이였고 몇프로에 변동이 있었으며 수익은 어땠는지」)
  *  사고 팔기 셈(sell-v1 · 종가) 낱건 — 산 회사 = 아직 들고 있는 것('h') · 판 회사 = 판 것('d' 정한 날 · 'c' 88원 줄)
@@ -674,7 +678,8 @@ export function sellTrades(D) {
   D.buys.forEach((b, i) => {
     const x = SV.s[i];
     if (!Array.isArray(b) || !Array.isArray(x) || !KKOE.test(D.kinds[b[1]] ?? '') || !(b[3] > 0) || !(x[2] > 0)) return;
-    const k = D.kinds[b[1]], t = {i, k, code: b[2], co: D.co?.[b[2]]?.[0] ?? b[2], d0: b[0], p0: b[3], how: x[0], d1: x[1], p1: x[2], days: x[3], n: SV.days?.[k] ?? null, diff: (x[2] - b[3]) * q, r: x[2] / b[3] - 1};
+    const k = D.kinds[b[1]], t = {i, k, code: b[2], co: D.co?.[b[2]]?.[0] ?? b[2], d0: b[0], p0: b[3], how: x[0], d1: x[1], p1: x[2], days: x[3], n: SV.days?.[k] ?? null, diff: (x[2] - b[3]) * q, r: x[2] / b[3] - 1,
+      hb: typeof b[4] === 'string' ? b[4] : null, hs: x[0] !== 'h' && typeof x[4] === 'string' ? x[4] : null, due: x[0] === 'h' && (x[5] === 'c' || x[5] === 'd') ? x[5] : null}; // 산 때 · 판 때 · 팔 차례(주문 1204-0557)
     (x[0] === 'h' ? hold : sold).push(t);
   });
   const newer = key => (a, b) => String(b[key]).localeCompare(String(a[key])) || a.k.localeCompare(b.k) || a.code.localeCompare(b.code);
@@ -709,6 +714,7 @@ function trRow(t, mode, nameOf, PX = null, D = null) { // D = 정산 자료(들�
     h('p', {class: 'sj-trh'}, h('a', {class: 'sj-trha', href: go}, h('b', {'data-proper': '', text: t.co}), h('span', {class: 'sj-trk', text: nameOf(t.k)}), h('i', {'aria-hidden': 'true', text: '›'}))), // 회사 이름 = 남의 이름(영어판에서도 그대로 · 주문 1127-2320) · 회사 쪽 고리(주문 1201-1538)
     h('p', {class: 'sj-trl', 'data-f': 'buy', text: '산 날 ' + mday(t.d0) + ' · 산 값 ' + won(t.p0)}),
     h('p', {class: 'sj-trl', 'data-f': 'sell', text: sold ? '판 날 ' + mday(t.d1) + ' · 판 값 ' + won(t.p1) : heldLab(t.d1, D) + ' ' + won(t.p1)}), // 들고 있으면 그때 값 날은 「지금 값」(맨 위 띠 · 주문 1202-1241)
+    h('p', {class: 'sj-trw', 'data-f': 'when', text: atLine(t.hb, sold, t.hs, t.due)}), // 산 때 · 판 때(주문 1204-0557)
     h('p', {class: 'sj-trl', 'data-f': 'days', text: (sold ? '들고 있은 날 ' : '들고 있는 날 ') + t.days + '일 · ' + (sold ? (t.how === 'c' ? '88원 줄 밑으로 내려 팔았어요' : '정한 날(' + t.n + '일째)에 팔았어요') : '정한 날(' + t.n + '일째)까지 ' + Math.max(0, t.n - t.days) + '일')}),
     trPxLine(PX, t), // 그 회사 값 꺾은선(주문 1127-2306)
     h('p', {class: 'sj-trr sj-res', 'data-st': st}, shapeI(st), h('b', {text: pctText(t.r)}), h('span', {class: 'sj-trm', text: moved(t.diff)})));
@@ -726,7 +732,7 @@ export async function vTrades(X, mode = 's') {
   more.addEventListener('click', fill); fill();
   const kids = [
     pageHead({kick: '기록 · ' + (sold ? '판 회사' : '산 회사'), h1: sold ? '판 회사' : '산 회사 · 들고 있는 것', seal: sold ? '팖' : '삼', sealDn: st === 'dn',
-      say: sold ? '사고 팔기 셈으로 판 회사예요. 언제 얼마에 샀는지 적었어요. 언제 얼마에 팔았는지도 적었어요. 며칠 들고 있었는지도 적었어요.' : '사고 팔기 셈으로 사서 아직 들고 있는 회사예요. 정한 날이 오면 팔아요. 그날 마지막 값으로 팔아요.',
+      say: sold ? '사고 팔기 셈으로 판 회사예요. 언제 얼마에 샀는지 적었어요. 언제 얼마에 팔았는지도 적었어요. 며칠 들고 있었는지도 적었어요.' : '사고 팔기 셈으로 사서 아직 들고 있는 회사예요. 정한 날이 오면 팔아요. 그날 아침 9시 시초가로 팔아요.', // 주문 1204-0557
       more: [h('dl', {class: 'sj-money sj-trsum', 'data-st': st}, // 회사 수 · 그대로 · 지금 값 모두(판 돈 모두) · 판 까닭(주문 1126-2137 · 일꾼 50명이 찾은 빈 곳)
         h('dt', {text: sold ? '판 것' : '들고 있는 것'}), h('dd', {text: NF.format(M.n) + '번 · ' + NF.format(new Set(L.map(t => t.code)).size) + '곳'}),
         h('dt', {text: '오른 · 내린 · 그대로'}), h('dd', {text: NF.format(M.up) + '번 · ' + NF.format(M.dn) + '번 · ' + NF.format(M.n - M.up - M.dn) + '번'}),
@@ -735,7 +741,7 @@ export async function vTrades(X, mode = 's') {
         h('dt', {text: sold ? '판 돈 모두' : '지금 값 모두'}), h('dd', {text: won(L.reduce((x, t) => x + t.p1 * TR.q, 0))}),
         ...(sold ? [h('dt', {text: '정한 날 · 88원 줄 밑'}), h('dd', {text: NF.format(L.filter(t => t.how !== 'c').length) + '번 · ' + NF.format(L.filter(t => t.how === 'c').length) + '번'})] : [])),
         h('p', {class: 'sj-res sj-res-big', 'data-st': st}, shapeI(st), h('b', {text: (sold ? '판 것 모두 ' : '지금 값으로 모두 ') + moved(M.diff)})),
-        h('p', {class: 'sj-note', text: '날은 장이 열린 날만 셌어요. ' + (sold ? '88원 줄은 100원에 산 것이 88원까지 내려온 값이에요. ' : '') + '모두 그날 마지막 값으로 10주씩 샀다고 쳤어요. 진짜 돈이 아니에요.'})]}),
+        h('p', {class: 'sj-note', text: '날은 장이 열린 날만 셌어요. ' + (sold ? '88원 줄은 100원에 산 것이 88원까지 내려온 값이에요. ' : '') + '모두 10주씩 샀다고 쳤어요. 산 때와 판 때는 줄마다 적었어요. 진짜 돈이 아니에요.'})]}), // 산 때 · 판 때(주문 1204-0557)
     h('section', {class: 'sj-sec sj-tr', 'data-mode': sold ? 's' : 'b', 'data-n': String(L.length), 'aria-label': title + ' 낱낱이'},
       head(sold ? '팖' : '삼', sold ? '판 것' : '산 것', h('h2', {class: 'sj-h2'}, h('span', {class: 'sj-brush', text: sold ? '판 날이 늦은 것부터' : '산 날이 늦은 것부터'}), h('span', {class: 'sj-h2n', text: ' ' + NF.format(L.length) + '번'}))),
       L.length ? list : h('p', {class: 'sj-svnote', text: sold ? '아직 판 회사가 없어요.' : '지금 들고 있는 회사가 없어요.'}),
@@ -798,6 +804,7 @@ export async function vWalk(X, rest = '') {
         h('dt', {text: held ? '지금 값' : '판 날 · 판 값'}), h('dd', {text: (held ? heldLab(t.d1, D) : mday(t.d1)) + ' · 한 주 ' + won(t.p1)}),
         h('dt', {text: held ? '지금 값 모두' : '판 돈'}), h('dd', {text: won(t.p1 * q) + '(' + q + '주)'}),
         h('dt', {text: held ? '들고 있는 날' : '들고 있은 날'}), h('dd', {text: t.days + '일 · ' + (held ? '정한 날(' + t.n + '일째)까지 ' + Math.max(0, t.n - t.days) + '일' : t.how === 'c' ? '88원 줄 밑으로 내려 팔았어요' : '정한 날(' + t.n + '일째)에 팔았어요')})),
+      h('p', {class: 'sj-trw', 'data-f': 'when', text: atLine(t.hb, !held, t.hs, t.due)}), // 산 때 · 판 때(주문 1204-0557)
       h('p', {class: 'sj-wkbig', 'data-st': stOfD(m.d)}, h('span', {class: 'sj-wkbk', text: '늘고 준 돈'}), wkRes(m))); }
   const title = step + '단 · ' + (lv === 0 ? '판 것 · 들고 있는 것' : labels[lv - 1]);
   const kids = [
@@ -809,7 +816,7 @@ export async function vWalk(X, rest = '') {
       lv < 5 ? h('p', {class: 'sj-gllead', text: (lv === 0 ? '눌러서 한 단씩 들어가요. ' : '') + (lv < 4 ? '산 돈보다 많이 늘어난 차례예요.' : '산 날이 늦은 것부터예요.')}) : null,
       body,
       lv > 0 ? h('a', {class: 'sj-go sj-wkback', href: hrefs[lv - 1]}, h('span', {text: '한 단 위로'}), h('i', {'aria-hidden': 'true', text: '›'})) : null,
-      h('p', {class: 'sj-note', text: '오르면 빨강 ▲, 내리면 파랑 ▼이에요. 모두 그날 마지막 값으로 10주씩 샀다고 쳤어요. 진짜 돈이 아니에요.'})),
+      h('p', {class: 'sj-note', text: '오르면 빨강 ▲, 내리면 파랑 ▼이에요. 모두 10주씩 샀다고 쳤어요. 12월 4일부터는 오후 3시 바로 전에 사고, 아침 9시 시초가에 팔아요. 진짜 돈이 아니에요.'})), // 주문 1204-0557
     endSec(day(T?.asOf?.board), gotOf(S))];
   return frame({title: '7단 사고판 기록', page: 'walk', kids, tab: 4, rec: 7, next: lv < 5 ? null : {href: '#/l/t', label: '처음 단으로 볼까?'}, when: lv === 0 || held ? D : null}); // 판 것 길은 띠 없음(판 값뿐 · 주문 1202-1241)
 }
@@ -921,11 +928,12 @@ export function glDays(D) {
   const TR = sellTrades(D), T = D?.sell?.tt;
   if (!TR || !T || !Array.isArray(T.days)) return [];
   const all = [...TR.hold, ...TR.sold], R = T.days.map((d, i) => [d, T.c?.[i], T.v?.[i]]).filter(([d, c, v]) => typeof d === 'string' && fin(c) && c > 0 && fin(v));
+  const cntOf = (L, f) => { const m = new Map(); for (const t of L) { const hm = t[f] ?? '15:30'; m.set(hm, (m.get(hm) ?? 0) + 1); } return m; }; // 그날 산 때 · 판 때(주문 1204-0557 — 때가 없는 옛 자료는 그날 마지막 값)
   return R.map(([d, c, v], j) => {
-    const held = all.filter(t => t.d0 <= d && (t.how === 'h' || t.d1 > d)), sW = TR.sold.filter(t => t.d1 <= d).reduce((a, t) => a + t.p1 * TR.q, 0);
+    const held = all.filter(t => t.d0 <= d && (t.how === 'h' || t.d1 > d)), sW = TR.sold.filter(t => t.d1 <= d).reduce((a, t) => a + t.p1 * TR.q, 0), B = all.filter(t => t.d0 === d), S = TR.sold.filter(t => t.d1 === d);
     return {d, c, v, g: v - c, dg: j ? (v - c) - (R[j - 1][2] - R[j - 1][1]) : null, nBuy: all.filter(t => t.d0 === d).length, nSell: TR.sold.filter(t => t.d1 === d).length, nHeld: held.length, cHeld: new Set(held.map(t => t.code)).size, sW, hv: v - sW,
       buyW: all.filter(t => t.d0 === d).reduce((a, t) => a + t.p0 * TR.q, 0), sellW: TR.sold.filter(t => t.d1 === d).reduce((a, t) => a + t.p1 * TR.q, 0),
-      B: all.filter(t => t.d0 === d), S: TR.sold.filter(t => t.d1 === d), q: TR.q, nm: c => (Array.isArray(D.co?.[c]) && typeof D.co[c][0] === 'string' && D.co[c][0].trim() ? D.co[c][0].trim() : c)}; // 누르면 회사마다 산 돈 · 판 돈(주문 1201-1021)
+      B, S, atB: atDay('buy', cntOf(B, 'hb')), atS: atDay('sell', cntOf(S, 'hs')), q: TR.q, nm: c => (Array.isArray(D.co?.[c]) && typeof D.co[c][0] === 'string' && D.co[c][0].trim() ? D.co[c][0].trim() : c)}; // 누르면 회사마다 산 돈 · 판 돈(주문 1201-1021)
   });
 }
 const GL_DAY0 = 5; // 처음 보이는 날 수(새 날부터) — 나머지는 「더 보기」
@@ -1026,7 +1034,9 @@ function glDaySec(R, D = null) { // D = 정산 자료 — 맨 위 날이 장날 
         h('p', {class: 'sj-gldt', 'data-f': 'cs', text: GLD_T.fS + ' ' + won(x.sW)})),
       gldBlock(2, 'day', GLD_T.day, // 전 — 그날 하루만(주문 1201-0251) · 누르면 그날 회사마다 산 돈 · 판 돈(주문 1201-1021) · 뒤로 오면 열린 채(주문 1201-1316)
         h('p', {class: 'sj-gldt', 'data-f': 'db', text: '그날 산 돈 ' + won(x.buyW) + ' · ' + NF.format(x.nBuy) + '번'}),
+        x.atB ? h('p', {class: 'sj-gldw', 'data-f': 'dbw', text: x.atB}) : null, // 그날 산 때(주문 1204-0557 — 「오후 3시 바로 전에 샀어요」)
         h('p', {class: 'sj-gldt', 'data-f': 'ds', text: '그날 판 돈 ' + won(x.sellW) + ' · ' + NF.format(x.nSell) + '번'}),
+        x.atS ? h('p', {class: 'sj-gldw', 'data-f': 'dsw', text: x.atS}) : null, // 그날 판 때(「아침 9시 시초가에 팔았어요」)
         glDayFlow(x, back)),
       gldBlock(3, 'so', GLD_T.so, // 결 — 산 돈 모두보다 늘거나 준 돈(크게 · 늘면 빨강 ▲ · 줄면 파랑 ▼) · 그림 · 셈 한 줄 · 앞 장날보다(작게)
         h('p', {class: 'sj-gldg sj-res', 'data-st': st}, shapeI(st), h('span', {text: gldSo(x.g)})),
@@ -1104,7 +1114,7 @@ export async function vKkoeTr(X, k) {
           h('dt', {text: '산 돈'}), h('dd', {text: won(cost)}),
           h('dt', {text: '판 돈과 지금 값'}), h('dd', {text: won(val)})),
         h('p', {class: 'sj-res sj-res-big', 'data-st': st}, shapeI(st), h('b', {text: '산 돈보다 ' + (cost > 0 ? glRateT(val / cost - 1) : '0.0프로') + ' · ' + moved(diff)})),
-        h('p', {class: 'sj-note', text: '모두 그날 마지막 값으로 10주씩 샀다고 쳤어요. 진짜 돈이 아니에요. 들고 있는 것은 지금 값으로 셌어요.'})] : []}), // 「지금 값」 = 맨 위 띠(주문 1202-1241)
+        h('p', {class: 'sj-note', text: '모두 10주씩 샀다고 쳤어요. 산 때와 판 때는 줄마다 적었어요. 진짜 돈이 아니에요. 들고 있는 것은 지금 값으로 셌어요.'})] : []}), // 산 때 · 판 때(주문 1204-0557) // 「지금 값」 = 맨 위 띠(주문 1202-1241)
     ktrChart(D, k, name),
     h('section', {class: 'sj-sec sj-tr sj-ktl', 'data-k': k, 'data-n': String(L.length), 'aria-label': name + ' 사고판 회사'},
       h('h2', {class: 'sj-pfh2', text: '사고판 회사 · 들고 있는 회사'}),
@@ -1259,7 +1269,7 @@ export async function vGlance(X) {
           h('p', {class: 'sj-glsrs', text: l1}), l2 ? h('p', {class: 'sj-glsrs', text: l2}) : null); })),
     h('div', {class: 'sj-pfbody'}, box, legCap, leg),
     h('a', {class: 'sj-pfin', href: '#/l/b'}, s('svg', {class: 'sj-pfini', viewBox: '0 0 24 24', 'aria-hidden': 'true'}, s('path', {d: 'M4 20V14M9 20V10M14 20V12M19 20V6', 'stroke-width': 3, 'stroke-linecap': 'round'})), h('span', {class: 'sj-pfint'}, ins, h('span', {text: '들고 있는 회사를 낱낱이 볼까요?'})), h('i', {'aria-hidden': 'true', text: '›'})),
-    h('p', {class: 'sj-note', text: '산 것 ' + NF.format(A.n) + '번 · 들고 있는 것 ' + NF.format(A.nHold) + '번 · 판 것 ' + NF.format(A.nSold) + '번. 모두 그날 마지막 값으로 10주씩 샀다고 친 가짜 돈이에요.'}));
+    h('p', {class: 'sj-note', text: '산 것 ' + NF.format(A.n) + '번 · 들고 있는 것 ' + NF.format(A.nHold) + '번 · 판 것 ' + NF.format(A.nSold) + '번. 모두 10주씩 샀다고 친 가짜 돈이에요. 12월 4일부터는 오후 3시 바로 전에 사고, 아침 9시 시초가에 팔아요.'})); // 주문 1204-0557
   show('k');
   const keys = [{name: '그 꾀가 가장 많이 고른 분야', col: GL_K1}, {name: '두 번째로 많이 고른 분야', col: GL_K2}, {name: '나머지 분야', col: GL_ETC}];
   const kkRow = r => h('li', {class: 'sj-glk', 'data-k': r.k, 'data-n': String(r.n)},
@@ -1622,14 +1632,17 @@ export function buy5Of(g, need = BUY5.need) {
 }
 export function sellGroups(D) {
   const sl = D?.sell, B = D?.buys, K = D?.kinds; if (!sl || !Array.isArray(sl.s) || !Array.isArray(B) || !Array.isArray(K)) return null;
-  const by = new Map(); let hold = 0;
+  const by = new Map(), C = []; let hold = 0;
+  // 다음 장날이 며칠째 — 셈이 닿은 마지막 장날(sell.to · 판 날 뒤 장 중 그날일 수 있음) 다음 장날 = 장날 줄(sell.px.d)에서 산 날부터 센 날수(주문 1204-0557) · 옛 자료는 가장 늦은 종가 날 다음(x[3] + 1)
+  const PD = Array.isArray(sl.px?.d) ? sl.px.d : [], iTo = PD.indexOf(sl.to ?? D.asOf), kNext = (b, x) => { const i0 = PD.indexOf(b[0]); return iTo >= 0 && i0 >= 0 && i0 <= iTo ? iTo + 1 - i0 : Number.isInteger(x[3]) ? x[3] + 1 : null; };
   B.forEach((b, i) => { const x = sl.s[i], k = Array.isArray(b) ? K[b[1]] : null; if (!Array.isArray(x) || x[0] !== 'h' || !(b[3] > 0) || !fin(x[2]) || !/^g(0[1-9]|[12]\d|3[0-6])$/.test(String(k))) return; hold++;
-    const n = Number.isInteger(sl.days?.[k]) ? sl.days[k] : null; if (n == null || !Number.isInteger(x[3]) || n - x[3] !== 1) return;
     const nm = Array.isArray(D.co?.[b[2]]) && typeof D.co[b[2]][0] === 'string' ? D.co[b[2]][0] : b[2];
+    if (x[5] === 'c' || x[5] === 'd') { C.push({code: b[2], name: nm, r: x[2] / b[3] * 100, d: b[0], k, due: x[5]}); return; } // 다음 장날 9시 시초가에 마저 팖(88원 줄 밑으로 끝남 · 정한 날 시초가 없음 — 주문 1204-0557)
+    const n = Number.isInteger(sl.days?.[k]) ? sl.days[k] : null; if (n == null || kNext(b, x) !== n) return;
     (by.get(k) ?? by.set(k, []).get(k)).push({code: b[2], name: nm, r: x[2] / b[3] * 100, d: b[0]}); });
   const baseOf = k => (['own', 'vol', 'few'].includes(sl.base?.[k]) ? sl.base[k] : null); // 정한 날의 바탕(정산 자료 sell.base · 주문 1129-0724)
   const G = [...by.entries()].map(([k, L]) => ({k, n: sl.days[k], base: baseOf(k), L: L.sort((a, b) => a.r - b.r || (a.code < b.code ? -1 : 1))})).sort((a, b) => a.L[0].r - b.L[0].r || (a.k < b.k ? -1 : 1));
-  return {G, n: G.reduce((a, x) => a + x.L.length, 0), hold, asOf: D.asOf ?? null, rand: Number.isInteger(sl.rand) ? sl.rand : null, basis: sl.basis && typeof sl.basis === 'object' ? sl.basis : null};
+  return {G, n: G.reduce((a, x) => a + x.L.length, 0), hold, C: C.sort((a, b) => a.r - b.r || (a.code < b.code ? -1 : 1)), CC: [...C.reduce((m, c) => { const o = m.get(c.code); if (o) o.n++; else m.set(c.code, {...c, n: 1}); return m; }, new Map()).values()], asOf: sl.to ?? D.asOf ?? null, rand: Number.isInteger(sl.rand) ? sl.rand : null, basis: sl.basis && typeof sl.basis === 'object' ? sl.basis : null};
 }
 /** 팔 차례 「왜 팔아요?」(주문 1129-0724 · 사장님 2026-11-29(서울) 07:24 「왜 매도 하는지 그 이유를 기재해」)
  *  파는 날을 정한 법은 목록 위 한 칸(SELL_HOW) · 꾀 묶음마다 두 문장 = 산 날과 다음 장날이 며칠째 · 그 날수가 나온 까닭(정산 자료 sell.base · rand)
@@ -1639,7 +1652,7 @@ export function sellGroups(D) {
  *  지난 기록과 장부 규칙만 — 앞날을 맞히지 않고 사고팔기를 권하지 않음 */
 export const sellHow = (rand, bs = null) => { const B = bs && /^\d{4}-\d{2}-\d{2}$/.test(bs.from ?? '') && /^\d{4}-\d{2}-\d{2}$/.test(bs.to ?? '') && Number.isInteger(bs.days) && /^\d{4}-\d{2}-\d{2}$/.test(bs.fixed ?? '') ? bs : null; // 굳힌 판(정산 자료 sell.basis)
   return ['시장이 내리던 지난 날들을 봤어요. 그날 꾀가 고른 회사를 셌어요.', ...(B ? ['센 날은 ' + day(B.from) + '부터 ' + day(B.to) + '까지 ' + B.days + '날이에요.'] : []), '산 다음 장날에 오른 것만 봤어요. 산 값보다 높게 며칠 버텼는지 셌어요.', '꾀마다 절반이 못 넘긴 날수를 찾았어요. 그 날수를 파는 날로 정했어요.',
-    ...(Number.isInteger(rand) ? ['기록이 없거나 적은 꾀는 ' + rand + '일째에 팔아요. 아무렇게나 고른 회사의 날수예요.'] : []), ...(B ? ['이 날수는 ' + mday(B.fixed) + '에 정했어요. 새 기록이 와도 바꾸지 않아요.'] : []), '파는 날이 되면 올랐든 안 올랐든 팔아요. 그날 마지막 값으로 팔아요.',
+    ...(Number.isInteger(rand) ? ['기록이 없거나 적은 꾀는 ' + rand + '일째에 팔아요. 아무렇게나 고른 회사의 날수예요.'] : []), ...(B ? ['이 날수는 ' + mday(B.fixed) + '에 정했어요. 새 기록이 와도 바꾸지 않아요.'] : []), '파는 날이 되면 올랐든 안 올랐든 팔아요. 그날 아침 9시 시초가로 팔아요.', // 주문 1204-0557
     ...(B ? ['「어떻게 셌는지」 쪽은 날마다 새 기록으로 다시 세요. 그래서 날수가 조금 다를 수 있어요.'] : [])]; };
 export function sellWhy(x) {
   const n = x.n, ds = [...new Set(x.L.map(c => c.d))].sort().map(mday).filter(Boolean);
@@ -1651,6 +1664,7 @@ export function sellWhy(x) {
 export async function vDeal(X) {
   const [T, D, {S}] = await Promise.all([load21(X.get), X.get(DST).catch(() => null), X.base()]), g = await g36Of(X, T), gg = g.fallback ? null : g, nm = k => g.name?.[k] ?? k;
   const R5 = ruleOf(D), NO = noonOf(D, gg); // 법 = 한 곳(su-buy-core.js ruleOf · 주문 1202-2048)
+  const at3 = d => !!R5.at && /^\d{4}-\d{2}-\d{2}$/.test(String(R5.at.from ?? '')) && typeof d === 'string' && d >= R5.at.from; // 그날 오후 3시 바로 전 값으로 사나(주문 1204-0557)
   // 그날 법(주문 1130-1529 — 12월 1일부터 꾀 셋 이상 · 11월 30일은 다섯) · 고른 날이 아직 없으면 오늘 법
   const needAt = d => (R5.next && /^\d{4}-\d{2}-\d{2}$/.test(String(R5.next.from ?? '')) && Number.isInteger(R5.next.need) && typeof d === 'string' && d >= R5.next.from ? R5.next.need : R5.need);
   const NEED = needAt(NO?.day ?? new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)), B = buy5Of(NO?.g ?? null, NEED), V = sellGroups(D), bd = mday(gg?.asOf?.board), sd = mday(V?.asOf), nw = n => NUMW[n] ?? String(n);
@@ -1667,21 +1681,24 @@ export async function vDeal(X) {
   const b1 = h('button', {type: 'button', class: 'sj-ttb', role: 'tab', id: 'sj-dt1', 'aria-selected': 'true', 'aria-controls': 'sj-dp1', text: '살 차례'});
   const b2 = h('button', {type: 'button', class: 'sj-ttb', role: 'tab', id: 'sj-dt2', 'aria-selected': 'false', 'aria-controls': 'sj-dp2', text: '팔 차례'});
   const p1 = h('div', {class: 'sj-ttp', role: 'tabpanel', id: 'sj-dp1', 'aria-labelledby': 'sj-dt1', 'data-n': B ? String(B.n) : '', 'data-co': B ? String(B.G.length) : '', 'data-all': B ? String(B.all) : '', 'data-need': String(NEED), 'data-day': NO?.day ?? '', 'data-kn': NO ? String(NO.kn) : ''},
-    ...(NO && B ? [h('p', {class: 'sj-ttl', text: (mday(NO.day) ? mday(NO.day) + ' ' : '') + '오후 ' + hmSay(NO.hm) + ' 값으로 고른 회사예요. 꾀 ' + nw(NEED) + ' 이상이 함께 고른 회사만 적었어요. 그날 마지막 값으로 사요. 고른 꾀마다 10주씩 사요.'}),
+    ...(NO && B ? [h('p', {class: 'sj-ttl', text: (mday(NO.day) ? mday(NO.day) + ' ' : '') + '오후 ' + hmSay(NO.hm) + ' 값으로 고른 회사예요. 꾀 ' + nw(NEED) + ' 이상이 함께 고른 회사만 적었어요. ' + (at3(NO.day) ? '그날 오후 3시 바로 전 값으로 사요.' : '그날 마지막 값으로 사요.') + ' 고른 꾀마다 10주씩 사요.'}), // 주문 1204-0557
       h('p', {class: 'sj-ttl', text: B.G.length ? B.G.length + '곳을 모두 ' + B.n + '번 사요. 고른 꾀가 ' + nw(NEED - 1) + ' 이하인 회사 ' + (B.all - B.G.length) + '곳은 사지 않아요.' : '고른 꾀가 ' + nw(NEED - 1) + ' 이하인 회사 ' + B.all + '곳은 사지 않아요.'}),
       h('p', {class: 'sj-ttl', text: '오후 1시에는 꾀 다섯을 빼고 골라요. 그 다섯은 사고판 주식 수를 보는 꾀예요. 회사를 고른 꾀는 ' + NO.kn + '가지예요. 다음에도 장날 오후 1시에 골라요.'}),
       ...(B.G.length ? [h('p', {class: 'sj-ttl', text: '고른 꾀가 많은 회사가 맨 위예요. 회사를 누르면 「왜 사?」 질문으로 가요.'}), h('ol', {class: 'sj-dgo'}, ...B.G.map(row5))]
         : [h('p', {class: 'sj-ttw', text: '이날은 꾀 ' + nw(NEED) + ' 이상이 함께 고른 회사가 없어요. 그래서 사지 않아요.'})])]
       : [h('p', {class: 'sj-ttl sj-tt5', text: '이 규칙은 ' + (mday(R5.from) || R5.from) + '부터 써요. 그 전에는 장이 끝난 뒤에 꾀가 회사를 골랐어요. 고른 회사를 그날 마지막 값으로 모두 샀어요.'}),
-        h('p', {class: 'sj-ttw', text: (mday(R5.from) || R5.from) + '부터는 장날 오후 1시에 꾀가 회사를 골라요. 꾀 ' + nw(NEED) + ' 이상이 함께 고른 회사만 사요. 그날 마지막 값으로 사요. 아직 고른 날이 없어요.'})]));
+        h('p', {class: 'sj-ttw', text: (mday(R5.from) || R5.from) + '부터는 장날 오후 1시에 꾀가 회사를 골라요. 꾀 ' + nw(NEED) + ' 이상이 함께 고른 회사만 사요. ' + (at3(new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)) ? '그날 오후 3시 바로 전 값으로 사요.' : '그날 마지막 값으로 사요.') + ' 아직 고른 날이 없어요.'})]));
   const p2 = h('div', {class: 'sj-ttp', role: 'tabpanel', id: 'sj-dp2', 'aria-labelledby': 'sj-dt2', hidden: true, 'data-n': V ? String(V.n) : '', 'data-hold': V ? String(V.hold) : ''},
     ...(!V ? [h('p', {class: 'sj-ttw', text: '가짜 돈 기록장을 받지 못했어요. 억지로 채우지 않았어요.'})]
-      : [h('p', {class: 'sj-ttl', text: (sd ? sd + '에 ' : '') + '가짜 돈으로 들고 있는 것은 ' + V.hold + '개예요. 그 가운데 ' + V.n + '개는 다음 장날이 파는 날이에요. 그날 마지막 값으로 팔아요.'}),
-        h('p', {class: 'sj-ttl', text: '100원에 산 것이 그날 88원까지 내려가 끝나면 팔아요. 파는 날이 오기 전이라도 그날 팔아요. 잃는 돈이 너무 커지지 않게 정한 규칙이에요.'}),
+      : [h('p', {class: 'sj-ttl', text: (sd ? sd + '에 ' : '') + '가짜 돈으로 들고 있는 것은 ' + V.hold + '개예요. 그 가운데 ' + V.n + '개는 다음 장날이 파는 날이에요. 그날 아침 9시 시초가로 팔아요.'}), // 주문 1204-0557
+        h('p', {class: 'sj-ttl', text: '100원에 산 것이 그날 88원까지 내려가 끝나면 팔아요. 파는 날이 오기 전이라도 다음 장날 아침 9시 시초가로 팔아요. 잃는 돈이 너무 커지지 않게 정한 규칙이에요.'}), // 주문 1204-0557
         ...(V.n ? [h('div', {class: 'sj-dgyt', 'data-rand': V.rand == null ? '' : String(V.rand)}, h('p', {class: 'sj-dgyth', text: '파는 날은 이렇게 정했어요'}), ...sellHow(V.rand, V.basis).map(t => h('p', {class: 'sj-dgytl', text: t})),
             h('a', {class: 'sj-dgya', href: '#/l/d', text: '어떻게 셌는지 보기'})),
           h('p', {class: 'sj-ttl', text: '꾀마다 「왜 팔아요?」를 적었어요. 지금 값이 낮은 것부터예요.'}), h('ol', {class: 'sj-dgo'}, ...V.G.map(groupS))]
-          : [h('p', {class: 'sj-ttw', text: '다음 장날이 파는 날인 것이 없어요.'})])]));
+          : [h('p', {class: 'sj-ttw', text: '다음 장날이 파는 날인 것이 없어요.'})]),
+        ...(V.C?.length ? [h('div', {class: 'sj-dgc', 'data-n': String(V.C.length)}, h('p', {class: 'sj-dgyth', text: '다음 장날 아침 9시 시초가에 마저 파는 것 ' + V.C.length + '개'}), // 주문 1204-0557
+          ...(V.C.some(c => c.due === 'c') ? [h('p', {class: 'sj-dgytl', text: '88원 줄 밑으로 끝난 것이에요.'})] : []), ...(V.C.some(c => c.due === 'd') ? [h('p', {class: 'sj-dgytl', text: '정한 날에 9시 시초가가 없어 아직 못 판 것이에요.'})] : []),
+          h('ul', {class: 'sj-dgl'}, ...V.CC.map(c => h('li', {}, h('a', {class: 'sj-dc', href: '#/c/' + c.code, 'aria-label': c.name + ' — 회사 쪽'}, h('b', {'data-proper': '', text: c.name}), h('span', {class: 'sj-dcv'}, h('span', {text: ' 100원이 '}), dv(c.r)), c.n > 1 ? h('span', {class: 'sj-dcv', text: ' · ' + c.n + '번'}) : null)))))] : [])])); // 회사마다 한 칸(여러 꾀가 산 회사는 「· ○번」 · 값은 가장 낮은 것)
   const show = n => { b1.setAttribute('aria-selected', String(n === 1)); b2.setAttribute('aria-selected', String(n === 2)); p1.hidden = n !== 1; p2.hidden = n !== 2; };
   b1.addEventListener('click', () => show(1)); b2.addEventListener('click', () => show(2));
   const kids = [

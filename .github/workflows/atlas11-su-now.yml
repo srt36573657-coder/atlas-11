@@ -45,6 +45,14 @@ jobs:
         run: node scripts/atlas11/next/su_now_wait.mjs
       - name: 지금 시장 받기(지수 · 사고판 돈 · 판 회사 그때 값)
         run: node scripts/atlas11/next/su_now.mjs
+      # 사고팔기 때 값(주문 1204-0557 · 사장님 2026-12-04(서울) 05:57 「그러면 이제부터 마수 매도를 가장 유릴한 시간에 몯 하게 시스템을 수정하라 그리고 매수 매도 시간을 기록 하라」 · 06:02 「응」
+      #   — docs/design/time-2026-12-04/order-0557.txt · scripts/atlas11/next/su_bars.mjs · 시험 tests/atlas11/su-time.test.mjs)
+      #   판 회사 · 장부 회사마다 네이버 분봉(한국거래소만)에서 9시 시초가(09:01 회차부터) · 3시 바로 전 값(15:01 회차부터 · 14:59 봉까지)을 받아 reports/atlas11/su-now/bars/<날>.json
+      #   · 빠진 날은 12월 4일부터 9 달력 날 안에서 다시 받음 · 한 번 적은 값은 고치지 않음 · 못 받아도 다음 걸음(넣기 · 올리기)은 그대로(continue-on-error)
+      - name: 사고팔기 때 값 받기(9시 시초가 · 3시 바로 전 값)
+        continue-on-error: true
+        timeout-minutes: 20
+        run: node scripts/atlas11/next/su_bars.mjs
       - name: 적은 것 넣기
         shell: bash
         run: |
