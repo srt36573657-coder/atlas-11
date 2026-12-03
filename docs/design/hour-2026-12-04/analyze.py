@@ -1,8 +1,9 @@
-# 몇 시에 사면 가장 쌌나 — 1년 · 364곳 · 여덟 때(주문 1204-0421)
+# 몇 시에 사면 가장 쌌나 — 1년 · 364곳 · 여덟 때(주문 1204-0421) · --sell 이면 몇 시에 팔면 가장 비쌌나(주문 1204-0519)
 #   잣대 r_T = 그 때 값 ÷ 그날 종가 − 1(프로) — 0보다 작으면 종가보다 싸게 산 것 · 가장 작은 평균이 1등(가장 유리)
 #   교차 검증: 장날을 다시 뽑기 1000번(장날째로 · 같은 날 회사끼리 함께 움직이는 것을 지킴) · 장날 반 나누기 1000번 · 회사 반 나누기 1000번 · 앞 반년 → 뒤 반년
 #   눈 100개(렌즈): 시장 · 크기 · 종류 · 업종 · 요일 · 달 · 철 · 반년 · 시장 오른 날 · 내린 날 · 시가 틈 · 전날 · 출렁임 · 값 높이 · 거래량 · 달 처음과 끝 · 옵션 만기 · 긴 쉼 뒤 · …
-#   쓰는 법: python3 analyze.py <days.csv.gz> <out dir> [씨앗] [--clean]
+#   --sell: 1등 = 가장 큰 평균(종가보다 비싸게 판 것) · 다시 뽑기 · 반 나누기 · 앞뒤 반년 · 달 · 눈 100개 모두 가장 큰 쪽으로 · 같은 씨앗이면 같은 천 번 뽑기를 파는 잣대로 다시 봄
+#   쓰는 법: python3 analyze.py <days.csv.gz> <out dir> [씨앗] [--clean] [--sell]
 import json, os, sys
 import numpy as np
 import pandas as pd
@@ -10,6 +11,8 @@ import pandas as pd
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
 SRC, OUT = ARGS[:2]
 SEED = int(ARGS[2]) if len(ARGS) > 2 else 20261204
+SELL = '--sell' in sys.argv  # 파는 때(주문 1204-0519) — 1등을 가장 큰 평균으로
+pick = (lambda a, axis=None: np.argmax(a, axis)) if SELL else (lambda a, axis=None: np.argmin(a, axis))
 CLEAN = '--clean' in sys.argv  # 깨끗한 날만: 1일 막대 시가 = 9시 막대 첫 값 · 야후 종가 = 우리 종가(네이버) · 종가가 소수 아님(배당 · 증자로 고친 값이 아님)
 os.makedirs(OUT, exist_ok=True)
 T8 = ['t0900', 't1000', 't1100', 't1200', 't1300', 't1400', 't1500', 't1530']
@@ -65,19 +68,19 @@ def stats(sub, B=1000, rng=None):
     m = S.sum(0) / max(N.sum(), 1)
     out = {'n': int(N.sum()), 'days': int(keep.sum()), 'codes': int(sub['code'].nunique()), 'mean': [round(float(x), 4) for x in m],
            'median': [round(float(x), 4) for x in sub[R].median()], 'cheaper': [round(float(x), 4) for x in (sub[R] < 0).mean()],
-           'win': T8[int(np.argmin(m))]}
+           'dearer': [round(float(x), 4) for x in (sub[R] > 0).mean()], 'win': T8[int(pick(m))]}
     if B and keep.sum() >= 10:
         rng = rng or np.random.default_rng(SEED)
         W = rng.multinomial(len(N), np.full(len(N), 1 / len(N)), size=B)       # 장날째로 다시 뽑기
         M = (W @ S) / (W @ N)[:, None]
-        w = np.argmin(M, 1)
+        w = pick(M, 1)
         out['boot_win'] = {T8[k]: round(float((w == k).mean()), 4) for k in range(8) if (w == k).any()}
         out['boot_ci'] = [[round(float(np.percentile(M[:, k], 2.5)), 4), round(float(np.percentile(M[:, k], 97.5)), 4)] for k in range(8)]
-        out['boot_same'] = round(float((w == np.argmin(m)).mean()), 4)
+        out['boot_same'] = round(float((w == pick(m)).mean()), 4)
     return out
 
 rng = np.random.default_rng(SEED)
-res = {'order': '1204-0421', 'src': 'Yahoo Finance chart v8 60m · 1d(1년) → build.py', 'seed': SEED, 'times': T8, 'ko': KO,
+res = {'order': '1204-0519' if SELL else '1204-0421', 'side': 'sell' if SELL else 'buy', 'src': 'Yahoo Finance chart v8 60m · 1d(1년) → build.py', 'seed': SEED, 'times': T8, 'ko': KO,
        'span': [str(days[0])[:10], str(days[-1])[:10]], 'days': len(days), 'codes': int(df['code'].nunique()), 'rows': len(df), 'clean': CLEAN, 'rows_before_clean': ALLN}
 res['all'] = stats(df, 1000, rng)
 # 무게를 달리 — 회사마다 같은 무게 · 장날마다 같은 무게 · 끝 5프로 자른 평균
@@ -88,6 +91,8 @@ res['trim5'] = [round(float(x), 4) for x in [df[c].clip(df[c].quantile(.05), df[
 P = df[T8].values
 low = np.argmin(P, 1)
 res['cheapest_share'] = {T8[k]: round(float((low == k).mean()), 4) for k in range(8)}
+high = np.argmax(P, 1)  # 가장 비싼 때(파는 쪽)
+res['dearest_share'] = {T8[k]: round(float((high == k).mean()), 4) for k in range(8)}
 # 다음 날 종가까지 들고 있었다면(산 때만 다르고 판 때는 같음)
 nx = df.dropna(subset=['next'])
 res['next_close'] = [round(float(((nx['next'] / nx[t] - 1) * 100).mean()), 4) for t in T8]
@@ -102,9 +107,9 @@ def half_days(B=1000):
     for _ in range(B):
         p = rng.permutation(len(days)); a, b = p[: len(p) // 2], p[len(p) // 2:]
         ma = S[a].sum(0) / N[a].sum(); mb = S[b].sum(0) / N[b].sum()
-        wa, wb = int(np.argmin(ma)), int(np.argmin(mb)); same += wa == wb; adv.append(mb[wa])
+        wa, wb = int(pick(ma)), int(pick(mb)); same += wa == wb; adv.append(mb[wa])
     adv = np.array(adv)
-    return {'same': round(same / B, 4), 'adv_mean': round(float(adv.mean()), 4), 'adv_neg': round(float((adv < 0).mean()), 4)}
+    return {'same': round(same / B, 4), 'adv_mean': round(float(adv.mean()), 4), 'adv_neg': round(float((adv < 0).mean()), 4), 'adv_pos': round(float((adv > 0).mean()), 4)}
 def half_codes(B=1000):
     codes = np.array(sorted(df['code'].unique())); cidx = df['code'].map({c: i for i, c in enumerate(codes)}).values
     CS = np.zeros((len(codes), 8)); CN = np.zeros(len(codes))
@@ -113,17 +118,17 @@ def half_codes(B=1000):
     for _ in range(B):
         p = rng.permutation(len(codes)); a, b = p[: len(p) // 2], p[len(p) // 2:]
         ma = CS[a].sum(0) / CN[a].sum(); mb = CS[b].sum(0) / CN[b].sum()
-        wa, wb = int(np.argmin(ma)), int(np.argmin(mb)); same += wa == wb; adv.append(mb[wa])
+        wa, wb = int(pick(ma)), int(pick(mb)); same += wa == wb; adv.append(mb[wa])
     adv = np.array(adv)
-    return {'same': round(same / B, 4), 'adv_mean': round(float(adv.mean()), 4), 'adv_neg': round(float((adv < 0).mean()), 4)}
+    return {'same': round(same / B, 4), 'adv_mean': round(float(adv.mean()), 4), 'adv_neg': round(float((adv < 0).mean()), 4), 'adv_pos': round(float((adv > 0).mean()), 4)}
 res['cv_half_days'] = half_days()
 res['cv_half_codes'] = half_codes()
 h = len(days) // 2
 m1 = S[:h].sum(0) / N[:h].sum(); m2 = S[h:].sum(0) / N[h:].sum()
-res['walk'] = {'first': [round(float(x), 4) for x in m1], 'second': [round(float(x), 4) for x in m2], 'win_first': T8[int(np.argmin(m1))], 'win_second': T8[int(np.argmin(m2))],
+res['walk'] = {'first': [round(float(x), 4) for x in m1], 'second': [round(float(x), 4) for x in m2], 'win_first': T8[int(pick(m1))], 'win_second': T8[int(pick(m2))],
                'span_first': [str(days[0])[:10], str(days[h - 1])[:10]], 'span_second': [str(days[h])[:10], str(days[-1])[:10]]}
 # 달마다 1등
-res['by_month_win'] = {ym: T8[int(np.argmin(g[R].mean().values))] for ym, g in df.groupby('ym')}
+res['by_month_win'] = {ym: T8[int(pick(g[R].mean().values))] for ym, g in df.groupby('ym')}
 
 # 눈 100개
 q = lambda s, k: pd.qcut(s, k, labels=False, duplicates='drop')

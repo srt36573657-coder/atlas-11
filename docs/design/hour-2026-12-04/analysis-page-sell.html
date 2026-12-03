@@ -1,0 +1,252 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+/* VOICE work — 장부를 읽는 사람에게 한 가지 답
+   IDEA 하루 장 시간표: 9시부터 종가까지 여덟 칸, 칸마다 종가보다 비쌌나 쌌나
+   PICTURE 때 여덟 줄의 가운데 금 막대(오른쪽 = 종가보다 더 받음)
+   COLOUR 판 색 그대로 · 더 받음 = 첫 계열 색 · 덜 받음 = 흐린 색
+   TYPE 제목 · 큰 숫자 = 세리프 400 · 나머지 = 산스 17
+   LAYOUT 위 = 답 한 줄과 숫자 넷 · 아래 = 큰 막대 · 천 번 · 시장 두 칸 · 일꾼 백 명 */
+.bt { font-family: var(--font-anthropic-sans); color: var(--color-fg); font-size: 17px; line-height: 1.6; display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
+.bt h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.2; margin: 0; text-wrap: balance; }
+.bt h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); line-height: 1.35; margin: 0; text-wrap: balance; }
+.bt p { margin: 0; max-width: 44em; }
+.bt b { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bt-head, .bt-sec { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+.bt-lede { font-size: 1.2em; line-height: 1.5; }
+.bt-mut { color: var(--color-fg-muted); }
+.bt-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: var(--cds-gap-md); }
+.bt-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bt-tile .k { color: var(--color-fg-muted); }
+.bt-tile .v { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 2em; line-height: 1.2; }
+.bt-tile .v b { font-weight: 400; }
+.bt-box { position: relative; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.bt-rows { position: relative; display: flex; flex-direction: column; gap: 4px; min-height: 300px; }
+.bt-rows.short { min-height: 0; }
+.bt-row { display: grid; grid-template-columns: 6.6em minmax(0, 1fr) 6.2em; align-items: center; gap: var(--cds-gap-sm); padding: 5px 4px; border-radius: 6px; }
+.bt-row:hover, .bt-row.on { background: var(--color-bg); }
+.bt-lab { display: flex; flex-direction: column; line-height: 1.25; }
+.bt-tag { font-size: 15px; color: var(--color-fg-muted); }
+.bt-row.hi .bt-lab, .bt-row.hi .bt-val { font-weight: var(--cds-font-weight-medium); }
+.bt-track { position: relative; height: 22px; }
+.bt-zero { position: absolute; top: -4px; bottom: -4px; left: 50%; border-left: 1px solid var(--cds-chart-axis); }
+.bt-track.one .bt-zero { left: 0; }
+.bt-bar { position: absolute; top: 3px; height: 16px; border-radius: 4px; background: var(--cds-chart-muted); }
+.bt-bar.good { background: var(--bt-c0); }
+.bt-val { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bt-tip { position: absolute; z-index: 3; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 8px 12px; font-size: 16px; line-height: 1.45; max-width: min(300px, 90%); }
+.bt-tip .t2 { color: var(--cds-text-secondary); }
+.bt-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: var(--cds-gap-md); }
+.bt-pair h3 { font-size: 1.05em; font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
+.bt-fail { color: var(--color-fg-muted); }
+.bt-scroll { overflow-x: auto; }
+.bt table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+.bt th, .bt td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.bt th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); }
+.bt td.n, .bt th.n { text-align: right; white-space: nowrap; }
+.bt details { border-top: 1px solid var(--color-border-line); padding-block-start: var(--cds-gap-md); }
+.bt summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); min-height: 48px; display: flex; align-items: center; }
+.bt ol { margin: var(--cds-gap-sm) 0 0; padding-inline-start: 1.3em; display: flex; flex-direction: column; gap: 6px; max-width: 44em; }
+.bt-safe { color: var(--color-fg-muted); }
+@media (max-width: 420px) { .bt-row { grid-template-columns: 5.9em minmax(0, 1fr) 5.8em; } .bt-tile .v { font-size: 1.7em; } }
+</style>
+
+<div class="bt">
+  <header class="bt-head" id="top">
+    <h1>언제 팔면 비쌌나</h1>
+    <p class="bt-lede">지난 1년, 아침 9시 시초가에 판 값이 종가보다 평균으로 가장 비쌌어요. 오후 3시 바로 전은 가장 쌌어요.</p>
+    <p class="bt-mut">고르신 회사 <b data-draw="num" data-source="facts" data-field="codes" data-row="0">—</b>곳을 <b data-draw="num" data-source="facts" data-field="start_ko" data-row="0">—</b>부터 <b data-draw="num" data-source="facts" data-field="end_ko" data-row="0">—</b>까지 장날 <b data-draw="num" data-source="facts" data-field="days" data-row="0">—</b>날 동안 봤어요. 같은 날 같은 회사를 여러 때에 팔았다고 치고 <b data-draw="num" data-source="facts" data-field="rows" data-row="0">—</b>번 견줬어요.</p>
+  </header>
+
+  <section class="bt-tiles" id="tiles">
+    <div class="bt-tile" id="tile-open"><span class="k">9시 시초가에 팔면</span><span class="v">약 <b data-draw="num" data-source="facts" data-field="more_open" data-row="0">—</b>원 더 받음</span><span class="bt-mut">만 원어치마다 종가보다 · 1년 평균</span></div>
+    <div class="bt-tile" id="tile-three"><span class="k">3시 바로 전에 팔면</span><span class="v">약 <b data-draw="num" data-source="facts" data-field="less_three" data-row="0">—</b>원 덜 받음</span><span class="bt-mut">만 원어치마다 종가보다 · 1년 평균</span></div>
+    <div class="bt-tile" id="tile-boot"><span class="k">천 번 다시 세어 보니</span><span class="v"><b data-draw="num" data-source="facts" data-field="boot_open" data-row="0">—</b>번</span><span class="bt-mut">9시가 가장 비쌌어요 · 종가는 <b data-draw="num" data-source="facts" data-field="boot_close" data-row="0">—</b>번</span></div>
+    <div class="bt-tile" id="tile-lens"><span class="k">일꾼 백 명이 나눠 보니</span><span class="v"><b data-draw="num" data-source="facts" data-field="lens_open" data-row="0">—</b>묶음</span><span class="bt-mut"><b data-draw="num" data-source="facts" data-field="lens_used" data-row="0">—</b>묶음 가운데 9시가 가장 비쌌어요 · 틀린 셈 <b data-draw="num" data-source="facts" data-field="checker_diff" data-row="0">—</b></span></div>
+  </section>
+
+  <section class="bt-sec" id="all">
+    <h2>때마다 종가보다 몇 원 더 받았나</h2>
+    <p class="bt-mut">만 원어치를 팔았다고 치고 1년을 평균했어요. 막대가 가운데 금 오른쪽이면 종가보다 더 받았고, 왼쪽이면 덜 받았어요. 줄을 누르면 더 보여요.</p>
+    <div class="bt-box"><div class="bt-rows dash-skeleton" data-draw="bars" data-slice="all" data-scale="all" data-source="curves"></div></div>
+  </section>
+
+  <section class="bt-sec" id="boot">
+    <h2>천 번 다시 세어도 9시였어요</h2>
+    <p class="bt-mut">장날을 천 번 다시 뽑아 셌어요. 뽑을 때마다 가장 비쌌던 때가 몇 번이었는지예요. 회사를 반씩 천 번 나눠 셌을 때도 <b data-draw="num" data-source="facts" data-field="half_code_pos" data-row="0">—</b>번 모두, 한쪽에서 고른 때가 다른 쪽에서도 종가보다 비쌌어요.</p>
+    <div class="bt-box"><div class="bt-rows dash-skeleton" data-draw="boot" data-source="curves"></div></div>
+  </section>
+
+  <section class="bt-sec" id="market">
+    <h2>시장이 오른 날만은 종가가 가장 비쌌어요</h2>
+    <p class="bt-mut">시장이 내린 날은 9시가 훨씬 비쌌어요. 그날 시장이 오를지 내릴지는 장이 끝나야 알아서, 아침에 미리 고르는 데는 쓸 수 없어요.</p>
+    <div class="bt-pair">
+      <div class="bt-box" id="market-up"><h3>시장 오른 날 · <b data-draw="num" data-source="curves" data-field="days" data-where="slice=up&amp;t=t0900">—</b>날</h3><div class="bt-rows dash-skeleton" data-draw="bars" data-slice="up" data-scale="up down" data-source="curves"></div></div>
+      <div class="bt-box" id="market-down"><h3>시장 내린 날 · <b data-draw="num" data-source="curves" data-field="days" data-where="slice=down&amp;t=t0900">—</b>날</h3><div class="bt-rows dash-skeleton" data-draw="bars" data-slice="down" data-scale="up down" data-source="curves"></div></div>
+    </div>
+  </section>
+
+  <section class="bt-sec" id="lenses">
+    <h2>일꾼 백 명이 묶음을 나눠 봤어요</h2>
+    <p>업종, 회사 크기, 요일, 달, 9시 시작 틈처럼 <b data-draw="num" data-source="facts" data-field="lens_used" data-row="0">—</b>묶음으로 나눴어요. 팔기 전에 알 수 있는 <b data-draw="num" data-source="facts" data-field="known_used" data-row="0">—</b>묶음 가운데 <b data-draw="num" data-source="facts" data-field="known_open" data-row="0">—</b>묶음에서 9시가 가장 비쌌어요. 종가가 가장 비싼 묶음은 <b data-draw="num" data-source="facts" data-field="known_close" data-row="0">—</b>묶음이었어요.</p>
+    <div class="bt-box"><div class="bt-rows dash-skeleton" data-draw="tally" data-source="lenses"></div></div>
+    <details id="lens-table">
+      <summary>묶음 99개 모두 보기</summary>
+      <p class="bt-mut">값은 만 원어치마다 종가보다 몇 원인지예요. 더하기는 종가보다 더 받음, 빼기는 덜 받음이에요. 풀이용 두 묶음은 그날 끝을 알아야 나뉘어서 셈에 넣지 않았어요.</p>
+      <div class="bt-scroll"><table data-source="lenses" data-row-key="id">
+        <thead><tr><th data-field="id" class="n">번호</th><th data-field="name">묶음</th><th data-field="win_ko">가장 비싸게 판 때</th><th data-field="won_open" class="n">9시</th><th data-field="won_three" class="n">3시 바로 전</th><th data-field="boot_per100" class="n">천 번 중 1등 몫(백에)</th><th data-field="checker_same">다시 센 일꾼</th></tr></thead>
+        <tbody data-draw="ltable"></tbody>
+      </table></div>
+    </details>
+  </section>
+
+  <section class="bt-sec" id="how">
+    <details>
+      <summary>이렇게 셌어요</summary>
+      <ol>
+        <li>야후에서 회사마다 1년치 한 시간 값과 하루 값을 받았어요.</li>
+        <li>9시는 장 처음 값(시초가)이에요. 10시부터 2시까지는 그 시각 바로 전 마지막 값이에요.</li>
+        <li>3시 바로 전은 2시 막대의 마지막 값(2시 59분쯤)이에요. 종가는 3시 30분 장 끝 값이에요.</li>
+        <li>우리 종가와 다른 줄(값이 고쳐진 날)은 뺐어요. 씨씨에스 한 곳은 자료가 없어 뺐어요.</li>
+        <li>그때 판 값을 그날 종가와 견줘, 만 원어치마다 몇 원 더 받았는지 평균했어요.</li>
+        <li>장날을 천 번 다시 뽑아 셌고, 앞 반년과 뒤 반년도 따로 셌어요. 앞 반년은 <b data-draw="num" data-source="facts" data-field="walk_first" data-row="0">—</b>, 뒤 반년은 <b data-draw="num" data-source="facts" data-field="walk_second" data-row="0">—</b>가 가장 비쌌어요.</li>
+        <li>따로 한 일꾼이 받은 자료에서 처음부터 다시 만들어 셌어요(장날 <b data-draw="num" data-source="facts" data-field="rebuild_days" data-row="0">—</b>날). 그래도 9시 시초가에 판 값이 가장 비쌌어요(천 번 중 <b data-draw="num" data-source="facts" data-field="rebuild_boot_open" data-row="0">—</b>번).</li>
+        <li>9시는 하루에 가장 비싼 때가 된 날이 백 번에 <b data-draw="num" data-source="facts" data-field="open_dearest_share" data-row="0">—</b>번으로 가장 많았어요. 종가보다 비싸게 판 날도 백 번에 <b data-draw="num" data-source="facts" data-field="dearer_open" data-row="0">—</b>번이었어요.</li>
+      </ol>
+    </details>
+  </section>
+
+  <p class="bt-safe">지난 기록을 센 것이에요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.</p>
+</div>
+
+<script>
+{
+  const root = document.querySelector('.bt');
+  if (root) root.style.setProperty('--bt-c0', dash.colors[0]);
+  const won = (v) => { const a = Math.round(Math.abs(+v)); return +v === 0 ? '기준' : a + '원 ' + (+v > 0 ? '더 받음' : '덜 받음'); };
+  const span = (lo, hi) => {
+    const a = Math.round(Math.abs(+lo)), b = Math.round(Math.abs(+hi));
+    if (+hi < 0) return b + '원 ~ ' + a + '원 덜 받음';
+    if (+lo > 0) return a + '원 ~ ' + b + '원 더 받음';
+    return won(lo) + ' ~ ' + won(hi);
+  };
+  const ga = (w) => { const c = w.charCodeAt(w.length - 1) - 0xac00; return c >= 0 && c < 11172 && c % 28 !== 0 ? '이' : '가'; };
+  const fmt = (v) => (typeof v === 'number' ? (Math.abs(v) >= 1000 ? d3.format(',')(v) : String(v)) : String(v ?? '—'));
+  const state = (el, s) => {
+    el.classList.toggle('dash-skeleton', s.status === 'loading');
+    if (s.status === 'ok') return true;
+    el.replaceChildren();
+    if (s.status === 'error') { const p = document.createElement('p'); p.className = 'bt-fail'; p.textContent = '이 칸의 자료를 못 읽었어요.'; el.append(p); }
+    return false;
+  };
+
+  dash.draw('num', (el) => {
+    const s = dash.data(el.dataset.source);
+    if (s.status !== 'ok' || !s.data.length) { el.textContent = '—'; return; }
+    let row = null;
+    if (el.dataset.row != null) row = s.data[+el.dataset.row];
+    else if (el.dataset.where) {
+      const want = el.dataset.where.split('&').map((p) => p.split('='));
+      row = s.data.find((r) => want.every(([k, v]) => String(r[k]) === decodeURIComponent(v)));
+    }
+    el.textContent = row ? fmt(row[el.dataset.field]) : '—';
+  });
+
+  // 줄 막대 하나 — items: {label, tag, hi, left, width, good, val, tip1, tip2}
+  function rows(el, items, one) {
+    el.replaceChildren();
+    const tip = document.createElement('div'); tip.className = 'bt-tip'; tip.hidden = true;
+    const show = (row, it) => {
+      el.querySelectorAll('.bt-row.on').forEach((r) => r.classList.remove('on'));
+      row.classList.add('on');
+      const a = document.createElement('div'); a.textContent = it.tip1;
+      const b = document.createElement('div'); b.className = 't2'; b.textContent = it.tip2 || '';
+      tip.replaceChildren(a, b); tip.hidden = false;
+      const top = row.offsetTop + row.offsetHeight + 4;
+      tip.style.top = (top + tip.offsetHeight > el.clientHeight + 40 ? row.offsetTop - tip.offsetHeight - 4 : top) + 'px';
+      tip.style.left = Math.max(0, Math.min(el.clientWidth - tip.offsetWidth, row.offsetLeft + el.clientWidth * 0.25)) + 'px';
+    };
+    items.forEach((it) => {
+      const r = document.createElement('div'); r.className = 'bt-row' + (it.hi ? ' hi' : ''); r.tabIndex = 0;
+      const lab = document.createElement('span'); lab.className = 'bt-lab';
+      const l1 = document.createElement('span'); l1.textContent = it.label; lab.append(l1);
+      if (it.tag) { const t = document.createElement('span'); t.className = 'bt-tag'; t.textContent = it.tag; lab.append(t); }
+      const tr = document.createElement('span'); tr.className = 'bt-track' + (one ? ' one' : '');
+      const z = document.createElement('span'); z.className = 'bt-zero';
+      const bar = document.createElement('span'); bar.className = 'bt-bar' + (it.good ? ' good' : '');
+      bar.style.left = it.left + '%'; bar.style.width = Math.max(it.width, it.width > 0 ? 0.6 : 0) + '%';
+      tr.append(z, bar);
+      const v = document.createElement('span'); v.className = 'bt-val'; v.textContent = it.val;
+      r.append(lab, tr, v);
+      r.addEventListener('pointerenter', () => show(r, it));
+      r.addEventListener('focus', () => show(r, it));
+      r.addEventListener('click', () => show(r, it));
+      el.append(r);
+    });
+    el.onpointerleave = () => { tip.hidden = true; el.querySelectorAll('.bt-row.on').forEach((r) => r.classList.remove('on')); };
+    el.append(tip);
+  }
+
+  dash.draw('bars', (el) => {
+    const s = dash.data('curves');
+    if (!state(el, s)) return;
+    const sl = el.dataset.slice, scale = (el.dataset.scale || sl).split(' ');
+    const list = s.data.filter((r) => r.slice === sl).sort((a, b) => a.order - b.order);
+    const max = d3.max(s.data.filter((r) => scale.includes(r.slice)), (r) => Math.abs(+r.won)) || 1;
+    const real = list.filter((r) => r.t !== 't1530');
+    const lo = d3.min(real, (r) => +r.won), hi = d3.max(real, (r) => +r.won);
+    rows(el, list.map((r) => {
+      const w = Math.abs(+r.won) / max * 50;
+      const cheaper = Math.round(+r.dearer_share * 100);
+      return {
+        label: r.ko, tag: +r.won === hi && hi > 0 ? '가장 비쌈' : +r.won === lo && lo < 0 ? '가장 쌈' : '', hi: +r.won === hi && hi > 0,
+        left: +r.won > 0 ? 50 : 50 - w, width: w, good: +r.won > 0, val: won(r.won),
+        tip1: r.t === 't1530' ? r.ko + ' · 견주는 기준이에요' : r.ko + ' · 만 원어치마다 종가보다 ' + won(r.won),
+        tip2: r.t === 't1530' ? '' : '종가보다 비싸게 판 날 백 번에 ' + cheaper + '번 · 천 번 다시 세어 본 폭 ' + span(r.lo_won, r.hi_won),
+      };
+    }));
+  });
+
+  dash.draw('boot', (el) => {
+    const s = dash.data('curves');
+    if (!state(el, s)) return;
+    const list = s.data.filter((r) => r.slice === 'all').sort((a, b) => a.order - b.order);
+    const top = d3.max(list, (r) => +r.boot_wins);
+    rows(el, list.map((r) => ({
+      label: r.ko, tag: +r.boot_wins === top ? '가장 많이' : '', hi: +r.boot_wins === top,
+      left: 0, width: +r.boot_wins / 1000 * 100, good: +r.boot_wins >= 100, val: r.boot_wins + '번',
+      tip1: '천 번 가운데 ' + r.boot_wins + '번 ' + r.ko + ga(r.ko) + ' 가장 비쌌어요', tip2: '',
+    })), true);
+  });
+
+  dash.draw('tally', (el) => {
+    const s = dash.data('lenses');
+    if (!state(el, s)) return;
+    const use = s.data.filter((r) => !r.explain_only && r.explain_only !== 'true');
+    const order = ['9시 시초가', '10시', '11시', '12시', '1시', '2시', '3시 바로 전', '종가'];
+    const cnt = order.map((k) => ({ k, n: use.filter((r) => r.win_ko === k).length }));
+    const top = d3.max(cnt, (c) => c.n) || 1;
+    rows(el, cnt.map((c) => ({
+      label: c.k, tag: c.n === top ? '가장 많이' : '', hi: c.n === top,
+      left: 0, width: c.n / top * 100, good: c.n >= 10, val: c.n + '묶음',
+      tip1: use.length + '묶음 가운데 ' + c.n + '묶음에서 ' + c.k + ga(c.k) + ' 가장 비쌌어요',
+      tip2: use.filter((r) => r.win_ko === c.k).slice(0, 4).map((r) => r.name).join(' · '),
+    })), true);
+  });
+
+  dash.draw('ltable', (el) => {
+    const s = dash.data('lenses');
+    el.replaceChildren();
+    if (s.status !== 'ok') return;
+    const sg = (v) => { const n = Math.round(+v); return n > 0 ? '+' + n : String(n); };
+    s.data.forEach((r) => {
+      const tr = document.createElement('tr');
+      [[r.id, 'n'], [r.name + (r.explain_only === true || r.explain_only === 'true' ? ' · 풀이용' : ''), ''], [r.win_ko, ''], [sg(r.won_open), 'n'], [sg(r.won_three), 'n'], [r.boot_per100, 'n'],
+        [r.checker_same === true || r.checker_same === 'true' ? '같음' : '다름', '']].forEach(([v, c]) => {
+        const td = document.createElement('td'); if (c) td.className = c; td.textContent = String(v); tr.append(td);
+      });
+      el.append(tr);
+    });
+  });
+}
+</script>
