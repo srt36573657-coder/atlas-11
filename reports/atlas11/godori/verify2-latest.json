@@ -1,6 +1,6 @@
 {
  "schema": "godori-verify2-1",
- "at": "2026-12-03T13:39:46Z",
+ "at": "2026-12-03T15:23:08Z",
  "version": "gdr-v2",
  "by": "G4x verify2.py (결정표만 · 만든 쪽 코드 안 엶)",
  "readings": [
@@ -62,12 +62,12 @@
   "gdr": {
    "path": "site/next/data/gdr.json",
    "error": null,
-   "sha256": "fc59f1a5f7166cd905fc4ac76c957107e911a7b7eda56820ca7e0993ff5acbbd"
+   "sha256": "bfdc3348abf808888310bc49cb77fdb41e617cff4b0273a6a9c9613b15461693"
   },
   "gates": {
    "path": "site/next/data/gates.json",
    "error": null,
-   "sha256": "de447b3ca48f28e7a6e8a078cc55aa4cc87fb4877dce288f3c31836bf942add1"
+   "sha256": "50f2fc60222b11b3b03d395fed097e732d4cc39e8104eff008d4e57cd1b396fc"
   },
   "private": {
    "path": "/home/runner/work/_temp/gdr/private.json",
@@ -91,23 +91,23 @@
    "outThin": 1769,
    "outThinQ": 38,
    "outHalt": 1,
-   "outList": 0,
-   "listQ": 787,
-   "afterOut": 787,
+   "outList": 3,
+   "listQ": 784,
+   "afterOut": 784,
    "g1": 236,
    "g2": 232,
    "g3": 32,
-   "g4": 630,
+   "g4": 628,
    "g5": 88,
    "passAll": 0,
    "cutInd": 0,
    "cutBig": 0,
    "picked": 0,
    "cash": 100.0,
-   "loss3": 777,
+   "loss3": 774,
    "why": "lists"
   },
-  "loss3Years": 777,
+  "loss3Years": 774,
   "status": {
    "lists": "partial",
    "quarters": "ok"
@@ -380,8 +380,8 @@
    "detail": [
     1769,
     1,
-    0,
-    787,
+    3,
+    784,
     2557
    ]
   },
@@ -398,20 +398,20 @@
   "outThin": 1769,
   "outThinQ": 38,
   "outHalt": 1,
-  "outList": 0,
-  "listQ": 787,
-  "afterOut": 787,
+  "outList": 3,
+  "listQ": 784,
+  "afterOut": 784,
   "g1": 236,
   "g2": 232,
   "g3": 32,
-  "g4": 630,
+  "g4": 628,
   "g5": 88,
   "passAll": 0,
   "cutInd": 0,
   "cutBig": 0,
   "picked": 0,
   "cash": 100,
-  "loss3": 777,
+  "loss3": 774,
   "why": "lists"
  },
  "compared": 2693,
@@ -421,9 +421,9 @@
  "ok": true,
  "exit": 0,
  "secs": {
-  "readBundle": 2.4,
-  "build": 1.4,
-  "recount": 0.5,
-  "total": 4.4
+  "readBundle": 2.9,
+  "build": 1.8,
+  "recount": 0.7,
+  "total": 5.5
  }
 }
