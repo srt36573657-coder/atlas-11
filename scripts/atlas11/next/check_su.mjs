@@ -3651,15 +3651,18 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   //   다) 영어판 네 곳 — 같은 법의 영어 글 · 한국어 0
   const W = '63 ', D63 = await J('/su/data/su21-settle.json').catch(() => null), DAY63 = /^\d{4}-\d{2}-\d{2}$/, KR63 = /^g(0[1-9]|[12]\d|3[0-6])$/;
   const okB63 = b => !!b && DAY63.test(String(b.from ?? '')) && Number.isInteger(b.need) && b.need > 0;
-  const B63 = okB63(D63?.buy5) ? D63.buy5 : {from: '2026-11-30', need: 5, on: 'noon', next: {from: '2026-12-01', need: 3}}, q63 = Number.isInteger(D63?.qty) && D63.qty > 0 ? D63.qty : 10;
+  const B63 = okB63(D63?.buy5) ? D63.buy5 : {from: '2026-11-30', need: 5, on: 'noon', next: {from: '2026-12-01', need: 3}, at: {from: '2026-12-04', hm: '14:59', prev: '2026-12-03'}}, q63 = Number.isInteger(D63?.qty) && D63.qty > 0 ? D63.qty : 10;
+  const at63 = B63.at && DAY63.test(String(B63.at.from ?? '')) && /^\d{2}:\d{2}$/.test(String(B63.at.hm ?? '')) ? B63.at : null, pv63 = at63 && DAY63.test(String(at63.prev ?? '')) && at63.prev < at63.from ? at63.prev : null; // 사는 때(주문 1204-0557 — 12월 4일부터 오후 3시 바로 전 값)
   const nx63 = okB63(B63.next) && B63.next.from > B63.from ? B63.next : null, now63 = nx63 ?? B63;
   const one63 = nx63 ? (() => { const a = new Date(B63.from + 'T00:00:00Z'), n = Math.round((new Date(nx63.from + 'T00:00:00Z') - a) / 864e5); return n === 1 || (n === 3 && a.getUTCDay() === 5); })() : false;
   const NW63 = ['영', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열'], NWE63 = {셋: 'three', 다섯: 'five', 하나: 'one', 둘: 'two', 넷: 'four', 여섯: 'six', 일곱: 'seven', 여덟: 'eight', 아홉: 'nine', 열: 'ten'};
   const MON63 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], mdE63 = d => MON63[+d.slice(5, 7) - 1] + ' ' + +d.slice(8, 10), en63 = n => NWE63[NW63[n]] ?? String(n);
-  const ruleKo = ['오후 1시 값을 보고 꾀 ' + NW63[now63.need] + ' 이상이 함께 고른 회사를 사요.', '그날 마지막 값으로 꾀마다 ' + q63 + '주씩 사요.', mdM(now63.from) + '부터예요.',
-    ...(nx63 ? [mdM(B63.from) + (one63 ? ' 하루는' : '부터 ' + mdM(nx63.from) + ' 전까지는') + ' 꾀 ' + NW63[B63.need] + ' 이상이었어요.'] : []), '그 전에는 장이 끝난 뒤 꾀가 고른 회사를 모두 샀어요.', '그때도 그날 마지막 값으로 샀어요.'].join(' ');
-  const ruleEn = `Looking at the 1 PM prices, it buys companies picked by ${en63(now63.need)} or more stratagems together, ${q63} shares per stratagem at that day's closing price. This starts ${mdE63(now63.from)}.`
-    + (nx63 ? (one63 ? ` On ${mdE63(B63.from)} alone it was ${en63(B63.need)} or more.` : ` From ${mdE63(B63.from)} until before ${mdE63(nx63.from)} it was ${en63(B63.need)} or more.`) : '') + ` Before that, it bought every company the stratagems picked after the market closed, also at that day's closing price.`;
+  const ruleKo = ['오후 1시 값을 보고 꾀 ' + NW63[now63.need] + ' 이상이 함께 고른 회사를 사요.', (at63 ? '그날 오후 3시 바로 전 값으로' : '그날 마지막 값으로') + ' 꾀마다 ' + q63 + '주씩 사요.', mdM(now63.from) + '부터예요.',
+    ...(nx63 ? [mdM(B63.from) + (one63 ? ' 하루는' : '부터 ' + mdM(nx63.from) + ' 전까지는') + ' 꾀 ' + NW63[B63.need] + ' 이상이었어요.'] : []),
+    ...(at63 ? ['오후 3시 바로 전 값은 ' + mdM(at63.from) + '부터예요.', (pv63 ? mdM(pv63) + '까지는' : '그 전에는') + ' 그날 마지막 값으로 샀어요.'] : []), '그 전에는 장이 끝난 뒤 꾀가 고른 회사를 모두 샀어요.', '그때도 그날 마지막 값으로 샀어요.'].join(' ');
+  const ruleEn = `Looking at the 1 PM prices, it buys companies picked by ${en63(now63.need)} or more stratagems together, ${q63} shares per stratagem at that day's ${at63 ? 'price just before 3 PM' : 'closing price'}. This starts ${mdE63(now63.from)}.`
+    + (nx63 ? (one63 ? ` On ${mdE63(B63.from)} alone it was ${en63(B63.need)} or more.` : ` From ${mdE63(B63.from)} until before ${mdE63(nx63.from)} it was ${en63(B63.need)} or more.`) : '')
+    + (at63 ? ` The price just before 3 PM is used from ${mdE63(at63.from)}; ${pv63 ? 'through ' + mdE63(pv63) : 'before that'}, it bought at that day's closing price.` : '') + ` Before that, it bought every company the stratagems picked after the market closed, also at that day's closing price.`;
   { // 나) 글이 말한 법 = 장부가 산 것
     const by = new Map(); for (const b of D63?.buys ?? []) { if (!Array.isArray(b) || !KR63.test(D63.kinds?.[b[1]] ?? '')) continue; const key = b[0] + ' ' + b[2]; if (!by.has(key)) by.set(key, new Set()); by.get(key).add(b[1]); }
     const bad = []; for (const [key, ks] of by) { const d = key.slice(0, 10), need = nx63 && d >= nx63.from ? nx63.need : d >= B63.from ? B63.need : 1; if (ks.size < need) bad.push(key + ' 꾀 ' + ks.size + ' < ' + need); }
