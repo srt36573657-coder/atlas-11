@@ -1,0 +1,39 @@
+name: atlas11-hour-1204
+# 1년 한 시간 값 받기(주문 1204-0421 · 사장님 2026-12-04(서울) 04:21 · 04:34 「응」) — 가지 hour-1204 에 받기 파일을 밀 때만 돎
+#   하는 일: 365곳마다 야후 차트 60분 막대 · 1일 막대(1년)를 받아 가지 hour-data-1204-<번호> 한 커밋으로(이 방은 바깥 길이 막혀 있어 깃허브 일꾼이 받음)
+#   하지 않는 일: main 에 쓰기 · 사이트에 올리기 · 비밀 값 쓰기(자동 열쇠 GITHUB_TOKEN 만)
+on:
+  push:
+    branches: [hour-1204]
+    paths: ['docs/design/hour-2026-12-04/fetch.mjs', '.github/workflows/atlas11-hour-1204.yml']
+permissions:
+  contents: write
+concurrency:
+  group: atlas11-hour-1204
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: docs/design/hour-2026-12-04
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 한 시간 값 받기(야후 60분 · 1일 · 1년 · 365곳)
+        run: node docs/design/hour-2026-12-04/fetch.mjs --list docs/design/hour-2026-12-04/list.json --out /tmp/hourout
+      - name: 가지 hour-data-1204-번호 에 한 커밋
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd /tmp/hourout
+          git init -q -b "hour-data-1204-${GITHUB_RUN_NUMBER}"
+          git config user.name "atlas11-hour"
+          git config user.email "atlas11-hour@users.noreply.github.com"
+          git add -A
+          git commit -q -m "1년 한 시간 값(주문 1204-0421) [skip ci]"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "hour-data-1204-${GITHUB_RUN_NUMBER}"
+          echo "가지 hour-data-1204-${GITHUB_RUN_NUMBER}"
