@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-gdr-2",
- "when": "2026-12-03T22:29:40.604Z",
+ "when": "2026-12-03T22:45:47.401Z",
  "base": "http://127.0.0.1:8826",
  "path": "/next/?dev=1",
  "all": true,
@@ -8,7 +8,7 @@
  "version": "gdr-v2",
  "asOf": "2026-12-03",
  "picks": 0,
- "sec": 39,
+ "sec": 40,
  "counts": {
   "맞댄 자료 곳": 0,
   "소스 본 파일": 2,
