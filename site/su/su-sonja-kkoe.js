@@ -909,21 +909,60 @@ function glTrend(D) { // 최근 수익률 추이(보내 주신 본보기 그대�
    늘어난 날도 줄어든 날도 같은 크기 · 같은 모양(▲ · ▼ · ―) · 가장 좋은 날 뽐내기 없음 · 가짜 돈 · 앞날을 맞히지 않음 ── */
 const GL_WK = '일월화수목금토';
 export const glWk = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d ?? '')); return m ? GL_WK[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()] : ''; };
-/** [{d, c, v, g = v − c, dg = 앞 장날보다 바뀐 g(첫날 null), nBuy, nSell, nHeld, cHeld(곳), buyW · sellW = 그날 산 돈 · 그날 판 돈}] · 날 차례(옛 날 → 새 날)
- *  그날 산 돈 = 그날 산 것마다 산 값 × 주 수 · 그날 판 돈 = 그날 판 것마다 판 값 × 주 수(주문 1201-0251 · 사장님 2026-12-01(서울) 02:51 「하루 매수한 금액 그리고 하로 매도한 금액 표기 되게 하라」) */
+/** [{d, c, v, g = v − c, dg = 앞 장날보다 바뀐 g(첫날 null), nBuy, nSell, nHeld, cHeld(곳), buyW · sellW = 그날 산 돈 · 그날 판 돈, sW = 판 돈 모두, hv = 들고 있는 것의 값}] · 날 차례(옛 날 → 새 날)
+ *  그날 산 돈 = 그날 산 것마다 산 값 × 주 수 · 그날 판 돈 = 그날 판 것마다 판 값 × 주 수(주문 1201-0251 · 사장님 2026-12-01(서울) 02:51 「하루 매수한 금액 그리고 하로 매도한 금액 표기 되게 하라」)
+ *  판 돈 모두(sW) = 그날까지 판 것마다 판 값 × 주 수 · 들고 있는 것의 값(hv) = 그날 값 모두(v) − 판 돈 모두 = 그날 끝에 들고 있는 것을 그날 마지막 값으로 센 돈(주문 1203-1415 기 · 승)
+ *  그래서 셈은 늘 hv + sW − c = g(결) — 화면 네 덩이가 같은 숫자에서 나옴 */
 export function glDays(D) {
   const TR = sellTrades(D), T = D?.sell?.tt;
   if (!TR || !T || !Array.isArray(T.days)) return [];
   const all = [...TR.hold, ...TR.sold], R = T.days.map((d, i) => [d, T.c?.[i], T.v?.[i]]).filter(([d, c, v]) => typeof d === 'string' && fin(c) && c > 0 && fin(v));
   return R.map(([d, c, v], j) => {
-    const held = all.filter(t => t.d0 <= d && (t.how === 'h' || t.d1 > d));
-    return {d, c, v, g: v - c, dg: j ? (v - c) - (R[j - 1][2] - R[j - 1][1]) : null, nBuy: all.filter(t => t.d0 === d).length, nSell: TR.sold.filter(t => t.d1 === d).length, nHeld: held.length, cHeld: new Set(held.map(t => t.code)).size,
+    const held = all.filter(t => t.d0 <= d && (t.how === 'h' || t.d1 > d)), sW = TR.sold.filter(t => t.d1 <= d).reduce((a, t) => a + t.p1 * TR.q, 0);
+    return {d, c, v, g: v - c, dg: j ? (v - c) - (R[j - 1][2] - R[j - 1][1]) : null, nBuy: all.filter(t => t.d0 === d).length, nSell: TR.sold.filter(t => t.d1 === d).length, nHeld: held.length, cHeld: new Set(held.map(t => t.code)).size, sW, hv: v - sW,
       buyW: all.filter(t => t.d0 === d).reduce((a, t) => a + t.p0 * TR.q, 0), sellW: TR.sold.filter(t => t.d1 === d).reduce((a, t) => a + t.p1 * TR.q, 0),
       B: all.filter(t => t.d0 === d), S: TR.sold.filter(t => t.d1 === d), q: TR.q, nm: c => (Array.isArray(D.co?.[c]) && typeof D.co[c][0] === 'string' && D.co[c][0].trim() ? D.co[c][0].trim() : c)}; // 누르면 회사마다 산 돈 · 판 돈(주문 1201-1021)
   });
 }
 const GL_DAY0 = 5; // 처음 보이는 날 수(새 날부터) — 나머지는 「더 보기」
 const glVs = (lab, v) => (Math.round(v) === 0 ? lab + '과 같아요' : lab + '보다 ' + moved(v)); // 「앞 장날보다 ○원 늘었어요」 · 같으면 「앞 장날과 같아요」
+/* 날마다 카드 기승전결(주문 1203-1415 · 사장님 2026-12-03(서울) 14:15 「산돈 판돈이 지금까지 총액인지 오늘인지 헷갈리고 그리고 현재 보유중인 보유값이 얼마인지 이런부분이 정리정돈이 제대로 되어있지 않아
+   그래서 기승전결려 제대로 표현하고 더 스마트힌 표현방법으로 할수있도록 공부해서 움직이는 도식화로 만ㄷㄹ어 에이전트 50개 만ㄷㄹ어서 학습시키고」 · 14:23 「응」 — docs/design/money-flow-2026-12-03/order-1415.txt · 일꾼 50명 agents50.md)
+   기 그날 끝에 들고 있는 것(곳 · 번 · 그 값) → 승 처음부터 그날까지 모두(산 돈 모두 · 판 돈 모두) → 전 그날 하루만(그날 산 돈 · 그날 판 돈 · 누르면 회사마다) → 결 그래서(산 돈 모두보다 늘거나 준 돈 · 그림 · 셈 한 줄 · 앞 장날보다)
+   숫자 앞에 늘 범위 낱말 · 「그날 값」 낱말은 카드에서 뺌(일꾼 50) · 가장 큰 숫자는 결 하나 · 그 다음 기의 값(일꾼 28 · 36) · 앞 장날보다는 작게(일꾼 38) · 늘어도 줄어도 같은 크기 · 같은 움직임(일꾼 46) */
+const GLD_T = Object.freeze({hold: '그날 끝에 들고 있는 것', cum: '처음부터 그날까지 모두', day: '그날 하루만', so: '그래서', tag: ['기', '승', '전', '결'],
+  co: '그날 사고판 회사 보기', calc: '들고 있는 것의 값과 판 돈 모두를 더한 뒤, 산 돈 모두를 뺐어요.',
+  fC: '산 돈 모두', fUp: '늘어난 돈', fDn: '줄어든 돈', fEq: '늘거나 준 돈', fS: '판 돈 모두', fH: '들고 있는 것의 값', fig: '돈 흐름 그림이에요. 누르면 다시 움직여요.'});
+const gldSo = g => (Math.round(g) === 0 ? GLD_T.fC + '와 같아요' : GLD_T.fC + '보다 ' + moved(g)); // 「산 돈 모두보다 ○원 늘었어요」 · 같으면 「산 돈 모두와 같아요」
+/** 결 그림 — 가로로 눕힌 폭포 세 줄(일꾼 18 · 49): ① 산 돈 모두(회색 · 0에서) ② 늘어난 돈(빨강 · 산 돈 모두 끝에서 떠 있음) 또는 줄어든 돈(파랑) ③ 판 돈 모두 + 들고 있는 것의 값(두 조각 · 0에서)
+ *  눈금은 0에서 max(산 돈 모두, 판 돈 모두 + 들고 있는 것의 값) · 그림 속 숫자 없음(숫자는 글에 · aria-hidden — 일꾼 27 · 35 · 48) · 인라인 꾸밈 없음(크기는 viewBox 셈 · 보안 규칙 style-src 'self')
+ *  누르면 다시 움직임(단추 · 48 넘게) · 맨 위 카드만 화면에 들어올 때 한 번 저절로(glFigPlay) · 움직임 줄이기면 정지 그림 · 소리 · 반짝임 · 숫자 올라가기 없음(일꾼 22 · 34 · 46) */
+const GF_W = 1000;
+function glFig(x) {
+  const mx = Math.max(x.c, x.v, 1), u = v => Math.max(0, Math.min(GF_W, v / mx * GF_W)), f = n => n.toFixed(1), st = stOfD(x.g);
+  const cX = u(x.c), vX = u(x.v), sX = u(Math.min(x.sW, x.v)), k2 = st === 'up' || st === 'dn' ? st : 'eq', w2 = k2 === 'eq' ? 0 : Math.max(4, Math.abs(vX - cX)); // 늘거나 준 돈이 아주 작아도 실 한 올(4/1000)은 보임
+  const bar = (...kids) => s('svg', {class: 'sj-gfs', viewBox: `0 0 ${GF_W} 18`, preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false'}, ...kids);
+  const seg = (k, r, a, w, o = 'l') => s('rect', {class: 'sj-gfb', 'data-k': k, 'data-r': String(r), 'data-o': o, x: f(a), y: 1, width: f(Math.max(0, w)), height: 16});
+  const guide = () => s('rect', {class: 'sj-gfg', x: f(Math.max(0, Math.min(GF_W - 2, cX - 1))), y: 0, width: 2, height: 18}); // 산 돈 모두 끝 금(흐린 회색 · 막대 뒤)
+  const key = (k, t) => h('span', {class: 'sj-gfk'}, h('i', {class: 'sj-gfsw', 'data-k': k, 'aria-hidden': 'true'}), h('span', {text: t}));
+  const row = (r, lab, svg) => h('span', {class: 'sj-gfr', 'data-r': String(r)}, h('span', {class: 'sj-gfl'}, ...lab), svg);
+  const b = h('button', {class: 'sj-gldfig', type: 'button', 'data-st': st, 'aria-label': GLD_T.fig},
+    row(1, [key('c', GLD_T.fC)], bar(seg('c', 1, 0, cX))),
+    row(2, [key(k2, k2 === 'up' ? GLD_T.fUp : k2 === 'dn' ? GLD_T.fDn : GLD_T.fEq)], bar(guide(), seg(k2, 2, k2 === 'dn' ? cX - w2 : cX, w2, k2 === 'dn' ? 'r' : 'l'))), // 줄면 산 돈 모두 끝에서 왼쪽으로 자람
+    row(3, [key('s', GLD_T.fS), h('span', {class: 'sj-gfp', 'aria-hidden': 'true', text: '+'}), key('h', GLD_T.fH)], bar(guide(), seg('s', 3, 0, sX), seg('h', 4, sX, vX - sX),
+      sX > 0 && vX - sX > 0 ? s('rect', {class: 'sj-gfgap', x: f(sX - 1.5), y: 0, width: 3, height: 18}) : null))); // 두 조각 사이 흰 틈(넓이 셈은 그대로)
+  b.addEventListener('click', () => { b.classList.remove('sj-gf-go', 'sj-gf-wait'); void b.getBoundingClientRect(); b.classList.add('sj-gf-go'); }); // 누르면 처음부터 다시
+  return b;
+}
+/** 맨 위 카드 그림만 — 화면에 60프로 넘게 들어오면 한 번 움직이고 지켜보기를 끝냄(일꾼 47 · 49) · 지켜보기가 없거나 움직임 줄이기면 그대로 정지 그림 */
+function glFigPlay(ol) {
+  const b = ol.querySelector(':scope > li.sj-gldr .sj-gldfig'); if (!b) return;
+  try { if (typeof IntersectionObserver !== 'function' || matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch { return; }
+  b.classList.add('sj-gf-wait');
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); b.classList.remove('sj-gf-wait'); b.classList.add('sj-gf-go'); } }, {threshold: 0.6});
+  io.observe(b);
+}
+const gldBlock = (i, f, label, ...kids) => h('div', {class: 'sj-gldk', 'data-f': f}, h('p', {class: 'sj-gldkh'}, h('b', {class: 'sj-gldkt', text: GLD_T.tag[i]}), h('span', {text: label})), ...kids);
 /** 그날 산 것 · 판 것을 회사마다 묶음 — [{code, name, n(번), amt(돈)}] · 돈 많은 차례(같으면 이름 차례) */
 export const GL_FLOW0 = 10; // 누르면 처음 보이는 회사 수(돈 많은 차례)
 export const glFlowCo = (L, amt, name) => { const m = new Map(); for (const t of L) { const o = m.get(t.code) ?? {code: t.code, name: name(t.code), n: 0, amt: 0}; o.n++; o.amt += amt(t); m.set(t.code, o); } return [...m.values()].sort((a, b) => b.amt - a.amt || a.name.localeCompare(b.name, 'ko')); };
@@ -960,7 +999,7 @@ function glDayFlow(x, back = null) {
     more?.addEventListener('click', () => { ol.append(...co.slice(GL_FLOW0).map(li)); more.remove(); });
     return [h('p', {class: 'sj-gldxh', text: '그날 ' + label + ' ' + NF.format(L.length) + '번 · ' + NF.format(co.length) + '곳'}), ol, more]; };
   const d = h('details', {class: 'sj-gldx', 'data-day': x.d},
-    h('summary', {}, h('span', {class: 'sj-gldt', 'data-f': 'flow', text: '그날 산 돈 ' + won(x.buyW) + ' · 그날 판 돈 ' + won(x.sellW)}), chev()), body);
+    h('summary', {}, h('span', {class: 'sj-gldt', 'data-f': 'flow', text: GLD_T.co}), chev()), body); // 돈은 위 두 줄(그날 산 돈 · 그날 판 돈) — 펴는 이름표는 안에 무엇이 있는지(주문 1203-1415 · 일꾼 37)
   const build = () => { if (!body.childElementCount) body.append(...[x.B.length || x.S.length ? h('p', {class: 'sj-gldxn sj-gldxt', text: GL_COTAP}) : null,
     ...part('산 것', x.B, '산 돈', t => t.p0 * x.q), ...part('판 것', x.S, '판 돈', t => t.p1 * x.q)].filter(Boolean)); };
   d.addEventListener('toggle', () => { if (d.open) build(); });
@@ -974,22 +1013,34 @@ function glDaySec(R, D = null) { // D = 정산 자료 — 맨 위 날이 장날 
   const back0 = glBackOf(), back = back0 && L.some(x => x.d === back0.day) ? back0 : null; // 회사 쪽에서 뒤로 온 때만(주문 1201-1316)
   const row = x => { const st = stOfD(x.g), sd = x.dg == null ? null : stOfD(x.dg);
     return h('li', {class: 'sj-gldr', 'data-day': x.d, 'data-st': st},
-      h('p', {class: 'sj-gldh'}, h('b', {text: mday(x.d) + '(' + glWk(x.d) + ')'}),
-        sd ? h('span', {class: 'sj-gldd sj-res', 'data-st': sd}, shapeI(sd), h('span', {text: glVs('앞 장날', x.dg)})) : h('span', {class: 'sj-gldd', text: '첫날이에요'})),
-      h('p', {class: 'sj-gldt', 'data-f': 'n', text: '산 것 ' + NF.format(x.nBuy) + '번 · 판 것 ' + NF.format(x.nSell) + '번 · 들고 있는 것 ' + NF.format(x.nHeld) + '번(' + NF.format(x.cHeld) + '곳)'}),
-      glDayFlow(x, back), // 하루에 산 돈 · 판 돈(주문 1201-0251) — 누르면 그날 회사마다 산 돈 · 판 돈(주문 1201-1021) · 뒤로 오면 열린 채(주문 1201-1316)
-      h('p', {class: 'sj-gldt', 'data-f': 'won', text: '산 돈 ' + won(x.c) + ' · 그날 값 ' + won(x.v)}),
-      h('p', {class: 'sj-gldg sj-res', 'data-st': st}, shapeI(st), h('span', {text: glVs('산 돈', x.g)}))); };
+      h('p', {class: 'sj-gldh'}, h('b', {text: mday(x.d) + '(' + glWk(x.d) + ')'})),
+      gldBlock(0, 'hold', GLD_T.hold, // 기 — 그날 끝에 들고 있는 것과 그 값(옛 「들고 있는 것 ○번(○곳)」 · 주문 1126-2137 몇 종목)
+        h('p', {class: 'sj-gldt', 'data-f': 'n', text: '회사 ' + NF.format(x.cHeld) + '곳 · 산 것 ' + NF.format(x.nHeld) + '번'}),
+        h('p', {class: 'sj-gldv', 'data-f': 'hv', text: '그 값 ' + won(x.hv)})),
+      gldBlock(1, 'cum', GLD_T.cum, // 승 — 처음부터 그날까지 쌓인 돈(옛 「산 돈 ○」은 쌓인 돈인지 그날 돈인지 헷갈림)
+        h('p', {class: 'sj-gldt', 'data-f': 'cb', text: GLD_T.fC + ' ' + won(x.c)}),
+        h('p', {class: 'sj-gldt', 'data-f': 'cs', text: GLD_T.fS + ' ' + won(x.sW)})),
+      gldBlock(2, 'day', GLD_T.day, // 전 — 그날 하루만(주문 1201-0251) · 누르면 그날 회사마다 산 돈 · 판 돈(주문 1201-1021) · 뒤로 오면 열린 채(주문 1201-1316)
+        h('p', {class: 'sj-gldt', 'data-f': 'db', text: '그날 산 돈 ' + won(x.buyW) + ' · ' + NF.format(x.nBuy) + '번'}),
+        h('p', {class: 'sj-gldt', 'data-f': 'ds', text: '그날 판 돈 ' + won(x.sellW) + ' · ' + NF.format(x.nSell) + '번'}),
+        glDayFlow(x, back)),
+      gldBlock(3, 'so', GLD_T.so, // 결 — 산 돈 모두보다 늘거나 준 돈(크게 · 늘면 빨강 ▲ · 줄면 파랑 ▼) · 그림 · 셈 한 줄 · 앞 장날보다(작게)
+        h('p', {class: 'sj-gldg sj-res', 'data-st': st}, shapeI(st), h('span', {text: gldSo(x.g)})),
+        glFig(x),
+        h('p', {class: 'sj-gldc', text: GLD_T.calc}),
+        sd ? h('p', {class: 'sj-gldd', 'data-st': sd}, shapeI(sd), h('span', {text: glVs('앞 장날', x.dg)})) : h('p', {class: 'sj-gldd', text: '첫날이에요'}))); };
   let shown = 0;
   const fill = all => { const end = all ? L.length : Math.min(L.length, GL_DAY0); for (; shown < end; shown++) ol.append(row(L[shown])); const left = L.length - shown; more.hidden = left <= 0; more.textContent = left > 0 ? '남은 ' + NF.format(left) + '날 더 보기' : ''; };
   more.addEventListener('click', () => fill(true)); fill(!!back && L.findIndex(x => x.d === back.day) >= GL_DAY0); // 보던 날이 처음 다섯 날 밖이면 모두 펴 둠(주문 1201-1316)
+  glFigPlay(ol); // 맨 위(새 날) 카드 그림만 한 번 저절로(주문 1203-1415)
   const short = R.length < 20 ? ' 아직 기록이 ' + NF.format(R.length) + '일뿐이에요. 그래서 오르고 내린 것이 우연일 수 있어요.' : '';
   const sec = h('section', {class: 'sj-sec sj-glday', 'data-n': String(R.length), 'aria-label': '날마다 보기'},
     h('h2', {class: 'sj-pfh2', text: '날마다 보기'}),
     h('p', {class: 'sj-gllead', text: '장이 열린 날마다 센 값이에요. 그날 마지막 값으로 셌어요. 새 날이 위예요.' + short}),
+    h('p', {class: 'sj-gllead sj-gldlead', text: '칸마다 기승전결 차례예요. 그림을 누르면 돈 흐름이 다시 움직여요.'}), // 주문 1203-1415
     isLiveDay(R[R.length - 1]?.d, D) ? h('p', {class: 'sj-gllead sj-glnow', text: '맨 위 ' + mday(D.live.day) + '은 ' + whenHm(D.live.hm) + ' 값이에요. 장이 끝난 뒤 마지막 값으로 바뀌어요.'}) : null,
     ol, more,
-    h('p', {class: 'sj-gllead', text: '「그날 값」은 두 가지를 더한 값이에요. 그날 들고 있던 것의 마지막 값과, 그때까지 판 돈이에요. 모두 가짜 돈이에요.'}));
+    h('p', {class: 'sj-gllead', text: '모두 가짜 돈이에요. 앞날을 맞히지 않아요.'})); // 옛 「그날 값」 풀이 — 낱말을 카드에서 뺐으니 풀이도 뺌(셈은 카드마다 한 줄 · 주문 1203-1415)
   if (back) glBackScroll(sec, back); // 그 줄이 있던 높이로(주문 1201-1316)
   return sec;
 }

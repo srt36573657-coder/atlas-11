@@ -283,6 +283,14 @@ const RULES = [
   [new RegExp(`^가장 많이 고른 분야는 (.+?)(?:이에요|예요) · (${N})번 가운데 (${N})번$`), (m, s, a, b) => `Most picked sector: ${secEn(s)} · ${b} of ${a}`], // 옛 39 「업종은」
   [new RegExp(`^산 돈 (${W}) · 그날 값 (${W})$`), (m, a, b) => `Cost ${a} · value that day ${b}`], // 옛 44 「들인 돈」 · 옛 쉬운 말 이름(한 이름 「산 돈」 주문 1202-1919)
   [new RegExp(`^그날 산 돈 (${W}) · 그날 판 돈 (${W})$`), (m, a, b) => `Bought that day ${a} · sold that day ${b}`], // 하루에 산 돈 · 판 돈(주문 1201-0251)
+  // 날마다 카드 기승전결(주문 1203-1415) — 기 「회사 ○곳 · 산 것 ○번」 「그 값 ○」 · 승 「산 돈 모두 ○」 「판 돈 모두 ○」 · 전 「그날 산 돈 ○ · ○번」 · 결 「산 돈 모두보다 ○ 늘었어요」
+  [new RegExp(`^회사 (${N})곳 · 산 것 (${N})번$`), (m, a, b) => `${plural(a, 'company', 'companies')} · ${plural(b, 'buy', 'buys')}`],
+  [new RegExp(`^그 값 (${W})$`), (m, w) => `Their value ${w}`],
+  [new RegExp(`^산 돈 모두 (${W})$`), (m, w) => `Total cost ${w}`],
+  [new RegExp(`^판 돈 모두 (${W})$`), (m, w) => `Total sale proceeds ${w}`],
+  [new RegExp(`^그날 산 돈 (${W}) · (${N})번$`), (m, w, n) => `Bought that day ${w} · ${plural(n, 'buy', 'buys')}`],
+  [new RegExp(`^그날 판 돈 (${W}) · (${N})번$`), (m, w, n) => `Sold that day ${w} · ${plural(n, 'sale', 'sales')}`],
+  [new RegExp(`^산 돈 모두보다 (${W}) (늘었어요|줄었어요)$`), (m, w, way) => `${signed(w, way)} vs. total cost`],
   [new RegExp(`^그날 산 것 (${N})번 · (${N})곳$`), (m, a, b) => `Bought that day: ${a} · ${b} ${+b.replace(/,/g, '') === 1 ? 'company' : 'companies'}`], // 누르면 회사마다(주문 1201-1021)
   [new RegExp(`^그날 판 것 (${N})번 · (${N})곳$`), (m, a, b) => `Sold that day: ${a} · ${b} ${+b.replace(/,/g, '') === 1 ? 'company' : 'companies'}`],
   [new RegExp(`^(${N})번 · 산 돈 (${W})$`), (m, n, w) => `${n} · cost ${w}`],

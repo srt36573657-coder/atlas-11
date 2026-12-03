@@ -26,10 +26,10 @@ test('한눈에 · 꾀 사고판 회사 — 숫자 판 · 꺾은선 고른 날 �
   const kk = src('site/su/su-sonja-kkoe.js');
   for (const s of ["h('div', {class: 'sj-glsc', 'data-f': 'cost'}, h('dt', {text: '산 돈'}), h('dd', {text: won(A.cost)}),",
     "h('span', {class: 'sj-glpkk', text: '산 돈보다'})", "pkt.textContent = '산 돈 ' + won(c) + ' · 그날 값 ' + won(v);",
-    "text: '산 돈 ' + won(x.c) + ' · 그날 값 ' + won(x.v)}),", "h('span', {text: glVs('산 돈', x.g)})",
+    "h('p', {class: 'sj-gldt', 'data-f': 'cb', text: GLD_T.fC + ' ' + won(x.c)}),", "fC: '산 돈 모두'", "h('span', {text: gldSo(x.g)})", // 날마다 카드는 기승전결 「산 돈 모두」(주문 1203-1415 — 옛 「산 돈 ○ · 그날 값 ○」)
     '꾀 서른여섯이 사고판 것을 날마다 모두 합쳤어요. 산 돈보다 몇 프로 늘고 줄었는지 그렸어요.', "'날마다 이 꾀의 산 돈이 몇 프로 늘거나 줄었는지 이은 꺾은선이에요. 맨 위가 +'"]) assert.ok(kk.includes(s), s);
   const ck = src('scripts/atlas11/next/check_su.mjs');
-  assert.ok(ck.includes("['cost', '산 돈', wonM(g.cost), '산 것 ' + F2(g.n) + '번']]") && ck.includes("vsM('산 돈', gg)") && !ck.includes("'쓴 돈 ' + wonM"), '검사도 「산 돈」');
+  assert.ok(ck.includes("['cost', '산 돈', wonM(g.cost), '산 것 ' + F2(g.n) + '번']]") && ck.includes("'산 돈 모두보다 ' + movedM(v)") && !ck.includes("'쓴 돈 ' + wonM"), '검사도 「산 돈」');
   assert.ok(ck.includes('{ // 62 한 이름 「산 돈」 · 만 번 교차 검증') && ck.includes("check(N62 >= 10000 && bad62.length === 0, W + '마) 산 돈 교차 검증"), '검사 62 — 맞댄 수 1만 넘게 · 다른 곳 0');
 });
 
