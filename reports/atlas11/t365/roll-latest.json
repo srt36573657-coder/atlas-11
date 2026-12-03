@@ -1,16 +1,16 @@
 {
  "schema": "atlas-t365-update-1",
- "at": "2026-12-03T18:00:00.860Z",
- "kst": "2026-12-04 03:00",
+ "at": "2026-12-03T19:00:05.349Z",
+ "kst": "2026-12-04 04:00",
  "slot": null,
- "reason": "03:00 회차",
+ "reason": "04:00 회차",
  "ci": true,
  "version": "ml-v1",
  "result": "그대로",
  "served": "rolled",
  "why": "새 값 없음 — 앞 회차와 같은 값으로 다시 만듦",
  "fetch": {
-  "file": "../../../../../tmp/atlas-roll-gdjD1h/closes/20261203T180001Z.json.gz",
+  "file": "../../../../../tmp/atlas-roll-4V4CaD/closes/20261203T190005Z.json.gz",
   "ok": 2557,
   "failed": 0,
   "last": "20261203",
@@ -131,7 +131,7 @@
   "nEach": 111,
   "fail": 0,
   "ok": true,
-  "ms": 685,
+  "ms": 718,
   "lenses": [
    {
     "key": "apple",
@@ -169,7 +169,7 @@
  },
  "home": {
   "ok": true,
-  "kst": "2026-12-04 03:03",
+  "kst": "2026-12-04 04:04",
   "live": false,
   "idx": true,
   "flows": true,
@@ -204,7 +204,7 @@
   {
    "name": "일봉 받기",
    "code": 0,
-   "sec": 99.2
+   "sec": 99.4
   },
   {
    "name": "후보 표",
@@ -214,7 +214,7 @@
   {
    "name": "바탕 회사 고르기(멍거 · 린치 조건)",
    "code": 0,
-   "sec": 6.1
+   "sec": 6
   },
   {
    "name": "업종 정리",
@@ -224,32 +224,32 @@
   {
    "name": "고르기 따로 세기",
    "code": 0,
-   "sec": 2.3
+   "sec": 2.4
   },
   {
    "name": "사이트 자료",
    "code": 0,
-   "sec": 14.1
+   "sec": 14.3
   },
   {
    "name": "사이트 자료 따로 세기",
    "code": 0,
-   "sec": 4.6
+   "sec": 4.8
   },
   {
    "name": "7단 범위 셈",
    "code": 0,
-   "sec": 62.2
+   "sec": 65.8
   },
   {
    "name": "7단 범위 따로 세기",
    "code": 0,
-   "sec": 39.2
+   "sec": 39.1
   },
   {
    "name": "첫 화면 원문 받기",
    "code": 0,
-   "sec": 3.8
+   "sec": 4.2
   },
   {
    "name": "첫 화면 자료",
@@ -274,7 +274,7 @@
   {
    "name": "네 눈 점검",
    "code": 0,
-   "sec": 0.7
+   "sec": 0.8
   }
  ],
  "cond": {
