@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-en-check-1",
- "at": "2026-12-02T22:44:27.762Z",
+ "at": "2026-12-03T05:09:46.504Z",
  "base": "https://aaa7377.com",
  "page": "https://aaa7377.com/next/?lang=en",
  "lang": "en",
@@ -14,24 +14,24 @@
  "allCompanies": true,
  "modules": true,
  "modFiles": {
-  "past": true,
-  "range": true,
-  "grow": true,
-  "roman": true,
-  "share": true,
-  "hold": true,
-  "why": true,
-  "co": true,
-  "theme": true,
-  "gdr": true,
-  "sage": true,
-  "info": true,
   "cond": true,
-  "x": true,
-  "up": true,
-  "time": true,
+  "past": true,
+  "grow": true,
   "rivals": true,
-  "chx": true
+  "range": true,
+  "theme": true,
+  "hold": true,
+  "co": true,
+  "why": true,
+  "info": true,
+  "time": true,
+  "roman": true,
+  "gdr": true,
+  "x": true,
+  "chx": true,
+  "sage": true,
+  "up": true,
+  "share": true
  },
  "edge": true,
  "only": null,
@@ -40,14 +40,14 @@
  "full": false,
  "units": {
   "total": 13016,
-  "hash": "2066d0973bff4a3d",
+  "hash": "7b55c8c69c913870",
   "w": {
    "@tail": 80,
    "@newwin": 15
   }
  },
- "seconds": 1035,
- "secondsSum": 2910,
+ "seconds": 1056,
+ "secondsSum": 3039,
  "shards": [
   {
    "shard": "1/3",
@@ -56,10 +56,10 @@
    "routes": 4370,
    "screens": 4413,
    "mine": 4370,
-   "seconds": 1035,
+   "seconds": 1056,
    "secs": {
-    "open": 0.7,
-    "routes": 1030.3
+    "open": 1.8,
+    "routes": 1053.1
    }
   },
   {
@@ -69,11 +69,11 @@
    "routes": 4360,
    "screens": 4424,
    "mine": 4355,
-   "seconds": 876,
+   "seconds": 1010,
    "secs": {
-    "open": 0.5,
-    "routes": 869.2,
-    "newwin": 3.3
+    "open": 0.6,
+    "routes": 1002,
+    "newwin": 4.1
    }
   },
   {
@@ -83,12 +83,12 @@
    "routes": 4290,
    "screens": 4411,
    "mine": 4291,
-   "seconds": 999,
+   "seconds": 973,
    "secs": {
-    "open": 1.1,
-    "routes": 981.7,
-    "act": 6.3,
-    "edge": 6.6,
+    "open": 0.5,
+    "routes": 956.1,
+    "act": 6.7,
+    "edge": 7.7,
     "grammar": 0
    }
   }

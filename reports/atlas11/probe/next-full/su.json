@@ -1,16 +1,21 @@
 {
  "schema": "su-check-1",
- "at": "2026-12-02T22:08:59.946Z",
+ "at": "2026-12-03T04:35:40.303Z",
  "base": "https://aaa7377.com",
  "counts": {
-  "pass": 947,
-  "fail": 0
+  "pass": 946,
+  "fail": 1
  },
- "fails": [],
+ "fails": [
+  [
+   "㉟ 다) 홈 화면 앱 — 설명 파일(이름 · 주소창 없이 · 먹 바탕) · 앱 얼굴 그림 다섯(둥근 네모 · 휴대폰 · 설명 파일)",
+   "{\"man\":{\"name\":\"손자병법\",\"start\":\"/su/\",\"display\":\"standalone\",\"bg\":\"#20323A\",\"n\":4},\"links\":{\"m\":\"/su/su.webmanifest\",\"t\":\"/su/su-icon-180.png\",\"i\":\"/su/su-icon.svg\"},\"pics\":[false,true,true,true,true]}"
+  ]
+ ],
  "m": {
   "data": {
-   "fk": "g01",
-   "fc": "금화피에스시",
+   "fk": "g11",
+   "fc": "현대모비스",
    "sun": true
   },
   "home": {
@@ -42,7 +47,7 @@
     "hardWords": "코스피,코스닥,주식"
    },
    {
-    "h1": "몰래 바다 건너기",
+    "h1": "대신 쓰러지기",
     "page": "kkoe",
     "kids": [
      "sj-ph",
@@ -53,12 +58,12 @@
      "sj-kpn",
      "sj-end"
     ],
-    "seals": 5,
+    "seals": 7,
     "hard": 1,
     "hardWords": "주식"
    },
    {
-    "h1": "금화피에스시",
+    "h1": "현대모비스",
     "page": "co",
     "kids": [
      "sj-cofind",
@@ -75,7 +80,7 @@
     ],
     "seals": 0,
     "hard": 1,
-    "hardWords": "코스닥"
+    "hardWords": "코스피"
    },
    {
     "h1": "왜 사?",
@@ -116,9 +121,9 @@
    "주식"
   ],
   "speed": {
-   "lcp": 756,
-   "cls": 0.634,
-   "pic": 751
+   "lcp": 796,
+   "cls": 0.341,
+   "pic": 791
   },
   "white": {
    "light #/": {
@@ -150,7 +155,7 @@
      "#F3F8F6"
     ]
    },
-   "light #/k/g01": {
+   "light #/k/g11": {
     "sj": true,
     "body": "rgb(243, 248, 246)",
     "top": "rgb(255, 255, 255)",
@@ -165,7 +170,7 @@
      "#F3F8F6"
     ]
    },
-   "light #/c/036190": {
+   "light #/c/012330": {
     "sj": true,
     "body": "rgb(243, 248, 246)",
     "top": "rgb(255, 255, 255)",
@@ -254,7 +259,7 @@
      "#F3F8F6"
     ]
    },
-   "dark #/k/g01": {
+   "dark #/k/g11": {
     "sj": true,
     "body": "rgb(243, 248, 246)",
     "top": "rgb(255, 255, 255)",
@@ -269,7 +274,7 @@
      "#F3F8F6"
     ]
    },
-   "dark #/c/036190": {
+   "dark #/c/012330": {
     "sj": true,
     "body": "rgb(243, 248, 246)",
     "top": "rgb(255, 255, 255)",
@@ -953,8 +958,8 @@
    ],
    "up36": [
     "g36",
-    "g25",
-    "g34"
+    "g34",
+    "g11"
    ],
    "inds": 67,
    "cos": 172,
@@ -965,10 +970,10 @@
    "missO": 0
   },
   "s36": {
-   "all": 270,
+   "all": 269,
    "now": 26,
    "next": 21,
-   "s36": 223,
+   "s36": 222,
    "sn": true,
    "same": true,
    "empty": [
@@ -976,15 +981,15 @@
    ],
    "data": "2026-12-02",
    "sp": {
-    "want": 223,
-    "chips": 223,
-    "got": 19
+    "want": 222,
+    "chips": 222,
+    "got": 21
    },
    "ovl": {
     "n": 28,
     "sp": 28,
     "top": [
-     8,
+     7,
      6,
      6
     ],
@@ -1016,18 +1021,29 @@
      "bad": 0
     },
     "mix": {
-     "n": 223,
+     "n": 222,
      "bad": 0
     },
     "themes": [
      "항공 15",
-     "화장품 12",
+     "화장품 11",
      "물류·운송 9",
      "정밀화학 8",
      "은행·카드 7"
     ]
    }
   },
+  "reopen": [
+   {
+    "hash": "#/k/g24",
+    "try": 1,
+    "status": 403,
+    "err": null,
+    "url": "https://aaa7377.com/su/?v=1796272795207#/k/g24",
+    "title": "aaa7377.com",
+    "body": "aaa7377.com\n\nWe are verifying your connection.\nThis will only take a few seconds.\n\nSecurity by Netlify\n\nChallenge ID: 01M8X37BJA6YQJAJMA8QMG8S22"
+   }
+  ],
   "home1955": {
    "H": 1660,
    "fonts": [
@@ -1038,17 +1054,16 @@
    ],
    "colors": [
     "rgb(29, 29, 31)",
-    "rgb(99, 99, 102)",
-    "rgb(21, 101, 192)"
+    "rgb(99, 99, 102)"
    ],
    "jstTop": 583,
    "mindTop": 940
   },
   "money62": {
-   "checks": 21591,
+   "checks": 21638,
    "bad": 0,
    "trades": 2249,
-   "days": 14,
+   "days": 15,
    "cost": 1944689540
   },
   "buy63": {
@@ -1056,5 +1071,5 @@
    "bad": 0
   }
  },
- "ok": true
+ "ok": false
 }
