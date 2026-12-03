@@ -84,6 +84,7 @@ test('siteSettle — 판 날 뒤 장 중 그날: 9시 시초가를 받으면 그
   const i1 = S0.buys.findIndex(b => b[0] === '2026-12-01' && b[1] === g01);
   assert.deepEqual(S0.sell.s[i1], ['d', '2026-12-07', 1040, 4, '09:00'], '12월 7일 아침 9시 시초가에 판 것으로 바로');
   assert.equal(S0.buys.filter(b => b[0] === '2026-12-07').length, 0, '3시 바로 전 값 전 — 아직 안 삼');
+  assert.ok(Object.values(S0.miss).every(n => n === 0), '아직 안 산 것은 못 센 수에 넣지 않음(오후 1시 ~ 3시 사이 「값이 없어 못 센 것」 0)');
   assert.equal(S0.sell.tt.days.at(-1), '2026-12-07'); assert.equal(S0.now[A][1], '2026-12-04', '「지금」은 종가 그대로');
   assert.equal(S0.sell.to, '2026-12-07', '셈이 닿은 마지막 장날(팔 차례 「다음 장날」의 바탕)'); assert.equal(siteSettle(book, {}, '2026-12-03', {days: {}}, '2026-11-12').sell.to, '2026-12-07');
   // 3시 바로 전 값이 오면 그날 산 것

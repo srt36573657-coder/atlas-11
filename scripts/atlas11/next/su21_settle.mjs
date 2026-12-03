@@ -223,7 +223,7 @@ export function siteSettle(B, L, asOf, days, start = START) {
       for (const code of new Set(Array.isArray(r.g[k]) ? r.g[k] : [])) {
         if (!ok5.has(code)) continue;
         const p3 = late ? B.p3?.[code]?.[d] : null, v = fin(p3) ? p3 : B.px?.[code]?.[d];
-        if (!fin(v)) { miss[k]++; continue; }
+        if (!fin(v)) { if (!(asOf && d > asOf)) miss[k]++; continue; } // 판 날 뒤 장 중 그날(오후 3시 전) — 아직 안 산 것이지 값이 없는 것이 아님(못 센 수에 넣지 않음)
         buys.push([d, i, code, v, fin(p3) ? BUY_HM : CLOSE_HM]); from[k] ??= d; } }
   }
   buys.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)); // 날 차례(같은 날은 넣은 차례 그대로)

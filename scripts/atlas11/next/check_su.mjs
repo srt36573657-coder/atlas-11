@@ -654,10 +654,11 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     JSON.stringify({start: ST?.start ?? null, before: (ST?.buys ?? []).filter(b => b[0] < (ST?.start ?? SETTLE_START)).length, replayTo: ST?.replayTo ?? null}));
   const bad0 = [], seen = new Set();
   if (okD) for (const b of ST.buys) {
-    const [d, ki, code, px] = b ?? [];
-    if (!DAYs.test(d ?? '') || d > ST.asOf || !Number.isInteger(ki) || ki < 0 || ki >= KS.length || !CODEs.test(code ?? '') || !(Number.isFinite(px) && px > 0)) { bad0.push('꼴 ' + JSON.stringify(b).slice(0, 40)); continue; }
+    const [d, ki, code, px, hm] = b ?? [], late = DAYs.test(d ?? '') && d > ST.asOf; // late = 판 날 뒤 장 중 그날 오후 3시 바로 전에 산 꾀(주문 1204-0557 · 사고팔기 셈이 닿는 날 tradeTo 까지 · 그 밖은 꼴 틀림)
+    if (!DAYs.test(d ?? '') || (late && !(DAYs.test(ST.tradeTo ?? '') && d <= ST.tradeTo && hm === '14:59')) || !Number.isInteger(ki) || ki < 0 || ki >= KS.length || !CODEs.test(code ?? '') || !(Number.isFinite(px) && px > 0)) { bad0.push('꼴 ' + JSON.stringify(b).slice(0, 40)); continue; }
     const key = d + ki + code; if (seen.has(key)) bad0.push('겹침 ' + d + ' ' + KS[ki] + ' ' + code); seen.add(key);
-    const nw = ST.now?.[code]; if (!Array.isArray(nw) || !(nw[0] > 0) || !DAYs.test(nw[1] ?? '') || nw[1] < d || (nw[1] > ST.asOf && !(ST.live && nw[1] === ST.live.day))) bad0.push('지금 ' + code); // 지금 시장 값(주문 1202-1033 · 판 날 뒤 장날 · live 날만)
+    const nw = ST.now?.[code], nwBad = !Array.isArray(nw) || !(nw[0] > 0) || !DAYs.test(nw[1] ?? '') || (nw[1] > ST.asOf && !(ST.live && nw[1] === ST.live.day)); // 지금 시장 값(주문 1202-1033 · 판 날 뒤 장날 · live 날만)
+    if (late ? nw != null && nwBad : nwBad || nw[1] < d) bad0.push('지금 ' + code); // 장 중 그날 산 것(late)은 「지금」이 없거나(처음 산 회사 — 화면은 산 값) 판 날까지 값 · 그때 값이어도 됨(주문 1204-0557)
     if (!Array.isArray(ST.co?.[code]) || typeof ST.co[code][0] !== 'string') bad0.push('이름 ' + code);
   }
   const per36 = new Map(); for (const [d, ki] of ST?.buys ?? []) if (ki >= 8 && ki < 8 + 36) per36.set(d + ki, (per36.get(d + ki) ?? 0) + 1); // 겹친 곳(ki 44)은 곳 수가 날마다 다름 — 일곱 잣대 밖
@@ -666,15 +667,17 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   // 판 날 산 값 = 판 마지막 값 · 지금(판 날) = 판 마지막 값 · 1 · 2 · 3등 = 달력 장부
   const bco = new Map((BDs?.companies ?? []).filter(c => c?.date === BDs?.asOf && Number.isFinite(c.close)).map(c => [c.code, c.close])), badB = [];
   if (okD && BDs?.asOf === ST.asOf) {
-    for (const [d, , code, px] of ST.buys) if (d === ST.asOf && bco.has(code) && bco.get(code) !== px) badB.push('산 값 ' + code);
+    // 오후 3시 바로 전에 산 꾀(산 때 14:59 · 주문 1204-0557)는 그날 3시 바로 전 값(sell.p3)과 같아야 함 · 그 밖의 판 날 산 셈은 판 마지막 값
+    for (const [d, , code, px, hm] of ST.buys) { if (hm === '14:59') { if (ST.sell?.p3?.[code]?.[d] !== px) badB.push('3시 값 ' + code); } else if (d === ST.asOf && bco.has(code) && bco.get(code) !== px) badB.push('산 값 ' + code); }
     for (const [code, [v, d]] of Object.entries(ST.now ?? {})) if (d === ST.asOf && bco.has(code) && bco.get(code) !== v) badB.push('지금 ' + code);
   } else badB.push('판 날 ' + (BDs?.asOf ?? null) + ' · 정산 판 날 ' + (ST?.asOf ?? null));
   const t3want = (BKs?.days ?? []).filter(d => d.board <= (ST?.asOf ?? '') && d.board >= (ST?.start ?? SETTLE_START)).flatMap(d => (d.picks ?? []).map(p => d.board + ' ' + p.code + ' ' + p.px)).sort();
   const t3got = (ST?.buys ?? []).filter(b => b[1] === 0).map(b => b[0] + ' ' + b[2] + ' ' + b[3]).sort();
   if (JSON.stringify(t3want) !== JSON.stringify(t3got)) badB.push('1 · 2 · 3등 ≠ 달력 장부(' + t3got.length + ' · ' + t3want.length + ')');
-  check(!badB.length, '㉓ 정산 값 — 오늘 판 날 산 값 · 지금 = 판 마지막 값 · 1 · 2 · 3등 = 달력 장부(날 · 회사 · 값)', badB.slice(0, 4).join(' / '));
+  check(!badB.length, '㉓ 정산 값 — 오늘 판 날 산 값 · 지금 = 판 마지막 값 · 오후 3시 바로 전에 산 값 = 그날 3시 값 · 1 · 2 · 3등 = 달력 장부(날 · 회사 · 값)', badB.slice(0, 4).join(' / '));
   // 따로 셈 — 산 셈 줄 → 모두 · 묶음 · 업종 · 회사
-  const rowsA = okD ? ST.buys.map(([day, ki, code, buy]) => { const [now, nowDay] = ST.now[code], [name, ind] = ST.co[code]; return {day, k: KS[ki], code, name, ind: ind ?? '업종 모름', cost: buy * ST.qty, val: now * ST.qty, one: !(nowDay > day)}; }) : [];
+  // 「지금」이 없으면 산 값(화면 settleRows 와 같음 — 장 중 그날 처음 산 회사 · 주문 1204-0557)
+  const rowsA = okD ? ST.buys.map(([day, ki, code, buy]) => { const [now, nowDay] = Array.isArray(ST.now?.[code]) && Number.isFinite(ST.now[code][0]) ? ST.now[code] : [buy, day], [name, ind] = ST.co[code]; return {day, k: KS[ki], code, name, ind: ind ?? '업종 모름', cost: buy * ST.qty, val: now * ST.qty, one: !(nowDay > day)}; }) : [];
   const rowsS = rowsA.filter(r => !S36s.includes(r.k) && r.k !== 'ovl'), rows36 = rowsA.filter(r => S36s.includes(r.k)), rowsO = rowsA.filter(r => r.k === 'ovl'); // 맨 위 · 「묶음마다」 = 여덟 · 「서른여섯 꾀」 = 서른여섯 · 「겹친 곳」(따로 셈)
   const addS = rs => { const cost = rs.reduce((a, r) => a + r.cost, 0), val = rs.reduce((a, r) => a + r.val, 0), diff = val - cost, one = rs.length > 0 && rs.every(r => r.one), st = one ? 'one' : Math.round(diff) > 0 ? 'up' : Math.round(diff) < 0 ? 'dn' : 'eq';
     return {cost, val, diff, one, st, n: rs.length, res: st === 'one' ? '아직 하루치' : st === 'eq' ? '그대로' : wonM(diff), said: one ? '아직 하루치예요' : movedM(diff), first: rs.map(r => r.day).sort()[0] ?? null, cos: new Set(rs.map(r => r.code)).size}; };
@@ -689,7 +692,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   const sayW = (o, what) => { const ga = what === '묶음' ? '이' : '가'; return o.some(x => x.rate !== null) ? '산 돈에 견줘 많이 늘어난 ' + what + ga + ' 맨 위예요. 날마다 다시 줄 세워요.' : '아직 하루치라서 원래 차례로 놓았어요. 하루가 더 지나면 많이 늘어난 ' + what + ga + ' 맨 위로 가요.'; };
   const totOf = T => (T.cost > 0 ? ['모두', wonM(T.cost), T.res, SHM[T.st]] : ['모두', wonM(0), '아직 없음', '']); // 산 셈이 없으면 「아직 없음」(0원은 그대로가 아님)
   const indG = byC(grp(rowsS, r => r.ind)), coG = byC(grp(rowsS, r => r.code));
-  const lateS = c => { const d = ST.now[c][1]; return d < ST.asOf ? d : null; }; // 오늘 판에 없어 앞 날 값으로 센 회사 — 맨 위 작은 줄에 수
+  const lateS = c => { const d = ST.now?.[c]?.[1]; return typeof d === 'string' && d < ST.asOf ? d : null; }; // 오늘 판에 없어 앞 날 값으로 센 회사 — 맨 위 작은 줄에 수
   const missS = Object.entries(ST?.miss ?? {}).filter(([k]) => !S36s.includes(k) && k !== 'ovl').reduce((a, [, x]) => a + x, 0), lateN = coG.filter(g => lateS(g.key)).length;
   const missO = Number.isFinite(ST?.miss?.ovl) ? ST.miss.ovl : 0, TOS = addS(rowsO); // 겹친 곳(주문 1114-0802)
   const miss36 = Object.entries(ST?.miss ?? {}).filter(([k]) => S36s.includes(k)).reduce((a, [, x]) => a + x, 0), T36S = addS(rows36);
