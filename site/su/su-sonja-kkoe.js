@@ -861,8 +861,11 @@ export const glPp = r => { const v = Math.round(r * 1000) / 10; return (v > 0 ? 
 export function glTT(D) { const T = D?.sell?.tt; if (!T || !Array.isArray(T.days)) return []; return T.days.map((d, i) => [d, T.c?.[i], T.v?.[i]]).filter(([d, c, v]) => typeof d === 'string' && fin(c) && c > 0 && fin(v)).map(([d, c, v]) => [d, v / c - 1]); }
 function glTrend(D) { // 최근 수익률 추이(보내 주신 본보기 그대로 — 제목 · 기간 넷 한 덩이 · 끝 값 말풍선 · 왼쪽 눈금 셋 · 옅은 가로줄 · 점 찍은 꺾은선과 밑 칠 · 아래 날짜) — 사고 팔기 셈 날마다(sell.tt)
   // 점 누르기(주문 1127-1705 · 사장님 2026-11-27(서울) 17:05 「어」 — 「다음은 꺾은선의 점을 누르면 그날 숫자가 뜨게 할까요?」의 답 · docs/design/record-2026-11-27/order-1705.txt)
-  //   그림을 누르면 가장 가까운 장날 · 「앞 장날 · 뒤 장날」 단추(48 넘게) — 고른 날에 세로 줄 · 큰 점 · 아래 칸에 그날 수익률(▲ 빨강 · ▼ 파랑) · 늘고 준 돈 · 들인 돈 · 그날 값 · 처음엔 마지막 날
+  //   그림을 누르면 가장 가까운 장날 · 「앞 장날 · 뒤 장날」 단추(48 넘게) — 고른 날에 세로 줄 · 큰 점 · 아래 칸에 그날 수익률(▲ 빨강 · ▼ 파랑) · 늘고 준 돈 · 처음엔 마지막 날
+  // 아래 칸 말을 날마다 카드와 같게(주문 1203-1942 · 사장님 2026-12-03(서울) 19:42 「응」 — 물음 「다음으로, 꺾은선 점을 누를 때 나오는 칸도 같은 말로 맞출까요?」의 답 · 앞 주문 1203-1415 기승전결 카드)
+  //   「산 돈보다」 → 「산 돈 모두보다」 · 옛 「산 돈 ○ · 그날 값 ○」 한 줄 → 들고 있는 것의 값 · 산 돈 모두 · 판 돈 모두 세 줄(카드와 같은 셈 glDays — hv + sW − c = 늘고 준 돈) · 「그날 값」 낱말 0
   const T = D?.sell?.tt, P = !T || !Array.isArray(T.days) ? [] : T.days.map((d, i) => [d, T.c?.[i], T.v?.[i]]).filter(([d, c, v]) => typeof d === 'string' && fin(c) && c > 0 && fin(v)).map(([d, c, v]) => [d, v / c - 1, c, v]);
+  const byD = new Map(glDays(D).map(x => [x.d, x])); // 날마다 카드와 같은 셈(판 돈 모두 · 들고 있는 것의 값)
   if (P.length < 2) return h('section', {class: 'sj-sec sj-pftr', 'data-n': String(P.length)}, h('h2', {class: 'sj-pfh2', text: '요즘 돈이 걸어온 길'}), h('p', {class: 'sj-gllead', text: '아직 쌓인 날이 이틀이 안 돼요.'}));
   const svg = s('svg', {class: 'sj-gltrs', viewBox: '0 0 300 150', preserveAspectRatio: 'none', 'aria-hidden': 'true'}), yl = h('div', {class: 'sj-pfy', 'aria-hidden': 'true'}), xl = h('div', {class: 'sj-pfx'}), last = h('p', {class: 'sj-pflast sj-res'}), cap = h('p', {class: 'sj-gltrc'});
   const prev = h('button', {class: 'sj-glpkb', type: 'button', 'data-go': '-1', text: '‹ 앞 장날'}), next = h('button', {class: 'sj-glpkb', type: 'button', 'data-go': '1', text: '뒤 장날 ›'}), dayB = h('b', {class: 'sj-glpkd'});
@@ -874,8 +877,9 @@ function glTrend(D) { // 최근 수익률 추이(보내 주신 본보기 그대�
     svg.append(s('line', {class: 'sj-glpkl', x1: x, x2: x, y1: 0, y2: 150}), s('path', {class: 'sj-glpkc', d: 'M' + x + ' ' + y + ' l0 0'}));
     pick.dataset.day = d; pick.dataset.i = String(sel);
     dayB.textContent = mday(d) + '(' + glWk(d) + ')';
-    pkh.replaceChildren(h('span', {class: 'sj-glpkk', text: '산 돈보다'}), h('span', {class: 'sj-wkg sj-res', 'data-st': st}, shapeI(st), h('b', {text: glRateT(r)}), h('span', {class: 'sj-wkgm', text: moved(v - c)})));
-    pkt.textContent = '산 돈 ' + won(c) + ' · 그날 값 ' + won(v);
+    pkh.replaceChildren(h('span', {class: 'sj-glpkk', text: GLD_T.fC + '보다'}), h('span', {class: 'sj-wkg sj-res', 'data-st': st}, shapeI(st), h('b', {text: glRateT(r)}), h('span', {class: 'sj-wkgm', text: moved(v - c)})));
+    const yd = byD.get(d), row = (f, lab, w) => h('span', {class: 'sj-glpkr', 'data-f': f, text: lab + ' ' + won(w)}); // 날마다 카드와 같은 이름 · 같은 차례(기 들고 있는 것의 값 → 승 산 돈 모두 · 판 돈 모두)
+    pkt.replaceChildren(...(yd ? [row('hv', GLD_T.fH, yd.hv), row('cb', GLD_T.fC, c), row('cs', GLD_T.fS, yd.sW)] : [row('cb', GLD_T.fC, c)]));
     prev.disabled = sel <= 0; next.disabled = sel >= L.length - 1;
   };
   const go = i => { sel = Math.max(0, Math.min(L.length - 1, i)); mark(); };

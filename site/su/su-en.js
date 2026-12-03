@@ -291,6 +291,7 @@ const RULES = [
   [new RegExp(`^그날 산 돈 (${W}) · (${N})번$`), (m, w, n) => `Bought that day ${w} · ${plural(n, 'buy', 'buys')}`],
   [new RegExp(`^그날 판 돈 (${W}) · (${N})번$`), (m, w, n) => `Sold that day ${w} · ${plural(n, 'sale', 'sales')}`],
   [new RegExp(`^산 돈 모두보다 (${W}) (늘었어요|줄었어요)$`), (m, w, way) => `${signed(w, way)} vs. total cost`],
+  [new RegExp(`^들고 있는 것의 값 (${W})$`), (m, w) => `Holdings value ${w}`], // 꺾은선 점 누르기 아래 칸(주문 1203-1942)
   [new RegExp(`^그날 산 것 (${N})번 · (${N})곳$`), (m, a, b) => `Bought that day: ${a} · ${b} ${+b.replace(/,/g, '') === 1 ? 'company' : 'companies'}`], // 누르면 회사마다(주문 1201-1021)
   [new RegExp(`^그날 판 것 (${N})번 · (${N})곳$`), (m, a, b) => `Sold that day: ${a} · ${b} ${+b.replace(/,/g, '') === 1 ? 'company' : 'companies'}`],
   [new RegExp(`^(${N})번 · 산 돈 (${W})$`), (m, n, w) => `${n} · cost ${w}`],

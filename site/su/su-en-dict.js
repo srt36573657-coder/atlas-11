@@ -88,6 +88,7 @@ export const EX = Object.freeze({
 "늘거나 준 돈": "Change",
 "들고 있는 것의 값": "Holdings value",
 "산 돈 모두와 같아요": "Same as total cost",
+"산 돈 모두보다": "Vs. total cost", // 꺾은선 점 누르기 아래 칸 머리(주문 1203-1942)
 "돈 흐름 그림이에요. 누르면 다시 움직여요.": "Money flow picture. Tap to play it again.",
 "첫날이에요": "First day",
 "앞 장날과 같아요": "Same as the previous trading day",

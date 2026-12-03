@@ -25,7 +25,7 @@ test('「쓴 돈」은 다른 뜻 한 곳(장사로 번 돈 풀이)과 그 영�
 test('한눈에 · 꾀 사고판 회사 — 숫자 판 · 꺾은선 고른 날 · 날마다 보기 · 꾀 꺾은선 머리 글이 「산 돈」', () => {
   const kk = src('site/su/su-sonja-kkoe.js');
   for (const s of ["h('div', {class: 'sj-glsc', 'data-f': 'cost'}, h('dt', {text: '산 돈'}), h('dd', {text: won(A.cost)}),",
-    "h('span', {class: 'sj-glpkk', text: '산 돈보다'})", "pkt.textContent = '산 돈 ' + won(c) + ' · 그날 값 ' + won(v);",
+    "h('span', {class: 'sj-glpkk', text: GLD_T.fC + '보다'})", "row('cb', GLD_T.fC, c)", // 꺾은선 점 누르기 아래 칸도 「산 돈 모두」(주문 1203-1942 — 옛 「산 돈보다」 · 「산 돈 ○ · 그날 값 ○」)
     "h('p', {class: 'sj-gldt', 'data-f': 'cb', text: GLD_T.fC + ' ' + won(x.c)}),", "fC: '산 돈 모두'", "h('span', {text: gldSo(x.g)})", // 날마다 카드는 기승전결 「산 돈 모두」(주문 1203-1415 — 옛 「산 돈 ○ · 그날 값 ○」)
     '꾀 서른여섯이 사고판 것을 날마다 모두 합쳤어요. 산 돈보다 몇 프로 늘고 줄었는지 그렸어요.', "'날마다 이 꾀의 산 돈이 몇 프로 늘거나 줄었는지 이은 꺾은선이에요. 맨 위가 +'"]) assert.ok(kk.includes(s), s);
   const ck = src('scripts/atlas11/next/check_su.mjs');
