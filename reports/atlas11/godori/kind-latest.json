@@ -1,7 +1,7 @@
 {
  "schema": "godori-kind-1",
- "asOf": "2026-12-02",
- "fetchedAt": "2026-12-02T11:23:39.706Z",
+ "asOf": "2026-12-03",
+ "fetchedAt": "2026-12-03T13:39:33.172Z",
  "lists": {
   "managed": null,
   "warning": null,
@@ -47,14 +47,14 @@
    "via": "naver",
    "url": "https://finance.naver.com/sise/management.naver",
    "status": 200,
-   "bytes": 101742,
-   "sha": "d4ce7740532b25e02cbc26a78fbc4752711187985e8740cf3a9af76e361d0a6a",
+   "bytes": 102017,
+   "sha": "db5a5234b7e99880d2ab0bfe66bfec025974c4826e602ef0789826a37dff3753",
    "why": null
   },
   {
    "name": "warning",
    "via": "kind",
-   "url": "https://kind.krx.co.kr/investwarn/investattentwarnrisky.do?method=investattentwarnriskySub&currentPageSize=5000&pageIndex=1&orderStat=D&searchMode=&searchCodeType=&searchCorpName=&repIsuSrtCd=&paxreq=&outsideCorpName=&marketType=&searchCorpNameTmp=&orderMode=3&menuIndex=2&forward=invstattentwarnrisky_down&searchFromDate=2024-12-02&searchToDate=2026-12-02&etcVar=",
+   "url": "https://kind.krx.co.kr/investwarn/investattentwarnrisky.do?method=investattentwarnriskySub&currentPageSize=5000&pageIndex=1&orderStat=D&searchMode=&searchCodeType=&searchCorpName=&repIsuSrtCd=&paxreq=&outsideCorpName=&marketType=&searchCorpNameTmp=&orderMode=3&menuIndex=2&forward=invstattentwarnrisky_down&searchFromDate=2024-12-03&searchToDate=2026-12-03&etcVar=",
    "status": null,
    "bytes": null,
    "sha": null,
@@ -65,14 +65,14 @@
    "via": "naver",
    "url": "https://finance.naver.com/sise/investment_alert.naver?type=warning",
    "status": 200,
-   "bytes": 102272,
-   "sha": "db8cfe542cd51a45af8733a939aeb265fc69ea75af4512e3c84d20e093c6e41c",
+   "bytes": 102547,
+   "sha": "0931680009cc8132f9ac2fff024a29b09061a6d016cdee99d14fc7ceb50112c3",
    "why": null
   },
   {
    "name": "danger",
    "via": "kind",
-   "url": "https://kind.krx.co.kr/investwarn/investattentwarnrisky.do?method=investattentwarnriskySub&currentPageSize=5000&pageIndex=1&orderStat=D&searchMode=&searchCodeType=&searchCorpName=&repIsuSrtCd=&paxreq=&outsideCorpName=&marketType=&searchCorpNameTmp=&orderMode=3&menuIndex=3&forward=invstattentwarnrisky_down&searchFromDate=2024-12-02&searchToDate=2026-12-02&etcVar=",
+   "url": "https://kind.krx.co.kr/investwarn/investattentwarnrisky.do?method=investattentwarnriskySub&currentPageSize=5000&pageIndex=1&orderStat=D&searchMode=&searchCodeType=&searchCorpName=&repIsuSrtCd=&paxreq=&outsideCorpName=&marketType=&searchCorpNameTmp=&orderMode=3&menuIndex=3&forward=invstattentwarnrisky_down&searchFromDate=2024-12-03&searchToDate=2026-12-03&etcVar=",
    "status": null,
    "bytes": null,
    "sha": null,
@@ -83,8 +83,8 @@
    "via": "naver",
    "url": "https://finance.naver.com/sise/investment_alert.naver?type=risk",
    "status": 200,
-   "bytes": 102272,
-   "sha": "db8cfe542cd51a45af8733a939aeb265fc69ea75af4512e3c84d20e093c6e41c",
+   "bytes": 102547,
+   "sha": "0931680009cc8132f9ac2fff024a29b09061a6d016cdee99d14fc7ceb50112c3",
    "why": null
   },
   {
@@ -101,8 +101,8 @@
    "via": "naver",
    "url": "https://finance.naver.com/sise/trading_halt.naver",
    "status": 200,
-   "bytes": 102260,
-   "sha": "283ca826c2eab68d6e3ea923f99ea387d538c21aa7d2b49f89fa6f83c8ab82e9",
+   "bytes": 102535,
+   "sha": "c1879f37a80dbf8d0181be2cce7d491119e5e419c5ea4142503dc6fc5df4bb51",
    "why": null
   }
  ]

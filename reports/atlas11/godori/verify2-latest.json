@@ -1,6 +1,6 @@
 {
  "schema": "godori-verify2-1",
- "at": "2026-12-02T11:23:54Z",
+ "at": "2026-12-03T13:39:46Z",
  "version": "gdr-v2",
  "by": "G4x verify2.py (결정표만 · 만든 쪽 코드 안 엶)",
  "readings": [
@@ -30,8 +30,8 @@
  "inputs": {
   "bundle": {
    "path": "../../_temp/gdr/bundle.json.gz",
-   "sha256": "eab9bdcc2a4a935f638e766eed718c380937693b7c31ca77758c837a786c59db",
-   "last": "2026-12-02"
+   "sha256": "a3f63a9870e2c375e0cbf413823e1acbe05d917e5597e593a80456d31697f730",
+   "last": "2026-12-03"
   },
   "mkt": {
    "path": "site/atlas/data/mkt.json",
@@ -54,25 +54,25 @@
    "complete": false
   },
   "calendar": {
-   "n": 875,
+   "n": 876,
    "first": "2023-04-28",
-   "last": "2026-12-02",
+   "last": "2026-12-03",
    "k250": "2024-05-09"
   },
   "gdr": {
    "path": "site/next/data/gdr.json",
    "error": null,
-   "sha256": "8ec7db6077357e7725f69149d1215946e4718436a5bf8eb2ff678eb8aa9f411a"
+   "sha256": "fc59f1a5f7166cd905fc4ac76c957107e911a7b7eda56820ca7e0993ff5acbbd"
   },
   "gates": {
    "path": "site/next/data/gates.json",
    "error": null,
-   "sha256": "4d18135dc3ad3b79f2e00530c684fb03441da6122327ee7b8bd4fe0dc9acc606"
+   "sha256": "de447b3ca48f28e7a6e8a078cc55aa4cc87fb4877dce288f3c31836bf942add1"
   },
   "private": {
    "path": "/home/runner/work/_temp/gdr/private.json",
    "error": null,
-   "sha256": "a2d76c9a6c27815d61c218cc638883e77baa686483ea4c349e569a174dc42180"
+   "sha256": "dc0f0021339ef8a2c6293ea245f32c524d2130284408f1c8c0dae4c91e0abd7b"
   },
   "prev": {
    "path": "/home/runner/work/_temp/gdr/prev-gdr.json",
@@ -80,34 +80,34 @@
   }
  },
  "k": {
-  "k": 874,
-  "day": "2026-12-02",
+  "k": 875,
+  "day": "2026-12-03",
   "src": "--asof"
  },
  "mine": {
   "counts": {
    "listed": 4307,
    "companies": 2557,
-   "outThin": 1776,
+   "outThin": 1769,
    "outThinQ": 38,
    "outHalt": 1,
    "outList": 0,
-   "listQ": 780,
-   "afterOut": 780,
-   "g1": 234,
-   "g2": 263,
+   "listQ": 787,
+   "afterOut": 787,
+   "g1": 236,
+   "g2": 232,
    "g3": 32,
-   "g4": 634,
-   "g5": 66,
+   "g4": 630,
+   "g5": 88,
    "passAll": 0,
    "cutInd": 0,
    "cutBig": 0,
    "picked": 0,
    "cash": 100.0,
-   "loss3": 771,
+   "loss3": 777,
    "why": "lists"
   },
-  "loss3Years": 771,
+  "loss3Years": 777,
   "status": {
    "lists": "partial",
    "quarters": "ok"
@@ -116,15 +116,15 @@
    "thin": [
     [
      1100000000.0,
-     0
+     1
     ],
     [
      1000000000.0,
-     0
+     1
     ],
     [
      900000000.0,
-     0
+     1
     ]
    ],
    "opGrow": [
@@ -134,11 +134,11 @@
     ],
     [
      0.0,
-     0
+     1
     ],
     [
      -5.0,
-     0
+     1
     ]
    ],
    "salesGrow": [
@@ -148,105 +148,105 @@
     ],
     [
      0.0,
-     0
+     1
     ],
     [
      -5.0,
-     0
+     1
     ]
    ],
    "quietX": [
     [
      1.8,
-     0
+     1
     ],
     [
      2.0,
-     0
+     1
     ],
     [
      2.2,
-     0
+     1
     ]
    ],
    "hot5": [
     [
      9.0,
-     0
+     1
     ],
     [
      10.0,
-     0
+     1
     ],
     [
      11.0,
-     0
+     1
     ]
    ],
    "r20": [
     [
      22.5,
-     0
+     1
     ],
     [
      25.0,
-     0
+     1
     ],
     [
      27.5,
-     0
+     1
     ]
    ],
    "r60lo": [
     [
      5.5,
-     0
+     1
     ],
     [
      5.0,
-     0
+     1
     ],
     [
      4.5,
-     0
+     1
     ]
    ],
    "r60hi": [
     [
      36.0,
-     0
+     1
     ],
     [
      40.0,
-     0
+     1
     ],
     [
      44.0,
-     0
+     1
     ]
    ],
    "jump": [
     [
      13.5,
-     0
+     1
     ],
     [
      15.0,
-     0
+     1
     ],
     [
      16.5,
-     0
+     1
     ]
    ],
    "mdd60": [
     [
      18.0,
-     0
+     1
     ],
     [
      20.0,
-     0
+     1
     ],
     [
      22.0,
@@ -256,29 +256,29 @@
    "dd0": [
     [
      13.5,
-     0
+     1
     ],
     [
      15.0,
-     0
+     1
     ],
     [
      16.5,
-     0
+     1
     ]
    ],
    "low2x": [
     [
      1.8,
-     0
+     1
     ],
     [
      2.0,
-     0
+     1
     ],
     [
      2.2,
-     0
+     1
     ]
    ],
    "indX": [
@@ -288,11 +288,11 @@
     ],
     [
      1.1,
-     0
+     1
     ],
     [
      0.99,
-     0
+     3
     ]
    ],
    "indMed": [
@@ -302,11 +302,11 @@
     ],
     [
      0.0,
-     0
+     1
     ],
     [
      -1.0,
-     0
+     1
     ]
    ]
   },
@@ -321,8 +321,8 @@
   "bigs": {},
   "score": {
    "src": "recomputed",
-   "from": "2026-11-04",
-   "to": "2026-12-02",
+   "from": "2026-11-05",
+   "to": "2026-12-03",
    "n": 0,
    "counted": 0,
    "up": 0,
@@ -378,10 +378,10 @@
   "counts_add_up": {
    "ok": true,
    "detail": [
-    1776,
+    1769,
     1,
     0,
-    780,
+    787,
     2557
    ]
   },
@@ -395,23 +395,23 @@
  "counts_theirs": {
   "listed": 4307,
   "companies": 2557,
-  "outThin": 1776,
+  "outThin": 1769,
   "outThinQ": 38,
   "outHalt": 1,
   "outList": 0,
-  "listQ": 780,
-  "afterOut": 780,
-  "g1": 234,
-  "g2": 263,
+  "listQ": 787,
+  "afterOut": 787,
+  "g1": 236,
+  "g2": 232,
   "g3": 32,
-  "g4": 634,
-  "g5": 66,
+  "g4": 630,
+  "g5": 88,
   "passAll": 0,
   "cutInd": 0,
   "cutBig": 0,
   "picked": 0,
   "cash": 100,
-  "loss3": 771,
+  "loss3": 777,
   "why": "lists"
  },
  "compared": 2693,
@@ -421,9 +421,9 @@
  "ok": true,
  "exit": 0,
  "secs": {
-  "readBundle": 2.5,
+  "readBundle": 2.4,
   "build": 1.4,
-  "recount": 0.6,
-  "total": 4.5
+  "recount": 0.5,
+  "total": 4.4
  }
 }
