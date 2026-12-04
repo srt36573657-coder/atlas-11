@@ -1,0 +1,26 @@
+{
+ "id": 28,
+ "ko": "아무거나 · 3장날 뒤 9시",
+ "n": 729,
+ "won_total": 771.6,
+ "won_avg": 1.1,
+ "win_share": 0.4774,
+ "hold_avg": 2.99,
+ "first_total": 32494.7,
+ "second_total": -31723.1,
+ "mdd": -46075.4,
+ "mismatch": [],
+ "first_diff": null,
+ "boot_lo": -61899.8,
+ "boot_hi": 64408.0,
+ "boot_pos": 0.514,
+ "no_cost_total": 17576.5,
+ "double_cost_total": -16028.3,
+ "months_pos": "7/12",
+ "worst_month": [
+  "2026-06",
+  -17113.7
+ ],
+ "luck": "Random picks with a 3-day hold earn about zero after costs, the two halves cancel (+32,495 vs -31,723) and the bootstrap interval spans zero, so this is pure luck, not a real edge.",
+ "note_ko": "이 규칙은 아무 회사나 사서 사흘 뒤 아침에 팔았습니다. 일 년 합계는 거의 영이고 앞 반년 이익을 뒤 반년이 모두 잃었습니다."
+}

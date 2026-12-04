@@ -1,0 +1,26 @@
+{
+ "id": 12,
+ "ko": "거래가 몰린 10곳 · 다음 날 9시",
+ "n": 2153,
+ "won_total": 96034.9,
+ "won_avg": 44.6,
+ "win_share": 0.4724,
+ "hold_avg": 1.01,
+ "first_total": 119220.1,
+ "second_total": -23185.2,
+ "mdd": -35595.3,
+ "mismatch": [],
+ "first_diff": null,
+ "boot_lo": 39680.3,
+ "boot_hi": 159963.4,
+ "boot_pos": 0.999,
+ "no_cost_total": 145882.0,
+ "double_cost_total": 46202.8,
+ "months_pos": "7/12",
+ "worst_month": [
+  "2026-10",
+  -11770.0
+ ],
+ "luck": "The first half earned about 119 thousand won but the second half lost about 23 thousand won with five of the last seven months negative, so despite a bootstrap above zero the edge looks like it faded and is likely partly luck among 100 rules tried.",
+ "note_ko": "이 규칙은 거래가 몰린 열 곳을 오후 3시 전에 사서 다음 날 아침 9시에 팔았습니다. 올해 앞쪽 반년은 크게 벌었지만 뒤쪽 반년은 잃었습니다."
+}

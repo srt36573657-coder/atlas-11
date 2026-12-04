@@ -1,0 +1,26 @@
+{
+ "id": 41,
+ "ko": "아무거나 · 10시에 사서 다음 날 9시",
+ "n": 2180,
+ "won_total": -25129.6,
+ "won_avg": -11.53,
+ "win_share": 0.4651,
+ "hold_avg": 1.0,
+ "first_total": 28104.6,
+ "second_total": -53234.2,
+ "mdd": -65409.7,
+ "boot_lo": -87485.2,
+ "boot_hi": 41833.0,
+ "boot_pos": 0.232,
+ "no_cost_total": 25060.5,
+ "double_cost_total": -75304.7,
+ "months_pos": "5/12",
+ "worst_month": [
+  "2026-07",
+  -23747.2
+ ],
+ "mismatch": [],
+ "first_diff": null,
+ "luck": "Over the full year the rule loses money after costs with a bootstrap interval spanning zero and a first half gain that reversed in the second half, so there is no real edge here, only noise.",
+ "note_ko": "아무 회사나 열 시에 사서 다음 날 아침 아홉 시에 파는 방식입니다. 일 년 합계는 손해였고 비용이 없었다면 조금 벌었을 것입니다."
+}

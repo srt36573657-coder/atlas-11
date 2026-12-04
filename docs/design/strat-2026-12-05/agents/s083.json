@@ -1,0 +1,26 @@
+{
+ "id": 83,
+ "ko": "아무거나 · 월요일에만 사기",
+ "n": 400,
+ "won_total": 7647.1,
+ "won_avg": 19.1,
+ "win_share": 0.4675,
+ "hold_avg": 1.008,
+ "first_total": 17582.8,
+ "second_total": -9935.7,
+ "mdd": -13387.9,
+ "mismatch": [],
+ "first_diff": null,
+ "boot_lo": -10091.0,
+ "boot_hi": 26994.5,
+ "boot_pos": 0.791,
+ "no_cost_total": 16884.6,
+ "double_cost_total": -1587.5,
+ "months_pos": "7/12",
+ "worst_month": [
+  "2026-07",
+  -8210.3
+ ],
+ "luck": "Likely luck: total 7647.1 won with a bootstrap interval spanning zero, a profitable first half (17582.8) reversed in the second half (-9935.7), and only 7/12 positive months among 100 rules tried.",
+ "note_ko": "월요일 오후 세시에 아무 회사나 열 곳을 사서 다음 날 아침에 팔았습니다. 앞쪽 반년은 벌었지만 뒤쪽 반년은 잃어서 꾸준하다고 보기 어렵습니다."
+}

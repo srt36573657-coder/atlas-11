@@ -1,0 +1,26 @@
+{
+ "id": 15,
+ "ko": "출렁임이 큰 10곳 · 다음 날 9시",
+ "n": 2166,
+ "won_total": 60577.1,
+ "won_avg": 28.0,
+ "win_share": 0.5,
+ "hold_avg": 1.01,
+ "first_total": 60975.1,
+ "second_total": -398.0,
+ "mdd": -30201.0,
+ "mismatch": [],
+ "first_diff": null,
+ "boot_lo": -18091.3,
+ "boot_hi": 135120.1,
+ "boot_pos": 0.933,
+ "no_cost_total": 110642.1,
+ "double_cost_total": 10527.1,
+ "months_pos": "7/12",
+ "worst_month": [
+  "2026-10",
+  -6801.6
+ ],
+ "luck": "Likely luck: the whole profit came from the first half (second half about zero), the bootstrap interval spans zero (93% positive), only 7 of 12 months were positive, and 100 rules were tried.",
+ "note_ko": "출렁임이 큰 열 곳을 오후 세 시 직전에 사서 다음 날 아침 아홉 시에 팔았다. 한 해 합계는 이익이었지만 이익이 거의 전부 상반기에 나왔고 하반기는 본전이었다."
+}

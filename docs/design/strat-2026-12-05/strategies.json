@@ -1,0 +1,2739 @@
+{
+ "schema": "strat-100-1",
+ "order": "1205-0655",
+ "slots": 10,
+ "unit": 10000,
+ "cost": {
+  "fee": 0.00015,
+  "tax_before_2026": 0.0015,
+  "tax_from_2026": 0.002,
+  "note": "사고팔 때 증권사 몫 0.015프로씩(흔한 휴대폰 주문 값) · 팔 때 거래세(2025년 0.15프로 · 2026년 1월 1일부터 코스피 0.05 + 농어촌특별세 0.15 · 코스닥 0.20 — 둘 다 0.20프로)"
+ },
+ "items": [
+  {
+   "id": 1,
+   "ko": "아무거나 10곳 · 3시 바로 전에 사서 다음 날 9시",
+   "group": "잣대",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 2,
+   "ko": "시장 그대로 — 모든 회사를 첫날 사서 끝날까지",
+   "group": "잣대",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": "hold_all"
+  },
+  {
+   "id": 3,
+   "ko": "아무거나 10곳 · 5장날 뒤 9시 · 88원 줄",
+   "group": "잣대",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 5,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": true,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 4,
+   "ko": "오늘 많이 오른 10곳 · 다음 날 9시",
+   "group": "무엇을 사나",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_day",
+    "order": "desc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 5,
+   "ko": "오늘 많이 내린 10곳 · 다음 날 9시",
+   "group": "무엇을 사나",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_day",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 6,
+   "ko": "장중 많이 오른 10곳 · 다음 날 9시",
+   "group": "무엇을 사나",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_intra",
+    "order": "desc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 7,
+   "ko": "장중 많이 내린 10곳 · 다음 날 9시",
+   "group": "무엇을 사나",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_intra",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 8,
+   "ko": "5장날 많이 오른 10곳 · 다음 날 9시",
+   "group": "무엇을 사나",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_ret5",
+    "order": "desc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 9,
+   "ko": "5장날 많이 내린 10곳 · 다음 날 9시",
+   "group": "무엇을 사나",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_ret5",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 10,
+   "ko": "20장날 많이 오른 10곳 · 다음 날 9시",
+   "group": "무엇을 사나",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_ret20",
+    "order": "desc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 11,
+   "ko": "20장날 많이 내린 10곳 · 다음 날 9시",
+   "group": "무엇을 사나",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_ret20",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 12,
+   "ko": "거래가 몰린 10곳 · 다음 날 9시",
+   "group": "무엇을 사나",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_volr",
+    "order": "desc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 13,
+   "ko": "거래가 한산한 10곳 · 다음 날 9시",
+   "group": "무엇을 사나",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_volr",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 14,
+   "ko": "출렁임이 작은 10곳 · 다음 날 9시",
+   "group": "무엇을 사나",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_vol20",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 15,
+   "ko": "출렁임이 큰 10곳 · 다음 날 9시",
+   "group": "무엇을 사나",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_vol20",
+    "order": "desc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 16,
+   "ko": "20장날 가장 높은 값 가까이 10곳 · 다음 날 9시",
+   "group": "무엇을 사나",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_hi20",
+    "order": "desc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 17,
+   "ko": "20장날 가장 낮은 값 가까이 10곳 · 다음 날 9시",
+   "group": "무엇을 사나",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_lo20",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 18,
+   "ko": "20장날 평균보다 많이 위 10곳 · 다음 날 9시",
+   "group": "무엇을 사나",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_ma20",
+    "order": "desc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 19,
+   "ko": "20장날 평균보다 많이 아래 10곳 · 다음 날 9시",
+   "group": "무엇을 사나",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_ma20",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 20,
+   "ko": "두 걸음 힘이 약한 10곳 · 다음 날 9시",
+   "group": "무엇을 사나",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_rsi2",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 21,
+   "ko": "큰 회사 10곳 · 다음 날 9시",
+   "group": "무엇을 사나",
+   "entry": "t1500",
+   "pick": {
+    "by": "cap",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 22,
+   "ko": "작은 회사 10곳 · 다음 날 9시",
+   "group": "무엇을 사나",
+   "entry": "t1500",
+   "pick": {
+    "by": "cap",
+    "order": "desc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 23,
+   "ko": "코스피 회사만 아무거나 · 다음 날 9시",
+   "group": "무엇을 사나",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": "KOSPI"
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 24,
+   "ko": "코스닥 회사만 아무거나 · 다음 날 9시",
+   "group": "무엇을 사나",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": "KOSDAQ"
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 25,
+   "ko": "아무거나 · 다음 날 3시 바로 전",
+   "group": "언제 파나",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "t1500",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 26,
+   "ko": "아무거나 · 다음 날 종가",
+   "group": "언제 파나",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "close",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 27,
+   "ko": "아무거나 · 2장날 뒤 9시",
+   "group": "언제 파나",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 2,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 28,
+   "ko": "아무거나 · 3장날 뒤 9시",
+   "group": "언제 파나",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 3,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 29,
+   "ko": "아무거나 · 5장날 뒤 9시",
+   "group": "언제 파나",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 5,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 30,
+   "ko": "아무거나 · 10장날 뒤 9시",
+   "group": "언제 파나",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 10,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 31,
+   "ko": "아무거나 · 20장날 뒤 9시",
+   "group": "언제 파나",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 20,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 32,
+   "ko": "아무거나 · 10장날 뒤 9시 · 88원 줄",
+   "group": "언제 파나",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 10,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": true,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 33,
+   "ko": "아무거나 · 5 내리면 · 5 오르면 · 10장날",
+   "group": "언제 파나",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 10,
+    "stop": 0.05,
+    "target": 0.05,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 34,
+   "ko": "아무거나 · 8 내리면 · 15 오르면 · 20장날",
+   "group": "언제 파나",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 20,
+    "stop": 0.08,
+    "target": 0.15,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 35,
+   "ko": "아무거나 · 3 내리면 · 3 오르면 · 5장날",
+   "group": "언제 파나",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 5,
+    "stop": 0.03,
+    "target": 0.03,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 36,
+   "ko": "아무거나 · 3 오르면 · 5장날",
+   "group": "언제 파나",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 5,
+    "stop": null,
+    "target": 0.03,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 37,
+   "ko": "아무거나 · 5 내리면 · 10장날",
+   "group": "언제 파나",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 10,
+    "stop": 0.05,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 38,
+   "ko": "아무거나 · 꼭대기에서 8 내리면 · 20장날",
+   "group": "언제 파나",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 20,
+    "stop": null,
+    "target": null,
+    "trail": 0.08,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 39,
+   "ko": "아무거나 · 꼭대기에서 5 내리면 · 10장날",
+   "group": "언제 파나",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 10,
+    "stop": null,
+    "target": null,
+    "trail": 0.05,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 40,
+   "ko": "아무거나 · 9시 시초가에 사서 다음 날 9시",
+   "group": "언제 사나",
+   "entry": "t0900",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 41,
+   "ko": "아무거나 · 10시에 사서 다음 날 9시",
+   "group": "언제 사나",
+   "entry": "t1000",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 42,
+   "ko": "아무거나 · 12시에 사서 다음 날 9시",
+   "group": "언제 사나",
+   "entry": "t1200",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 43,
+   "ko": "아무거나 · 종가에 사서 다음 날 9시",
+   "group": "언제 사나",
+   "entry": "t1530",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 44,
+   "ko": "아무거나 · 9시에 사서 그날 3시 바로 전",
+   "group": "언제 사나",
+   "entry": "t0900",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "t1500",
+    "after": 0,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 45,
+   "ko": "아무거나 · 9시에 사서 그날 종가",
+   "group": "언제 사나",
+   "entry": "t0900",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "close",
+    "after": 0,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 46,
+   "ko": "아무거나 · 10시에 사서 그날 종가",
+   "group": "언제 사나",
+   "entry": "t1000",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "close",
+    "after": 0,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 47,
+   "ko": "낮게 연 10곳 · 9시에 사서 그날 종가",
+   "group": "시작 틈",
+   "entry": "t0900",
+   "pick": {
+    "by": "s_gap",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "close",
+    "after": 0,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 48,
+   "ko": "낮게 연 10곳 · 9시에 사서 다음 날 9시",
+   "group": "시작 틈",
+   "entry": "t0900",
+   "pick": {
+    "by": "s_gap",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 49,
+   "ko": "높게 연 10곳 · 9시에 사서 그날 종가",
+   "group": "시작 틈",
+   "entry": "t0900",
+   "pick": {
+    "by": "s_gap",
+    "order": "desc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "close",
+    "after": 0,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 50,
+   "ko": "높게 연 10곳 · 9시에 사서 다음 날 9시",
+   "group": "시작 틈",
+   "entry": "t0900",
+   "pick": {
+    "by": "s_gap",
+    "order": "desc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 51,
+   "ko": "5장날 많이 내린 · 3장날 뒤 9시",
+   "group": "들고 있는 날",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_ret5",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 3,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 52,
+   "ko": "5장날 많이 내린 · 5장날 뒤 9시",
+   "group": "들고 있는 날",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_ret5",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 5,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 53,
+   "ko": "오늘 많이 내린 · 3장날 뒤 9시",
+   "group": "들고 있는 날",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_day",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 3,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 54,
+   "ko": "오늘 많이 내린 · 5장날 뒤 9시",
+   "group": "들고 있는 날",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_day",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 5,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 55,
+   "ko": "두 걸음 힘이 약한 · 힘이 70 넘으면 3시 바로 전 · 5장날",
+   "group": "들고 있는 날",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_rsi2",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 5,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": 70
+   },
+   "special": null
+  },
+  {
+   "id": 56,
+   "ko": "두 걸음 힘이 10 아래인 · 다음 날 9시",
+   "group": "들고 있는 날",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_rsi2",
+    "order": "asc",
+    "k": 10,
+    "where": [
+     [
+      "s_rsi2",
+      "<",
+      10
+     ]
+    ],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 57,
+   "ko": "20장날 많이 오른 · 5장날 뒤 9시",
+   "group": "들고 있는 날",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_ret20",
+    "order": "desc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 5,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 58,
+   "ko": "20장날 많이 오른 · 20장날 뒤 9시",
+   "group": "들고 있는 날",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_ret20",
+    "order": "desc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 20,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 59,
+   "ko": "20장날 많이 오른 · 꼭대기에서 10 내리면 · 40장날",
+   "group": "들고 있는 날",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_ret20",
+    "order": "desc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 40,
+    "stop": null,
+    "target": null,
+    "trail": 0.1,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 60,
+   "ko": "20장날 가장 높은 값을 넘은 · 10장날 뒤 9시",
+   "group": "들고 있는 날",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_hi20",
+    "order": "desc",
+    "k": 10,
+    "where": [
+     [
+      "s_hi20",
+      ">",
+      0
+     ]
+    ],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 10,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 61,
+   "ko": "20장날 가장 높은 값을 넘은 · 꼭대기에서 8 내리면 · 20장날",
+   "group": "들고 있는 날",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_hi20",
+    "order": "desc",
+    "k": 10,
+    "where": [
+     [
+      "s_hi20",
+      ">",
+      0
+     ]
+    ],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 20,
+    "stop": null,
+    "target": null,
+    "trail": 0.08,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 62,
+   "ko": "20장날 평균보다 많이 아래 · 5장날 뒤 9시",
+   "group": "들고 있는 날",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_ma20",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 5,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 63,
+   "ko": "20장날 가장 낮은 값 가까이 · 5장날 뒤 9시",
+   "group": "들고 있는 날",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_lo20",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 5,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 64,
+   "ko": "거래가 몰리고 오른 · 다음 날 9시",
+   "group": "들고 있는 날",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_volr",
+    "order": "desc",
+    "k": 10,
+    "where": [
+     [
+      "s_volr",
+      ">=",
+      2
+     ],
+     [
+      "s_day",
+      ">",
+      0
+     ]
+    ],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 65,
+   "ko": "거래가 몰리고 오른 · 5장날 뒤 9시",
+   "group": "들고 있는 날",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_volr",
+    "order": "desc",
+    "k": 10,
+    "where": [
+     [
+      "s_volr",
+      ">=",
+      2
+     ],
+     [
+      "s_day",
+      ">",
+      0
+     ]
+    ],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 5,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 66,
+   "ko": "거래가 몰리고 내린 · 다음 날 9시",
+   "group": "들고 있는 날",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_volr",
+    "order": "desc",
+    "k": 10,
+    "where": [
+     [
+      "s_volr",
+      ">=",
+      2
+     ],
+     [
+      "s_day",
+      "<",
+      0
+     ]
+    ],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 67,
+   "ko": "거래가 몰리고 내린 · 5장날 뒤 9시",
+   "group": "들고 있는 날",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_volr",
+    "order": "desc",
+    "k": 10,
+    "where": [
+     [
+      "s_volr",
+      ">=",
+      2
+     ],
+     [
+      "s_day",
+      "<",
+      0
+     ]
+    ],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 5,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 68,
+   "ko": "출렁임이 작은 · 20장날 뒤 9시",
+   "group": "들고 있는 날",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_vol20",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 20,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 69,
+   "ko": "출렁임이 작은 · 5장날 뒤 9시",
+   "group": "들고 있는 날",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_vol20",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 5,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 70,
+   "ko": "큰 회사 · 20장날 뒤 9시",
+   "group": "들고 있는 날",
+   "entry": "t1500",
+   "pick": {
+    "by": "cap",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 20,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 71,
+   "ko": "아무거나 · 코스피가 오늘 내린 날만 · 다음 날 9시",
+   "group": "시장 거르개",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [
+    [
+     "m_ks_day",
+     "<",
+     0
+    ]
+   ],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 72,
+   "ko": "아무거나 · 코스피가 오늘 오른 날만 · 다음 날 9시",
+   "group": "시장 거르개",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [
+    [
+     "m_ks_day",
+     ">",
+     0
+    ]
+   ],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 73,
+   "ko": "오늘 많이 내린 · 코스피가 내린 날만 · 다음 날 9시",
+   "group": "시장 거르개",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_day",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [
+    [
+     "m_ks_day",
+     "<",
+     0
+    ]
+   ],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 74,
+   "ko": "오늘 많이 내린 · 코스피가 오른 날만 · 다음 날 9시",
+   "group": "시장 거르개",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_day",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [
+    [
+     "m_ks_day",
+     ">",
+     0
+    ]
+   ],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 75,
+   "ko": "20장날 많이 오른 · 코스피가 20장날 평균 위일 때만 · 5장날",
+   "group": "시장 거르개",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_ret20",
+    "order": "desc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [
+    [
+     "m_ks_ma20",
+     ">",
+     0
+    ]
+   ],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 5,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 76,
+   "ko": "20장날 많이 오른 · 코스피가 20장날 평균 아래일 때만 · 5장날",
+   "group": "시장 거르개",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_ret20",
+    "order": "desc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [
+    [
+     "m_ks_ma20",
+     "<",
+     0
+    ]
+   ],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 5,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 77,
+   "ko": "아무거나 · 코스피가 20장날 평균 위일 때만 · 다음 날 9시",
+   "group": "시장 거르개",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [
+    [
+     "m_ks_ma20",
+     ">",
+     0
+    ]
+   ],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 78,
+   "ko": "아무거나 · 코스피가 20장날 평균 아래일 때만 · 다음 날 9시",
+   "group": "시장 거르개",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [
+    [
+     "m_ks_ma20",
+     "<",
+     0
+    ]
+   ],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 79,
+   "ko": "아무거나 · 코스닥이 오늘 1 넘게 내린 날만 · 다음 날 9시",
+   "group": "시장 거르개",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [
+    [
+     "m_kq_day",
+     "<",
+     -0.01
+    ]
+   ],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 80,
+   "ko": "오늘 많이 내린 · 코스피가 오늘 1 넘게 내린 날만 · 3장날",
+   "group": "시장 거르개",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_day",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [
+    [
+     "m_ks_day",
+     "<",
+     -0.01
+    ]
+   ],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 3,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 81,
+   "ko": "아무거나 · 금요일에만 사기",
+   "group": "요일",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": [
+    4
+   ],
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 82,
+   "ko": "아무거나 · 월 ~ 목요일에만 사기",
+   "group": "요일",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 83,
+   "ko": "아무거나 · 월요일에만 사기",
+   "group": "요일",
+   "entry": "t1500",
+   "pick": {
+    "by": "rand",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": [
+    0
+   ],
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 84,
+   "ko": "오늘 많이 내린 · 금요일에만 사기",
+   "group": "요일",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_day",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": [
+    4
+   ],
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 85,
+   "ko": "20장날 많이 오른 · 5장날 · 88원 줄",
+   "group": "지금 규칙 모양",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_ret20",
+    "order": "desc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 5,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": true,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 86,
+   "ko": "오늘 많이 내린 · 5장날 · 88원 줄",
+   "group": "지금 규칙 모양",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_day",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 5,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": true,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 87,
+   "ko": "거래가 몰리고 오른 · 5장날 · 88원 줄",
+   "group": "지금 규칙 모양",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_volr",
+    "order": "desc",
+    "k": 10,
+    "where": [
+     [
+      "s_volr",
+      ">=",
+      2
+     ],
+     [
+      "s_day",
+      ">",
+      0
+     ]
+    ],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 5,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": true,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 88,
+   "ko": "20장날 가장 높은 값을 넘은 · 5장날 · 88원 줄",
+   "group": "지금 규칙 모양",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_hi20",
+    "order": "desc",
+    "k": 10,
+    "where": [
+     [
+      "s_hi20",
+      ">",
+      0
+     ]
+    ],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 5,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": true,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 89,
+   "ko": "출렁임이 작은 · 5장날 · 88원 줄",
+   "group": "지금 규칙 모양",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_vol20",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 5,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": true,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 90,
+   "ko": "두 걸음 힘이 약한 · 5장날 · 88원 줄",
+   "group": "지금 규칙 모양",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_rsi2",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 5,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": true,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 91,
+   "ko": "오르는 길에 오늘 내린(20장날 평균 위) · 다음 날 9시",
+   "group": "섞음",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_day",
+    "order": "asc",
+    "k": 10,
+    "where": [
+     [
+      "s_day",
+      "<",
+      0
+     ],
+     [
+      "s_ma20",
+      ">",
+      0
+     ]
+    ],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 92,
+   "ko": "오르는 길에 오늘 내린(20장날 평균 위) · 3장날 뒤 9시",
+   "group": "섞음",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_day",
+    "order": "asc",
+    "k": 10,
+    "where": [
+     [
+      "s_day",
+      "<",
+      0
+     ],
+     [
+      "s_ma20",
+      ">",
+      0
+     ]
+    ],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 3,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 93,
+   "ko": "20장날 많이 올랐는데 오늘 내린 · 다음 날 9시",
+   "group": "섞음",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_ret20",
+    "order": "desc",
+    "k": 10,
+    "where": [
+     [
+      "s_day",
+      "<",
+      0
+     ]
+    ],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 94,
+   "ko": "20장날 많이 내렸는데 오늘 오른 · 다음 날 9시",
+   "group": "섞음",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_ret20",
+    "order": "asc",
+    "k": 10,
+    "where": [
+     [
+      "s_day",
+      ">",
+      0
+     ]
+    ],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 95,
+   "ko": "출렁임이 작고 20장날 평균 위 · 10장날 뒤 9시",
+   "group": "섞음",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_vol20",
+    "order": "asc",
+    "k": 10,
+    "where": [
+     [
+      "s_ma20",
+      ">",
+      0
+     ]
+    ],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 10,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 96,
+   "ko": "거래가 몰리며 20장날 가장 높은 값을 넘은 · 8 내리면 · 15 오르면 · 20장날",
+   "group": "섞음",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_volr",
+    "order": "desc",
+    "k": 10,
+    "where": [
+     [
+      "s_hi20",
+      ">",
+      0
+     ],
+     [
+      "s_volr",
+      ">=",
+      1.5
+     ]
+    ],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 20,
+    "stop": 0.08,
+    "target": 0.15,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 97,
+   "ko": "장중 많이 오른 · 코스피가 오른 날만 · 다음 날 9시",
+   "group": "섞음",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_intra",
+    "order": "desc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [
+    [
+     "m_ks_day",
+     ">",
+     0
+    ]
+   ],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 98,
+   "ko": "장중 많이 내린 · 코스피가 내린 날만 · 다음 날 9시",
+   "group": "섞음",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_intra",
+    "order": "asc",
+    "k": 10,
+    "where": [],
+    "mkt": null
+   },
+   "market": [
+    [
+     "m_ks_day",
+     "<",
+     0
+    ]
+   ],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 99,
+   "ko": "큰 회사 100곳 안에서 5장날 많이 내린 · 3장날 뒤 9시",
+   "group": "섞음",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_ret5",
+    "order": "asc",
+    "k": 10,
+    "where": [
+     [
+      "capRank",
+      "<=",
+      100
+     ]
+    ],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 3,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  },
+  {
+   "id": 100,
+   "ko": "큰 회사 100곳 안에서 오늘 많이 내린 · 다음 날 9시",
+   "group": "섞음",
+   "entry": "t1500",
+   "pick": {
+    "by": "s_day",
+    "order": "asc",
+    "k": 10,
+    "where": [
+     [
+      "capRank",
+      "<=",
+      100
+     ]
+    ],
+    "mkt": null
+   },
+   "market": [],
+   "dow": null,
+   "exit": {
+    "at": "open",
+    "after": 1,
+    "stop": null,
+    "target": null,
+    "trail": null,
+    "cut88": false,
+    "rsi": null
+   },
+   "special": null
+  }
+ ]
+}

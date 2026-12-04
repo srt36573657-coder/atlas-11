@@ -1,0 +1,26 @@
+{
+ "id": 75,
+ "ko": "20장날 많이 오른 · 코스피가 20장날 평균 위일 때만 · 5장날",
+ "n": 269,
+ "won_total": 25856.9,
+ "won_avg": 96.1,
+ "win_share": 0.4758,
+ "hold_avg": 4.93,
+ "first_total": 48721.4,
+ "second_total": -22864.5,
+ "mdd": -61280.6,
+ "mismatch": [],
+ "first_diff": null,
+ "boot_lo": -68697.1,
+ "boot_hi": 118826.9,
+ "boot_pos": 0.721,
+ "no_cost_total": 32116.9,
+ "double_cost_total": 19598.9,
+ "months_pos": "6/12",
+ "worst_month": [
+  "2026-06",
+  -32109.5
+ ],
+ "luck": "Likely luck: the bootstrap interval spans zero (about 72% of resamples positive), the profit all came in the first half while the second half lost money, only 6 of 12 months were positive, and this is one of 100 rules tried.",
+ "note_ko": "이 규칙은 코스피가 평균 위일 때 스무 장날 많이 오른 열 곳을 사서 닷새 뒤 아침에 팔았습니다. 일 년 합은 조금 벌었지만 앞쪽 반년에 벌고 뒤쪽 반년에는 잃어서 믿기 어렵습니다."
+}

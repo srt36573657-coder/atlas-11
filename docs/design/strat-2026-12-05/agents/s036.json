@@ -1,0 +1,26 @@
+{
+ "id": 36,
+ "ko": "아무거나 · 3 오르면 · 5장날",
+ "n": 741,
+ "won_total": -7853.5,
+ "won_avg": -10.6,
+ "win_share": 0.6505,
+ "hold_avg": 2.94,
+ "first_total": 15707.8,
+ "second_total": -23561.3,
+ "mdd": -35735.5,
+ "mismatch": [],
+ "first_diff": null,
+ "boot_lo": -47842.1,
+ "boot_hi": 32138.4,
+ "boot_pos": 0.35,
+ "no_cost_total": 9208.1,
+ "double_cost_total": -24910.0,
+ "months_pos": "4/12",
+ "worst_month": [
+  "2026-10",
+  -11418.2
+ ],
+ "luck": "Not a real edge: the total is negative, the bootstrap interval spans zero (about 35% of resamples positive), only 4 of 12 months are positive and the second half lost heavily, so it is not worth keeping among 100 tried rules.",
+ "note_ko": "아무거나 열 개를 오후 3시 직전에 사서 3 오르면 팔고, 안 오르면 다섯 장날에 팔았다. 한 해 합계는 조금 잃었고, 앞 반년은 벌었지만 뒤 반년에 크게 잃었다."
+}

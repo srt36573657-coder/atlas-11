@@ -1,0 +1,26 @@
+{
+ "id": 34,
+ "ko": "아무거나 · 8 내리면 · 15 오르면 · 20장날",
+ "n": 266,
+ "won_total": 17259.1,
+ "won_avg": 64.9,
+ "win_share": 0.406,
+ "hold_avg": 8.2,
+ "first_total": 10630.6,
+ "second_total": 6628.6,
+ "mdd": -23251.2,
+ "mismatch": [],
+ "first_diff": null,
+ "boot_lo": -23950.4,
+ "boot_hi": 62009.0,
+ "boot_pos": 0.756,
+ "no_cost_total": 23430.1,
+ "double_cost_total": 11090.0,
+ "months_pos": "7/12",
+ "worst_month": [
+  "2026-05",
+  -14934.6
+ ],
+ "luck": "The bootstrap interval spans zero with only about three-quarters of resamples positive, so among 100 tried rules this profit is more likely luck than skill despite both halves being positive.",
+ "note_ko": "아무 회사나 사서 8 내리면 팔고 15 오르면 팔며 스무 장이 지나면 팔았습니다. 한 해 합은 플러스였지만 이길 확률은 낮고 오르내림이 커서 믿기 어렵습니다."
+}

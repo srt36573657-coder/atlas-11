@@ -1,0 +1,458 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.sb { --sb-up: #d9363e; --sb-down: #1c6fd1; color: var(--color-fg); font-family: var(--font-anthropic-sans); font-size: 18px; line-height: 1.65; }
+@supports (color: color-mix(in oklab, red, blue)) {
+  .sb { --sb-up: color-mix(in oklab, #e5383b 84%, var(--color-fg)); --sb-down: color-mix(in oklab, #2f80ed 84%, var(--color-fg)); }
+}
+.sb-up { color: var(--sb-up); }
+.sb-down { color: var(--sb-down); }
+.sb-upbg { background: var(--sb-up); }
+.sb-downbg { background: var(--sb-down); }
+.sb-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 34px; line-height: 1.25; margin: 0 0 8px; text-wrap: balance; }
+.sb-lede { margin: 0; max-width: 40em; color: var(--color-fg-muted); }
+.sb-sec { margin-top: 40px; }
+.sb-h2 { font-size: 23px; line-height: 1.35; font-weight: var(--cds-font-weight-medium, 600); margin: 0 0 8px; text-wrap: balance; }
+.sb-p { margin: 8px 0; max-width: 40em; }
+.sb-big { font-size: 21px; margin: 8px 0; max-width: 36em; }
+.sb-name { font-weight: 700; }
+.sb-quote { margin: 12px 0; padding: 10px 14px; border-left: 3px solid var(--color-border-line); color: var(--color-fg-muted); max-width: 40em; }
+.sb-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: var(--cds-gap-md, 12px); margin: 14px 0; }
+.sb-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius, 10px); padding: var(--cds-pad-lg, 16px); min-width: 0; }
+.sb-cap { color: var(--color-fg-muted); font-size: 17px; line-height: 1.4; }
+.sb-num { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 24px; line-height: 1.25; margin-top: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sb-unit { font-size: 18px; margin-left: 2px; }
+.sb-wrap { white-space: normal; }
+.sb-list { list-style: none; padding: 0; margin: 14px 0; display: flex; flex-direction: column; gap: 16px; min-height: 120px; }
+.sb-ihead { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.sb-no { color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.sb-nm { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.sb-brow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; margin-top: 4px; }
+.sb-track { position: relative; height: 14px; border-radius: 4px; background: var(--color-panel); border: 1px solid var(--color-border-line); overflow: hidden; }
+.sb-bar { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+.sb-zline { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--color-fg-muted); }
+.sb-val { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; text-align: right; }
+.sb-sub { color: var(--color-fg-muted); font-size: 17px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.sb-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 10px 0 4px; font-size: 17px; }
+.sb-key { display: inline-flex; align-items: center; gap: 8px; }
+.sb-sw { display: inline-block; width: 18px; height: 4px; border-radius: 2px; background: currentColor; flex: none; }
+.sb-chart { position: relative; min-height: 260px; margin: 8px 0; }
+.sb-chart svg { display: block; max-width: 100%; }
+.sb-axis text { fill: var(--cds-text-secondary, var(--color-fg-muted)); font-size: 17px; font-family: var(--font-anthropic-sans); }
+.sb-axis line, .sb-axis path { stroke: var(--cds-chart-axis, var(--color-border-line)); }
+.sb-grid line { stroke: var(--cds-chart-grid, var(--color-border-line)); }
+.sb-zero { stroke: var(--cds-chart-reference, var(--color-fg-muted)); stroke-width: 1.5; }
+.sb-half { stroke: var(--color-fg-muted); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.sb-focus { stroke: var(--color-fg-muted); stroke-width: 1; }
+.sb-dot { stroke: var(--color-bg); stroke-width: 2; }
+.sb-tip { position: absolute; top: 6px; left: 0; z-index: 2; min-width: 13em; padding: 8px 12px; font-size: 17px; line-height: 1.5; background: var(--cds-surface-popover, var(--color-panel)); border: 1px solid var(--cds-border, var(--color-border-line)); box-shadow: var(--cds-shadow-popover, none); border-radius: var(--cds-radius, 10px); pointer-events: none; font-variant-numeric: tabular-nums; }
+.sb-tiph { color: var(--cds-text-secondary, var(--color-fg-muted)); }
+.sb-tipl { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.sb-fail { color: var(--color-fg-muted); }
+.sb-note { color: var(--color-fg-muted); font-size: 17px; max-width: 40em; }
+.sb-ul { margin: 8px 0; padding-left: 1.3em; max-width: 40em; }
+.sb-ul li { margin: 6px 0; }
+.sb-all { margin-top: 36px; border-top: 1px solid var(--color-border-line); padding-top: 8px; }
+.sb-all summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font-size: 19px; font-weight: 600; }
+.sb-tablewrap { overflow-x: auto; margin-top: 8px; }
+.sb-table { border-collapse: collapse; width: 100%; font-size: 17px; font-variant-numeric: tabular-nums; }
+.sb-table th, .sb-table td { padding: 8px; border-bottom: 1px solid var(--color-border-line); text-align: right; white-space: nowrap; vertical-align: top; }
+.sb-table th { color: var(--color-fg-muted); font-weight: 600; }
+.sb-table th:nth-child(2), .sb-table td:nth-child(2) { text-align: left; white-space: normal; min-width: 13em; }
+.sb-foot { margin-top: 32px; padding-top: 12px; border-top: 1px solid var(--color-border-line); color: var(--color-fg-muted); font-size: 17px; }
+@media print { .sb-tip { display: none; } }
+</style>
+
+<div class="sb" lang="ko">
+  <header id="top">
+    <h1 class="sb-title">가장 나은 사고팔기</h1>
+    <p class="sb-lede">고르신 365곳의 지난 1년 기록(1월 9일 ~ 12월 4일)에 사고파는 방법 백 가지를 대어 셌어요. 만 원짜리 열 칸으로 사고팔았다고 치고, 수수료와 세금을 뺐어요.</p>
+  </header>
+
+  <section class="sb-sec" id="answer">
+    <h2 class="sb-h2">한 줄 답</h2>
+    <p class="sb-big">1년 동안 가장 많이 남긴 방법은 「<b class="sb-name dash-skeleton" data-draw="bestName" data-source="best" data-field="이름" data-row="0">—</b>」, <b class="dash-skeleton" data-draw="bestNo" data-source="best" data-field="번호" data-row="0">—</b>번이에요.</p>
+    <p class="sb-p">코스피가 오른 날, 오후 3시 바로 전에 그날 아침보다 가장 많이 오른 열 곳을 사서 다음 날 아침 9시에 파는 방법이에요.</p>
+    <div class="sb-cards">
+      <div class="sb-card" id="card-year"><div class="sb-cap">1년 동안 남긴 돈</div><div class="sb-num dash-skeleton" data-draw="bestTotal" data-source="best" data-field="한해" data-row="0">—</div></div>
+      <div class="sb-card" id="card-h1"><div class="sb-cap">앞 반년 · 1월 9일 ~ 6월 25일</div><div class="sb-num dash-skeleton" data-draw="bestH1" data-source="best" data-field="앞반년" data-row="0">—</div></div>
+      <div class="sb-card" id="card-h2"><div class="sb-cap">뒤 반년 · 6월 26일 ~ 12월 4일</div><div class="sb-num dash-skeleton" data-draw="bestH2" data-source="best" data-field="뒤반년" data-row="0">—</div></div>
+      <div class="sb-card" id="card-avg"><div class="sb-cap">만 원어치 살 때마다</div><div class="sb-num dash-skeleton" data-draw="bestAvg" data-source="best" data-field="만원당" data-row="0">—</div></div>
+      <div class="sb-card" id="card-months"><div class="sb-cap">열두 달 가운데 남긴 달</div><div class="sb-num"><span class="dash-skeleton" data-draw="bestMonths" data-source="best" data-field="남은달" data-row="0">—</span><span class="sb-unit">달</span></div></div>
+    </div>
+    <span data-draw="fadePick"></span>
+    <p class="sb-p" data-variant="fade" hidden>그런데 남긴 돈 거의 모두가 앞 반년에 나왔어요. 뒤 반년에는 힘이 크게 줄었어요.</p>
+    <p class="sb-p" data-variant="steady" hidden>앞 반년과 뒤 반년 모두 고르게 남겼어요.</p>
+    <p class="sb-p">백 가지를 한꺼번에 견주면 우연히 좋아 보이는 것이 섞여요. 그래서 날마다 남긴 돈이 우연만으로 이만큼 나올 수 있는지 백 배 엄하게 따졌어요. 이 거름을 넘은 방법은 <b class="dash-skeleton" data-draw="strictN" data-source="checks" data-field="엄한거름" data-row="0">—</b>가지예요.</p>
+    <p class="sb-quote" id="note">따로 센 일꾼의 한 줄 — <span class="dash-skeleton" data-draw="bestNote" data-source="best" data-field="일꾼한줄" data-row="0">—</span></p>
+  </section>
+
+  <section class="sb-sec" id="cum">
+    <h2 class="sb-h2">1년 동안 쌓인 돈</h2>
+    <p class="sb-p">세 방법이 판 날마다 남긴 돈을 쌓았어요. 점선이 앞 반년과 뒤 반년의 경계예요. 그림을 누르면 그날 값이 보여요.</p>
+    <div class="sb-legend">
+      <span class="sb-key"><i class="sb-sw" data-k="0"></i>1년 1등 · 마지막 <b class="dash-skeleton" data-draw="end0" data-source="days" data-field="가장나은" data-where="날=2026-12-04">—</b></span>
+      <span class="sb-key"><i class="sb-sw" data-k="1"></i>앞 반년 1등 · 마지막 <b class="dash-skeleton" data-draw="end1" data-source="days" data-field="앞반년일등" data-where="날=2026-12-04">—</b></span>
+      <span class="sb-key"><i class="sb-sw" data-k="2"></i>아무거나 고르기 · 마지막 <b class="dash-skeleton" data-draw="end2" data-source="days" data-field="아무거나" data-where="날=2026-12-04">—</b></span>
+    </div>
+    <div class="sb-chart dash-skeleton" id="cumchart" data-draw="cum" data-source="days"></div>
+  </section>
+
+  <section class="sb-sec" id="rank">
+    <h2 class="sb-h2">백 가지 가운데 위 열 가지</h2>
+    <p class="sb-p">1년 동안 남긴 돈 차례예요. 빨강은 남김, 파랑은 잃음이에요.</p>
+    <ol class="sb-list dash-skeleton" id="toplist" data-draw="top" data-source="rules"></ol>
+    <h2 class="sb-h2" id="bottom">가장 많이 잃은 다섯 가지</h2>
+    <p class="sb-p">아침에 높게 시작한 곳을 사거나, 아침에 사서 그날 파는 방법이 가장 크게 잃었어요.</p>
+    <ol class="sb-list dash-skeleton" id="bottomlist" data-draw="bottom" data-source="rules"></ol>
+  </section>
+
+  <section class="sb-sec" id="halves">
+    <h2 class="sb-h2">앞 반년 1등은 뒤 반년에도 잘했나</h2>
+    <p class="sb-p">앞 반년에 가장 많이 남긴 열 가지가 뒤 반년에 남긴 돈이에요. 열 가지 가운데 뒤 반년에도 남긴 것은 <b class="dash-skeleton" data-draw="h1keep" data-source="halves" data-field="뒤도남김" data-row="0">—</b>가지예요. 앞 반년 1등인 <b class="dash-skeleton" data-draw="h1no" data-source="halves" data-field="일등번호" data-row="0">—</b>번은 뒤 반년에 <b class="dash-skeleton" data-draw="h1h2" data-source="halves" data-field="일등뒤반년" data-row="0">—</b>이었어요.</p>
+    <p class="sb-p">지난 기록으로 고른 1등이 다음에도 1등이라는 보장은 없어요. 아래 막대는 뒤 반년, 작은 글씨는 앞 반년이에요.</p>
+    <ol class="sb-list dash-skeleton" id="h1list" data-draw="h1list" data-source="rules"></ol>
+  </section>
+
+  <section class="sb-sec" id="ledger">
+    <h2 class="sb-h2">11월 13일부터 실제 장부와 견줌</h2>
+    <p class="sb-p">사장님 기준(서른여섯 꾀)이 실제로 사고판 줄과, 같은 15장날 동안 방법들이 했을 일을 견줬어요. 막대는 만 원어치 살 때마다 남긴 돈이에요.</p>
+    <ol class="sb-list dash-skeleton" id="winlist" data-draw="win" data-source="window"></ol>
+    <span data-draw="winPick"></span>
+    <p class="sb-p" data-variant-w="now" hidden>이 짧은 동안에는 지금 기준이 1년 1등보다 더 많이 남겼어요.</p>
+    <p class="sb-p" data-variant-w="best" hidden>이 짧은 동안에는 1년 1등이 지금 기준보다 더 많이 남겼어요.</p>
+    <p class="sb-note">아직 들고 있는 <b class="dash-skeleton" data-draw="holdN" data-source="window" data-field="들고있음" data-where="열쇠=지금기준">—</b>건은 12월 4일 값으로 셌어요. 15장날은 짧아서 우연이 크게 섞여요. 11월 19일 수능 날은 시간 값이 달라 방법 셈에서 뺐어요.</p>
+  </section>
+
+  <section class="sb-sec" id="vary">
+    <h2 class="sb-h2">1년 1등을 조금씩 바꿔 보기</h2>
+    <p class="sb-p">한 가지씩만 바꿔서 다시 셌어요. 바꿔도 무너지지 않으면 우연만은 아니라는 뜻이에요. 이틀 뒤 9시에 팔면 1년 합은 줄지만, 뒤 반년에 가장 많이 남았어요.</p>
+    <ol class="sb-list dash-skeleton" id="varylist" data-draw="vary" data-source="variants"></ol>
+  </section>
+
+  <section class="sb-sec" id="check">
+    <h2 class="sb-h2">일꾼 백 명이 따로 셈</h2>
+    <p class="sb-p">방법마다 일꾼 하나가 셈틀을 처음부터 새로 짜서 다시 셌어요.</p>
+    <div class="sb-cards">
+      <div class="sb-card" id="card-same"><div class="sb-cap">다시 세어 같은 값이 나온 방법</div><div class="sb-num sb-wrap"><span class="dash-skeleton" data-draw="chkAll" data-source="checks" data-field="전체" data-row="0">—</span><span class="sb-unit">가지 가운데 </span><span class="dash-skeleton" data-draw="chkSame" data-source="checks" data-field="같음" data-row="0">—</span><span class="sb-unit">가지</span></div></div>
+      <div class="sb-card" id="card-pos"><div class="sb-cap">1년 동안 남긴 방법</div><div class="sb-num"><span class="dash-skeleton" data-draw="chkPos" data-source="checks" data-field="남김" data-row="0">—</span><span class="sb-unit">가지</span></div></div>
+      <div class="sb-card" id="card-double"><div class="sb-cap">비용을 두 배로 쳐도 남는 방법</div><div class="sb-num"><span class="dash-skeleton" data-draw="chkDouble" data-source="checks" data-field="비용두배남음" data-row="0">—</span><span class="sb-unit">가지</span></div></div>
+    </div>
+  </section>
+
+  <section class="sb-sec" id="care">
+    <h2 class="sb-h2">조심할 점</h2>
+    <ul class="sb-ul">
+      <li>365곳은 지금 고르신 곳이에요. 1년 동안 잘 버틴 곳이 많아서 지난 기록이 실제보다 좋아 보일 수 있어요.</li>
+      <li>사고팔 때 값이 조금씩 밀리는 몫은 넣지 않았어요. 수수료와 세금만 뺐어요.</li>
+      <li>시간 값은 한 시간 막대로 셌어요. 9시는 시초가, 3시 바로 전은 2시대 막대의 마지막 값이에요.</li>
+      <li>사이트 기준은 바꾸지 않았어요.</li>
+    </ul>
+  </section>
+
+  <details class="sb-all" id="all">
+    <summary>백 가지 모두 보기</summary>
+    <div class="sb-tablewrap">
+      <table class="sb-table" data-source="rules" data-row-key="번호">
+        <thead><tr><th data-field="번호">번호</th><th data-field="이름">방법</th><th data-field="한해">1년</th><th data-field="앞반년">앞 반년</th><th data-field="뒤반년">뒤 반년</th><th data-field="거래">거래</th><th data-field="일꾼같음">일꾼</th></tr></thead>
+        <tbody class="dash-skeleton" data-draw="allrows"></tbody>
+      </table>
+    </div>
+  </details>
+
+  <p class="sb-foot">지난 기록을 센 것이에요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.</p>
+</div>
+
+<script>
+// 분석 창 — 주문 1205-0655 · 가장 나은 사고팔기
+const SB_HALF = '2026-06-26';            // 앞 반년 · 뒤 반년 경계(산 날 기준) — 셈 기간의 가운데
+const SB_NF = new Intl.NumberFormat('ko-KR');
+const SB_NAMES = ['1년 1등', '앞 반년 1등', '아무거나 고르기'];
+
+function sbWon(v) {
+  if (v == null || isNaN(v)) return '—';
+  const r = Math.round(v);
+  return (r > 0 ? '+' : r < 0 ? '-' : '') + SB_NF.format(Math.abs(r)) + '원';
+}
+function sbInt(v) { return v == null || isNaN(v) ? '—' : SB_NF.format(Math.round(v)); }
+function sbText(v) { return v == null ? '—' : String(v); }
+function sbTone(el, v) { el.classList.toggle('sb-up', v > 0); el.classList.toggle('sb-down', v < 0); }
+function sbMark(el, src, field, where) { el.dataset.source = src; el.dataset.field = field; if (where) el.dataset.where = where; }
+function sbColor(i) { return (dash.colors && dash.colors[i]) || 'currentColor'; }
+
+document.querySelectorAll('.sb-sw[data-k]').forEach((s) => { s.style.background = sbColor(+s.dataset.k); });
+
+dash.calc('best', {
+  inputs: ['rules'],
+  title: '1년 1등',
+  description: '백 가지 가운데 1년 동안 남긴 돈이 가장 많은 방법',
+  fn: (rules) => {
+    if (!rules.length) return [];
+    const r = rules.reduce((a, b) => (b['한해'] > a['한해'] ? b : a));
+    return [{ 번호: r['번호'], 이름: r['이름'], 한해: r['한해'], 앞반년: r['앞반년'], 뒤반년: r['뒤반년'], 만원당: r['만원당'], 남은달: r['남은달'], 일꾼한줄: r['일꾼한줄'] }];
+  },
+});
+dash.calc('checks', {
+  inputs: ['rules'],
+  title: '일꾼 셈과 엄한 거름 모음',
+  description: '일꾼이 다시 센 값이 같은 방법 · 1년 동안 남긴 방법 · 비용을 두 배로 쳐도 남는 방법 · 엄한 거름을 넘은 방법의 수',
+  fn: (rules) => [{
+    전체: rules.length,
+    같음: rules.filter((r) => r['일꾼같음'] === '같음').length,
+    남김: rules.filter((r) => r['한해'] > 0).length,
+    비용두배남음: rules.filter((r) => r['비용두배'] > 0).length,
+    엄한거름: rules.filter((r) => r['엄한거름'] === '넘음').length,
+  }],
+});
+dash.calc('halves', {
+  inputs: ['rules'],
+  title: '앞 반년 위 열 가지의 뒤 반년',
+  description: '앞 반년에 가장 많이 남긴 열 가지 가운데 뒤 반년에도 남긴 수와 앞 반년 1등의 뒤 반년',
+  fn: (rules) => {
+    const top = rules.slice().sort((a, b) => b['앞반년'] - a['앞반년']).slice(0, 10);
+    if (!top.length) return [];
+    return [{ 뒤도남김: top.filter((r) => r['뒤반년'] > 0).length, 일등번호: top[0]['번호'], 일등뒤반년: top[0]['뒤반년'] }];
+  },
+});
+
+// 값 하나를 그리는 칸
+function sbValue(name, src, field, fmt, opts) {
+  const o = opts || {};
+  dash.draw(name, (el) => {
+    const d = dash.data(src);
+    if (d.status === 'loading') { el.textContent = '—'; el.classList.add('dash-skeleton'); return; }
+    el.classList.remove('dash-skeleton');
+    const rows = Array.isArray(d.data) ? d.data : [];
+    const r = d.status === 'ok' ? (o.key ? rows.find((x) => String(x[o.key[0]]) === o.key[1]) : rows[0]) : null;
+    if (!r || r[field] == null) { el.textContent = d.status === 'error' ? '못 불러옴' : '—'; el.classList.remove('sb-up', 'sb-down'); return; }
+    el.textContent = fmt(r[field]);
+    if (o.tone) sbTone(el, r[field]);
+  });
+}
+sbValue('bestName', 'best', '이름', sbText);
+sbValue('bestNo', 'best', '번호', sbText);
+sbValue('bestTotal', 'best', '한해', sbWon, { tone: true });
+sbValue('bestH1', 'best', '앞반년', sbWon, { tone: true });
+sbValue('bestH2', 'best', '뒤반년', sbWon, { tone: true });
+sbValue('bestAvg', 'best', '만원당', sbWon, { tone: true });
+sbValue('bestMonths', 'best', '남은달', sbInt);
+sbValue('bestNote', 'best', '일꾼한줄', sbText);
+sbValue('strictN', 'checks', '엄한거름', sbInt);
+sbValue('end0', 'days', '가장나은', sbWon, { tone: true, key: ['날', '2026-12-04'] });
+sbValue('end1', 'days', '앞반년일등', sbWon, { tone: true, key: ['날', '2026-12-04'] });
+sbValue('end2', 'days', '아무거나', sbWon, { tone: true, key: ['날', '2026-12-04'] });
+sbValue('h1keep', 'halves', '뒤도남김', sbInt);
+sbValue('h1no', 'halves', '일등번호', sbText);
+sbValue('h1h2', 'halves', '일등뒤반년', sbWon, { tone: true });
+sbValue('holdN', 'window', '들고있음', sbInt, { key: ['열쇠', '지금기준'] });
+sbValue('chkSame', 'checks', '같음', sbInt);
+sbValue('chkAll', 'checks', '전체', sbInt);
+sbValue('chkPos', 'checks', '남김', sbInt);
+sbValue('chkDouble', 'checks', '비용두배남음', sbInt);
+
+// 다 쓴 글 가운데 하나만 보이기
+dash.draw('fadePick', () => {
+  const d = dash.data('best');
+  const r = d.status === 'ok' && d.data && d.data[0];
+  const pick = r ? (r['뒤반년'] < r['앞반년'] / 4 ? 'fade' : 'steady') : null;
+  document.querySelectorAll('[data-variant]').forEach((p) => { p.hidden = p.dataset.variant !== pick; });
+});
+dash.draw('winPick', () => {
+  const d = dash.data('window');
+  const rows = d.status === 'ok' && Array.isArray(d.data) ? d.data : [];
+  const now = rows.find((r) => r['열쇠'] === '지금기준');
+  const best = rows.find((r) => r['열쇠'] === '가장나은');
+  const pick = now && best ? (now['만원당'] > best['만원당'] ? 'now' : 'best') : null;
+  document.querySelectorAll('[data-variant-w]').forEach((p) => { p.hidden = p.dataset.variantW !== pick; });
+});
+
+// 막대 목록
+function sbListReady(el, d) {
+  if (d.status === 'ok' && Array.isArray(d.data)) { el.classList.remove('dash-skeleton'); return true; }
+  el.replaceChildren();
+  if (d.status === 'loading') { el.classList.add('dash-skeleton'); return false; }
+  el.classList.remove('dash-skeleton');
+  const li = document.createElement('li'); li.className = 'sb-fail';
+  li.textContent = d.status === 'error' ? '이 목록을 불러오지 못했어요.' : '—';
+  el.append(li);
+  return false;
+}
+function sbBars(el, items) {
+  const vals = items.map((it) => it.value);
+  const lo = Math.min(0, ...vals), hi = Math.max(0, ...vals);
+  const span = hi - lo || 1;
+  el.replaceChildren(...items.map((it) => {
+    const li = document.createElement('li'); li.className = 'sb-item';
+    const head = document.createElement('div'); head.className = 'sb-ihead';
+    if (it.no != null) { const no = document.createElement('span'); no.className = 'sb-no'; no.textContent = it.no + '번'; head.append(no); }
+    const nm = document.createElement('span'); nm.className = 'sb-nm'; nm.textContent = it.label; head.append(nm);
+    const row = document.createElement('div'); row.className = 'sb-brow';
+    const track = document.createElement('div'); track.className = 'sb-track';
+    const bar = document.createElement('div'); bar.className = 'sb-bar ' + (it.value >= 0 ? 'sb-upbg' : 'sb-downbg');
+    const a = (Math.min(it.value, 0) - lo) / span * 100, b = (Math.max(it.value, 0) - lo) / span * 100;
+    bar.style.left = a + '%'; bar.style.width = Math.max(b - a, 0.8) + '%';
+    track.append(bar);
+    if (lo < 0 && hi > 0) { const z = document.createElement('div'); z.className = 'sb-zline'; z.style.left = ((0 - lo) / span * 100) + '%'; track.append(z); }
+    const val = document.createElement('span'); val.className = 'sb-val';
+    sbMark(val, it.src, it.field, it.where); val.textContent = sbWon(it.value); sbTone(val, it.value);
+    row.append(track, val);
+    li.append(head, row);
+    if (it.sub && it.sub.length) {
+      const sub = document.createElement('div'); sub.className = 'sb-sub';
+      it.sub.forEach((s, k) => {
+        if (k) sub.append(' · ');
+        if (s.label) sub.append(s.label + ' ');
+        const sp = document.createElement('span'); sbMark(sp, it.src, s.field, it.where);
+        sp.textContent = (s.fmt || sbWon)(s.value); if (s.tone) sbTone(sp, s.value);
+        sub.append(sp);
+        if (s.after) sub.append(s.after);
+      });
+      li.append(sub);
+    }
+    return li;
+  }));
+}
+function sbHalfSubs() {
+  return [{ label: '앞 반년', field: '앞반년', tone: true }, { label: '뒤 반년', field: '뒤반년', tone: true }];
+}
+function sbRuleItem(r, field, subs) {
+  return { no: r['번호'], label: r['이름'], value: r[field], src: 'rules', field, where: '번호=' + r['번호'],
+           sub: subs.map((s) => ({ ...s, value: r[s.field] })) };
+}
+dash.draw('top', (el) => {
+  const d = dash.data('rules');
+  if (!sbListReady(el, d)) return;
+  const rows = d.data.slice().sort((a, b) => b['한해'] - a['한해']).slice(0, 10);
+  sbBars(el, rows.map((r) => sbRuleItem(r, '한해', sbHalfSubs())));
+});
+dash.draw('bottom', (el) => {
+  const d = dash.data('rules');
+  if (!sbListReady(el, d)) return;
+  const rows = d.data.slice().sort((a, b) => a['한해'] - b['한해']).slice(0, 5);
+  sbBars(el, rows.map((r) => sbRuleItem(r, '한해', sbHalfSubs())));
+});
+dash.draw('h1list', (el) => {
+  const d = dash.data('rules');
+  if (!sbListReady(el, d)) return;
+  const rows = d.data.slice().sort((a, b) => b['앞반년'] - a['앞반년']).slice(0, 10);
+  sbBars(el, rows.map((r) => sbRuleItem(r, '뒤반년', [{ label: '앞 반년에는', field: '앞반년', tone: true }])));
+});
+dash.draw('win', (el) => {
+  const d = dash.data('window');
+  if (!sbListReady(el, d)) return;
+  sbBars(el, d.data.map((r) => ({
+    label: r['이름'], value: r['만원당'], src: 'window', field: '만원당', where: '열쇠=' + r['열쇠'],
+    sub: [
+      { label: '거래', field: '거래', value: r['거래'], fmt: (n) => sbInt(n) + '건' },
+      { label: '백 번 가운데', field: '백번중이긴', value: r['백번중이긴'], fmt: (n) => sbInt(n) + '번 남김' },
+    ],
+  })));
+});
+dash.draw('vary', (el) => {
+  const d = dash.data('variants');
+  if (!sbListReady(el, d)) return;
+  sbBars(el, d.data.map((r) => ({
+    label: r['이름'], value: r['한해'], src: 'variants', field: '한해', where: '번호=' + r['번호'],
+    sub: sbHalfSubs().map((s) => ({ ...s, value: r[s.field] })),
+  })));
+});
+
+// 백 가지 모두
+dash.draw('allrows', (tb) => {
+  const d = dash.data('rules');
+  if (d.status !== 'ok' || !Array.isArray(d.data)) {
+    tb.replaceChildren();
+    if (d.status === 'loading') { tb.classList.add('dash-skeleton'); return; }
+    tb.classList.remove('dash-skeleton');
+    const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 7; td.className = 'sb-fail';
+    td.textContent = d.status === 'error' ? '표를 불러오지 못했어요.' : '—'; tr.append(td); tb.append(tr);
+    return;
+  }
+  tb.classList.remove('dash-skeleton');
+  const rows = d.data.slice().sort((a, b) => b['한해'] - a['한해']);
+  tb.replaceChildren(...rows.map((r) => {
+    const tr = document.createElement('tr'); tr.dataset.key = String(r['번호']);
+    [[r['번호'], sbText], [r['이름'], sbText], [r['한해'], sbWon, true], [r['앞반년'], sbWon, true], [r['뒤반년'], sbWon, true], [r['거래'], sbInt], [r['일꾼같음'], sbText]]
+      .forEach(([v, f, t]) => { const td = document.createElement('td'); td.textContent = f(v); if (t && v != null) sbTone(td, v); tr.append(td); });
+    return tr;
+  }));
+});
+
+// 쌓인 돈 꺾은선
+dash.draw('cum', (el) => {
+  const d = dash.data('days');
+  if (d.status !== 'ok' || !Array.isArray(d.data) || !d.data.length) {
+    el.replaceChildren();
+    if (d.status === 'loading') { el.classList.add('dash-skeleton'); return; }
+    el.classList.remove('dash-skeleton');
+    const p = document.createElement('p'); p.className = 'sb-fail';
+    p.textContent = d.status === 'error' ? '그림을 불러오지 못했어요.' : '—'; el.append(p);
+    return;
+  }
+  el.classList.remove('dash-skeleton');
+  el.replaceChildren();
+  const parse = d3.utcParse('%Y-%m-%d');
+  const keys = ['가장나은', '앞반년일등', '아무거나'];
+  const rows = d.data.map((r) => ({ t: parse(r['날']), v: keys.map((k) => +r[k]) }));
+  const W = Math.max(280, Math.floor(el.clientWidth || 640));
+  const H = Math.round(Math.min(360, Math.max(250, W * 0.56)));
+  const all = rows.flatMap((r) => r.v);
+  const y = d3.scaleLinear().domain([Math.min(0, d3.min(all)), Math.max(0, d3.max(all))]).nice();
+  const ticks = y.ticks(5);
+  const fy = (v) => (v === 0 ? '0' : SB_NF.format(v / 10000) + '만');
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('viewBox', `0 0 ${W} ${H}`)
+    .attr('role', 'img').attr('aria-label', '1월 9일부터 12월 4일까지 세 방법이 판 날마다 쌓은 돈 꺾은선');
+  const probe = svg.append('g').attr('class', 'sb-axis');
+  let tw = 0;
+  ticks.forEach((t) => { const n = probe.append('text').text(fy(t)).node(); tw = Math.max(tw, n.getComputedTextLength ? n.getComputedTextLength() : 0); });
+  probe.remove();
+  if (!tw) tw = 46;
+  const m = { top: 14, right: 16, bottom: 38, left: Math.ceil(tw) + 14 };
+  y.range([H - m.bottom, m.top]);
+  const x = d3.scaleUtc().domain(d3.extent(rows, (r) => r.t)).range([m.left, W - m.right]);
+  svg.append('g').attr('class', 'sb-grid').selectAll('line').data(ticks).join('line')
+    .attr('x1', m.left).attr('x2', W - m.right).attr('y1', (t) => y(t)).attr('y2', (t) => y(t));
+  svg.append('g').attr('class', 'sb-axis').attr('transform', `translate(${m.left - 8},0)`)
+    .call(d3.axisLeft(y).tickValues(ticks).tickFormat(fy).tickSize(0)).call((g) => g.select('.domain').remove());
+  svg.append('g').attr('class', 'sb-axis').attr('transform', `translate(0,${H - m.bottom})`)
+    .call(d3.axisBottom(x).ticks(d3.utcMonth.every(W < 560 ? 2 : 1)).tickFormat((t) => (t.getUTCMonth() + 1) + '월').tickSizeOuter(0));
+  svg.append('line').attr('class', 'sb-zero').attr('x1', m.left).attr('x2', W - m.right).attr('y1', y(0)).attr('y2', y(0));
+  const hx = x(parse(SB_HALF));
+  svg.append('line').attr('class', 'sb-half').attr('x1', hx).attr('x2', hx).attr('y1', m.top).attr('y2', H - m.bottom);
+  keys.forEach((k, i) => {
+    svg.append('path').datum(rows).attr('fill', 'none').attr('stroke-width', 2.2).attr('stroke-linejoin', 'round')
+      .style('stroke', sbColor(i)).attr('d', d3.line().x((r) => x(r.t)).y((r) => y(r.v[i])));
+  });
+  const focus = svg.append('line').attr('class', 'sb-focus').attr('y1', m.top).attr('y2', H - m.bottom).style('display', 'none');
+  const dots = keys.map((k, i) => svg.append('circle').attr('class', 'sb-dot').attr('r', 4.5).style('fill', sbColor(i)).style('display', 'none'));
+  const tip = document.createElement('div'); tip.className = 'sb-tip'; tip.hidden = true; el.append(tip);
+  const bis = d3.bisector((r) => r.t).center;
+  const fd = d3.utcFormat('%-m월 %-d일');
+  function show(ev) {
+    const [px] = d3.pointer(ev, svg.node());
+    const r = rows[Math.max(0, Math.min(rows.length - 1, bis(rows, x.invert(px))))];
+    const cx = x(r.t);
+    focus.style('display', null).attr('x1', cx).attr('x2', cx);
+    dots.forEach((c, i) => c.style('display', null).attr('cx', cx).attr('cy', y(r.v[i])));
+    const head = document.createElement('div'); head.className = 'sb-tiph'; head.textContent = fd(r.t);
+    const lines = SB_NAMES.map((nm, i) => {
+      const line = document.createElement('div'); line.className = 'sb-tipl';
+      const sw = document.createElement('i'); sw.className = 'sb-sw'; sw.style.background = sbColor(i);
+      const v = document.createElement('b'); v.textContent = sbWon(r.v[i]); sbTone(v, r.v[i]);
+      line.append(sw, nm + ' ', v);
+      return line;
+    });
+    tip.replaceChildren(head, ...lines);
+    tip.hidden = false;
+    const w = tip.offsetWidth;
+    let left = cx + 14;
+    if (left + w > W) left = Math.max(0, cx - 14 - w);
+    tip.style.left = left + 'px';
+  }
+  svg.append('rect').attr('x', m.left).attr('y', m.top)
+    .attr('width', Math.max(0, W - m.left - m.right)).attr('height', Math.max(0, H - m.top - m.bottom))
+    .attr('fill', 'transparent').style('touch-action', 'pan-y')
+    .on('pointerdown', show).on('pointermove', show)
+    .on('pointerleave', () => { tip.hidden = true; focus.style('display', 'none'); dots.forEach((c) => c.style('display', 'none')); });
+});
+</script>
