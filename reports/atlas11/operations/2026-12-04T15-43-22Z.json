@@ -1,0 +1,112 @@
+{
+  "schema": "atlas11-operation-3",
+  "at": "2026-12-04T15:43:22Z",
+  "dayKST": "2026-12-05",
+  "status": "complete",
+  "exitCode": 0,
+  "steps": [
+    {
+      "step": "1_calendar",
+      "startedAt": "2026-12-04T15:43:22.737Z",
+      "status": "ok",
+      "durationMs": 28,
+      "session": false,
+      "afterClose": false,
+      "day": "2026-12-05",
+      "cutoff": "2026-12-04"
+    },
+    {
+      "step": "2_collect",
+      "startedAt": "2026-12-04T15:43:22.765Z",
+      "status": "ok",
+      "durationMs": 0,
+      "skipped": true,
+      "reason": "거래일이 아님"
+    },
+    {
+      "step": "3_validate_store",
+      "startedAt": "2026-12-04T15:43:22.765Z",
+      "status": "ok",
+      "durationMs": 0,
+      "skipped": true
+    },
+    {
+      "step": "5_record_view",
+      "startedAt": "2026-12-04T15:43:22.882Z",
+      "view": {
+        "boardId": "board-2026-12-04-c3114d85",
+        "asOf": "2026-12-04",
+        "companies": 365,
+        "files": 368,
+        "dir": "public/data/atlas11/view",
+        "universeNext": null,
+        "bytes": 3032329,
+        "similar": [
+          "드림시큐리티",
+          "엘티씨",
+          "에스비비테크",
+          "현대오토에버",
+          "한국금융지주",
+          "미래에셋생명",
+          "세보엠이씨"
+        ],
+        "moves": "2026-12-03 → 2026-12-04",
+        "evening": null,
+        "lead6": {
+          "groups": 15,
+          "companies": 73,
+          "both": 40,
+          "index": "코스피 2026-12-04 -42.5%"
+        },
+        "market": {
+          "file": "public/data/atlas11/market/KOSPI.json",
+          "added": [],
+          "mismatch": []
+        },
+        "changelog": {
+          "wrote": false,
+          "reason": "앞 기록과 같음(종가 · 회사 · 모은 자료 · 들고 남)"
+        },
+        "issue": {
+          "wrote": false,
+          "reason": "2026-12-04 이슈가 이미 있음"
+        }
+      },
+      "status": "ok",
+      "durationMs": 1764
+    }
+  ],
+  "runtime": {
+    "host": "github-actions",
+    "runner": "Linux ubuntu26",
+    "event": "schedule",
+    "workflow": "atlas11-daily",
+    "repository": "srt36573657-coder/atlas-11",
+    "runId": "47367536101",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/srt36573657-coder/atlas-11/actions/runs/47367536101",
+    "commit": "15d10aded68a2dc864b43b4467681e72d6bb2828",
+    "serverInstalled": true,
+    "scheduledRun": true
+  },
+  "serverInstalled": true,
+  "scheduledRunInstalled": true,
+  "prediction": "off",
+  "warnings": [],
+  "universeId": "u2-n365-v2-2026-12-02",
+  "day": "2026-12-05",
+  "session": false,
+  "afterClose": false,
+  "calendarGate": {
+    "day": "2026-12-05",
+    "status": "non_trading_day",
+    "mayCollectFinalClose": false
+  },
+  "cutoff": "2026-12-04",
+  "deadlineKST": "16:00",
+  "previousActualAsOf": "2026-10-01",
+  "skippedReason": "거래일이 아님",
+  "inputSnapshotSHA256": "a8607ce07b39d67b376ae46503d325ede4f192c3d4bf07c7aa1da89634b7ab78",
+  "expectedStocks": 365,
+  "finishedAt": "2026-12-04T15:43:24.646Z"
+}
