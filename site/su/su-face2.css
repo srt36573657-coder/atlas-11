@@ -57,6 +57,15 @@ html.sj-on.su-lg #su .sj-kso { display: flex; flex-wrap: wrap; } /* 「글씨 �
 html.sj-on.su-lg #su .sj-kso > button.sj-ksob { flex: 1 1 6em; }
 html.sj-on #su ol.sj-kcl .sj-kcy { grid-row: 3; grid-column: 2 / 4; min-width: 0; font-size: 1.0625rem; font-weight: 700; line-height: 24px; color: #1D1D1F; word-break: keep-all; }
 html.sj-on #su ol.sj-kcl .sj-kcf[hidden], html.sj-on #su ol.sj-kcl .sj-kcy[hidden] { display: none; }
+/* 좁은 폰(359 아래) · 「글씨 크게」 — 값을 이름 아래 둘째 줄로(이름 칸이 넓어져 긴 꾀 이름이 세로로 무너지지 않게 · 주문 1120-0358 「세로로 무너짐」)
+   미리 보기 7/11(주문 1204-0557) 검사 ㉙ — 320 큰 글씨 #/k 「먼 데 사귀고 가까운 데 치기」가 위 일곱 안에 들자 이름 칸 104px 에 네 줄 */
+@media (max-width: 359px) {
+  html.sj-on.su-lg #su ol.sj-kcl a.sj-kca { grid-template-columns: auto minmax(0, 1fr); }
+  html.sj-on.su-lg #su ol.sj-kcl .sj-kcr { grid-row: 1 / span 4; }
+  html.sj-on.su-lg #su ol.sj-kcl .sj-kcv { grid-row: 2; grid-column: 2; justify-self: start; }
+  html.sj-on.su-lg #su ol.sj-kcl .sj-kcm { grid-row: 3; grid-column: 2; }
+  html.sj-on.su-lg #su ol.sj-kcl .sj-kcf, html.sj-on.su-lg #su ol.sj-kcl .sj-kcy { grid-row: 4; grid-column: 2; }
+}
 
 
 /* ── 주문 1130-1243 명심 ── 박승혁 님 「명심(원칙 · 용어 · 상식)」 — 멈춤 탭 안 새 쪽 #/m(su-mind-page.js) · 멈춤 갈래 줄(su-sonja-top.js stopNav)
