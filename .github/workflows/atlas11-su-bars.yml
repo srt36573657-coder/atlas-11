@@ -1,0 +1,56 @@
+name: atlas11-su-bars
+run-name: 사고팔기 때 값 다시 받기 · ${{ github.actor }}
+# 주문 1204-0557 · 사장님 2026-12-04(서울) 05:57 「그러면 이제부터 마수 매도를 가장 유릴한 시간에 몯 하게 시스템을 수정하라 그리고 매수 매도 시간을 기록 하라」 · 06:02 「응」
+#   — docs/design/time-2026-12-04/order-0557.txt
+# 「지금 시장 받기」(atlas11-su-now.yml)의 다음 걸음(scripts/atlas11/next/su_bars.mjs)이 받지 못했거나 적지 못한 값을 손으로 한 번 다시 받음
+#   (12월 4일 15:01 회차가 3시 바로 전 값 364곳을 받고도 파일에 못 적은 일 — 고친 뒤 그날 값을 되살리려고)
+#   · 지금 시장 값(su_now.mjs)은 받지 않음 — 하루 여덟 번 그대로(주문 1130-0907) · 예약(cron) 없음 · 손으로만 누름
+#   · 빠진 날은 12월 4일부터 9 달력 날 안의 평일(네이버 분봉은 약 6 ~ 7 장날만 남음) · 오늘은 09:01 뒤 시초가 · 15:01 뒤 3시 바로 전 값 · 한 번 적은 값은 고치지 않음
+#   · 바뀐 것이 있을 때만 넣고 aaa7377.com 올리기를 누름(정산 장부가 그 값으로 산 셈 · 판 셈을 다시 셈)
+#   · 「지금 시장 받기」와 같은 동시 묶음(atlas11-su-now) — 두 일이 같은 파일을 함께 쓰지 않게 차례를 기다림
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: atlas11-su-now
+  cancel-in-progress: false
+jobs:
+  bars:
+    name: 사고팔기 때 값 다시 받기
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: Asia/Seoul
+    steps:
+      - name: 저장소 받기
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 노드 준비
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 사고팔기 때 값 받기(9시 시초가 · 3시 바로 전 값)
+        timeout-minutes: 20
+        run: node scripts/atlas11/next/su_bars.mjs
+      - name: 적은 것 넣기
+        id: put
+        shell: bash
+        run: |
+          git config user.name atlas11-bot
+          git config user.email atlas11-bot@users.noreply.github.com
+          git add reports/atlas11/su-now/bars/
+          if git diff --cached --quiet; then echo "적을 것 없음"; echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -q -m "atlas11 사고팔기 때 값 다시 받기 $(date +%Y-%m-%d) $(date +%H:%M) [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -q && git push -q; then echo "changed=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+            sleep $((i * 7))
+          done
+          echo "::error::넣기 실패"; exit 1
+      - name: aaa7377.com 올리기 누르기(정산 장부가 받은 값으로 다시 셈)
+        if: steps.put.outputs.changed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run atlas11-site.yml --ref main -f reason="사고팔기 때 값 다시 받기 $(date +%H:%M)"
