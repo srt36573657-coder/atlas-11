@@ -62,7 +62,8 @@ export async function collectBars({now = new Date().toISOString(), rootDir = pro
   const all = [...new Set([...(board?.companies ?? []).map(c => c?.code), ...Object.keys(book?.px ?? {})].filter(c => CODE.test(c ?? '')))].sort();
   const list = codes ? all.filter(c => codes.includes(c)) : all, out = [];
   for (const T of targetDays(now, {back})) {
-    const f = barsFile(rootDir, T.day), old = await readJson(f), cur = okBars(old) && old.day === T.day ? old : {schema: BARS_SCHEMA, day: T.day, src: BARS_SRC, at: null, of: 0, o: {}, t: {}};
+    // cur 는 old 의 사본 — 같은 것을 고치면 「바뀐 것 없음」으로 보여 파일을 쓰지 않음(12월 4일 15:01 회차 3시 바로 전 값 364곳을 받고도 못 적음 · 아침에 적은 파일에 오후 값을 더할 때)
+    const f = barsFile(rootDir, T.day), old = await readJson(f), cur = okBars(old) && old.day === T.day ? structuredClone(old) : {schema: BARS_SCHEMA, day: T.day, src: BARS_SRC, at: null, of: 0, o: {}, t: {}};
     const want = ['o', 't'].filter(p => T[p]).flatMap(p => list.filter(c => !cur[p][c]).map(c => [c, p]));
     if (!want.length) { out.push({day: T.day, skipped: 'FULL', o: Object.keys(cur.o).length, t: Object.keys(cur.t).length}); continue; }
     // 쉬는 날 — 앞 열두 곳의 하루 창이 모두 그날 봉 없음이면 그날은 건너뜀(받지 못한 것과 다름 · 파일을 쓰지 않음 · 늦게 연 날은 연 뒤 봉이 있어 받음)

@@ -166,6 +166,33 @@ test('받는 날 — 12월 4일부터 · 평일 · 오늘 시초가는 09:01 · 
   assert.equal(targetDays('2026-12-21T01:00:00Z', {back: 9}).at(0).day, '2026-12-14');
 });
 
+test('받기 · 적기 — 아침에 적은 파일(9시 시초가만)에 오후 3시 회차가 3시 바로 전 값을 더해 적음(12월 4일 15:01 회차가 받고도 못 적은 일)', async () => {
+  const root = await fsp.mkdtemp(path.join(os.tmpdir(), 'su-bars-root-'));
+  await fsp.mkdir(path.join(root, 'public/data/atlas11/view'), {recursive: true});
+  await fsp.writeFile(path.join(root, 'public/data/atlas11/view/board.json'), JSON.stringify({asOf: '2026-12-03', companies: [{code: '005930'}, {code: '000660'}]}));
+  const bar = (d, t, o, c) => ({localDateTime: d.replaceAll('-', '') + t, currentPrice: c, openPrice: o, accumulatedTradingVolume: 9});
+  const R = {
+    [barUrl('005930', '2026-12-04', '0900', '1530')]: JSON.stringify([bar('2026-12-04', '090000', 100, 101)]),
+    [barUrl('005930', '2026-12-04', '0900', '0910')]: JSON.stringify([bar('2026-12-04', '090000', 100, 101)]),
+    [barUrl('000660', '2026-12-04', '0900', '0910')]: JSON.stringify([bar('2026-12-04', '090000', 200, 201)]),
+    [barUrl('005930', '2026-12-04', '1440', '1500')]: JSON.stringify([bar('2026-12-04', '145900', 110, 111)]),
+    [barUrl('000660', '2026-12-04', '1440', '1500')]: JSON.stringify([bar('2026-12-04', '145900', 210, 211)]),
+  };
+  const fetcher = {get: async url => (R[url] != null ? {ok: true, url, text: R[url]} : {ok: true, url, text: '[]'})};
+  const F = path.join(root, 'reports/atlas11/su-now/bars/2026-12-04.json');
+  const r1 = await collectBars({now: '2026-12-04T01:01:10Z', rootDir: root, fetcher}); // 10:01 회차 — 9시 시초가만
+  assert.equal(r1[0].file, 'reports/atlas11/su-now/bars/2026-12-04.json');
+  assert.deepEqual(JSON.parse(await fsp.readFile(F, 'utf8')).t, {});
+  const r2 = await collectBars({now: '2026-12-04T06:01:10Z', rootDir: root, fetcher}); // 15:01 회차 — 3시 바로 전 값을 더함
+  assert.equal(r2[0].file, 'reports/atlas11/su-now/bars/2026-12-04.json', '바뀐 것이 있으면 씀');
+  const f2 = JSON.parse(await fsp.readFile(F, 'utf8'));
+  assert.deepEqual(f2.o, {'000660': [200, '09:00'], '005930': [100, '09:00']}, '아침 값은 그대로');
+  assert.deepEqual(f2.t, {'000660': [211, '14:59'], '005930': [111, '14:59']});
+  assert.equal(f2.at, '2026-12-04T06:01:10Z');
+  const r3 = await collectBars({now: '2026-12-04T07:01:10Z', rootDir: root, fetcher}); // 16:01 회차 — 더 받을 것 없음
+  assert.equal(r3[0].skipped, 'FULL');
+});
+
 test('받기 · 적기 — 첫 창에 없으면 다음 창 · 한 번 적은 값은 그대로 · 못 받은 회사는 빈칸 · 쉬는 날은 파일 없음', async () => {
   const root = await fsp.mkdtemp(path.join(os.tmpdir(), 'su-bars-root-'));
   await fsp.mkdir(path.join(root, 'public/data/atlas11/view'), {recursive: true});
