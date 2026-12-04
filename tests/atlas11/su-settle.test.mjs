@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {SCHEMA, BOOK_SCHEMA, QTY, KINDS, S36, START, BUY5_FROM, BUY5_NEED, BUY3_FROM, BUY3_NEED, needOf, pick5, emptySettle, okSettle, listsOf, stepSettle, siteSettle, runsOf, markRuns, rank36, trackDays, sealTrack, checkTrack, trackDiff, trackSite, trackAll, readTrack, ZERO, TRACK, SUN_TRACK, sealSun, checkSun, sunPick, MK_MIN, mkLevels, trackTotal, horizons, HZ_KS} from '../../scripts/atlas11/next/su21_settle.mjs';
+import {SCHEMA, BOOK_SCHEMA, QTY, KINDS, S36, START, BUY5_FROM, BUY5_NEED, BUY3_FROM, BUY3_NEED, PICK_FROM, noonHmOk, needOf, pick5, emptySettle, okSettle, listsOf, stepSettle, siteSettle, runsOf, markRuns, rank36, trackDays, sealTrack, checkTrack, trackDiff, trackSite, trackAll, readTrack, ZERO, TRACK, SUN_TRACK, sealSun, checkSun, sunPick, MK_MIN, mkLevels, trackTotal, horizons, HZ_KS} from '../../scripts/atlas11/next/su21_settle.mjs';
 import {execFileSync} from 'node:child_process';
 import os from 'node:os';
 import {forwardTo} from '../../site/su/su-data.js';
@@ -182,7 +182,7 @@ test('꾀 다섯 이상만 사기(주문 1128-2046) · 오후 1시 꾀를 그날
   const S1 = siteSettle(book, L, D0, {days: {}}, '2026-11-12');
   assert.equal(S1.buys.filter(b => b[0] === D1).length, 0, '장이 끝나기 전(판 날이 11월 27일) — 오후 1시 꾀는 그날 종가가 올 때까지 기다림');
   assert.deepEqual(S1.noon, {[D1]: {hm: '13:03', g: noonG}}, '화면 자료에는 오늘 오후 1시 꾀가 먼저 보임');
-  assert.deepEqual(S.buy5, {from: '2026-11-30', need: 5, on: 'noon', next: {from: '2026-12-01', need: 3}, at: {from: '2026-12-04', hm: '14:59', prev: D1}}); // at = 12월 4일부터 오후 3시 바로 전 값(주문 1204-0557) · prev = 그날 종가로 산 마지막 오후 1시 꾀 날
+  assert.deepEqual(S.buy5, {from: '2026-11-30', need: 5, on: 'noon', next: {from: '2026-12-01', need: 3}, at: {from: '2026-12-04', hm: '14:59', prev: D1}, pick: {from: '2026-12-07', hm: '14:00', prev: D1}}); // pick = 12월 7일부터 오후 2시에 고름(주문 1205-0808) · prev = 오후 1시에 고른 마지막 날 · at = 12월 4일부터 오후 3시 바로 전 값(주문 1204-0557) · prev = 그날 종가로 산 마지막 오후 1시 꾀 날
   assert.deepEqual(S.pk, {[D1]: {g01: [A, Bc], g02: [A, Bc], g03: [A, Bc], g04: [A, Bc], g05: [A]}}, '장이 끝난 뒤 고른 곳(11월 30일 판부터만) — 꾀마다 그날 고른 곳 모두');
   assert.ok(Bc in S.co && A in S.co, '고른 곳 이름도 실음');
   assert.deepEqual([...pick5({g01: [A, A], g02: [A], g03: [A], g04: [A], quiet: [A, A, A]})], [], '꾀마다 한 번 · 다른 묶음은 안 셈');
@@ -204,7 +204,7 @@ test('꾀 셋 이상(주문 1130-1529 · 사장님 2026-11-30 15:29 「꾀가 3�
   assert.deepEqual(on(D2, A), ['g01', 'g02', 'g03', 'g04', 'g05']); assert.deepEqual(on(D2, Bc), ['g01', 'g02', 'g03'], '12월 1일 — 꾀 셋이 고른 회사도 꾀마다 10주');
   assert.ok(S.buys.filter(b => b[0] === D2 && b[2] === Bc).every(b => b[3] === 2020), '그날 종가');
   assert.deepEqual(on(D2, C), [], '꾀 하나가 고른 회사는 안 삼');
-  assert.deepEqual(S.buy5, {from: '2026-11-30', need: 5, on: 'noon', next: {from: '2026-12-01', need: 3}, at: {from: '2026-12-04', hm: '14:59', prev: D2}});
+  assert.deepEqual(S.buy5, {from: '2026-11-30', need: 5, on: 'noon', next: {from: '2026-12-01', need: 3}, at: {from: '2026-12-04', hm: '14:59', prev: D2}, pick: {from: '2026-12-07', hm: '14:00', prev: D2}}); // pick = 오후 2시에 고르기(주문 1205-0808)
   assert.ok(S.buys.filter(b => KINDS[b[1]].startsWith('g')).every(b => b[4] === '15:30'), '12월 4일 전 꾀 산 셈은 산 때 15:30(그날 종가 · 주문 1204-0557)');
 });
 
@@ -223,6 +223,28 @@ test('오후 1시 꾀 적기(주문 1129-0018) — su21-s36.json noon · 13:00 ~
     const r = stepSettle(null, {su, board, stored: {}, sbook: {days: []}, days: {days: {}}, s36: s36(hm, day), start: '2026-11-12'});
     assert.equal(r.addedN, null, why); assert.deepEqual(r.book.noon, {}, why);
   }
+});
+
+test('오후 2시에 고르기(주문 1205-0808 · 사장님 2026-12-05 08:08 「장이 끝나고 고르지말고 2시에 골라서 당일 매수하는전햑느로 변경해봐」 · 08:19 「그래 이렇게 변경해」) — 12월 7일부터 14:00 ~ 14:59 값만 적음 · 그 전 날은 13:00 ~ 13:59 그대로 · 적어 둔 오후 1시 꾀는 그대로', () => {
+  assert.equal(PICK_FROM, '2026-12-07');
+  for (const [d, hm, ok] of [['2026-12-04', '13:01', true], ['2026-12-04', '14:01', false], ['2026-12-07', '14:01', true], ['2026-12-07', '14:59', true], ['2026-12-07', '13:01', false], ['2026-12-07', '15:01', false], ['2026-12-08', '14:00', true]]) assert.equal(noonHmOk(d, hm), ok, d + ' ' + hm);
+  const B0 = '2026-12-04', T = '2026-12-07', A = '000010', N = '000099';
+  const board = {asOf: B0, companies: [{code: A, name: '가회사', date: B0, close: 1000}, {code: N, name: '나회사', date: B0, close: 500}]};
+  const su = {asOf: {board: '2026-11-06'}, lists: {}};
+  const s36 = (hm, day = T) => ({rule: 's36-v2', asOf: {board: B0, data: B0}, lists: {}, noon: {day, hm, at: '2026-12-07T05:01:00Z', lists: {g01: [A, N], g02: [N]}}});
+  const old = {...emptySettle(), noon: {[B0]: {hm: '13:01', at: null, g: {g01: [A]}}}};
+  assert.ok(okSettle(old), '12월 4일까지 적은 오후 1시 꾀는 장부 꼴 그대로');
+  const r1 = stepSettle(old, {su, board, stored: {}, sbook: {days: []}, days: {days: {}}, s36: s36('14:01'), start: '2026-11-12'});
+  assert.equal(r1.addedN, T); assert.deepEqual(r1.book.noon[T], {hm: '14:01', at: '2026-12-07T05:01:00Z', g: {g01: [A, N], g02: [N]}}, '12월 7일 오후 2시 1분 값으로 고른 꾀를 적음');
+  assert.deepEqual(r1.book.noon[B0], {hm: '13:01', at: null, g: {g01: [A]}}, '앞 날 오후 1시 꾀는 그대로');
+  assert.ok(okSettle(r1.book), '오후 1시 꾀 · 오후 2시 꾀가 함께 있는 장부 꼴');
+  for (const [hm, why] of [['13:01', '12월 7일부터 오후 1시 값은 안 적음'], ['15:01', '오후 3시 값은 안 적음'], ['12:59', '낮 1시 전 값은 안 적음']]) {
+    const r = stepSettle(old, {su, board, stored: {}, sbook: {days: []}, days: {days: {}}, s36: s36(hm), start: '2026-11-12'});
+    assert.equal(r.addedN, null, why); assert.equal(r.book.noon[T], undefined, why);
+  }
+  assert.equal(okSettle({...emptySettle(), noon: {[T]: {hm: '13:01', at: null, g: {g01: [A]}}}}), false, '12월 7일인데 오후 1시 값이면 장부 꼴이 아님');
+  const py = fs.readFileSync(new URL('../../scripts/atlas11/next/su21.py', import.meta.url), 'utf8');
+  assert.ok(py.includes("PICK_FROM = '2026-12-07'") && py.includes("_nlo, _nhi = ('14:00', '14:59') if str((NOWJ or {}).get('day') or '') >= PICK_FROM else ('13:00', '13:59')"), '고르는 셈(su21.py)도 같은 날부터 오후 2시대');
 });
 
 test('며칠째(주문 1114-0151 「301 게 이게 며칠째 이렇게 됐는지도 좀 기록」) — 장부 서른여섯 꾀 · 조용한 힘 기록으로 회사마다 이어진 날 · 첫 발견 · 기록 첫날까지면 since · 판 날이 같을 때만 붙임', () => {

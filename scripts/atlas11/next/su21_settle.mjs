@@ -47,6 +47,11 @@ export const KINDS = Object.freeze(['top3', 'hot', 'bloom', 'money', 'quiet', 'h
  *    11월 30일부터 · 장이 끝난 뒤 고른 꾀(s36)는 지금처럼 모두 적지만(여러 꾀가 고른 회사 · 며칠째 · 꾀 기록 자료) 11월 30일 판부터는 사지 않음
  *  파는 날(꾀마다 정한 날 · 산 다음 장날이 1일째)과 88원 규칙은 그대로(sell-v1) · 지난 기록과 들고 있는 것은 그대로(11월 27일 판까지는 지금껏처럼 그날 종가로 꾀가 고른 회사 모두)
  *  장부(s36)에는 지금처럼 꾀가 고른 회사를 모두 적음(값도 모두 적음) — 사는 셈(siteSettle)만 바꿈 · 다른 묶음(조용한 힘 · 겹친 곳 따위)은 그대로 */
+/** 고르는 때를 오후 2시로(주문 1205-0808 · 사장님 2026-12-05(서울) 08:08 「장이 끝나고 고르지말고 2시에 골라서 당일 매수하는전햑느로 변경해봐」 · 08:11 물음 「살 회사를 고르는 때를 낮 1시에서 2시로 바꿔라.」 · 08:19 「그래 이렇게 변경해」
+ *    — docs/design/pick2-2026-12-05/order-0808.txt) — 12월 7일(월) 고르기부터 지금 시장 값(14:00 ~ 14:59)으로 다시 센 꾀를 적음 · 그날 오후 3시 바로 전 값으로 삼(그대로) · 12월 4일까지 적은 오후 1시 꾀는 그대로 */
+export const PICK_FROM = '2026-12-07', PICK_HM = '14:00', NOON_HM2 = /^14:[0-5]\d$/;
+/** 그날 고른 때가 맞나 — 12월 7일부터 14:00 ~ 14:59 · 그 전은 13:00 ~ 13:59 */
+export const noonHmOk = (d, hm) => (typeof d === 'string' && d >= PICK_FROM ? NOON_HM2 : NOON_HM).test(String(hm ?? ''));
 export const BUY5_FROM = '2026-11-30', BUY5_NEED = 5, BUY5_ON = 'noon', NOON_HM = /^13:[0-5]\d$/; // 첫 사는 날 · 꾀 수 · 오후 1시에 고른 회사를 그날 종가로 · 고르는 때(13:00 ~ 13:59)
 /** 꾀 셋 이상(주문 1130-1529 · 사장님 2026-11-30(서울) 15:29 「살 종목이 꾀가 겹치는 5가지가 겹쳐야 매수할 종목이잖라 / 꾀가 3가지 겹치는걸로 수정 해」
  *  — docs/design/buy3-2026-11-30/order-1529.txt) — 12월 1일 오후 1시 고르기부터 그날 꾀 셋 이상이 함께 고른 회사를 삼(꾀마다 10주 · 그날 종가 · 파는 법 그대로)
@@ -85,7 +90,7 @@ export function okSettle(B) {
       && Object.entries(x).every(([k, cs]) => S36.includes(k) && Array.isArray(cs) && cs.every(c => CODE.test(c))))))
     && (B.ovl == null || (typeof B.ovl === 'object' && Object.entries(B.ovl).every(([d, cs]) => DAY.test(d) && Array.isArray(cs) && cs.every(c => CODE.test(c))))) // 겹친 곳(주문 1114-0802)
     && (B.mk == null || (typeof B.mk === 'object' && Object.entries(B.mk).every(([d, f]) => DAY.test(d) && fin(f)))) // 판 전체 하루 몫(주문 1123-2358)
-    && (B.noon == null || (typeof B.noon === 'object' && Object.entries(B.noon).every(([d, r]) => DAY.test(d) && r && typeof r === 'object' && NOON_HM.test(String(r.hm ?? '')) && r.g && typeof r.g === 'object'
+    && (B.noon == null || (typeof B.noon === 'object' && Object.entries(B.noon).every(([d, r]) => DAY.test(d) && r && typeof r === 'object' && noonHmOk(d, r.hm) && r.g && typeof r.g === 'object'
       && Object.entries(r.g).every(([k, cs]) => S36.includes(k) && Array.isArray(cs) && cs.every(c => CODE.test(c)))))); // 오후 1시 꾀(주문 1129-0018)
 }
 const indOf = c => c?.group?.industry ?? c?.group?.label ?? c?.ind ?? null;
@@ -132,9 +137,9 @@ export function stepSettle(book0, {su, suNext, board, stored = {}, sbook, days, 
     const oc = (s36.ovl?.rule && Array.isArray(s36.ovl.list) ? s36.ovl.list : []).map(x => x?.code).filter(c => CODE.test(c ?? ''));
     if (oc.length && !B.ovl[td]) { B.ovl[td] = oc; addedO = td; B.ovl = Object.fromEntries(Object.keys(B.ovl).sort().map(d => [d, B.ovl[d]])); }
   }
-  // ①'' 오후 1시 꾀(주문 1129-0018) — su21-s36.json noon(지금 시장 13:00 ~ 13:59 값으로 다시 센 서른여섯 꾀 · 거래량 꾀 다섯 뺌) · 판 날 뒤의 장중 날 · 11월 30일부터 · 그날 처음 한 번(먼저 적은 날은 그대로 · 고치지 않음)
+  // ①'' 낮 꾀(주문 1129-0018 · 12월 7일부터 오후 2시 — 주문 1205-0808) — su21-s36.json noon(지금 시장 13:00 ~ 13:59 · 12월 7일부터 14:00 ~ 14:59 값으로 다시 센 서른여섯 꾀 · 거래량 꾀 다섯 뺌) · 판 날 뒤의 장중 날 · 11월 30일부터 · 그날 처음 한 번(먼저 적은 날은 그대로 · 고치지 않음)
   const nn = s36?.noon;
-  if (nn && typeof nn === 'object' && DAY.test(nn.day ?? '') && nn.day >= start && nn.day >= BUY5_FROM && nn.day > (board?.asOf ?? '') && NOON_HM.test(String(nn.hm ?? '')) && nn.lists && typeof nn.lists === 'object' && !B.noon[nn.day]) {
+  if (nn && typeof nn === 'object' && DAY.test(nn.day ?? '') && nn.day >= start && nn.day >= BUY5_FROM && nn.day > (board?.asOf ?? '') && noonHmOk(nn.day, nn.hm) && nn.lists && typeof nn.lists === 'object' && !B.noon[nn.day]) {
     const g = {}; for (const k of S36) { const cs = [...new Set((Array.isArray(nn.lists[k]) ? nn.lists[k] : []).map(String).filter(c => CODE.test(c)))]; if (cs.length) g[k] = cs; }
     B.noon[nn.day] = {hm: nn.hm, at: typeof nn.at === 'string' ? nn.at : null, g}; addedN = nn.day;
     B.noon = Object.fromEntries(Object.keys(B.noon).sort().map(d => [d, B.noon[d]]));
@@ -232,10 +237,11 @@ export function siteSettle(B, L, asOf, days, start = START) {
     if (last) now[code] = [last[1], last[0]]; // 종가가 아직 하나도 없는 회사(3시 바로 전에 처음 산 날)는 「지금」을 적지 않음 — 화면은 산 값
   }
   const replay = Object.entries(days?.days ?? {}).filter(([d, x]) => x?.how === 'replay' && d >= start).map(([d]) => d).sort();
+  const prevP = Object.keys(noon).filter(d => d < PICK_FROM).sort().pop() ?? null; // 오후 1시에 고른 마지막 날(주문 1205-0808 — 사는 법 글 「12월 4일까지는 오후 1시에 골랐어요」)
   const prevT = Object.keys(noon).filter(d => d < TIME_FROM).sort().pop() ?? null; // 그날 종가로 산 마지막 날(사는 법 글 「12월 3일까지는 그날 마지막 값으로 샀어요」 · 주문 1204-0557)
   return {schema: SCHEMA, qty: B.qty, asOf: asOf ?? null, ...(to !== asOf ? {tradeTo: to} : {}), start, kinds: [...KINDS], from, replayTo: replay[replay.length - 1] ?? null,
     co: Object.fromEntries([...new Set([...buys.map(b => b[2]), ...Object.values(pk).flatMap(g => Object.values(g).flat()), ...Object.values(noon).flatMap(r => Object.values(r.g).flat())])].sort().map(c => [c, B.co[c] ?? [c, null]])), buys,
-    buy5: {from: BUY5_FROM, need: BUY5_NEED, on: BUY5_ON, next: {from: BUY3_FROM, need: BUY3_NEED}, at: {from: TIME_FROM, hm: BUY_HM, prev: prevT}}, pk, noon, now, miss, mk: mkLevels(B, asOf, start), hz: horizons(B, buys, asOf, start), sell: sellsOf(B, buys, to, start)}; // sell = 사고 팔기(주문 1125-0049) · at = 오후 3시 바로 전 값으로 사기(주문 1204-0557)
+    buy5: {from: BUY5_FROM, need: BUY5_NEED, on: BUY5_ON, next: {from: BUY3_FROM, need: BUY3_NEED}, at: {from: TIME_FROM, hm: BUY_HM, prev: prevT}, pick: {from: PICK_FROM, hm: PICK_HM, prev: prevP}}, pk, noon, now, miss, mk: mkLevels(B, asOf, start), hz: horizons(B, buys, asOf, start), sell: sellsOf(B, buys, to, start)}; // sell = 사고 팔기(주문 1125-0049) · at = 오후 3시 바로 전 값으로 사기(주문 1204-0557)
 }
 /** 사고 팔기(주문 1125-0049 · 사장님 2026-11-25(서울) 00:40 「이제는 매수 와 매도를 하자 · 매수는 지금처럼 하고 매도는 꾀에서 오르는 기준을 잡았잖아 그 기준 날짜로 팔고 … 매수 할때보다 12프로 하락이면 자동으로 팔게」
  *    · 00:45 「숫자로 이야기해봐」 · 00:49 「그래 이렇게 하고 … 모든 거래는 종가 기준으로 거래를 하는 것이다」 — docs/design/sell-2026-11-25/order-0049.txt)
@@ -576,7 +582,7 @@ function main() {
     + ' · 첫날 ' + START + (cut.quiet || cut.px || cut.co ? ` · 첫날 전 기록 지움(조용한 힘 ${cut.quiet}날 · 값 ${cut.px}개 · 이름 ${cut.co ?? 0}곳)` : '') + (cut.t11 ? ` · 특징 열하나 기록 지움(${cut.t11}날)` : '')
     + (added ? ' · 조용한 힘 새로 적음 ' + added : '') + (added36.length ? ' · 서른여섯 꾀 새로 적음 ' + board.asOf + '(' + added36.length + '꾀)' : ' · 서른여섯 꾀 새로 적은 꾀 0(판 ' + (s36?.asOf?.board ?? '없음') + ' · 자료 ' + (s36?.asOf?.data ?? '없음') + ')')
     + (addedO ? ' · 겹친 곳 새로 적음 ' + addedO + '(' + book.ovl[addedO].length + '곳)' : '')
-    + (addedN ? ' · 오후 1시 꾀 새로 적음 ' + addedN + ' ' + book.noon[addedN].hm + '(꾀 ' + Object.keys(book.noon[addedN].g).length + '가지)' : '')
+    + (addedN ? ' · 낮 꾀 새로 적음 ' + addedN + ' ' + book.noon[addedN].hm + '(꾀 ' + Object.keys(book.noon[addedN].g).length + '가지)' : '')
     + ' · 첫 쪽 기록 ' + U.length + '줄' + (sunAdded ? '(새로 ' + sunAdded + ')' : '') + (sunBroken ? ' · 첫 쪽 기록 지문 끊김 ' + sunBroken : '') + ' · 날마다 기록 ' + T.length + '줄' + (sealed.length ? '(새로 ' + sealed.join(' · ') + ')' : '') + (broken ? ' · 지문 끊김 ' + broken : '') + (diff.length ? ' · 다시 센 값 다름 ' + diff.join(' · ') : '') + (keep ? ' · 장부 씀' : ' · 장부 안 씀(올리기 작업 아님)') + ' · 며칠째 꾀 ' + M.n36 + '곳 · 조용한 힘 ' + M.nq + '곳 · 겹친 곳 ' + M.no + '곳'
     + ' · 사고팔기 때 값 ' + Object.keys(bars).length + '날(9시 시초가 ' + Object.values(book.op ?? {}).reduce((a, m) => a + Object.keys(m).length, 0) + ' · 3시 바로 전 ' + Object.values(book.p3 ?? {}).reduce((a, m) => a + Object.keys(m).length, 0) + ')' + (site.tradeTo ? ' · 사고팔기 셈 ' + site.tradeTo + '까지' : ''));
 }

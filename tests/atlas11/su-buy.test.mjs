@@ -8,17 +8,19 @@ import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {BUY5, ruleOf, qtyOf, oneDay, buyLines, buyRule} from '../../site/su/su-buy-core.js';
-import {BUY5_FROM, BUY5_NEED, BUY5_ON, BUY3_FROM, BUY3_NEED, TIME_FROM, BUY_HM} from '../../scripts/atlas11/next/su21_settle.mjs';
+import {BUY5_FROM, BUY5_NEED, BUY5_ON, BUY3_FROM, BUY3_NEED, TIME_FROM, BUY_HM, PICK_FROM, PICK_HM} from '../../scripts/atlas11/next/su21_settle.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const src = f => fs.readFileSync(path.join(root, f), 'utf8');
-const NOW = '오후 1시 값을 보고 꾀 셋 이상이 함께 고른 회사를 사요. 그날 오후 3시 바로 전 값으로 꾀마다 10주씩 사요. 12월 1일부터예요. 11월 30일 하루는 꾀 다섯 이상이었어요. 오후 3시 바로 전 값은 12월 4일부터예요. 12월 3일까지는 그날 마지막 값으로 샀어요. 그 전에는 장이 끝난 뒤 꾀가 고른 회사를 모두 샀어요. 그때도 그날 마지막 값으로 샀어요.'; // 사는 때(주문 1204-0557)
+const NOW = '오후 2시 값을 보고 꾀 셋 이상이 함께 고른 회사를 사요. 그날 오후 3시 바로 전 값으로 꾀마다 10주씩 사요. 12월 1일부터예요. 11월 30일 하루는 꾀 다섯 이상이었어요. 오후 3시 바로 전 값은 12월 4일부터예요. 12월 3일까지는 그날 마지막 값으로 샀어요. 오후 2시에 고르는 것은 12월 7일부터예요. 12월 4일까지는 오후 1시에 골랐어요. 그 전에는 장이 끝난 뒤 꾀가 고른 회사를 모두 샀어요. 그때도 그날 마지막 값으로 샀어요.'; // 사는 때(주문 1204-0557) · 고르는 때(주문 1205-0808)
+const NOW1 = '오후 1시 값을 보고 꾀 셋 이상이 함께 고른 회사를 사요. 그날 오후 3시 바로 전 값으로 꾀마다 10주씩 사요. 12월 1일부터예요. 11월 30일 하루는 꾀 다섯 이상이었어요. 오후 3시 바로 전 값은 12월 4일부터예요. 12월 3일까지는 그날 마지막 값으로 샀어요. 그 전에는 장이 끝난 뒤 꾀가 고른 회사를 모두 샀어요. 그때도 그날 마지막 값으로 샀어요.'; // 고르는 때가 없는 옛 자료
 
 test('법 한 벌 — 장부 엔진(su21_settle.mjs) 법과 같음 · 지금 글은 옛 돈 셈 「사요」 칸 글 그대로(법은 그대로 · 글이 나오는 곳만 한 곳)', () => {
-  assert.deepEqual({...BUY5, next: {...BUY5.next}, at: {...BUY5.at}}, {from: BUY5_FROM, need: BUY5_NEED, on: BUY5_ON, next: {from: BUY3_FROM, need: BUY3_NEED}, at: {from: TIME_FROM, hm: BUY_HM, prev: '2026-12-03'}});
+  assert.deepEqual({...BUY5, next: {...BUY5.next}, at: {...BUY5.at}, pick: {...BUY5.pick}}, {from: BUY5_FROM, need: BUY5_NEED, on: BUY5_ON, next: {from: BUY3_FROM, need: BUY3_NEED}, at: {from: TIME_FROM, hm: BUY_HM, prev: '2026-12-03'}, pick: {from: PICK_FROM, hm: PICK_HM, prev: '2026-12-04'}});
   assert.equal(buyRule(BUY5, 10), NOW);
-  assert.equal(buyLines(BUY5, 10).length, 8);
-  assert.equal(buyRule({...BUY5, at: undefined}, 10), '오후 1시 값을 보고 꾀 셋 이상이 함께 고른 회사를 사요. 그날 마지막 값으로 꾀마다 10주씩 사요. 12월 1일부터예요. 11월 30일 하루는 꾀 다섯 이상이었어요. 그 전에는 장이 끝난 뒤 꾀가 고른 회사를 모두 샀어요. 그때도 그날 마지막 값으로 샀어요.', '사는 때가 없는 옛 자료는 옛 글 그대로');
+  assert.equal(buyLines(BUY5, 10).length, 10);
+  assert.equal(buyRule({...BUY5, pick: undefined}, 10), NOW1, '고르는 때가 없는 옛 자료는 오후 1시 글 그대로');
+  assert.equal(buyRule({...BUY5, at: undefined, pick: undefined}, 10), '오후 1시 값을 보고 꾀 셋 이상이 함께 고른 회사를 사요. 그날 마지막 값으로 꾀마다 10주씩 사요. 12월 1일부터예요. 11월 30일 하루는 꾀 다섯 이상이었어요. 그 전에는 장이 끝난 뒤 꾀가 고른 회사를 모두 샀어요. 그때도 그날 마지막 값으로 샀어요.', '사는 때가 없는 옛 자료는 옛 글 그대로');
   assert.ok(buyLines(BUY5, 10).every(t => t.length <= 40 && !/[%()]/.test(t)), '문장마다 짧게 · 퍼센트 · 괄호 0');
 });
 
@@ -48,9 +50,13 @@ test('영어판 — 네 곳 글 모두 한 벌의 영어 · 한국어 0 · 옛 �
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'su-buy-en-')), f = path.join(dir, 'su-en.mjs');
   fs.writeFileSync(f, src('site/su/su-en.js').replace("from '/su/su-en-dict.js'", 'from ' + JSON.stringify(pathToFileURL(path.join(root, 'site/su/su-en-dict.js')).href)));
   const {enText} = await import(pathToFileURL(f).href);
-  const EN = "Looking at the 1 PM prices, it buys companies picked by three or more stratagems together, 10 shares per stratagem at that day's price just before 3 PM. This starts Dec 1. On Nov 30 alone it was five or more. The price just before 3 PM is used from Dec 4; through Dec 3, it bought at that day's closing price. Before that, it bought every company the stratagems picked after the market closed, also at that day's closing price.";
+  const EN = "Looking at the 2 PM prices, it buys companies picked by three or more stratagems together, 10 shares per stratagem at that day's price just before 3 PM. This starts Dec 1. On Nov 30 alone it was five or more. The price just before 3 PM is used from Dec 4; through Dec 3, it bought at that day's closing price. Picking at 2 PM starts Dec 7; through Dec 4, it picked at 1 PM. Before that, it bought every company the stratagems picked after the market closed, also at that day's closing price.";
+  const EN1 = "Looking at the 1 PM prices, it buys companies picked by three or more stratagems together, 10 shares per stratagem at that day's price just before 3 PM. This starts Dec 1. On Nov 30 alone it was five or more. The price just before 3 PM is used from Dec 4; through Dec 3, it bought at that day's closing price. Before that, it bought every company the stratagems picked after the market closed, also at that day's closing price.";
   const R = buyRule(BUY5, 10);
   assert.equal(enText(R), EN);
+  assert.equal(enText(buyRule({...BUY5, pick: undefined}, 10)), EN1, '고르는 때가 없는 옛 자료');
+  assert.equal(enText('오후 1시에는 꾀 다섯을 빼고 골라요. 그 다섯은 사고판 주식 수를 보는 꾀예요. 회사를 고른 꾀는 31가지예요. 다음부터는 장날 오후 2시에 골라요.'), 'At 1 p.m., five stratagems are left out. Those five look at the number of shares traded. 31 stratagems picked companies. From the next trading day, picks are at 2 p.m.', '살 차례 — 고르는 때가 바뀌는 날(주문 1205-0808)');
+  assert.equal(enText('오후 2시에는 꾀 다섯을 빼고 골라요. 그 다섯은 사고판 주식 수를 보는 꾀예요. 회사를 고른 꾀는 31가지예요. 다음에도 장날 오후 2시에 골라요.'), 'At 2 p.m., five stratagems are left out. Those five look at the number of shares traded. 31 stratagems picked companies. The next picks are also at 2 p.m. on a trading day.');
   assert.equal(enText('11월 13일부터 날마다 셌어요. ' + R + ' 처음 넣은 100원이 가장 많이 늘어난 꾀가 1등이에요. 날마다 다시 줄을 세워요. 진짜 돈이 아니라 가짜 돈이에요.'), 'Counted every day since Nov 13. ' + EN + ' The stratagem whose first ₩100 grew the most is #1. The ranking is redone every day. This is paper money, not real money.');
   assert.equal(enText('11월 13일부터 날마다 셌어요. ' + R + ' 진짜 돈이 아니에요.'), 'Counted every day since Nov 13. ' + EN + ' Not real money.');
   assert.equal(enText('11월 13일부터 셌어요. ' + R + ' 진짜 돈이 아니에요. 돈이 줄어든 꾀도 숨기지 않아요.'), 'Counted from Nov 13. ' + EN + ' Not real money. Stratagems that lost money are not hidden.');

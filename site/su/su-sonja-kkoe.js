@@ -1664,6 +1664,8 @@ export function sellWhy(x) {
 export async function vDeal(X) {
   const [T, D, {S}] = await Promise.all([load21(X.get), X.get(DST).catch(() => null), X.base()]), g = await g36Of(X, T), gg = g.fallback ? null : g, nm = k => g.name?.[k] ?? k;
   const R5 = ruleOf(D), NO = noonOf(D, gg); // 법 = 한 곳(su-buy-core.js ruleOf · 주문 1202-2048)
+  const hr12 = hm => { const m = /^(\d{2}):\d{2}$/.exec(hm ?? ''); return m ? (+m[1] % 12 || 12) : null; };
+  const nextH = hr12(R5.pick && /^\d{4}-\d{2}-\d{2}$/.test(String(R5.pick.from ?? '')) ? R5.pick.hm : null) ?? 1, noH = hr12(NO?.hm) ?? nextH; // 다음에 고르는 때(주문 1205-0808 — 12월 7일부터 오후 2시) · 이번에 고른 때
   const at3 = d => !!R5.at && /^\d{4}-\d{2}-\d{2}$/.test(String(R5.at.from ?? '')) && typeof d === 'string' && d >= R5.at.from; // 그날 오후 3시 바로 전 값으로 사나(주문 1204-0557)
   // 그날 법(주문 1130-1529 — 12월 1일부터 꾀 셋 이상 · 11월 30일은 다섯) · 고른 날이 아직 없으면 오늘 법
   const needAt = d => (R5.next && /^\d{4}-\d{2}-\d{2}$/.test(String(R5.next.from ?? '')) && Number.isInteger(R5.next.need) && typeof d === 'string' && d >= R5.next.from ? R5.next.need : R5.need);
@@ -1683,11 +1685,11 @@ export async function vDeal(X) {
   const p1 = h('div', {class: 'sj-ttp', role: 'tabpanel', id: 'sj-dp1', 'aria-labelledby': 'sj-dt1', 'data-n': B ? String(B.n) : '', 'data-co': B ? String(B.G.length) : '', 'data-all': B ? String(B.all) : '', 'data-need': String(NEED), 'data-day': NO?.day ?? '', 'data-kn': NO ? String(NO.kn) : ''},
     ...(NO && B ? [h('p', {class: 'sj-ttl', text: (mday(NO.day) ? mday(NO.day) + ' ' : '') + '오후 ' + hmSay(NO.hm) + ' 값으로 고른 회사예요. 꾀 ' + nw(NEED) + ' 이상이 함께 고른 회사만 적었어요. ' + (at3(NO.day) ? '그날 오후 3시 바로 전 값으로 사요.' : '그날 마지막 값으로 사요.') + ' 고른 꾀마다 10주씩 사요.'}), // 주문 1204-0557
       h('p', {class: 'sj-ttl', text: B.G.length ? B.G.length + '곳을 모두 ' + B.n + '번 사요. 고른 꾀가 ' + nw(NEED - 1) + ' 이하인 회사 ' + (B.all - B.G.length) + '곳은 사지 않아요.' : '고른 꾀가 ' + nw(NEED - 1) + ' 이하인 회사 ' + B.all + '곳은 사지 않아요.'}),
-      h('p', {class: 'sj-ttl', text: '오후 1시에는 꾀 다섯을 빼고 골라요. 그 다섯은 사고판 주식 수를 보는 꾀예요. 회사를 고른 꾀는 ' + NO.kn + '가지예요. 다음에도 장날 오후 1시에 골라요.'}),
+      h('p', {class: 'sj-ttl', text: '오후 ' + noH + '시에는 꾀 다섯을 빼고 골라요. 그 다섯은 사고판 주식 수를 보는 꾀예요. 회사를 고른 꾀는 ' + NO.kn + '가지예요. ' + (noH === nextH ? '다음에도' : '다음부터는') + ' 장날 오후 ' + nextH + '시에 골라요.'}), // 주문 1205-0808
       ...(B.G.length ? [h('p', {class: 'sj-ttl', text: '고른 꾀가 많은 회사가 맨 위예요. 회사를 누르면 「왜 사?」 질문으로 가요.'}), h('ol', {class: 'sj-dgo'}, ...B.G.map(row5))]
         : [h('p', {class: 'sj-ttw', text: '이날은 꾀 ' + nw(NEED) + ' 이상이 함께 고른 회사가 없어요. 그래서 사지 않아요.'})])]
       : [h('p', {class: 'sj-ttl sj-tt5', text: '이 규칙은 ' + (mday(R5.from) || R5.from) + '부터 써요. 그 전에는 장이 끝난 뒤에 꾀가 회사를 골랐어요. 고른 회사를 그날 마지막 값으로 모두 샀어요.'}),
-        h('p', {class: 'sj-ttw', text: (mday(R5.from) || R5.from) + '부터는 장날 오후 1시에 꾀가 회사를 골라요. 꾀 ' + nw(NEED) + ' 이상이 함께 고른 회사만 사요. ' + (at3(new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)) ? '그날 오후 3시 바로 전 값으로 사요.' : '그날 마지막 값으로 사요.') + ' 아직 고른 날이 없어요.'})]));
+        h('p', {class: 'sj-ttw', text: (mday(R5.from) || R5.from) + '부터는 장날 오후 ' + nextH + '시에 꾀가 회사를 골라요. 꾀 ' + nw(NEED) + ' 이상이 함께 고른 회사만 사요. ' + (at3(new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)) ? '그날 오후 3시 바로 전 값으로 사요.' : '그날 마지막 값으로 사요.') + ' 아직 고른 날이 없어요.'})]));
   const p2 = h('div', {class: 'sj-ttp', role: 'tabpanel', id: 'sj-dp2', 'aria-labelledby': 'sj-dt2', hidden: true, 'data-n': V ? String(V.n) : '', 'data-hold': V ? String(V.hold) : ''},
     ...(!V ? [h('p', {class: 'sj-ttw', text: '가짜 돈 기록장을 받지 못했어요. 억지로 채우지 않았어요.'})]
       : [h('p', {class: 'sj-ttl', text: (sd ? sd + '에 ' : '') + '가짜 돈으로 들고 있는 것은 ' + V.hold + '개예요. 그 가운데 ' + V.n + '개는 다음 장날이 파는 날이에요. 그날 아침 9시 시초가로 팔아요.'}), // 주문 1204-0557

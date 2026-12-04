@@ -512,14 +512,18 @@ out['now'] = _now_out()
 #   — docs/design/noon-pick-2026-11-29/order-0018.txt) — 지금 시장 값(NOWJ · 판 날 다음 장날 · 장중)이 오후 1시대(13:00 ~ 13:59)면 그 값을 오늘 칸으로 붙여 서른여섯 꾀를 다시 셈
 #   거래량 꾀 다섯은 1시에 하루 거래량이 없어 뺌(vol=None → 빈 목록 · 꾀 서른하나) · 그때 값이 없는 회사는 앞 장날 종가 그대로(값이 80% 넘게 있을 때만 — NCOL)
 #   → su21-s36.json noon {day, hm, at, lists} · 정산 장부(su21_settle.mjs)가 그날 처음 한 번 적고 그날 종가로 삼(꾀 다섯 이상 · 꾀마다 10주)
+# 고르는 때를 오후 2시로(주문 1205-0808 · 사장님 2026-12-05(서울) 08:08 「장이 끝나고 고르지말고 2시에 골라서 당일 매수하는전햑느로 변경해봐」 · 08:19 「그래 이렇게 변경해」
+#   — docs/design/pick2-2026-12-05/order-0808.txt) — 12월 7일(월)부터 오후 2시대(14:00 ~ 14:59) 값으로 셈 · 그 전 날은 오후 1시대 그대로(su21_settle.mjs PICK_FROM · noonHmOk 와 같음)
+PICK_FROM = '2026-12-07'
 NOON = None
-if NCOL is not None and isinstance(NOWJ.get('hm'), str) and '13:00' <= NOWJ['hm'] <= '13:59':
+_nlo, _nhi = ('14:00', '14:59') if str((NOWJ or {}).get('day') or '') >= PICK_FROM else ('13:00', '13:59')
+if NCOL is not None and isinstance(NOWJ.get('hm'), str) and _nlo <= NOWJ['hm'] <= _nhi:
     try:
         _ncol = _np.where(_np.isfinite(NCOL), NCOL, PM[:, CTX.T])
         _nr = S36.lists36(CODES, IXc, _np.hstack([PM[:, :CTX.T + 1], _ncol[:, None]]), CTX.T + 1, capv, vol=None, dates=DATES[:CTX.T + 1] + [NOWJ['day']], late=late)
         NOON = {'day': NOWJ['day'], 'hm': NOWJ['hm'], 'at': NOWJ.get('at'), 'rule': S36.RULE_ID, 'lists': {k: [str(c) for c in (L or [])] for k, L in _nr['lists'].items()}}
     except Exception as e:
-        print('오후 1시 꾀 셈 실패:', repr(e)[:200], file=sys.stderr); NOON = None
+        print('낮 꾀 셈 실패:', repr(e)[:200], file=sys.stderr); NOON = None
 # 크게 덜 잃는 일곱(주문 1117-1731 · 사장님 2026-11-17(마카오) 17:31 「응」 — docs/design/sonja-wise2-2026-11-17/order-1720.txt) — 오늘 꾀들이 고른 곳 가운데 두 꾀 넘게 · 덜 흔들린 차례 · 업종 둘까지
 #   지난 기록 = 형세 셈(su21_sun)이 지난 날마다 같은 법으로 다시 골라 센 값(첫 화면 자료를 가볍게 — 꾀 칸 자료 su21-s36.json 에 둠)
 CALM = S36.calm7(CODES, IXc, PM, CTX.T, S36R['lists']) if PM is not None else []

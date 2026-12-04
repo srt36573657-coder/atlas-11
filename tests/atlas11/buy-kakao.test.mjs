@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {buyList, buildKakao, isSession, pack, mdw, hmSay, kstDay, MAX} from '../../scripts/atlas11/orders/buy_kakao.mjs';
+import {buyList, buildKakao, isSession, pack, mdw, hmSay, kstDay, MAX, pickSay} from '../../scripts/atlas11/orders/buy_kakao.mjs';
 import {screenHits} from '../../site/next/words.js';
 
 const T = '2026-11-30', A = '000010', B2 = '000020', C = '000030';
@@ -91,6 +91,22 @@ test('장이 쉬는 날 0통 · 오후 1시 꾀가 아직이면 기다림(0통) 
   const none = buildKakao({B: {s36: {}, noon: {[T]: {hm: '13:03', g: {g01: [A], g02: [A]}}}, co: {}}, day: T, cal: CAL});
   assert.equal(none.state, 'none'); assert.equal(none.messages.length, 1);
   assert.ok(none.messages[0].includes('오후 1시 3분 값으로 꾀 다섯 이상이 함께 고른 회사가 없어요. 그래서 오늘은 사지 않아요.'));
+});
+
+test('오후 2시에 고르기(주문 1205-0808) — 12월 7일부터 「오후 2시」 말 · 바뀐 첫날 한 줄 · 기다림 · 못 셈 글도 오후 2시 · 200자 안', () => {
+  assert.equal(pickSay('2026-12-04'), '오후 1시'); assert.equal(pickSay('2026-12-07'), '오후 2시'); assert.equal(pickSay('2026-12-08'), '오후 2시');
+  const C7 = {...CAL, sessions: [...CAL.sessions, '2026-12-04', '2026-12-07', '2026-12-08']};
+  const b7 = book('14:01'); b7.noon = {'2026-12-07': {...b7.noon[T]}, '2026-12-08': {...b7.noon[T]}};
+  const r7 = buildKakao({B: b7, day: '2026-12-07', cal: C7}), t7 = r7.messages.join('\n');
+  assert.equal(r7.state, 'buy'); assert.equal(r7.hm, '14:01');
+  assert.ok(t7.includes('오늘부터 오후 2시 값으로 골라요. 전에는 오후 1시에 골랐어요.') && t7.includes('오후 2시 1분 값으로 꾀 셋 이상이 함께 고른 회사 3곳이에요.') && t7.includes('오늘 오후 3시 바로 전 값으로, 고른 꾀마다 10주씩 사요.'), t7);
+  assert.ok(r7.messages.every(m => m.length <= MAX) && !/수익|%|프로/.test(t7)); assert.deepEqual(screenHits(t7), []);
+  const t8 = buildKakao({B: b7, day: '2026-12-08', cal: C7}).messages.join('\n');
+  assert.ok(!t8.includes('오늘부터 오후 2시') && t8.includes('오후 2시 1분 값으로'), '바뀐 첫날만 한 줄');
+  const w = buildKakao({B: book(), day: '2026-12-07', cal: C7});
+  assert.equal(w.state, 'wait'); assert.equal(w.why, '오늘 오후 2시 꾀가 아직 장부에 없음');
+  const m = buildKakao({B: book(), day: '2026-12-07', cal: C7, final: true});
+  assert.equal(m.state, 'miss'); assert.ok(m.messages[0].includes('오늘 오후 2시 꾀가 아직 장부에 오지 않아서 살 회사를 못 셌어요.'), m.messages[0]);
 });
 
 test('[보기] · 날 셈', () => {
