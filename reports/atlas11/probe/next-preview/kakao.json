@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-kakao-1",
- "at": "2026-12-03T23:39:43.230Z",
+ "at": "2026-12-03T23:59:12.775Z",
  "base": "http://127.0.0.1:8826",
  "all": true,
  "limit": null,
@@ -22,12 +22,12 @@
    }
   }
  },
- "seconds": 118,
+ "seconds": 135,
  "counts": {
   "routes": 241,
-  "rows": 5809,
-  "btns": 5809,
-  "links": 6672,
+  "rows": 5810,
+  "btns": 5810,
+  "links": 6673,
   "clicks": 459,
   "fail": 0,
   "places": {
@@ -67,10 +67,10 @@
     "routes": 1
    },
    "me.hist": {
-    "rows": 3,
-    "btns": 3,
+    "rows": 4,
+    "btns": 4,
     "surge": 0,
-    "share": 3,
+    "share": 4,
     "routes": 1
    },
    "why.rec": {
@@ -156,9 +156,9 @@
    },
    {
     "route": "#/me",
-    "rows": 4,
-    "btns": 4,
-    "links": 4,
+    "rows": 5,
+    "btns": 5,
+    "links": 5,
     "clicked": "hold.card",
     "fail": 0
    },
