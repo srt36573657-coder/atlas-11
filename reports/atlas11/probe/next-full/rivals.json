@@ -1,21 +1,21 @@
 {
  "schema": "atlas11-next-rivals-1",
- "at": "2026-12-03T12:31:51.052Z",
+ "at": "2026-12-04T08:30:46.129Z",
  "base": "https://aaa7377.com",
- "asOf": "2026-12-03",
+ "asOf": "2026-12-04",
  "companies": 2557,
  "missing": 7,
  "all": true,
  "limit": null,
- "seconds": 204,
+ "seconds": 237,
  "time": {
-  "old": 179.7,
-  "new": 137.3,
-  "wall": 204.2,
+  "old": 206.7,
+  "new": 173.9,
+  "wall": 237.3,
   "opensOld": 5130,
   "opensNew": 5195,
-  "oldPct": 88,
-  "oldShare": 56.7
+  "oldPct": 87.1,
+  "oldShare": 54.3
  },
  "net": {
   "req": 5133,
@@ -33,10 +33,10 @@
  "counts": {
   "sec": {
    "pick": 0,
-   "compare": 199
+   "compare": 229
   },
-  "글 마디": 51562,
-  "숫자 낱말": 53930,
+  "글 마디": 54126,
+  "숫자 낱말": 56493,
   "막대 줄": 14892,
   "회사": 2557,
   "경쟁 회사": 163,
@@ -44,7 +44,7 @@
   "옛 쪽 화면 오류(참고 · 없는 번호의 회사 파일 404 등)": 7,
   "oldSnap": {
    "use": false,
-   "why": "바뀐 파일 1932개(/atlas/data/core.json · /atlas/data/home.json · /atlas/data/comp.json)",
+   "why": "바뀐 파일 2566개(/su/su-wrap.css · /su/su-wrap-jobs.css · /su/su-atlas-jobs.css)",
    "made": null,
    "inputs": 2572,
    "reads": 2564,

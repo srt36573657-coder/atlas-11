@@ -1,23 +1,25 @@
 {
- "when": "2026-12-03T12:30:12.216Z",
+ "when": "2026-12-04T08:38:04.843Z",
  "base": "https://aaa7377.com",
- "sec": 34,
+ "sec": 52,
  "xCodes": 1750,
  "all": true,
  "time": {
-  "old": 10.7,
-  "new": 20.4,
-  "wall": 33.5,
+  "old": 15.5,
+  "new": 32.6,
+  "wall": 52.4,
   "opensOld": 1765,
   "opensNew": 1824,
-  "oldPct": 32,
-  "oldShare": 34.4
+  "oldPct": 29.5,
+  "oldShare": 32.2
  },
  "net": {
-  "req": 6,
-  "retry": 0,
-  "waitSec": 0,
-  "why": {},
+  "req": 7,
+  "retry": 1,
+  "waitSec": 1,
+  "why": {
+   "ECONNRESET": 1
+  },
   "cut": 0,
   "page": {
    "retry": 0,
@@ -28,8 +30,8 @@
  },
  "counts": {
   "맞댄 화면": 1765,
-  "맞댄 줄": 47691,
-  "맞댄 숫자 낱말": 38868,
+  "맞댄 줄": 47688,
+  "맞댄 숫자 낱말": 38904,
   "맞댄 고리": 17,
   "업데이트 회차": 60,
   "밖 칸 번호": 1751,
