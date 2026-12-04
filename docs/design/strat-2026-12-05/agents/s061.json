@@ -1,0 +1,26 @@
+{
+ "id": 61,
+ "ko": "20장날 가장 높은 값을 넘은 · 꼭대기에서 8 내리면 · 20장날",
+ "n": 297,
+ "won_total": 25462.9,
+ "won_avg": 85.73,
+ "win_share": 0.3906,
+ "hold_avg": 7.25,
+ "first_total": 67528.0,
+ "second_total": -42065.2,
+ "mdd": -64767.6,
+ "mismatch": [],
+ "first_diff": null,
+ "boot_lo": -35145.4,
+ "boot_hi": 90271.1,
+ "boot_pos": 0.766,
+ "no_cost_total": 32367.3,
+ "double_cost_total": 18560.5,
+ "months_pos": "6/12",
+ "worst_month": [
+  "2026-10",
+  -19060.3
+ ],
+ "luck": "Likely luck: the bootstrap interval spans zero (about 77% of resamples positive), the first half earned +67.5k while the second lost -42.1k, only 6 of 12 months were positive, and it was one of 100 rules tried.",
+ "note_ko": "이 규칙은 스무 장날 최고값을 넘은 회사를 오후에 사서 꼭대기에서 팔 푼 내리면 팔았습니다. 앞 반년은 벌었지만 뒤 반년은 잃어서 한 해 합계는 작은 이익에 그쳤습니다."
+}

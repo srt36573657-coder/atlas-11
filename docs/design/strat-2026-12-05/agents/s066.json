@@ -1,0 +1,26 @@
+{
+ "id": 66,
+ "ko": "거래가 몰리고 내린 · 다음 날 9시",
+ "n": 1219,
+ "won_total": 39127.4,
+ "won_avg": 32.1,
+ "win_share": 0.5447,
+ "hold_avg": 1.01,
+ "first_total": 42870.3,
+ "second_total": -3742.9,
+ "mdd": -14689.5,
+ "mismatch": [],
+ "first_diff": null,
+ "boot_lo": 2716.3,
+ "boot_hi": 73558.3,
+ "boot_pos": 0.977,
+ "no_cost_total": 67315.0,
+ "double_cost_total": 10948.3,
+ "months_pos": "9/12",
+ "worst_month": [
+  "2026-11",
+  -6510.7
+ ],
+ "luck": "Strongly positive in the first half (42870.3) but negative in the second (-3742.9), so with 100 rules tried the edge is more likely luck or a faded effect than a lasting one.",
+ "note_ko": "오후 거의 세 시에 거래가 갑자기 몰리면서 내린 회사를 사서 다음 날 아침 아홉 시에 팔았습니다. 앞 반년은 많이 벌었지만 뒤 반년은 조금 잃었습니다."
+}

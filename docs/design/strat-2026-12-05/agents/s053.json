@@ -1,0 +1,26 @@
+{
+ "n": 730,
+ "won_total": -14100.5,
+ "won_avg": -19.3,
+ "win_share": 0.4493,
+ "hold_avg": 2.99,
+ "first_total": 13941.2,
+ "second_total": -28041.7,
+ "mdd": -54750.4,
+ "mismatch": [],
+ "first_diff": null,
+ "boot_lo": -93680.8,
+ "boot_hi": 75884.4,
+ "boot_pos": 0.371,
+ "no_cost_total": 2693.2,
+ "double_cost_total": -30889.1,
+ "months_pos": "8/12",
+ "worst_month": [
+  "2026-06",
+  -28656.1
+ ],
+ "id": 53,
+ "ko": "오늘 많이 내린 · 3장날 뒤 9시",
+ "luck": "This rule lost money (-14,100 won), the bootstrap interval spans zero with only 37% of resamples positive, the first half gained and the second lost heavily, so there is no real edge and any positive stretch is likely luck among 100 rules.",
+ "note_ko": "오늘 가장 많이 내린 열 종목을 사서 사흘 뒤 아침에 팔았습니다. 일 년 합계는 손해였고 앞쪽 반년은 벌었지만 뒤쪽 반년에 크게 잃었습니다."
+}

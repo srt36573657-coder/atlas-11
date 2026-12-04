@@ -1,0 +1,26 @@
+{
+ "id": 98,
+ "ko": "장중 많이 내린 · 코스피가 내린 날만 · 다음 날 9시",
+ "n": 859,
+ "won_total": 4978.1,
+ "won_avg": 5.8,
+ "win_share": 0.4936,
+ "hold_avg": 1.01,
+ "first_total": 22297.1,
+ "second_total": -17319.0,
+ "mdd": -41840.7,
+ "mismatch": [],
+ "first_diff": null,
+ "boot_lo": -51026.3,
+ "boot_hi": 60799.1,
+ "boot_pos": 0.55,
+ "no_cost_total": 24789.1,
+ "double_cost_total": -14827.0,
+ "months_pos": "6/12",
+ "worst_month": [
+  "2026-06",
+  -12567.4
+ ],
+ "luck": "Likely luck: the bootstrap interval (about -51k to +61k won) straddles zero, the first half earned +22k but the second half lost -17k, only 6 of 12 months were positive, and double costs turn the total negative.",
+ "note_ko": "이 규칙은 코스피가 내린 날 오후에 장중 가장 많이 내린 열 종목을 사서 다음 날 아침에 팔았습니다. 한 해 합계는 조금 남았지만 앞 반년은 벌고 뒤 반년은 잃어서 믿기 어렵습니다."
+}

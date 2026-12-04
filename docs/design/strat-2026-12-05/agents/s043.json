@@ -1,0 +1,26 @@
+{
+ "id": 43,
+ "ko": "아무거나 · 종가에 사서 다음 날 9시",
+ "n": 2180,
+ "won_total": -3238.6,
+ "won_avg": -1.49,
+ "win_share": 0.4367,
+ "hold_avg": 1.0,
+ "first_total": 33973.9,
+ "second_total": -37212.6,
+ "mdd": -43292.9,
+ "mismatch": [],
+ "first_diff": null,
+ "boot_lo": -51519.9,
+ "boot_hi": 44349.6,
+ "boot_pos": 0.494,
+ "no_cost_total": 47002.0,
+ "double_cost_total": -53464.1,
+ "months_pos": "5/12",
+ "worst_month": [
+  "2026-10",
+  -13832.5
+ ],
+ "luck": "Likely luck/noise: the total is near zero, the bootstrap interval spans zero widely, and the first half gain reversed in the second half, so no real edge among 100 tries.",
+ "note_ko": "종목을 아무거나 골라 종가에 사서 다음 날 아침에 팔았습니다. 일 년 합계는 거의 제자리였고 전반에 벌고 후반에 잃었습니다."
+}

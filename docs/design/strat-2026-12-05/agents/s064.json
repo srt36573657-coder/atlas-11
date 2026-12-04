@@ -1,0 +1,26 @@
+{
+ "id": 64,
+ "ko": "거래가 몰리고 오른 · 다음 날 9시",
+ "n": 1910,
+ "won_total": 83296.9,
+ "won_avg": 43.61,
+ "win_share": 0.4545,
+ "hold_avg": 1.01,
+ "first_total": 106723.2,
+ "second_total": -23426.3,
+ "mdd": -34560.8,
+ "mismatch": [],
+ "first_diff": null,
+ "boot_lo": 27246.3,
+ "boot_hi": 141312.2,
+ "boot_pos": 1.0,
+ "no_cost_total": 127513.5,
+ "double_cost_total": 39093.5,
+ "months_pos": "7/12",
+ "worst_month": [
+  "2026-10",
+  -13408.0
+ ],
+ "luck": "The bootstrap is clearly positive, but all the profit came before late June (first half +106,723, second half -23,426) and only 7 of 12 months were positive, so with 100 rules tried this looks like a faded edge or partly luck rather than a lasting one.",
+ "note_ko": "거래가 크게 몰리며 오른 회사를 오후 세 시 직전에 사서 다음 날 아침 아홉 시에 팔았습니다. 앞의 반년은 많이 벌었지만 뒤의 반년은 잃어서 한 해 합계는 플러스이나 꾸준하지는 않았습니다."
+}

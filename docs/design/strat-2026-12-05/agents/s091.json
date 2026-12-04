@@ -1,0 +1,26 @@
+{
+ "id": 91,
+ "ko": "오르는 길에 오늘 내린(20장날 평균 위) · 다음 날 9시",
+ "n": 2129,
+ "won_total": -1216.1,
+ "won_avg": -0.6,
+ "win_share": 0.4805,
+ "hold_avg": 1.002,
+ "first_total": 26330.2,
+ "second_total": -27546.3,
+ "mdd": -43938.3,
+ "mismatch": [],
+ "first_diff": null,
+ "boot_lo": -64093.5,
+ "boot_hi": 62860.2,
+ "boot_pos": 0.49,
+ "no_cost_total": 47853.6,
+ "double_cost_total": -50271.1,
+ "months_pos": "6/12",
+ "worst_month": [
+  "2026-06",
+  -13799.0
+ ],
+ "luck": "Not real: the total is slightly negative after costs, the bootstrap interval straddles zero (about 49% positive), the halves flip from +26330 to -27546 and only 6 of 12 months are positive, so any early profit looks like luck.",
+ "note_ko": "이 규칙은 오늘 내린 종목을 장 마감 직전에 사서 다음 날 아침에 팔았습니다. 일 년 합계는 거의 본전보다 조금 잃었고, 앞 반년의 이익을 뒤 반년이 다 잃었습니다."
+}

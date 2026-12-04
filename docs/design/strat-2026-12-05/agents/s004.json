@@ -1,0 +1,26 @@
+{
+ "id": 4,
+ "ko": "오늘 많이 오른 10곳 · 다음 날 9시",
+ "n": 2155,
+ "won_total": 94564.3,
+ "won_avg": 43.9,
+ "win_share": 0.4636,
+ "hold_avg": 1.01,
+ "first_total": 122071.1,
+ "second_total": -27506.8,
+ "mdd": -35842.6,
+ "mismatch": [],
+ "first_diff": null,
+ "boot_lo": 27403.0,
+ "boot_hi": 168063.7,
+ "boot_pos": 0.995,
+ "no_cost_total": 144454.1,
+ "double_cost_total": 44689.5,
+ "months_pos": "8/12",
+ "worst_month": [
+  "2026-10",
+  -15708.3
+ ],
+ "luck": "The bootstrap says the full year is positive, but the whole profit came in the first half and the second half lost money, so with 100 rules tried this looks more like luck or a faded effect than a durable edge.",
+ "note_ko": "오늘 가장 많이 오른 열 곳을 오후 세시 직전에 사서 다음 날 아침에 팔았습니다. 상반기에는 크게 벌었지만 하반기에는 잃어서 꾸준하다고 보기 어렵습니다."
+}

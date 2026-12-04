@@ -1,0 +1,26 @@
+{
+ "id": 23,
+ "ko": "코스피 회사만 아무거나 · 다음 날 9시",
+ "n": 2184,
+ "won_total": 21560.0,
+ "won_avg": 9.87,
+ "win_share": 0.4931,
+ "hold_avg": 0.998,
+ "first_total": 41951.0,
+ "second_total": -20391.0,
+ "mdd": -24763.1,
+ "mismatch": [],
+ "first_diff": null,
+ "boot_lo": -19858.5,
+ "boot_hi": 65981.0,
+ "boot_pos": 0.839,
+ "no_cost_total": 71949.9,
+ "double_cost_total": -28814.8,
+ "months_pos": "6/12",
+ "worst_month": [
+  "2026-10",
+  -10063.5
+ ],
+ "luck": "Likely luck: a random KOSPI buy at 14:59 and sale at next open earned 21560 won in total, but the bootstrap interval spans zero, the halves have opposite signs (41951 vs -20391), and it was one of 100 rules tried.",
+ "note_ko": "코스피 회사를 아무거나 골라 오후 세 시 직전에 사고 다음 날 아침에 팔았습니다. 한 해 합계는 21,560원이지만 앞 반년과 뒤 반년의 결과가 크게 달랐습니다."
+}
