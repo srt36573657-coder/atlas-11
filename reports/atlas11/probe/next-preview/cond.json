@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-cond-1",
- "at": "2026-12-04T06:10:40.311Z",
+ "at": "2026-12-04T06:48:09.855Z",
  "base": "http://127.0.0.1:8826",
  "asOf": "2026-12-04",
  "combos": 100,
@@ -12,15 +12,15 @@
   "widths"
  ],
  "full": true,
- "seconds": 31,
+ "seconds": 35,
  "time": {
-  "old": 9.6,
-  "new": 11.7,
-  "wall": 31.5,
+  "old": 11,
+  "new": 12.6,
+  "wall": 35.5,
   "opensOld": 654,
   "opensNew": 681,
-  "oldPct": 30.5,
-  "oldShare": 45.1
+  "oldPct": 31.1,
+  "oldShare": 46.6
  },
  "net": {
   "req": 3,
@@ -36,7 +36,7 @@
   }
  },
  "counts": {
-  "결과 줄": 22276,
+  "결과 줄": 22219,
   "? 줄": 282,
   "조건": 100,
   "고르기": 3,
