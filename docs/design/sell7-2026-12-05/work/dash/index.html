@@ -1,0 +1,269 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+/* VOICE work · IDEA 산 칸 하나하나가 남긴 몫을 쌓은 막대 — 왼쪽(크게 잃은 칸) 꼬리를 얼마나 잘랐나 · PICTURE 칸마다 남은 몫 나눔(지금과 고른 설정) · 일곱 방법 경주 판 · 나쁜 해 · 좋은 해 폭
+   COLOUR 빨강 남김 · 파랑 잃음 · 고른 설정은 대시보드 첫 색 · 지금은 옅은 회색 · TYPE 대시보드 글꼴(큰 숫자 세리프)
+   LAYOUT 위에 답 한 줄과 숫자 셋, 그 아래 나눔 그림(고르기), 열한 가지 표, 경주 판, 나쁜 해 폭, 반년씩 대 보기 */
+.sk{--sk-up:#d8403a;--sk-down:#2f6fd6;display:grid;gap:var(--cds-gap-xl);color:var(--color-fg);font-family:var(--font-anthropic-sans)}
+.sk *{box-sizing:border-box;min-width:0}
+.sk h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(32px,5vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 var(--cds-gap-sm)}
+.sk h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs);line-height:1.35}
+.sk p{margin:0 0 var(--cds-gap-sm);line-height:1.6;max-width:72ch}
+.sk-lead{font-size:clamp(17px,2.2vw,20px)}
+.sk b{font-variant-numeric:tabular-nums;font-weight:var(--cds-font-weight-medium)}
+.sk-muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.sk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--cds-gap-md)}
+.sk-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.sk-card h2{font-size:var(--cds-font-size-body)}
+.sk-big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sk-unit{font-size:var(--cds-font-size-body);color:var(--color-fg-muted);margin-left:4px}
+.sk-fig{position:relative;min-height:280px}
+.sk-fig.mid{min-height:300px}
+.sk-fig svg{display:block;width:100%}
+.sk-fig text{font-size:12px;fill:var(--cds-text-secondary)}
+.sk-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:8px;padding:8px 10px;font-size:var(--cds-font-size-caption);line-height:1.45;white-space:nowrap;z-index:2}
+.sk-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);margin:var(--cds-gap-xs) 0 var(--cds-gap-sm);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.sk-legend span{display:inline-flex;align-items:center;gap:6px}
+.sk-sw{display:inline-block;width:12px;height:12px;border-radius:3px}
+.sk-pickrow{display:flex;flex-wrap:wrap;align-items:center;gap:var(--cds-gap-sm);margin:var(--cds-gap-xs) 0}
+.sk-pickrow .dash-select{min-height:44px;font-size:var(--cds-font-size-body);max-width:100%}
+.sk-race{display:grid;gap:4px;min-height:300px}
+.sk-rh,.sk-rr{display:grid;grid-template-columns:minmax(120px,1.4fr) repeat(9,minmax(0,1fr));gap:4px;align-items:center}
+.sk-rh span{font-size:12px;color:var(--color-fg-muted);text-align:center;line-height:1.25}
+.sk-rr .nm{font-weight:var(--cds-font-weight-medium);line-height:1.3}
+.sk-rr .nm small{display:block;font-weight:400;font-size:12px;color:var(--color-fg-muted)}
+.sk-cell{height:40px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;font-size:14px;border:1px solid var(--color-border-line)}
+.sk-cell.zero{color:var(--color-fg-muted);background:transparent;border-style:dashed}
+.sk-scroll{overflow-x:auto}
+.sk table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-body)}
+.sk th,.sk td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.sk th{font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.sk td.n,.sk th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sk td.w{min-width:220px;line-height:1.45}
+.sk .up{color:var(--sk-up)}.sk .down{color:var(--sk-down)}
+.sk details{border-top:1px solid var(--color-border-line);padding-top:var(--cds-gap-sm)}
+.sk summary{cursor:pointer;font-weight:var(--cds-font-weight-medium);min-height:44px;display:flex;align-items:center}
+.sk ul{margin:0 0 var(--cds-gap-sm);padding-left:1.2em;line-height:1.6;max-width:76ch}
+@media (max-width:600px){.sk-rh,.sk-rr{grid-template-columns:minmax(88px,1.2fr) repeat(9,minmax(0,1fr));gap:3px}.sk-cell{height:34px;font-size:12px}.sk-rh span{font-size:11px}.sk table{font-size:13px}.sk th,.sk td{padding:6px 5px}}
+</style>
+
+<div class="sk">
+  <header id="top">
+    <h1>크게 벌고 작게 잃기</h1>
+    <p class="sk-lead">꾀마다 정한 파는 날을 가운데 두고 파는 법 일곱 가지를 <b data-draw="n" data-fmt="int" data-source="facts" data-field="value" data-where="key=설정수">—</b>가지 설정으로 <b data-draw="n" data-fmt="int" data-source="facts" data-field="value" data-where="key=흉내">—</b>번씩 흉내 냈어요. 크게 잃는 칸은 확 줄일 수 있었지만, 1년에 남긴 돈을 확실히 늘린 설정은 없었어요.</p>
+    <p class="sk-muted">사는 회사와 사는 때(오후 2시에 고르고 2시 59분에 삼)는 지금 그대로예요. 산 뒤 값은 하루 여덟 번(9시 · 10시부터 2시까지 한 시간마다 · 2시 59분 · 종가) 보고 그때 값으로 판다고 쳤어요. 지난 기록을 센 것이라 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.</p>
+  </header>
+
+  <section class="sk-cards" id="cards">
+    <div class="sk-card" id="card-now">
+      <h2>지금 파는 법 · 정한 날 9시</h2>
+      <div><span class="sk-big dash-skeleton" data-draw="n" data-fmt="int" data-source="sets" data-field="큰손실" data-where="key=지금">—</span><span class="sk-unit">칸이 100원당 10원 넘게 잃음</span></div>
+      <p class="sk-muted">1년 <b data-draw="n" data-fmt="eok" data-source="setsEok" data-field="1년억" data-where="key=지금">—</b>억 원 남김 · 남긴 칸 평균 만 원당 <b data-draw="n" data-fmt="n1" data-source="sets" data-field="평균이익" data-where="key=지금">—</b>원 · 잃은 칸 평균 <b data-draw="n" data-fmt="n1" data-source="sets" data-field="평균손실" data-where="key=지금">—</b>원</p>
+    </div>
+    <div class="sk-card" id="card-small">
+      <h2>잃을 때 가장 작게 · <span data-draw="n" data-fmt="txt" data-source="sets" data-field="방법" data-where="key=r7">—</span></h2>
+      <div><span class="sk-big dash-skeleton" data-draw="n" data-fmt="int" data-source="sets" data-field="큰손실" data-where="key=r7">—</span><span class="sk-unit">칸이 100원당 10원 넘게 잃음</span></div>
+      <p class="sk-muted"><span data-draw="n" data-fmt="txt" data-source="sets" data-field="설정" data-where="key=r7">—</span>. 1년 <b data-draw="n" data-fmt="eok" data-source="setsEok" data-field="1년억" data-where="key=r7">—</b>억 원 남김 · 묶인 돈은 지금의 <b data-draw="n" data-fmt="n2" data-source="sets" data-field="묶인돈배" data-where="key=r7">—</b>배 · 나쁜 해(50만 번 가운데 아래 5번째) <b data-draw="n" data-fmt="eoks" data-source="setsEok" data-field="나쁜해억" data-where="key=r7">—</b>억, 지금은 <b data-draw="n" data-fmt="eoks" data-source="setsEok" data-field="나쁜해억" data-where="key=지금">—</b>억</p>
+    </div>
+    <div class="sk-card" id="card-pass">
+      <h2>소거법을 끝까지 넘은 설정</h2>
+      <div><span class="sk-big dash-skeleton" data-draw="n" data-fmt="int" data-source="facts" data-field="value" data-where="key=넘은설정">—</span><span class="sk-unit">가지 / <span data-draw="n" data-fmt="int" data-source="facts" data-field="value" data-where="key=설정수">—</span>가지</span></div>
+      <p class="sk-muted">크게 잃는 칸을 줄인 설정은 <b data-draw="n" data-fmt="int" data-source="facts" data-field="value" data-where="key=큰손실넘은설정">—</b>가지, 반년 둘까지 넘은 설정은 <b data-draw="n" data-fmt="int" data-source="facts" data-field="value" data-where="key=반년넘은설정">—</b>가지였고 50만 번 관문에서 멈췄어요.</p>
+    </div>
+  </section>
+
+  <section id="dist-sec">
+    <h2>칸마다 남은 몫 — 왼쪽 꼬리를 얼마나 잘랐나</h2>
+    <p class="sk-muted">산 칸 15,677개가 100원당 얼마 남기고 잃었는지 쌓은 막대예요. 왼쪽이 잃은 칸, 오른쪽이 남긴 칸이에요. 아래에서 설정을 고르면 바뀌어요.</p>
+    <div class="sk-pickrow"><label for="sk-pick" class="sk-muted">설정</label><select id="sk-pick" class="dash-select" data-draw="pick" data-source="sets" aria-label="설정 고르기"></select></div>
+    <div class="sk-legend"><span><i class="sk-sw" style="background:var(--cds-chart-muted)"></i>지금 파는 법</span><span><i class="sk-sw sk-best-sw"></i>고른 설정</span></div>
+    <div class="sk-fig dash-skeleton" data-draw="dist" data-source="dist sets"></div>
+    <p class="sk-muted" data-draw="distNote">—</p>
+  </section>
+
+  <section id="sets-sec">
+    <h2>소거법으로 가장 멀리 간 열한 가지</h2>
+    <p class="sk-muted">끝까지 넘은 설정이 없어서, 가장 늦게 멈춘 차례로, 같으면 50만 번 가운데 값이 큰 차례로 골랐어요. 남긴 칸 · 잃은 칸 평균은 만 원당 원이에요.</p>
+    <div class="sk-scroll">
+      <table data-source="sets" data-row-key="key">
+        <thead><tr><th data-field="순위">차례</th><th data-field="방법">방법</th><th data-field="설정">설정</th><th class="n" data-source="setsEok" data-field="1년억">1년(억)</th><th class="n" data-field="평균이익">남긴 칸 평균</th><th class="n" data-field="평균손실">잃은 칸 평균</th><th class="n" data-field="손익비">남긴 평균 ÷ 잃은 평균</th><th class="n" data-field="큰손실">10원 넘게 잃은 칸</th><th class="n" data-field="묶인돈배">묶인 돈(배)</th><th class="n" data-field="이긴번">50만 번 중 이긴 번</th><th data-field="멈춘곳">멈춘 관문</th></tr></thead>
+        <tbody data-draw="setsBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="race-sec">
+    <h2>일곱 방법이 여덟 관문을 달린 판</h2>
+    <p class="sk-muted">칸 안의 숫자는 그 관문까지 남은 설정 수예요. 1 1년 · 2 남긴 평균 ÷ 잃은 평균 · 3 크게 잃은 칸 · 4 반년 둘 · 5 50만 번 · 6 좋은 날 다섯 빼기 · 7 수수료와 세금 · 8 묶인 돈이에요.</p>
+    <div class="sk-race dash-skeleton" data-draw="race" data-source="funnel"></div>
+  </section>
+
+  <section id="band-sec">
+    <h2>나쁜 해 · 가운데 해 · 좋은 해 — 50만 번에서 1년 남은 돈의 폭</h2>
+    <p class="sk-muted">점은 50만 번의 가운데 값, 막대 왼쪽 끝은 아래 5번째(나쁜 해), 오른쪽 끝은 위 5번째(좋은 해)예요. 막대 왼쪽이 짧을수록 나쁜 해에 덜 잃어요.</p>
+    <div class="sk-fig mid dash-skeleton" data-draw="band" data-source="sets"></div>
+  </section>
+
+  <section id="fwd-sec">
+    <h2>반년씩 대 보기 — 한쪽에서 가장 좋았던 설정을 다른 쪽에 대면</h2>
+    <p class="sk-muted">고를 때는 다른 반년을 보지 않았어요. 빨강은 그 반년에 지금 파는 법보다 많이 남긴 것이에요.</p>
+    <div class="sk-scroll">
+      <table data-source="fwd" data-row-key="key">
+        <thead><tr><th data-field="방법">방법</th><th data-field="방향">방향</th><th data-field="고른설정">고른 설정</th><th class="n" data-source="fwdEok" data-field="대본쪽억">대 본 쪽(억)</th><th class="n" data-source="fwdEok" data-field="대본쪽지금억">그때 지금(억)</th></tr></thead>
+        <tbody data-draw="fwdBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details id="how">
+    <summary>이렇게 셌어요</summary>
+    <ul>
+      <li>산 칸은 앞 셈과 같은 <b data-draw="n" data-fmt="int" data-source="facts" data-field="value" data-where="key=산칸">—</b>칸이에요. 꾀마다 정한 파는 날(산 날 뒤 3 ~ 9 장날)을 그대로 두고, 그 앞과 뒤에서 파는 때만 바꿨어요.</li>
+      <li>지금 파는 법은 정한 날 9시 시초가에 팔고, 종가가 100원에 88원 아래면 다음 장날 9시에 팔아요. 새 셈틀로 다시 셌더니 칸마다 사이트 장부 셈과 같았어요.</li>
+      <li>덜 내렸을 때 끊기와 흔들림에 맞춰 끊기는 정한 날 앞에서만 보고, 높은 값에서 밀리면 팔기는 산 값보다 몇 원 오른 뒤에만 켜져요.</li>
+      <li>오르면 더 들고 가기와 반만 먼저 팔기는 정한 날 9시에 오른 칸을 2 ~ 10 장날 더 들고, 본전 아래로 가거나 가장 높았던 값에서 밀리면 팔아요.</li>
+      <li>못 오르면 팔기는 정한 날의 4분의 1 ~ 4분의 3이 되는 날 9시나 2시 59분에 산 값 언저리 아래면 일찍 팔아요.</li>
+      <li>흉내는 장날을 <b data-draw="n" data-fmt="int" data-source="facts" data-field="value" data-where="key=묶음">—</b>장날 묶음으로 다시 뽑아 한 해를 새로 만들었어요. 열여섯 가지 설정을 칸 하나씩 걸어가는 다른 셈틀로 다시 셌고 모두 같았어요.</li>
+    </ul>
+  </details>
+  <details id="care">
+    <summary>조심할 것</summary>
+    <ul>
+      <li>지난 1년 한 번의 기록이에요. 한쪽 반년에서 가장 좋았던 설정은 다른 반년에서 대부분 졌어요.</li>
+      <li>값은 한 시간마다 본 값이라, 그 사이에 더 내렸다 올라온 것은 보지 못해요. 실제로 팔면 그때 값과 조금 다를 수 있어요.</li>
+      <li>회사 목록은 지금 판 365곳을 지난 날에도 그대로 썼어요. 장부처럼 수수료와 세금은 빼지 않았고, 뺀 값은 관문 7에서 따로 봤어요.</li>
+      <li>사이트 파는 법은 바꾸지 않았어요.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+{
+  const eok = (v) => (v == null ? null : Math.round(v / 1e6) / 100);
+  dash.calc('setsEok', {title: '설정마다 억 원', description: '열한 가지와 지금 파는 법의 원을 억 원으로(소수 둘째 자리)', inputs: ['sets'],
+    fn: (sets) => sets.map((r) => ({key: r.key, '1년억': eok(r['1년']), 앞반년억: eok(r.앞반년), 뒤반년억: eok(r.뒤반년), 가운데값억: eok(r.가운데값), 나쁜해억: eok(r.나쁜해), 좋은해억: eok(r.좋은해)}))});
+  dash.calc('fwdEok', {title: '반년씩 대 보기 억 원', description: '반년씩 대 보기의 남은 돈을 억 원으로', inputs: ['fwd'],
+    fn: (fwd) => fwd.map((f) => ({key: f.key, 대본쪽억: eok(f.대본쪽), 대본쪽지금억: eok(f.대본쪽지금)}))});
+
+  const sgn = (v) => (v > 0 ? '+' : v < 0 ? '-' : '');
+  const FMT = {eok: (v) => (v < 0 ? '-' : '') + Math.abs(v).toFixed(2), eoks: (v) => sgn(v) + Math.abs(v).toFixed(2), int: (v) => d3.format(',')(v), n1: (v) => Number(v).toFixed(1), n2: (v) => Number(v).toFixed(2)};
+  const where = (s) => { const i = s.indexOf('='); return [decodeURIComponent(s.slice(0, i)), decodeURIComponent(s.slice(i + 1))]; };
+  const rowsOf = (id) => { const d = dash.data(id); return d.status === 'ok' && Array.isArray(d.data) ? d.data : null; };
+  const unskel = (el) => el.classList.remove('dash-skeleton');
+  const waitOrFail = (el, ids) => { if (ids.every((i) => dash.data(i).status !== 'loading')) { el.textContent = '자료를 읽지 못했어요.'; unskel(el); } };
+  for (const s of document.querySelectorAll('.sk-best-sw')) s.style.background = dash.colors[0];
+
+  dash.draw('n', (el) => {
+    const d = dash.data(el.dataset.source);
+    if (d.status !== 'ok') { el.textContent = '—'; if (d.status !== 'loading') unskel(el); return; }
+    const [k, v] = where(el.dataset.where || '');
+    const r = (d.data || []).find((x) => String(x[k]) === v);
+    const val = r ? r[el.dataset.field] : null;
+    el.textContent = val == null ? '—' : (FMT[el.dataset.fmt] || String)(val);
+    unskel(el);
+  });
+
+  window.skPick = window.skPick || 'r7';
+  dash.draw('pick', (sel) => {
+    const S = rowsOf('sets'); if (!S) return;
+    sel.replaceChildren(...S.filter((r) => r.key !== '지금').map((r) => new Option(`${r.순위}. ${r.방법} — ${r.설정}`, r.key)));
+    sel.value = window.skPick;
+    sel.onchange = () => { window.skPick = sel.value; dash.draw('dist'); dash.draw('distNote'); };
+  });
+
+  dash.draw('dist', (el) => {
+    const M = rowsOf('dist');
+    if (!M) { waitOrFail(el, ['dist']); return; }
+    const k = window.skPick, W = el.clientWidth || 640, H = 280, m = {l: 44, r: 12, t: 12, b: 36};
+    const x = d3.scaleLinear().domain([M[0].구간, M[M.length - 1].구간끝]).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, d3.max(M, (r) => Math.max(r.지금, r[k]))]).nice().range([H - m.b, m.t]);
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', '산 칸마다 100원당 남은 몫의 나눔 — 지금 파는 법과 고른 설정');
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 520 ? 5 : 10).tickFormat((v) => (v > 0 ? '+' : '') + v + '원')).call((g) => g.select('.domain').attr('stroke', 'var(--cds-chart-axis)'));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('~s'))).call((g) => g.select('.domain').remove());
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '3 3');
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', Math.max(0, x(-10) - m.l)).attr('height', H - m.t - m.b).style('fill', 'var(--sk-down)').style('opacity', 0.06);
+    const bw = Math.max(1, x(M[0].구간끝) - x(M[0].구간) - 1);
+    for (const [key, col, op] of [['지금', 'var(--cds-chart-muted)', 0.9], [k, dash.colors[0], 0.6]]) {
+      svg.append('g').selectAll('rect').data(M).join('rect').attr('x', (r) => x(r.구간)).attr('width', bw).attr('y', (r) => y(r[key])).attr('height', (r) => y(0) - y(r[key])).style('fill', col).style('opacity', op);
+    }
+    svg.append('text').attr('x', m.l + 4).attr('y', m.t + 12).text('100원당 10원 넘게 잃은 칸');
+    const tip = document.createElement('div'); tip.className = 'sk-tip'; tip.hidden = true; el.appendChild(tip);
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev); const v = x.invert(px); const r = M.find((b) => v >= b.구간 && v < b.구간끝); if (!r) { tip.hidden = true; return; }
+        tip.textContent = `100원당 ${r.구간}원 ~ ${r.구간끝}원 · 지금 ${d3.format(',')(r.지금)}칸 · 고른 설정 ${d3.format(',')(r[k])}칸`;
+        tip.hidden = false; tip.style.left = Math.min(px + 12, W - tip.offsetWidth - 4) + 'px'; tip.style.top = '8px';
+      }).on('pointerleave', () => { tip.hidden = true; });
+    unskel(el);
+  });
+  dash.draw('distNote', (el) => {
+    const S = rowsOf('sets'); if (!S) { el.textContent = '—'; return; }
+    const c0 = S.find((r) => r.key === '지금'), s = S.find((r) => r.key === window.skPick); if (!s) { el.textContent = '—'; return; }
+    el.textContent = `고른 설정은 10원 넘게 잃은 칸이 ${d3.format(',')(c0.큰손실)}칸에서 ${d3.format(',')(s.큰손실)}칸이 되고, 남긴 칸 평균은 만 원당 ${c0.평균이익.toFixed(1)}원에서 ${s.평균이익.toFixed(1)}원, 잃은 칸 평균은 ${c0.평균손실.toFixed(1)}원에서 ${s.평균손실.toFixed(1)}원이 돼요.`;
+  });
+
+  const td = (text, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; c.textContent = text; return c; };
+  dash.draw('setsBody', (el) => {
+    const S = rowsOf('sets'), E = rowsOf('setsEok');
+    if (!S || !E) { el.replaceChildren(); return; }
+    el.replaceChildren(...S.map((r) => {
+      const e = E.find((x) => x.key === r.key) || {}; const tr = document.createElement('tr'); tr.dataset.key = r.key;
+      tr.append(td(r.순위 === 0 ? '지금' : String(r.순위)), td(r.방법), td(r.설정, 'w'), td(FMT.eoks(e['1년억']), 'n'), td(FMT.n1(r.평균이익), 'n'), td(FMT.n1(r.평균손실), 'n'), td(FMT.n2(r.손익비), 'n'),
+        td(FMT.int(r.큰손실), 'n'), td(FMT.n2(r.묶인돈배), 'n'), td(r.이긴번 == null ? '—' : FMT.int(r.이긴번), 'n'), td(r.멈춘곳 || '—'));
+      return tr;
+    }));
+  });
+
+  dash.draw('race', (el) => {
+    const F = rowsOf('funnel');
+    if (!F) { waitOrFail(el, ['funnel']); return; }
+    const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+    const head = mk('div', 'sk-rh'); head.appendChild(mk('span', null, ''));
+    ['처음', '1 1년', '2 평균 비', '3 큰 손실', '4 반년', '5 50만 번', '6 좋은 날', '7 수수료', '8 묶인 돈'].forEach((t) => head.appendChild(mk('span', null, t)));
+    const rows = [head];
+    for (let f = 1; f <= 7; f++) {
+      const g = F.filter((x) => x.번호 === f).sort((a, b) => a.단계 - b.단계); if (!g.length) continue;
+      const rr = mk('div', 'sk-rr'); const nm = mk('div', 'nm', g[0].방법); nm.appendChild(mk('small', null, `설정 ${g[0].남은설정}가지`)); rr.appendChild(nm);
+      for (const c of g) {
+        const cell = mk('div', 'sk-cell' + (c.남은설정 === 0 ? ' zero' : ''), String(c.남은설정));
+        if (c.남은설정 > 0) cell.style.background = `color-mix(in srgb, ${dash.colors[0]} ${Math.round(14 + 50 * Math.log10(c.남은설정 + 1) / Math.log10(73))}%, transparent)`;
+        cell.setAttribute('aria-label', `${c.방법} ${c.거름} 뒤 ${c.남은설정}가지`); rr.appendChild(cell);
+      }
+      rows.push(rr);
+    }
+    el.replaceChildren(...rows); unskel(el);
+  });
+
+  dash.draw('band', (el) => {
+    const S = rowsOf('sets');
+    if (!S) { waitOrFail(el, ['sets']); return; }
+    const W = el.clientWidth || 640, rowH = 22, m = {l: W < 520 ? 34 : 40, r: 16, t: 8, b: 30}, H = m.t + m.b + rowH * S.length;
+    const x = d3.scaleLinear().domain([d3.min(S, (r) => r.나쁜해) / 1e8, d3.max(S, (r) => r.좋은해) / 1e8]).nice().range([m.l, W - m.r]);
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', '설정마다 50만 번에서 1년 남은 돈의 아래 5번째 · 가운데 · 위 5번째');
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 520 ? 5 : 8).tickFormat((v) => v + '억')).call((g) => g.select('.domain').attr('stroke', 'var(--cds-chart-axis)'));
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '3 3');
+    const tip = document.createElement('div'); tip.className = 'sk-tip'; tip.hidden = true; el.appendChild(tip);
+    S.forEach((r, i) => {
+      const yy = m.t + rowH * i + rowH / 2, now = r.key === '지금', col = now ? 'var(--cds-chart-muted)' : dash.colors[0];
+      svg.append('text').attr('x', 4).attr('y', yy + 4).text(now ? '지금' : String(r.순위));
+      svg.append('line').attr('x1', x(r.나쁜해 / 1e8)).attr('x2', x(r.좋은해 / 1e8)).attr('y1', yy).attr('y2', yy).style('stroke', col).style('stroke-width', 6).style('stroke-linecap', 'round').style('opacity', 0.55);
+      svg.append('circle').attr('cx', x(r.가운데값 / 1e8)).attr('cy', yy).attr('r', 5).style('fill', col)
+        .on('pointerenter', () => { tip.textContent = `${now ? '지금 파는 법' : r.순위 + '. ' + r.방법} · 나쁜 해 ${(r.나쁜해 / 1e8).toFixed(2)}억 · 가운데 ${(r.가운데값 / 1e8).toFixed(2)}억 · 좋은 해 ${(r.좋은해 / 1e8).toFixed(2)}억`; tip.hidden = false; tip.style.left = Math.max(0, Math.min(x(r.가운데값 / 1e8) + 10, W - tip.offsetWidth - 4)) + 'px'; tip.style.top = Math.max(0, yy - 34) + 'px'; })
+        .on('pointerleave', () => { tip.hidden = true; });
+    });
+    unskel(el);
+  });
+
+  dash.draw('fwdBody', (el) => {
+    const F = rowsOf('fwd'), E = rowsOf('fwdEok');
+    if (!F || !E) { el.replaceChildren(); return; }
+    el.replaceChildren(...F.map((f) => {
+      const e = E.find((x) => x.key === f.key) || {}; const tr = document.createElement('tr'); tr.dataset.key = f.key; const win = e.대본쪽억 > e.대본쪽지금억;
+      tr.append(td(f.방법), td(f.방향), td(f.고른설정, 'w'), td(FMT.eoks(e.대본쪽억), 'n ' + (win ? 'up' : 'down')), td(FMT.eoks(e.대본쪽지금억), 'n'));
+      return tr;
+    }));
+  });
+}
+</script>
