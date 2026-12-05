@@ -1,0 +1,39 @@
+name: atlas11-streak-1205
+# 코스피 · 코스닥 날마다 값 받기(주문 1205-1249 · 사장님 2026-12-05(서울) 12:49 · 12:53 「응」) — 가지 streak-1205 에 받기 파일을 밀 때만 돎
+#   하는 일: 네이버 · 야후 · 한국거래소(되면) · 네이버 모바일(되면)에서 두 지수 일봉을 따로 받아 가지 streak-data-1205-<번호> 한 커밋으로(이 방은 바깥 길이 막혀 있어 깃허브 일꾼이 받음)
+#   하지 않는 일: main 에 쓰기 · 사이트에 올리기 · 비밀 값 쓰기(자동 열쇠 GITHUB_TOKEN 만) · 바탕은 atlas11-strat-1205.yml(주문 1205-0655)
+on:
+  push:
+    branches: [streak-1205]
+    paths: ['docs/design/streak-2026-12-05/fetch.mjs', '.github/workflows/atlas11-streak-1205.yml']
+permissions:
+  contents: write
+concurrency:
+  group: atlas11-streak-1205
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: docs/design/streak-2026-12-05
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 두 지수 일봉 받기(네이버 · 야후 · 한국거래소 · 네이버 모바일)
+        run: node docs/design/streak-2026-12-05/fetch.mjs --out /tmp/streakout --from 20250101 --to 20261205
+      - name: 가지 streak-data-1205-번호 에 한 커밋
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd /tmp/streakout
+          git init -q -b "streak-data-1205-${GITHUB_RUN_NUMBER}"
+          git config user.name "atlas11-streak"
+          git config user.email "atlas11-streak@users.noreply.github.com"
+          git add -A
+          git commit -q -m "두 지수 일봉(주문 1205-1249) [skip ci]"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "streak-data-1205-${GITHUB_RUN_NUMBER}"
+          echo "가지 streak-data-1205-${GITHUB_RUN_NUMBER}"
