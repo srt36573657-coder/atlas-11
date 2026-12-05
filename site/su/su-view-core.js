@@ -1,10 +1,12 @@
 /* 손자병법 · 오후 단추 셋 · 날마다 두 장부 · 어린이 말 사고파는 법(주문 1205-2005 · 사장님 2026-12-05(서울) 20:05 「아니 한달뒤가 아니라 매일 매일 대조하는 장부를 기록 창에 직관적으로 보이게 만들고
    내가 오후 3시에 매수 버튼을 클릭하개 만들어 요즘 상승할곳이냐 횡보할것이냐 하락 것이냐를 … 그리고 어린이도 알수 있게 매수 매도 기준을 기록창에 기재해」 · 20:09 「응」 — docs/design/view-2026-12-05/order-2005.txt)
    화면 셈 한 곳 — su-sonja-kkoe.js(두 장부 쪽 #/l/w · 한눈에 맨 위 어린이 말 · 기록 줄 판 까닭)가 씀 · 시험 tests/atlas11/su-viewcore.test.mjs · 검사 check_su 70
-   자료 = 정산 자료(su21-settle.json) two · up · view(su21_settle.mjs twoOf · viewPass) · 단추 = /api/su-view(lib/atlas11/su-view.mjs · 쓰기는 사장님 열쇠)
+   자료 = 정산 자료(su21-settle.json) two · up · view(su21_settle.mjs twoOf · viewPass) · 단추 = /api/su-view(lib/atlas11/su-view.mjs · 쓰기는 비번 네 자리 또는 사장님 열쇠 — 주문 1206-0359)
    앞날을 맞히지 않음 · 사고팔기를 권하지 않음(사장님이 고른 것을 가짜 돈으로 적음) · 「%」 0 · 한 문장 30자 안(띄어쓰기 빼고) */
 export const VIEW_API = '/api/su-view';
 export const OWNER_LS = 'atlas11:invite:owner'; // 편지 여는 밤 사장님 쪽(/next/)과 같은 이름 — 같은 휴대폰에서 한 번 넣은 열쇠를 같이 씀(열쇠 글은 이 휴대폰에만 · 서버는 해시만)
+export const PIN_LS = 'atlas11:su:pin'; // 오늘 단추 비번 네 자리(주문 1206-0359) — 한 번 맞게 넣은 휴대폰에만 남음 · 서버는 지문만(화면 파일에는 지문도 없음)
+export const PIN_RE = /^\d{4}$/;
 export const VIEWS = Object.freeze(['up', 'flat', 'down']);
 export const VIEW_NAME = Object.freeze({up: '오를 것 같다', flat: '옆으로 갈 것 같다', down: '내릴 것 같다'});
 /** 단추마다 하는 일(단추 밑 · 어린이 말 셋째 걸음) */
@@ -29,8 +31,9 @@ export const hmSay = hm => { if (!HM.test(String(hm ?? ''))) return ''; const h 
 export const BTN_T = Object.freeze({head: '오늘 단추', aria: '오늘 단추 — 오를 것 같다 · 옆으로 갈 것 같다 · 내릴 것 같다',
   off: '장이 쉬는 날이에요. 다음 장날 오후 2시에 열려요.', fail: '단추 자료를 받지 못했어요. 잠시 뒤 다시 열어 주세요.', load: '단추 자료를 받고 있어요.',
   owner: '사장님 휴대폰에서만 눌러요.', last: '마지막에 누른 것으로 해요.', none: '아직 누르지 않았어요. 안 누르면 지금처럼 해요.', noneDone: '오늘은 누르지 않았어요. 지금처럼 사고팔아요.',
-  key: '사장님 열쇠 넣기', keyIn: '열쇠', keyGo: '열쇠 넣기', keyOk: '열쇠가 맞아요. 이제 이 휴대폰에서 눌러요.', keyOkLater: '열쇠가 맞아요. 단추가 열리면 이 휴대폰에서 눌러요.', have: '이 휴대폰에는 사장님 열쇠가 들어 있어요.', keyBad: '열쇠가 맞지 않아요.', keyNo: '열쇠를 확인하지 못했어요. 다시 해 주세요.',
-  keySay: '편지 여는 밤과 같은 열쇠예요. 이 휴대폰에만 남아요.', sent: '적지 못했어요. 다시 눌러 주세요.', closed: '단추가 닫혔어요. 다음 장날 오후 2시에 열려요.'});
+  // 넣는 칸 = 숫자 비번 네 자리(주문 1206-0359 · 옛 「사장님 열쇠 넣기」) · 화면에는 「첫 화면 비번과 같다」는 말을 적지 않음(지인에게 알리지 않음)
+  key: '비번 넣기', keyIn: '비번', keyGo: '비번 넣기', keyOk: '비번이 맞아요. 이제 이 휴대폰에서 눌러요.', keyOkLater: '비번이 맞아요. 단추가 열리면 이 휴대폰에서 눌러요.', have: '이 휴대폰은 비번을 넣어 두었어요.', keyBad: '비번이 달라요. 다시 넣어 주세요.', keyNo: '비번을 확인하지 못했어요. 다시 해 주세요.',
+  keyShort: '숫자 네 자리를 넣어 주세요.', keySay: '숫자 네 자리예요. 한 번 넣으면 이 휴대폰에 남아요.', sent: '적지 못했어요. 다시 눌러 주세요.', closed: '단추가 닫혔어요. 다음 장날 오후 2시에 열려요.'});
 export const btnWait = (open, close) => '오늘 단추는 ' + hmSay(open) + '에 열려요. ' + hmSay(close).replace(/^오후 /, '') + '까지 눌러요.';
 export const btnUntil = close => hmSay(close).replace(/^오후 /, '') + '까지 눌러요.';
 export const btnNow = v => '지금은 「' + VIEW_NAME[v] + '」예요.';

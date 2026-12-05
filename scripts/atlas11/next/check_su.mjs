@@ -4147,62 +4147,83 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
       JSON.stringify({secs: g.secs, on: g.on, top: g.top, topW, rows: g.rows.slice(0, 2), rowsW: rowsW70.slice(0, 2), up: [g.upn, g.upo, g.cards.slice(0, 2)], fs: g.fs, taps: g.taps.filter(x => x < 47.5), reds: g.reds, blues: g.blues, over: g.over, errs: errs.slice(0, 2)}).slice(0, 1200));
     await ctx.close();
   }
-  // 다) 오늘 단추
+  // 다) 오늘 단추 — 넣는 칸 = 숫자 비번 네 자리(주문 1206-0359 · 사장님 2026-12-06(서울) 03:59 「열쇠 너무 어려워 그냥 비번으로 해 [네 자리 비번]로」 · 04:04 「응」) · 옛 사장님 열쇠가 든 휴대폰도 그대로
+  //   시험 서버 비번 = 2468(진짜 아님 · invite_dev.mjs --owner-key 로 띄우면 늘) · 진짜 사이트는 서버 지문(lib/atlas11/su-view.mjs)에 맞는 네 자리를 찾아 /me 만 물음(쓰지 않음 · 찾은 수는 어디에도 · 결과 글에도 남기지 않음)
   const clock70 = async at => { try { const r = await fetch(base + '/__dev/su-view-clock?at=' + encodeURIComponent(at)); return r.ok && /json/.test(r.headers.get('content-type') ?? '') ? (await r.json()) : null; } catch { return null; } };
   const dev70 = !!(await clock70('2026-12-07T05:30:00Z'));
-  const vbLook = p => p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), s = document.querySelector('#su section.sj-vb'), vis = e => !!e && e.getBoundingClientRect().height > 0;
+  const PIN70 = process.env.ATLAS_DEV_VIEW_PIN || (/^http:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/.test(base) ? '2468' : null), HAVE70 = '이 휴대폰은 비번을 넣어 두었어요.';
+  const vbLook = p => p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), s = document.querySelector('#su section.sj-vb'), vis = e => !!e && e.getBoundingClientRect().height > 0, i = s?.querySelector('input.sj-vbk');
     return {state: s?.dataset.state ?? null, owner: s?.dataset.owner ?? null, v: s?.dataset.v ?? null, say: vis(s?.querySelector('.sj-vbs')) ? t(s.querySelector('.sj-vbs')) : '', now: vis(s?.querySelector('.sj-vbn')) ? t(s.querySelector('.sj-vbn')) : '', msg: vis(s?.querySelector('.sj-vbm')) ? t(s.querySelector('.sj-vbm')) : '',
-      btns: [...(s?.querySelectorAll('button.sj-vbb') ?? [])].filter(vis).map(b => [b.dataset.v, b.getAttribute('aria-pressed'), Math.round(b.getBoundingClientRect().height), t(b.querySelector('b'))]), key: vis(s?.querySelector('details.sj-vbkd')), keyH: Math.round(s?.querySelector('details.sj-vbkd > summary')?.getBoundingClientRect().height ?? 0), kmsg: vis(s?.querySelector('.sj-vbkm')) ? t(s.querySelector('.sj-vbkm')) : ''}; });
-  const ctxOf = async key => { const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'}); await QUIET(ctx);
-    if (key) await ctx.addInitScript(k => { try { localStorage.setItem('atlas11:invite:owner', k); } catch { /* 저장소 없음 */ } }, key); return ctx; };
+      btns: [...(s?.querySelectorAll('button.sj-vbb') ?? [])].filter(vis).map(b => [b.dataset.v, b.getAttribute('aria-pressed'), Math.round(b.getBoundingClientRect().height), t(b.querySelector('b'))]), key: vis(s?.querySelector('details.sj-vbkd')), keyH: Math.round(s?.querySelector('details.sj-vbkd > summary')?.getBoundingClientRect().height ?? 0), kmsg: vis(s?.querySelector('.sj-vbkm')) ? t(s.querySelector('.sj-vbkm')) : '',
+      ks: t(s?.querySelector('details.sj-vbkd > summary')), kin: i ? [i.type, i.getAttribute('inputmode'), i.getAttribute('maxlength'), i.value.length] : null}; }); // 칸 글자는 길이만(비번 글 0)
+  const KIN70 = s => s.ks === '비번 넣기' && JSON.stringify(s.kin?.slice(0, 3)) === JSON.stringify(['password', 'numeric', '4']); // 「비번 넣기」 · 가린 글 · 숫자 자판 · 네 자리
+  const B3 = s => JSON.stringify(s.btns.map(b => [b[0], b[3]])) === JSON.stringify([['up', '오를 것 같다'], ['flat', '옆으로 갈 것 같다'], ['down', '내릴 것 같다']]) && s.btns.every(b => b[2] >= 47.5);
+  const ctxOf = async ({key = null, pin = null} = {}) => { const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'}); await QUIET(ctx);
+    if (key || pin) await ctx.addInitScript(([k, q]) => { try { if (k) localStorage.setItem('atlas11:invite:owner', k); if (q) localStorage.setItem('atlas11:su:pin', q); } catch { /* 저장소 없음 */ } }, [key, pin]); return ctx; };
   const goVb = async p => { await open(p, '#/l/w'); await p.waitForFunction(() => document.querySelector('#su section.sj-vb')?.dataset.state !== 'load', null, {timeout: 15000}).catch(() => {}); await p.waitForTimeout(300); };
-  if (dev70 && KEY70) {
+  if (dev70 && PIN70 && KEY70) {
     const errs = [], seen = {}, api0 = await J('/api/su-view').catch(() => null), ch0 = ['up', 'flat', 'down'].includes(api0?.days?.['2026-12-07']?.v) ? api0.days['2026-12-07'].v : null, tgt = ch0 === 'down' ? 'flat' : 'down'; // 시험 서버 저장소에 그날 것이 있어도 맞게(누를 단추 = 지금과 다른 것)
-    { const ctx = await ctxOf(null), p = await ctx.newPage(); p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
-      await goVb(p); seen.nokey = await vbLook(p);
-      await p.evaluate(() => { const d = document.querySelector('#su details.sj-vbkd'); if (d) d.open = true; });
-      await p.fill('#su input.sj-vbk', 'wrong-key-wrong-key-wrong').catch(() => {}); await p.click('#su button.sj-vbkb').catch(() => {}); await p.waitForTimeout(500); seen.bad = await vbLook(p);
-      await p.fill('#su input.sj-vbk', KEY70).catch(() => {}); await p.click('#su button.sj-vbkb').catch(() => {}); await p.waitForTimeout(600); seen.good = await vbLook(p);
-      seen.stored = await p.evaluate(k => { try { return localStorage.getItem('atlas11:invite:owner') === k; } catch { return false; } }, KEY70);
+    const perr = p => p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200))), openK = p => p.evaluate(() => { const d = document.querySelector('#su details.sj-vbkd'); if (d) d.open = true; });
+    { const ctx = await ctxOf(), p = await ctx.newPage(); perr(p);
+      await goVb(p); seen.nokey = await vbLook(p); await openK(p);
+      await p.fill('#su input.sj-vbk', '1357').catch(() => {}); await p.click('#su button.sj-vbkb').catch(() => {}); await p.waitForTimeout(500); seen.bad = await vbLook(p); // 틀린 비번 → 칸 비움
+      await p.fill('#su input.sj-vbk', '12').catch(() => {}); await p.click('#su button.sj-vbkb').catch(() => {}); await p.waitForTimeout(300); seen.short = await vbLook(p); // 모자람 → 서버에 묻지 않음
+      await p.fill('#su input.sj-vbk', '').catch(() => {}); await p.type('#su input.sj-vbk', '9a8b765').catch(() => {}); seen.typed = await p.inputValue('#su input.sj-vbk').catch(() => null); // 글자는 빠지고 네 자리까지
+      await p.fill('#su input.sj-vbk', '').catch(() => {}); await p.type('#su input.sj-vbk', PIN70).catch(() => {}); await p.press('#su input.sj-vbk', 'Enter').catch(() => {}); await p.waitForTimeout(600); seen.good = await vbLook(p); // 자판의 완료(받아치기)로 넣음
+      seen.stored = await p.evaluate(q => { try { return localStorage.getItem('atlas11:su:pin') === q && !localStorage.getItem('atlas11:invite:owner'); } catch { return false; } }, PIN70);
       await ctx.close(); }
-    { const ctx = await ctxOf(null), p = await ctx.newPage(); p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200))); // 단추가 닫힌 때(1시)도 열쇠 넣는 칸 · 미리 넣어 둠(주문 1206-0004)
-      await clock70('2026-12-07T04:00:00Z'); await goVb(p); seen.pre = await vbLook(p);
-      await p.evaluate(() => { const d = document.querySelector('#su details.sj-vbkd'); if (d) d.open = true; });
-      await p.fill('#su input.sj-vbk', KEY70).catch(() => {}); await p.click('#su button.sj-vbkb').catch(() => {}); await p.waitForTimeout(600); seen.preKey = await vbLook(p);
+    { const ctx = await ctxOf(), p = await ctx.newPage(); perr(p); // 단추가 닫힌 때(1시)도 비번 넣는 칸 · 미리 넣어 둠(주문 1206-0004 · 1206-0359)
+      await clock70('2026-12-07T04:00:00Z'); await goVb(p); seen.pre = await vbLook(p); await openK(p);
+      await p.fill('#su input.sj-vbk', PIN70).catch(() => {}); await p.click('#su button.sj-vbkb').catch(() => {}); await p.waitForTimeout(600); seen.preKey = await vbLook(p);
       await goVb(p); seen.preBack = await vbLook(p);
       await clock70('2026-12-07T05:30:00Z'); await ctx.close(); }
-    { const ctx = await ctxOf(KEY70), p = await ctx.newPage(); p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    { const ctx = await ctxOf({pin: '1357'}), p = await ctx.newPage(); perr(p); // 남은 비번이 더는 맞지 않음(비번이 바뀜) → 칸이 다시 · 남은 비번을 지움
+      await goVb(p); seen.stale = await vbLook(p); seen.staleGone = await p.evaluate(() => { try { return localStorage.getItem('atlas11:su:pin') === null; } catch { return false; } });
+      await ctx.close(); }
+    { const ctx = await ctxOf({key: KEY70}), p = await ctx.newPage(); perr(p); // 옛 사장님 열쇠가 든 휴대폰도 그대로
+      await goVb(p); seen.oldKey = await vbLook(p); await ctx.close(); }
+    { const ctx = await ctxOf({pin: PIN70}), p = await ctx.newPage(); perr(p);
       await goVb(p); seen.owner = await vbLook(p);
       await p.click('#su button.sj-vbb[data-v="' + tgt + '"]').catch(() => {}); await p.waitForTimeout(700); seen.press = await vbLook(p);
       seen.api = await J('/api/su-view').catch(() => null);
       await clock70('2026-12-07T06:40:00Z'); await goVb(p); seen.done = await vbLook(p);
-      seen.late = await p.evaluate(async k => (await fetch('/api/su-view', {method: 'POST', headers: {'content-type': 'application/json', 'x-atlas-owner': k}, body: JSON.stringify({v: 'up'})})).status, KEY70);
+      seen.late = await p.evaluate(async q => (await fetch('/api/su-view', {method: 'POST', headers: {'content-type': 'application/json', 'x-atlas-pin': q}, body: JSON.stringify({v: 'up'})})).status, PIN70);
       await clock70('2026-12-05T05:30:00Z'); await goVb(p); seen.off = await vbLook(p);
       await clock70('2026-12-07T04:00:00Z'); await goVb(p); seen.wait = await vbLook(p);
       await ctx.close(); }
     await clock70('');
-    const B3 = s => JSON.stringify(s.btns.map(b => [b[0], b[3]])) === JSON.stringify([['up', '오를 것 같다'], ['flat', '옆으로 갈 것 같다'], ['down', '내릴 것 같다']]) && s.btns.every(b => b[2] >= 47.5);
-    const now0 = ch0 ? '지금은 「' + VN70[ch0] + '」예요.' : '아직 누르지 않았어요. 안 누르면 지금처럼 해요.', HAVE70 = '이 휴대폰에는 사장님 열쇠가 들어 있어요.';
-    const ok = seen.nokey.state === 'open' && seen.nokey.owner === '0' && !seen.nokey.btns.length && seen.nokey.key && seen.nokey.keyH >= 47.5 && seen.nokey.say === '사장님 휴대폰에서만 눌러요.' && seen.nokey.now === now0
-      && seen.bad.owner === '0' && seen.bad.kmsg === '열쇠가 맞지 않아요.' && !seen.bad.btns.length
-      && seen.good.owner === '1' && B3(seen.good) && seen.good.msg === '열쇠가 맞아요. 이제 이 휴대폰에서 눌러요.' && seen.stored
+    const now0 = ch0 ? '지금은 「' + VN70[ch0] + '」예요.' : '아직 누르지 않았어요. 안 누르면 지금처럼 해요.', apiT = JSON.stringify(seen.api ?? {});
+    const ok = seen.nokey.state === 'open' && seen.nokey.owner === '0' && !seen.nokey.btns.length && seen.nokey.key && seen.nokey.keyH >= 47.5 && KIN70(seen.nokey) && seen.nokey.say === '사장님 휴대폰에서만 눌러요.' && seen.nokey.now === now0
+      && seen.bad.owner === '0' && seen.bad.kmsg === '비번이 달라요. 다시 넣어 주세요.' && seen.bad.kin?.[3] === 0 && !seen.bad.btns.length
+      && seen.short.owner === '0' && seen.short.kmsg === '숫자 네 자리를 넣어 주세요.' && !seen.short.btns.length && seen.typed === '9876'
+      && seen.good.owner === '1' && B3(seen.good) && seen.good.msg === '비번이 맞아요. 이제 이 휴대폰에서 눌러요.' && !seen.good.key && seen.stored
+      && seen.stale.owner === '0' && seen.stale.key && !seen.stale.btns.length && seen.staleGone
+      && seen.oldKey.owner === '1' && B3(seen.oldKey) && !seen.oldKey.key
       && seen.owner.owner === '1' && B3(seen.owner) && seen.owner.say === '3시 20분까지 눌러요. 마지막에 누른 것으로 해요.' && seen.owner.btns.every(b => b[1] === String(b[0] === ch0)) && !seen.owner.key
       && seen.press.v === tgt && seen.press.btns.find(b => b[0] === tgt)?.[1] === 'true' && seen.press.btns.filter(b => b[1] === 'true').length === 1 && seen.press.msg === '「' + VN70[tgt] + '」로 적었어요. 3시 20분까지 바꿀 수 있어요.' && seen.press.now === '지금은 「' + VN70[tgt] + '」예요.'
-      && seen.api?.days?.['2026-12-07']?.v === tgt && !JSON.stringify(seen.api).includes(KEY70)
+      && seen.api?.days?.['2026-12-07']?.v === tgt && !apiT.includes(KEY70) && !new RegExp('(^|\\D)' + PIN70 + '(\\D|$)').test(apiT) && !/pin/i.test(apiT)
       && seen.done.state === 'done' && seen.done.say === '오늘은 「' + VN70[tgt] + '」를 눌렀어요.' && !seen.done.btns.length && !seen.done.key && seen.done.owner === '1' && seen.done.now === HAVE70 && seen.late === 409
       && seen.off.state === 'off' && seen.off.say === '장이 쉬는 날이에요. 다음 장날 오후 2시에 열려요.' && !seen.off.btns.length && !seen.off.key && seen.off.owner === '1' && seen.off.now === HAVE70
       && seen.wait.state === 'wait' && seen.wait.say === '오늘 단추는 오후 2시에 열려요. 3시 20분까지 눌러요.' && !seen.wait.btns.length && !seen.wait.key && seen.wait.now === HAVE70
-      && seen.pre.state === 'wait' && seen.pre.owner === '0' && seen.pre.key && seen.pre.keyH >= 47.5 && !seen.pre.btns.length && seen.pre.now === ''
-      && seen.preKey.owner === '1' && seen.preKey.msg === '열쇠가 맞아요. 단추가 열리면 이 휴대폰에서 눌러요.' && seen.preKey.now === HAVE70 && !seen.preKey.btns.length && !seen.preKey.key
+      && seen.pre.state === 'wait' && seen.pre.owner === '0' && seen.pre.key && seen.pre.keyH >= 47.5 && KIN70(seen.pre) && !seen.pre.btns.length && seen.pre.now === ''
+      && seen.preKey.owner === '1' && seen.preKey.msg === '비번이 맞아요. 단추가 열리면 이 휴대폰에서 눌러요.' && seen.preKey.now === HAVE70 && !seen.preKey.btns.length && !seen.preKey.key
       && seen.preBack.owner === '1' && seen.preBack.now === HAVE70 && !seen.preBack.key && !seen.preBack.btns.length && !errs.length;
-    check(ok, W + '다) 오늘 단추(시험 서버 때) — 열쇠 없는 휴대폰 단추 0 · 열쇠 넣는 칸 48(틀린 열쇠 · 맞는 열쇠 → 단추 셋 · 이 휴대폰에 남음) · 사장님 열쇠 휴대폰 단추 셋 48 · 누르면 적힘(「' + VN70[tgt] + '」 · 눌림 하나 · 읽기 답 · 열쇠 글 0) · 3시 40분 끝남 · 닫힌 때 409 · 토요일 쉬는 날 · 1시 아직 · 닫힌 때도 열쇠 넣는 칸(미리 넣으면 「이 휴대폰에는 사장님 열쇠가 들어 있어요」 · 주문 1206-0004)',
-      JSON.stringify(seen).slice(0, 1500) + ' ' + errs.slice(0, 2).join(' | '));
-  } else { // 진짜 사이트 — 읽기만(쓰지 않음)
-    const ctx = await ctxOf(null), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
-    await goVb(p); const s = await vbLook(p), api = await J('/api/su-view').catch(() => null);
+    check(ok, W + '다) 오늘 단추(시험 서버 때) — 비번 없는 휴대폰 단추 0 · 「비번 넣기」 칸 48(가린 글 · 숫자 자판 · 네 자리 · 틀린 비번 → 「비번이 달라요」 · 칸 비움 · 모자라면 「숫자 네 자리」 · 글자는 빠짐 · 맞는 비번(완료 키) → 단추 셋 · 이 휴대폰에 남음)'
+      + ' · 남은 비번이 틀리면 칸이 다시(지움) · 옛 사장님 열쇠 휴대폰도 그대로 · 비번 휴대폰 단추 셋 48 · 누르면 적힘(「' + VN70[tgt] + '」 · 눌림 하나 · 읽기 답 · 비번 · 열쇠 글 0) · 3시 40분 끝남 · 닫힌 때 409 · 토요일 쉬는 날 · 1시 아직'
+      + ' · 닫힌 때도 비번 넣는 칸(미리 넣으면 「' + HAVE70 + '」 · 주문 1206-0004 · 1206-0359)', JSON.stringify(seen).slice(0, 1500) + ' ' + errs.slice(0, 2).join(' | '));
+  } else { // 진짜 사이트 — 읽기만(쓰지 않음 · 단추를 누르지 않음)
+    const {createHash: sha70} = await import('node:crypto'), {VIEW_PIN_SALT, VIEW_PIN_SHA256} = await import('../../../lib/atlas11/su-view.mjs');
+    const pinL = (() => { for (let n = 0; n < 1e4; n++) { const t = String(n).padStart(4, '0'); if (sha70('sha256').update(VIEW_PIN_SALT + t).digest('hex') === VIEW_PIN_SHA256) return t; } return null; })(); // 서버 지문에 맞는 네 자리(어디에도 · 결과 글에도 남기지 않음)
+    const me = async q => { try { return (await fetch(base + '/api/su-view/me', {cache: 'no-store', headers: q ? {'x-atlas-pin': q} : {}})).status; } catch { return 0; } };
+    const meS = [pinL ? await me(pinL) : 0, await me(pinL ? String((+pinL + 5000) % 10000).padStart(4, '0') : '0000'), await me(null)]; // 맞는 비번 · 틀린 비번 · 없음
+    const errs = [], ctx = await ctxOf(), p = await ctx.newPage(); p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await goVb(p); const s = await vbLook(p), api = await J('/api/su-view').catch(() => null); await ctx.close();
+    let sp = null; if (pinL) { const c2 = await ctxOf({pin: pinL}), p2 = await c2.newPage(); p2.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200))); await goVb(p2); sp = await vbLook(p2); await c2.close(); } // 비번이 든 휴대폰(읽기만)
     const wd = api && DAY70.test(api.today ?? '') ? new Date(api.today + 'T00:00:00Z').getUTCDay() : -1, wantSt = !api || api.schema !== 'su-view-1' ? 'fail' : wd === 0 || wd === 6 ? 'off' : api.open ? 'open' : api.hm < (api.window?.open ?? '14:00') ? 'wait' : 'done';
-    check(s.state === wantSt && s.owner === '0' && !s.btns.length && s.key && s.keyH >= 47.5 && !errs.length, W + '다) 오늘 단추(진짜 사이트 · 읽기만) — 모습 = 서버 답(' + wantSt + ') · 열쇠 없는 휴대폰 단추 0 · 열쇠 넣는 칸은 늘 48(주문 1206-0004) · 쓰지 않음', JSON.stringify({s, api: api && {today: api.today, hm: api.hm, open: api.open}, errs}).slice(0, 700));
-    await ctx.close();
+    const okP = !!sp && sp.state === wantSt && sp.owner === '1' && !sp.key && (sp.state === 'open' ? B3(sp) : !sp.btns.length && sp.now === HAVE70);
+    check(s.state === wantSt && s.owner === '0' && !s.btns.length && s.key && s.keyH >= 47.5 && KIN70(s) && meS[0] === 200 && meS[1] === 403 && meS[2] === 403 && okP && !errs.length,
+      W + '다) 오늘 단추(진짜 사이트 · 읽기만) — 모습 = 서버 답(' + wantSt + ') · 비번 없는 휴대폰 단추 0 · 「비번 넣기」 칸은 늘 48(숫자 자판 · 네 자리) · 서버 지문에 맞는 비번 /me 200 · 틀린 비번 403 · 없음 403 · 비번이 든 휴대폰은 「' + HAVE70 + '」(열린 때는 단추 셋) · 주문 1206-0359 · 쓰지 않음',
+      JSON.stringify({s, sp, me: meS, api: api && {today: api.today, hm: api.hm, open: api.open}, errs}).slice(0, 900));
   }
   // 라) 한눈에 맨 위 어린이 말
   { const B5 = D70?.buy5 ?? {}, now5 = B5?.next && Number.isInteger(B5.next.need) ? B5.next : B5, NW70 = ['영', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열'], hm70 = hm => { const h = +String(hm).slice(0, 2), m = +String(hm).slice(3, 5); return (h < 12 ? '오전 ' : '오후 ') + (h % 12 || 12) + '시' + (m ? ' ' + m + '분' : ''); };

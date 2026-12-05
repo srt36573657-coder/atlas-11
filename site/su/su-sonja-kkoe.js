@@ -27,7 +27,7 @@ import {thenNowOf, w100Text} from '/su/su-note-core.js'; // 그때와 지금(주
 import {BUY5, ruleOf, buyRule, qtyOf} from '/su/su-buy-core.js'; // 꾀가 사는 법 글 한 곳(주문 1202-2048 — 네 곳이 같이 씀 · 법 = 정산 자료 buy5)
 import {atLine, atDay} from '/su/su-buy-core.js'; // 사고판 때 말(주문 1204-0557 — 산 때 · 판 때를 줄마다 · 날마다 카드에)
 import {WHEN_T, whenOf, whenHm, liveOfD, isLiveDay, heldLab} from '/su/su-when-core.js';
-import {VIEW_API, OWNER_LS, VIEWS, VIEW_NAME, VIEW_DO, BTN_T, btnState, btnWait, btnUntil, btnNow, btnDone, btnSaved, TWO_W, twoRows, gapSay, twoCount, UP_T, upOf, upLine, upPeak, upRowT, upHead, upSoldT, soldWhy, whyCount, KID_T, kidSteps} from '/su/su-view-core.js'; // 두 장부 · 오늘 단추 · 어린이 말 · 판 까닭 한 곳(주문 1205-2005) // 정산 쪽 맨 위 「몇 시 값」 띠 · 들고 있는 것 값 이름(주문 1202-1241)
+import {VIEW_API, OWNER_LS, PIN_LS, PIN_RE, VIEWS, VIEW_NAME, VIEW_DO, BTN_T, btnState, btnWait, btnUntil, btnNow, btnDone, btnSaved, TWO_W, twoRows, gapSay, twoCount, UP_T, upOf, upLine, upPeak, upRowT, upHead, upSoldT, soldWhy, whyCount, KID_T, kidSteps} from '/su/su-view-core.js'; // 두 장부 · 오늘 단추 · 어린이 말 · 판 까닭 한 곳(주문 1205-2005) // 정산 쪽 맨 위 「몇 시 값」 띠 · 들고 있는 것 값 이름(주문 1202-1241)
 import {ledgerOf, ledFind, tradesOf, ledgerView, LEDGER_VIEWS, LEDGER_SPANS, LEDGER_RES, LEDGER_SORTS, LEDGER_PICK0, judgeOf, judgeLines, judgeTail, JUDGE_DAYS, sameAgeOf, sameText} from '/su/su-ledger-core.js'; // 장부(주문 1120-1705) · 장부에서 회사 찾기(주문 1120-1804) // 회사 쪽 값과 실적 · 더 알아보기(주문 1120-1447) // 여러 꾀가 고른 회사(주문 1120-0950) · 회사 쪽 날마다 고른 꾀 수(주문 1120-1040)
 /** 그림 속 이야기 네 막(주문 1117-0102) — 큰 그림 바로 아래 · 그림이 그 막에 오면 그 줄이 밝아짐(꾸밈 sj-story) */
 const storyOl = k => STORY36[k] ? h('ol', {class: 'sj-story', 'aria-label': STORY_TAG}, ...STORY36[k].map((t, i) => h('li', {'data-act': String(i + 1)}, h('b', {class: 'sj-actt', text: ACTS[i]}), h('span', {class: 'sj-actb', text: t})))) : null;
@@ -1308,7 +1308,7 @@ export async function vGlance(X) {
 }
 /* ── 두 장부 · 오늘 단추 · 어린이 말 사고파는 법(주문 1205-2005 · 사장님 2026-12-05(서울) 20:05 「아니 한달뒤가 아니라 매일 매일 대조하는 장부를 기록 창에 직관적으로 보이게 만들고 내가 오후 3시에 매수 버튼을 클릭하개 만들어 …
    그리고 어린이도 알수 있게 매수 매도 기준을 기록창에 기재해」 · 20:09 「응」) — 셈은 su-view-core.js 한 곳 · 자료 = 정산 자료 two · up · view(su21_settle.mjs twoOf · viewPass)
-   단추 = /api/su-view(lib/atlas11/su-view.mjs — 읽기는 누구나 · 쓰기는 사장님 열쇠 · 열쇠 글은 이 휴대폰에만 · 서버는 해시만) · 단추 셋은 먹색(빨강은 오른 값 · 파랑은 내린 값에만) · 검사 check_su 70 ── */
+   단추 = /api/su-view(lib/atlas11/su-view.mjs — 읽기는 누구나 · 쓰기는 비번 네 자리(주문 1206-0359) 또는 사장님 열쇠 · 비번 · 열쇠 글은 이 휴대폰에만 · 서버는 지문만) · 단추 셋은 먹색(빨강은 오른 값 · 파랑은 내린 값에만) · 검사 check_su 70 ── */
 const KID_IC = Object.freeze({
   pick: [['circle', {cx: 13, cy: 13, r: 8}], ['path', {d: 'M19 19l9 9'}], ['path', {d: 'M9.5 13l2.5 2.5 4.5-5'}]],
   buy: [['path', {d: 'M4 11h24l-3 14H7z'}], ['path', {d: 'M11 11l4-6M21 11l-4-6'}], ['path', {d: 'M16 15v6M13 18h6'}]],
@@ -1345,17 +1345,20 @@ function kidSec(D, mode = 'two') {
     mode === 'glance' ? h('p', {class: 'sj-kidn', text: KID_T.upNote}) : null,
     mode === 'glance' ? goLink('#/l/w', KID_T.go) : null);
 }
-/** 오늘 단추 칸 — 서버 때(한국 시각)로 모습 다섯 · 사장님 열쇠가 맞는 휴대폰에서만 단추 셋(48 넘게 · 누른 것 aria-pressed) · 열쇠는 한 번 넣으면 이 휴대폰에 남음(편지 여는 밤과 같은 이름) */
+/** 오늘 단추 칸 — 서버 때(한국 시각)로 모습 다섯 · 비번 네 자리(주문 1206-0359) 또는 옛 사장님 열쇠가 맞는 휴대폰에서만 단추 셋(48 넘게 · 누른 것 aria-pressed)
+ *  · 비번은 한 번 맞게 넣으면 이 휴대폰에 남음(PIN_LS) · 옛 열쇠(편지 여는 밤과 같은 이름 OWNER_LS)가 든 휴대폰도 그대로 */
 function viewBtnSec() {
   const say = h('p', {class: 'sj-vbs', text: BTN_T.load}), now = h('p', {class: 'sj-vbn', hidden: true}), msg = h('p', {class: 'sj-vbm', 'aria-live': 'polite', hidden: true});
   const btns = VIEWS.map(v => h('button', {class: 'sj-vbb', type: 'button', 'data-v': v, 'aria-pressed': 'false'}, viewIcon(v), h('span', {class: 'sj-vbbt'}, h('b', {text: VIEW_NAME[v]}), h('span', {class: 'sj-vbbd', text: VIEW_DO[v][0]}))));
   const row = h('div', {class: 'sj-vbr', role: 'group', 'aria-label': BTN_T.head, hidden: true}, ...btns);
-  const inp = h('input', {class: 'sj-vbk', type: 'password', autocomplete: 'off', 'aria-label': BTN_T.keyIn, placeholder: BTN_T.keyIn});
+  const inp = h('input', {class: 'sj-vbk', type: 'password', inputmode: 'numeric', pattern: '[0-9]*', maxlength: '4', autocomplete: 'off', enterkeyhint: 'done', 'aria-label': BTN_T.keyIn, placeholder: BTN_T.keyIn}); // 숫자 자판 · 네 자리까지
   const kgo = h('button', {class: 'sj-vbkb', type: 'button', text: BTN_T.keyGo}), kmsg = h('p', {class: 'sj-vbkm', 'aria-live': 'polite', hidden: true});
   const kbox = h('details', {class: 'sj-vbkd', hidden: true}, h('summary', {class: 'sj-vbks'}, h('span', {text: BTN_T.key}), chev()), h('p', {class: 'sj-vbkn', text: BTN_T.keySay}), h('div', {class: 'sj-vbkr'}, inp, kgo), kmsg);
   const sec = h('section', {class: 'sj-sec sj-vb', 'data-state': 'load', 'data-owner': '0', 'aria-label': BTN_T.aria}, h('h2', {class: 'sj-pfh2', text: BTN_T.head}), say, row, now, msg, kbox);
-  let st = null, owner = false, mem = null;
-  const keyOf = () => { if (mem) return mem; try { return localStorage.getItem(OWNER_LS) || null; } catch { return null; } };
+  let st = null, owner = false, mem = null; // mem = 저장소가 없을 때 이 쪽을 여는 동안만 쥔 비번
+  const keyOf = () => { try { return localStorage.getItem(OWNER_LS) || null; } catch { return null; } };
+  const pinOf = () => { if (mem) return mem; try { const p = localStorage.getItem(PIN_LS); return PIN_RE.test(p ?? '') ? p : null; } catch { return null; } };
+  const forget = () => { mem = null; try { localStorage.removeItem(PIN_LS); } catch { /* 저장소 없음 */ } }; // 남은 비번이 더는 맞지 않을 때(비번이 바뀜)
   const tell = (el, t) => { el.textContent = t ?? ''; el.hidden = !t; };
   const paint = () => {
     sec.dataset.state = st.state; sec.dataset.owner = owner ? '1' : '0'; sec.dataset.day = st.day ?? ''; sec.dataset.v = st.chosen ?? '';
@@ -1365,11 +1368,11 @@ function viewBtnSec() {
     row.hidden = !(open && owner); kbox.hidden = owner; // 열쇠 넣는 칸 = 열쇠가 맞다고 확인되지 않은 휴대폰이면 늘(단추가 닫힌 때도 미리 넣어 둠 — 주문 1206-0004)
     for (const b of btns) b.setAttribute('aria-pressed', String(b.dataset.v === st.chosen));
   };
-  const ask = (path, init = {}) => { const k = keyOf(); return fetch(VIEW_API + path, {cache: 'no-store', ...init, headers: {'content-type': 'application/json', ...(k ? {'x-atlas-owner': k} : {})}}); };
+  const ask = (path, init = {}) => { const p = pinOf(), k = keyOf(); return fetch(VIEW_API + path, {cache: 'no-store', ...init, headers: {'content-type': 'application/json', ...(p ? {'x-atlas-pin': p} : {}), ...(k ? {'x-atlas-owner': k} : {})}}); };
   const load = async () => {
     try { const r = await fetch(VIEW_API, {cache: 'no-store'}); st = btnState(r.ok ? await r.json() : null); } catch { st = btnState(null); }
     owner = false;
-    if (keyOf()) { try { owner = (await ask('/me')).status === 200; } catch { owner = false; } } // 모습과 상관없이 열쇠를 맞대 봄(주문 1206-0004)
+    if (pinOf() || keyOf()) { try { const r = await ask('/me'); owner = r.status === 200; if (r.status === 403 && pinOf()) forget(); } catch { owner = false; } } // 모습과 상관없이 맞대 봄(주문 1206-0004 · 비번 1206-0359)
     paint();
   };
   for (const b of btns) b.addEventListener('click', async () => {
@@ -1385,13 +1388,16 @@ function viewBtnSec() {
     for (const x of btns) x.disabled = false;
     paint();
   });
+  inp.addEventListener('input', () => { const v = inp.value.replace(/\D/g, '').slice(0, 4); if (v !== inp.value) inp.value = v; }); // 숫자만 · 네 자리까지
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); kgo.click(); } }); // 자판의 「완료」로도 넣음
   kgo.addEventListener('click', async () => {
-    const k = inp.value.trim(); if (!k) return;
+    const k = inp.value.replace(/\D/g, ''); if (!k) return;
+    if (!PIN_RE.test(k)) { tell(kmsg, BTN_T.keyShort); return; }
     kgo.disabled = true;
     try {
-      const r = await fetch(VIEW_API + '/me', {cache: 'no-store', headers: {'x-atlas-owner': k}});
-      if (r.status === 200) { mem = k; try { localStorage.setItem(OWNER_LS, k); } catch { /* 저장소 없음 — 이 쪽을 여는 동안만 */ } inp.value = ''; owner = true; tell(kmsg, ''); tell(msg, st?.state === 'open' ? BTN_T.keyOk : BTN_T.keyOkLater); }
-      else tell(kmsg, r.status === 403 ? BTN_T.keyBad : BTN_T.keyNo);
+      const r = await fetch(VIEW_API + '/me', {cache: 'no-store', headers: {'x-atlas-pin': k}});
+      if (r.status === 200) { mem = k; try { localStorage.setItem(PIN_LS, k); } catch { /* 저장소 없음 — 이 쪽을 여는 동안만 */ } inp.value = ''; owner = true; tell(kmsg, ''); tell(msg, st?.state === 'open' ? BTN_T.keyOk : BTN_T.keyOkLater); }
+      else { if (r.status === 403) inp.value = ''; tell(kmsg, r.status === 403 ? BTN_T.keyBad : BTN_T.keyNo); } // 틀리면 칸을 비움(첫 화면 비번 칸과 같음)
     } catch { tell(kmsg, BTN_T.keyNo); }
     kgo.disabled = false; if (st) paint();
   });
