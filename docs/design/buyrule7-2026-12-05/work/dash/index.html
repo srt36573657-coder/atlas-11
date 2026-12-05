@@ -1,0 +1,348 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+/* VOICE work · IDEA 일곱 선수가 일곱 관문을 달리는 경주 판 — 관문마다 남은 설정 수 · PICTURE 일곱 줄 × 여덟 칸 경주 판 · 방법마다 1년 막대 · 10만 번 나눔 · 날마다 쌓인 줄
+   COLOUR 빨강 남음 · 파랑 잃음 · 고른 방법은 대시보드 첫 색 · 지금 규칙은 옅은 회색 · TYPE 대시보드 글꼴(큰 숫자 세리프)
+   LAYOUT 위에 답 한 줄과 숫자 셋, 그 아래 경주 판, 방법마다 막대, 고르기 단추로 보는 나눔과 쌓인 줄, 표 셋 */
+.t7{--t7-up:#d8403a;--t7-down:#2f6fd6;display:grid;gap:var(--cds-gap-xl);color:var(--color-fg);font-family:var(--font-anthropic-sans)}
+.t7 *{box-sizing:border-box;min-width:0}
+.t7 h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(32px,5vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 var(--cds-gap-sm)}
+.t7 h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs);line-height:1.35}
+.t7 p{margin:0 0 var(--cds-gap-sm);line-height:1.6;max-width:72ch}
+.t7-lead{font-size:clamp(17px,2.2vw,20px)}
+.t7 b{font-variant-numeric:tabular-nums;font-weight:var(--cds-font-weight-medium)}
+.t7-muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.t7-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--cds-gap-md)}
+.t7-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.t7-card h2{font-size:var(--cds-font-size-body)}
+.t7-big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;white-space:nowrap}
+.t7-unit{font-size:var(--cds-font-size-body);color:var(--color-fg-muted);margin-left:4px}
+.t7-race{display:grid;gap:4px;min-height:320px}
+.t7-rh,.t7-rr{display:grid;grid-template-columns:minmax(120px,1.4fr) repeat(8,minmax(0,1fr));gap:4px;align-items:center}
+.t7-rh span{font-size:12px;color:var(--color-fg-muted);text-align:center;line-height:1.25}
+.t7-rr .nm{font-weight:var(--cds-font-weight-medium);line-height:1.3}
+.t7-rr .nm small{display:block;font-weight:400;font-size:12px;color:var(--color-fg-muted)}
+.t7-cell{height:40px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;font-size:14px;border:1px solid var(--color-border-line)}
+.t7-cell.zero{color:var(--color-fg-muted);background:transparent;border-style:dashed}
+.t7-seg{display:inline-flex;flex-wrap:wrap;gap:6px;margin:var(--cds-gap-xs) 0 var(--cds-gap-sm)}
+.t7-seg button{font:inherit;font-size:var(--cds-font-size-body);min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg);cursor:pointer}
+.t7-seg button[aria-pressed="true"]{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
+.t7-bars{display:grid;min-height:280px}
+.t7-row{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr) 5.4em;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--color-border-line)}
+.t7-row .lab{font-weight:var(--cds-font-weight-medium);line-height:1.3}
+.t7-row .lab small{display:block;font-weight:400;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.t7-track{position:relative;height:18px;border-radius:4px;background:color-mix(in srgb,var(--color-fg) 5%,transparent)}
+.t7-track i{position:absolute;top:0;bottom:0;left:0;border-radius:4px}
+.t7-track .ref{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--color-fg)}
+.t7-val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t7-sub{grid-column:2/4;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:-4px}
+.t7-fig{position:relative;min-height:260px}
+.t7-fig.tall{min-height:320px}
+.t7-fig svg{display:block;width:100%}
+.t7-fig text{font-size:12px;fill:var(--cds-text-secondary)}
+.t7-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:8px;padding:8px 10px;font-size:var(--cds-font-size-caption);line-height:1.45;white-space:nowrap;z-index:2}
+.t7-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);margin:var(--cds-gap-xs) 0 var(--cds-gap-sm);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.t7-legend span{display:inline-flex;align-items:center;gap:6px}
+.t7-sw{display:inline-block;width:12px;height:12px;border-radius:3px}
+.t7-scroll{overflow-x:auto}
+.t7 table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-body)}
+.t7 th,.t7 td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.t7 th{font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.t7 td.n,.t7 th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t7 td.w{min-width:200px;line-height:1.45}
+.t7 .up{color:var(--t7-up)}.t7 .down{color:var(--t7-down)}
+.t7 details{border-top:1px solid var(--color-border-line);padding-top:var(--cds-gap-sm)}
+.t7 summary{cursor:pointer;font-weight:var(--cds-font-weight-medium);min-height:44px;display:flex;align-items:center}
+.t7 ul{margin:0 0 var(--cds-gap-sm);padding-left:1.2em;line-height:1.6;max-width:76ch}
+@media (max-width:600px){.t7-rh,.t7-rr{grid-template-columns:minmax(92px,1.2fr) repeat(8,minmax(0,1fr));gap:3px}.t7-cell{height:34px;font-size:12px}.t7-rh span{font-size:11px}.t7-row{grid-template-columns:minmax(90px,120px) minmax(0,1fr) 4.8em}.t7 table{font-size:13px}.t7 th,.t7 td{padding:6px 5px}}
+</style>
+
+<div class="t7">
+  <header id="top">
+    <h1>사는 법 일곱 가지</h1>
+    <p class="t7-lead">회사 하나하나를 따로 보는 치밀한 사는 법 일곱 가지를 <b data-draw="n" data-fmt="int" data-source="facts" data-field="value" data-where="key=설정수">—</b>가지 설정으로 대 봤어요. 1년 동안 지금보다 많이 남긴 설정은 있었지만, 10만 번 흉내에서 지금 규칙을 9만 5천 번 넘게 이긴 설정은 하나도 없었어요.</p>
+    <p class="t7-muted">지난 1년(2025년 12월 5일 ~ 2026년 12월 4일) 장날마다 오후 2시에 꾀 셋 넘게 겹친 회사를 2시 59분에 샀다고 쳤어요. 파는 법은 지금 그대로예요. 지난 기록을 센 것이라 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.</p>
+  </header>
+
+  <section class="t7-cards" id="cards">
+    <div class="t7-card" id="card-now">
+      <h2>지금 규칙 · 꾀마다 늘 10주</h2>
+      <div><span class="t7-big dash-skeleton" data-draw="n" data-fmt="eok" data-source="stratEok" data-field="남은돈억" data-where="key=지금">—</span><span class="t7-unit">억 원 남김</span></div>
+      <p class="t7-muted">앞 반년 <b data-draw="n" data-fmt="eoks" data-source="stratEok" data-field="앞반년억" data-where="key=지금">—</b>억 · 뒤 반년 <b data-draw="n" data-fmt="eoks" data-source="stratEok" data-field="뒤반년억" data-where="key=지금">—</b>억</p>
+    </div>
+    <div class="t7-card" id="card-top">
+      <h2>1년 가장 많이 남긴 설정 · 장부 흐름</h2>
+      <div><span class="t7-big dash-skeleton" data-draw="n" data-fmt="eok" data-source="stratEok" data-field="남은돈억" data-where="key=s7">—</span><span class="t7-unit">억 원 남김</span></div>
+      <p class="t7-muted"><span data-draw="n" data-fmt="txt" data-source="strategies" data-field="1등설정" data-where="key=s7">—</span>예요. 그래도 10만 번 가운데 <b data-draw="n" data-fmt="int" data-source="strategies" data-field="이긴번" data-where="key=s7">—</b>번만 지금보다 많이 남겼어요.</p>
+    </div>
+    <div class="t7-card" id="card-pass">
+      <h2>소거법을 끝까지 넘은 설정</h2>
+      <div><span class="t7-big dash-skeleton" data-draw="n" data-fmt="int" data-source="facts" data-field="value" data-where="key=넘은설정">—</span><span class="t7-unit">가지 / <span data-draw="n" data-fmt="int" data-source="facts" data-field="value" data-where="key=설정수">—</span>가지</span></div>
+      <p class="t7-muted">반년 둘을 모두 넘은 설정은 <b data-draw="n" data-fmt="int" data-source="facts" data-field="value" data-where="key=반년넘은설정">—</b>가지였고, 모두 10만 번 관문에서 멈췄어요.</p>
+    </div>
+  </section>
+
+  <section id="race-sec">
+    <h2>일곱 방법이 일곱 관문을 달린 판 — 아무도 끝에 닿지 못했어요</h2>
+    <p class="t7-muted">칸 안의 숫자는 그 관문까지 남은 설정 수예요. 1 산 돈 · 2 1년 · 3 반년 둘 · 4 10만 번 · 5 좋은 날 다섯 빼기 · 6 60 장날 · 7 수수료와 세금이에요.</p>
+    <div class="t7-race dash-skeleton" data-draw="race" data-source="funnel strategies"></div>
+  </section>
+
+  <section id="bars-sec">
+    <h2>방법마다 가장 멀리 간 설정의 1년 남은 돈</h2>
+    <p class="t7-muted">검은 줄이 지금 규칙(<b data-draw="n" data-fmt="eok" data-source="stratEok" data-field="남은돈억" data-where="key=지금">—</b>억 원)이에요. 막대 아래 작은 글씨는 앞 반년, 뒤 반년, 10만 번 가운데 이긴 번이에요.</p>
+    <div class="t7-bars dash-skeleton" data-draw="bars" data-source="strategies"></div>
+  </section>
+
+  <section id="pick-sec">
+    <h2>한 방법씩 보기 — 10만 번 나눔과 날마다 쌓인 남은 돈</h2>
+    <div class="t7-seg" role="group" aria-label="방법 고르기">
+      <button type="button" data-s="s1" aria-pressed="false">겹칠수록</button>
+      <button type="button" data-s="s2" aria-pressed="false">잘 맞힌 꾀</button>
+      <button type="button" data-s="s3" aria-pressed="false">같은 돈</button>
+      <button type="button" data-s="s4" aria-pressed="false">흔들림</button>
+      <button type="button" data-s="s5" aria-pressed="false">2시 그 회사</button>
+      <button type="button" data-s="s6" aria-pressed="false">업종 나눠</button>
+      <button type="button" data-s="s7" aria-pressed="true">장부 흐름</button>
+    </div>
+    <p class="t7-muted">고른 방법: <b data-draw="pickName">—</b></p>
+    <div class="t7-legend"><span><i class="t7-sw" style="background:var(--cds-chart-muted)"></i>지금 규칙</span><span><i class="t7-sw t7-best-sw"></i>고른 방법의 가장 멀리 간 설정</span></div>
+    <div class="t7-fig dash-skeleton" data-draw="mcHist" data-source="mc"></div>
+    <div class="t7-fig tall dash-skeleton" data-draw="cum" data-source="daily"></div>
+  </section>
+
+  <section id="fwd-sec">
+    <h2>반년씩 대 보기 — 한쪽에서 고른 설정이 다른 쪽에서도 이겼나</h2>
+    <p class="t7-muted">고를 때는 다른 반년을 보지 않았어요. 빨강은 그 반년에 지금 규칙보다 많이 남긴 것이에요.</p>
+    <div class="t7-scroll">
+      <table data-source="fwd" data-row-key="key">
+        <thead><tr><th data-field="방법">방법</th><th data-field="방향">방향</th><th data-field="고른설정">고른 설정</th><th class="n" data-source="fwdEok" data-field="대본쪽억">대 본 쪽(억)</th><th class="n" data-source="fwdEok" data-field="대본쪽지금억">그때 지금 규칙(억)</th></tr></thead>
+        <tbody data-draw="fwdBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="luck-sec">
+    <h2>운 검사 — 진짜에서는 넘은 설정이 없었어요</h2>
+    <p class="t7-muted">같은 날 산 회사끼리 남은 몫을 1,000번 바꿔 붙이고(방법 1 ~ 6), 날짜를 205번 밀어(방법 7) 똑같이 걸렀어요. 섞은 쪽에서는 넘는 설정이 자주 나왔어요.</p>
+    <div class="t7-scroll">
+      <table data-source="luck" data-row-key="key">
+        <thead><tr><th data-field="방법">방법</th><th data-field="검사">검사</th><th class="n" data-field="횟수">횟수</th><th class="n" data-source="luckEok" data-field="진짜차이억">진짜에서 더 남긴 돈(억)</th><th class="n" data-source="luckEok" data-field="섞은가운데억">섞었을 때 가운데(억)</th><th class="n" data-field="섞어도남은번">섞어도 넘은 번</th></tr></thead>
+        <tbody data-draw="luckBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="var-sec">
+    <h2>방법마다 앞 다섯 설정</h2>
+    <p class="t7-muted">산 돈이 지금보다 많지 않은 설정 가운데 10만 번 가운데 값이 큰 차례예요. 모든 설정은 자료 「설정 474가지」에 있어요.</p>
+    <div class="t7-scroll">
+      <table data-source="variants" data-row-key="id">
+        <thead><tr><th data-field="방법">방법</th><th data-field="설정">설정(꾀마다)</th><th class="n" data-source="varEok" data-field="남은돈억">1년(억)</th><th class="n" data-field="산돈백">산 돈(지금 100)</th><th class="n" data-source="varEok" data-field="앞반년억">앞 반년(억)</th><th class="n" data-source="varEok" data-field="뒤반년억">뒤 반년(억)</th><th class="n" data-field="이긴번">10만 번 중 이긴 번</th><th data-field="떨어진곳">멈춘 관문</th></tr></thead>
+        <tbody data-draw="varBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details id="how">
+    <summary>이렇게 셌어요</summary>
+    <ul>
+      <li>산 칸은 앞 셈과 같은 <b data-draw="n" data-fmt="int" data-source="facts" data-field="value" data-where="key=산칸">—</b>칸이에요. 사는 법만 바꿔 칸마다 0 · 10 · 20 · 30주로 사거나, 같은 돈으로 샀다고 쳤어요.</li>
+      <li>겹칠수록은 그 회사를 고른 꾀 수, 잘 맞힌 꾀는 꾀마다 그날 아침까지 판 것이 남겼는지, 흔들림은 어제까지 60 장날의 하루 오르내림 폭으로 봤어요.</li>
+      <li>2시 그 회사는 어제 종가에서 2시까지 오른 몫으로 넷(내림 · 3 아래 · 8 아래 · 8 넘게)으로 나눴어요. 업종은 사이트 판의 업종이고, 장부 흐름은 그날 아침까지 판 것이 남긴 돈이에요.</li>
+      <li>같은 돈과 흔들림에 맞춘 돈은 1년에 산 돈이 지금과 같게 맞췄어요. 나머지도 산 돈이 지금보다 많은 설정은 첫 관문에서 지웠어요.</li>
+      <li>10만 번은 장날을 <b data-draw="n" data-fmt="int" data-source="facts" data-field="value" data-where="key=묶음">—</b>장날 묶음으로 다시 뽑아 한 해를 새로 만든 것으로, 앞 셈과 같은 10만 해예요.</li>
+      <li>방법마다 일곱 가지 1등을 판다스로 따로 다시 셌고, 다른 씨앗으로 2만 번 다시 뽑아 이긴 몫도 맞춰 봤어요.</li>
+    </ul>
+  </details>
+  <details id="care">
+    <summary>조심할 것</summary>
+    <ul>
+      <li>지난 1년 한 번의 기록이에요. 1년에 더 남긴 설정도 좋았던 날 며칠을 빼면 앞섰던 돈이 사라졌어요.</li>
+      <li>설정을 많이 대 보면 운으로 앞서는 것이 생겨요. 그래서 반년 둘, 10만 번, 좋은 날 빼기, 운 검사를 모두 넘어야 남겼어요.</li>
+      <li>회사 목록은 지금 판 365곳을 지난 날에도 그대로 썼고, 2시 59분 값은 2시부터 3시까지 막대의 마지막 값으로 갈음했어요.</li>
+      <li>사이트 사는 법은 바꾸지 않았어요.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+{
+  const eok = (v) => (v == null ? null : Math.round(v / 1e6) / 100);
+  dash.calc('stratEok', {title: '방법마다 억 원', description: '방법 표의 원을 억 원으로(소수 둘째 자리)', inputs: ['strategies'],
+    fn: (strategies) => strategies.map((r) => ({key: r.key, 남은돈억: eok(r.남은돈), 앞반년억: eok(r.앞반년), 뒤반년억: eok(r.뒤반년), 가운데값억: eok(r.가운데값), 수수료세금뺀억: eok(r.수수료세금뺀)}))});
+  dash.calc('fwdEok', {title: '반년씩 대 보기 억 원', description: '반년씩 대 보기의 남은 돈을 억 원으로', inputs: ['fwd'],
+    fn: (fwd) => fwd.map((f) => ({key: f.key, 대본쪽억: eok(f.대본쪽), 대본쪽지금억: eok(f.대본쪽지금)}))});
+  dash.calc('luckEok', {title: '운 검사 억 원', description: '운 검사의 돈을 억 원으로', inputs: ['luck'],
+    fn: (luck) => luck.map((l) => ({key: l.key, 진짜차이억: eok(l.진짜차이), 섞은가운데억: eok(l.섞은가운데)}))});
+  dash.calc('varEok', {title: '설정마다 억 원', description: '설정 표의 원을 억 원으로', inputs: ['variants'],
+    fn: (variants) => variants.map((v) => ({id: v.id, 남은돈억: eok(v.남은돈), 앞반년억: eok(v.앞반년), 뒤반년억: eok(v.뒤반년)}))});
+
+  const sgn = (v) => (v > 0 ? '+' : v < 0 ? '-' : '');
+  const two = (v) => Math.abs(v).toFixed(2);
+  const FMT = {eok: (v) => (v < 0 ? '-' : '') + two(v), eoks: (v) => sgn(v) + two(v), int: (v) => d3.format(',')(v)};
+  const where = (s) => { const i = s.indexOf('='); return [decodeURIComponent(s.slice(0, i)), decodeURIComponent(s.slice(i + 1))]; };
+  const rowsOf = (id) => { const d = dash.data(id); return d.status === 'ok' && Array.isArray(d.data) ? d.data : null; };
+  const unskel = (el) => el.classList.remove('dash-skeleton');
+  const waitOrFail = (el, ids) => { if (ids.every((i) => dash.data(i).status !== 'loading')) { el.textContent = '자료를 읽지 못했어요.'; unskel(el); } };
+  const tone = (v) => (v > 0 ? 'var(--t7-up)' : v < 0 ? 'var(--t7-down)' : 'var(--cds-chart-muted)');
+  const eokTxt = (v) => sgn(v) + (Math.abs(v) / 1e8).toFixed(2) + '억';
+  for (const s of document.querySelectorAll('.t7-best-sw')) s.style.background = dash.colors[0];
+
+  dash.draw('n', (el) => {
+    const d = dash.data(el.dataset.source);
+    if (d.status !== 'ok') { el.textContent = '—'; if (d.status !== 'loading') unskel(el); return; }
+    const [k, v] = where(el.dataset.where || '');
+    const r = (d.data || []).find((x) => String(x[k]) === v);
+    const val = r ? r[el.dataset.field] : null;
+    el.textContent = val == null ? '—' : (FMT[el.dataset.fmt] || String)(val);
+    unskel(el);
+  });
+
+  // 경주 판 — 방법 일곱 × 관문 여덟
+  dash.draw('race', (el) => {
+    const F = rowsOf('funnel'), T = rowsOf('strategies');
+    if (!F || !T) { waitOrFail(el, ['funnel', 'strategies']); return; }
+    const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+    const head = mk('div', 't7-rh'); head.appendChild(mk('span', null, ''));
+    ['처음', '1 산 돈', '2 1년', '3 반년 둘', '4 10만 번', '5 좋은 날', '6 60 장날', '7 수수료'].forEach((t) => head.appendChild(mk('span', null, t)));
+    const rows = [head];
+    for (const s of T.filter((x) => x.번호 > 0)) {
+      const rr = mk('div', 't7-rr'); const nm = mk('div', 'nm', s.이름); nm.appendChild(mk('small', null, `설정 ${s.설정수}가지`)); rr.appendChild(nm);
+      const f = F.filter((x) => x.번호 === s.번호).sort((a, b) => a.단계 - b.단계);
+      for (const c of f) {
+        const cell = mk('div', 't7-cell' + (c.남은설정 === 0 ? ' zero' : ''), String(c.남은설정));
+        if (c.남은설정 > 0) cell.style.background = `color-mix(in srgb, ${dash.colors[0]} ${Math.round(14 + 50 * Math.log10(c.남은설정 + 1) / Math.log10(253))}%, transparent)`;
+        cell.setAttribute('aria-label', `${s.이름} ${c.거름} 뒤 ${c.남은설정}가지`);
+        rr.appendChild(cell);
+      }
+      rows.push(rr);
+    }
+    el.replaceChildren(...rows); unskel(el);
+  });
+
+  // 방법마다 막대
+  dash.draw('bars', (el) => {
+    const T = rowsOf('strategies');
+    if (!T) { waitOrFail(el, ['strategies']); return; }
+    const c0 = T.find((x) => x.key === '지금');
+    const mx = d3.max(T, (x) => Math.max(0, x.남은돈)) || 1;
+    el.replaceChildren(...T.filter((x) => x.번호 > 0).map((s) => {
+      const row = document.createElement('div'); row.className = 't7-row';
+      const lab = document.createElement('div'); lab.className = 'lab'; lab.textContent = s.이름;
+      const sm = document.createElement('small'); sm.textContent = s['1등설정']; lab.appendChild(sm);
+      const tr = document.createElement('div'); tr.className = 't7-track';
+      const f = document.createElement('i'); f.style.width = Math.max(0, s.남은돈) / mx * 100 + '%'; f.style.background = s.남은돈 > c0.남은돈 ? 'var(--t7-up)' : 'var(--cds-chart-muted)';
+      const ref = document.createElement('span'); ref.className = 'ref'; ref.style.left = c0.남은돈 / mx * 100 + '%';
+      tr.append(f, ref);
+      const v = document.createElement('div'); v.className = 't7-val'; v.textContent = (s.남은돈 / 1e8).toFixed(2) + '억';
+      const sub = document.createElement('div'); sub.className = 't7-sub';
+      sub.textContent = `앞 반년 ${eokTxt(s.앞반년)} · 뒤 반년 ${eokTxt(s.뒤반년)} · 10만 번 중 ${d3.format(',')(s.이긴번)}번 이김 · 멈춘 곳 ${s.떨어진곳}`;
+      row.append(lab, tr, v, sub); return row;
+    }));
+    unskel(el);
+  });
+
+  // 고르기
+  window.t7Pick = window.t7Pick || 's7';
+  for (const b of document.querySelectorAll('.t7-seg button')) {
+    b.addEventListener('click', () => {
+      window.t7Pick = b.dataset.s;
+      for (const o of document.querySelectorAll('.t7-seg button')) o.setAttribute('aria-pressed', String(o === b));
+      dash.draw('pickName'); dash.draw('mcHist'); dash.draw('cum');
+    });
+  }
+  dash.draw('pickName', (el) => {
+    const T = rowsOf('strategies'); const s = T && T.find((x) => x.key === window.t7Pick);
+    el.textContent = s ? `${s.이름} — ${s['1등설정']}` : '—';
+  });
+
+  dash.draw('mcHist', (el) => {
+    const M = rowsOf('mc');
+    if (!M) { waitOrFail(el, ['mc']); return; }
+    const k = window.t7Pick, W = el.clientWidth || 600, H = 260, m = {l: 44, r: 12, t: 12, b: 34};
+    const x = d3.scaleLinear().domain([M[0].구간 / 1e8, M[M.length - 1].구간끝 / 1e8]).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, d3.max(M, (r) => Math.max(r.지금, r[k]))]).nice().range([H - m.b, m.t]);
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', '10만 번 흉내에서 1년 남은 돈의 나눔 — 지금 규칙과 고른 방법');
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 520 ? 5 : 9).tickFormat((v) => v + '억')).call((g) => g.select('.domain').attr('stroke', 'var(--cds-chart-axis)'));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('~s'))).call((g) => g.select('.domain').remove());
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '3 3');
+    const bw = Math.max(1, x(M[0].구간끝 / 1e8) - x(M[0].구간 / 1e8) - 1);
+    for (const [key, col, op] of [['지금', 'var(--cds-chart-muted)', 0.9], [k, dash.colors[0], 0.6]]) {
+      svg.append('g').selectAll('rect').data(M).join('rect').attr('x', (r) => x(r.구간 / 1e8)).attr('width', bw).attr('y', (r) => y(r[key])).attr('height', (r) => y(0) - y(r[key])).style('fill', col).style('opacity', op);
+    }
+    const tip = document.createElement('div'); tip.className = 't7-tip'; tip.hidden = true; el.appendChild(tip);
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev); const v = x.invert(px) * 1e8; const r = M.find((b) => v >= b.구간 && v < b.구간끝); if (!r) { tip.hidden = true; return; }
+        tip.textContent = `${(r.구간 / 1e8).toFixed(1)}억 ~ ${(r.구간끝 / 1e8).toFixed(1)}억 원 · 지금 ${d3.format(',')(r.지금)}번 · 고른 방법 ${d3.format(',')(r[k])}번`;
+        tip.hidden = false; tip.style.left = Math.min(px + 12, W - tip.offsetWidth - 4) + 'px'; tip.style.top = '8px';
+      }).on('pointerleave', () => { tip.hidden = true; });
+    unskel(el);
+  });
+
+  dash.draw('cum', (el) => {
+    const D = rowsOf('daily');
+    if (!D) { waitOrFail(el, ['daily']); return; }
+    const k = window.t7Pick, W = el.clientWidth || 700, H = 320, m = {l: 46, r: 14, t: 14, b: 40};
+    const pd = d3.utcParse('%Y-%m-%d'); const pts = D.map((r) => ({t: pd(r.날), r}));
+    const x = d3.scaleUtc().domain(d3.extent(pts, (p) => p.t)).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain(d3.extent(D.flatMap((r) => [r.지금, r[k], 0])).map((v) => v / 1e8)).nice().range([H - m.b, m.t]);
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', '날마다 쌓인 남은 돈 — 지금 규칙과 고른 방법');
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => v + '억')).call((g) => g.select('.domain').remove())
+      .call((g) => g.selectAll('.tick line').clone().attr('x2', W - m.l - m.r).attr('stroke', 'var(--cds-chart-grid)'));
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', 'var(--cds-chart-reference)');
+    svg.append('g').attr('transform', `translate(0,${H - m.b + 2})`).call(d3.axisBottom(x).ticks(W < 520 ? 4 : 8).tickFormat(d3.utcFormat('%y.%m'))).call((g) => g.select('.domain').remove());
+    for (const [key, c, wd] of [['지금', 'var(--cds-chart-muted)', 2], [k, dash.colors[0], 2.5]]) {
+      svg.append('path').datum(pts).attr('d', d3.line().x((p) => x(p.t)).y((p) => y(p.r[key] / 1e8))).style('fill', 'none').style('stroke', c).style('stroke-width', wd);
+    }
+    const last = pts[pts.length - 1];
+    svg.append('text').attr('x', W - m.r).attr('y', y(last.r[k] / 1e8) - 8).attr('text-anchor', 'end').text(`고른 방법 ${(last.r[k] / 1e8).toFixed(2)}억`);
+    svg.append('text').attr('x', W - m.r).attr('y', y(last.r.지금 / 1e8) + 16).attr('text-anchor', 'end').text(`지금 ${(last.r.지금 / 1e8).toFixed(2)}억`);
+    const tip = document.createElement('div'); tip.className = 't7-tip'; tip.hidden = true; el.appendChild(tip);
+    const cross = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-axis)').style('opacity', 0);
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev); const i = Math.max(0, Math.min(pts.length - 1, d3.bisector((p) => p.t).center(pts, x.invert(px)))); const p = pts[i];
+        cross.attr('x1', x(p.t)).attr('x2', x(p.t)).style('opacity', 1);
+        tip.textContent = `${p.r.날} ${p.r.장} · 지금 ${(p.r.지금 / 1e8).toFixed(2)}억 · 고른 방법 ${(p.r[k] / 1e8).toFixed(2)}억`;
+        tip.hidden = false; tip.style.left = Math.max(0, Math.min(x(p.t) + 12, W - tip.offsetWidth - 4)) + 'px'; tip.style.top = '6px';
+      }).on('pointerleave', () => { tip.hidden = true; cross.style('opacity', 0); });
+    unskel(el);
+  });
+
+  const td = (text, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; c.textContent = text; return c; };
+  dash.draw('fwdBody', (el) => {
+    const F = rowsOf('fwd'), E = rowsOf('fwdEok');
+    if (!F || !E) { el.replaceChildren(); return; }
+    el.replaceChildren(...F.map((f) => {
+      const e = E.find((x) => x.key === f.key) || {}; const tr = document.createElement('tr'); tr.dataset.key = f.key;
+      const win = e.대본쪽억 != null && e.대본쪽억 > e.대본쪽지금억;
+      tr.append(td(f.방법), td(f.방향), td(f.고른설정, 'w'), td(e.대본쪽억 == null ? '—' : FMT.eoks(e.대본쪽억), 'n ' + (e.대본쪽억 == null ? '' : win ? 'up' : 'down')), td(e.대본쪽지금억 == null ? '—' : FMT.eoks(e.대본쪽지금억), 'n'));
+      return tr;
+    }));
+  });
+  dash.draw('luckBody', (el) => {
+    const L = rowsOf('luck'), E = rowsOf('luckEok');
+    if (!L || !E) { el.replaceChildren(); return; }
+    el.replaceChildren(...L.map((l) => {
+      const e = E.find((x) => x.key === l.key) || {}; const tr = document.createElement('tr'); tr.dataset.key = l.key;
+      tr.append(td(l.방법), td(l.검사), td(FMT.int(l.횟수), 'n'), td(FMT.eok(e.진짜차이억), 'n'), td(FMT.eok(e.섞은가운데억), 'n'), td(FMT.int(l.섞어도남은번), 'n'));
+      return tr;
+    }));
+  });
+  dash.draw('varBody', (el) => {
+    const V = rowsOf('variants'), E = rowsOf('varEok');
+    if (!V || !E) { el.replaceChildren(); return; }
+    const byId = new Map(E.map((e) => [e.id, e])); const out = [];
+    for (let s = 1; s <= 7; s++) V.filter((v) => v.번호 === s && v.산돈백 <= 100).sort((a, b) => b.가운데값 - a.가운데값).slice(0, 5).forEach((v) => out.push(v));
+    el.replaceChildren(...out.map((v) => {
+      const e = byId.get(v.id) || {}; const tr = document.createElement('tr'); tr.dataset.key = String(v.id);
+      tr.append(td(v.방법), td(v.설정, 'w'), td(FMT.eoks(e.남은돈억), 'n'), td(Number(v.산돈백).toFixed(1), 'n'), td(FMT.eoks(e.앞반년억), 'n'), td(FMT.eoks(e.뒤반년억), 'n'), td(FMT.int(v.이긴번), 'n'), td(v.떨어진곳));
+      return tr;
+    }));
+  });
+}
+</script>
