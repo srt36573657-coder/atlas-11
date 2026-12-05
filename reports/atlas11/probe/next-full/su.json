@@ -1,6 +1,6 @@
 {
  "schema": "su-check-1",
- "at": "2026-12-04T11:12:02.381Z",
+ "at": "2026-12-05T00:29:37.974Z",
  "base": "https://aaa7377.com",
  "counts": {
   "pass": 963,
@@ -116,9 +116,9 @@
    "주식"
   ],
   "speed": {
-   "lcp": 700,
-   "cls": 0.341,
-   "pic": 688
+   "lcp": 680,
+   "cls": 0.784,
+   "pic": 673
   },
   "white": {
    "light #/": {
@@ -965,22 +965,22 @@
    "missO": 0
   },
   "s36": {
-   "all": 244,
+   "all": 248,
    "now": 24,
    "next": 21,
-   "s36": 199,
+   "s36": 203,
    "sn": true,
    "same": true,
    "empty": [],
    "data": "2026-12-04",
    "sp": {
-    "want": 199,
-    "chips": 199,
+    "want": 203,
+    "chips": 203,
     "got": 19
    },
    "ovl": {
-    "n": 19,
-    "sp": 19,
+    "n": 18,
+    "sp": 18,
     "top": [
      6,
      6,
@@ -1008,33 +1008,22 @@
     "rule": "s36-v3",
     "empty": 0,
     "mm": {
-     "n": 122,
+     "n": 126,
      "bad": 0
     },
     "mix": {
-     "n": 199,
+     "n": 203,
      "bad": 0
     },
     "themes": [
      "항공 11",
      "전선·전기장비 10",
-     "물류·운송 7",
-     "바이오 도구·서비스 6",
+     "정밀화학 7",
+     "물류·운송 6",
      "은행·카드 6"
     ]
    }
   },
-  "reopen": [
-   {
-    "hash": "#/k/g09",
-    "try": 1,
-    "status": 403,
-    "err": null,
-    "url": "https://aaa7377.com/su/?v=1796382974837#/k/g09",
-    "title": "aaa7377.com",
-    "body": "aaa7377.com\n\nWe are verifying your connection.\nThis will only take a few seconds.\n\nSecurity by Netlify\n\nChallenge ID: 01M90C9RVS9VJ8GVMZS865Y2G8"
-   }
-  ],
   "home1955": {
    "H": 1660,
    "fonts": [
