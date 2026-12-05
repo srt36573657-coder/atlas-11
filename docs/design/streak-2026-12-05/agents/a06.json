@@ -1,0 +1,418 @@
+{
+ "agent": 6,
+ "variant": "V06",
+ "seed": 606,
+ "main": {
+  "KOSPI": {
+   "전체": {
+    "days": 125,
+    "up_days": 65,
+    "down_days": 60,
+    "flat_days": 0,
+    "up_runs": 31,
+    "up_mean": 2.0968,
+    "up_max": 6,
+    "down_runs": 32,
+    "down_mean": 1.875,
+    "down_max": 7
+   },
+   "상승장": {
+    "days": 24,
+    "up_days": 9,
+    "down_days": 15,
+    "flat_days": 0,
+    "up_runs": 3,
+    "up_mean": 1.3333,
+    "up_max": 2,
+    "down_runs": 10,
+    "down_mean": 2.1,
+    "down_max": 7
+   },
+   "횡보장": {
+    "days": 35,
+    "up_days": 21,
+    "down_days": 14,
+    "flat_days": 0,
+    "up_runs": 10,
+    "up_mean": 2.5,
+    "up_max": 6,
+    "down_runs": 7,
+    "down_mean": 1.8571,
+    "down_max": 3
+   },
+   "하락장": {
+    "days": 66,
+    "up_days": 35,
+    "down_days": 31,
+    "flat_days": 0,
+    "up_runs": 18,
+    "up_mean": 2.0,
+    "up_max": 6,
+    "down_runs": 15,
+    "down_mean": 1.7333,
+    "down_max": 4
+   }
+  },
+  "KOSDAQ": {
+   "전체": {
+    "days": 125,
+    "up_days": 64,
+    "down_days": 61,
+    "flat_days": 0,
+    "up_runs": 34,
+    "up_mean": 1.8824,
+    "up_max": 5,
+    "down_runs": 35,
+    "down_mean": 1.7429,
+    "down_max": 6
+   },
+   "상승장": {
+    "days": 19,
+    "up_days": 7,
+    "down_days": 12,
+    "flat_days": 0,
+    "up_runs": 3,
+    "up_mean": 1.3333,
+    "up_max": 2,
+    "down_runs": 7,
+    "down_mean": 2.2857,
+    "down_max": 6
+   },
+   "횡보장": {
+    "days": 35,
+    "up_days": 23,
+    "down_days": 12,
+    "flat_days": 0,
+    "up_runs": 7,
+    "up_mean": 2.7143,
+    "up_max": 5,
+    "down_runs": 7,
+    "down_mean": 1.4286,
+    "down_max": 3
+   },
+   "하락장": {
+    "days": 71,
+    "up_days": 34,
+    "down_days": 37,
+    "flat_days": 0,
+    "up_runs": 24,
+    "up_mean": 1.7083,
+    "up_max": 5,
+    "down_runs": 21,
+    "down_mean": 1.6667,
+    "down_max": 3
+   }
+  },
+  "합침": {
+   "전체": {
+    "days": 250,
+    "up_days": 129,
+    "down_days": 121,
+    "flat_days": 0,
+    "up_runs": 65,
+    "up_mean": 1.9846,
+    "up_max": 6,
+    "down_runs": 67,
+    "down_mean": 1.806,
+    "down_max": 7
+   },
+   "상승장": {
+    "days": 43,
+    "up_days": 16,
+    "down_days": 27,
+    "flat_days": 0,
+    "up_runs": 6,
+    "up_mean": 1.3333,
+    "up_max": 2,
+    "down_runs": 17,
+    "down_mean": 2.1765,
+    "down_max": 7
+   },
+   "횡보장": {
+    "days": 70,
+    "up_days": 44,
+    "down_days": 26,
+    "flat_days": 0,
+    "up_runs": 17,
+    "up_mean": 2.5882,
+    "up_max": 6,
+    "down_runs": 14,
+    "down_mean": 1.6429,
+    "down_max": 3
+   },
+   "하락장": {
+    "days": 137,
+    "up_days": 69,
+    "down_days": 68,
+    "flat_days": 0,
+    "up_runs": 42,
+    "up_mean": 1.8333,
+    "up_max": 6,
+    "down_runs": 36,
+    "down_mean": 1.6944,
+    "down_max": 4
+   }
+  }
+ },
+ "variant_result": {
+  "KOSPI": {
+   "전체": {
+    "days": 125,
+    "up_days": 65,
+    "down_days": 60,
+    "flat_days": 0,
+    "up_runs": 31,
+    "up_mean": 2.0968,
+    "up_max": 6,
+    "down_runs": 32,
+    "down_mean": 1.875,
+    "down_max": 7
+   },
+   "상승장": {
+    "days": 32,
+    "up_days": 13,
+    "down_days": 19,
+    "flat_days": 0,
+    "up_runs": 3,
+    "up_mean": 1.3333,
+    "up_max": 2,
+    "down_runs": 13,
+    "down_mean": 2.0769,
+    "down_max": 7
+   },
+   "횡보장": {
+    "days": 29,
+    "up_days": 20,
+    "down_days": 9,
+    "flat_days": 0,
+    "up_runs": 9,
+    "up_mean": 2.3333,
+    "up_max": 6,
+    "down_runs": 3,
+    "down_mean": 1.3333,
+    "down_max": 2
+   },
+   "하락장": {
+    "days": 64,
+    "up_days": 32,
+    "down_days": 32,
+    "flat_days": 0,
+    "up_runs": 19,
+    "up_mean": 2.1053,
+    "up_max": 6,
+    "down_runs": 16,
+    "down_mean": 1.8125,
+    "down_max": 4
+   }
+  },
+  "KOSDAQ": {
+   "전체": {
+    "days": 125,
+    "up_days": 64,
+    "down_days": 61,
+    "flat_days": 0,
+    "up_runs": 34,
+    "up_mean": 1.8824,
+    "up_max": 5,
+    "down_runs": 35,
+    "down_mean": 1.7429,
+    "down_max": 6
+   },
+   "상승장": {
+    "days": 25,
+    "up_days": 14,
+    "down_days": 11,
+    "flat_days": 0,
+    "up_runs": 5,
+    "up_mean": 2.2,
+    "up_max": 5,
+    "down_runs": 7,
+    "down_mean": 2.2857,
+    "down_max": 6
+   },
+   "횡보장": {
+    "days": 24,
+    "up_days": 14,
+    "down_days": 10,
+    "flat_days": 0,
+    "up_runs": 5,
+    "up_mean": 2.6,
+    "up_max": 5,
+    "down_runs": 5,
+    "down_mean": 1.2,
+    "down_max": 2
+   },
+   "하락장": {
+    "days": 76,
+    "up_days": 36,
+    "down_days": 40,
+    "flat_days": 0,
+    "up_runs": 24,
+    "up_mean": 1.6667,
+    "up_max": 5,
+    "down_runs": 23,
+    "down_mean": 1.6957,
+    "down_max": 3
+   }
+  },
+  "합침": {
+   "전체": {
+    "days": 250,
+    "up_days": 129,
+    "down_days": 121,
+    "flat_days": 0,
+    "up_runs": 65,
+    "up_mean": 1.9846,
+    "up_max": 6,
+    "down_runs": 67,
+    "down_mean": 1.806,
+    "down_max": 7
+   },
+   "상승장": {
+    "days": 57,
+    "up_days": 27,
+    "down_days": 30,
+    "flat_days": 0,
+    "up_runs": 8,
+    "up_mean": 1.875,
+    "up_max": 5,
+    "down_runs": 20,
+    "down_mean": 2.15,
+    "down_max": 7
+   },
+   "횡보장": {
+    "days": 53,
+    "up_days": 34,
+    "down_days": 19,
+    "flat_days": 0,
+    "up_runs": 14,
+    "up_mean": 2.4286,
+    "up_max": 6,
+    "down_runs": 8,
+    "down_mean": 1.25,
+    "down_max": 2
+   },
+   "하락장": {
+    "days": 140,
+    "up_days": 68,
+    "down_days": 72,
+    "flat_days": 0,
+    "up_runs": 43,
+    "up_mean": 1.8605,
+    "up_max": 6,
+    "down_runs": 39,
+    "down_mean": 1.7436,
+    "down_max": 4
+   }
+  }
+ },
+ "boot": {
+  "KOSPI|전체": {
+   "up_lo": 1.6451612903225807,
+   "up_hi": 2.6451612903225805,
+   "down_lo": 1.4375,
+   "down_hi": 2.34375,
+   "up_gt_down": 0.759
+  },
+  "KOSPI|상승장": {
+   "up_lo": 1.0,
+   "up_hi": 2.0,
+   "down_lo": 1.1,
+   "down_hi": 3.3,
+   "up_gt_down": 0.11
+  },
+  "KOSPI|횡보장": {
+   "up_lo": 1.7,
+   "up_hi": 3.5,
+   "down_lo": 1.2857142857142858,
+   "down_hi": 2.4285714285714284,
+   "up_gt_down": 0.875
+  },
+  "KOSPI|하락장": {
+   "up_lo": 1.4444444444444444,
+   "up_hi": 2.6666666666666665,
+   "down_lo": 1.2666666666666666,
+   "down_hi": 2.2666666666666666,
+   "up_gt_down": 0.714
+  },
+  "KOSDAQ|전체": {
+   "up_lo": 1.5,
+   "up_hi": 2.3529411764705883,
+   "down_lo": 1.4285714285714286,
+   "down_hi": 2.1142857142857143,
+   "up_gt_down": 0.704
+  },
+  "KOSDAQ|상승장": {
+   "up_lo": 1.0,
+   "up_hi": 2.0,
+   "down_lo": 1.1428571428571428,
+   "down_hi": 3.857142857142857,
+   "up_gt_down": 0.095
+  },
+  "KOSDAQ|횡보장": {
+   "up_lo": 1.7142857142857142,
+   "up_hi": 3.7142857142857144,
+   "down_lo": 1.0,
+   "down_hi": 2.0035714285714255,
+   "up_gt_down": 0.977
+  },
+  "KOSDAQ|하락장": {
+   "up_lo": 1.2916666666666667,
+   "up_hi": 2.25,
+   "down_lo": 1.380952380952381,
+   "down_hi": 1.9523809523809523,
+   "up_gt_down": 0.571
+  },
+  "합침|전체": {
+   "up_lo": 1.676923076923077,
+   "up_hi": 2.338846153846154,
+   "down_lo": 1.537313432835821,
+   "down_hi": 2.1197761194029847,
+   "up_gt_down": 0.779
+  },
+  "합침|상승장": {
+   "up_lo": 1.0,
+   "up_hi": 1.6666666666666667,
+   "down_lo": 1.3529411764705883,
+   "down_hi": 3.1176470588235294,
+   "up_gt_down": 0.04
+  },
+  "합침|횡보장": {
+   "up_lo": 1.9411764705882353,
+   "up_hi": 3.354411764705881,
+   "down_lo": 1.2142857142857142,
+   "down_hi": 2.0714285714285716,
+   "up_gt_down": 0.991
+  },
+  "합침|하락장": {
+   "up_lo": 1.4761904761904763,
+   "up_hi": 2.2142857142857144,
+   "down_lo": 1.4444444444444444,
+   "down_hi": 1.9722222222222223,
+   "up_gt_down": 0.703
+  }
+ },
+ "shuffle": {
+  "KOSPI": {
+   "up_mean": 2.0682161077771486,
+   "up_lo": 1.7567567567567568,
+   "up_hi": 2.5,
+   "down_mean": 1.909719814691773,
+   "down_lo": 1.6216216216216217,
+   "down_hi": 2.3076923076923075,
+   "p_up_ge": 0.465,
+   "p_down_ge": 0.612
+  },
+  "KOSDAQ": {
+   "up_mean": 2.0306320004782696,
+   "up_lo": 1.7297297297297298,
+   "up_hi": 2.4615384615384617,
+   "down_mean": 1.9380699635283767,
+   "down_lo": 1.6486486486486487,
+   "down_hi": 2.261431623931622,
+   "p_up_ge": 0.828,
+   "p_down_ge": 0.895
+  }
+ },
+ "note_ko": "합침 기준 전체 구간에서 상승 연속일 평균은 1.9846일, 하락 연속일 평균은 1.806일로 나타났다."
+}

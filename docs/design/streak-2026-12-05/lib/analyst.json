@@ -1,0 +1,4040 @@
+{
+ "main": {
+  "KOSPI": {
+   "전체": {
+    "days": 125,
+    "up_days": 65,
+    "down_days": 60,
+    "flat_days": 0,
+    "up_runs": 31,
+    "up_mean": 2.0968,
+    "up_max": 6,
+    "down_runs": 32,
+    "down_mean": 1.875,
+    "down_max": 7
+   },
+   "상승장": {
+    "days": 24,
+    "up_days": 9,
+    "down_days": 15,
+    "flat_days": 0,
+    "up_runs": 3,
+    "up_mean": 1.3333,
+    "up_max": 2,
+    "down_runs": 10,
+    "down_mean": 2.1,
+    "down_max": 7
+   },
+   "횡보장": {
+    "days": 35,
+    "up_days": 21,
+    "down_days": 14,
+    "flat_days": 0,
+    "up_runs": 10,
+    "up_mean": 2.5,
+    "up_max": 6,
+    "down_runs": 7,
+    "down_mean": 1.8571,
+    "down_max": 3
+   },
+   "하락장": {
+    "days": 66,
+    "up_days": 35,
+    "down_days": 31,
+    "flat_days": 0,
+    "up_runs": 18,
+    "up_mean": 2.0,
+    "up_max": 6,
+    "down_runs": 15,
+    "down_mean": 1.7333,
+    "down_max": 4
+   }
+  },
+  "KOSDAQ": {
+   "전체": {
+    "days": 125,
+    "up_days": 64,
+    "down_days": 61,
+    "flat_days": 0,
+    "up_runs": 34,
+    "up_mean": 1.8824,
+    "up_max": 5,
+    "down_runs": 35,
+    "down_mean": 1.7429,
+    "down_max": 6
+   },
+   "상승장": {
+    "days": 19,
+    "up_days": 7,
+    "down_days": 12,
+    "flat_days": 0,
+    "up_runs": 3,
+    "up_mean": 1.3333,
+    "up_max": 2,
+    "down_runs": 7,
+    "down_mean": 2.2857,
+    "down_max": 6
+   },
+   "횡보장": {
+    "days": 35,
+    "up_days": 23,
+    "down_days": 12,
+    "flat_days": 0,
+    "up_runs": 7,
+    "up_mean": 2.7143,
+    "up_max": 5,
+    "down_runs": 7,
+    "down_mean": 1.4286,
+    "down_max": 3
+   },
+   "하락장": {
+    "days": 71,
+    "up_days": 34,
+    "down_days": 37,
+    "flat_days": 0,
+    "up_runs": 24,
+    "up_mean": 1.7083,
+    "up_max": 5,
+    "down_runs": 21,
+    "down_mean": 1.6667,
+    "down_max": 3
+   }
+  },
+  "합침": {
+   "전체": {
+    "days": 250,
+    "up_days": 129,
+    "down_days": 121,
+    "flat_days": 0,
+    "up_runs": 65,
+    "up_mean": 1.9846,
+    "up_max": 6,
+    "down_runs": 67,
+    "down_mean": 1.806,
+    "down_max": 7
+   },
+   "상승장": {
+    "days": 43,
+    "up_days": 16,
+    "down_days": 27,
+    "flat_days": 0,
+    "up_runs": 6,
+    "up_mean": 1.3333,
+    "up_max": 2,
+    "down_runs": 17,
+    "down_mean": 2.1765,
+    "down_max": 7
+   },
+   "횡보장": {
+    "days": 70,
+    "up_days": 44,
+    "down_days": 26,
+    "flat_days": 0,
+    "up_runs": 17,
+    "up_mean": 2.5882,
+    "up_max": 6,
+    "down_runs": 14,
+    "down_mean": 1.6429,
+    "down_max": 3
+   },
+   "하락장": {
+    "days": 137,
+    "up_days": 69,
+    "down_days": 68,
+    "flat_days": 0,
+    "up_runs": 42,
+    "up_mean": 1.8333,
+    "up_max": 6,
+    "down_runs": 36,
+    "down_mean": 1.6944,
+    "down_max": 4
+   }
+  }
+ },
+ "variants": {
+  "V01": {
+   "KOSPI": {
+    "전체": {
+     "days": 125,
+     "up_days": 65,
+     "down_days": 60,
+     "flat_days": 0,
+     "up_runs": 31,
+     "up_mean": 2.0968,
+     "up_max": 6,
+     "down_runs": 32,
+     "down_mean": 1.875,
+     "down_max": 7
+    },
+    "상승장": {
+     "days": 32,
+     "up_days": 15,
+     "down_days": 17,
+     "flat_days": 0,
+     "up_runs": 5,
+     "up_mean": 1.8,
+     "up_max": 3,
+     "down_runs": 12,
+     "down_mean": 2.0833,
+     "down_max": 7
+    },
+    "횡보장": {
+     "days": 21,
+     "up_days": 12,
+     "down_days": 9,
+     "flat_days": 0,
+     "up_runs": 6,
+     "up_mean": 2.8333,
+     "up_max": 6,
+     "down_runs": 4,
+     "down_mean": 1.75,
+     "down_max": 3
+    },
+    "하락장": {
+     "days": 72,
+     "up_days": 38,
+     "down_days": 34,
+     "flat_days": 0,
+     "up_runs": 20,
+     "up_mean": 1.95,
+     "up_max": 6,
+     "down_runs": 16,
+     "down_mean": 1.75,
+     "down_max": 4
+    }
+   },
+   "KOSDAQ": {
+    "전체": {
+     "days": 125,
+     "up_days": 64,
+     "down_days": 61,
+     "flat_days": 0,
+     "up_runs": 34,
+     "up_mean": 1.8824,
+     "up_max": 5,
+     "down_runs": 35,
+     "down_mean": 1.7429,
+     "down_max": 6
+    },
+    "상승장": {
+     "days": 23,
+     "up_days": 10,
+     "down_days": 13,
+     "flat_days": 0,
+     "up_runs": 4,
+     "up_mean": 1.5,
+     "up_max": 2,
+     "down_runs": 7,
+     "down_mean": 2.2857,
+     "down_max": 6
+    },
+    "횡보장": {
+     "days": 25,
+     "up_days": 16,
+     "down_days": 9,
+     "flat_days": 0,
+     "up_runs": 4,
+     "up_mean": 3.5,
+     "up_max": 5,
+     "down_runs": 6,
+     "down_mean": 1.1667,
+     "down_max": 2
+    },
+    "하락장": {
+     "days": 77,
+     "up_days": 38,
+     "down_days": 39,
+     "flat_days": 0,
+     "up_runs": 26,
+     "up_mean": 1.6923,
+     "up_max": 5,
+     "down_runs": 22,
+     "down_mean": 1.7273,
+     "down_max": 3
+    }
+   },
+   "합침": {
+    "전체": {
+     "days": 250,
+     "up_days": 129,
+     "down_days": 121,
+     "flat_days": 0,
+     "up_runs": 65,
+     "up_mean": 1.9846,
+     "up_max": 6,
+     "down_runs": 67,
+     "down_mean": 1.806,
+     "down_max": 7
+    },
+    "상승장": {
+     "days": 55,
+     "up_days": 25,
+     "down_days": 30,
+     "flat_days": 0,
+     "up_runs": 9,
+     "up_mean": 1.6667,
+     "up_max": 3,
+     "down_runs": 19,
+     "down_mean": 2.1579,
+     "down_max": 7
+    },
+    "횡보장": {
+     "days": 46,
+     "up_days": 28,
+     "down_days": 18,
+     "flat_days": 0,
+     "up_runs": 10,
+     "up_mean": 3.1,
+     "up_max": 6,
+     "down_runs": 10,
+     "down_mean": 1.4,
+     "down_max": 3
+    },
+    "하락장": {
+     "days": 149,
+     "up_days": 76,
+     "down_days": 73,
+     "flat_days": 0,
+     "up_runs": 46,
+     "up_mean": 1.8043,
+     "up_max": 6,
+     "down_runs": 38,
+     "down_mean": 1.7368,
+     "down_max": 4
+    }
+   }
+  },
+  "V02": {
+   "KOSPI": {
+    "전체": {
+     "days": 125,
+     "up_days": 65,
+     "down_days": 60,
+     "flat_days": 0,
+     "up_runs": 31,
+     "up_mean": 2.0968,
+     "up_max": 6,
+     "down_runs": 32,
+     "down_mean": 1.875,
+     "down_max": 7
+    },
+    "상승장": {
+     "days": 18,
+     "up_days": 7,
+     "down_days": 11,
+     "flat_days": 0,
+     "up_runs": 3,
+     "up_mean": 1.3333,
+     "up_max": 2,
+     "down_runs": 9,
+     "down_mean": 1.5556,
+     "down_max": 4
+    },
+    "횡보장": {
+     "days": 51,
+     "up_days": 29,
+     "down_days": 22,
+     "flat_days": 0,
+     "up_runs": 11,
+     "up_mean": 2.4545,
+     "up_max": 6,
+     "down_runs": 8,
+     "down_mean": 2.5,
+     "down_max": 7
+    },
+    "하락장": {
+     "days": 56,
+     "up_days": 29,
+     "down_days": 27,
+     "flat_days": 0,
+     "up_runs": 17,
+     "up_mean": 2.0,
+     "up_max": 6,
+     "down_runs": 15,
+     "down_mean": 1.7333,
+     "down_max": 4
+    }
+   },
+   "KOSDAQ": {
+    "전체": {
+     "days": 125,
+     "up_days": 64,
+     "down_days": 61,
+     "flat_days": 0,
+     "up_runs": 34,
+     "up_mean": 1.8824,
+     "up_max": 5,
+     "down_runs": 35,
+     "down_mean": 1.7429,
+     "down_max": 6
+    },
+    "상승장": {
+     "days": 19,
+     "up_days": 7,
+     "down_days": 12,
+     "flat_days": 0,
+     "up_runs": 3,
+     "up_mean": 1.3333,
+     "up_max": 2,
+     "down_runs": 7,
+     "down_mean": 2.2857,
+     "down_max": 6
+    },
+    "횡보장": {
+     "days": 36,
+     "up_days": 24,
+     "down_days": 12,
+     "flat_days": 0,
+     "up_runs": 8,
+     "up_mean": 3.0,
+     "up_max": 5,
+     "down_runs": 7,
+     "down_mean": 1.4286,
+     "down_max": 3
+    },
+    "하락장": {
+     "days": 70,
+     "up_days": 33,
+     "down_days": 37,
+     "flat_days": 0,
+     "up_runs": 23,
+     "up_mean": 1.5652,
+     "up_max": 5,
+     "down_runs": 21,
+     "down_mean": 1.6667,
+     "down_max": 3
+    }
+   },
+   "합침": {
+    "전체": {
+     "days": 250,
+     "up_days": 129,
+     "down_days": 121,
+     "flat_days": 0,
+     "up_runs": 65,
+     "up_mean": 1.9846,
+     "up_max": 6,
+     "down_runs": 67,
+     "down_mean": 1.806,
+     "down_max": 7
+    },
+    "상승장": {
+     "days": 37,
+     "up_days": 14,
+     "down_days": 23,
+     "flat_days": 0,
+     "up_runs": 6,
+     "up_mean": 1.3333,
+     "up_max": 2,
+     "down_runs": 16,
+     "down_mean": 1.875,
+     "down_max": 6
+    },
+    "횡보장": {
+     "days": 87,
+     "up_days": 53,
+     "down_days": 34,
+     "flat_days": 0,
+     "up_runs": 19,
+     "up_mean": 2.6842,
+     "up_max": 6,
+     "down_runs": 15,
+     "down_mean": 2.0,
+     "down_max": 7
+    },
+    "하락장": {
+     "days": 126,
+     "up_days": 62,
+     "down_days": 64,
+     "flat_days": 0,
+     "up_runs": 40,
+     "up_mean": 1.75,
+     "up_max": 6,
+     "down_runs": 36,
+     "down_mean": 1.6944,
+     "down_max": 4
+    }
+   }
+  },
+  "V03": {
+   "KOSPI": {
+    "전체": {
+     "days": 125,
+     "up_days": 65,
+     "down_days": 60,
+     "flat_days": 0,
+     "up_runs": 31,
+     "up_mean": 2.0968,
+     "up_max": 6,
+     "down_runs": 32,
+     "down_mean": 1.875,
+     "down_max": 7
+    },
+    "상승장": {
+     "days": 13,
+     "up_days": 6,
+     "down_days": 7,
+     "flat_days": 0,
+     "up_runs": 3,
+     "up_mean": 1.3333,
+     "up_max": 2,
+     "down_runs": 6,
+     "down_mean": 1.6667,
+     "down_max": 4
+    },
+    "횡보장": {
+     "days": 59,
+     "up_days": 30,
+     "down_days": 29,
+     "flat_days": 0,
+     "up_runs": 11,
+     "up_mean": 2.4545,
+     "up_max": 6,
+     "down_runs": 13,
+     "down_mean": 2.0769,
+     "down_max": 7
+    },
+    "하락장": {
+     "days": 53,
+     "up_days": 29,
+     "down_days": 24,
+     "flat_days": 0,
+     "up_runs": 17,
+     "up_mean": 2.0,
+     "up_max": 6,
+     "down_runs": 13,
+     "down_mean": 1.7692,
+     "down_max": 4
+    }
+   },
+   "KOSDAQ": {
+    "전체": {
+     "days": 125,
+     "up_days": 64,
+     "down_days": 61,
+     "flat_days": 0,
+     "up_runs": 34,
+     "up_mean": 1.8824,
+     "up_max": 5,
+     "down_runs": 35,
+     "down_mean": 1.7429,
+     "down_max": 6
+    },
+    "상승장": {
+     "days": 11,
+     "up_days": 3,
+     "down_days": 8,
+     "flat_days": 0,
+     "up_runs": 2,
+     "up_mean": 1.5,
+     "up_max": 2,
+     "down_runs": 4,
+     "down_mean": 3.0,
+     "down_max": 6
+    },
+    "횡보장": {
+     "days": 55,
+     "up_days": 33,
+     "down_days": 22,
+     "flat_days": 0,
+     "up_runs": 13,
+     "up_mean": 2.3077,
+     "up_max": 5,
+     "down_runs": 13,
+     "down_mean": 1.4615,
+     "down_max": 3
+    },
+    "하락장": {
+     "days": 59,
+     "up_days": 28,
+     "down_days": 31,
+     "flat_days": 0,
+     "up_runs": 19,
+     "up_mean": 1.6316,
+     "up_max": 5,
+     "down_runs": 18,
+     "down_mean": 1.6667,
+     "down_max": 3
+    }
+   },
+   "합침": {
+    "전체": {
+     "days": 250,
+     "up_days": 129,
+     "down_days": 121,
+     "flat_days": 0,
+     "up_runs": 65,
+     "up_mean": 1.9846,
+     "up_max": 6,
+     "down_runs": 67,
+     "down_mean": 1.806,
+     "down_max": 7
+    },
+    "상승장": {
+     "days": 24,
+     "up_days": 9,
+     "down_days": 15,
+     "flat_days": 0,
+     "up_runs": 5,
+     "up_mean": 1.4,
+     "up_max": 2,
+     "down_runs": 10,
+     "down_mean": 2.2,
+     "down_max": 6
+    },
+    "횡보장": {
+     "days": 114,
+     "up_days": 63,
+     "down_days": 51,
+     "flat_days": 0,
+     "up_runs": 24,
+     "up_mean": 2.375,
+     "up_max": 6,
+     "down_runs": 26,
+     "down_mean": 1.7692,
+     "down_max": 7
+    },
+    "하락장": {
+     "days": 112,
+     "up_days": 57,
+     "down_days": 55,
+     "flat_days": 0,
+     "up_runs": 36,
+     "up_mean": 1.8056,
+     "up_max": 6,
+     "down_runs": 31,
+     "down_mean": 1.7097,
+     "down_max": 4
+    }
+   }
+  },
+  "V04": {
+   "KOSPI": {
+    "전체": {
+     "days": 125,
+     "up_days": 65,
+     "down_days": 60,
+     "flat_days": 0,
+     "up_runs": 31,
+     "up_mean": 2.0968,
+     "up_max": 6,
+     "down_runs": 32,
+     "down_mean": 1.875,
+     "down_max": 7
+    },
+    "상승장": {
+     "days": 31,
+     "up_days": 14,
+     "down_days": 17,
+     "flat_days": 0,
+     "up_runs": 3,
+     "up_mean": 1.6667,
+     "up_max": 3,
+     "down_runs": 12,
+     "down_mean": 2.0,
+     "down_max": 7
+    },
+    "횡보장": {
+     "days": 33,
+     "up_days": 17,
+     "down_days": 16,
+     "flat_days": 0,
+     "up_runs": 9,
+     "up_mean": 2.0,
+     "up_max": 4,
+     "down_runs": 9,
+     "down_mean": 1.7778,
+     "down_max": 3
+    },
+    "하락장": {
+     "days": 61,
+     "up_days": 34,
+     "down_days": 27,
+     "flat_days": 0,
+     "up_runs": 19,
+     "up_mean": 2.2105,
+     "up_max": 6,
+     "down_runs": 11,
+     "down_mean": 1.8182,
+     "down_max": 4
+    }
+   },
+   "KOSDAQ": {
+    "전체": {
+     "days": 125,
+     "up_days": 64,
+     "down_days": 61,
+     "flat_days": 0,
+     "up_runs": 34,
+     "up_mean": 1.8824,
+     "up_max": 5,
+     "down_runs": 35,
+     "down_mean": 1.7429,
+     "down_max": 6
+    },
+    "상승장": {
+     "days": 24,
+     "up_days": 14,
+     "down_days": 10,
+     "flat_days": 0,
+     "up_runs": 4,
+     "up_mean": 2.25,
+     "up_max": 5,
+     "down_runs": 7,
+     "down_mean": 1.8571,
+     "down_max": 6
+    },
+    "횡보장": {
+     "days": 34,
+     "up_days": 16,
+     "down_days": 18,
+     "flat_days": 0,
+     "up_runs": 5,
+     "up_mean": 2.2,
+     "up_max": 5,
+     "down_runs": 10,
+     "down_mean": 1.7,
+     "down_max": 4
+    },
+    "하락장": {
+     "days": 67,
+     "up_days": 34,
+     "down_days": 33,
+     "flat_days": 0,
+     "up_runs": 25,
+     "up_mean": 1.76,
+     "up_max": 5,
+     "down_runs": 18,
+     "down_mean": 1.7222,
+     "down_max": 3
+    }
+   },
+   "합침": {
+    "전체": {
+     "days": 250,
+     "up_days": 129,
+     "down_days": 121,
+     "flat_days": 0,
+     "up_runs": 65,
+     "up_mean": 1.9846,
+     "up_max": 6,
+     "down_runs": 67,
+     "down_mean": 1.806,
+     "down_max": 7
+    },
+    "상승장": {
+     "days": 55,
+     "up_days": 28,
+     "down_days": 27,
+     "flat_days": 0,
+     "up_runs": 7,
+     "up_mean": 2.0,
+     "up_max": 5,
+     "down_runs": 19,
+     "down_mean": 1.9474,
+     "down_max": 7
+    },
+    "횡보장": {
+     "days": 67,
+     "up_days": 33,
+     "down_days": 34,
+     "flat_days": 0,
+     "up_runs": 14,
+     "up_mean": 2.0714,
+     "up_max": 5,
+     "down_runs": 19,
+     "down_mean": 1.7368,
+     "down_max": 4
+    },
+    "하락장": {
+     "days": 128,
+     "up_days": 68,
+     "down_days": 60,
+     "flat_days": 0,
+     "up_runs": 44,
+     "up_mean": 1.9545,
+     "up_max": 6,
+     "down_runs": 29,
+     "down_mean": 1.7586,
+     "down_max": 4
+    }
+   }
+  },
+  "V05": {
+   "KOSPI": {
+    "전체": {
+     "days": 125,
+     "up_days": 65,
+     "down_days": 60,
+     "flat_days": 0,
+     "up_runs": 31,
+     "up_mean": 2.0968,
+     "up_max": 6,
+     "down_runs": 32,
+     "down_mean": 1.875,
+     "down_max": 7
+    },
+    "상승장": {
+     "days": 31,
+     "up_days": 16,
+     "down_days": 15,
+     "flat_days": 0,
+     "up_runs": 8,
+     "up_mean": 2.0,
+     "up_max": 6,
+     "down_runs": 9,
+     "down_mean": 1.6667,
+     "down_max": 3
+    },
+    "횡보장": {
+     "days": 19,
+     "up_days": 6,
+     "down_days": 13,
+     "flat_days": 0,
+     "up_runs": 2,
+     "up_mean": 2.0,
+     "up_max": 3,
+     "down_runs": 7,
+     "down_mean": 1.5714,
+     "down_max": 3
+    },
+    "하락장": {
+     "days": 75,
+     "up_days": 43,
+     "down_days": 32,
+     "flat_days": 0,
+     "up_runs": 21,
+     "up_mean": 2.1429,
+     "up_max": 6,
+     "down_runs": 16,
+     "down_mean": 2.125,
+     "down_max": 7
+    }
+   },
+   "KOSDAQ": {
+    "전체": {
+     "days": 125,
+     "up_days": 64,
+     "down_days": 61,
+     "flat_days": 0,
+     "up_runs": 34,
+     "up_mean": 1.8824,
+     "up_max": 5,
+     "down_runs": 35,
+     "down_mean": 1.7429,
+     "down_max": 6
+    },
+    "상승장": {
+     "days": 5,
+     "up_days": 0,
+     "down_days": 5,
+     "flat_days": 0,
+     "up_runs": 0,
+     "up_mean": null,
+     "up_max": null,
+     "down_runs": 2,
+     "down_mean": 4.0,
+     "down_max": 6
+    },
+    "횡보장": {
+     "days": 33,
+     "up_days": 18,
+     "down_days": 15,
+     "flat_days": 0,
+     "up_runs": 8,
+     "up_mean": 1.875,
+     "up_max": 5,
+     "down_runs": 9,
+     "down_mean": 1.4444,
+     "down_max": 3
+    },
+    "하락장": {
+     "days": 87,
+     "up_days": 46,
+     "down_days": 41,
+     "flat_days": 0,
+     "up_runs": 26,
+     "up_mean": 1.8846,
+     "up_max": 5,
+     "down_runs": 24,
+     "down_mean": 1.6667,
+     "down_max": 4
+    }
+   },
+   "합침": {
+    "전체": {
+     "days": 250,
+     "up_days": 129,
+     "down_days": 121,
+     "flat_days": 0,
+     "up_runs": 65,
+     "up_mean": 1.9846,
+     "up_max": 6,
+     "down_runs": 67,
+     "down_mean": 1.806,
+     "down_max": 7
+    },
+    "상승장": {
+     "days": 36,
+     "up_days": 16,
+     "down_days": 20,
+     "flat_days": 0,
+     "up_runs": 8,
+     "up_mean": 2.0,
+     "up_max": 6,
+     "down_runs": 11,
+     "down_mean": 2.0909,
+     "down_max": 6
+    },
+    "횡보장": {
+     "days": 52,
+     "up_days": 24,
+     "down_days": 28,
+     "flat_days": 0,
+     "up_runs": 10,
+     "up_mean": 1.9,
+     "up_max": 5,
+     "down_runs": 16,
+     "down_mean": 1.5,
+     "down_max": 3
+    },
+    "하락장": {
+     "days": 162,
+     "up_days": 89,
+     "down_days": 73,
+     "flat_days": 0,
+     "up_runs": 47,
+     "up_mean": 2.0,
+     "up_max": 6,
+     "down_runs": 40,
+     "down_mean": 1.85,
+     "down_max": 7
+    }
+   }
+  },
+  "V06": {
+   "KOSPI": {
+    "전체": {
+     "days": 125,
+     "up_days": 65,
+     "down_days": 60,
+     "flat_days": 0,
+     "up_runs": 31,
+     "up_mean": 2.0968,
+     "up_max": 6,
+     "down_runs": 32,
+     "down_mean": 1.875,
+     "down_max": 7
+    },
+    "상승장": {
+     "days": 32,
+     "up_days": 13,
+     "down_days": 19,
+     "flat_days": 0,
+     "up_runs": 3,
+     "up_mean": 1.3333,
+     "up_max": 2,
+     "down_runs": 13,
+     "down_mean": 2.0769,
+     "down_max": 7
+    },
+    "횡보장": {
+     "days": 29,
+     "up_days": 20,
+     "down_days": 9,
+     "flat_days": 0,
+     "up_runs": 9,
+     "up_mean": 2.3333,
+     "up_max": 6,
+     "down_runs": 3,
+     "down_mean": 1.3333,
+     "down_max": 2
+    },
+    "하락장": {
+     "days": 64,
+     "up_days": 32,
+     "down_days": 32,
+     "flat_days": 0,
+     "up_runs": 19,
+     "up_mean": 2.1053,
+     "up_max": 6,
+     "down_runs": 16,
+     "down_mean": 1.8125,
+     "down_max": 4
+    }
+   },
+   "KOSDAQ": {
+    "전체": {
+     "days": 125,
+     "up_days": 64,
+     "down_days": 61,
+     "flat_days": 0,
+     "up_runs": 34,
+     "up_mean": 1.8824,
+     "up_max": 5,
+     "down_runs": 35,
+     "down_mean": 1.7429,
+     "down_max": 6
+    },
+    "상승장": {
+     "days": 25,
+     "up_days": 14,
+     "down_days": 11,
+     "flat_days": 0,
+     "up_runs": 5,
+     "up_mean": 2.2,
+     "up_max": 5,
+     "down_runs": 7,
+     "down_mean": 2.2857,
+     "down_max": 6
+    },
+    "횡보장": {
+     "days": 24,
+     "up_days": 14,
+     "down_days": 10,
+     "flat_days": 0,
+     "up_runs": 5,
+     "up_mean": 2.6,
+     "up_max": 5,
+     "down_runs": 5,
+     "down_mean": 1.2,
+     "down_max": 2
+    },
+    "하락장": {
+     "days": 76,
+     "up_days": 36,
+     "down_days": 40,
+     "flat_days": 0,
+     "up_runs": 24,
+     "up_mean": 1.6667,
+     "up_max": 5,
+     "down_runs": 23,
+     "down_mean": 1.6957,
+     "down_max": 3
+    }
+   },
+   "합침": {
+    "전체": {
+     "days": 250,
+     "up_days": 129,
+     "down_days": 121,
+     "flat_days": 0,
+     "up_runs": 65,
+     "up_mean": 1.9846,
+     "up_max": 6,
+     "down_runs": 67,
+     "down_mean": 1.806,
+     "down_max": 7
+    },
+    "상승장": {
+     "days": 57,
+     "up_days": 27,
+     "down_days": 30,
+     "flat_days": 0,
+     "up_runs": 8,
+     "up_mean": 1.875,
+     "up_max": 5,
+     "down_runs": 20,
+     "down_mean": 2.15,
+     "down_max": 7
+    },
+    "횡보장": {
+     "days": 53,
+     "up_days": 34,
+     "down_days": 19,
+     "flat_days": 0,
+     "up_runs": 14,
+     "up_mean": 2.4286,
+     "up_max": 6,
+     "down_runs": 8,
+     "down_mean": 1.25,
+     "down_max": 2
+    },
+    "하락장": {
+     "days": 140,
+     "up_days": 68,
+     "down_days": 72,
+     "flat_days": 0,
+     "up_runs": 43,
+     "up_mean": 1.8605,
+     "up_max": 6,
+     "down_runs": 39,
+     "down_mean": 1.7436,
+     "down_max": 4
+    }
+   }
+  },
+  "V07": {
+   "KOSPI": {
+    "전체": {
+     "days": 125,
+     "up_days": 65,
+     "down_days": 60,
+     "flat_days": 0,
+     "up_runs": 31,
+     "up_mean": 2.0968,
+     "up_max": 6,
+     "down_runs": 32,
+     "down_mean": 1.875,
+     "down_max": 7
+    },
+    "상승장": {
+     "days": 23,
+     "up_days": 15,
+     "down_days": 8,
+     "flat_days": 0,
+     "up_runs": 4,
+     "up_mean": 1.25,
+     "up_max": 2,
+     "down_runs": 8,
+     "down_mean": 2.625,
+     "down_max": 7
+    },
+    "횡보장": {
+     "days": 36,
+     "up_days": 18,
+     "down_days": 18,
+     "flat_days": 0,
+     "up_runs": 10,
+     "up_mean": 2.5,
+     "up_max": 6,
+     "down_runs": 9,
+     "down_mean": 1.6667,
+     "down_max": 4
+    },
+    "하락장": {
+     "days": 66,
+     "up_days": 32,
+     "down_days": 34,
+     "flat_days": 0,
+     "up_runs": 17,
+     "up_mean": 2.0588,
+     "up_max": 6,
+     "down_runs": 15,
+     "down_mean": 1.6,
+     "down_max": 3
+    }
+   },
+   "KOSDAQ": {
+    "전체": {
+     "days": 125,
+     "up_days": 64,
+     "down_days": 61,
+     "flat_days": 0,
+     "up_runs": 34,
+     "up_mean": 1.8824,
+     "up_max": 5,
+     "down_runs": 35,
+     "down_mean": 1.7429,
+     "down_max": 6
+    },
+    "상승장": {
+     "days": 20,
+     "up_days": 11,
+     "down_days": 9,
+     "flat_days": 0,
+     "up_runs": 4,
+     "up_mean": 1.5,
+     "up_max": 2,
+     "down_runs": 6,
+     "down_mean": 2.5,
+     "down_max": 6
+    },
+    "횡보장": {
+     "days": 35,
+     "up_days": 23,
+     "down_days": 12,
+     "flat_days": 0,
+     "up_runs": 8,
+     "up_mean": 3.0,
+     "up_max": 5,
+     "down_runs": 7,
+     "down_mean": 1.1429,
+     "down_max": 2
+    },
+    "하락장": {
+     "days": 70,
+     "up_days": 30,
+     "down_days": 40,
+     "flat_days": 0,
+     "up_runs": 22,
+     "up_mean": 1.5455,
+     "up_max": 5,
+     "down_runs": 22,
+     "down_mean": 1.7273,
+     "down_max": 3
+    }
+   },
+   "합침": {
+    "전체": {
+     "days": 250,
+     "up_days": 129,
+     "down_days": 121,
+     "flat_days": 0,
+     "up_runs": 65,
+     "up_mean": 1.9846,
+     "up_max": 6,
+     "down_runs": 67,
+     "down_mean": 1.806,
+     "down_max": 7
+    },
+    "상승장": {
+     "days": 43,
+     "up_days": 26,
+     "down_days": 17,
+     "flat_days": 0,
+     "up_runs": 8,
+     "up_mean": 1.375,
+     "up_max": 2,
+     "down_runs": 14,
+     "down_mean": 2.5714,
+     "down_max": 7
+    },
+    "횡보장": {
+     "days": 71,
+     "up_days": 41,
+     "down_days": 30,
+     "flat_days": 0,
+     "up_runs": 18,
+     "up_mean": 2.7222,
+     "up_max": 6,
+     "down_runs": 16,
+     "down_mean": 1.4375,
+     "down_max": 4
+    },
+    "하락장": {
+     "days": 136,
+     "up_days": 62,
+     "down_days": 74,
+     "flat_days": 0,
+     "up_runs": 39,
+     "up_mean": 1.7692,
+     "up_max": 6,
+     "down_runs": 37,
+     "down_mean": 1.6757,
+     "down_max": 3
+    }
+   }
+  },
+  "V08": {
+   "KOSPI": {
+    "전체": {
+     "days": 125,
+     "up_days": 65,
+     "down_days": 60,
+     "flat_days": 0,
+     "up_runs": 31,
+     "up_mean": 2.0968,
+     "up_max": 6,
+     "down_runs": 30,
+     "down_mean": 1.9,
+     "down_max": 7
+    },
+    "상승장": {
+     "days": 24,
+     "up_days": 9,
+     "down_days": 15,
+     "flat_days": 0,
+     "up_runs": 3,
+     "up_mean": 1.3333,
+     "up_max": 2,
+     "down_runs": 9,
+     "down_mean": 2.1111,
+     "down_max": 7
+    },
+    "횡보장": {
+     "days": 35,
+     "up_days": 21,
+     "down_days": 14,
+     "flat_days": 0,
+     "up_runs": 10,
+     "up_mean": 2.5,
+     "up_max": 6,
+     "down_runs": 6,
+     "down_mean": 2.0,
+     "down_max": 3
+    },
+    "하락장": {
+     "days": 66,
+     "up_days": 35,
+     "down_days": 31,
+     "flat_days": 0,
+     "up_runs": 18,
+     "up_mean": 2.0,
+     "up_max": 6,
+     "down_runs": 15,
+     "down_mean": 1.7333,
+     "down_max": 4
+    }
+   },
+   "KOSDAQ": {
+    "전체": {
+     "days": 125,
+     "up_days": 64,
+     "down_days": 61,
+     "flat_days": 0,
+     "up_runs": 34,
+     "up_mean": 1.8824,
+     "up_max": 5,
+     "down_runs": 33,
+     "down_mean": 1.7576,
+     "down_max": 6
+    },
+    "상승장": {
+     "days": 19,
+     "up_days": 7,
+     "down_days": 12,
+     "flat_days": 0,
+     "up_runs": 3,
+     "up_mean": 1.3333,
+     "up_max": 2,
+     "down_runs": 6,
+     "down_mean": 2.5,
+     "down_max": 6
+    },
+    "횡보장": {
+     "days": 35,
+     "up_days": 23,
+     "down_days": 12,
+     "flat_days": 0,
+     "up_runs": 7,
+     "up_mean": 2.7143,
+     "up_max": 5,
+     "down_runs": 7,
+     "down_mean": 1.4286,
+     "down_max": 3
+    },
+    "하락장": {
+     "days": 71,
+     "up_days": 34,
+     "down_days": 37,
+     "flat_days": 0,
+     "up_runs": 24,
+     "up_mean": 1.7083,
+     "up_max": 5,
+     "down_runs": 20,
+     "down_mean": 1.65,
+     "down_max": 3
+    }
+   },
+   "합침": {
+    "전체": {
+     "days": 250,
+     "up_days": 129,
+     "down_days": 121,
+     "flat_days": 0,
+     "up_runs": 65,
+     "up_mean": 1.9846,
+     "up_max": 6,
+     "down_runs": 63,
+     "down_mean": 1.8254,
+     "down_max": 7
+    },
+    "상승장": {
+     "days": 43,
+     "up_days": 16,
+     "down_days": 27,
+     "flat_days": 0,
+     "up_runs": 6,
+     "up_mean": 1.3333,
+     "up_max": 2,
+     "down_runs": 15,
+     "down_mean": 2.2667,
+     "down_max": 7
+    },
+    "횡보장": {
+     "days": 70,
+     "up_days": 44,
+     "down_days": 26,
+     "flat_days": 0,
+     "up_runs": 17,
+     "up_mean": 2.5882,
+     "up_max": 6,
+     "down_runs": 13,
+     "down_mean": 1.6923,
+     "down_max": 3
+    },
+    "하락장": {
+     "days": 137,
+     "up_days": 69,
+     "down_days": 68,
+     "flat_days": 0,
+     "up_runs": 42,
+     "up_mean": 1.8333,
+     "up_max": 6,
+     "down_runs": 35,
+     "down_mean": 1.6857,
+     "down_max": 4
+    }
+   }
+  },
+  "V09": {
+   "합친지수": {
+    "전체": {
+     "days": 125,
+     "up_days": 63,
+     "down_days": 62,
+     "flat_days": 0,
+     "up_runs": 29,
+     "up_mean": 2.1724,
+     "up_max": 6,
+     "down_runs": 30,
+     "down_mean": 2.0667,
+     "down_max": 6
+    },
+    "상승장": {
+     "days": 16,
+     "up_days": 4,
+     "down_days": 12,
+     "flat_days": 0,
+     "up_runs": 1,
+     "up_mean": 1.0,
+     "up_max": 1,
+     "down_runs": 6,
+     "down_mean": 2.8333,
+     "down_max": 6
+    },
+    "횡보장": {
+     "days": 36,
+     "up_days": 23,
+     "down_days": 13,
+     "flat_days": 0,
+     "up_runs": 7,
+     "up_mean": 2.5714,
+     "up_max": 5,
+     "down_runs": 6,
+     "down_mean": 1.6667,
+     "down_max": 3
+    },
+    "하락장": {
+     "days": 73,
+     "up_days": 36,
+     "down_days": 37,
+     "flat_days": 0,
+     "up_runs": 21,
+     "up_mean": 2.0952,
+     "up_max": 6,
+     "down_runs": 18,
+     "down_mean": 1.9444,
+     "down_max": 4
+    }
+   }
+  },
+  "V10": {
+   "KOSPI": {
+    "전체": {
+     "days": 244,
+     "up_days": 146,
+     "down_days": 98,
+     "flat_days": 0,
+     "up_runs": 58,
+     "up_mean": 2.5172,
+     "up_max": 12,
+     "down_runs": 58,
+     "down_mean": 1.6897,
+     "down_max": 7
+    },
+    "상승장": {
+     "days": 107,
+     "up_days": 66,
+     "down_days": 41,
+     "flat_days": 0,
+     "up_runs": 16,
+     "up_mean": 3.5625,
+     "up_max": 12,
+     "down_runs": 30,
+     "down_mean": 1.5667,
+     "down_max": 7
+    },
+    "횡보장": {
+     "days": 64,
+     "up_days": 42,
+     "down_days": 22,
+     "flat_days": 0,
+     "up_runs": 21,
+     "up_mean": 2.1905,
+     "up_max": 6,
+     "down_runs": 12,
+     "down_mean": 1.75,
+     "down_max": 3
+    },
+    "하락장": {
+     "days": 73,
+     "up_days": 38,
+     "down_days": 35,
+     "flat_days": 0,
+     "up_runs": 21,
+     "up_mean": 2.0476,
+     "up_max": 6,
+     "down_runs": 16,
+     "down_mean": 1.875,
+     "down_max": 4
+    }
+   },
+   "KOSDAQ": {
+    "전체": {
+     "days": 244,
+     "up_days": 128,
+     "down_days": 116,
+     "flat_days": 0,
+     "up_runs": 65,
+     "up_mean": 1.9692,
+     "up_max": 9,
+     "down_runs": 66,
+     "down_mean": 1.7576,
+     "down_max": 6
+    },
+    "상승장": {
+     "days": 67,
+     "up_days": 32,
+     "down_days": 35,
+     "flat_days": 0,
+     "up_runs": 13,
+     "up_mean": 1.5385,
+     "up_max": 4,
+     "down_runs": 22,
+     "down_mean": 1.9545,
+     "down_max": 6
+    },
+    "횡보장": {
+     "days": 90,
+     "up_days": 53,
+     "down_days": 37,
+     "flat_days": 0,
+     "up_runs": 21,
+     "up_mean": 2.3333,
+     "up_max": 6,
+     "down_runs": 22,
+     "down_mean": 1.6364,
+     "down_max": 5
+    },
+    "하락장": {
+     "days": 87,
+     "up_days": 43,
+     "down_days": 44,
+     "flat_days": 0,
+     "up_runs": 31,
+     "up_mean": 1.9032,
+     "up_max": 9,
+     "down_runs": 22,
+     "down_mean": 1.6818,
+     "down_max": 3
+    }
+   },
+   "합침": {
+    "전체": {
+     "days": 488,
+     "up_days": 274,
+     "down_days": 214,
+     "flat_days": 0,
+     "up_runs": 123,
+     "up_mean": 2.2276,
+     "up_max": 12,
+     "down_runs": 124,
+     "down_mean": 1.7258,
+     "down_max": 7
+    },
+    "상승장": {
+     "days": 174,
+     "up_days": 98,
+     "down_days": 76,
+     "flat_days": 0,
+     "up_runs": 29,
+     "up_mean": 2.6552,
+     "up_max": 12,
+     "down_runs": 52,
+     "down_mean": 1.7308,
+     "down_max": 7
+    },
+    "횡보장": {
+     "days": 154,
+     "up_days": 95,
+     "down_days": 59,
+     "flat_days": 0,
+     "up_runs": 42,
+     "up_mean": 2.2619,
+     "up_max": 6,
+     "down_runs": 34,
+     "down_mean": 1.6765,
+     "down_max": 5
+    },
+    "하락장": {
+     "days": 160,
+     "up_days": 81,
+     "down_days": 79,
+     "flat_days": 0,
+     "up_runs": 52,
+     "up_mean": 1.9615,
+     "up_max": 9,
+     "down_runs": 38,
+     "down_mean": 1.7632,
+     "down_max": 4
+    }
+   }
+  }
+ },
+ "boot": {
+  "KOSPI|전체": {
+   "up_lo": 1.6452,
+   "up_hi": 2.6774,
+   "down_lo": 1.4688,
+   "down_hi": 2.3438,
+   "up_gt_down": 0.738,
+   "n_up": 31,
+   "n_down": 32
+  },
+  "KOSPI|상승장": {
+   "up_lo": 1.0,
+   "up_hi": 2.0,
+   "down_lo": 1.1975,
+   "down_hi": 3.5,
+   "up_gt_down": 0.115,
+   "n_up": 3,
+   "n_down": 10
+  },
+  "KOSPI|횡보장": {
+   "up_lo": 1.7,
+   "up_hi": 3.5,
+   "down_lo": 1.2857,
+   "down_hi": 2.4286,
+   "up_gt_down": 0.867,
+   "n_up": 10,
+   "n_down": 7
+  },
+  "KOSPI|하락장": {
+   "up_lo": 1.4444,
+   "up_hi": 2.6667,
+   "down_lo": 1.3333,
+   "down_hi": 2.2667,
+   "up_gt_down": 0.73,
+   "n_up": 18,
+   "n_down": 15
+  },
+  "KOSDAQ|전체": {
+   "up_lo": 1.4706,
+   "up_hi": 2.3529,
+   "down_lo": 1.4279,
+   "down_hi": 2.115,
+   "up_gt_down": 0.638,
+   "n_up": 34,
+   "n_down": 35
+  },
+  "KOSDAQ|상승장": {
+   "up_lo": 1.0,
+   "up_hi": 2.0,
+   "down_lo": 1.1429,
+   "down_hi": 3.7143,
+   "up_gt_down": 0.087,
+   "n_up": 3,
+   "n_down": 7
+  },
+  "KOSDAQ|횡보장": {
+   "up_lo": 1.7143,
+   "up_hi": 4.0,
+   "down_lo": 1.0,
+   "down_hi": 2.0,
+   "up_gt_down": 0.987,
+   "n_up": 7,
+   "n_down": 7
+  },
+  "KOSDAQ|하락장": {
+   "up_lo": 1.25,
+   "up_hi": 2.2083,
+   "down_lo": 1.381,
+   "down_hi": 2.0,
+   "up_gt_down": 0.516,
+   "n_up": 24,
+   "n_down": 21
+  },
+  "합침|전체": {
+   "up_lo": 1.6769,
+   "up_hi": 2.3385,
+   "down_lo": 1.5373,
+   "down_hi": 2.1045,
+   "up_gt_down": 0.791,
+   "n_up": 65,
+   "n_down": 67
+  },
+  "합침|상승장": {
+   "up_lo": 1.0,
+   "up_hi": 1.6667,
+   "down_lo": 1.4118,
+   "down_hi": 3.1765,
+   "up_gt_down": 0.022,
+   "n_up": 6,
+   "n_down": 17
+  },
+  "합침|횡보장": {
+   "up_lo": 1.9397,
+   "up_hi": 3.3529,
+   "down_lo": 1.2857,
+   "down_hi": 2.0714,
+   "up_gt_down": 0.992,
+   "n_up": 17,
+   "n_down": 14
+  },
+  "합침|하락장": {
+   "up_lo": 1.4762,
+   "up_hi": 2.2619,
+   "down_lo": 1.4167,
+   "down_hi": 1.9444,
+   "up_gt_down": 0.737,
+   "n_up": 42,
+   "n_down": 36
+  }
+ },
+ "shuffle": {
+  "KOSPI": {
+   "actual_up": 2.0968,
+   "actual_down": 1.875,
+   "up_mean": 2.0678,
+   "up_lo": 1.7568,
+   "up_hi": 2.5,
+   "down_mean": 1.9098,
+   "down_lo": 1.6216,
+   "down_hi": 2.3077,
+   "p_up_ge": 0.475,
+   "p_down_ge": 0.603,
+   "coin_up": 2.0833,
+   "coin_down": 1.9231,
+   "p_up": 0.52
+  },
+  "KOSDAQ": {
+   "actual_up": 1.8824,
+   "actual_down": 1.7429,
+   "up_mean": 2.0274,
+   "up_lo": 1.6842,
+   "up_hi": 2.4615,
+   "down_mean": 1.9338,
+   "down_lo": 1.6053,
+   "down_hi": 2.3462,
+   "p_up_ge": 0.821,
+   "p_down_ge": 0.901,
+   "coin_up": 2.0492,
+   "coin_down": 1.9531,
+   "p_up": 0.512
+  }
+ },
+ "days": [
+  {
+   "날": "2026-06-05",
+   "코스피": 8160.59,
+   "코스닥": 1002.44,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "상승장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-06-08",
+   "코스피": 7484.41,
+   "코스닥": 911.39,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "상승장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-06-09",
+   "코스피": 8096.93,
+   "코스닥": 967.81,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "횡보장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-06-10",
+   "코스피": 7730.82,
+   "코스닥": 951.63,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "상승장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-06-11",
+   "코스피": 7763.95,
+   "코스닥": 996.93,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "횡보장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-06-12",
+   "코스피": 8123.62,
+   "코스닥": 1029.05,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "횡보장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-06-15",
+   "코스피": 8545.98,
+   "코스닥": 1034.03,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "횡보장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-06-16",
+   "코스피": 8726.6,
+   "코스닥": 1018.68,
+   "코스피방향": 1,
+   "코스닥방향": -1,
+   "코스피장": "상승장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-06-17",
+   "코스피": 8864.24,
+   "코스닥": 1031.96,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "상승장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-06-18",
+   "코스피": 9063.84,
+   "코스닥": 1000.93,
+   "코스피방향": 1,
+   "코스닥방향": -1,
+   "코스피장": "상승장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-06-19",
+   "코스피": 9052.42,
+   "코스닥": 966.59,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "상승장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-06-22",
+   "코스피": 9114.55,
+   "코스닥": 968.4,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "상승장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-06-23",
+   "코스피": 8203.84,
+   "코스닥": 891.52,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "상승장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-06-24",
+   "코스피": 8471.02,
+   "코스닥": 909.31,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "횡보장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-06-25",
+   "코스피": 8930.3,
+   "코스닥": 887.81,
+   "코스피방향": 1,
+   "코스닥방향": -1,
+   "코스피장": "상승장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-06-26",
+   "코스피": 8411.21,
+   "코스닥": 851.37,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "상승장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-06-29",
+   "코스피": 8394.65,
+   "코스닥": 920.57,
+   "코스피방향": -1,
+   "코스닥방향": 1,
+   "코스피장": "횡보장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-06-30",
+   "코스피": 8476.48,
+   "코스닥": 916.18,
+   "코스피방향": 1,
+   "코스닥방향": -1,
+   "코스피장": "횡보장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-07-01",
+   "코스피": 8303.41,
+   "코스닥": 929.35,
+   "코스피방향": -1,
+   "코스닥방향": 1,
+   "코스피장": "횡보장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-07-02",
+   "코스피": 7648.09,
+   "코스닥": 866.72,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-07-03",
+   "코스피": 8088.34,
+   "코스닥": 868.41,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-07-06",
+   "코스피": 8051.33,
+   "코스닥": 847.07,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "횡보장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-07-07",
+   "코스피": 7656.31,
+   "코스닥": 831.23,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "상승장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-07-08",
+   "코스피": 7246.79,
+   "코스닥": 785.0,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-07-09",
+   "코스피": 7291.91,
+   "코스닥": 794.0,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-07-10",
+   "코스피": 7475.94,
+   "코스닥": 837.43,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-07-13",
+   "코스피": 6806.93,
+   "코스닥": 799.36,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-07-14",
+   "코스피": 6856.83,
+   "코스닥": 783.98,
+   "코스피방향": 1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-07-15",
+   "코스피": 7284.41,
+   "코스닥": 829.43,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-07-16",
+   "코스피": 6820.6,
+   "코스닥": 791.84,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-07-20",
+   "코스피": 6516.27,
+   "코스닥": 749.64,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-07-21",
+   "코스피": 6747.95,
+   "코스닥": 753.34,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-07-22",
+   "코스피": 6797.7,
+   "코스닥": 751.09,
+   "코스피방향": 1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-07-23",
+   "코스피": 7096.89,
+   "코스닥": 790.28,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-07-24",
+   "코스피": 6690.62,
+   "코스닥": 748.22,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-07-27",
+   "코스피": 6755.75,
+   "코스닥": 764.86,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-07-28",
+   "코스피": 6023.66,
+   "코스닥": 705.85,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-07-29",
+   "코스피": 5663.24,
+   "코스닥": 662.68,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-07-30",
+   "코스피": 5593.56,
+   "코스닥": 644.78,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-07-31",
+   "코스피": 6595.45,
+   "코스닥": 719.76,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-08-03",
+   "코스피": 6257.45,
+   "코스닥": 737.35,
+   "코스피방향": -1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-08-04",
+   "코스피": 6358.95,
+   "코스닥": 780.72,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-08-05",
+   "코스피": 6598.26,
+   "코스닥": 799.59,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-08-06",
+   "코스피": 6296.38,
+   "코스닥": 801.67,
+   "코스피방향": -1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-08-07",
+   "코스피": 6258.77,
+   "코스닥": 798.81,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-08-10",
+   "코스피": 6299.66,
+   "코스닥": 854.47,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-08-11",
+   "코스피": 6345.53,
+   "코스닥": 857.84,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-08-12",
+   "코스피": 6579.04,
+   "코스닥": 858.91,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "상승장"
+  },
+  {
+   "날": "2026-08-13",
+   "코스피": 6813.34,
+   "코스닥": 861.37,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "횡보장",
+   "코스닥장": "상승장"
+  },
+  {
+   "날": "2026-08-14",
+   "코스피": 6977.94,
+   "코스닥": 864.65,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-08-18",
+   "코스피": 6869.83,
+   "코스닥": 834.2,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "횡보장",
+   "코스닥장": "상승장"
+  },
+  {
+   "날": "2026-08-19",
+   "코스피": 6471.17,
+   "코스닥": 824.46,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "상승장",
+   "코스닥장": "상승장"
+  },
+  {
+   "날": "2026-08-20",
+   "코스피": 6852.58,
+   "코스닥": 840.89,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "횡보장",
+   "코스닥장": "상승장"
+  },
+  {
+   "날": "2026-08-21",
+   "코스피": 6912.95,
+   "코스닥": 801.94,
+   "코스피방향": 1,
+   "코스닥방향": -1,
+   "코스피장": "횡보장",
+   "코스닥장": "상승장"
+  },
+  {
+   "날": "2026-08-24",
+   "코스피": 6696.96,
+   "코스닥": 813.33,
+   "코스피방향": -1,
+   "코스닥방향": 1,
+   "코스피장": "횡보장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-08-25",
+   "코스피": 6742.74,
+   "코스닥": 827.15,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "횡보장",
+   "코스닥장": "상승장"
+  },
+  {
+   "날": "2026-08-26",
+   "코스피": 6808.21,
+   "코스닥": 826.87,
+   "코스피방향": 1,
+   "코스닥방향": -1,
+   "코스피장": "횡보장",
+   "코스닥장": "상승장"
+  },
+  {
+   "날": "2026-08-27",
+   "코스피": 6912.37,
+   "코스닥": 837.65,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "상승장",
+   "코스닥장": "상승장"
+  },
+  {
+   "날": "2026-08-28",
+   "코스피": 6788.88,
+   "코스닥": 838.41,
+   "코스피방향": -1,
+   "코스닥방향": 1,
+   "코스피장": "상승장",
+   "코스닥장": "상승장"
+  },
+  {
+   "날": "2026-08-31",
+   "코스피": 6820.02,
+   "코스닥": 834.29,
+   "코스피방향": 1,
+   "코스닥방향": -1,
+   "코스피장": "상승장",
+   "코스닥장": "상승장"
+  },
+  {
+   "날": "2026-09-01",
+   "코스피": 6835.8,
+   "코스닥": 821.25,
+   "코스피방향": 1,
+   "코스닥방향": -1,
+   "코스피장": "횡보장",
+   "코스닥장": "상승장"
+  },
+  {
+   "날": "2026-09-02",
+   "코스피": 6562.72,
+   "코스닥": 803.98,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "상승장",
+   "코스닥장": "상승장"
+  },
+  {
+   "날": "2026-09-03",
+   "코스피": 6579.48,
+   "코스닥": 790.21,
+   "코스피방향": 1,
+   "코스닥방향": -1,
+   "코스피장": "횡보장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-09-04",
+   "코스피": 6687.21,
+   "코스닥": 813.5,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "횡보장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-09-07",
+   "코스피": 6995.39,
+   "코스닥": 822.19,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "상승장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-09-08",
+   "코스피": 6954.52,
+   "코스닥": 811.88,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "상승장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-09-09",
+   "코스피": 7051.64,
+   "코스닥": 830.37,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "상승장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-09-10",
+   "코스피": 7033.92,
+   "코스닥": 836.92,
+   "코스피방향": -1,
+   "코스닥방향": 1,
+   "코스피장": "상승장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-09-11",
+   "코스피": 6909.91,
+   "코스닥": 820.64,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "상승장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-09-14",
+   "코스피": 6684.37,
+   "코스닥": 806.79,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "횡보장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-09-15",
+   "코스피": 6627.26,
+   "코스닥": 812.41,
+   "코스피방향": -1,
+   "코스닥방향": 1,
+   "코스피장": "횡보장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-09-16",
+   "코스피": 6717.97,
+   "코스닥": 815.98,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "횡보장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-09-17",
+   "코스피": 6715.41,
+   "코스닥": 822.18,
+   "코스피방향": -1,
+   "코스닥방향": 1,
+   "코스피장": "횡보장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-09-18",
+   "코스피": 6894.23,
+   "코스닥": 827.12,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "횡보장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-09-21",
+   "코스피": 7007.72,
+   "코스닥": 836.27,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "횡보장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-09-22",
+   "코스피": 7017.91,
+   "코스닥": 834.38,
+   "코스피방향": 1,
+   "코스닥방향": -1,
+   "코스피장": "횡보장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-09-23",
+   "코스피": 7080.92,
+   "코스닥": 844.48,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "횡보장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-09-28",
+   "코스피": 6889.74,
+   "코스닥": 846.58,
+   "코스피방향": -1,
+   "코스닥방향": 1,
+   "코스피장": "횡보장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-09-29",
+   "코스피": 6870.81,
+   "코스닥": 849.8,
+   "코스피방향": -1,
+   "코스닥방향": 1,
+   "코스피장": "횡보장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-09-30",
+   "코스피": 6838.04,
+   "코스닥": 855.91,
+   "코스피방향": -1,
+   "코스닥방향": 1,
+   "코스피장": "횡보장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-10-01",
+   "코스피": 6971.35,
+   "코스닥": 894.29,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "횡보장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-10-02",
+   "코스피": 7003.74,
+   "코스닥": 893.29,
+   "코스피방향": 1,
+   "코스닥방향": -1,
+   "코스피장": "횡보장",
+   "코스닥장": "상승장"
+  },
+  {
+   "날": "2026-10-06",
+   "코스피": 6941.39,
+   "코스닥": 919.92,
+   "코스피방향": -1,
+   "코스닥방향": 1,
+   "코스피장": "상승장",
+   "코스닥장": "상승장"
+  },
+  {
+   "날": "2026-10-07",
+   "코스피": 6803.9,
+   "코스닥": 898.43,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "상승장",
+   "코스닥장": "상승장"
+  },
+  {
+   "날": "2026-10-08",
+   "코스피": 6625.93,
+   "코스닥": 892.27,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "횡보장",
+   "코스닥장": "상승장"
+  },
+  {
+   "날": "2026-10-12",
+   "코스피": 6384.24,
+   "코스닥": 849.19,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "상승장"
+  },
+  {
+   "날": "2026-10-13",
+   "코스피": 6035.35,
+   "코스닥": 837.03,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-10-14",
+   "코스피": 6008.81,
+   "코스닥": 823.88,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-10-15",
+   "코스피": 5554.22,
+   "코스닥": 760.82,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-10-16",
+   "코스피": 5668.05,
+   "코스닥": 794.78,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-10-19",
+   "코스피": 5768.01,
+   "코스닥": 808.89,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-10-20",
+   "코스피": 5552.74,
+   "코스닥": 781.97,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-10-21",
+   "코스피": 5735.66,
+   "코스닥": 792.76,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-10-22",
+   "코스피": 5533.77,
+   "코스닥": 764.1,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-10-23",
+   "코스피": 5550.3,
+   "코스닥": 751.69,
+   "코스피방향": 1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-10-26",
+   "코스피": 5469.47,
+   "코스닥": 727.21,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-10-27",
+   "코스피": 5638.34,
+   "코스닥": 743.83,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-10-28",
+   "코스피": 6012.44,
+   "코스닥": 771.28,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-10-29",
+   "코스피": 5937.66,
+   "코스닥": 753.23,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-10-30",
+   "코스피": 5730.74,
+   "코스닥": 724.38,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-11-02",
+   "코스피": 5859.08,
+   "코스닥": 734.36,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-11-03",
+   "코스피": 5648.79,
+   "코스닥": 704.39,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-11-04",
+   "코스피": 5683.8,
+   "코스닥": 714.95,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-11-05",
+   "코스피": 5383.8,
+   "코스닥": 678.41,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-11-06",
+   "코스피": 5059.69,
+   "코스닥": 644.27,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-11-09",
+   "코스피": 5018.85,
+   "코스닥": 638.97,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-11-10",
+   "코스피": 5239.13,
+   "코스닥": 667.61,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-11-11",
+   "코스피": 5375.36,
+   "코스닥": 705.1,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-11-12",
+   "코스피": 5342.73,
+   "코스닥": 696.53,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-11-13",
+   "코스피": 5290.53,
+   "코스닥": 699.66,
+   "코스피방향": -1,
+   "코스닥방향": 1,
+   "코스피장": "횡보장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-11-16",
+   "코스피": 5100.5,
+   "코스닥": 665.65,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-11-17",
+   "코스피": 4968.48,
+   "코스닥": 650.06,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-11-18",
+   "코스피": 5067.44,
+   "코스닥": 662.81,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-11-19",
+   "코스피": 5137.89,
+   "코스닥": 684.81,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-11-20",
+   "코스피": 4869.96,
+   "코스닥": 645.68,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-11-23",
+   "코스피": 4708.54,
+   "코스닥": 635.45,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-11-24",
+   "코스피": 5006.03,
+   "코스닥": 665.88,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-11-25",
+   "코스피": 4697.51,
+   "코스닥": 650.64,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-11-26",
+   "코스피": 4711.21,
+   "코스닥": 655.71,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-11-27",
+   "코스피": 4915.68,
+   "코스닥": 708.99,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "하락장"
+  },
+  {
+   "날": "2026-11-30",
+   "코스피": 5221.17,
+   "코스닥": 736.55,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-12-01",
+   "코스피": 5284.58,
+   "코스닥": 731.72,
+   "코스피방향": 1,
+   "코스닥방향": -1,
+   "코스피장": "하락장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-12-02",
+   "코스피": 5348.86,
+   "코스닥": 732.2,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-12-03",
+   "코스피": 5518.27,
+   "코스닥": 756.13,
+   "코스피방향": 1,
+   "코스닥방향": 1,
+   "코스피장": "하락장",
+   "코스닥장": "횡보장"
+  },
+  {
+   "날": "2026-12-04",
+   "코스피": 5241.55,
+   "코스닥": 711.39,
+   "코스피방향": -1,
+   "코스닥방향": -1,
+   "코스피장": "횡보장",
+   "코스닥장": "상승장"
+  }
+ ],
+ "runs": [
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-06-05",
+   "끝": "2026-06-08",
+   "날수": 2,
+   "장": "상승장",
+   "처음바뀜": -0.1337
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-06-09",
+   "끝": "2026-06-09",
+   "날수": 1,
+   "장": "횡보장",
+   "처음바뀜": 0.0818
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-06-10",
+   "끝": "2026-06-10",
+   "날수": 1,
+   "장": "상승장",
+   "처음바뀜": -0.0452
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-06-11",
+   "끝": "2026-06-18",
+   "날수": 6,
+   "장": "횡보장",
+   "처음바뀜": 0.1724
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-06-19",
+   "끝": "2026-06-19",
+   "날수": 1,
+   "장": "상승장",
+   "처음바뀜": -0.0013
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-06-22",
+   "끝": "2026-06-22",
+   "날수": 1,
+   "장": "상승장",
+   "처음바뀜": 0.0069
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-06-23",
+   "끝": "2026-06-23",
+   "날수": 1,
+   "장": "상승장",
+   "처음바뀜": -0.0999
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-06-24",
+   "끝": "2026-06-25",
+   "날수": 2,
+   "장": "횡보장",
+   "처음바뀜": 0.0886
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-06-26",
+   "끝": "2026-06-29",
+   "날수": 2,
+   "장": "상승장",
+   "처음바뀜": -0.06
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-06-30",
+   "끝": "2026-06-30",
+   "날수": 1,
+   "장": "횡보장",
+   "처음바뀜": 0.0097
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-07-01",
+   "끝": "2026-07-02",
+   "날수": 2,
+   "장": "횡보장",
+   "처음바뀜": -0.0977
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-07-03",
+   "끝": "2026-07-03",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": 0.0576
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-07-06",
+   "끝": "2026-07-08",
+   "날수": 3,
+   "장": "횡보장",
+   "처음바뀜": -0.104
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-07-09",
+   "끝": "2026-07-10",
+   "날수": 2,
+   "장": "하락장",
+   "처음바뀜": 0.0316
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-07-13",
+   "끝": "2026-07-13",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": -0.0895
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-07-14",
+   "끝": "2026-07-15",
+   "날수": 2,
+   "장": "하락장",
+   "처음바뀜": 0.0701
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-07-16",
+   "끝": "2026-07-20",
+   "날수": 2,
+   "장": "하락장",
+   "처음바뀜": -0.1054
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-07-21",
+   "끝": "2026-07-23",
+   "날수": 3,
+   "장": "하락장",
+   "처음바뀜": 0.0891
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-07-24",
+   "끝": "2026-07-24",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": -0.0572
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-07-27",
+   "끝": "2026-07-27",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": 0.0097
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-07-28",
+   "끝": "2026-07-30",
+   "날수": 3,
+   "장": "하락장",
+   "처음바뀜": -0.172
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-07-31",
+   "끝": "2026-07-31",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": 0.1791
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-08-03",
+   "끝": "2026-08-03",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": -0.0512
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-08-04",
+   "끝": "2026-08-05",
+   "날수": 2,
+   "장": "하락장",
+   "처음바뀜": 0.0545
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-08-06",
+   "끝": "2026-08-07",
+   "날수": 2,
+   "장": "하락장",
+   "처음바뀜": -0.0515
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-08-10",
+   "끝": "2026-08-14",
+   "날수": 5,
+   "장": "하락장",
+   "처음바뀜": 0.1149
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-08-18",
+   "끝": "2026-08-19",
+   "날수": 2,
+   "장": "횡보장",
+   "처음바뀜": -0.0726
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-08-20",
+   "끝": "2026-08-21",
+   "날수": 2,
+   "장": "횡보장",
+   "처음바뀜": 0.0683
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-08-24",
+   "끝": "2026-08-24",
+   "날수": 1,
+   "장": "횡보장",
+   "처음바뀜": -0.0312
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-08-25",
+   "끝": "2026-08-27",
+   "날수": 3,
+   "장": "횡보장",
+   "처음바뀜": 0.0322
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-08-28",
+   "끝": "2026-08-28",
+   "날수": 1,
+   "장": "상승장",
+   "처음바뀜": -0.0179
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-08-31",
+   "끝": "2026-09-01",
+   "날수": 2,
+   "장": "상승장",
+   "처음바뀜": 0.0069
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-09-02",
+   "끝": "2026-09-02",
+   "날수": 1,
+   "장": "상승장",
+   "처음바뀜": -0.0399
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-09-03",
+   "끝": "2026-09-07",
+   "날수": 3,
+   "장": "횡보장",
+   "처음바뀜": 0.0659
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-09-08",
+   "끝": "2026-09-08",
+   "날수": 1,
+   "장": "상승장",
+   "처음바뀜": -0.0058
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-09-09",
+   "끝": "2026-09-09",
+   "날수": 1,
+   "장": "상승장",
+   "처음바뀜": 0.014
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-09-10",
+   "끝": "2026-09-15",
+   "날수": 4,
+   "장": "상승장",
+   "처음바뀜": -0.0602
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-09-16",
+   "끝": "2026-09-16",
+   "날수": 1,
+   "장": "횡보장",
+   "처음바뀜": 0.0137
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-09-17",
+   "끝": "2026-09-17",
+   "날수": 1,
+   "장": "횡보장",
+   "처음바뀜": -0.0004
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-09-18",
+   "끝": "2026-09-23",
+   "날수": 4,
+   "장": "횡보장",
+   "처음바뀜": 0.0544
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-09-28",
+   "끝": "2026-09-30",
+   "날수": 3,
+   "장": "횡보장",
+   "처음바뀜": -0.0343
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-10-01",
+   "끝": "2026-10-02",
+   "날수": 2,
+   "장": "횡보장",
+   "처음바뀜": 0.0242
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-10-06",
+   "끝": "2026-10-15",
+   "날수": 7,
+   "장": "상승장",
+   "처음바뀜": -0.207
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-10-16",
+   "끝": "2026-10-19",
+   "날수": 2,
+   "장": "하락장",
+   "처음바뀜": 0.0385
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-10-20",
+   "끝": "2026-10-20",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": -0.0373
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-10-21",
+   "끝": "2026-10-21",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": 0.0329
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-10-22",
+   "끝": "2026-10-22",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": -0.0352
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-10-23",
+   "끝": "2026-10-23",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": 0.003
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-10-26",
+   "끝": "2026-10-26",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": -0.0146
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-10-27",
+   "끝": "2026-10-28",
+   "날수": 2,
+   "장": "하락장",
+   "처음바뀜": 0.0993
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-10-29",
+   "끝": "2026-10-30",
+   "날수": 2,
+   "장": "하락장",
+   "처음바뀜": -0.0469
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-11-02",
+   "끝": "2026-11-02",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": 0.0224
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-11-03",
+   "끝": "2026-11-03",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": -0.0359
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-11-04",
+   "끝": "2026-11-04",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": 0.0062
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-11-05",
+   "끝": "2026-11-09",
+   "날수": 3,
+   "장": "하락장",
+   "처음바뀜": -0.117
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-11-10",
+   "끝": "2026-11-11",
+   "날수": 2,
+   "장": "하락장",
+   "처음바뀜": 0.071
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-11-12",
+   "끝": "2026-11-17",
+   "날수": 4,
+   "장": "하락장",
+   "처음바뀜": -0.0757
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-11-18",
+   "끝": "2026-11-19",
+   "날수": 2,
+   "장": "하락장",
+   "처음바뀜": 0.0341
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-11-20",
+   "끝": "2026-11-23",
+   "날수": 2,
+   "장": "하락장",
+   "처음바뀜": -0.0836
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-11-24",
+   "끝": "2026-11-24",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": 0.0632
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-11-25",
+   "끝": "2026-11-25",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": -0.0616
+  },
+  {
+   "지수": "코스피",
+   "방향": "오름",
+   "시작": "2026-11-26",
+   "끝": "2026-12-03",
+   "날수": 6,
+   "장": "하락장",
+   "처음바뀜": 0.1747
+  },
+  {
+   "지수": "코스피",
+   "방향": "내림",
+   "시작": "2026-12-04",
+   "끝": "2026-12-04",
+   "날수": 1,
+   "장": "횡보장",
+   "처음바뀜": -0.0501
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-06-05",
+   "끝": "2026-06-08",
+   "날수": 2,
+   "장": "하락장",
+   "처음바뀜": -0.1318
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-06-09",
+   "끝": "2026-06-09",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": 0.0619
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-06-10",
+   "끝": "2026-06-10",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": -0.0167
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-06-11",
+   "끝": "2026-06-15",
+   "날수": 3,
+   "장": "하락장",
+   "처음바뀜": 0.0866
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-06-16",
+   "끝": "2026-06-16",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": -0.0148
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-06-17",
+   "끝": "2026-06-17",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": 0.013
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-06-18",
+   "끝": "2026-06-19",
+   "날수": 2,
+   "장": "하락장",
+   "처음바뀜": -0.0633
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-06-22",
+   "끝": "2026-06-22",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": 0.0019
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-06-23",
+   "끝": "2026-06-23",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": -0.0794
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-06-24",
+   "끝": "2026-06-24",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": 0.02
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-06-25",
+   "끝": "2026-06-26",
+   "날수": 2,
+   "장": "하락장",
+   "처음바뀜": -0.0637
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-06-29",
+   "끝": "2026-06-29",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": 0.0813
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-06-30",
+   "끝": "2026-06-30",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": -0.0048
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-07-01",
+   "끝": "2026-07-01",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": 0.0144
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-07-02",
+   "끝": "2026-07-02",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": -0.0674
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-07-03",
+   "끝": "2026-07-03",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": 0.0019
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-07-06",
+   "끝": "2026-07-08",
+   "날수": 3,
+   "장": "하락장",
+   "처음바뀜": -0.096
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-07-09",
+   "끝": "2026-07-10",
+   "날수": 2,
+   "장": "하락장",
+   "처음바뀜": 0.0668
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-07-13",
+   "끝": "2026-07-14",
+   "날수": 2,
+   "장": "하락장",
+   "처음바뀜": -0.0638
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-07-15",
+   "끝": "2026-07-15",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": 0.058
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-07-16",
+   "끝": "2026-07-20",
+   "날수": 2,
+   "장": "하락장",
+   "처음바뀜": -0.0962
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-07-21",
+   "끝": "2026-07-21",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": 0.0049
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-07-22",
+   "끝": "2026-07-22",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": -0.003
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-07-23",
+   "끝": "2026-07-23",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": 0.0522
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-07-24",
+   "끝": "2026-07-24",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": -0.0532
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-07-27",
+   "끝": "2026-07-27",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": 0.0222
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-07-28",
+   "끝": "2026-07-30",
+   "날수": 3,
+   "장": "하락장",
+   "처음바뀜": -0.157
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-07-31",
+   "끝": "2026-08-06",
+   "날수": 5,
+   "장": "하락장",
+   "처음바뀜": 0.2433
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-08-07",
+   "끝": "2026-08-07",
+   "날수": 1,
+   "장": "횡보장",
+   "처음바뀜": -0.0036
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-08-10",
+   "끝": "2026-08-14",
+   "날수": 5,
+   "장": "횡보장",
+   "처음바뀜": 0.0824
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-08-18",
+   "끝": "2026-08-19",
+   "날수": 2,
+   "장": "상승장",
+   "처음바뀜": -0.0465
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-08-20",
+   "끝": "2026-08-20",
+   "날수": 1,
+   "장": "상승장",
+   "처음바뀜": 0.0199
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-08-21",
+   "끝": "2026-08-21",
+   "날수": 1,
+   "장": "상승장",
+   "처음바뀜": -0.0463
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-08-24",
+   "끝": "2026-08-25",
+   "날수": 2,
+   "장": "횡보장",
+   "처음바뀜": 0.0314
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-08-26",
+   "끝": "2026-08-26",
+   "날수": 1,
+   "장": "상승장",
+   "처음바뀜": -0.0003
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-08-27",
+   "끝": "2026-08-28",
+   "날수": 2,
+   "장": "상승장",
+   "처음바뀜": 0.014
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-08-31",
+   "끝": "2026-09-03",
+   "날수": 4,
+   "장": "상승장",
+   "처음바뀜": -0.0575
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-09-04",
+   "끝": "2026-09-07",
+   "날수": 2,
+   "장": "횡보장",
+   "처음바뀜": 0.0405
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-09-08",
+   "끝": "2026-09-08",
+   "날수": 1,
+   "장": "횡보장",
+   "처음바뀜": -0.0125
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-09-09",
+   "끝": "2026-09-10",
+   "날수": 2,
+   "장": "횡보장",
+   "처음바뀜": 0.0308
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-09-11",
+   "끝": "2026-09-14",
+   "날수": 2,
+   "장": "횡보장",
+   "처음바뀜": -0.036
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-09-15",
+   "끝": "2026-09-21",
+   "날수": 5,
+   "장": "하락장",
+   "처음바뀜": 0.0365
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-09-22",
+   "끝": "2026-09-22",
+   "날수": 1,
+   "장": "횡보장",
+   "처음바뀜": -0.0023
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-09-23",
+   "끝": "2026-10-01",
+   "날수": 5,
+   "장": "횡보장",
+   "처음바뀜": 0.0718
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-10-02",
+   "끝": "2026-10-02",
+   "날수": 1,
+   "장": "상승장",
+   "처음바뀜": -0.0011
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-10-06",
+   "끝": "2026-10-06",
+   "날수": 1,
+   "장": "상승장",
+   "처음바뀜": 0.0298
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-10-07",
+   "끝": "2026-10-15",
+   "날수": 6,
+   "장": "상승장",
+   "처음바뀜": -0.1729
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-10-16",
+   "끝": "2026-10-19",
+   "날수": 2,
+   "장": "하락장",
+   "처음바뀜": 0.0632
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-10-20",
+   "끝": "2026-10-20",
+   "날수": 1,
+   "장": "횡보장",
+   "처음바뀜": -0.0333
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-10-21",
+   "끝": "2026-10-21",
+   "날수": 1,
+   "장": "횡보장",
+   "처음바뀜": 0.0138
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-10-22",
+   "끝": "2026-10-26",
+   "날수": 3,
+   "장": "횡보장",
+   "처음바뀜": -0.0827
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-10-27",
+   "끝": "2026-10-28",
+   "날수": 2,
+   "장": "하락장",
+   "처음바뀜": 0.0606
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-10-29",
+   "끝": "2026-10-30",
+   "날수": 2,
+   "장": "하락장",
+   "처음바뀜": -0.0608
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-11-02",
+   "끝": "2026-11-02",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": 0.0138
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-11-03",
+   "끝": "2026-11-03",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": -0.0408
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-11-04",
+   "끝": "2026-11-04",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": 0.015
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-11-05",
+   "끝": "2026-11-09",
+   "날수": 3,
+   "장": "하락장",
+   "처음바뀜": -0.1063
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-11-10",
+   "끝": "2026-11-11",
+   "날수": 2,
+   "장": "하락장",
+   "처음바뀜": 0.1035
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-11-12",
+   "끝": "2026-11-12",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": -0.0122
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-11-13",
+   "끝": "2026-11-13",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": 0.0045
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-11-16",
+   "끝": "2026-11-17",
+   "날수": 2,
+   "장": "하락장",
+   "처음바뀜": -0.0709
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-11-18",
+   "끝": "2026-11-19",
+   "날수": 2,
+   "장": "하락장",
+   "처음바뀜": 0.0535
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-11-20",
+   "끝": "2026-11-23",
+   "날수": 2,
+   "장": "하락장",
+   "처음바뀜": -0.0721
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-11-24",
+   "끝": "2026-11-24",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": 0.0479
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-11-25",
+   "끝": "2026-11-25",
+   "날수": 1,
+   "장": "하락장",
+   "처음바뀜": -0.0229
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-11-26",
+   "끝": "2026-11-30",
+   "날수": 3,
+   "장": "하락장",
+   "처음바뀜": 0.132
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-12-01",
+   "끝": "2026-12-01",
+   "날수": 1,
+   "장": "횡보장",
+   "처음바뀜": -0.0066
+  },
+  {
+   "지수": "코스닥",
+   "방향": "오름",
+   "시작": "2026-12-02",
+   "끝": "2026-12-03",
+   "날수": 2,
+   "장": "횡보장",
+   "처음바뀜": 0.0334
+  },
+  {
+   "지수": "코스닥",
+   "방향": "내림",
+   "시작": "2026-12-04",
+   "끝": "2026-12-04",
+   "날수": 1,
+   "장": "상승장",
+   "처음바뀜": -0.0592
+  }
+ ],
+ "window": [
+  "2026-06-05",
+  "2026-12-04"
+ ],
+ "n": 125
+}

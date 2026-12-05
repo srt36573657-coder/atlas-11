@@ -1,0 +1,472 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+/* VOICE work · IDEA 장날마다 빨강 · 파랑 칸이 이어지는 줄 · PICTURE 장마다 오름 · 내림 막대와 천 번 폭 · COLOUR 빨강 오름 · 파랑 내림 · 장은 호박 · 회색 · 보라 · TYPE 대시보드 글꼴 · LAYOUT 위에 답과 숫자 셋, 그 아래 장별 막대, 날마다 줄, 크기, 동전, 바꿔 보기, 일꾼, 도서관 */
+.st{--st-up:#d8403a;--st-down:#2f6fd6;--st-bull:#e3a13a;--st-side:#9b9b9b;--st-bear:#7c5cc8;display:grid;gap:var(--cds-gap-xl);color:var(--color-fg);font-family:var(--font-anthropic-sans)}
+.st *{box-sizing:border-box;min-width:0}
+.st h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(30px,5vw,44px);line-height:1.1;margin:0 0 var(--cds-gap-sm)}
+.st h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs);line-height:1.3}
+.st h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-md) 0 var(--cds-gap-xs)}
+.st p{margin:0 0 var(--cds-gap-sm);line-height:1.6;max-width:72ch}
+.st-lead{font-size:clamp(17px,2.2vw,20px)}
+.st-lead b,.st-num{font-variant-numeric:tabular-nums;font-weight:var(--cds-font-weight-medium)}
+.st-muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.st-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--cds-gap-md)}
+.st-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.st-card h2{font-size:var(--cds-font-size-body)}
+.st-pair{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:baseline;margin:var(--cds-gap-xs) 0}
+.st-big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;white-space:nowrap}
+.st-tag{display:inline-flex;align-items:center;gap:6px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.st-sw{display:inline-block;width:12px;height:12px;border-radius:3px;flex:none}
+.st-sw.up{background:var(--st-up)}.st-sw.down{background:var(--st-down)}.st-sw.bull{background:var(--st-bull)}.st-sw.side{background:var(--st-side)}.st-sw.bear{background:var(--st-bear)}
+.st-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);margin:var(--cds-gap-xs) 0 var(--cds-gap-sm)}
+.st-seg{display:inline-flex;flex-wrap:wrap;gap:6px;margin:var(--cds-gap-xs) 0 var(--cds-gap-sm)}
+.st-seg button{font:inherit;font-size:var(--cds-font-size-body);min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg);cursor:pointer}
+.st-seg button[aria-pressed="true"]{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
+.st-chart{position:relative;min-height:220px}
+.st-rrow{display:grid;grid-template-columns:minmax(76px,104px) minmax(0,1fr);gap:var(--cds-gap-sm);padding:10px 0;border-top:1px solid var(--color-border-line)}
+.st-rlab{font-weight:var(--cds-font-weight-medium)}
+.st-rlab small{display:block;font-weight:400;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.st-bar{display:grid;grid-template-columns:minmax(0,1fr) 4.6em;align-items:center;gap:8px;margin:3px 0}
+.st-track{position:relative;height:16px;border-radius:4px;background:color-mix(in srgb,var(--color-fg) 6%,transparent)}
+.st-fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.st-wh{position:absolute;top:50%;height:2px;margin-top:-1px;background:var(--color-fg);opacity:.75}
+.st-wh::before,.st-wh::after{content:"";position:absolute;top:-4px;width:2px;height:10px;background:var(--color-fg)}
+.st-wh::before{left:0}.st-wh::after{right:0}
+.st-val{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-size:var(--cds-font-size-body)}
+.st-tip{position:absolute;z-index:3;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:8px 10px;font-size:var(--cds-font-size-caption);line-height:1.5;max-width:240px;white-space:pre-line}
+.st-strip{position:relative;min-height:170px}
+.st-strip svg text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.st-long{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:var(--cds-gap-sm);margin:var(--cds-gap-sm) 0 0;padding:0;list-style:none}
+.st-long li{border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:10px 12px;line-height:1.5}
+.st-scroll{overflow-x:auto}
+.st-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.st-table th,.st-table td{padding:8px 6px;border-bottom:1px solid var(--color-border-line);text-align:right;white-space:nowrap}
+.st-table th{font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);white-space:normal;vertical-align:bottom}
+.st-table th:first-child,.st-table td:first-child{text-align:left}
+.st-dots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--cds-gap-lg)}
+.st-drow{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--color-border-line);font-size:var(--cds-font-size-caption)}
+.st-drow.main{font-weight:var(--cds-font-weight-medium)}
+.st-dtrack{position:relative;height:22px}
+.st-dline{position:absolute;top:10px;height:2px;background:color-mix(in srgb,var(--color-fg) 25%,transparent)}
+.st-dot{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--color-bg)}
+.st-dot.up{background:var(--st-up)}.st-dot.down{background:var(--st-down)}
+.st-axrow{border-top:none}
+.st-tick{position:absolute;top:2px;transform:translateX(-50%);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);white-space:nowrap}
+.st-huge{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(34px,6vw,52px);line-height:1.1;font-variant-numeric:tabular-nums}
+.st-lib{display:grid;gap:var(--cds-gap-sm);margin:0;padding:0;list-style:none}
+.st-lib li{border-top:1px solid var(--color-border-line);padding:12px 0;display:grid;gap:4px}
+.st-lib a{color:inherit;overflow-wrap:anywhere}
+.st details{border-top:1px solid var(--color-border-line);padding-top:var(--cds-gap-sm)}
+.st summary{cursor:pointer;font-weight:var(--cds-font-weight-medium);min-height:44px;display:flex;align-items:center}
+.st-how li{margin:0 0 6px;line-height:1.6}
+.st-foot{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);border-top:1px solid var(--color-border-line);padding-top:var(--cds-gap-sm)}
+.st-err{color:var(--color-bad)}
+</style>
+
+<div class="st">
+  <header id="top">
+    <h1 id="title">며칠 오르고 며칠 내리나</h1>
+    <p class="st-lead" id="lead">지난 6개월(2026년 6월 5일 ~ 12월 4일, 125 장날) 코스피와 코스닥을 합치면, 오를 때는 평균 <b class="dash-skeleton" data-draw="v" data-dec="1" data-source="cells" data-field="오름평균1" data-where="열쇠=합침|전체">—</b>일, 내릴 때는 평균 <b class="dash-skeleton" data-draw="v" data-dec="1" data-source="cells" data-field="내림평균1" data-where="열쇠=합침|전체">—</b>일 이어졌어요. 날마다 동전을 던진 것과 거의 같은 길이예요.</p>
+    <p class="st-muted">오른 날 = 그날 종가가 전날보다 높은 날 · 내린 날 = 낮은 날 · 「며칠 이어짐」 = 같은 쪽으로 붙어 있는 날의 수</p>
+  </header>
+
+  <section class="st-cards" id="figs" aria-label="한눈에 보는 숫자">
+    <div class="st-card" id="fig-all">
+      <h2>두 지수 합침</h2>
+      <div class="st-pair">
+        <span class="st-tag"><i class="st-sw up"></i>오를 때</span><span class="st-big"><span class="dash-skeleton" data-draw="v" data-dec="2" data-source="cells" data-field="오름평균" data-where="열쇠=합침|전체">—</span>일</span>
+      </div>
+      <div class="st-pair">
+        <span class="st-tag"><i class="st-sw down"></i>내릴 때</span><span class="st-big"><span class="dash-skeleton" data-draw="v" data-dec="2" data-source="cells" data-field="내림평균" data-where="열쇠=합침|전체">—</span>일</span>
+      </div>
+      <p class="st-muted">오른 날 <span class="st-num dash-skeleton" data-draw="v" data-source="cells" data-field="오른날" data-where="열쇠=합침|전체">—</span>번 · 내린 날 <span class="st-num dash-skeleton" data-draw="v" data-source="cells" data-field="내린날" data-where="열쇠=합침|전체">—</span>번(두 지수 날 수를 더함)</p>
+    </div>
+    <div class="st-card" id="fig-kospi">
+      <h2>코스피</h2>
+      <div class="st-pair">
+        <span class="st-tag"><i class="st-sw up"></i>오를 때</span><span class="st-big"><span class="dash-skeleton" data-draw="v" data-dec="2" data-source="cells" data-field="오름평균" data-where="열쇠=코스피|전체">—</span>일</span>
+      </div>
+      <div class="st-pair">
+        <span class="st-tag"><i class="st-sw down"></i>내릴 때</span><span class="st-big"><span class="dash-skeleton" data-draw="v" data-dec="2" data-source="cells" data-field="내림평균" data-where="열쇠=코스피|전체">—</span>일</span>
+      </div>
+      <p class="st-muted">가장 길게 오른 줄 <span class="st-num dash-skeleton" data-draw="v" data-source="cells" data-field="오름가장긴" data-where="열쇠=코스피|전체">—</span>일 · 가장 길게 내린 줄 <span class="st-num dash-skeleton" data-draw="v" data-source="cells" data-field="내림가장긴" data-where="열쇠=코스피|전체">—</span>일</p>
+    </div>
+    <div class="st-card" id="fig-kosdaq">
+      <h2>코스닥</h2>
+      <div class="st-pair">
+        <span class="st-tag"><i class="st-sw up"></i>오를 때</span><span class="st-big"><span class="dash-skeleton" data-draw="v" data-dec="2" data-source="cells" data-field="오름평균" data-where="열쇠=코스닥|전체">—</span>일</span>
+      </div>
+      <div class="st-pair">
+        <span class="st-tag"><i class="st-sw down"></i>내릴 때</span><span class="st-big"><span class="dash-skeleton" data-draw="v" data-dec="2" data-source="cells" data-field="내림평균" data-where="열쇠=코스닥|전체">—</span>일</span>
+      </div>
+      <p class="st-muted">가장 길게 오른 줄 <span class="st-num dash-skeleton" data-draw="v" data-source="cells" data-field="오름가장긴" data-where="열쇠=코스닥|전체">—</span>일 · 가장 길게 내린 줄 <span class="st-num dash-skeleton" data-draw="v" data-source="cells" data-field="내림가장긴" data-where="열쇠=코스닥|전체">—</span>일</p>
+    </div>
+  </section>
+
+  <section id="regime">
+    <h2>장마다 며칠 이어졌나</h2>
+    <p>두 지수를 합쳐 보면, 상승장에는 오를 때 <b class="st-num dash-skeleton" data-draw="v" data-dec="1" data-source="cells" data-field="오름평균1" data-where="열쇠=합침|상승장">—</b>일 · 내릴 때 <b class="st-num dash-skeleton" data-draw="v" data-dec="1" data-source="cells" data-field="내림평균1" data-where="열쇠=합침|상승장">—</b>일, 횡보장에는 <b class="st-num dash-skeleton" data-draw="v" data-dec="1" data-source="cells" data-field="오름평균1" data-where="열쇠=합침|횡보장">—</b>일 · <b class="st-num dash-skeleton" data-draw="v" data-dec="1" data-source="cells" data-field="내림평균1" data-where="열쇠=합침|횡보장">—</b>일, 하락장에는 <b class="st-num dash-skeleton" data-draw="v" data-dec="1" data-source="cells" data-field="오름평균1" data-where="열쇠=합침|하락장">—</b>일 · <b class="st-num dash-skeleton" data-draw="v" data-dec="1" data-source="cells" data-field="내림평균1" data-where="열쇠=합침|하락장">—</b>일 이어졌어요.</p>
+    <p class="st-muted">장은 그날 바로 전날까지 한 달(20 장날) 동안 바뀐 폭으로 나눴어요. 백 원이 105원보다 커졌으면 상승장, 95원보다 작아졌으면 하락장, 그 사이는 횡보장이에요. 이어진 줄은 그 줄 첫날의 장에 넣었어요.</p>
+    <div class="st-seg" role="group" aria-label="지수 고르기">
+      <button type="button" data-pick="합침" aria-pressed="true">두 지수 합침</button>
+      <button type="button" data-pick="코스피" aria-pressed="false">코스피</button>
+      <button type="button" data-pick="코스닥" aria-pressed="false">코스닥</button>
+    </div>
+    <div class="st-legend">
+      <span class="st-tag"><i class="st-sw up"></i>오를 때 평균</span>
+      <span class="st-tag"><i class="st-sw down"></i>내릴 때 평균</span>
+      <span class="st-tag">가는 선 = 천 번 다시 뽑아도 950번이 드는 폭</span>
+    </div>
+    <div class="st-chart dash-skeleton" id="regime-chart" data-draw="regime-chart" data-source="cells" role="img" aria-label="장마다 오를 때와 내릴 때 평균 며칠 이어졌나"></div>
+    <h3 id="regime-table-head">장마다 숫자</h3>
+    <div class="st-scroll">
+      <table class="st-table" id="regime-table" data-source="cells" data-row-key="열쇠">
+        <thead><tr><th data-field="장">장</th><th data-field="오른날">오른 날</th><th data-field="내린날">내린 날</th><th data-field="오름가장긴">가장 길게 오름(일)</th><th data-field="내림가장긴">가장 길게 내림(일)</th><th data-field="오름이더긴">천 번 중 오를 때가 더 긴 번</th></tr></thead>
+        <tbody data-draw="regime-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="strip-sec">
+    <h2>날마다 오르고 내린 모습</h2>
+    <p>코스피는 6월 5일 <b class="st-num dash-skeleton" data-draw="v" data-dec="2" data-source="daily" data-field="코스피" data-where="날=2026-06-05">—</b>에서 12월 4일 <b class="st-num dash-skeleton" data-draw="v" data-dec="2" data-source="daily" data-field="코스피" data-where="날=2026-12-04">—</b>로, 코스닥은 <b class="st-num dash-skeleton" data-draw="v" data-dec="2" data-source="daily" data-field="코스닥" data-where="날=2026-06-05">—</b>에서 <b class="st-num dash-skeleton" data-draw="v" data-dec="2" data-source="daily" data-field="코스닥" data-where="날=2026-12-04">—</b>로 내려왔어요. 6개월 대부분이 하락장이었어요.</p>
+    <div class="st-legend">
+      <span class="st-tag"><i class="st-sw up"></i>오른 날</span>
+      <span class="st-tag"><i class="st-sw down"></i>내린 날</span>
+      <span class="st-tag"><i class="st-sw bull"></i>상승장</span>
+      <span class="st-tag"><i class="st-sw side"></i>횡보장</span>
+      <span class="st-tag"><i class="st-sw bear"></i>하락장</span>
+    </div>
+    <h3>코스피</h3>
+    <div class="st-strip dash-skeleton" id="strip-kospi" data-draw="strip" data-idx="코스피" data-source="daily"></div>
+    <h3>코스닥</h3>
+    <div class="st-strip dash-skeleton" id="strip-kosdaq" data-draw="strip" data-idx="코스닥" data-source="daily"></div>
+    <h3 id="longest-head">가장 길게 이어진 때</h3>
+    <ul class="st-long" id="longest" data-source="runs">
+      <li data-draw="longest" data-idx="코스피" data-dir="오름">—</li>
+      <li data-draw="longest" data-idx="코스피" data-dir="내림">—</li>
+      <li data-draw="longest" data-idx="코스닥" data-dir="오름">—</li>
+      <li data-draw="longest" data-idx="코스닥" data-dir="내림">—</li>
+    </ul>
+  </section>
+
+  <section id="size">
+    <h2>오른 날과 내린 날의 크기</h2>
+    <p>하락장에서 두 지수는 오른 날 <b class="st-num dash-skeleton" data-draw="v" data-source="cells" data-field="오른날" data-where="열쇠=합침|하락장">—</b>번, 내린 날 <b class="st-num dash-skeleton" data-draw="v" data-source="cells" data-field="내린날" data-where="열쇠=합침|하락장">—</b>번으로 거의 같았어요. 그런데 만 원이면 오른 날 하루에 평균 <b class="st-num dash-skeleton" data-draw="v" data-source="cells" data-field="오른날크기" data-where="열쇠=합침|하락장">—</b>원 늘었고, 내린 날 하루에 <b class="st-num dash-skeleton" data-draw="v" data-source="cells" data-field="내린날크기" data-where="열쇠=합침|하락장">—</b>원 줄었어요. 며칠 이어지는지보다 하루에 움직인 크기가 더 달랐어요.</p>
+    <div class="st-legend">
+      <span class="st-tag"><i class="st-sw up"></i>오른 날 하루 평균(만 원당 늘어난 원)</span>
+      <span class="st-tag"><i class="st-sw down"></i>내린 날 하루 평균(만 원당 줄어든 원)</span>
+    </div>
+    <div class="st-chart dash-skeleton" id="size-chart" data-draw="size" data-source="cells" role="img" aria-label="장마다 오른 날과 내린 날 하루 평균 크기"></div>
+  </section>
+
+  <section id="coin">
+    <h2>동전 던지기와 견주면</h2>
+    <p>날마다 동전을 던져 오르내림을 정했다고 쳐도, 오를 때는 평균 <b class="st-num dash-skeleton" data-draw="v" data-dec="2" data-source="coin" data-field="동전오름" data-where="지수=코스피">—</b>일(코스피) · <b class="st-num dash-skeleton" data-draw="v" data-dec="2" data-source="coin" data-field="동전오름" data-where="지수=코스닥">—</b>일(코스닥) 이어져요. 실제는 <b class="st-num dash-skeleton" data-draw="v" data-dec="2" data-source="coin" data-field="실제오름" data-where="지수=코스피">—</b>일 · <b class="st-num dash-skeleton" data-draw="v" data-dec="2" data-source="coin" data-field="실제오름" data-where="지수=코스닥">—</b>일이었어요. 125 장날의 차례만 천 번 섞어 봐도, 실제보다 길게 나온 번이 천 번 중 <b class="st-num dash-skeleton" data-draw="v" data-source="coin" data-field="섞어도오름이만큼" data-where="지수=코스피">—</b>번 · <b class="st-num dash-skeleton" data-draw="v" data-source="coin" data-field="섞어도오름이만큼" data-where="지수=코스닥">—</b>번이었어요. 우연으로 나올 만한 길이예요.</p>
+    <div class="st-scroll">
+      <table class="st-table" id="coin-table" data-source="coin" data-row-key="지수">
+        <thead><tr><th data-field="지수">지수</th><th data-field="오른날백번중">오른 날(백 번 중)</th><th data-field="실제오름">실제 오름(일)</th><th data-field="동전오름">동전이면</th><th data-field="실제내림">실제 내림(일)</th><th data-field="동전내림">동전이면</th></tr></thead>
+        <tbody data-draw="coin-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="variants">
+    <h2>장 나누는 법을 바꿔 보면</h2>
+    <p><b class="st-num dash-skeleton" data-draw="v" data-source="var_n">—</b>가지 나누는 법 가운데 <b class="st-num dash-skeleton" data-draw="v" data-source="var_side">—</b>가지에서 횡보장은 오를 때가 더 길었어요. 하락장은 <b class="st-num dash-skeleton" data-draw="v" data-source="var_bear">—</b>가지에서 오를 때가 내릴 때와 같거나 조금 길었어요. 상승장은 <b class="st-num dash-skeleton" data-draw="v" data-source="var_bull">—</b>가지에서 내릴 때가 더 길었지만, 1년으로 넓히면 오를 때 <b class="st-num dash-skeleton" data-draw="v" data-dec="2" data-source="variants" data-field="오름평균" data-where="열쇠=V10|상승장">—</b>일 · 내릴 때 <b class="st-num dash-skeleton" data-draw="v" data-dec="2" data-source="variants" data-field="내림평균" data-where="열쇠=V10|상승장">—</b>일로 뒤집혀요. 지난 6개월의 상승장은 크게 내린 뒤 한 달 반등한 때가 많았어요.</p>
+    <div class="st-legend">
+      <span class="st-tag"><i class="st-sw up"></i>오를 때 평균(일)</span>
+      <span class="st-tag"><i class="st-sw down"></i>내릴 때 평균(일)</span>
+      <span class="st-tag">두 지수 합침 · 굵은 줄이 본셈</span>
+    </div>
+    <div class="st-dots" id="variant-dots">
+      <div><h3>상승장</h3><div class="st-chart dash-skeleton" data-draw="variants" data-reg="상승장" data-source="variants" role="img" aria-label="나누는 법마다 상승장 오를 때와 내릴 때 평균"></div></div>
+      <div><h3>횡보장</h3><div class="st-chart dash-skeleton" data-draw="variants" data-reg="횡보장" data-source="variants" role="img" aria-label="나누는 법마다 횡보장 오를 때와 내릴 때 평균"></div></div>
+      <div><h3>하락장</h3><div class="st-chart dash-skeleton" data-draw="variants" data-reg="하락장" data-source="variants" role="img" aria-label="나누는 법마다 하락장 오를 때와 내릴 때 평균"></div></div>
+    </div>
+  </section>
+
+  <section id="workers">
+    <h2>일꾼 스무 명이 따로 셌어요</h2>
+    <p class="st-huge"><span class="dash-skeleton" data-draw="v" data-source="workers_n">—</span>명 중 <span class="dash-skeleton" data-draw="v" data-source="workers_same">—</span>명이 같은 값</p>
+    <p>일꾼마다 셈틀을 처음부터 새로 짜서, 위 표 열두 칸과 장 나누는 법을 하나 바꾼 열두 칸을 다시 셌어요. 날 수와 줄 수는 한 자리도, 평균은 소수 넷째 자리까지 같았어요.</p>
+    <details id="workers-detail">
+      <summary>일꾼 스무 명 표</summary>
+      <div class="st-scroll">
+        <table class="st-table" id="workers-table" data-source="workers" data-row-key="일꾼">
+          <thead><tr><th data-field="일꾼">일꾼</th><th data-field="바꿔본것">바꿔 본 것</th><th data-field="같음">맞대기</th></tr></thead>
+          <tbody data-draw="workers-table"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section id="library">
+    <h2>도서관 한 번 — 책과 논문은</h2>
+    <p>세계 여러 지수에서도 오른 날과 내린 날은 평균 이틀 안팎 이어져요. 한국 지수도 날마다의 오르내림은 동전처럼 보인다는 연구가 많아요. 학계의 상승장 · 하락장은 몇 달 단위라서, 이 창의 한 달 단위 장과는 뜻이 달라요.</p>
+    <ul class="st-lib" id="library-list" data-source="library" data-draw="library"></ul>
+  </section>
+
+  <details id="how">
+    <summary>이렇게 셌어요</summary>
+    <ul class="st-how">
+      <li>자료: 코스피 · 코스닥 날마다 종가 469 장날(2025년 1월 2일 ~ 2026년 12월 4일). 네이버 증권 두 곳, 야후, 네이버 모바일 네 곳에서 따로 받아 469날 모두 같았어요. 한국거래소 자료실은 로그인을 요구해 받지 못했어요.</li>
+      <li>보도와도 맞대 봤어요. 2026년 1월 19일 코스피 12 장날 연속 상승 · 종가 4,904.66이라는 보도와 이 자료가 같아요.</li>
+      <li>6개월 = 6월 5일 ~ 12월 4일, 125 장날. 첫날은 6월 4일 종가와 견줬어요.</li>
+      <li>오른 날 = 종가가 전날보다 높음, 내린 날 = 낮음. 같은 쪽 날이 붙어 있으면 한 줄이에요. 6개월 끝에서 잘린 줄도 셌고, 뺀 셈도 아래 「바꿔 보기」에 있어요.</li>
+      <li>평균 = 줄 길이를 모두 더해 줄 수로 나눔. 합침 = 두 지수의 줄을 모두 모아 평균.</li>
+      <li>천 번 다시 뽑기 = 칸마다 줄을 같은 수만큼 다시 뽑아 평균 내기를 천 번. 가는 선은 그 가운데 950번이 드는 폭이에요.</li>
+      <li>천 번 섞기 = 오른 날 수는 그대로 두고 날의 차례만 천 번 섞어 다시 셈.</li>
+      <li>책 찾는 일꾼 넷 가운데 셋이 찾았어요. 넷째(한국 시장 사실)는 웹 쪽 허락을 기다리다 멈춰서 넣지 못했어요.</li>
+    </ul>
+  </details>
+
+  <p class="st-foot" id="foot">지난 기록을 센 것이에요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.</p>
+</div>
+
+<script>
+{
+  const REGS = ['상승장', '횡보장', '하락장', '전체'];
+  const RC = {'상승장': 'var(--st-bull)', '횡보장': 'var(--st-side)', '하락장': 'var(--st-bear)'};
+  const UP = 'var(--st-up)', DN = 'var(--st-down)';
+  let pick = '합침';
+
+  dash.calc('workers_n', {inputs: ['workers'], title: '따로 센 일꾼', description: '셈틀을 새로 짜서 다시 센 일꾼 수', fn: (workers) => workers.length});
+  dash.calc('workers_same', {inputs: ['workers'], title: '같은 값을 낸 일꾼', description: '분석가 셈과 모든 칸이 같았던 일꾼 수', fn: (workers) => workers.filter((w) => w['같음'] === '같음').length});
+  dash.calc('var_n', {inputs: ['variants'], title: '장 나누는 법 가짓수', description: '본셈과 하나씩 바꿔 본 열 가지', fn: (variants) => new Set(variants.map((v) => v['바꿔보기'])).size});
+  dash.calc('var_side', {inputs: ['variants'], title: '횡보장에서 오를 때가 더 긴 가짓수', description: '횡보장 오름 평균이 내림 평균보다 긴 나누는 법 수(두 지수 합침)', fn: (variants) => variants.filter((v) => v['장'] === '횡보장' && v['오름평균'] != null && v['내림평균'] != null && v['오름평균'] > v['내림평균']).length});
+  dash.calc('var_bear', {inputs: ['variants'], title: '하락장에서 오를 때가 같거나 긴 가짓수', description: '하락장 오름 평균이 내림 평균과 같거나 긴 나누는 법 수(두 지수 합침)', fn: (variants) => variants.filter((v) => v['장'] === '하락장' && v['오름평균'] != null && v['내림평균'] != null && v['오름평균'] >= v['내림평균']).length});
+  dash.calc('var_bull', {inputs: ['variants'], title: '상승장에서 내릴 때가 더 긴 가짓수', description: '상승장 내림 평균이 오름 평균보다 긴 나누는 법 수(두 지수 합침)', fn: (variants) => variants.filter((v) => v['장'] === '상승장' && v['오름평균'] != null && v['내림평균'] != null && v['내림평균'] > v['오름평균']).length});
+
+  const fmt = (v, dec) => Number(v).toLocaleString('ko-KR', {minimumFractionDigits: dec, maximumFractionDigits: dec});
+  const parseWhere = (w) => { const i = w.indexOf('='); return [decodeURIComponent(w.slice(0, i)), decodeURIComponent(w.slice(i + 1))]; };
+  const md = (d) => { const p = String(d).split('-'); return (+p[1]) + '월 ' + (+p[2]) + '일'; };
+  const busy = (el, s) => { if (s.status === 'loading') { el.classList.add('dash-skeleton'); return true; } el.classList.remove('dash-skeleton'); return false; };
+  function fail(el, words) { const p = document.createElement('p'); p.className = 'st-err'; p.textContent = words; el.replaceChildren(p); }
+  function tipIn(el) {
+    let t = el.querySelector(':scope > .st-tip');
+    if (!t) { t = document.createElement('div'); t.className = 'st-tip'; t.hidden = true; el.append(t); }
+    return {
+      show(text, x, y) { t.textContent = text; t.hidden = false; const w = el.clientWidth; const tw = t.offsetWidth; t.style.left = Math.max(0, Math.min(w - tw, x - tw / 2)) + 'px'; t.style.top = Math.max(0, y - t.offsetHeight - 10) + 'px'; },
+      hide() { t.hidden = true; }
+    };
+  }
+
+  dash.draw('v', (el) => {
+    const s = dash.data(el.dataset.source);
+    if (busy(el, s)) { el.textContent = ''; return; }
+    if (s.status !== 'ok') { el.textContent = '—'; return; }
+    let v = s.data;
+    if (el.dataset.field) {
+      const [k, val] = parseWhere(el.dataset.where || '');
+      const r = (s.data || []).find((x) => String(x[k]) === val);
+      v = r ? r[el.dataset.field] : null;
+    }
+    el.textContent = (v == null || Number.isNaN(+v)) ? '—' : fmt(+v, +(el.dataset.dec || 0));
+  });
+
+  document.querySelectorAll('.st-seg button[data-pick]').forEach((b) => {
+    b.addEventListener('click', () => {
+      pick = b.dataset.pick;
+      document.querySelectorAll('.st-seg button[data-pick]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      dash.draw('regime-chart'); dash.draw('regime-table');
+    });
+  });
+
+  function barRow(parent, label, sub, bars, max, tip) {
+    const row = document.createElement('div'); row.className = 'st-rrow';
+    const lab = document.createElement('div'); lab.className = 'st-rlab'; lab.textContent = label;
+    if (sub) { const sm = document.createElement('small'); sm.textContent = sub; lab.append(sm); }
+    const box = document.createElement('div');
+    for (const b of bars) {
+      const line = document.createElement('div'); line.className = 'st-bar';
+      const track = document.createElement('div'); track.className = 'st-track';
+      const fill = document.createElement('div'); fill.className = 'st-fill'; fill.style.width = Math.max(0, Math.min(100, (b.v || 0) / max * 100)) + '%'; fill.style.background = b.color;
+      track.append(fill);
+      if (b.lo != null && b.hi != null) { const wh = document.createElement('div'); wh.className = 'st-wh'; wh.style.left = (b.lo / max * 100) + '%'; wh.style.width = Math.max(0.5, (b.hi - b.lo) / max * 100) + '%'; track.append(wh); }
+      const val = document.createElement('span'); val.className = 'st-val'; val.textContent = b.v == null ? '—' : fmt(b.v, b.dec) + b.unit;
+      Object.assign(val.dataset, b.mark);
+      line.append(track, val);
+      line.addEventListener('pointerenter', (e) => { const r = parent.getBoundingClientRect(); tip.show(b.tip, e.clientX - r.left, line.getBoundingClientRect().top - r.top); });
+      line.addEventListener('pointerleave', () => tip.hide());
+      box.append(line);
+    }
+    row.append(lab, box); parent.append(row);
+  }
+
+  dash.draw('regime-chart', (el) => {
+    const s = dash.data('cells');
+    if (busy(el, s)) { el.replaceChildren(); return; }
+    if (s.status !== 'ok') { fail(el, '장별 숫자를 불러오지 못했어요.'); return; }
+    el.replaceChildren(); const tip = tipIn(el);
+    for (const g of REGS) {
+      const r = s.data.find((x) => x['열쇠'] === pick + '|' + g); if (!r) continue;
+      const key = '열쇠=' + pick + '|' + g;
+      barRow(el, g, r['날'] + ' 장날', [
+        {v: r['오름평균'], lo: r['오름폭낮'], hi: r['오름폭높'], color: UP, dec: 2, unit: '일', mark: {source: 'cells', field: '오름평균', where: key},
+          tip: g + ' · 오를 때 평균 ' + fmt(r['오름평균'], 2) + '일\n오른 줄 ' + r['오름줄'] + '개 · 가장 긴 줄 ' + r['오름가장긴'] + '일\n천 번 폭 ' + (r['오름폭낮'] == null ? '—' : fmt(r['오름폭낮'], 2) + ' ~ ' + fmt(r['오름폭높'], 2)) + '일'},
+        {v: r['내림평균'], lo: r['내림폭낮'], hi: r['내림폭높'], color: DN, dec: 2, unit: '일', mark: {source: 'cells', field: '내림평균', where: key},
+          tip: g + ' · 내릴 때 평균 ' + fmt(r['내림평균'], 2) + '일\n내린 줄 ' + r['내림줄'] + '개 · 가장 긴 줄 ' + r['내림가장긴'] + '일\n천 번 폭 ' + (r['내림폭낮'] == null ? '—' : fmt(r['내림폭낮'], 2) + ' ~ ' + fmt(r['내림폭높'], 2)) + '일'}
+      ], 4, tip);
+    }
+  });
+
+  dash.draw('regime-table', (tb) => {
+    const s = dash.data('cells');
+    tb.replaceChildren();
+    if (s.status !== 'ok') return;
+    for (const g of REGS) {
+      const r = s.data.find((x) => x['열쇠'] === pick + '|' + g); if (!r) continue;
+      const tr = document.createElement('tr'); tr.dataset.key = r['열쇠'];
+      for (const [f, dec] of [['장', -1], ['오른날', 0], ['내린날', 0], ['오름가장긴', 0], ['내림가장긴', 0], ['오름이더긴', 0]]) {
+        const td = document.createElement('td'); const v = r[f];
+        td.textContent = dec < 0 ? String(v) : (v == null ? '—' : fmt(v, dec)); tr.append(td);
+      }
+      tb.append(tr);
+    }
+  });
+
+  dash.draw('strip', (el) => {
+    const s = dash.data('daily'); const nm = el.dataset.idx;
+    if (busy(el, s)) { el.replaceChildren(); return; }
+    if (s.status !== 'ok') { fail(el, '날마다 값을 불러오지 못했어요.'); return; }
+    const rows = s.data; const W = Math.max(280, el.clientWidth); const H = 168;
+    const vals = rows.map((r) => +r[nm]);
+    const y = d3.scaleLinear().domain(d3.extent(vals)).nice(4);
+    const ticks = y.ticks(4); const lw = Math.max(...ticks.map((t) => fmt(t, 0).length)) * 7.5 + 8;
+    const m = {l: lw, r: 6, t: 8, lineB: 100};
+    y.range([m.lineB, m.t]);
+    const x = d3.scaleBand().domain(rows.map((r) => r['날'])).range([m.l, W - m.r]).padding(0);
+    const bw = x.bandwidth();
+    const svg = d3.create('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', nm + ' 날마다 종가, 오른 날과 내린 날, 장');
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r['날'])).attr('width', bw + 0.6).attr('y', m.t).attr('height', m.lineB - m.t).style('fill', (r) => RC[r[nm + '장']]).style('opacity', 0.14);
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').selectAll('text').data(ticks).join('text').attr('x', m.l - 6).attr('y', (t) => y(t) + 4).attr('text-anchor', 'end').text((t) => fmt(t, 0));
+    svg.append('path').datum(rows).attr('d', d3.line().x((r) => x(r['날']) + bw / 2).y((r) => y(+r[nm]))).style('fill', 'none').style('stroke', 'var(--color-fg)').style('stroke-width', 1.6);
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r['날']) + 0.3).attr('width', Math.max(1, bw - 0.6)).attr('y', 108).attr('height', 16).style('fill', (r) => r[nm + '방향'] === '오름' ? UP : (r[nm + '방향'] === '내림' ? DN : 'var(--cds-chart-muted)'));
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r['날'])).attr('width', bw + 0.6).attr('y', 128).attr('height', 9).style('fill', (r) => RC[r[nm + '장']]);
+    const months = rows.filter((r, i) => i === 0 || r['날'].slice(0, 7) !== rows[i - 1]['날'].slice(0, 7));
+    let lastX = -99;
+    for (const r of months) {
+      const px = x(r['날']); if (px - lastX < 34) continue; lastX = px;
+      svg.append('line').attr('x1', px).attr('x2', px).attr('y1', 137).attr('y2', 143).style('stroke', 'var(--cds-chart-axis)');
+      svg.append('text').attr('x', px + 2).attr('y', 158).text((+r['날'].slice(5, 7)) + '월');
+    }
+    const hover = svg.append('line').attr('y1', m.t).attr('y2', 137).style('stroke', 'var(--color-fg)').style('opacity', 0).style('stroke-width', 1);
+    el.replaceChildren(svg.node());
+    const tip = tipIn(el);
+    svg.on('pointermove', (e) => {
+      const [px] = d3.pointer(e); const i = Math.max(0, Math.min(rows.length - 1, Math.floor((px - m.l) / bw)));
+      const r = rows[i]; const cx = x(r['날']) + bw / 2;
+      hover.attr('x1', cx).attr('x2', cx).style('opacity', 0.5);
+      const ch = +r[nm + '바뀜'];
+      tip.show(r['날'] + '\n' + nm + ' ' + fmt(+r[nm], 2) + '\n' + r[nm + '방향'] + ' · 만 원이면 ' + (ch > 0 ? '+' : '') + fmt(ch, 0) + '원\n' + r[nm + '장'], cx, y(+r[nm]));
+    });
+    svg.on('pointerleave', () => { hover.style('opacity', 0); tip.hide(); });
+  });
+
+  dash.draw('longest', (li) => {
+    const s = dash.data('runs'); const nm = li.dataset.idx, dir = li.dataset.dir;
+    if (busy(li, s)) { li.textContent = ''; return; }
+    if (s.status !== 'ok') { li.textContent = '—'; return; }
+    const pickRun = s.data.filter((r) => r['지수'] === nm && r['방향'] === dir).reduce((a, r) => (a == null || r['날수'] > a['날수'] ? r : a), null);
+    li.replaceChildren();
+    if (!pickRun) { li.textContent = nm + ' · ' + dir + ' 없음'; return; }
+    const head = document.createElement('div'); head.style.fontWeight = 'var(--cds-font-weight-medium)';
+    const n = document.createElement('span'); n.className = 'st-num'; n.dataset.source = 'runs'; n.dataset.field = '날수'; n.dataset.where = '번호=' + pickRun['번호']; n.textContent = fmt(pickRun['날수'], 0);
+    head.append(nm + ' · ' + (dir === '오름' ? '이어 오름 ' : '이어 내림 '), n, '일');
+    const sub = document.createElement('div'); sub.className = 'st-muted';
+    const ch = pickRun['바뀜'];
+    sub.textContent = md(pickRun['시작']) + ' ~ ' + md(pickRun['끝']) + ' · ' + pickRun['장'] + '에 시작 · 만 원이면 ' + (ch > 0 ? '+' : '') + fmt(ch, 0) + '원';
+    li.append(head, sub);
+  });
+
+  dash.draw('size', (el) => {
+    const s = dash.data('cells');
+    if (busy(el, s)) { el.replaceChildren(); return; }
+    if (s.status !== 'ok') { fail(el, '크기 숫자를 불러오지 못했어요.'); return; }
+    el.replaceChildren(); const tip = tipIn(el);
+    const rows = REGS.map((g) => s.data.find((x) => x['열쇠'] === '합침|' + g)).filter(Boolean);
+    const max = Math.max(...rows.map((r) => Math.max(r['오른날크기'] || 0, r['내린날크기'] || 0))) * 1.1 || 1;
+    for (const r of rows) {
+      const key = '열쇠=' + r['열쇠'];
+      barRow(el, r['장'], '오른 날 ' + r['오른날'] + ' · 내린 날 ' + r['내린날'], [
+        {v: r['오른날크기'], color: UP, dec: 0, unit: '원', mark: {source: 'cells', field: '오른날크기', where: key}, tip: r['장'] + ' · 오른 날 ' + r['오른날'] + '번\n만 원이면 하루 평균 ' + fmt(r['오른날크기'], 0) + '원 늘어남'},
+        {v: r['내린날크기'], color: DN, dec: 0, unit: '원', mark: {source: 'cells', field: '내린날크기', where: key}, tip: r['장'] + ' · 내린 날 ' + r['내린날'] + '번\n만 원이면 하루 평균 ' + fmt(r['내린날크기'], 0) + '원 줄어듦'}
+      ], max, tip);
+    }
+  });
+
+  dash.draw('coin-table', (tb) => {
+    const s = dash.data('coin'); tb.replaceChildren();
+    if (s.status !== 'ok') return;
+    for (const r of s.data) {
+      const tr = document.createElement('tr'); tr.dataset.key = r['지수'];
+      for (const [f, dec] of [['지수', -1], ['오른날백번중', 0], ['실제오름', 2], ['동전오름', 2], ['실제내림', 2], ['동전내림', 2]]) {
+        const td = document.createElement('td'); const v = r[f]; td.textContent = dec < 0 ? String(v) : (v == null ? '—' : fmt(v, dec)); tr.append(td);
+      }
+      tb.append(tr);
+    }
+  });
+
+  dash.draw('variants', (el) => {
+    const s = dash.data('variants'); const g = el.dataset.reg;
+    if (busy(el, s)) { el.replaceChildren(); return; }
+    if (s.status !== 'ok') { fail(el, '바꿔 본 셈을 불러오지 못했어요.'); return; }
+    el.replaceChildren(); const tip = tipIn(el);
+    const rows = s.data.filter((r) => r['장'] === g);
+    const lo = 0.8, hi = 3.4, X = (v) => ((v - lo) / (hi - lo) * 100);
+    for (const r of rows) {
+      const row = document.createElement('div'); row.className = 'st-drow' + (r['바꿔보기'] === '본셈' ? ' main' : '');
+      const lab = document.createElement('div'); lab.textContent = r['이름'];
+      const tr = document.createElement('div'); tr.className = 'st-dtrack';
+      const a = r['오름평균'], b = r['내림평균'];
+      if (a != null && b != null) { const ln = document.createElement('div'); ln.className = 'st-dline'; ln.style.left = Math.min(X(a), X(b)) + '%'; ln.style.width = Math.abs(X(a) - X(b)) + '%'; tr.append(ln); }
+      for (const [v, cls, f] of [[a, 'up', '오름평균'], [b, 'down', '내림평균']]) {
+        if (v == null) continue;
+        const d = document.createElement('span'); d.className = 'st-dot ' + cls; d.style.left = X(v) + '%';
+        d.dataset.source = 'variants'; d.dataset.field = f; d.dataset.where = '열쇠=' + r['열쇠'];
+        tr.append(d);
+      }
+      row.append(lab, tr);
+      row.addEventListener('pointerenter', () => { const rr = el.getBoundingClientRect(), rb = row.getBoundingClientRect(); tip.show(r['이름'] + '\n' + g + ' · 오를 때 ' + (a == null ? '—' : fmt(a, 2)) + '일 · 내릴 때 ' + (b == null ? '—' : fmt(b, 2)) + '일\n오른 줄 ' + r['오름줄'] + '개 · 내린 줄 ' + r['내림줄'] + '개', rb.left - rr.left + rb.width * 0.6, rb.top - rr.top); });
+      row.addEventListener('pointerleave', () => tip.hide());
+      el.append(row);
+    }
+    const ax = document.createElement('div'); ax.className = 'st-drow st-axrow';
+    const at = document.createElement('div'); at.className = 'st-dtrack';
+    for (const t of [1, 2, 3]) { const sp = document.createElement('span'); sp.className = 'st-tick'; sp.style.left = X(t) + '%'; sp.textContent = t + '일'; at.append(sp); }
+    ax.append(document.createElement('div'), at);
+    el.append(ax);
+  });
+
+  dash.draw('workers-table', (tb) => {
+    const s = dash.data('workers'); tb.replaceChildren();
+    if (s.status !== 'ok') return;
+    for (const r of s.data) {
+      const tr = document.createElement('tr'); tr.dataset.key = String(r['일꾼']);
+      for (const f of ['일꾼', '바꿔본것', '같음']) { const td = document.createElement('td'); td.textContent = String(r[f] ?? '—'); tr.append(td); }
+      tb.append(tr);
+    }
+  });
+
+  dash.draw('library', (ul) => {
+    const s = dash.data('library'); ul.replaceChildren();
+    if (s.status === 'loading') { ul.classList.add('dash-skeleton'); return; }
+    ul.classList.remove('dash-skeleton');
+    if (s.status !== 'ok') { const li = document.createElement('li'); li.className = 'st-err'; li.textContent = '책 찾은 것을 불러오지 못했어요.'; ul.append(li); return; }
+    for (const r of s.data) {
+      const li = document.createElement('li');
+      const w = document.createElement('div'); w.textContent = r['무엇'];
+      const c = document.createElement('div'); c.className = 'st-muted'; c.textContent = '견줌 · ' + r['견줌'];
+      const src = document.createElement('div'); src.className = 'st-muted';
+      const url = String(r['주소'] || '');
+      if (/^https?:\/\//.test(url)) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = r['출처'] + ' (' + r['해'] + ')'; src.append(a); }
+      else src.textContent = r['출처'] + ' (' + r['해'] + ')';
+      src.append(' · 믿음 ' + r['믿음']);
+      li.append(w, c, src); ul.append(li);
+    }
+  });
+}
+</script>
