@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-hold-1",
- "when": "2026-12-05T16:35:47.052Z",
+ "when": "2026-12-05T17:18:52.473Z",
  "base": "https://aaa7377.com",
  "path": "/next/?dev=1",
  "all": true,
@@ -150,7 +150,7 @@
   }
  ],
  "only": [],
- "sec": 82,
+ "sec": 88,
  "counts": {
   "꾸민 보유": 14,
   "맨 위 결 한 줄": 2,
