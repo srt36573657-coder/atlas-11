@@ -109,7 +109,11 @@ export async function buildDist() {
     //   여덟 묶음(1 · 2 · 3등 · 지금 넷 · 될 듯 셋)을 고른 날 마지막 값으로 10주씩 산 셈(가짜 돈) — 목록 days.json · 달력 장부 · 조용한 힘 일곱(이 장부) · 값 = 달력 장부 · 저장된 판 · 오늘 판
     //   장부 reports/atlas11/su21/settle.json(올리기 작업만 씀) · 화면 su/data/su21-settle.json — 1 · 2 · 3등 장부 뒤(달력과 같은 값을 씀)
     //   --now = 한 시간마다 지금 값(주문 1202-1033 · 사장님 2026-12-02 10:33 「… 정산을 6시에만 한ㄴ데 매시간 하는걸로변경해」 — 장날 9:01 ~ 16:01 매시 지금 시장 값으로 화면 「지금」만 · 장부 · 사고팔기는 종가 그대로)
-    try { const {stdout} = await run('node', [path.join(root, 'scripts/atlas11/next/su21_settle.mjs'), '--su', suData, '--board', path.join(dist, 'data/atlas11/view/board.json'), '--days', daysFile, '--book', path.join(root, 'reports/atlas11/su21/settle.json'), '--boards', path.join(root, 'reports/atlas11/su21/boards'), '--cal', path.join(dd, 'days.json'), ...(fsSync.existsSync(nowF) ? ['--now', nowF] : []), ...(keepJob ? ['--keep'] : [])], {maxBuffer: 1e7}); console.log('수르 ' + String(stdout).trim().slice(0, 300) + ' … ' + String(stdout).trim().slice(-40)); } // --cal = 며칠째(주문 1114-0151)
+    // 오후 단추 셋(주문 1205-2005 · 사장님 2026-12-05(서울) 20:05 「내가 오후 3시에 매수 버튼을 클릭하개 만들어 …」) — 사장님이 누른 것을 사이트 /api/su-view(읽기만)에서 받아
+    //   reports/atlas11/su21/view.json 에 더함(올리기 작업만 · 이 작업이 reports/ 를 저장소에 넣음) · 못 받으면 적어 둔 것 그대로 · 정산은 --view 로 읽음
+    const viewF = path.join(root, 'reports/atlas11/su21/view.json');
+    if (keepJob) { try { const {stdout} = await run('node', [path.join(root, 'scripts/atlas11/next/su_view_pull.mjs'), '--out', viewF], {maxBuffer: 1e6, timeout: 30000}); console.log('수르 ' + String(stdout).trim().slice(0, 200)); } catch (e) { console.warn('오후 단추 받기 못 함 — 적어 둔 것 그대로: ' + String(e.stderr || e.stdout || e.message).trim().slice(-200)); } }
+    try { const {stdout} = await run('node', [path.join(root, 'scripts/atlas11/next/su21_settle.mjs'), '--su', suData, '--board', path.join(dist, 'data/atlas11/view/board.json'), '--days', daysFile, '--book', path.join(root, 'reports/atlas11/su21/settle.json'), '--boards', path.join(root, 'reports/atlas11/su21/boards'), '--cal', path.join(dd, 'days.json'), '--view', viewF, ...(fsSync.existsSync(nowF) ? ['--now', nowF] : []), ...(keepJob ? ['--keep'] : [])], {maxBuffer: 1e7}); console.log('수르 ' + String(stdout).trim().slice(0, 300) + ' … ' + String(stdout).trim().slice(-40)); } // --cal = 며칠째(주문 1114-0151)
     catch (e) { console.warn('정산 장부 못 함 — 정산 쪽은 「받지 못했어요」: ' + String(e.stderr || e.stdout || e.message).trim().slice(-300)); }
   }
   // 미국 판(2026-10-05 18:02 사장님 「이제는 미국 주식도 같은 개념으로 365개를 만들어라」) — 판 묶음이 있으면 같은 화면 코드를 /us/ 에

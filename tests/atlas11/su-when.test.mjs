@@ -39,7 +39,7 @@ test('길 — 쪽 틀이 main 첫 칸에 띠 · 띠를 붙이는 쪽 여섯 · �
   assert.ok(kk.includes("import {WHEN_T, whenOf, whenHm, liveOfD, isLiveDay, heldLab} from '/su/su-when-core.js';"));
   assert.ok(kk.includes("const main = h('main', {class: 'sj-page sj-sub', 'data-page': page, ...attrs}, when ? whenSec(when) : null, ...kids);"), 'main 첫 칸');
   assert.ok(kk.includes("h('section', {class: 'sj-sec sj-when', 'data-live': w.live ? '1' : '0', 'data-day': w.day, 'aria-label': WHEN_T.aria},"));
-  for (const page of ["page: 'glance', kids, tab: 4, rec: 0, next: {href: '#/l/b', label: '산 회사도 볼까?'}, when: D}", "page: 'settle', kids, tab: 4, rec: 2", "page: 'ledger', kids, tab: 4, rec: 1", "page: 'ktr', kids, tab: 4, rec: 0, next: {href: '#/l/a', label: '한눈에 쪽으로 돌아갈까?'}, when: D}"])
+  for (const page of ["page: 'glance', kids, tab: 4, rec: 0, next: {href: '#/l/b', label: '산 회사도 볼까?'}, when: D}", "page: 'settle', kids, tab: 4, rec: 3", "page: 'ledger', kids, tab: 4, rec: 2", "page: 'ktr', kids, tab: 4, rec: 0, next: {href: '#/l/a', label: '한눈에 쪽으로 돌아갈까?'}, when: D}"])
     assert.ok(kk.includes(page), page);
   assert.equal((kk.match(/next: \{href: '#\/k', label: '서른여섯 꾀는 어떤 꾀일까\?'\}, when: D\}\);/g) ?? []).length, 1, '돈 셈');
   assert.equal((kk.match(/next: \{href: '#\/r\/t', label: '꾀마다 돈 셈은 어떻게 됐을까\?'\}, when: D\}\);/g) ?? []).length, 1, '기록장');

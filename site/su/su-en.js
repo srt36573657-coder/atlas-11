@@ -373,6 +373,24 @@ const RULES = [
   [new RegExp(`^두 셈이 같아요\\. 산 돈은 (${W})이에요\\.$`), (m, b) => `The two counts are the same. Cost: ${b}.`],
   [new RegExp(`^${MD} ${HM} 바로 전에 산 것부터 나란히 적어요\\. 진짜 장부는 바꾸지 않고, 한 달 동안 나란히 적어 견줘요\\.$`), (m, d, ap, h, mm) => `Both ledgers start with the buys just before ${tmEn(ap, h, mm)} on ${d}. The real ledger stays as it is; the two are kept side by side for one month and compared.`], // 연습 장부(주문 1205-1646)
   [new RegExp(`^${MD}부터 산 (${N})번을 두 가지로 셌어요\\. ₩100당 ₩10 넘게 잃은 것은 진짜 장부 (${N})번, 연습 장부 (${N})번이에요\\. 진짜 장부는 바꾸지 않고, 한 달 동안 나란히 적어 견줘요\\.$`), (m, d, n, a, b) => `${n} buys since ${d}, counted two ways. Lost more than 10%: real ledger ${a}, practice ledger ${b}. The real ledger stays as it is; the two are kept side by side for one month and compared.`],
+  // 두 장부 · 오늘 단추 · 어린이 말 사고파는 법 · 판 까닭 v(주문 1205-2005) — 글은 su-view-core.js 한 곳 · 날 · 돈 · 때는 normNum 이 바꾼 꼴
+  [new RegExp(`^장날 ${HM}에 꾀가 회사를 골라요\\.$`), (m, ap, h, mm) => `On market days at ${tmEn(ap, h, mm)}, the stratagems pick companies.`],
+  [/^꾀 (\S+) 이상이 함께 고른 회사를 사요\.$/, (m, n) => `It buys companies picked by ${NWE[n] ?? n} or more stratagems together.`],
+  [new RegExp(`^꾀마다 (${N})주씩 사요\\.$`), (m, q) => `${q} shares per stratagem.`],
+  [new RegExp(`^${MD} \\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\)까지 셌어요$`), (m, d, w) => `Counted through ${d} (${w})`],
+  [new RegExp(`^산 것 (${N})번 · 산 돈 (${W})$`), (m, n, w) => `${plural(n, 'buy', 'buys')} · cost ${w}`],
+  [new RegExp(`^(진짜|연습) 장부가 (${W}) 더 많아요\\.$`), (m, a, w) => `The ${a === '진짜' ? 'real' : 'practice'} ledger is ${w} ahead.`],
+  [new RegExp(`^지난 날 (${N})줄 더 보기$`), (m, n) => `Show ${n} more ${n === '1' ? 'day' : 'days'}`],
+  [new RegExp(`^모두 (${N})주 · 산 돈 (${W})$`), (m, q, w) => `${q} shares in all · cost ${w}`],
+  [new RegExp(`^${MD} (${N})주 · (${W})$`), (m, d, q, w) => `${d}: ${q} shares · ${w}`],
+  [new RegExp(`^가장 높았던 값 (${W})$`), (m, w) => `Highest price ${w}`],
+  [new RegExp(`^값이 (${W})이거나 더 낮아지면 모두 팔아요\\.$`), (m, w) => `Sells all if the price reaches ${w} or lower.`],
+  [new RegExp(`^판 묶음 (${N})개$`), (m, n) => `${plural(n, 'sold bundle', 'sold bundles')}`],
+  [new RegExp(`^${MD} (가장 높았던 값에서 내려와 팔았어요|「내릴 것 같다」로 팔았어요)$`), (m, d, k) => `${d}: ${k.startsWith('가장') ? 'sold after falling from the highest price' : 'sold after “Likely to fall”'}`],
+  [new RegExp(`^정한 날에 판 것 (${N})번 · 88% line 밑으로 판 것 (${N})번 · 「내릴 것 같다」로 판 것 (${N})번$`), (m, a, b, c) => `Sold on the set day ${a} · sold below the 88% line ${b} · sold after “Likely to fall” ${c}`],
+  [new RegExp(`^정한 날에 판 것은 (${N})번이에요\\. 88% line에서 판 것은 (${N})번이에요\\. 「내릴 것 같다」로 판 것은 (${N})번이에요\\. 판 돈으로 다시 사지 않아요\\. 아직 정한 날이 안 온 것도 있어요\\. 그것은 지금 값으로 셌어요\\.$`), (m, a, b, c) => `Sold on the set day: ${a}. Sold at the 88% line: ${b}. Sold after “Likely to fall”: ${c}. Sale money is not used to buy again. Some have not reached their set day yet; those are valued at the price now.`],
+  [new RegExp(`^들고 있은 날 (${N})일 · 「내릴 것 같다」를 눌러 다음 장날 팔았어요$`), (m, a) => `Held ${a} days · sold the next market day after “Likely to fall”`],
+  [new RegExp(`^(${N})번 · (${N})번 · (${N})번$`), (m, a, b, c) => `${a} · ${b} · ${c}`],
   [new RegExp(`^${HM}$`), (m, ap, h, mm) => tmEn(ap, h, mm)], // 맨 위 「몇 시 값」 띠 큰 글(주문 1202-1241 · 「오후 1시 1분」)
   [new RegExp(`^${MD} \\(([A-Z][a-z]{2})\\) ${HM} 값으로 셌어요 · 모두 가짜 돈이에요$`), (m, d, w, ap, h, mm) => `Counted at ${d} (${w}), ${tmEn(ap, h, mm)} prices · all paper money`], // 한눈에 기준 날 · 장날 낮
   [new RegExp(`^들고 있는 (${N})번을 지금 값으로$`), (m, n) => `${n} held, at the price now`],

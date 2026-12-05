@@ -15,8 +15,8 @@ test('세 쪽 끝 칸 = recEnd 한 틀 · 「지금」 줄 한 말 · 옛 말씨
   const kk = src('site/su/su-sonja-kkoe.js');
   assert.ok(kk.includes("export const NOW_OLD = '「지금」은 그 회사의 가장 새 마지막 값이에요. 산 뒤에 값이 아직 없으면 하루밖에 안 지난 것으로 적어요.';"), '한 말');
   assert.ok(kk.includes('const recEnd = (D, T, S) => endSec(D?.asOf ? day(D.asOf) : day(T?.asOf?.board), gotOf(S), nowNote(D, NOW_OLD));'), '한 틀 — 정산 장부 끝 날 · 그때 시각 줄');
-  assert.equal(kk.split('recEnd(D, T, S)]').length - 1, 3, '세 쪽');
-  for (const [fn, page] of [['vGlance', 'glance'], ['vSettle36', 'settle']]) {
+  assert.equal(kk.split('recEnd(D, T, S)]').length - 1, 4, '네 쪽(두 장부 — 주문 1205-2005)');
+  for (const [fn, page] of [['vGlance', 'glance'], ['vSettle36', 'settle'], ['vTwo', 'two']]) {
     const body = new RegExp('export async function ' + fn + '\\(X\\) \\{[\\s\\S]*?\\n\\}').exec(kk)?.[0] ?? '';
     assert.ok(body.includes('recEnd(D, T, S)]') && body.includes("page: '" + page + "'"), fn);
   }

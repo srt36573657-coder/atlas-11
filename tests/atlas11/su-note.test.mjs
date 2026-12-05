@@ -144,7 +144,7 @@ test('자리 · 차례 — 공책은 「먼저, 잃을 수 있는 돈」 바로 
   assert.ok(/mineBox\(noteOf\(notes, r\.at\)\), [^\n]*\n\s+h\('p', \{class: 'su-kq', text: '그날 정한 대로 했어\?'\}\)/.test(WHY), '한 달 전 약속 = 그날 내 글 → 「그날 정한 대로 했어?」(글 그대로)');
   assert.ok(/if \(prev && Q\.saved\) moveNote\(prev, at\);/.test(WHY), '다시 정해 보기 · 다시 하기 — 공책도 새 줄로');
   assert.ok(/WHY_FIX = Object\.freeze\(\{3: '넣을 돈 다시 정해 보기', 6: '팔 곳 다시 정해 보기', 8: '쓸 날 다시 정해 보기'\}\)/.test(WHY) && /'그래서 이것부터 정하고 다시 봐요\.'/.test(WHY), '「왜 사?」 다시 정해 보기(musk-1023b 364a8ca634)는 그대로');
-  assert.ok(/const kids = \[walk, thenNowSec\(D, T\), /.test(KK), '한눈에 = 7단 길 → 그때와 지금(맨 위는 주문 1127-1457 7단 길)');
+  assert.ok(/const kids = \[kidSec\(D, 'glance'\), walk, thenNowSec\(D, T\), /.test(KK), '한눈에 = 어린이 말 사고파는 법(주문 1205-2005 ⑨ 기록 탭 맨 위) → 7단 길 → 그때와 지금(7단 길은 주문 1127-1457)');
   assert.ok(/saveWhy\(\{at, asOf: asOf \?\? null, code, name, price: [\s\S]{0,400}?why: null, promise: null, picks: \[\]\}\)/.test(WHY), '매매일지 줄 꼴 그대로(why · promise 는 null)');
 });
 

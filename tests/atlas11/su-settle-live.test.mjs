@@ -33,11 +33,11 @@ test('화면 「지금」만 바꿈 — 그 회사 가장 새 종가 날보다 �
 
 test('길 — 올리기가 지금 시장 값을 정산에 넘김 · 장부 · 날마다 기록 · 사고팔기를 다 센 뒤 화면에만 · 바꾼 회사가 있으면 live(날 · 때 · 수) · 화면 풀이 한 줄', () => {
   const pk = src('scripts/atlas11/package.mjs'), st = src('scripts/atlas11/next/su21_settle.mjs'), kk = src('site/su/su-sonja-kkoe.js'), en = src('site/su/su-en.js');
-  assert.ok(pk.includes("'--cal', path.join(dd, 'days.json'), ...(fsSync.existsSync(nowF) ? ['--now', nowF] : []), ...(keepJob ? ['--keep'] : [])]"));
+  assert.ok(pk.includes("'--cal', path.join(dd, 'days.json'), '--view', viewF, ...(fsSync.existsSync(nowF) ? ['--now', nowF] : []), ...(keepJob ? ['--keep'] : [])]")); // --view = 오후 단추 셋(주문 1205-2005)
   const iTT = st.indexOf('site.tt = trackTotal(T, TD);'), iLive = st.indexOf("const live = liveOf(arg('--now') ? readJson(arg('--now')) : null, board.asOf), nLive = live ? applyLive(site, live) : 0;"), iOut = st.indexOf("if (out) fs.writeFileSync(out, JSON.stringify(site) + '\\n');"), iBook = st.indexOf("if (keep) { const tmp = bookF + '.tmp'");
   assert.ok(iTT > 0 && iLive > iTT && iOut > iLive && iBook > iOut, '날마다 기록 · 쌓인 값을 다 센 뒤 · 화면 파일 쓰기 바로 앞 · 장부 쓰기와 무관');
   assert.ok(st.includes('if (nLive) {') && st.includes('site.live = {day: live.day, hm: live.hm, n: nLive};'));
-  assert.ok(kk.includes("'「지금」은 ' + mday(D.live.day) + ' 값이에요. ' + hmKo(D.live.hm) + '에 받았어요. 장이 열린 날은 한 시간마다 새로 셈해요.'") && (kk.match(/nowNote\(D, NOW_OLD\)/g) ?? []).length === 1 && (kk.match(/recEnd\(D, T, S\)\]/g) ?? []).length === 3, '돈 셈 · 기록장 · 한눈에 끝 줄 — 한 틀 recEnd(주문 1202-2259)');
+  assert.ok(kk.includes("'「지금」은 ' + mday(D.live.day) + ' 값이에요. ' + hmKo(D.live.hm) + '에 받았어요. 장이 열린 날은 한 시간마다 새로 셈해요.'") && (kk.match(/nowNote\(D, NOW_OLD\)/g) ?? []).length === 1 && (kk.match(/recEnd\(D, T, S\)\]/g) ?? []).length === 4, '돈 셈 · 기록장 · 한눈에 · 두 장부(주문 1205-2005) 끝 줄 — 한 틀 recEnd(주문 1202-2259)');
   assert.ok(en.includes('에 받았어요\\\\. 장이 열린 날은 한 시간마다 새로 셈해요\\\\.$`)'), '영어판 틀');
 });
 
