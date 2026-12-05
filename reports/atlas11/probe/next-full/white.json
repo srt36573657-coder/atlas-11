@@ -1,6 +1,6 @@
 {
  "schema": "golttori-check-white-1",
- "at": "2026-12-05T10:13:20.086Z",
+ "at": "2026-12-05T14:14:16.218Z",
  "base": "https://aaa7377.com",
  "mock": null,
  "counts": {
@@ -13,11 +13,11 @@
    "bodyLum": 1,
    "chars": 122,
    "blocks": {
-    "ess": 5638,
+    "ess": 5843,
     "find": 776,
-    "today": 3691,
-    "gdr": 4958,
-    "all": 5369
+    "today": 3800,
+    "gdr": 5137,
+    "all": 5573
    },
    "tabsTop": 776,
    "lowContrast": [],
@@ -217,11 +217,11 @@
    "bodyLum": 1,
    "chars": 122,
    "blocks": {
-    "ess": 5515,
+    "ess": 5720,
     "find": 776,
-    "today": 3691,
-    "gdr": 4958,
-    "all": 5369
+    "today": 3800,
+    "gdr": 5137,
+    "all": 5573
    },
    "tabsTop": 776,
    "lowContrast": [],
@@ -667,14 +667,17 @@
    }
   },
   "speed": {
-   "lcp": 1260,
-   "inp": 32,
+   "lcp": 1288,
+   "inp": 80,
    "cls": 0.003
   }
  },
  "net": {
-  "retry": 0,
-  "why": {}
+  "retry": 3,
+  "why": {
+   "HTTP 403": 1,
+   "열기 실패": 2
+  }
  },
  "ok": true,
  "enforced": true

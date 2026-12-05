@@ -1,9 +1,9 @@
 {
  "schema": "su-check-1",
- "at": "2026-12-05T10:11:44.493Z",
+ "at": "2026-12-05T14:12:59.962Z",
  "base": "https://aaa7377.com",
  "counts": {
-  "pass": 967,
+  "pass": 975,
   "fail": 0
  },
  "fails": [],
@@ -116,9 +116,9 @@
    "주식"
   ],
   "speed": {
-   "lcp": 776,
-   "cls": 0.766,
-   "pic": 770
+   "lcp": 692,
+   "cls": 0.78,
+   "pic": 683
   },
   "white": {
    "light #/": {
@@ -397,7 +397,7 @@
     "tc": [
      "#E8F1EE"
     ],
-    "darkMax": 0.008,
+    "darkMax": 0.014,
     "darkSel": "b.hpi-b.b1",
     "low": [],
     "lowN": 0
@@ -532,7 +532,7 @@
     "tc": [
      "#E8F1EE"
     ],
-    "darkMax": 0.013,
+    "darkMax": 0.014,
     "darkSel": "b.hpi-b.b1",
     "low": [],
     "lowN": 0

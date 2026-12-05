@@ -1,15 +1,15 @@
 {
   "schema": "atlas11-site-deploy-1",
-  "at": "2026-12-05T12:09:23.001Z",
+  "at": "2026-12-05T14:07:37.250Z",
   "state": "ready",
   "siteSource": "env",
   "siteCreated": false,
   "siteId": "db92732d-6f92-48e5-8b70-6b39c42dd405",
   "url": "https://aaa7377.com",
-  "deployUrl": "https://6b13ff17ea694f6d3bc547c3--mulgil.netlify.app",
-  "deployId": "6b13ff17ea694f6d3bc547c3",
+  "deployUrl": "https://6b141ac9b136ae65e3c22839--mulgil.netlify.app",
+  "deployId": "6b141ac9b136ae65e3c22839",
   "noindex": false,
-  "files": 3765,
+  "files": 3766,
   "exitCode": 0,
   "error": null,
   "functions": {
@@ -23,6 +23,7 @@
       "kakao",
       "letter",
       "price",
+      "suview",
       "tally"
     ],
     "packages": [
