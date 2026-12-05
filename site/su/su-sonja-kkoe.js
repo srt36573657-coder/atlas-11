@@ -1352,7 +1352,7 @@ function viewBtnSec() {
   const row = h('div', {class: 'sj-vbr', role: 'group', 'aria-label': BTN_T.head, hidden: true}, ...btns);
   const inp = h('input', {class: 'sj-vbk', type: 'password', autocomplete: 'off', 'aria-label': BTN_T.keyIn, placeholder: BTN_T.keyIn});
   const kgo = h('button', {class: 'sj-vbkb', type: 'button', text: BTN_T.keyGo}), kmsg = h('p', {class: 'sj-vbkm', 'aria-live': 'polite', hidden: true});
-  const kbox = h('details', {class: 'sj-vbkd', hidden: true}, h('summary', {class: 'sj-vbks'}, h('span', {text: BTN_T.key})), h('p', {class: 'sj-vbkn', text: BTN_T.keySay}), h('div', {class: 'sj-vbkr'}, inp, kgo), kmsg);
+  const kbox = h('details', {class: 'sj-vbkd', hidden: true}, h('summary', {class: 'sj-vbks'}, h('span', {text: BTN_T.key}), chev()), h('p', {class: 'sj-vbkn', text: BTN_T.keySay}), h('div', {class: 'sj-vbkr'}, inp, kgo), kmsg);
   const sec = h('section', {class: 'sj-sec sj-vb', 'data-state': 'load', 'data-owner': '0', 'aria-label': BTN_T.aria}, h('h2', {class: 'sj-pfh2', text: BTN_T.head}), say, row, now, msg, kbox);
   let st = null, owner = false, mem = null;
   const keyOf = () => { if (mem) return mem; try { return localStorage.getItem(OWNER_LS) || null; } catch { return null; } };
@@ -1361,15 +1361,15 @@ function viewBtnSec() {
     sec.dataset.state = st.state; sec.dataset.owner = owner ? '1' : '0'; sec.dataset.day = st.day ?? ''; sec.dataset.v = st.chosen ?? '';
     const open = st.state === 'open';
     tell(say, st.state === 'fail' ? BTN_T.fail : st.state === 'off' ? BTN_T.off : st.state === 'wait' ? btnWait(st.open, st.close) : st.state === 'done' ? (st.chosen ? btnDone(st.chosen) : BTN_T.noneDone) : owner ? btnUntil(st.close) + ' ' + BTN_T.last : BTN_T.owner);
-    tell(now, open ? (st.chosen ? btnNow(st.chosen) : BTN_T.none) : '');
-    row.hidden = !(open && owner); kbox.hidden = !(open && !owner);
+    tell(now, open ? (st.chosen ? btnNow(st.chosen) : BTN_T.none) : owner ? BTN_T.have : ''); // 단추가 닫힌 때도 열쇠가 든 휴대폰이면 한 줄(주문 1206-0004)
+    row.hidden = !(open && owner); kbox.hidden = owner; // 열쇠 넣는 칸 = 열쇠가 맞다고 확인되지 않은 휴대폰이면 늘(단추가 닫힌 때도 미리 넣어 둠 — 주문 1206-0004)
     for (const b of btns) b.setAttribute('aria-pressed', String(b.dataset.v === st.chosen));
   };
   const ask = (path, init = {}) => { const k = keyOf(); return fetch(VIEW_API + path, {cache: 'no-store', ...init, headers: {'content-type': 'application/json', ...(k ? {'x-atlas-owner': k} : {})}}); };
   const load = async () => {
     try { const r = await fetch(VIEW_API, {cache: 'no-store'}); st = btnState(r.ok ? await r.json() : null); } catch { st = btnState(null); }
     owner = false;
-    if (st.state === 'open' && keyOf()) { try { owner = (await ask('/me')).status === 200; } catch { owner = false; } }
+    if (keyOf()) { try { owner = (await ask('/me')).status === 200; } catch { owner = false; } } // 모습과 상관없이 열쇠를 맞대 봄(주문 1206-0004)
     paint();
   };
   for (const b of btns) b.addEventListener('click', async () => {
@@ -1390,7 +1390,7 @@ function viewBtnSec() {
     kgo.disabled = true;
     try {
       const r = await fetch(VIEW_API + '/me', {cache: 'no-store', headers: {'x-atlas-owner': k}});
-      if (r.status === 200) { mem = k; try { localStorage.setItem(OWNER_LS, k); } catch { /* 저장소 없음 — 이 쪽을 여는 동안만 */ } inp.value = ''; owner = true; tell(kmsg, ''); tell(msg, BTN_T.keyOk); }
+      if (r.status === 200) { mem = k; try { localStorage.setItem(OWNER_LS, k); } catch { /* 저장소 없음 — 이 쪽을 여는 동안만 */ } inp.value = ''; owner = true; tell(kmsg, ''); tell(msg, st?.state === 'open' ? BTN_T.keyOk : BTN_T.keyOkLater); }
       else tell(kmsg, r.status === 403 ? BTN_T.keyBad : BTN_T.keyNo);
     } catch { tell(kmsg, BTN_T.keyNo); }
     kgo.disabled = false; if (st) paint();

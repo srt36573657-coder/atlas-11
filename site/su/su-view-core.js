@@ -29,7 +29,7 @@ export const hmSay = hm => { if (!HM.test(String(hm ?? ''))) return ''; const h 
 export const BTN_T = Object.freeze({head: '오늘 단추', aria: '오늘 단추 — 오를 것 같다 · 옆으로 갈 것 같다 · 내릴 것 같다',
   off: '장이 쉬는 날이에요. 다음 장날 오후 2시에 열려요.', fail: '단추 자료를 받지 못했어요. 잠시 뒤 다시 열어 주세요.', load: '단추 자료를 받고 있어요.',
   owner: '사장님 휴대폰에서만 눌러요.', last: '마지막에 누른 것으로 해요.', none: '아직 누르지 않았어요. 안 누르면 지금처럼 해요.', noneDone: '오늘은 누르지 않았어요. 지금처럼 사고팔아요.',
-  key: '사장님 열쇠 넣기', keyIn: '열쇠', keyGo: '열쇠 넣기', keyOk: '열쇠가 맞아요. 이제 이 휴대폰에서 눌러요.', keyBad: '열쇠가 맞지 않아요.', keyNo: '열쇠를 확인하지 못했어요. 다시 해 주세요.',
+  key: '사장님 열쇠 넣기', keyIn: '열쇠', keyGo: '열쇠 넣기', keyOk: '열쇠가 맞아요. 이제 이 휴대폰에서 눌러요.', keyOkLater: '열쇠가 맞아요. 단추가 열리면 이 휴대폰에서 눌러요.', have: '이 휴대폰에는 사장님 열쇠가 들어 있어요.', keyBad: '열쇠가 맞지 않아요.', keyNo: '열쇠를 확인하지 못했어요. 다시 해 주세요.',
   keySay: '편지 여는 밤과 같은 열쇠예요. 이 휴대폰에만 남아요.', sent: '적지 못했어요. 다시 눌러 주세요.', closed: '단추가 닫혔어요. 다음 장날 오후 2시에 열려요.'});
 export const btnWait = (open, close) => '오늘 단추는 ' + hmSay(open) + '에 열려요. ' + hmSay(close).replace(/^오후 /, '') + '까지 눌러요.';
 export const btnUntil = close => hmSay(close).replace(/^오후 /, '') + '까지 눌러요.';

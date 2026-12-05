@@ -2,3 +2,4 @@
 {"job":"check_changed","start":"2026-12-04T23:33:11.749Z","end":"2026-12-04T23:39:15.373Z","seconds":363.6,"files":14,"checks":[{"k":"su-tests","ok":true,"sec":1},{"k":"check_su","ok":false,"sec":362.7}],"fails":1}
 {"job":"check_changed","start":"2026-12-05T08:14:24.997Z","end":"2026-12-05T08:30:22.964Z","seconds":958,"files":7,"checks":[{"k":"su-tests","ok":true,"sec":1.1},{"k":"check_su","ok":false,"sec":956.9}],"fails":1}
 {"job":"check_changed","start":"2026-12-05T12:11:25.832Z","end":"2026-12-05T12:27:33.686Z","seconds":967.9,"files":28,"checks":[{"k":"modules","ok":true,"sec":0.3},{"k":"letter-tests","ok":true,"sec":2.6},{"k":"coupon-tests","ok":true,"sec":6.8},{"k":"su-tests","ok":true,"sec":1},{"k":"check_su","ok":false,"sec":957.1}],"fails":1}
+{"job":"check_changed","start":"2026-12-05T15:08:02.925Z","end":"2026-12-05T15:27:18.125Z","seconds":1155.2,"files":6,"checks":[{"k":"su-tests","ok":true,"sec":1.7},{"k":"check_su","ok":false,"sec":1153.5}],"fails":1}

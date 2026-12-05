@@ -458,6 +458,8 @@ export const EX = Object.freeze({
 "열쇠 넣기": "Enter key",
 "열쇠가 맞아요. 이제 이 휴대폰에서 눌러요.": "The key is correct. You can now press it on this phone.",
 "열쇠가 맞지 않아요.": "The key is not correct.",
+"열쇠가 맞아요. 단추가 열리면 이 휴대폰에서 눌러요.": "The key is correct. When the button opens, press it on this phone.",
+"이 휴대폰에는 사장님 열쇠가 들어 있어요.": "This phone has the owner key.", // 열쇠는 단추가 닫힌 때도 미리(주문 1206-0004)
 "열쇠를 확인하지 못했어요. 다시 해 주세요.": "Could not check the key. Please try again.",
 "편지 여는 밤과 같은 열쇠예요. 이 휴대폰에만 남아요.": "It is the same key as the letter night. It stays only on this phone.",
 "꾀 수와 상관없이 회사마다 10주를 사요.": "It buys 10 shares per company, however many stratagems pick it.",

@@ -4165,6 +4165,12 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
       await p.fill('#su input.sj-vbk', KEY70).catch(() => {}); await p.click('#su button.sj-vbkb').catch(() => {}); await p.waitForTimeout(600); seen.good = await vbLook(p);
       seen.stored = await p.evaluate(k => { try { return localStorage.getItem('atlas11:invite:owner') === k; } catch { return false; } }, KEY70);
       await ctx.close(); }
+    { const ctx = await ctxOf(null), p = await ctx.newPage(); p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200))); // 단추가 닫힌 때(1시)도 열쇠 넣는 칸 · 미리 넣어 둠(주문 1206-0004)
+      await clock70('2026-12-07T04:00:00Z'); await goVb(p); seen.pre = await vbLook(p);
+      await p.evaluate(() => { const d = document.querySelector('#su details.sj-vbkd'); if (d) d.open = true; });
+      await p.fill('#su input.sj-vbk', KEY70).catch(() => {}); await p.click('#su button.sj-vbkb').catch(() => {}); await p.waitForTimeout(600); seen.preKey = await vbLook(p);
+      await goVb(p); seen.preBack = await vbLook(p);
+      await clock70('2026-12-07T05:30:00Z'); await ctx.close(); }
     { const ctx = await ctxOf(KEY70), p = await ctx.newPage(); p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
       await goVb(p); seen.owner = await vbLook(p);
       await p.click('#su button.sj-vbb[data-v="' + tgt + '"]').catch(() => {}); await p.waitForTimeout(700); seen.press = await vbLook(p);
@@ -4176,23 +4182,26 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
       await ctx.close(); }
     await clock70('');
     const B3 = s => JSON.stringify(s.btns.map(b => [b[0], b[3]])) === JSON.stringify([['up', '오를 것 같다'], ['flat', '옆으로 갈 것 같다'], ['down', '내릴 것 같다']]) && s.btns.every(b => b[2] >= 47.5);
-    const now0 = ch0 ? '지금은 「' + VN70[ch0] + '」예요.' : '아직 누르지 않았어요. 안 누르면 지금처럼 해요.';
+    const now0 = ch0 ? '지금은 「' + VN70[ch0] + '」예요.' : '아직 누르지 않았어요. 안 누르면 지금처럼 해요.', HAVE70 = '이 휴대폰에는 사장님 열쇠가 들어 있어요.';
     const ok = seen.nokey.state === 'open' && seen.nokey.owner === '0' && !seen.nokey.btns.length && seen.nokey.key && seen.nokey.keyH >= 47.5 && seen.nokey.say === '사장님 휴대폰에서만 눌러요.' && seen.nokey.now === now0
       && seen.bad.owner === '0' && seen.bad.kmsg === '열쇠가 맞지 않아요.' && !seen.bad.btns.length
       && seen.good.owner === '1' && B3(seen.good) && seen.good.msg === '열쇠가 맞아요. 이제 이 휴대폰에서 눌러요.' && seen.stored
       && seen.owner.owner === '1' && B3(seen.owner) && seen.owner.say === '3시 20분까지 눌러요. 마지막에 누른 것으로 해요.' && seen.owner.btns.every(b => b[1] === String(b[0] === ch0)) && !seen.owner.key
       && seen.press.v === tgt && seen.press.btns.find(b => b[0] === tgt)?.[1] === 'true' && seen.press.btns.filter(b => b[1] === 'true').length === 1 && seen.press.msg === '「' + VN70[tgt] + '」로 적었어요. 3시 20분까지 바꿀 수 있어요.' && seen.press.now === '지금은 「' + VN70[tgt] + '」예요.'
       && seen.api?.days?.['2026-12-07']?.v === tgt && !JSON.stringify(seen.api).includes(KEY70)
-      && seen.done.state === 'done' && seen.done.say === '오늘은 「' + VN70[tgt] + '」를 눌렀어요.' && !seen.done.btns.length && !seen.done.key && seen.late === 409
-      && seen.off.state === 'off' && seen.off.say === '장이 쉬는 날이에요. 다음 장날 오후 2시에 열려요.' && !seen.off.btns.length
-      && seen.wait.state === 'wait' && seen.wait.say === '오늘 단추는 오후 2시에 열려요. 3시 20분까지 눌러요.' && !seen.wait.btns.length && !errs.length;
-    check(ok, W + '다) 오늘 단추(시험 서버 때) — 열쇠 없는 휴대폰 단추 0 · 열쇠 넣는 칸 48(틀린 열쇠 · 맞는 열쇠 → 단추 셋 · 이 휴대폰에 남음) · 사장님 열쇠 휴대폰 단추 셋 48 · 누르면 적힘(「' + VN70[tgt] + '」 · 눌림 하나 · 읽기 답 · 열쇠 글 0) · 3시 40분 끝남 · 닫힌 때 409 · 토요일 쉬는 날 · 1시 아직',
+      && seen.done.state === 'done' && seen.done.say === '오늘은 「' + VN70[tgt] + '」를 눌렀어요.' && !seen.done.btns.length && !seen.done.key && seen.done.owner === '1' && seen.done.now === HAVE70 && seen.late === 409
+      && seen.off.state === 'off' && seen.off.say === '장이 쉬는 날이에요. 다음 장날 오후 2시에 열려요.' && !seen.off.btns.length && !seen.off.key && seen.off.owner === '1' && seen.off.now === HAVE70
+      && seen.wait.state === 'wait' && seen.wait.say === '오늘 단추는 오후 2시에 열려요. 3시 20분까지 눌러요.' && !seen.wait.btns.length && !seen.wait.key && seen.wait.now === HAVE70
+      && seen.pre.state === 'wait' && seen.pre.owner === '0' && seen.pre.key && seen.pre.keyH >= 47.5 && !seen.pre.btns.length && seen.pre.now === ''
+      && seen.preKey.owner === '1' && seen.preKey.msg === '열쇠가 맞아요. 단추가 열리면 이 휴대폰에서 눌러요.' && seen.preKey.now === HAVE70 && !seen.preKey.btns.length && !seen.preKey.key
+      && seen.preBack.owner === '1' && seen.preBack.now === HAVE70 && !seen.preBack.key && !seen.preBack.btns.length && !errs.length;
+    check(ok, W + '다) 오늘 단추(시험 서버 때) — 열쇠 없는 휴대폰 단추 0 · 열쇠 넣는 칸 48(틀린 열쇠 · 맞는 열쇠 → 단추 셋 · 이 휴대폰에 남음) · 사장님 열쇠 휴대폰 단추 셋 48 · 누르면 적힘(「' + VN70[tgt] + '」 · 눌림 하나 · 읽기 답 · 열쇠 글 0) · 3시 40분 끝남 · 닫힌 때 409 · 토요일 쉬는 날 · 1시 아직 · 닫힌 때도 열쇠 넣는 칸(미리 넣으면 「이 휴대폰에는 사장님 열쇠가 들어 있어요」 · 주문 1206-0004)',
       JSON.stringify(seen).slice(0, 1500) + ' ' + errs.slice(0, 2).join(' | '));
   } else { // 진짜 사이트 — 읽기만(쓰지 않음)
     const ctx = await ctxOf(null), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
     await goVb(p); const s = await vbLook(p), api = await J('/api/su-view').catch(() => null);
     const wd = api && DAY70.test(api.today ?? '') ? new Date(api.today + 'T00:00:00Z').getUTCDay() : -1, wantSt = !api || api.schema !== 'su-view-1' ? 'fail' : wd === 0 || wd === 6 ? 'off' : api.open ? 'open' : api.hm < (api.window?.open ?? '14:00') ? 'wait' : 'done';
-    check(s.state === wantSt && s.owner === '0' && !s.btns.length && (s.state !== 'open' || (s.key && s.keyH >= 47.5)) && !errs.length, W + '다) 오늘 단추(진짜 사이트 · 읽기만) — 모습 = 서버 답(' + wantSt + ') · 열쇠 없는 휴대폰 단추 0 · 쓰지 않음', JSON.stringify({s, api: api && {today: api.today, hm: api.hm, open: api.open}, errs}).slice(0, 700));
+    check(s.state === wantSt && s.owner === '0' && !s.btns.length && s.key && s.keyH >= 47.5 && !errs.length, W + '다) 오늘 단추(진짜 사이트 · 읽기만) — 모습 = 서버 답(' + wantSt + ') · 열쇠 없는 휴대폰 단추 0 · 열쇠 넣는 칸은 늘 48(주문 1206-0004) · 쓰지 않음', JSON.stringify({s, api: api && {today: api.today, hm: api.hm, open: api.open}, errs}).slice(0, 700));
     await ctx.close();
   }
   // 라) 한눈에 맨 위 어린이 말
