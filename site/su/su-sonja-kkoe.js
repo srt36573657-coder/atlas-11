@@ -586,6 +586,21 @@ function twoSumSec(SV, cur) {
     h('p', {class: 'sj-t2d', text: twoDiff(T)}),
     goLink('#/r/t', TWO_T.go));
 }
+/** 연습 장부(주문 1205-1646 · 사장님 2026-12-05(서울) 16:46 「좋아 그렇게 먼저 해봐」 — 물음 「이렇게 두 장부로 한 달 동안 적어 볼까요?」의 답) — 정산 자료 shadow(su21_settle.mjs shadowOf)
+ *  12월 7일부터 같은 날 · 같은 회사 · 같은 값에 산 것을 두 가지로 판 셈 — 진짜 장부(정한 날 · 88원 줄) · 연습 장부(가장 높았던 값에서 100원당 5원 내려오면) · 진짜 장부는 그대로 · 견주기만
+ *  값은 먹색(두 셈 띠와 같은 틀 · 수익 자랑 아님) · 아직 산 것이 없으면 언제부터 적는지만 */
+export const SHADOW_T = Object.freeze({head: '연습 장부 · 가장 높았던 값에서 100원당 5원 내려오면 팔기', aria: '연습 장부', real: '진짜 장부', realSub: '정한 날에 팔고, 88원 밑으로 끝나면 다음 날 팔아요',
+  sh: '연습 장부', shSub: '가장 높았던 값에서 100원당 5원 내려오면 그때 팔아요', keep: '진짜 장부는 바꾸지 않고, 한 달 동안 나란히 적어 견줘요.'});
+export const shadowWait = from => mday(from) + ' 오후 3시 바로 전에 산 것부터 나란히 적어요. ' + SHADOW_T.keep;
+export const shadowSay = (S, from) => mday(from) + '부터 산 ' + NF.format(S.n) + '번을 두 가지로 셌어요. 100원당 10원 넘게 잃은 것은 진짜 장부 ' + NF.format(S.real.big) + '번, 연습 장부 ' + NF.format(S.shadow.big) + '번이에요. ' + SHADOW_T.keep;
+function shadowSec(D) {
+  const X = D?.shadow; if (!X || X.rule !== 'trail5-v1' || typeof X.from !== 'string') return null;
+  const S = X.sum, row = (m, name, sub, o) => h('li', {class: 'sj-t2r', 'data-m': m}, h('p', {class: 'sj-t2n'}, h('b', {text: name})), h('p', {class: 'sj-t2s', text: sub}), h('p', {class: 'sj-t2v', text: moved(o?.won)}));
+  return h('section', {class: 'sj-sh2', 'aria-label': SHADOW_T.aria, 'data-n': String(S?.n ?? 0)},
+    h('p', {class: 'sj-t2k', text: SHADOW_T.head}),
+    S?.n ? h('ul', {class: 'sj-t2l'}, row('real', SHADOW_T.real, SHADOW_T.realSub, S.real), row('shadow', SHADOW_T.sh, SHADOW_T.shSub, S.shadow)) : null,
+    h('p', {class: 'sj-t2d', text: S?.n ? shadowSay(S, X.from) : shadowWait(X.from)}));
+}
 const svBar = (m, label, d, mx) => { // 붓 막대 — 가운데 줄에서 늘면 오른쪽(먹) · 줄면 왼쪽(남빛) · 그림 속 값(글은 밖) · 인라인 꾸밈 없음(보안 규칙 style-src 'self')
   const st = stOfD(d), f = mx > 0 ? Math.min(1, Math.abs(d) / mx) : 0, w = 100 * f;
   return h('div', {class: 'sj-svbr', 'data-m': m, 'data-st': st},
@@ -1306,6 +1321,7 @@ export async function vSettle36(X) {
         h('p', {class: 'sj-note', text: (first ? mday(first) + '부터 · ' : '') + '산 횟수 ' + NF.format(rows.length) + '번 · 고른 날 ' + NF.format(TT.days) + '일' + (ST.miss ? ' · 값이 없어 못 센 ' + NF.format(ST.miss) + '번' : '') + (liveOfD(D) ? ' · ' + mday(D.live.day) + ' ' + whenHm(D.live.hm) + ' 값까지' : ST.asOf ? ' · ' + mday(ST.asOf) + ' 값까지' : '')}),
         SVS ? h('p', {class: 'sj-t2tag', text: TWO_T.tag}) : null]}), // 장날 낮은 그때 시각까지(주문 1202-1241) · 이 쪽 = 사기만 셈(주문 1202-1655)
     ...(SVS ? [svCompare(SVS, nameOf), svExplain(SVS, D, nameOf)] : []), // 사고 팔기 견줌 · 설명칸(주문 1125-0049)
+    shadowSec(D), // 연습 장부 — 가장 높았던 값에서 100원당 5원 내려오면 팔기를 진짜 장부와 나란히(주문 1205-1646)
     h('section', {class: 'sj-sec sj-st36', 'aria-label': '꾀마다 돈 셈', 'data-n': String(K.length)},
       head('셈', '첫째 장', h('h2', {class: 'sj-h2'}, h('span', {class: 'sj-brush', text: '꾀마다 돈 셈'}), h('span', {class: 'sj-h2n', text: ' ' + K.length + '가지'}))),
       h('p', {class: 'sj-rule', text: rated ? '산 돈에 비해 많이 늘어난 꾀가 맨 위예요. 날마다 다시 줄을 세워요. 줄어든 꾀도 숨기지 않아요.' : '아직 하루밖에 안 지나서 꾀 차례대로 놓았어요. 하루가 더 지나면 많이 늘어난 꾀가 맨 위로 가요.'}),

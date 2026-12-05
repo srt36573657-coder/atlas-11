@@ -3976,6 +3976,78 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     await ctx.close();
   }
 }
+{ // 69 연습 장부(주문 1205-1646 · 사장님 2026-12-05(서울) 16:46 「좋아 그렇게 먼저 해봐」 — 물음 「이렇게 두 장부로 한 달 동안 적어 볼까요?」의 답)
+  //   가) 자료 su21-settle.json shadow — 규칙 trail5-v1 · 12월 7일부터 · 100원당 5원 · 10원 넘게 잃은 셈 · 산 셈마다 한 칸(꾀가 12월 7일부터 산 셈만 · 나머지 null)
+  //       칸마다 꼴 · 판 날 ≥ 산 날 · 며칠째 = 장날 차례 · 9시 = sell.op · 3시 바로 전 = sell.p3 · 종가 = sell.px · 정한 날(d)은 며칠째 ≥ 꾀 날 · 9시 · 88원 줄(c)은 그 앞 종가가 줄 밑 · 높은 값(t)은 정한 날 앞
+  //       · 장부에 있는 값(9시 · 3시 바로 전 · 종가)만으로도 이미 가장 높았던 값에서 5원 내려온 때가 판 때 앞이면 틀림(가장 높았던 값 ≥ 아는 값 가운데 가장 높은 값)
+  //       · 모두(셈 수 · 남은 돈 · 100원당 10원 넘게 잃은 셈 · 판 셈 — 진짜 장부 · 연습 장부) = 이 검사가 따로 셈
+  //   나) 돈 셈 #/r/t(390 · 320) — 칸 하나(aria 연습 장부) · 사고 팔기 설명칸 바로 다음 · data-n · 머리 · 두 줄(진짜 장부 · 연습 장부 · 늘고 준 돈 = 따로 셈) · 한 줄 = 따로 쓴 글 · 글 17 · 빨강 0 · 넘침 0 · 오류 0
+  //   다) 영어판 — 칸 글 · 이름표에 한국어 0
+  const W = '69 ', D69 = await J('/su/data/su21-settle.json').catch(() => null), X69 = D69?.shadow, SV69 = D69?.sell, q69 = Number.isFinite(D69?.qty) ? D69.qty : 10, KR69 = /^g(0[1-9]|[12]\d|3[0-6])$/;
+  const NF69 = new Intl.NumberFormat('ko-KR'), HM69 = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '14:59', '15:30'], KEEP69 = '진짜 장부는 바꾸지 않고, 한 달 동안 나란히 적어 견줘요.';
+  const PXi69 = new Map((SV69?.px?.d ?? []).map((d, j) => [d, j])), close69 = (code, d) => { const j = PXi69.get(d), c = SV69?.px?.c?.[code]; return j == null || !Array.isArray(c) ? null : c[j]; };
+  const days69 = Array.isArray(X69?.days) ? X69.days : [], dI69 = new Map(days69.map((d, j) => [d, j])), bad69 = [], sum69 = {n: 0, real: {won: 0, big: 0, sold: 0}, shadow: {won: 0, big: 0, sold: 0}};
+  const okX69 = !!X69 && !!SV69 && X69.rule === 'trail5-v1' && X69.from === '2026-12-07' && X69.drop === 5 && X69.big === 10 && Array.isArray(X69.s) && X69.s.length === (D69?.buys?.length ?? -1)
+    && days69.every((d, j) => /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= X69.from && (j === 0 || d > days69[j - 1]));
+  if (okX69) D69.buys.forEach((b, i) => {
+    const y = X69.s[i], k = D69.kinds?.[b?.[1]], N = SV69.days?.[k], want = Array.isArray(b) && KR69.test(k ?? '') && Number.isInteger(N) && typeof b[0] === 'string' && b[0] >= X69.from && b[3] > 0;
+    if (!want) { if (y != null) bad69.push('셈 밖인데 칸 ' + i); return; }
+    if (!Array.isArray(y)) { bad69.push('칸 없음 ' + i); return; }
+    const [how, d1, v, kk, hm] = y, code = b[2], j0 = dI69.get(b[0]);
+    if (!['t', 'd', 'c', 'h'].includes(how) || !(v > 0) || !(typeof d1 === 'string' && d1 >= b[0]) || !Number.isInteger(kk) || kk < 0 || j0 == null || days69[j0 + kk] !== d1) { bad69.push('꼴 · 며칠째 ' + i); return; }
+    if (how !== 'h') {
+      if (!HM69.includes(hm)) bad69.push('때 ' + i);
+      if (hm === '09:00' && v !== SV69.op?.[code]?.[d1]) bad69.push('9시 값 ' + i);
+      if (hm === '14:59' && v !== SV69.p3?.[code]?.[d1]) bad69.push('3시 바로 전 값 ' + i);
+      if (hm === '15:30' && v !== close69(code, d1)) bad69.push('종가 ' + i);
+    }
+    if (how === 'd' && !(kk >= N && hm === '09:00')) bad69.push('정한 날 ' + i);
+    if (how === 't' && !(kk < N)) bad69.push('정한 날 뒤 높은 값 ' + i); // 정한 날부터는 9시 시초가만
+    if (how === 'c') { let hit = false; for (let j = j0; j < j0 + kk; j++) { const c = close69(code, days69[j]); if (c > 0 && c * 100 <= b[3] * 88) hit = true; } if (!hit || hm !== '09:00') bad69.push('88원 줄 ' + i); }
+    if (how === 'h' && !(kk < N || y[5] === 'c' || y[5] === 'd')) bad69.push('들고 있음 ' + i);
+    // 장부에 있는 값만으로 이미 내려온 때가 판 때 앞이면 틀림
+    const end = how === 'h' ? null : [kk, HM69.indexOf(hm)], before = (a, z) => a[0] < z[0] || (a[0] === z[0] && a[1] < z[1]);
+    let pk = b[3], early = null;
+    const seen = (kd, h, val) => { if (early || !(val > 0)) return; const at = [kd, HM69.indexOf(h)]; if (end && !before(at, end)) return; if (val * 100 <= pk * 95) early = days69[j0 + kd] + ' ' + h; else if (val > pk) pk = val; };
+    if (b[4] === '14:59') seen(0, '15:30', close69(code, b[0]));
+    for (let kd = 1; kd < N && j0 + kd < days69.length; kd++) { const dd = days69[j0 + kd]; seen(kd, '09:00', SV69.op?.[code]?.[dd]); seen(kd, '14:59', SV69.p3?.[code]?.[dd]); seen(kd, '15:30', close69(code, dd)); }
+    if (early) bad69.push('늦게 팖 ' + i + ' ' + early);
+    const x = SV69.s?.[i];
+    if (Array.isArray(x) && x[2] > 0) { sum69.n++; for (const [o, z] of [[sum69.real, x], [sum69.shadow, y]]) { o.won += (z[2] - b[3]) * q69; if (z[2] * 100 < b[3] * 90) o.big++; if (z[0] !== 'h') o.sold++; } }
+  });
+  sum69.real.won = Math.round(sum69.real.won); sum69.shadow.won = Math.round(sum69.shadow.won);
+  check(okX69 && !bad69.length && JSON.stringify(X69.sum) === JSON.stringify(sum69),
+    W + '가) 연습 장부 자료 — 규칙 · 12월 7일부터 · 산 셈마다 한 칸 · 판 때 값(9시 · 3시 바로 전 · 종가) · 정한 날 · 88원 줄 · 장부 값으로 이미 내려온 때 앞에 팖 · 모두(셈 ' + sum69.n + ') = 따로 셈',
+    JSON.stringify({ok: okX69, bad: bad69.slice(0, 4), nbad: bad69.length, sum: X69?.sum ?? null, want: sum69}).slice(0, 900));
+  const sayW69 = sum69.n ? mdM(X69?.from ?? '2026-12-07') + '부터 산 ' + NF69.format(sum69.n) + '번을 두 가지로 셌어요. 100원당 10원 넘게 잃은 것은 진짜 장부 ' + NF69.format(sum69.real.big) + '번, 연습 장부 ' + NF69.format(sum69.shadow.big) + '번이에요. ' + KEEP69
+    : mdM(X69?.from ?? '2026-12-07') + ' 오후 3시 바로 전에 산 것부터 나란히 적어요. ' + KEEP69;
+  const rowsW69 = sum69.n ? [['real', '진짜 장부', '정한 날에 팔고, 88원 밑으로 끝나면 다음 날 팔아요', movedM(sum69.real.won)], ['shadow', '연습 장부', '가장 높았던 값에서 100원당 5원 내려오면 그때 팔아요', movedM(sum69.shadow.won)]] : [];
+  const look69 = p => p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), M = document.querySelector('#su main.sj-page[data-page="settle"]'), s = M?.querySelector(':scope > section.sj-sh2');
+    const fs = []; if (s) { const w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { const e = n.parentElement; if (n.nodeValue.trim() && e && e.getBoundingClientRect().height) fs.push(parseFloat(getComputedStyle(e).fontSize)); } }
+    const red = s ? [...s.querySelectorAll('*')].filter(e => { const m = /rgba?\((\d+), (\d+), (\d+)/.exec(getComputedStyle(e).color); return m && +m[1] > 170 && +m[2] < 90 && +m[3] < 90; }).length : -1, r = s?.getBoundingClientRect();
+    return {n: document.querySelectorAll('#su section.sj-sh2').length, aria: s?.getAttribute('aria-label') ?? '', dn: s?.dataset.n ?? null, prev: !!s?.previousElementSibling?.matches('section.sj-svx'), head: t(s?.querySelector('.sj-t2k')),
+      rows: [...(s?.querySelectorAll('li.sj-t2r') ?? [])].map(li => [li.dataset.m, t(li.querySelector('.sj-t2n b')), t(li.querySelector('.sj-t2s')), t(li.querySelector('.sj-t2v'))]), say: t(s?.querySelector('.sj-t2d')),
+      fs: fs.length ? Math.min(...fs) : 0, red, inW: !!r && r.left >= -0.5 && r.right <= innerWidth + 0.5, text: s?.innerText ?? '', over: document.documentElement.scrollWidth - innerWidth}; });
+  for (const width of [390, 320]) {
+    const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await open(p, '#/r/t'); await p.waitForSelector('#su main.sj-page[data-page="settle"] section.sj-sh2', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(200);
+    const g = await look69(p);
+    check(okX69 && g.n === 1 && g.aria === '연습 장부' && g.prev && g.dn === String(sum69.n) && g.head === '연습 장부 · 가장 높았던 값에서 100원당 5원 내려오면 팔기' && JSON.stringify(g.rows) === JSON.stringify(rowsW69) && g.say === sayW69
+      && g.fs >= 16.95 && g.red === 0 && g.inW && g.over <= 0 && !/%|[A-Za-z]/.test(g.text) && !errs.length,
+      W + width + ' 나) 돈 셈 연습 장부 칸 — 사고 팔기 설명칸 다음 하나 · 머리 · 두 줄(진짜 장부 · 연습 장부 · 늘고 준 돈) · 한 줄 = 따로 셈 · 17 · 빨강 0 · 넘침 0 · 「%」 · 영어 0 · 오류 0',
+      JSON.stringify({g: {...g, text: undefined}, want: {rows: rowsW69, say: sayW69, n: sum69.n}, errs: errs.slice(0, 2)}).slice(0, 900));
+    await ctx.close();
+  }
+  { // 다) 영어판
+    const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
+    await QUIET(ctx); const p = await ctx.newPage();
+    await p.goto(base + '/su/?hl=en&v=' + Date.now() + '#/r/t', {waitUntil: 'networkidle', timeout: 30000}).catch(() => {}); await p.waitForSelector('#su section.sj-sh2', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(1500);
+    const e = await p.evaluate(() => ({lang: document.documentElement.lang, t: (document.querySelector('#su section.sj-sh2')?.innerText ?? '').replace(/\s+/g, ' ').trim(), a: document.querySelector('#su section.sj-sh2')?.getAttribute('aria-label') ?? ''}));
+    check(e.lang === 'en' && !!e.t && !/[가-힣]/.test(e.t + e.a), W + '다) 영어판 돈 셈 — 연습 장부 칸에 한국어 글 0', JSON.stringify(e).slice(0, 400));
+    await ctx.close();
+  }
+}
 await browser.close();
 R.ok = R.counts.fail === 0;
 console.log(`손자병법 두 길 검사 — 통과 ${R.counts.pass} · 실패 ${R.counts.fail}`);

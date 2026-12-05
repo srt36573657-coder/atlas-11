@@ -421,6 +421,11 @@ export const EX = Object.freeze({
 "다시 받기": "Try again", // 주문 1202-1543
 "다시 받는 중이에요": "Trying again",
 "받지 못했어요": "Could not load",
+"연습 장부 · 가장 높았던 값에서 100원당 5원 내려오면 팔기": "Practice ledger · sell after a 5% drop from the highest price", // 연습 장부(주문 1205-1646)
+"연습 장부": "Practice ledger",
+"진짜 장부": "Real ledger",
+"정한 날에 팔고, 88원 밑으로 끝나면 다음 날 팔아요": "Sells on the set day, or the next day if it closes below 88% of cost",
+"가장 높았던 값에서 100원당 5원 내려오면 그때 팔아요": "Sells as soon as it drops 5% from its highest price",
 "같은 가짜 돈을 두 가지로 셌어요": "The same paper money, counted two ways", // 두 셈 띠(주문 1202-1655)
 "두 가지 셈": "Two ways of counting",
 "사고 팔기 셈": "Buy-and-sell count",
