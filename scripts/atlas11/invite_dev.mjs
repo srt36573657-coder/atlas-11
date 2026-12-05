@@ -5,6 +5,7 @@
  *   머리글: dist/_headers 의 「/*」 머리글(CSP 등)을 모든 응답에 붙여 실제 사이트와 같은 보안 규칙으로 시험
  *   쓰는 법: node scripts/atlas11/invite_dev.mjs --dir dist --port 8824 [--blobs <폴더>] [--seed-expired] [--owner-key <시험 열쇠>]
  *   --owner-key: 사진 초대장 시험용 열쇠(진짜 열쇠가 아님) — 그 SHA-256 을 ATLAS_INVITE_OWNER_SHA256 으로 함수에 넘김(시험 서버에서만)
+ *   --view-pin: 오늘 단추 시험 비번(숫자 네 자리 · 진짜 비번이 아님 · --owner-key 가 있으면 늘 2468) — 「VIEW_PIN_SALT + 비번」 지문을 ATLAS_VIEW_PIN_SHA256 으로(주문 1206-0359)
  *   --fake-kakao: 카톡 가입(2026-10-18 · /api/kakao/* · lib/atlas11/kakao.mjs)을 가짜 열쇠 · 가짜 카카오(tests/atlas11/fake-kakao/fake.mjs · /__fake-kakao/*)로 켬 — 진짜 카카오로 가는 요청 0
  *     없으면 /api/kakao/* 는 모두 404(스위치가 꺼진 사이트와 같음) · 가짜 동의 화면에는 「가짜 카카오 · 시험용」이 늘 보임
  *   자동으로 산 기록(가짜 돈 · 2026-10-22 08:50): /api/auto — 셈은 넷리파이 함수와 같은 lib/atlas11/auto.mjs · 저장소는 아래 Blobs 로컬 서버(같은 이름) · 사이트 파일(테마 · 대장주 · 회사 값)은 이 서버가 내보내는 것
@@ -25,6 +26,9 @@ const blobs = new BlobsServer({directory: blobsDir, token: 'dev'}); const {port:
 process.env.NETLIFY_BLOBS_CONTEXT = Buffer.from(JSON.stringify({edgeURL: `http://127.0.0.1:${bport}`, uncachedEdgeURL: `http://127.0.0.1:${bport}`, siteID: 'dev', token: 'dev'})).toString('base64');
 const ownerKey = arg('--owner-key', null);
 if (ownerKey) process.env.ATLAS_INVITE_OWNER_SHA256 = (await import('node:crypto')).createHash('sha256').update(ownerKey).digest('hex');
+// 오늘 단추 시험 비번(주문 1206-0359 · 진짜 비번이 아님) — --owner-key 로 띄운 시험 서버면 늘 2468(--view-pin 으로 바꿈) · 그 지문을 ATLAS_VIEW_PIN_SHA256 으로 함수에 넘김(시험 서버에서만 · check_su 70 이 같은 수를 씀)
+const viewPin = arg('--view-pin', ownerKey ? '2468' : null);
+if (viewPin) process.env.ATLAS_VIEW_PIN_SHA256 = (await import('node:crypto')).createHash('sha256').update((await import('../../lib/atlas11/su-view.mjs')).VIEW_PIN_SALT + viewPin).digest('hex');
 const fn = (await import('../../functions/atlas11/invite.mjs')).default;
 // 편지 여는 밤(2026-10-17) — 같은 시험 서버에서 /api/letter · 시계 옮기기 /__dev/skew?ms=(이 시험 서버에서만 · ATLAS_LETTER_DEV=1)
 process.env.ATLAS_LETTER_DEV = '1';
@@ -81,9 +85,10 @@ const pr = await (async () => {
 // 손자병법 오후 단추 셋(주문 1205-2005 · lib/atlas11/su-view.mjs) — 함수 파일(functions/atlas11/suview.mjs)과 같은 셈 · 같은 열쇠 해시 · 같은 저장소 이름
 //   시험 서버만 때를 바꿔 넣을 수 있음(/__dev/su-view-clock?at=<ISO> · 빈 at = 지금 · check_su 70 이 열린 때 · 닫힌 때를 따로 잼)
 const sv = await (async () => {
-  const [{handleSuView, SU_VIEW_STORE}, {getStore}, {OWNER_KEY_SHA256}] = await Promise.all([import('../../lib/atlas11/su-view.mjs'), import('@netlify/blobs'), import('../../lib/atlas11/invite.mjs')]);
+  const [{handleSuView, SU_VIEW_STORE, VIEW_PIN_SHA256}, {getStore}, {OWNER_KEY_SHA256}] = await Promise.all([import('../../lib/atlas11/su-view.mjs'), import('@netlify/blobs'), import('../../lib/atlas11/invite.mjs')]);
   const S = {at: null};
-  return {S, call: req => handleSuView(req, {store: getStore({name: SU_VIEW_STORE, consistency: 'strong'}), ownerHash: process.env.ATLAS_INVITE_OWNER_SHA256 || OWNER_KEY_SHA256, now: () => (S.at ? new Date(S.at) : new Date())})};
+  return {S, call: req => handleSuView(req, {store: getStore({name: SU_VIEW_STORE, consistency: 'strong'}), ownerHash: process.env.ATLAS_INVITE_OWNER_SHA256 || OWNER_KEY_SHA256,
+    pinHash: process.env.ATLAS_VIEW_PIN_SHA256 || VIEW_PIN_SHA256, now: () => (S.at ? new Date(S.at) : new Date())})};
 })();
 /** 함수 응답(Fetch Response) → node 응답 · Set-Cookie 여럿을 그대로(하나로 합치지 않음) */
 const sendFetch = async (res, r) => { const h = {}; for (const [k, v] of r.headers) if (k !== 'set-cookie') h[k] = v; const sc = r.headers.getSetCookie?.() ?? []; if (sc.length) h['set-cookie'] = sc; res.writeHead(r.status, h); res.end(Buffer.from(await r.arrayBuffer())); };
