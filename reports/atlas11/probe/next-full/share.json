@@ -1,11 +1,11 @@
 {
  "schema": "godori-check-share-1",
- "at": "2026-12-06T07:07:25.296Z",
+ "at": "2026-12-06T10:15:39.788Z",
  "base": "https://aaa7377.com",
  "path": "/next/?dev=1",
  "all": true,
  "code": "005930",
- "secs": 68,
+ "secs": 65,
  "counts": {
   "거르기 맞댐": 33,
   "모양 파일 글씨 크기 줄": 39,

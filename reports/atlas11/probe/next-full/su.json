@@ -1,9 +1,9 @@
 {
  "schema": "su-check-1",
- "at": "2026-12-06T06:42:46.651Z",
+ "at": "2026-12-06T09:52:59.262Z",
  "base": "https://aaa7377.com",
  "counts": {
-  "pass": 978,
+  "pass": 984,
   "fail": 0
  },
  "fails": [],
@@ -116,9 +116,9 @@
    "주식"
   ],
   "speed": {
-   "lcp": 1060,
+   "lcp": 692,
    "cls": 0.784,
-   "pic": 1055
+   "pic": 683
   },
   "white": {
    "light #/": {

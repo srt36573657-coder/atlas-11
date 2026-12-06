@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-cond-1",
- "at": "2026-12-06T07:16:42.987Z",
+ "at": "2026-12-06T10:17:39.253Z",
  "base": "https://aaa7377.com",
  "asOf": "2026-12-04",
  "combos": 100,
@@ -12,15 +12,15 @@
   "widths"
  ],
  "full": true,
- "seconds": 45,
+ "seconds": 34,
  "time": {
-  "old": 14,
-  "new": 17.4,
-  "wall": 44.6,
+  "old": 9,
+  "new": 10.6,
+  "wall": 34.3,
   "opensOld": 654,
   "opensNew": 681,
-  "oldPct": 31.4,
-  "oldShare": 44.5
+  "oldPct": 26.3,
+  "oldShare": 46
  },
  "net": {
   "req": 3,
