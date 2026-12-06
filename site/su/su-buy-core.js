@@ -20,9 +20,15 @@ export const ruleOf = D => (okB(D?.buy5) ? D.buy5 : BUY5);
 export const oneDay = (a, b) => { const x = new Date(a + 'T00:00:00Z'), n = Math.round((new Date(b + 'T00:00:00Z') - x) / 864e5); return n === 1 || (n === 3 && x.getUTCDay() === 5); };
 /** 꾀마다 몇 주씩 — 정산 자료 qty(없으면 10) */
 export const qtyOf = D => (Number.isInteger(D?.qty) && D.qty > 0 ? D.qty : 10);
-/** 사는 법 글 — 문장마다 하나 */
-export function buyLines(B = BUY5, q = 10) {
+/** 이틀 전에 찾은 예비 후보 법(주문 1207-0328 · 정산 자료 pre {rule, from, lag, take} — su21_settle.mjs PRE) · 없거나 깨지면 null(옛 글 그대로) */
+export const okPre = P => !!P && P.rule === 'pre-v1' && DAY.test(String(P.from ?? '')) && P.lag === 2 && Array.isArray(P.take) && P.take[0] === 2 && P.take[1] === 3;
+export const preOf = D => (okPre(D?.pre) ? D.pre : null);
+/** 사는 법 글 — 문장마다 하나 · P = 예비 후보 법(주문 1207-0328 — 있으면 그 법이 지금 법 · 꾀 셋 이상은 지난 법) */
+export function buyLines(B = BUY5, q = 10, P = null) {
   const R = okB(B) ? B : BUY5, now = okNext(R) ? R.next : R, at = okAt(R.at) ? R.at : null, pk = okAt(R.pick) ? R.pick : null;
+  if (okPre(P)) { const pv = DAY.test(String(pk?.prev ?? '')) && pk.prev < P.from ? pk.prev : null; // 그날 꾀 셋 이상으로 산 마지막 날(오후 1시에 고른 마지막 날과 같음 — 12월 4일)
+    return [md(P.from) + '부터는 이틀 전에 고른 회사를 사요.', '장날 ' + (pk ? hmKo(pk.hm) : '오후 2시') + '에 꾀가 고른 회사가 모두 예비 후보예요.', '꾀가 많이 고른 회사부터 세워요.', '같으면 지난 기록이 높은 회사부터예요.',
+      '위에서 3분의 2를 이틀 뒤 장날 오후 3시 바로 전 값으로 사요.', '꾀마다 ' + q + '주씩 사요.', (pv ? md(pv) + '까지는' : '그 전에는') + ' 그날 꾀 ' + nw(now.need) + ' 이상이 함께 고른 회사를 샀어요.', '그 전에는 장이 끝난 뒤 꾀가 고른 회사를 모두 샀어요.', '그때도 그날 마지막 값으로 샀어요.']; }
   const L = [(pk ? hmKo(pk.hm) : '오후 1시') + ' 값을 보고 꾀 ' + nw(now.need) + ' 이상이 함께 고른 회사를 사요.', (at ? '그날 오후 3시 바로 전 값으로' : '그날 마지막 값으로') + ' 꾀마다 ' + q + '주씩 사요.', md(now.from) + '부터예요.'];
   if (okNext(R)) L.push(md(R.from) + (oneDay(R.from, R.next.from) ? ' 하루는' : '부터 ' + md(R.next.from) + ' 전까지는') + ' 꾀 ' + nw(R.need) + ' 이상이었어요.');
   if (at) L.push('오후 3시 바로 전 값은 ' + md(at.from) + '부터예요.', (DAY.test(String(at.prev ?? '')) && at.prev < at.from ? md(at.prev) + '까지는' : '그 전에는') + ' 그날 마지막 값으로 샀어요.'); // 주문 1204-0557
@@ -31,7 +37,7 @@ export function buyLines(B = BUY5, q = 10) {
   return L;
 }
 /** 사는 법 글 한 덩이(네 곳이 같이 씀) */
-export const buyRule = (B = BUY5, q = 10) => buyLines(B, q).join(' ');
+export const buyRule = (B = BUY5, q = 10, P = null) => buyLines(B, q, P).join(' ');
 
 /** 사고판 때 말(주문 1204-0557 · 사장님 2026-12-04(서울) 05:57 「… 매수 매도 시간을 기록 하라」 · 06:02 「응」 — 「기록 탭 카드에도 「오후 3시 바로 전에 샀어요」처럼 보여요」)
  *  정산 자료 산 셈 b[4](14:59 · 15:30) · 판 셈 s[4](09:00 · 15:30) · 들고 있음 s[5](다음 장날 9시 시초가에 팔 차례) — 때가 없는 옛 자료는 그날 마지막 값(15:30) */

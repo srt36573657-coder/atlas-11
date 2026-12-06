@@ -158,6 +158,11 @@ export const EX = Object.freeze({
 "점은 그날 산 것의 지금 값": "dots show the current value of what was bought that day",
 "막대를 누르면 그날 숫자": "tap a bar for that day's numbers",
 "살 차례": "To buy",
+"이틀 전에 꾀가 고른 회사가 모두 예비 후보예요. 위에서 3분의 2를 사요.": "Every company the stratagems picked two trading days earlier is a candidate. The top two-thirds are bought.",
+"꾀가 많이 고른 회사가 위예요. 같으면 지난 기록이 높은 회사가 위예요. 점 하나가 꾀 하나예요.": "Companies picked by more stratagems are higher. On a tie, the better past record is higher. One dot is one stratagem.",
+"찾았어요": "Found",
+"예비 후보": "Candidates",
+"사는 날": "Buying day",
 "팔 차례": "To sell",
 "사고팔": "Trades",
 "사고팔 차례": "What the paper money buys and sells", // 「사라」로 읽히던 꼴을 뺌(주문 1202-1248 ⑤ · 본질 3)
