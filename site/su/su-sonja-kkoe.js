@@ -1504,6 +1504,73 @@ export async function vCut6(X) {
     recEnd(D, T, S)];
   return frame({title: '파는 줄', page: 'cut6', kids, tab: 4, rec: 8, next: {href: '#/l/w', label: '두 장부도 볼까?'}, when: D});
 }
+/** 기록 창 「물음 넷」(주문 1206-2154 · 사장님 2026-12-06(서울) 21:54 「응」 — 물음 「다음으로 이 판대로 기록 창을 만들까요?」의 답 · 고른 판 docs/design/rec-2026-12-06/order-2055.txt)
+ *  아래 탭 「기록」(#/l/q) 첫 쪽 — 카드 다섯: ① 얼마 벌었나요?(큰 돈 · 앞 장날보다 · 판 것에서 · 들고 있는 것에서) ② 무엇을 샀나요? ③ 무엇을 팔았나요?(그날 판 것 · 가장 많이 번 것 · 가장 많이 잃은 것)
+ *  ④ 파는 줄마다 어땠나요?(「3.5프로 내리면」 ~ 「13.5프로 내리면」 일곱 줄 · 정산 자료 sell.c7 · 12프로 = 지금 장부) ⑤ 다른 기록 · 돈은 만 원 아래를 버림(「7,556만원」) · 빨강 = 늘어남 · 파랑 = 줄어듦 · 맨 위 갈래 줄 없음 */
+export const Q4_T = Object.freeze({money: '얼마 벌었나요?', buy: '무엇을 샀나요?', sell: '무엇을 팔았나요?', line: '파는 줄마다 어땠나요?', more: '다른 기록',
+  sum: '두 줄을 더하면 번 돈이에요. 들고 있는 것은 아직 안 판 것이에요.', goMoney: '돈 셈 자세히', goBuy: '산 회사 보기', goSell: '판 회사 보기', goLine: '파는 줄 날마다 보기',
+  best: '가장 많이 번 것', worst: '가장 많이 잃은 것', least: '가장 적게 번 것', lineSay: '그 줄로 팔았다면 번 돈이에요.', ref: '지금 장부', noLine: '파는 줄 셈이 아직 없어요.',
+  links: Object.freeze([['기록장', '#/l'], ['두 장부', '#/l/w'], ['따져 보기', '#/l/d'], ['일지', '#/j'], ['한눈에', '#/l/a']])});
+/** 만 원 아래를 버린 돈 — 「7,556만원」 · 만 원이 안 되면 그대로(「4,500원」) */
+export const q4Won = v => (!fin(v) ? '?' : Math.abs(v) >= 1e4 ? won(Math.trunc(v / 1e4) * 1e4) : won(v));
+export const q4Sgn = v => (!fin(v) ? '?' : (Math.round(v) > 0 ? '+' : Math.round(v) < 0 ? '−' : '') + q4Won(v));
+export const q4Drop = L => String(Math.round((100 - L) * 10) / 10); // 96.5원 줄 → 「3.5」 · 88원 줄 → 「12」
+export const q4LineName = L => q4Drop(L) + '프로 내리면';
+export const q4DayVs = (prev, dg) => (Math.round(dg) === 0 ? mday(prev) + '과 같아요' : mday(prev) + '보다 ' + q4Won(dg) + ' ' + (dg > 0 ? '늘었어요' : '줄었어요'));
+/** 물음 넷 자료 — 정산 자료 하나로(sellTrades · glDays 와 같은 셈) · 없으면 null */
+export function q4Of(D) {
+  const TR = sellTrades(D); if (!TR || !(TR.hold.length + TR.sold.length)) return null;
+  const DY = glDays(D), last = DY[DY.length - 1] ?? null, prev = DY.length > 1 ? DY[DY.length - 2] : null, q = TR.q;
+  const total = TR.H.diff + TR.S.diff, names = []; for (const t of last?.B ?? []) if (!names.includes(t.co)) names.push(t.co);
+  const bySold = [...TR.sold].sort((a, b) => b.diff - a.diff || String(b.d1).localeCompare(String(a.d1)) || a.code.localeCompare(b.code));
+  const C = D?.sell?.c7, okC = C && C.rule === 'cut7-v1' && Array.isArray(C.rows) && C.rows.length === 7 && C.rows.every(r => fin(r?.line) && fin(r?.g));
+  return {first: DY[0]?.d ?? null, last: last?.d ?? null, nDays: DY.length, total, n: TR.hold.length + TR.sold.length,
+    sold: {n: TR.sold.length, g: TR.S.diff}, held: {n: TR.hold.length, g: TR.H.diff},
+    day: last ? {d: last.d, prev: prev?.d ?? null, dg: last.dg, nBuy: last.nBuy, names, nSell: last.nSell, sellG: (last.S ?? []).reduce((a, t) => a + t.diff, 0)} : null,
+    best: bySold[0] ? {name: bySold[0].co, g: bySold[0].diff} : null, worst: bySold.length > 1 ? {name: bySold[bySold.length - 1].co, g: bySold[bySold.length - 1].diff} : null,
+    lines: okC ? C.rows.map(r => ({line: r.line, g: r.g, ns: r.ns, nh: r.nh, ref: r.line === (C.base ?? 88)})) : null, q};
+}
+function q4Sec(Q) {
+  const res = (cls, v, kid) => { const st = stOfD(v); return h('p', {class: 'sj-res ' + cls, 'data-st': st}, shapeI(st), kid); };
+  const row = (f, lab, v, name = null) => h('li', {class: 'sj-q4r', 'data-f': f, 'data-v': String(Math.round(v))}, h('span', {class: 'sj-q4rl'}, h('span', {text: lab}), name ? h('b', {'data-proper': '', text: name}) : null), h('b', {class: 'sj-q4rv', 'data-st': stOfD(v), text: q4Sgn(v)}));
+  const card = (q, title, ...kids) => h('section', {class: 'sj-sec sj-q4c', 'data-q': q, 'aria-label': title}, h('h2', {class: 'sj-q4h', text: title}), ...kids);
+  const max = Q.lines ? Math.max(1, ...Q.lines.map(r => Math.abs(r.g))) : 1;
+  const bar = g => { const st = stOfD(g), w = Math.max(0, Math.min(1000, Math.abs(g) / max * 1000));
+    return s('svg', {class: 'sj-q4bar', 'data-st': st, viewBox: '0 0 1000 16', preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false'}, s('rect', {class: 'sj-q4bt', x: 0, y: 0, width: 1000, height: 16, rx: 8}), w > 0 ? s('rect', {class: 'sj-q4bf', x: 0, y: 0, width: w.toFixed(1), height: 16, rx: 8}) : null); };
+  const W = Q.worst && Q.worst.g < 0 ? Q4_T.worst : Q4_T.least;
+  return [
+    card('money', Q4_T.money,
+      res('sj-q4big', Q.total, h('b', {text: q4Won(Q.total)})),
+      Q.day?.prev && fin(Q.day.dg) ? res('sj-q4day', Q.day.dg, h('span', {text: q4DayVs(Q.day.prev, Q.day.dg)})) : null,
+      h('ul', {class: 'sj-q4rs'}, row('sold', '판 것 ' + NF.format(Q.sold.n) + '번에서', Q.sold.g), row('held', '들고 있는 것 ' + NF.format(Q.held.n) + '번에서', Q.held.g)),
+      h('p', {class: 'sj-q4note', text: Q4_T.sum}), goLink('#/r/t', Q4_T.goMoney)),
+    card('buy', Q4_T.buy,
+      h('p', {class: 'sj-q4mid', text: NF.format(Q.n) + '번 샀어요'}),
+      Q.day ? h('p', {class: 'sj-q4note sj-q4day1'}, h('span', {text: mday(Q.day.d) + '에 산 것 ' + NF.format(Q.day.nBuy) + '번'}), Q.day.names.length ? h('span', {class: 'sj-q4co', 'data-proper': '', text: Q.day.names.slice(0, 3).join(' · ')}) : null) : null,
+      goLink('#/l/b', Q4_T.goBuy)),
+    card('sell', Q4_T.sell,
+      h('p', {class: 'sj-q4mid', text: NF.format(Q.sold.n) + '번 팔았어요'}),
+      h('ul', {class: 'sj-q4rs'}, Q.day ? row('day', mday(Q.day.d) + '에 판 것 ' + NF.format(Q.day.nSell) + '번', Q.day.sellG) : null,
+        Q.best ? row('best', Q4_T.best, Q.best.g, Q.best.name) : null, Q.worst ? row('worst', W, Q.worst.g, Q.worst.name) : null),
+      goLink('#/l/s', Q4_T.goSell)),
+    card('line', Q4_T.line,
+      h('p', {class: 'sj-q4note', text: Q.lines ? Q4_T.lineSay : Q4_T.noLine}),
+      Q.lines ? h('ol', {class: 'sj-q4ls'}, ...Q.lines.map(r => h('li', {class: 'sj-q4l' + (r.ref ? ' sj-q4ref' : ''), 'data-line': String(r.line), 'data-g': String(Math.round(r.g)), 'data-ns': String(r.ns), 'data-nh': String(r.nh)},
+        h('p', {class: 'sj-q4lh'}, h('span', {class: 'sj-q4ln'}, h('b', {text: q4LineName(r.line)}), r.ref ? h('span', {class: 'sj-q4tag', text: Q4_T.ref}) : null), h('b', {class: 'sj-q4rv', 'data-st': stOfD(r.g), text: q4Sgn(r.g)})),
+        bar(r.g)))) : null,
+      goLink('#/l/c', Q4_T.goLine)),
+    card('more', Q4_T.more, h('nav', {class: 'sj-q4more', 'aria-label': Q4_T.more}, ...Q4_T.links.map(([t, href]) => h('a', {class: 'sj-q4mb', href, text: t}))))];
+}
+export async function vQ4(X) {
+  const [D, T, {S}] = await Promise.all([X.get(DST), load21(X.get), X.base()]), Q = D ? q4Of(D) : null;
+  if (!Q) return missPage(X, '기록', '사고 팔기 장부를 받지 못했어요. 잠시 뒤 다시 열어 주세요.', true);
+  const kids = [
+    pageHead({kick: '가짜 돈 기록장', h1: '기록', seal: '넷', say: Q.first && Q.last ? mday(Q.first) + '부터 ' + mday(Q.last) + '까지 장날 ' + NF.format(Q.nDays) + '일을 셌어요.' : null}),
+    ...q4Sec(Q),
+    h('p', {class: 'sj-safe sj-sec', text: '지난 기록을 센 것이에요. 앞날을 맞히지 않아요. 사고팔기를 권하지 않아요.'}),
+    recEnd(D, T, S)];
+  return frame({title: '기록', page: 'rec4', kids, tab: 4, when: D});
+}
 export async function vSettle36(X) {
   const [D, T, {S}] = await Promise.all([X.get(DST), load21(X.get), X.base()]), G = await g36Of(X, T), nameOf = k => G.name[k] ?? kNo(k) + '번째 꾀';
   if (!D || !Array.isArray(D.buys) || !Array.isArray(D.kinds)) return missPage(X, '돈 셈', '돈 셈 기록장을 받지 못했어요. 잠시 뒤 다시 열어 주세요.', true);

@@ -40,7 +40,7 @@ test('길 — su.js · su-why.js 가 받기 한 곳을 씀 · 다시 받기 단�
   assert.ok(su.includes("import {CODE, forwardTo, get as getData} from '/su/su-data.js';") && su.includes('export const get = getData;') && !su.includes('const cache = new Map()'), 'su.js');
   assert.ok(why.includes("import {CODE, won100, dateKo, get} from '/su/su-data.js';") && !why.includes('const cache = new Map()') && !/\nconst get = /.test(why), 'su-why.js — 따로 받던 두 벌 0');
   assert.ok(top.includes("export const RETRY_T = Object.freeze({go: '다시 받기', wait: '다시 받는 중이에요'});") && top.includes("window.dispatchEvent(new HashChangeEvent('hashchange'))"), '단추 한 곳 — 같은 주소를 새로 그림(새로 고침 없음)');
-  assert.equal((kk.match(/받지 못했어요\. 잠시 뒤 다시 열어 주세요\.', true\)/g) ?? []).length, 7, '받지 못한 일곱 쪽(두 장부 — 주문 1205-2005)');
+  assert.equal((kk.match(/받지 못했어요\. 잠시 뒤 다시 열어 주세요\.', true\)/g) ?? []).length, 8, '받지 못한 여덟 쪽(두 장부 — 주문 1205-2005 · 물음 넷 — 주문 1206-2154)');
   assert.ok(kk.includes("h1: retry ? '받지 못했어요' : '찾지 못했어요'") && kk.includes("return missPage(X, '꾀', '이 꾀를 찾지 못했어요.');") && kk.includes("return missPage(X, '찾지 못했어요', '이 회사를 찾지 못했어요.');"), '찾지 못한 쪽은 그대로(단추 0)');
   assert.ok(su.includes("h('p', {class: 'sj-lead', text: '오늘 자료를 받지 못했어요. 잠시 뒤 다시 열어 주세요.'}), retryBtn(),") && su.includes("W.missModel('화면을 그리다 멈췄어요. 다시 열어 주세요.', true)") && su.includes("W.missModel('이 회사를 찾지 못했어요.')"), '첫 쪽 · 그리다 멈춤 · 없는 회사');
   assert.ok(sw.includes("export const missModel = (t, retry = false) =>") && why.includes("[h('p', {class: 'su-note', text: T.none}), retryBtn()]"), 'missModel · 멈춤 탭 목록');

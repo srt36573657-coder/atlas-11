@@ -1,5 +1,11 @@
 /* 영어판 말 판(주문 1127-2320) — su-en.js 가 씀 · 통째 말(EX) · 꾀 이름(NAMES_KO) · 업종(SECTORS) — 첫 판: 기록 탭 · 위아래 길잡이 */
 export const EX = Object.freeze({
+  // 기록 창 물음 넷(주문 1206-2154)
+  '얼마 벌었나요?': 'How much did it make?', '무엇을 샀나요?': 'What did it buy?', '무엇을 팔았나요?': 'What did it sell?', '파는 줄마다 어땠나요?': 'How did each sell line do?', '다른 기록': 'Other records',
+  '두 줄을 더하면 번 돈이에요. 들고 있는 것은 아직 안 판 것이에요.': 'The two lines add up to the money made. Held ones are not sold yet.',
+  '돈 셈 자세히': 'Money details', '산 회사 보기': 'See bought companies', '판 회사 보기': 'See sold companies', '파는 줄 날마다 보기': 'See sell lines day by day',
+  '가장 많이 번 것': 'Biggest gain', '가장 많이 잃은 것': 'Biggest loss', '가장 적게 번 것': 'Smallest gain', '그 줄로 팔았다면 번 돈이에요.': 'Money made if sold with that line.',
+  '지금 장부': 'Now', '파는 줄 셈이 아직 없어요.': 'No sell line count yet.', '가짜 돈 기록장': 'Paper money records', '넷': 'Four',
 "손자병법": "Sun Tzu",
 "천사": "Angel",
 "찾기": "Search",

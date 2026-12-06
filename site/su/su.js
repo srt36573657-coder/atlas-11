@@ -74,6 +74,7 @@ async function route() {
     if (hh === '#/r/t') { const M = await kkoeM(); return await paintSj(hh, root, () => M.vSettle36(XS)); }
     if (hh === '#/l') { const M = await kkoeM(); return await paintSj(hh, root, () => M.vLedger(XS)); } // 장부(주문 1120-1705 · 탭 「장부」)
     if (hh === '#/l/d') { const M = await kkoeM(); return await paintSj(hh, root, () => M.vFall(XS)); } // 오름 날수(주문 1124-0432 · 장부 옆)
+    if (hh === '#/l/q') { const M = await kkoeM(); return await paintSj(hh, root, () => M.vQ4(XS)); } // 기록 창 물음 넷(주문 1206-2154 · 아래 탭 「기록」 첫 쪽)
     if (hh === '#/l/a') { const M = await kkoeM(); return await paintSj(hh, root, () => M.vGlance(XS)); } // 한눈에(주문 1125-2101 · 기록 탭 맨 앞 갈래)
     if (hh === '#/l/w') { const M = await kkoeM(); return await paintSj(hh, root, () => M.vTwo(XS)); } // 두 장부 · 오늘 단추(주문 1205-2005 · 기록 탭 한눈에 다음 갈래)
     if (hh === '#/l/c') { const M = await kkoeM(); return await paintSj(hh, root, () => M.vCut6(XS)); } // 파는 줄 여섯(주문 1206-1715 · 기록 탭 맨 끝 갈래)
