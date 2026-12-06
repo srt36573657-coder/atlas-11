@@ -37,9 +37,9 @@ test('자료 법대로 — 하루 · 며칠 · 다음 법 없음 · 깨진 자�
 
 test('네 곳 — 꾀 탭 · 꾀 쪽 · 돈 셈 머리 · 돈 셈 1. 사요가 buyRule(ruleOf(D), qtyOf(D)) 한 벌 · 손으로 적은 옛 말씨 0 · 살 차례도 같은 법(ruleOf)', () => {
   const kk = src('site/su/su-sonja-kkoe.js');
-  assert.ok(kk.includes("import {BUY5, ruleOf, buyRule, qtyOf} from '/su/su-buy-core.js';") && kk.includes('export {BUY5};') && !kk.includes('export const BUY5'), '법 한 곳');
-  assert.equal(kk.split('buyRule(ruleOf(D), qtyOf(D))').length - 1, 4, '네 곳');
-  assert.ok(kk.includes("['buy', '사요', null],") && kk.includes("h('span', {text: say ?? buyRule(ruleOf(D), qtyOf(D))})"), '돈 셈 1. 사요');
+  assert.ok(kk.includes("import {BUY5, ruleOf, buyRule, qtyOf, preOf} from '/su/su-buy-core.js';") && kk.includes('export {BUY5};') && !kk.includes('export const BUY5'), '법 한 곳');
+  assert.equal(kk.split('buyRule(ruleOf(D), qtyOf(D), preOf(D))').length - 1, 4, '네 곳');
+  assert.ok(kk.includes("['buy', '사요', null],") && kk.includes("h('span', {text: say ?? buyRule(ruleOf(D), qtyOf(D), preOf(D))})"), '돈 셈 1. 사요');
   assert.ok(kk.includes('const R5 = ruleOf(D), NO = noonOf(D, gg);'), '살 차례 — 같은 법');
   const code = kk.split('\n').map(l => l.replace(/\/\/.*$/, '')).filter(l => !/^\s*(\*|\/\*)/.test(l)).join('\n');
   for (const old of ['11월 30일', '12월 1일부터는 꾀 셋', '꾀마다 고른 회사를 샀다고 쳤어요', '값은 그날 마지막 값이에요', '이 꾀가 고른 회사를 10주씩 샀다고 쳤어요', '날마다 꾀가 고른 회사를 10주씩 샀다고 쳤어요'])

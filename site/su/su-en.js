@@ -35,6 +35,9 @@ const plural = (n, one, many) => n + ' ' + (n === '1' ? one : many);
 /** 꾀가 사는 법(주문 1202-2048) — su-buy-core.js buyRule 글 꼴(지금 법 꾀 수 · 몇 주 · 언제부터 · 앞 법 하루 또는 동안 · 꾀 수) · 날은 normNum 이 바꾼 영어 날 그대로 · 「1시」는 normNum 뒤 「1:00」 */
 const BUY_KO = `오후 (1|2)(?:시|:00) 값을 보고 꾀 (\\S+) 이상이 함께 고른 회사를 사요\\. 그날 (마지막 값|오후 (?:3시|3:00) 바로 전 값)으로 꾀마다 (${N})주씩 사요\\. (.+?)부터예요\\.(?: (.+?)(?: 하루는|부터 (.+?) 전까지는) 꾀 (\\S+) 이상이었어요\\.)?(?: 오후 (?:3시|3:00) 바로 전 값은 (.+?)부터예요\\. (?:(.+?)까지는|그 전에는) 그날 마지막 값으로 샀어요\\.)?(?: 오후 2시에 고르는 것은 (.+?)부터예요\\. (?:(.+?)까지는|그 전에는) 오후 1시에 골랐어요\\.)? 그 전에는 장이 끝난 뒤 꾀가 고른 회사를 모두 샀어요\\. 그때도 그날 마지막 값으로 샀어요\\.`; // 고르는 때(주문 1205-0808 — 12월 7일부터 오후 2시 값으로 고름) // 사는 때(주문 1204-0557 — 12월 4일부터 오후 3시 바로 전 값)
 const NWE = {하나: 'one', 둘: 'two', 셋: 'three', 넷: 'four', 다섯: 'five', 여섯: 'six', 일곱: 'seven', 여덟: 'eight', 아홉: 'nine', 열: 'ten'};
+/** 이틀 전에 찾은 예비 후보 법(주문 1207-0328 · su-buy-core.js buyLines 의 P 글 꼴) — 언제부터 · 고르는 때 · 몇 주 · 그날 꾀 셋 이상으로 산 마지막 날 · 꾀 수 */
+const PRE_KO = `${MD}부터는 이틀 전에 고른 회사를 사요\\. 장날 오후 (\\d{1,2})시에 꾀가 고른 회사가 모두 예비 후보예요\\. 꾀가 많이 고른 회사부터 세워요\\. 같으면 지난 기록이 높은 회사부터예요\\. 위에서 3분의 2를 이틀 뒤 장날 오후 (?:3시|3:00) 바로 전 값으로 사요\\. 꾀마다 (${N})주씩 사요\\. (?:${MD}까지는|그 전에는) 그날 꾀 (\\S+) 이상이 함께 고른 회사를 샀어요\\. 그 전에는 장이 끝난 뒤 꾀가 고른 회사를 모두 샀어요\\.`;
+const preEn = (f, h, q, p, n) => `From ${f}, it buys companies found two trading days earlier. Every company the stratagems pick at ${h} PM on a trading day is a candidate. Companies picked by more stratagems come first; on a tie, the better past record comes first. It buys the top two-thirds two trading days later at the price just before 3 PM, ${q} shares per stratagem. ${p ? 'Through ' + p : 'Before that'}, it bought companies picked by ${NWE[n] ?? n} or more stratagems together that same day. Before that, it bought every company the stratagems picked after the market closed.`;
 const buyEn = (h, n, pk, q, f, pf, pt, pn, af, ap, kf, kp) => `Looking at the ${h} PM prices, it buys companies picked by ${NWE[n] ?? n} or more stratagems together, ${q} shares per stratagem at that day's ${pk === '마지막 값' ? 'closing price' : 'price just before 3 PM'}. This starts ${f}.`
   + (pf ? (pt ? ` From ${pf} until before ${pt} it was ${NWE[pn] ?? pn} or more.` : ` On ${pf} alone it was ${NWE[pn] ?? pn} or more.`) : '')
   + (af ? ` The price just before 3 PM is used from ${af}; ${ap ? 'through ' + ap : 'before that'}, it bought at that day's closing price.` : '')
@@ -55,6 +58,15 @@ const RULES = [
   [new RegExp(`^줄 밑이라 다음 장날 아침에 팔 것 (${N})번$`), (m, n) => `${n} to sell below the line next trading morning`],
   // 꾀가 사는 법(한 곳 su-buy-core.js buyRule · 주문 1202-2048 「어 맞춰」) — 돈 셈 「사요」 칸 · 꾀 탭 셈 풀이 · 꾀 쪽 첫 글 · 돈 셈 머리 네 곳이 같은 글 · 날 · 꾀 수는 자료 법(buy5)대로
   [new RegExp(`^${BUY_KO}$`), (m, ...g) => buyEn(...g)],
+  // 이틀 전에 찾은 예비 후보(주문 1207-0328) — 사는 법 글(네 곳 · 예비 후보 법이 있을 때) · 살 차례 줄 · 사는 날 단추 · 「여기까지」 선
+  [new RegExp(`^${PRE_KO}$`), (m, ...g) => preEn(...g)],
+  [new RegExp(`^(?:(.+?)부터 )?날마다 셌어요\\. ${PRE_KO} 처음 넣은 ₩100이 가장 많이 늘어난 꾀가 1등이에요\\. 날마다 다시 줄을 세워요\\. 진짜 돈이 아니라 가짜 돈이에요\\.$`), (m, a, ...g) => `Counted every day${a ? ' since ' + a : ''}. ` + preEn(...g) + ' The stratagem whose first ₩100 grew the most is #1. The ranking is redone every day. This is paper money, not real money.'],
+  [new RegExp(`^(?:(.+?)부터 )?날마다 셌어요\\. ${PRE_KO} 진짜 돈이 아니에요\\.$`), (m, a, ...g) => `Counted every day${a ? ' since ' + a : ''}. ` + preEn(...g) + ' Not real money.'],
+  [new RegExp(`^(?:(.+?)부터 셌어요\\. )?${PRE_KO} 진짜 돈이 아니에요\\. 돈이 줄어든 꾀도 숨기지 않아요\\.$`), (m, a, ...g) => (a ? `Counted from ${a}. ` : '') + preEn(...g) + ' Not real money. Stratagems that lost money are not hidden.'],
+  [new RegExp(`^(${N})곳 (사요|샀어요)$`), (m, n, w) => (w === '사요' ? 'Buy ' : 'Bought ') + n],
+  [new RegExp(`^${MD}에 (사요|샀어요)$`), (m, d, w) => (w === '사요' ? 'Buy on ' : 'Bought on ') + d],
+  [new RegExp(`^${MD} 오후 (?:3시|3:00) 바로 전 값으로 고른 꾀마다 (${N})주씩 (사요|샀어요)\\. 모두 (${N})번이에요\\.$`), (m, d, q, w, n) => `On ${d}, ${w === '사요' ? 'it buys' : 'it bought'} ${q} shares per picking stratagem at the price just before 3 PM. ${n} buys in all.`],
+  [new RegExp(`^여기까지 (${N})곳을 (사요|샀어요)\\. 아래 (${N})곳은 (예비예요|예비였어요)\\.$`), (m, k, w, r) => (w === '사요' ? `The top ${k} are bought.` : `The top ${k} were bought.`) + ` The ${r} below ${w === '사요' ? 'are' : 'were'} reserves.`],
   [new RegExp(`^(?:(.+?)부터 )?날마다 셌어요\\. ${BUY_KO} 처음 넣은 ₩100이 가장 많이 늘어난 꾀가 1등이에요\\. 날마다 다시 줄을 세워요\\. 진짜 돈이 아니라 가짜 돈이에요\\.$`), (m, a, ...g) => `Counted every day${a ? ' since ' + a : ''}. ` + buyEn(...g) + ' The stratagem whose first ₩100 grew the most is #1. The ranking is redone every day. This is paper money, not real money.'],
   [new RegExp(`^(?:(.+?)부터 )?날마다 셌어요\\. ${BUY_KO} 진짜 돈이 아니에요\\.$`), (m, a, ...g) => `Counted every day${a ? ' since ' + a : ''}. ` + buyEn(...g) + ' Not real money.'],
   [new RegExp(`^(?:(.+?)부터 셌어요\\. )?${BUY_KO} 진짜 돈이 아니에요\\. 돈이 줄어든 꾀도 숨기지 않아요\\.$`), (m, a, ...g) => (a ? `Counted from ${a}. ` : '') + buyEn(...g) + ' Not real money. Stratagems that lost money are not hidden.'],

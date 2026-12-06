@@ -2799,3 +2799,27 @@ html.sj-on #su div.sj-dgc { margin: 14px 0 0; padding: 12px 14px 14px; border-ra
 #su .sj-trsumd { margin-top: 10px; }
 #su .sj-trow > .sj-trr { margin-top: 2px; }
 #su .sj-trd { margin-top: 4px; }
+/* 이틀 전에 찾은 예비 후보(주문 1207-0328) — 살 차례 · 고른 날 › 예비 후보 › 사는 날 · 큰 수 · 회사 모두(차례 · 이름 · 꾀 수 점) · 「여기까지 ○곳을 사요」 선 */
+html.sj-on #su .sj-prets { display: flex; gap: 8px; margin: 12px 0 0; }
+html.sj-on #su button.sj-pretb { flex: 1 1 0; min-height: 48px; margin: 0; padding: 0 8px; border: 1px solid #CFDDD9; border-radius: 12px; background: #FFFFFF; color: #20323A; font: inherit; font-size: 1.0625rem; font-weight: 700; cursor: pointer; }
+html.sj-on #su button.sj-pretb[aria-selected="true"] { background: #20323A; border-color: #20323A; color: #FFFFFF; }
+html.sj-on #su .sj-pre { margin: 12px 0 0; }
+html.sj-on #su .sj-pref { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 4px; text-align: center; }
+html.sj-on #su .sj-prest { margin: 0; padding: 8px 2px; border-radius: 12px; background: #E9F1EE; }
+html.sj-on #su .sj-prest b { display: block; color: #20323A; font-size: 1.125rem; font-weight: 800; line-height: 1.3; white-space: nowrap; }
+html.sj-on #su .sj-prest span { display: block; color: #3A3A3C; font-size: 1.0625rem; font-weight: 600; line-height: 1.35; }
+html.sj-on #su .sj-prest.on { background: #20323A; }
+html.sj-on #su .sj-prest.on b, html.sj-on #su .sj-prest.on span { color: #FFFFFF; }
+html.sj-on #su .sj-prear { color: #7D969B; font-size: 1.25rem; font-weight: 700; }
+html.sj-on #su .sj-prek { margin: 14px 0 0; color: #20323A; font-size: 2.5rem; font-weight: 800; line-height: 1.1; }
+html.sj-on #su ol.sj-preo { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid #DCE6E2; }
+html.sj-on #su li.sj-prer { display: flex; align-items: center; gap: 10px; min-height: 48px; border-bottom: 1px solid #E6EEEB; }
+html.sj-on #su .sj-pren { flex: none; min-width: 2.2em; color: #8A5A12; font-size: 1.0625rem; font-weight: 800; text-align: right; }
+html.sj-on #su a.sj-prea { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; min-height: 48px; color: #20323A; font-size: 1.125rem; text-decoration: none; }
+html.sj-on #su a.sj-prea b { font-weight: 800; }
+html.sj-on #su .sj-predot { flex: none; display: inline-flex; gap: 4px; }
+html.sj-on #su .sj-predot i { display: block; width: 12px; height: 12px; border-radius: 50%; background: #20323A; }
+html.sj-on #su .sj-predot i.off { background: #D5DFDB; }
+html.sj-on #su li.sj-precut { margin: 6px 0; padding: 12px 10px; border-radius: 12px; background: #20323A; color: #FFFFFF; font-size: 1.0625rem; font-weight: 800; line-height: 1.45; }
+html.sj-on #su li.sj-prer[data-buy="0"] a.sj-prea { color: #3A3A3C; }
+html.sj-on #su .sj-pre[hidden] { display: none; }

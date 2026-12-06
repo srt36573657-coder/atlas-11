@@ -61,8 +61,8 @@ test('12월 1일부터 꾀 셋 이상(주문 1130-1529) — 꾀 넷 · 셋이 �
   const r4 = buildKakao({B: b4, day: '2026-12-04', cal: C4}), t4 = r4.messages.join('\n');
   assert.ok(t4.includes('오늘부터 오후 3시 바로 전 값으로 사요. 전에는 종가로 샀어요.') && t4.includes('오늘 오후 3시 바로 전 값으로, 고른 꾀마다 10주씩 사요.') && !t4.includes('오늘 종가로'), t4);
   assert.ok(r4.messages.every(m => m.length <= MAX));
-  const t7 = buildKakao({B: b4, day: '2026-12-07', cal: C4}).messages.join('\n');
-  assert.ok(t7.includes('오늘 오후 3시 바로 전 값으로, 고른 꾀마다 10주씩 사요.') && !t7.includes('오늘부터 오후 3시'), '바뀐 첫날만 한 줄');
+  const t7 = buildKakao({B: b4, day: '2026-12-07', cal: C4}).messages.join('\n'); // 12월 7일부터는 이틀 전에 찾은 예비 후보(주문 1207-0328 — 아래 「오후 2시에 고르기」 시험)
+  assert.ok(t7.includes('오늘부터 이틀 전에 찾은 회사를 사요.') && !t7.includes('오늘부터 오후 3시'), '바뀐 첫날만 한 줄');
 });
 
 test('회사가 많으면 여러 통으로 — 둘째 통부터 「📋 이어서」 · 줄을 자르지 않음', () => {
@@ -93,20 +93,20 @@ test('장이 쉬는 날 0통 · 오후 1시 꾀가 아직이면 기다림(0통) 
   assert.ok(none.messages[0].includes('오후 1시 3분 값으로 꾀 다섯 이상이 함께 고른 회사가 없어요. 그래서 오늘은 사지 않아요.'));
 });
 
-test('오후 2시에 고르기(주문 1205-0808) — 12월 7일부터 「오후 2시」 말 · 바뀐 첫날 한 줄 · 기다림 · 못 셈 글도 오후 2시 · 200자 안', () => {
+test('오후 2시에 고르기(주문 1205-0808) · 이틀 전에 찾은 예비 후보(주문 1207-0328) — 12월 7일부터 「오후 2시」 말 · 오늘 사는 줄 = 장날 둘 앞에 찾은 줄 위 3분의 2 · 바뀐 첫날 한 줄 · 기다림 · 200자 안', () => {
   assert.equal(pickSay('2026-12-04'), '오후 1시'); assert.equal(pickSay('2026-12-07'), '오후 2시'); assert.equal(pickSay('2026-12-08'), '오후 2시');
-  const C7 = {...CAL, sessions: [...CAL.sessions, '2026-12-04', '2026-12-07', '2026-12-08']};
-  const b7 = book('14:01'); b7.noon = {'2026-12-07': {...b7.noon[T]}, '2026-12-08': {...b7.noon[T]}};
+  const C7 = {...CAL, sessions: [...CAL.sessions, '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-07', '2026-12-08', '2026-12-09']};
+  const b7 = book('14:01'); b7.noon = {'2026-12-03': {...b7.noon[T], hm: '13:03'}, '2026-12-04': {...b7.noon[T], hm: '13:03'}, '2026-12-07': {...b7.noon[T]}};
   const r7 = buildKakao({B: b7, day: '2026-12-07', cal: C7}), t7 = r7.messages.join('\n');
-  assert.equal(r7.state, 'buy'); assert.equal(r7.hm, '14:01');
-  assert.ok(t7.includes('오늘부터 오후 2시 값으로 골라요. 전에는 오후 1시에 골랐어요.') && t7.includes('오후 2시 1분 값으로 꾀 셋 이상이 함께 고른 회사 3곳이에요.') && t7.includes('오늘 오후 3시 바로 전 값으로, 고른 꾀마다 10주씩 사요.'), t7);
+  assert.equal(r7.state, 'buy'); assert.equal(r7.hm, '14:01'); assert.equal(r7.n, 2, '셋 가운데 위 둘(3분의 2 올림)'); assert.equal(r7.lots, 12, 'A 꾀 일곱(g07 포함) + C 꾀 다섯');
+  assert.deepEqual(r7.pre, {buy: {pick: '2026-12-03', n: 3, k: 2}, found: {buy: '2026-12-09', n: 3, k: 2}});
+  for (const s of ['오늘부터 이틀 전에 찾은 회사를 사요. 전에는 그날 꾀 셋 이상이 고른 회사를 샀어요.', '오늘 오후 3시 바로 전에 2곳을 사요.', '12월 3일에 찾은 예비 후보 3곳 가운데 위의 2곳이에요.', '고른 꾀마다 10주씩, 모두 12번 사요.', '1. 가회사 · 꾀 7', '2. 다회사 · 꾀 5', '오늘 오후 2시에 찾은 예비 후보 3곳은 12월 9일에 위의 2곳을 사요.']) assert.ok(t7.includes(s), s + '\n' + t7);
+  assert.ok(!t7.includes(B2), '아래 3분의 1(예비)은 오늘 살 줄에 없음');
   assert.ok(r7.messages.every(m => m.length <= MAX) && !/수익|%|프로/.test(t7)); assert.deepEqual(screenHits(t7), []);
-  const t8 = buildKakao({B: b7, day: '2026-12-08', cal: C7}).messages.join('\n');
-  assert.ok(!t8.includes('오늘부터 오후 2시') && t8.includes('오후 2시 1분 값으로'), '바뀐 첫날만 한 줄');
-  const w = buildKakao({B: book(), day: '2026-12-07', cal: C7});
-  assert.equal(w.state, 'wait'); assert.equal(w.why, '오늘 오후 2시 꾀가 아직 장부에 없음');
-  const m = buildKakao({B: book(), day: '2026-12-07', cal: C7, final: true});
-  assert.equal(m.state, 'miss'); assert.ok(m.messages[0].includes('오늘 오후 2시 꾀가 아직 장부에 오지 않아서 살 회사를 못 셌어요.'), m.messages[0]);
+  const t8 = buildKakao({B: b7, day: '2026-12-08', cal: C7, final: true}).messages.join('\n');
+  assert.ok(!t8.includes('오늘부터 이틀 전에') && t8.includes('12월 4일에 찾은 예비 후보 3곳 가운데 위의 2곳이에요.') && !t8.includes('오늘 오후 2시에 찾은'), '바뀐 첫날만 한 줄 · 오늘 고른 꾀가 없으면 그 줄 없음 · ' + t8);
+  const w = buildKakao({B: b7, day: '2026-12-08', cal: C7});
+  assert.equal(w.state, 'wait'); assert.ok(w.why.startsWith('오늘 오후 2시 꾀가 아직 장부에 없음'), w.why);
 });
 
 test('[보기] · 날 셈', () => {
