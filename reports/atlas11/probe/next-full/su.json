@@ -1,177 +1,12 @@
 {
  "schema": "su-check-1",
- "at": "2026-12-06T14:56:29.969Z",
+ "at": "2026-12-06T17:14:39.551Z",
  "base": "https://aaa7377.com",
  "counts": {
-  "pass": 911,
-  "fail": 41
+  "pass": 988,
+  "fail": 0
  },
- "fails": [
-  [
-   "⑯ 옛 주소로 바로 온 손님도 첫 페이지 판(light · /letter.html) — 밤 판 0 · 바탕 · 위 막대 · 옛 아래 단추 흰색 · 손자병법 막대 없음 · 어두운 판 0 · 흐린 글 0",
-   "{\"cls\":\"\",\"body\":\"rgba(0, 0, 0, 0)\",\"view\":null,\"top\":null,\"bar\":null,\"frame\":\"normal\",\"tc\":[],\"darkMax\":0,\"darkSel\":\"\",\"low\":[],\"lowN\":0,\"tabs\":null}"
-  ],
-  [
-   "⑯ 옛 주소로 바로 온 손님도 첫 페이지 판(light · /invite.html) — 밤 판 0 · 바탕 · 위 막대 · 옛 아래 단추 흰색 · 손자병법 막대 없음 · 어두운 판 0 · 흐린 글 0",
-   "{\"cls\":\"\",\"body\":\"rgba(0, 0, 0, 0)\",\"view\":null,\"top\":null,\"bar\":null,\"frame\":\"normal\",\"tc\":[],\"darkMax\":0,\"darkSel\":\"\",\"low\":[],\"lowN\":0,\"tabs\":null}"
-  ],
-  [
-   "⑯ 옛 주소로 바로 온 손님도 첫 페이지 판(light · /privacy.html) — 밤 판 0 · 바탕 · 위 막대 · 옛 아래 단추 흰색 · 손자병법 막대 없음 · 어두운 판 0 · 흐린 글 0",
-   "{\"cls\":\"\",\"body\":\"rgba(0, 0, 0, 0)\",\"view\":null,\"top\":null,\"bar\":null,\"frame\":\"normal\",\"tc\":[],\"darkMax\":0,\"darkSel\":\"\",\"low\":[],\"lowN\":0,\"tabs\":null}"
-  ],
-  [
-   "⑯ 옛 주소로 바로 온 손님도 첫 페이지 판(dark · /next/#/sage) — 밤 판 0 · 바탕 · 위 막대 · 옛 아래 단추 흰색 · 손자병법 막대 없음 · 어두운 판 0 · 흐린 글 0",
-   "{\"cls\":\"\",\"body\":\"rgba(0, 0, 0, 0)\",\"view\":null,\"top\":null,\"bar\":null,\"frame\":\"normal\",\"tc\":[],\"darkMax\":0,\"darkSel\":\"\",\"low\":[],\"lowN\":0,\"tabs\":null}"
-  ],
-  [
-   "⑯ 옛 주소로 바로 온 손님도 첫 페이지 판(dark · /next/#/roman) — 밤 판 0 · 바탕 · 위 막대 · 옛 아래 단추 흰색 · 손자병법 막대 없음 · 어두운 판 0 · 흐린 글 0",
-   "{\"cls\":\"\",\"body\":\"rgba(0, 0, 0, 0)\",\"view\":null,\"top\":null,\"bar\":null,\"frame\":\"normal\",\"tc\":[],\"darkMax\":0,\"darkSel\":\"\",\"low\":[],\"lowN\":0,\"tabs\":null}"
-  ],
-  [
-   "⑯ 옛 주소로 바로 온 손님도 첫 페이지 판(dark · /next/#/why) — 밤 판 0 · 바탕 · 위 막대 · 옛 아래 단추 흰색 · 손자병법 막대 없음 · 어두운 판 0 · 흐린 글 0",
-   "{\"cls\":\"\",\"body\":\"rgba(0, 0, 0, 0)\",\"view\":null,\"top\":null,\"bar\":null,\"frame\":\"normal\",\"tc\":[],\"darkMax\":0,\"darkSel\":\"\",\"low\":[],\"lowN\":0,\"tabs\":null}"
-  ],
-  [
-   "⑯ 옛 주소로 바로 온 손님도 첫 페이지 판(dark · /next/#/) — 밤 판 0 · 바탕 · 위 막대 · 옛 아래 단추 흰색 · 손자병법 막대 없음 · 어두운 판 0 · 흐린 글 0",
-   "{\"cls\":\"\",\"body\":\"rgba(0, 0, 0, 0)\",\"view\":null,\"top\":null,\"bar\":null,\"frame\":\"normal\",\"tc\":[],\"darkMax\":0,\"darkSel\":\"\",\"low\":[],\"lowN\":0,\"tabs\":null}"
-  ],
-  [
-   "⑯ 옛 주소로 바로 온 손님도 첫 페이지 판(dark · /next/#/jinhwa) — 밤 판 0 · 바탕 · 위 막대 · 옛 아래 단추 흰색 · 손자병법 막대 없음 · 어두운 판 0 · 흐린 글 0",
-   "{\"cls\":\"\",\"body\":\"rgba(0, 0, 0, 0)\",\"view\":null,\"top\":null,\"bar\":null,\"frame\":\"normal\",\"tc\":[],\"darkMax\":0,\"darkSel\":\"\",\"low\":[],\"lowN\":0,\"tabs\":null}"
-  ],
-  [
-   "⑯ 옛 주소로 바로 온 손님도 첫 페이지 판(dark · /hello.html) — 밤 판 0 · 바탕 · 위 막대 · 옛 아래 단추 흰색 · 손자병법 막대 없음 · 어두운 판 0 · 흐린 글 0",
-   "{\"cls\":\"\",\"body\":\"rgba(0, 0, 0, 0)\",\"view\":null,\"top\":null,\"bar\":null,\"frame\":\"normal\",\"tc\":[],\"darkMax\":0,\"darkSel\":\"\",\"low\":[],\"lowN\":0,\"tabs\":null}"
-  ],
-  [
-   "⑯ 옛 주소로 바로 온 손님도 첫 페이지 판(dark · /letter.html) — 밤 판 0 · 바탕 · 위 막대 · 옛 아래 단추 흰색 · 손자병법 막대 없음 · 어두운 판 0 · 흐린 글 0",
-   "{\"cls\":\"\",\"body\":\"rgba(0, 0, 0, 0)\",\"view\":null,\"top\":null,\"bar\":null,\"frame\":\"normal\",\"tc\":[],\"darkMax\":0,\"darkSel\":\"\",\"low\":[],\"lowN\":0,\"tabs\":null}"
-  ],
-  [
-   "⑯ 옛 주소로 바로 온 손님도 첫 페이지 판(dark · /invite.html) — 밤 판 0 · 바탕 · 위 막대 · 옛 아래 단추 흰색 · 손자병법 막대 없음 · 어두운 판 0 · 흐린 글 0",
-   "{\"cls\":\"\",\"body\":\"rgba(0, 0, 0, 0)\",\"view\":null,\"top\":null,\"bar\":null,\"frame\":\"normal\",\"tc\":[],\"darkMax\":0,\"darkSel\":\"\",\"low\":[],\"lowN\":0,\"tabs\":null}"
-  ],
-  [
-   "⑯ 옛 주소로 바로 온 손님도 첫 페이지 판(dark · /privacy.html) — 밤 판 0 · 바탕 · 위 막대 · 옛 아래 단추 흰색 · 손자병법 막대 없음 · 어두운 판 0 · 흐린 글 0",
-   "{\"cls\":\"\",\"body\":\"rgba(0, 0, 0, 0)\",\"view\":null,\"top\":null,\"bar\":null,\"frame\":\"normal\",\"tc\":[],\"darkMax\":0,\"darkSel\":\"\",\"low\":[],\"lowN\":0,\"tabs\":null}"
-  ],
-  [
-   "㉓ 정산 첫날 2026-11-12(주문 1112-2042) — 그 전 산 셈 0 · 다시 센 지난 날 0",
-   "{\"start\":null,\"before\":0,\"replayTo\":null}"
-  ],
-  [
-   "㉓ 정산 자료 — 꼴 · 여덟 + 서른여섯 꾀 묶음 차례 · 산 셈 줄 · 같은 날 같은 묶음 같은 회사 한 번 · 꾀 하루 일곱까지 · 지금 값 날",
-   "{\"ok\":false,\"n\":0,\"bad\":[]}"
-  ],
-  [
-   "㉓ 정산 값 — 오늘 판 날 산 값 · 지금 = 판 마지막 값 · 오후 3시 바로 전에 산 값 = 그날 3시 값 · 1 · 2 · 3등 = 달력 장부(날 · 회사 · 값)",
-   "판 날 null · 정산 판 날 null"
-  ],
-  [
-   "㉓ 정산 [390]  쪽이 열림(#su)",
-   "chrome-error://chromewebdata/ ·  · "
-  ],
-  [
-   "㉓ 정산 [390] 손자병법 판 정산 쪽(주문 1115-2328) — 큰 제목 · 아래 탭 「기록」 켜짐(주문 1124-1942 — 정산은 기록 탭 안 갈래) · 옛 정산 판(여덟 묶음 · 겹친 곳 · 업종 · 회사 표) 0",
-   "{\"main\":false,\"h1\":\"\",\"tab\":\"\",\"old\":0}"
-  ],
-  [
-   "㉓ 정산 [390] 맨 위 — 서른여섯 꾀 산 돈 · 지금 · 늘었나 줄었나(모양 + 글) = 장부에서 따로 셈",
-   "{\"money\":[],\"res\":\"\",\"sh\":\"\",\"st\":\"\"}"
-  ],
-  [
-   "㉓ 정산 [390] 맨 위 작은 줄 — 첫날 · 산 셈 수 · 고른 날 수 · 못 센 수 · 값까지 날(숨기지 않음)",
-   "[\"\",\"산 횟수 0번 · 고른 날 0일\"]"
-  ],
-  [
-   "㉓ 정산 [390] 차례 까닭 · 손실 먼저 한 줄(주문 1114-0922 「손실을 보지 않게 최우선」) — 줄어든 꾀 수 · 가장 많이 줄어든 꾀",
-   "{\"rule\":\"\",\"loss\":[\"\",\"돈이 줄어든 꾀는 아직 없어요.\"]}"
-  ],
-  [
-   "㉓ 정산 [390] 꾀마다 서른여섯 줄 — 수익이 높은 차례(본질 8번 · 같으면 꾀 차례 · 하루치 · 산 셈 없음은 맨 아래) · 이름 · 산 돈 · 늘었나 줄었나 · 모양 · 누르면 그 꾀 쪽 = 따로 셈",
-   "{\"n\":0,\"bad\":[]}"
-  ],
-  [
-   "㉓ 정산 [390] 맨 아래 모두 = 서른여섯 줄 합 = 맨 위",
-   "[\"\",\"\",\"\",\"\"]"
-  ],
-  [
-   "㉓ 정산 [320]  쪽이 열림(#su)",
-   "chrome-error://chromewebdata/ ·  · "
-  ],
-  [
-   "㉓ 정산 [320] 손자병법 판 정산 쪽(주문 1115-2328) — 큰 제목 · 아래 탭 「기록」 켜짐(주문 1124-1942 — 정산은 기록 탭 안 갈래) · 옛 정산 판(여덟 묶음 · 겹친 곳 · 업종 · 회사 표) 0",
-   "{\"main\":false,\"h1\":\"\",\"tab\":\"\",\"old\":0}"
-  ],
-  [
-   "㉓ 정산 [320] 맨 위 — 서른여섯 꾀 산 돈 · 지금 · 늘었나 줄었나(모양 + 글) = 장부에서 따로 셈",
-   "{\"money\":[],\"res\":\"\",\"sh\":\"\",\"st\":\"\"}"
-  ],
-  [
-   "㉓ 정산 [320] 맨 위 작은 줄 — 첫날 · 산 셈 수 · 고른 날 수 · 못 센 수 · 값까지 날(숨기지 않음)",
-   "[\"\",\"산 횟수 0번 · 고른 날 0일\"]"
-  ],
-  [
-   "㉓ 정산 [320] 차례 까닭 · 손실 먼저 한 줄(주문 1114-0922 「손실을 보지 않게 최우선」) — 줄어든 꾀 수 · 가장 많이 줄어든 꾀",
-   "{\"rule\":\"\",\"loss\":[\"\",\"돈이 줄어든 꾀는 아직 없어요.\"]}"
-  ],
-  [
-   "㉓ 정산 [320] 꾀마다 서른여섯 줄 — 수익이 높은 차례(본질 8번 · 같으면 꾀 차례 · 하루치 · 산 셈 없음은 맨 아래) · 이름 · 산 돈 · 늘었나 줄었나 · 모양 · 누르면 그 꾀 쪽 = 따로 셈",
-   "{\"n\":0,\"bad\":[]}"
-  ],
-  [
-   "㉓ 정산 [320] 맨 아래 모두 = 서른여섯 줄 합 = 맨 위",
-   "[\"\",\"\",\"\",\"\"]"
-  ],
-  [
-   "㉔ 처음 쪽 [390] 표지 · 형세 · 서른여섯 꾀 칸 0(주문 1129-1955 — 꾀 탭으로 옮김 · 지우지 않음)",
-   "{\"big\":\"\",\"tot\":\"\",\"tab\":\"\",\"page\":\"\",\"gone\":0,\"qd\":[]}"
-  ],
-  [
-   "㉔ 꾀 탭 [390] 처음 쪽 「오늘 이름이 오른 회사」 큰 값 · 칸 수 풀이 0 · 첫 탭 「오늘」(병법 서른여섯만 — 주문 1115-1843) · 꾀 탭 = kkoes 쪽(주문 1129-1955)",
-   "{\"big\":\"\",\"tot\":\"\",\"tab\":\"\",\"page\":\"\"}"
-  ],
-  [
-   "㉔ 처음 쪽 [320] 표지 · 형세 · 서른여섯 꾀 칸 0(주문 1129-1955 — 꾀 탭으로 옮김 · 지우지 않음)",
-   "{\"big\":\"\",\"tot\":\"\",\"tab\":\"\",\"page\":\"\",\"gone\":0,\"qd\":[]}"
-  ],
-  [
-   "㉔ 꾀 탭 [320] 처음 쪽 「오늘 이름이 오른 회사」 큰 값 · 칸 수 풀이 0 · 첫 탭 「오늘」(병법 서른여섯만 — 주문 1115-1843) · 꾀 탭 = kkoes 쪽(주문 1129-1955)",
-   "{\"big\":\"\",\"tot\":\"\",\"tab\":\"\",\"page\":\"\"}"
-  ],
-  [
-   "㉕ 손자병법 다른 쪽 [390] 가) 꾀 모음 — 여섯 묶음 × 여섯 꾀(삼십육계 차례 · 묶음 이름 = 자료) · 제 ○계 · 쉬운 이름 · 꾀 이름 · 오늘 차례 · 뜻 · 누르면 그 꾀 쪽 · 탭 「꾀」 · 다음 = 맨 위 꾀",
-   "{\"main\":false,\"h1\":\"\",\"tab\":\"\",\"next\":null,\"bad\":[]}"
-  ],
-  [
-   "㉕ 손자병법 다른 쪽 [390] 나) 꾀 쪽 #/k/g01 쪽이 열림(#su)",
-   "chrome-error://chromewebdata/ ·  · "
-  ],
-  [
-   "㉕ 손자병법 다른 쪽 [390] 나) 꾀 한 가지 36쪽 — 걸음 2 / 5 · 묶음 · 도장 = 오늘 차례 · 뜻 · 지금 땅에서 몇 위 · 고르는 법(사고판 양 꾀 풀이) · 꾀 점수 풀이(주문 1116-2134 — 수학 식 · 정서 식 · 이렇게 해서 찾아낸 곳) · 같은 땅 기록 · 잃은 몫 점 · 찾아낸 곳(누르면 그 회사) · 정산 · 앞뒤 꾀 · 다음 단추 = 자료에서 따로 셈 · 큰 그림 바로 아래 그림 속 이야기 네 막 = su-sonja-story.js(주문 1117-0102)",
-   "g01 main,k,h1,kick,seal,q,cite,step,say,way,eq,kh,tl,dots,pic,story,none,n,pn,next,nextK,tab [[false,true],[null,\"g01\"]] / g02 main,k,h1,kick,seal,q,cite,step,say,way,eq,kh,tl,dots,pic,story,none,n,pn,next,nextK,tab [[false,true],[null,\"g02\"]] / g03 main,k,h1,kick,seal,q,cite,step,say,way,eq,kh,tl,d"
-  ],
-  [
-   "㉕ 손자병법 다른 쪽 [390] 다) 회사 쪽 (길 셋째 회사) — 걸음 3 / 5 · 이름 · 시장 · 업종 · 몇 가지 꾀가 골랐나 · 한 달 꺾은선 글 · 고른 꾀(덜 잃은 차례 · 지난 기록 · 고르는 법 · 누르면 그 꾀) · 「왜 사?」 = 자료에서 따로 셈(주문 1130-1243 — 꾀 말 · 한 달 꺾은선은 아래 고른 꾀 칸 · 이름 옆 도장 0) — 케이아이엔엑스",
-   "[[\"say\",\"오늘 서른여섯 꾀 가운데 2가지가 이 회사를 골랐어요.\",\"오늘은 서른여섯 꾀 가운데 어느 꾀도 이 회사를 고르지 않았어요.\"],[\"cap\",[\"한 달 전 17만 5,000원\",\"12월 4일 마지막 값 17만 3,900원\",\"한 달 동안 100원이 99.4원이 됐어요.\"],[]],[\"ks\",[[\"g35\",\"#/k/g35\",\"열 번 가운데 세 번 잃었어요. 149번 가운데 43번이에요.\",\"오른 날이 오늘까지 길게 이어진 회사예요.\"],[\"g22\",\"#/k/g22\",\"열 번 가운데 네 번 잃었어요. 149번 가운데 6"
-  ],
-  [
-   "㉕ 손자병법 다른 쪽 [320] 나) 꾀 한 가지 3쪽 — 걸음 2 / 5 · 묶음 · 도장 = 오늘 차례 · 뜻 · 지금 땅에서 몇 위 · 고르는 법(사고판 양 꾀 풀이) · 꾀 점수 풀이(주문 1116-2134 — 수학 식 · 정서 식 · 이렇게 해서 찾아낸 곳) · 같은 땅 기록 · 잃은 몫 점 · 찾아낸 곳(누르면 그 회사) · 정산 · 앞뒤 꾀 · 다음 단추 = 자료에서 따로 셈 · 큰 그림 바로 아래 그림 속 이야기 네 막 = su-sonja-story.js(주문 1117-0102)",
-   "g01 seal,say,fun,rule,tl,dots,cs,none,n,st,pn,next,nextK [[\"차례 7\",\"꾀\"],[\"한 달로 보면 오르는 시장이에요. 예전에도 이런 시장인 날이 있었어요. 그때 이 꾀는 서른여섯 꾀 가운데 7번째로 덜 잃었어요.\",\"오늘 시장 모습은 아직 세지 못했어요. 그래서 꾀를 원래 차례대로 놓았어요.\"]] / g36 seal,say,fun,rule,tl,dots,cs,none,n,st,pn,next,nextK [[\"차례 15\",\"꾀\"],[\"한 달로 보면 오르는 시장이에요. 예전에도 이런 시장인 "
-  ],
-  [
-   "㉕ 손자병법 다른 쪽 [320] 다) 회사 쪽 (길 셋째 회사) — 걸음 3 / 5 · 이름 · 시장 · 업종 · 몇 가지 꾀가 골랐나 · 한 달 꺾은선 글 · 고른 꾀(덜 잃은 차례 · 지난 기록 · 고르는 법 · 누르면 그 꾀) · 「왜 사?」 = 자료에서 따로 셈(주문 1130-1243 — 꾀 말 · 한 달 꺾은선은 아래 고른 꾀 칸 · 이름 옆 도장 0) — 케이아이엔엑스",
-   "[[\"say\",\"오늘 서른여섯 꾀 가운데 2가지가 이 회사를 골랐어요.\",\"오늘은 서른여섯 꾀 가운데 어느 꾀도 이 회사를 고르지 않았어요.\"],[\"cap\",[\"한 달 전 17만 5,000원\",\"12월 4일 마지막 값 17만 3,900원\",\"한 달 동안 100원이 99.4원이 됐어요.\"],[]],[\"ks\",[[\"g35\",\"#/k/g35\",\"열 번 가운데 세 번 잃었어요. 149번 가운데 43번이에요.\",\"오른 날이 오늘까지 길게 이어진 회사예요.\"],[\"g22\",\"#/k/g22\",\"열 번 가운데 네 번 잃었어요. 149번 가운데 6"
-  ],
-  [
-   "㉘ 큰 갈래 · 세 거름 [390] 꾀 탭 꾀 칸 맨 위 큰 갈래 차례(주문 1116-1601 · 주문 1129-1955 첫 쪽에서 꾀 탭으로) — 다섯 = 따로 센 것 · 차례 · 이름 · 회사 수 · 꾀 답에 나온 번 · 붓 막대(오르면 오른쪽 · 길이 = 평균) · 100원이 평균 · 오른 곳 · 내린 곳 · 서랍 회사(누르면 그 회사) · 글씨 17 · 누름 48 · 영어 · 「%」 0",
-   "{\"diff\":[false,true],\"row\":null,\"wide\":true,\"small\":0,\"font\":17,\"en\":\"LS\"}"
-  ],
-  [
-   "㉘ 큰 갈래 · 세 거름 [320] 꾀 탭 꾀 칸 맨 위 큰 갈래 차례(주문 1116-1601 · 주문 1129-1955 첫 쪽에서 꾀 탭으로) — 다섯 = 따로 센 것 · 차례 · 이름 · 회사 수 · 꾀 답에 나온 번 · 붓 막대(오르면 오른쪽 · 길이 = 평균) · 100원이 평균 · 오른 곳 · 내린 곳 · 서랍 회사(누르면 그 회사) · 글씨 17 · 누름 48 · 영어 · 「%」 0",
-   "{\"diff\":[false,true],\"row\":null,\"wide\":true,\"small\":0,\"font\":17,\"en\":\"LS\"}"
-  ]
- ],
+ "fails": [],
  "m": {
   "data": {
    "fk": "g35",
@@ -281,9 +116,9 @@
    "주식"
   ],
   "speed": {
-   "lcp": 668,
-   "cls": 0.784,
-   "pic": 659
+   "lcp": 732,
+   "cls": 0.349,
+   "pic": 720
   },
   "white": {
    "light #/": {
@@ -874,27 +709,31 @@
     "tabs": "rgb(255, 255, 255)"
    },
    "direct light /letter.html": {
-    "cls": "",
-    "body": "rgba(0, 0, 0, 0)",
+    "cls": "su-jobs",
+    "body": "rgb(255, 255, 255)",
     "view": null,
     "top": null,
     "bar": null,
     "frame": "normal",
-    "tc": [],
+    "tc": [
+     "#FFFFFF"
+    ],
     "darkMax": 0,
     "darkSel": "",
     "low": [],
     "lowN": 0,
-    "tabs": null
+    "tabs": "rgb(255, 255, 255)"
    },
    "direct light /invite.html": {
-    "cls": "",
-    "body": "rgba(0, 0, 0, 0)",
+    "cls": "su-jobs",
+    "body": "rgb(255, 255, 255)",
     "view": null,
     "top": null,
     "bar": null,
     "frame": "normal",
-    "tc": [],
+    "tc": [
+     "#FFFFFF"
+    ],
     "darkMax": 0,
     "darkSel": "",
     "low": [],
@@ -902,125 +741,143 @@
     "tabs": null
    },
    "direct light /privacy.html": {
-    "cls": "",
-    "body": "rgba(0, 0, 0, 0)",
+    "cls": "su-jobs",
+    "body": "rgb(255, 255, 255)",
     "view": null,
     "top": null,
     "bar": null,
     "frame": "normal",
-    "tc": [],
+    "tc": [
+     "#FFFFFF"
+    ],
     "darkMax": 0,
     "darkSel": "",
     "low": [],
     "lowN": 0,
-    "tabs": null
+    "tabs": "rgb(255, 255, 255)"
    },
    "direct dark /next/#/sage": {
-    "cls": "",
-    "body": "rgba(0, 0, 0, 0)",
-    "view": null,
-    "top": null,
+    "cls": "m4 white space su-jobs pg-sage",
+    "body": "rgb(255, 255, 255)",
+    "view": "rgb(253, 249, 245)",
+    "top": "rgb(255, 255, 255)",
     "bar": null,
     "frame": "normal",
-    "tc": [],
-    "darkMax": 0,
-    "darkSel": "",
+    "tc": [
+     "#FFFFFF"
+    ],
+    "darkMax": 0.047,
+    "darkSel": "button.sg-allb",
     "low": [],
     "lowN": 0,
-    "tabs": null
+    "tabs": "rgb(255, 255, 255)"
    },
    "direct dark /next/#/roman": {
-    "cls": "",
-    "body": "rgba(0, 0, 0, 0)",
-    "view": null,
-    "top": null,
+    "cls": "m4 white space su-jobs pg-roman",
+    "body": "rgb(255, 255, 255)",
+    "view": "rgb(253, 249, 245)",
+    "top": "rgb(255, 255, 255)",
     "bar": null,
     "frame": "normal",
-    "tc": [],
-    "darkMax": 0,
-    "darkSel": "",
+    "tc": [
+     "#FFFFFF"
+    ],
+    "darkMax": 0.041,
+    "darkSel": "button.rm-allb",
     "low": [],
     "lowN": 0,
-    "tabs": null
+    "tabs": "rgb(255, 255, 255)"
    },
    "direct dark /next/#/why": {
-    "cls": "",
-    "body": "rgba(0, 0, 0, 0)",
-    "view": null,
-    "top": null,
+    "cls": "m4 white space su-jobs pg-why",
+    "body": "rgb(255, 255, 255)",
+    "view": "rgb(255, 255, 255)",
+    "top": "rgb(255, 255, 255)",
     "bar": null,
     "frame": "normal",
-    "tc": [],
-    "darkMax": 0,
-    "darkSel": "",
+    "tc": [
+     "#FFFFFF"
+    ],
+    "darkMax": 0.05,
+    "darkSel": "button.wy-go",
     "low": [],
     "lowN": 0,
-    "tabs": null
+    "tabs": "rgb(255, 255, 255)"
    },
    "direct dark /next/#/": {
-    "cls": "",
-    "body": "rgba(0, 0, 0, 0)",
-    "view": null,
-    "top": null,
+    "cls": "m4 white space su-jobs home",
+    "body": "rgb(255, 255, 255)",
+    "view": "rgb(255, 255, 255)",
+    "top": "rgb(255, 255, 255)",
     "bar": null,
     "frame": "normal",
-    "tc": [],
-    "darkMax": 0,
-    "darkSel": "",
+    "tc": [
+     "#FFFFFF"
+    ],
+    "darkMax": 0.012,
+    "darkSel": "a.nh-mans",
     "low": [],
     "lowN": 0,
-    "tabs": null
+    "tabs": "rgb(255, 255, 255)"
    },
    "direct dark /next/#/jinhwa": {
-    "cls": "",
-    "body": "rgba(0, 0, 0, 0)",
-    "view": null,
-    "top": null,
+    "cls": "m4 white space su-jobs",
+    "body": "rgb(255, 255, 255)",
+    "view": "rgb(255, 255, 255)",
+    "top": "rgb(255, 255, 255)",
     "bar": null,
     "frame": "normal",
-    "tc": [],
+    "tc": [
+     "#FFFFFF"
+    ],
     "darkMax": 0,
     "darkSel": "",
     "low": [],
     "lowN": 0,
-    "tabs": null
+    "tabs": "rgb(255, 255, 255)"
    },
    "direct dark /hello.html": {
-    "cls": "",
-    "body": "rgba(0, 0, 0, 0)",
+    "cls": "su-jobs",
+    "body": "rgb(255, 255, 255)",
     "view": null,
     "top": null,
     "bar": null,
     "frame": "normal",
-    "tc": [],
-    "darkMax": 0,
-    "darkSel": "",
+    "tc": [
+     "#FFFFFF"
+    ],
+    "darkMax": 0.026,
+    "darkSel": "a.hp-go",
     "low": [],
     "lowN": 0,
-    "tabs": null
+    "tabs": "rgb(255, 255, 255)"
    },
    "direct dark /letter.html": {
-    "cls": "",
-    "body": "rgba(0, 0, 0, 0)",
+    "cls": "su-jobs",
+    "body": "rgb(255, 255, 255)",
     "view": null,
     "top": null,
     "bar": null,
     "frame": "normal",
-    "tc": [],
+    "tc": [
+     "#FFFFFF"
+    ],
     "darkMax": 0,
     "darkSel": "",
     "low": [],
     "lowN": 0,
-    "tabs": null
+    "tabs": "rgb(255, 255, 255)"
    },
    "direct dark /invite.html": {
-    "cls": "",
-    "body": "rgba(0, 0, 0, 0)",
+    "cls": "su-jobs",
+    "body": "rgb(255, 255, 255)",
     "view": null,
     "top": null,
     "bar": null,
     "frame": "normal",
-    "tc": [],
+    "tc": [
+     "#FFFFFF"
+    ],
     "darkMax": 0,
     "darkSel": "",
     "low": [],
@@ -1028,485 +885,143 @@
     "tabs": null
    },
    "direct dark /privacy.html": {
-    "cls": "",
-    "body": "rgba(0, 0, 0, 0)",
+    "cls": "su-jobs",
+    "body": "rgb(255, 255, 255)",
     "view": null,
     "top": null,
     "bar": null,
     "frame": "normal",
-    "tc": [],
+    "tc": [
+     "#FFFFFF"
+    ],
     "darkMax": 0,
     "darkSel": "",
     "low": [],
     "lowN": 0,
-    "tabs": null
+    "tabs": "rgb(255, 255, 255)"
    }
   },
   "settle": {
-   "buys": 0,
+   "buys": 3622,
    "kinds": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
+    48,
+    112,
+    112,
+    112,
+    102,
+    112,
+    112,
+    112
    ],
    "s36": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
+    66,
+    76,
+    77,
+    61,
+    87,
+    73,
+    49,
+    69,
+    72,
+    75,
+    66,
+    73,
+    70,
+    78,
+    91,
+    70,
+    35,
+    36,
+    39,
+    83,
+    36,
+    74,
+    76,
+    50,
+    78,
+    83,
+    75,
+    77,
+    26,
+    82,
+    68,
+    68,
+    23,
+    73,
+    59,
+    72
    ],
    "up36": [
-    "g01",
-    "g02",
-    "g03"
+    "g36",
+    "g34",
+    "g11"
    ],
-   "inds": 0,
-   "cos": 0,
+   "inds": 68,
+   "cos": 184,
    "miss": 0,
    "miss36": 0,
    "late": 0,
-   "ovl": 0,
+   "ovl": 434,
    "missO": 0
   },
-  "reopen": [
-   {
-    "hash": "#/r/t",
-    "try": 1,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569325107#/r/t\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569325107#/r/t",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/r/t",
-    "try": 2,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569328501#/r/t\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569328501#/r/t",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/r/t",
-    "try": 3,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569331883#/r/t\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569331883#/r/t",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/r/t",
-    "try": 1,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569335296#/r/t\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569335296#/r/t",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/r/t",
-    "try": 2,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569338689#/r/t\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569338689#/r/t",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/r/t",
-    "try": 3,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569342071#/r/t\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569342071#/r/t",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/",
-    "try": 1,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569345492#/\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569345492#/\", wai",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/",
-    "try": 2,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569348882#/\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569348882#/\", wai",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/",
-    "try": 3,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569352263#/\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569352263#/\", wai",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/k",
-    "try": 1,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569355646#/k\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569355646#/k\", w",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/k",
-    "try": 2,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569359025#/k\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569359025#/k\", w",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/k",
-    "try": 3,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569362404#/k\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569362404#/k\", w",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/",
-    "try": 1,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569365831#/\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569365831#/\", wai",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/",
-    "try": 2,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569369226#/\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569369226#/\", wai",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/",
-    "try": 3,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569372608#/\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569372608#/\", wai",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/k",
-    "try": 1,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569375991#/k\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569375991#/k\", w",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/k",
-    "try": 2,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569379371#/k\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569379371#/k\", w",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/k",
-    "try": 3,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569382750#/k\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569382750#/k\", w",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/r/t",
-    "try": 1,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569386207#/r/t\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569386207#/r/t",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/r/t",
-    "try": 2,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569389601#/r/t\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569389601#/r/t",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/r/t",
-    "try": 3,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569392981#/r/t\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569392981#/r/t",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/k",
-    "try": 1,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569396364#/k\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569396364#/k\", w",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/k",
-    "try": 2,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569399744#/k\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569399744#/k\", w",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/k",
-    "try": 3,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569403124#/k\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569403124#/k\", w",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/k/g01",
-    "try": 1,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569406512#/k/g01\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569406512#/k",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/k/g01",
-    "try": 2,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569409893#/k/g01\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569409893#/k",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/k/g01",
-    "try": 3,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569413271#/k/g01\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569413271#/k",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/k/g02",
-    "try": 1,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569416656#/k/g02\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569416656#/k",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/k/g02",
-    "try": 2,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569420037#/k/g02\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569420037#/k",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/k/g02",
-    "try": 3,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569423419#/k/g02\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569423419#/k",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/k/g03",
-    "try": 1,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569426802#/k/g03\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569426802#/k",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/k/g03",
-    "try": 2,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569430183#/k/g03\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569430183#/k",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/k/g03",
-    "try": 3,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569433562#/k/g03\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569433562#/k",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/k/g04",
-    "try": 1,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569436943#/k/g04\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569436943#/k",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/k/g04",
-    "try": 2,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569440323#/k/g04\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569440323#/k",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/k/g04",
-    "try": 3,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569443705#/k/g04\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569443705#/k",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/k/g05",
-    "try": 1,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569447086#/k/g05\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569447086#/k",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/k/g05",
-    "try": 2,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569450472#/k/g05\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569450472#/k",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/k/g05",
-    "try": 3,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569453851#/k/g05\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569453851#/k",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   },
-   {
-    "hash": "#/k/g06",
-    "try": 1,
-    "status": null,
-    "err": "page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://aaa7377.com/su/?v=1796569457233#/k/g06\nCall log:\n  - navigating to \"https://aaa7377.com/su/?v=1796569457233#/k",
-    "url": "chrome-error://chromewebdata/",
-    "title": "",
-    "body": ""
-   }
-  ],
   "s36": {
-   "all": 21,
-   "now": 21,
-   "next": 0,
-   "s36": 0,
-   "sn": false,
-   "same": false,
-   "empty": null,
-   "data": null,
+   "all": 248,
+   "now": 24,
+   "next": 21,
+   "s36": 203,
+   "sn": true,
+   "same": true,
+   "empty": [],
+   "data": "2026-12-04",
    "sp": {
-    "want": 0,
-    "chips": 0,
-    "got": 0
+    "want": 203,
+    "chips": 203,
+    "got": 19
    },
    "ovl": {
-    "n": 0,
-    "sp": 0,
-    "top": [],
-    "days": [],
-    "from": null
+    "n": 18,
+    "sp": 18,
+    "top": [
+     6,
+     6,
+     5
+    ],
+    "days": [
+     4,
+     1,
+     2
+    ],
+    "from": "2026-11-13"
    },
    "days": {
-    "from": null,
-    "max": 0,
-    "n2": 0,
-    "q": [],
-    "qFrom": null
+    "from": "2026-11-13",
+    "max": 16,
+    "n2": 112,
+    "q": [
+     7,
+     1,
+     1
+    ],
+    "qFrom": "2026-11-12"
    },
    "pick": {
-    "rule": null,
-    "empty": null,
+    "rule": "s36-v3",
+    "empty": 0,
     "mm": {
-     "n": 0,
+     "n": 126,
      "bad": 0
     },
     "mix": {
-     "n": 0,
+     "n": 203,
      "bad": 0
     },
-    "themes": []
+    "themes": [
+     "항공 11",
+     "전선·전기장비 10",
+     "정밀화학 7",
+     "물류·운송 6",
+     "은행·카드 6"
+    ]
    }
   },
   "home1955": {
@@ -1537,5 +1052,5 @@
    "bad": 0
   }
  },
- "ok": false
+ "ok": true
 }
