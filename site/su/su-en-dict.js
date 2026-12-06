@@ -6,6 +6,8 @@ export const EX = Object.freeze({
   '돈 셈 자세히': 'Money details', '산 회사 보기': 'See bought companies', '판 회사 보기': 'See sold companies', '파는 줄 날마다 보기': 'See sell lines day by day',
   '가장 많이 번 것': 'Biggest gain', '가장 많이 잃은 것': 'Biggest loss', '가장 적게 번 것': 'Smallest gain', '그 줄로 팔았다면 번 돈이에요.': 'Money made if sold with that line.',
   '지금 장부': 'Now', '파는 줄 셈이 아직 없어요.': 'No sell line count yet.', '가짜 돈 기록장': 'Paper money records', '넷': 'Four',
+  // 산 회사 · 판 회사 쉽게(주문 1207-0117)
+  '자세히': 'Details', '숫자 더 보기': 'More numbers', '판 회사예요. 판 날이 늦은 것부터 적었어요.': 'Sold companies, latest sale first.', '사서 아직 들고 있는 회사예요. 산 날이 늦은 것부터 적었어요.': 'Companies bought and still held, latest buy first.',
 "손자병법": "Sun Tzu",
 "천사": "Angel",
 "찾기": "Search",

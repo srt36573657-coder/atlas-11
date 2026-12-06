@@ -45,7 +45,7 @@ const RULES = [
   [new RegExp(`^${MD}보다 (${W}) (늘었어요|줄었어요)$`), (m, d, v, w) => (w === '늘었어요' ? '+' : '−') + v + ' vs ' + d],
   [new RegExp(`^${MD}과 같아요$`), (m, d) => `Same as ${d}`],
   [new RegExp(`^판 것 (${N})번에서$`), (m, n) => `From ${n} sold`], [new RegExp(`^들고 있는 것 (${N})번에서$`), (m, n) => `From ${n} held`],
-  [new RegExp(`^(${N})번 팔았어요$`), (m, n) => `Sold ${n} times`],
+  [new RegExp(`^(${N})번 팔았어요$`), (m, n) => `Sold ${n} times`], [new RegExp(`^(${N})번 들고 있어요$`), (m, n) => `Holding ${n}`],
   [new RegExp(`^${MD}에 산 것 (${N})번$`), (m, d, n) => `Bought ${n} on ${d}`], [new RegExp(`^${MD}에 판 것 (${N})번$`), (m, d, n) => `Sold ${n} on ${d}`],
   [/^([\d.]+)% 내리면$/, (m, x) => `If down ${x}%`],
   // 파는 줄 여섯(주문 1206-1715 · 기록 탭 #/l/c) — normNum 뒤(96.5원 줄 → 96.5% line · 돈 → ₩)
