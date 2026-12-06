@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-en-check-1",
- "at": "2026-12-06T15:32:33.510Z",
+ "at": "2026-12-06T17:48:50.018Z",
  "base": "https://aaa7377.com",
  "page": "https://aaa7377.com/next/?lang=en",
  "lang": "en",
@@ -14,24 +14,24 @@
  "allCompanies": true,
  "modules": true,
  "modFiles": {
-  "cond": true,
-  "sage": true,
   "grow": true,
-  "past": true,
+  "cond": true,
   "range": true,
+  "past": true,
+  "rivals": true,
+  "co": true,
   "time": true,
   "up": true,
   "hold": true,
-  "share": true,
-  "co": true,
-  "theme": true,
-  "gdr": true,
-  "info": true,
-  "x": true,
-  "why": true,
   "roman": true,
-  "chx": true,
-  "rivals": true
+  "sage": true,
+  "x": true,
+  "info": true,
+  "gdr": true,
+  "why": true,
+  "theme": true,
+  "share": true,
+  "chx": true
  },
  "edge": true,
  "only": null,
@@ -46,8 +46,8 @@
    "@newwin": 15
   }
  },
- "seconds": 995,
- "secondsSum": 2681,
+ "seconds": 1063,
+ "secondsSum": 2948,
  "shards": [
   {
    "shard": "1/3",
@@ -56,10 +56,10 @@
    "routes": 4370,
    "screens": 4413,
    "mine": 4370,
-   "seconds": 779,
+   "seconds": 929,
    "secs": {
-    "open": 0.4,
-    "routes": 776.4
+    "open": 1.1,
+    "routes": 926.6
    }
   },
   {
@@ -69,11 +69,11 @@
    "routes": 4360,
    "screens": 4424,
    "mine": 4355,
-   "seconds": 907,
+   "seconds": 1063,
    "secs": {
-    "open": 0.4,
-    "routes": 899.7,
-    "newwin": 4.2
+    "open": 0.7,
+    "routes": 1054.1,
+    "newwin": 5.5
    }
   },
   {
@@ -83,12 +83,12 @@
    "routes": 4290,
    "screens": 4411,
    "mine": 4291,
-   "seconds": 995,
+   "seconds": 956,
    "secs": {
     "open": 0.6,
-    "routes": 978.9,
-    "act": 6.8,
-    "edge": 7.7,
+    "routes": 938.2,
+    "act": 6.7,
+    "edge": 7.6,
     "grammar": 0
    }
   }
