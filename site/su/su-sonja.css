@@ -2709,6 +2709,12 @@ html.sj-on #su div.sj-dgc { margin: 14px 0 0; padding: 12px 14px 14px; border-ra
 #su .sj-twrc, #su .sj-twrg { font-size: max(17px, 1.0625rem); line-height: 1.45; color: #3E5560; overflow-wrap: anywhere; }
 #su .sj-twrg { color: #20323A; font-weight: 700; }
 #su .sj-twrl { display: grid; gap: 2px; margin: 4px 0; }
+/* 만약 눌렀다면(주문 1206-1423) — 두 장부와 같은 짜임 · 눌렀다고 친 셈이라 점선 테두리 · 장부 이름 줄 아래 사는 법 두 줄 */
+#su .sj-if { border-style: dashed; }
+#su .sj-if .sj-twrc[data-m] { margin-top: 4px; font-weight: 700; color: #20323A; }
+#su .sj-if .sj-twrc[data-m="real"] { margin-top: 0; }
+#su .sj-if .sj-ifc { margin-top: 4px !important; color: #20323A; }
+#su .sj-if .sj-twcl { grid-template-columns: 1fr; } /* 장부마다 글이 다섯 줄이라 한 줄에 하나(돈 글이 끊기지 않게) */
 #su .sj-twrx { font-size: max(17px, 1.0625rem); overflow-wrap: anywhere; }
 #su .sj-twrk { min-width: 2.6em; font-weight: 700; color: #3E5560; }
 /* 더 사기 묶음 */

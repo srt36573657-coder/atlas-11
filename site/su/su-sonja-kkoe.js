@@ -27,7 +27,7 @@ import {thenNowOf, w100Text} from '/su/su-note-core.js'; // 그때와 지금(주
 import {BUY5, ruleOf, buyRule, qtyOf} from '/su/su-buy-core.js'; // 꾀가 사는 법 글 한 곳(주문 1202-2048 — 네 곳이 같이 씀 · 법 = 정산 자료 buy5)
 import {atLine, atDay} from '/su/su-buy-core.js'; // 사고판 때 말(주문 1204-0557 — 산 때 · 판 때를 줄마다 · 날마다 카드에)
 import {WHEN_T, whenOf, whenHm, liveOfD, isLiveDay, heldLab} from '/su/su-when-core.js';
-import {VIEW_API, OWNER_LS, PIN_LS, PIN_RE, VIEWS, VIEW_NAME, VIEW_DO, BTN_T, btnState, btnWait, btnUntil, btnNow, btnDone, btnSaved, TWO_W, twoRows, gapSay, twoCount, UP_T, upOf, upLine, upPeak, upRowT, upHead, upSoldT, soldWhy, whyCount, KID_T, kidSteps} from '/su/su-view-core.js'; // 두 장부 · 오늘 단추 · 어린이 말 · 판 까닭 한 곳(주문 1205-2005) // 정산 쪽 맨 위 「몇 시 값」 띠 · 들고 있는 것 값 이름(주문 1202-1241)
+import {VIEW_API, OWNER_LS, PIN_LS, PIN_RE, VIEWS, VIEW_NAME, VIEW_DO, BTN_T, btnState, btnWait, btnUntil, btnNow, btnDone, btnSaved, TWO_W, twoRows, gapSay, twoCount, IF_T, ifOf, ifLead, ifPick, ifRealSub, ifShadowSub, ifGap, UP_T, upOf, upLine, upPeak, upRowT, upHead, upSoldT, soldWhy, whyCount, KID_T, kidSteps} from '/su/su-view-core.js'; // 두 장부 · 오늘 단추 · 어린이 말 · 판 까닭 한 곳(주문 1205-2005) // 정산 쪽 맨 위 「몇 시 값」 띠 · 들고 있는 것 값 이름(주문 1202-1241)
 import {ledgerOf, ledFind, tradesOf, ledgerView, LEDGER_VIEWS, LEDGER_SPANS, LEDGER_RES, LEDGER_SORTS, LEDGER_PICK0, judgeOf, judgeLines, judgeTail, JUDGE_DAYS, sameAgeOf, sameText} from '/su/su-ledger-core.js'; // 장부(주문 1120-1705) · 장부에서 회사 찾기(주문 1120-1804) // 회사 쪽 값과 실적 · 더 알아보기(주문 1120-1447) // 여러 꾀가 고른 회사(주문 1120-0950) · 회사 쪽 날마다 고른 꾀 수(주문 1120-1040)
 /** 그림 속 이야기 네 막(주문 1117-0102) — 큰 그림 바로 아래 · 그림이 그 막에 오면 그 줄이 밝아짐(꾸밈 sj-story) */
 const storyOl = k => STORY36[k] ? h('ol', {class: 'sj-story', 'aria-label': STORY_TAG}, ...STORY36[k].map((t, i) => h('li', {'data-act': String(i + 1)}, h('b', {class: 'sj-actt', text: ACTS[i]}), h('span', {class: 'sj-actb', text: t})))) : null;
@@ -1422,6 +1422,26 @@ function twoSec(D) {
       : [h('p', {class: 'sj-twg', text: TWO_W.wait}), h('ul', {class: 'sj-twcl'}, pair('real', TWO_W.real, TWO_W.realSub), pair('shadow', TWO_W.shadow, TWO_W.shadowSub))]),
     h('p', {class: 'sj-note', text: TWO_W.note}));
 }
+/** 만약 눌렀다면(주문 1206-1423) — 11월 13일 ~ 12월 4일 장날마다 「오를 것 같다」를 눌렀다고 친 두 장부 · 맨 위(가장 늦은 날 · 두 장부 산 돈 · 늘고 준 돈 · 100원마다 견줌) · 날마다 줄(새 날 먼저 · 위 일곱)
+ *  진짜 장부 = 더 사기 · 연습 장부 = 같은 회사를 꾀마다 10주(보통 사기) · 둘 다 가장 높았던 값에서 100원당 5원 내려오면 팖 · 정산 자료 ifup(su21_settle.mjs ifUpOf) */
+function ifSec(D) {
+  const F = ifOf(D); if (!F) return null;
+  const R = F.rows, last = R[0];
+  const pair = (m, name, subs, n, c, d) => { const t = stOfD(d); return h('li', {class: 'sj-twc', 'data-m': m, 'data-st': t}, h('p', {class: 'sj-twcn'}, h('b', {text: name})), ...subs.map(s => h('p', {class: 'sj-twcs', text: s})), h('p', {class: 'sj-twcs sj-ifc', text: twoCount(n, c, won)}), h('p', {class: 'sj-res sj-twcv', 'data-st': t}, shapeI(t), h('b', {text: moved(d)}))); };
+  const side = (m, k, n, c, d) => { const t = stOfD(d); return [h('p', {class: 'sj-twrc', 'data-m': m, text: k + ' · ' + twoCount(n, c, won)}), h('p', {class: 'sj-res sj-twrx', 'data-m': m, 'data-st': t}, shapeI(t), h('b', {text: moved(d)}))]; };
+  const row = r => h('li', {class: 'sj-twr sj-ifr', 'data-d': r.d, 'data-buy': r.buy ? '1' : '0'},
+    h('p', {class: 'sj-twrh'}, h('b', {text: mday(r.d) + '(' + glWk(r.d) + ')'}), h('span', {class: 'sj-twrv', 'data-v': r.buy ? 'up' : '', text: r.buy ? IF_T.tag : IF_T.none})),
+    h('div', {class: 'sj-twrl'}, ...side('real', IF_T.realK, r.n1, r.c1, r.d1), ...side('shadow', IF_T.shadowK, r.n2, r.c2, r.d2)),
+    h('p', {class: 'sj-twrg', text: ifGap(r.gap)}));
+  return h('section', {class: 'sj-sec sj-tw sj-if', 'data-n': String(R.length), 'aria-label': IF_T.aria},
+    h('h2', {class: 'sj-pfh2', text: IF_T.head}),
+    h('p', {class: 'sj-twd sj-iflead', text: ifLead(F.from, F.to)}), h('p', {class: 'sj-twd', text: ifPick(F.need)}),
+    h('p', {class: 'sj-twd', text: mday(last.d) + '(' + glWk(last.d) + ')까지 셌어요'}),
+    h('ul', {class: 'sj-twcl'}, pair('real', IF_T.real, ifRealSub(F), last.n1, last.c1, last.d1), pair('shadow', IF_T.shadow, ifShadowSub(F), last.n2, last.c2, last.d2)),
+    h('p', {class: 'sj-twg', 'data-say': '', text: ifGap(last.gap)}), h('p', {class: 'sj-twd', text: IF_T.why}),
+    ...fold7(h('ol', {class: 'sj-twl'}, ...R.map(row)), (o, n) => '지난 날 ' + (n - o) + '줄 더 보기'),
+    h('p', {class: 'sj-note', text: IF_T.note}));
+}
 /** 더 사기 묶음 — 회사마다 들고 있는 묶음(산 날마다 주 수 · 산 값 · 가장 높았던 값 · 이 값이거나 더 낮아지면 팖 · 늘고 준 돈) · 판 묶음은 서랍 */
 function upSec(D) {
   const U = upOf(D); if (!U) return null;
@@ -1446,7 +1466,7 @@ export async function vTwo(X) {
   if (!D || !Array.isArray(D.buys) || !Array.isArray(D.kinds)) return missPage(X, '두 장부', '두 장부 기록을 받지 못했어요. 잠시 뒤 다시 열어 주세요.', true);
   const kids = [
     pageHead({kick: '가짜 돈 기록장 · 두 장부', h1: '두 장부', seal: '견', say: '진짜 장부와 연습 장부를 날마다 견줘요. 사고팔기를 권하지 않아요.'}),
-    viewBtnSec(), twoSec(D), upSec(D), kidSec(D, 'two'),
+    viewBtnSec(), twoSec(D), ifSec(D), upSec(D), kidSec(D, 'two'), // ifSec = 만약 눌렀다면(주문 1206-1423)
     h('p', {class: 'sj-safe sj-sec', text: '지난 기록을 센 것이에요. 앞날을 맞히지 않아요. 사고팔기를 권하지 않아요.'}),
     recEnd(D, T, S)];
   return frame({title: '두 장부', page: 'two', kids, tab: 4, rec: 1, next: {href: '#/l', label: '기록장도 볼까?'}, when: D});

@@ -511,6 +511,17 @@ export const EX = Object.freeze({
 "이날은 「오를 것 같다」를 눌렀어요. 꾀마다 10주 대신 더 사기로 사요.": "“Likely to rise” was pressed that day. Instead of 10 shares per stratagem, it buys more.", // ↑ 두 장부 · 오늘 단추 · 어린이 말 사고파는 법 · 판 까닭 v(주문 1205-2005)
 "연습 장부": "Practice ledger",
 "진짜 장부": "Real ledger",
+// ↓ 만약 눌렀다면(주문 1206-1423) — 글은 su-view-core.js IF_T 한 곳
+"만약 눌렀다면": "If pressed",
+"진짜 장부 · 더 사기": "Real ledger · buying more",
+"연습 장부 · 보통 사기": "Practice ledger · plain buying",
+"더 사기": "Buying more",
+"보통 사기": "Plain buying",
+"「오를 것 같다」 눌렀다고 침": "Assumed “Likely to rise”",
+"꾀 기록이 없어 안 샀어요": "No stratagem record, so nothing bought",
+"두 장부는 산 돈이 달라서 100원마다로 견줘요.": "The two ledgers spent different amounts, so they are compared per ₩100.",
+"100원마다 두 장부가 같아요.": "Per ₩100, the two ledgers are the same.",
+"산 값은 그날 진짜 장부가 산 때 값이에요. 12월 3일까지는 그날 마지막 값만 봤어요. 진짜로 누른 것이 아니에요. 모두 진짜 돈이 아니에요.": "Buy prices are the prices the real ledger used that day. Through Dec 3, only each day's last price was checked. The button was not really pressed. None of it is real money.",
 "정한 날에 팔고, 88원 밑으로 끝나면 다음 날 팔아요": "Sells on the set day, or the next day if it closes below 88% of cost",
 "가장 높았던 값에서 100원당 5원 내려오면 그때 팔아요": "Sells as soon as it drops 5% from its highest price",
 "같은 가짜 돈을 두 가지로 셌어요": "The same paper money, counted two ways", // 두 셈 띠(주문 1202-1655)
