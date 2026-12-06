@@ -76,6 +76,7 @@ async function route() {
     if (hh === '#/l/d') { const M = await kkoeM(); return await paintSj(hh, root, () => M.vFall(XS)); } // 오름 날수(주문 1124-0432 · 장부 옆)
     if (hh === '#/l/a') { const M = await kkoeM(); return await paintSj(hh, root, () => M.vGlance(XS)); } // 한눈에(주문 1125-2101 · 기록 탭 맨 앞 갈래)
     if (hh === '#/l/w') { const M = await kkoeM(); return await paintSj(hh, root, () => M.vTwo(XS)); } // 두 장부 · 오늘 단추(주문 1205-2005 · 기록 탭 한눈에 다음 갈래)
+    if (hh === '#/l/c') { const M = await kkoeM(); return await paintSj(hh, root, () => M.vCut6(XS)); } // 파는 줄 여섯(주문 1206-1715 · 기록 탭 맨 끝 갈래)
     if (hh === '#/l/b') { const M = await kkoeM(); return await paintSj(hh, root, () => M.vTrades(XS, 'b')); } // 산 회사(주문 1125-1144 · 기록 탭 안 갈래 · 장부 옆)
     if (hh === '#/l/s') { const M = await kkoeM(); return await paintSj(hh, root, () => M.vTrades(XS, 's')); } // 판 회사(주문 1125-1144 · #/r/s 는 지운 쪽 고리라 쓰지 않음)
     const ktr = /^#\/l\/k\/(g(?:0[1-9]|[12]\d|3[0-6]))$/.exec(hh); // 꾀 한 가지 사고판 회사(주문 1127-2155 · 한눈에 꾀 줄을 누르면)
