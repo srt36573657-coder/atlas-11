@@ -275,6 +275,10 @@ export const SELL_RULE = 'sell-v1', SELL_CUT = 88;
  *  100원에 산 것이 96.5 · 94.5 · 92.5 · 90.5 · 88.5 · 86.5원 이하로 끝나면 다음 장날 아침 9시 시초가에 팖 — 나머지(산 셈 · 정한 날 · 내릴 것 같다)는 진짜 장부와 같음
  *  출발 = 12월 4일 장이 끝난 때(그때 들고 있던 꾀 장부 산 셈은 그날 종가가 출발 값 · 뒤에 산 것은 산 값) · 진짜 장부는 88원 줄 그대로(base · 견줌) · 더 사기 묶음은 파는 줄을 안 써서 넣지 않음 */
 export const CUT6 = Object.freeze({rule: 'cut6-v1', from: '2026-12-04', lines: Object.freeze([96.5, 94.5, 92.5, 90.5, 88.5, 86.5]), base: SELL_CUT});
+/** 파는 줄 일곱 지난 기록(주문 1206-2154 · 사장님 2026-12-06(서울) 21:54 「응」 — 물음 「다음으로 이 판대로 기록 창을 만들까요?」의 답 · 기록 창 「물음 넷」 ④ 파는 줄마다 어땠나요?)
+ *  첫날부터 그 줄로 팔았다면 — 100원에 산 것이 96.5 · 94.5 · 92.5 · 90.5 · 88.5 · 88 · 86.5원 이하로 끝나면 팖(옛 셈 날 = 그날 종가 · 12월 4일부터 = 다음 장날 9시 시초가) · 정한 날 · 「내릴 것 같다」는 진짜 장부와 같음
+ *  88원 줄 = 진짜 장부(s) 그대로 · 꾀 장부 산 셈만 · 10주 · 화면 이름은 「3.5프로 내리면」(100 − 줄) */
+export const C7 = Object.freeze({rule: 'cut7-v1', lines: Object.freeze([96.5, 94.5, 92.5, 90.5, 88.5, 88, 86.5])});
 export const SELL_DAYS = Object.freeze({g01: 4, g02: 6, g03: 6, g04: 4, g05: 3, g06: 6, g07: 4, g08: 4, g09: 7, g10: 7, g11: 5, g12: 6, g13: 4, g14: 6, g15: 5, g16: 9, g17: 4, g18: 5,
   g19: 4, g20: 4, g21: 3, g22: 7, g23: 8, g24: 8, g25: 5, g26: 4, g27: 7, g28: 4, g29: 4, g30: 3, g31: 4, g32: 4, g33: 4, g34: 6, g35: 5, g36: 6});
 /** 정한 날의 바탕(주문 1129-0724 · 사장님 2026-11-29(서울) 07:24 「왜 매도 하는지 그 이유를 기재해」 — 팔 차례에 꾀마다 까닭을 적음 · 위 표와 같이 굳힘)
@@ -294,6 +298,7 @@ export function sellOne(px, tdays, i0, buy, n, T = null) {
   if (i0 == null || !fin(buy) || !(n >= 1)) return null;
   const from = T && DAY.test(T.from ?? '') ? T.from : null, op = from ? T.op : null;
   const cut = from && fin(T.cut) && T.cut > 0 && T.cut < 100 ? T.cut : SELL_CUT; // 파는 줄(주문 1206-1715 · 파는 줄 여섯) — from 뒤 날에만 · 앞 날(옛 셈)은 늘 88원 줄 · 없으면 88원 줄 그대로
+  const cutOld = T?.all && fin(T.cut) && T.cut > 0 && T.cut < 100 ? T.cut : SELL_CUT; // 파는 줄 일곱 지난 기록(주문 1206-2154) — all 이면 옛 셈 날도 그 줄 · 아니면 늘 88원 줄
   let lastD = null, lastV = null, lastK = 0, due = null;
   if (from && T.at0) { const t0 = tdays[i0], v0 = px?.[t0]; if (fin(v0)) { lastD = t0; lastV = v0; if (t0 >= from && v0 * 100 <= buy * cut) due = 'c'; } } // 3시 바로 전에 산 날 종가
   for (let k = 1; i0 + k < tdays.length; k++) {
@@ -310,7 +315,7 @@ export function sellOne(px, tdays, i0, buy, n, T = null) {
     const v = px?.[t];
     if (!fin(v)) continue;
     lastD = t; lastV = v; lastK = k;
-    if (v * 100 <= buy * SELL_CUT) return from ? ['c', t, v, k, CLOSE_HM] : ['c', t, v, k];
+    if (v * 100 <= buy * cutOld) return from ? ['c', t, v, k, CLOSE_HM] : ['c', t, v, k];
     if (k >= n) return from ? ['d', t, v, k, CLOSE_HM] : ['d', t, v, k];
   }
   return due ? ['h', lastD ?? tdays[i0], lastV ?? buy, lastK, null, due] : ['h', lastD ?? tdays[i0], lastV ?? buy, lastK];
@@ -357,6 +362,13 @@ export function sellsOf(B, buys, asOf, start = START, X = null) { // X = 오후 
   const out = {rule: SELL_RULE, cut: SELL_CUT, days: {...SELL_DAYS}, base: {...SELL_BASE}, rand: SELL_RAND, basis: {...SELL_BASIS}, time: {rule: TIME_RULE, from: TIME_FROM, buy: BUY_HM, sell: SELL_HM, close: CLOSE_HM}, to: tdays[tdays.length - 1] ?? null, s, ex, tt, tk, px, op: xo(B?.op), p3: xo(B?.p3), ...(VP ? {up: {rule: VIEW.rule, drop: VIEW.drop, rows: VP.rows, s: VP.s, pk: VP.pk}} : {})}; // to = 셈이 닿은 마지막 장날(팔 차례 「다음 장날」의 바탕 — 주문 1204-0557)
   // 파는 줄 여섯(주문 1206-1715) — 같은 산 셈 · 같은 정한 날 · 같은 「내릴 것 같다」로 파는 줄만 바꿔 따로 셈(진짜 장부 s 는 그대로 · 화면 자료에는 cut6Of 가 줄인 것만 · 이것은 JSON 에 안 씀)
   Object.defineProperty(out, 's6', {value: CUT6.lines.map(L => { const sL = buys.map(([d, ki, code, buy, hm]) => { const n = SELL_DAYS[KINDS[ki]]; return n ? sellOne(B?.px?.[code], tdays, at.get(d), buy, n, {op: B?.op?.[code], from: TIME_FROM, at0: hm === BUY_HM, cut: L}) : null; }); if (X) viewPass(B, buys, sL, tdays, X); return sL; }), enumerable: false});
+  // 파는 줄 일곱 지난 기록(주문 1206-2154 · 기록 창 물음 넷 ④) — 첫날부터 그 줄로 팔았다면 · 88원 줄 = 진짜 장부 s 그대로 · 줄마다 늘고 준 돈(판 것 = 판 값 · 들고 있음 = 가장 늦은 값) · 판 수 · 들고 있는 수
+  out.c7 = {rule: C7.rule, lines: [...C7.lines], base: SELL_CUT, from: tt.days[0] ?? null, to: tt.days[tt.days.length - 1] ?? null, rows: C7.lines.map(L => {
+    const sL = L === SELL_CUT ? s : buys.map(([d, ki, code, buy, hm]) => { const n = SELL_DAYS[KINDS[ki]]; return n ? sellOne(B?.px?.[code], tdays, at.get(d), buy, n, {op: B?.op?.[code], from: TIME_FROM, at0: hm === BUY_HM, cut: L, all: true}) : null; });
+    if (X && L !== SELL_CUT) viewPass(B, buys, sL, tdays, X);
+    let c = 0, v = 0, ns = 0, nh = 0;
+    buys.forEach(([, , , buy], i) => { const x = sL[i]; if (!x || !(buy > 0) || !(x[2] > 0)) return; c += buy * QTY; v += x[2] * QTY; if (x[0] === 'h') nh++; else ns++; });
+    return {line: L, g: Math.round(v - c), ns, nh}; })};
   return out;
 }
 /** 오후 단추 셋 셈 한 곳(주문 1205-2005) — 장날을 차례로 걸으며 더 사기 묶음과 내릴 때 팔기를 함께 셈(서로 맞물림: 내릴 때 판 묶음은 다음 오를 날 새 묶음 · 묶음도 산 꾀 수에 듦)

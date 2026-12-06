@@ -150,7 +150,7 @@ test('길 잇기 — #/m 새 쪽 · 켜진 탭 「멈춤」 · 갈래 줄 「왜
   assert.equal(forwardTo('', '#/m'), null, '#/m 은 손자병법 판 안(옛 판으로 넘기지 않음)');
   assert.ok(/\^#\\\/m\$/.test(boot), '먼저 칠할 때 첫 쪽 판을 숨김(sj-sub)');
   assert.ok(top.includes("export const STOP2 = Object.freeze([['왜 사?', '#/q/all'], ['명심', '#/m']]);") && top.includes("h('nav', {class: 'sj-stopnav'"), '멈춤 갈래 둘(매매일지는 기록 갈래에만)');
-  assert.ok(top.includes("export const TAB6 = Object.freeze([['오늘', '#/'], ['꾀', '#/k'], ['사고팔', '#/d'], ['멈춤', '#/q/all'], ['기록', '#/l/a']]);") && top.includes('const C4 = Object.freeze([0, 1, -1, 3, 4, 2]);'), '탭 다섯 그대로');
+  assert.ok(top.includes("export const TAB6 = Object.freeze([['오늘', '#/'], ['꾀', '#/k'], ['사고팔', '#/d'], ['멈춤', '#/q/all'], ['기록', '#/l/q']]);") && top.includes('const C4 = Object.freeze([0, 1, -1, 3, 4, 2]);'), '탭 다섯 그대로');
   assert.ok(pg.includes('stopNav(1, lc), main, dockNav(null, {href: qHref(lc), label: MT.next}), tabNav(3, lc)'), '명심 쪽 — 갈래 줄 「명심」 켜짐 · 탭 「멈춤」 켜짐');
   assert.ok(why.includes('sub ? stopNav(0, lc) : null') && why.includes("const sub = m.tab === 3 && !(quiz && (m.act ?? []).some(e => e?.classList?.contains('su-prev')));"), '「왜 사?」 쪽 — 첫 물음 · 결과 · 멈춘 날에 갈래 줄 · 둘째 물음부터는 답 셋이 첫 화면 안 그대로');
   assert.ok(why.includes('topBar({lang: !quiz}), quiz ? null : toolBar()'), '물음 쪽 도구 줄 없음 그대로(주문 1120-0001 · 1130-0209)');

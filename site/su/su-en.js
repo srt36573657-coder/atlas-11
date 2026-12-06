@@ -40,6 +40,14 @@ const buyEn = (h, n, pk, q, f, pf, pt, pn, af, ap, kf, kp) => `Looking at the ${
   + (af ? ` The price just before 3 PM is used from ${af}; ${ap ? 'through ' + ap : 'before that'}, it bought at that day's closing price.` : '')
   + (kf ? ` Picking at 2 PM starts ${kf}; ${kp ? 'through ' + kp : 'before that'}, it picked at 1 PM.` : '') + ' Before that, it bought every company the stratagems picked after the market closed, also at that day\'s closing price.'; // 주문 1205-0808
 const RULES = [
+  // 기록 창 물음 넷(주문 1206-2154)
+  [new RegExp(`^${MD}부터 ${MD}까지 장날 (${N})일을 셌어요\\.$`), (m, a, b, n) => `Counted ${n} trading days from ${a} to ${b}.`],
+  [new RegExp(`^${MD}보다 (${W}) (늘었어요|줄었어요)$`), (m, d, v, w) => (w === '늘었어요' ? '+' : '−') + v + ' vs ' + d],
+  [new RegExp(`^${MD}과 같아요$`), (m, d) => `Same as ${d}`],
+  [new RegExp(`^판 것 (${N})번에서$`), (m, n) => `From ${n} sold`], [new RegExp(`^들고 있는 것 (${N})번에서$`), (m, n) => `From ${n} held`],
+  [new RegExp(`^(${N})번 팔았어요$`), (m, n) => `Sold ${n} times`],
+  [new RegExp(`^${MD}에 산 것 (${N})번$`), (m, d, n) => `Bought ${n} on ${d}`], [new RegExp(`^${MD}에 판 것 (${N})번$`), (m, d, n) => `Sold ${n} on ${d}`],
+  [/^([\d.]+)% 내리면$/, (m, x) => `If down ${x}%`],
   // 파는 줄 여섯(주문 1206-1715 · 기록 탭 #/l/c) — normNum 뒤(96.5원 줄 → 96.5% line · 돈 → ₩)
   [/^지금까지 가장 (많이 늘어난|덜 줄어든) 줄은 ([\d.]+% line)이에요\.$/, (m, w, l) => `So far, the ${l} has the ${w === '많이 늘어난' ? 'biggest gain' : 'smallest loss'}.`],
   [/^전날보다 (₩[\d,]+) (늘었어요|줄었어요)$/, (m, v, w) => (w === '늘었어요' ? '+' : '−') + v + ' vs the day before'],

@@ -2756,3 +2756,40 @@ html.sj-on #su div.sj-dgc { margin: 14px 0 0; padding: 12px 14px 14px; border-ra
 #su .sj-c6c .sj-res[data-st="up"] > .sj-shp { border-color: #D32F2F; color: #D32F2F; }
 #su .sj-c6c .sj-res[data-st="dn"] > .sj-shp { background: #1565C0; border-color: #1565C0; color: #FFFFFF; }
 #su .sj-c6c > .sj-res, #su .sj-c6r > .sj-res { display: flex; flex-wrap: wrap; }
+
+/* ── 기록 창 물음 넷(주문 1206-2154 · 사장님 2026-12-06(서울) 21:54 「응」 — 고른 판 docs/design/rec-2026-12-06) — 카드 다섯 · 빨강 = 늘어남 · 파랑 = 줄어듦 · 글 17 넘게 · 누르는 곳 48 넘게 ── */
+#su main[data-page="rec4"] .sj-q4c { display: block; box-sizing: border-box; width: 100%; align-self: stretch; padding: 14px 16px; margin: 0 0 12px; border: 1px solid #DCE6E2; border-radius: 16px; background: #FFFFFF; word-break: keep-all; overflow-wrap: anywhere; }
+#su .sj-q4h { margin: 0 0 2px; font-size: 1.375rem; font-weight: 800; color: #20323A; }
+#su .sj-q4big { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 0; font-size: 2.125rem; font-weight: 800; line-height: 1.25; }
+#su .sj-q4day { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 2px 0 6px; font-size: 1.0625rem; font-weight: 800; }
+#su .sj-q4mid { margin: 2px 0 0; font-size: 1.75rem; font-weight: 800; line-height: 1.3; color: #1C2421; }
+#su .sj-q4note { margin: 6px 0 0; font-size: 1.0625rem; line-height: 1.5; color: #3D4A45; }
+#su .sj-q4day1 > span { display: block; }
+#su .sj-q4co { font-weight: 700; color: #1C2421; }
+#su .sj-q4rs, #su .sj-q4ls { list-style: none; margin: 8px 0 0; padding: 0; }
+#su .sj-q4r { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 9px 0; border-top: 1px solid #EEF2F0; font-size: 1.0625rem; }
+#su .sj-q4rl { min-width: 0; }
+#su .sj-q4rl > b { margin-left: 6px; }
+#su .sj-q4rv { white-space: nowrap; font-weight: 800; color: #1C2421; }
+#su .sj-q4rv[data-st="up"] { color: #D32F2F; }
+#su .sj-q4rv[data-st="dn"] { color: #1565C0; }
+#su .sj-q4c .sj-res[data-st="up"] > b, #su .sj-q4c .sj-res[data-st="up"] > span { color: #D32F2F; }
+#su .sj-q4c .sj-res[data-st="dn"] > b, #su .sj-q4c .sj-res[data-st="dn"] > span { color: #1565C0; }
+#su .sj-q4c .sj-res[data-st="up"] > .sj-shp { border-color: #D32F2F; color: #D32F2F; }
+#su .sj-q4c .sj-res[data-st="dn"] > .sj-shp { background: #1565C0; border-color: #1565C0; color: #FFFFFF; }
+#su .sj-q4l { padding: 8px 0; border-top: 1px solid #EEF2F0; }
+#su .sj-q4l:first-child { border-top: 0; }
+#su .sj-q4l.sj-q4ref { margin: 0 -8px; padding: 8px; border-top: 0; border-radius: 10px; background: #F3F8F6; }
+#su .sj-q4lh { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0; font-size: 1.0625rem; }
+#su .sj-q4ln { min-width: 0; }
+#su .sj-q4tag { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 999px; background: #1C2421; color: #FFFFFF; font-size: 1.0625rem; font-weight: 700; }
+#su .sj-q4bar { display: block; width: 100%; height: 14px; margin-top: 6px; }
+#su .sj-q4bt { fill: #F3D6D6; }
+#su .sj-q4bf { fill: #D32F2F; }
+#su .sj-q4bar[data-st="dn"] .sj-q4bt { fill: #D6E2F3; }
+#su .sj-q4bar[data-st="dn"] .sj-q4bf { fill: #1565C0; }
+#su .sj-q4c .sj-go { justify-content: center; min-height: 48px; margin-top: 12px; padding: 6px 14px; border: 0; border-radius: 12px; background: #F3F6F5; font-size: 1.0625rem; }
+#su .sj-q4c .sj-go i { font-size: 1.25rem; }
+#su .sj-q4more { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 8px; }
+#su .sj-q4mb { display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid #DCE6E2; border-radius: 12px; background: #FFFFFF; color: #1C2421; font-size: 1.0625rem; font-weight: 700; text-decoration: none; }
+#su .sj-q4mb:last-child:nth-child(odd) { grid-column: 1 / -1; }
