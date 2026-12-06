@@ -86,6 +86,39 @@ export function ifOf(D) {
   return rows.length ? {from: F.from, to: F.to, need: int(F.need, 3), first: int(F.first, 10), add: int(F.add, 5), drop: int(F.drop, 5), q: int(F.q, 10), rows: rows.reverse()} : null;
 }
 
+/* ── 파는 줄 여섯(주문 1206-1715 · 사장님 2026-12-06(서울) 17:15 「매도기분을 3.5 그리고 5.5 그리고 7.5 그리고 9.5그리고 11.5 그리고 13.5를 총 6가지를 대입해 기록창안에 탭을만들어 이렇게 했을 경우 앞으로 어떤 값들이 나오는지 추적하는 시스템 구춛하라 …」 · 17:39 「응」) ──
+   기록 탭 갈래 「파는 줄」(#/l/c) · 에이전트 100개 잡스 눈 검토(docs/design/cut6-2026-12-06/agents100.md — 맨 위 한 문장 100 · 차례 고정 86 · 늘고 준 돈 하나 70 · ▲▼ 빨강 파랑 92 · 88원 줄 제자리 100 · 누르면 날마다 90 · 줄마다 다음 장날 팔 것 59 · 첫날 한 줄 95 · 꺾은선 · 표 · 100원마다 뺌) */
+export const CUT_T = Object.freeze({head: '파는 줄 여섯', aria: '파는 줄 여섯', base: '지금 진짜 장부', first: '첫날이에요', same: '전날과 같아요', day: '날마다 보기',
+  wait: '12월 7일 장이 끝나면 첫 줄이 나와요.', all: '여섯 줄이 모두 같아요.', tie: '가장 많이 늘어난 줄이 여럿이에요.', tieDn: '가장 덜 줄어든 줄이 여럿이에요.', past: '지난 기록을 센 것이에요. 앞날을 맞히지 않아요.',
+  lead: '100원에 산 것이 줄 밑으로 끝나면 다음 장날 아침 9시에 팔아요.', none: '파는 줄 기록을 받지 못했어요. 잠시 뒤 다시 열어 주세요.',
+  note: Object.freeze(['산 것과 정한 날은 진짜 장부와 같아요. 파는 줄만 달라요.', '12월 4일 장이 끝난 때 들고 있던 것은 그날 마지막 값에서 셌어요.', '꾀가 산 것만 셌어요. 더 사기로 산 것은 넣지 않았어요.', '진짜 장부는 지금처럼 88원 줄로 팔아요. 모두 진짜 돈이 아니에요.'])});
+export const cutName = line => String(line) + '원 줄';
+export const cutFrom = d => mdOf(d) + ' 장이 끝난 때부터 셌어요.';
+export const cutCount = (sold, held) => '판 것 ' + NF.format(sold) + '번 · 들고 있는 것 ' + NF.format(held) + '번';
+export const cutNext = c => (c > 0 ? '줄 밑이라 다음 장날 아침에 팔 것 ' + NF.format(c) + '번' : '줄 밑이라 다음 장날 아침에 팔 것은 없어요');
+/** 전날보다 — dd = 오늘 늘고 준 돈 − 전날 것(첫날은 null) */
+export const cutDd = dd => (dd == null || !fin(dd) ? CUT_T.first : Math.round(dd) === 0 ? CUT_T.same : '전날보다 ' + wonV(dd) + (dd > 0 ? ' 늘었어요' : ' 줄었어요'));
+/** 맨 위 한 문장 — 여섯 줄만 견줌(88원 줄은 견줌 칸) · 장날이 하나뿐(출발한 날)이면 기다림 */
+export function cutBest(C) {
+  if (!C || C.days.length < 2) return CUT_T.wait;
+  const six = C.rows.filter(r => !r.ref), at = C.days.length - 1, v = six.map(r => Math.round(r.pl[at])), mx = Math.max(...v), mn = Math.min(...v);
+  if (mx === mn) return CUT_T.all;
+  const top = six.filter((r, i) => v[i] === mx); if (top.length > 1) return mx > 0 ? CUT_T.tie : CUT_T.tieDn;
+  return '지금까지 가장 ' + (mx > 0 ? '많이 늘어난' : '덜 줄어든') + ' 줄은 ' + cutName(top[0].line) + '이에요.';
+}
+/** 정산 자료 cut6 → {from, q, days, live, n, b, rows: [{line, ref, pl, dd, sold, held, next}]} · 차례 = 줄 값 큰 것부터(88원 줄은 88.5원 줄과 86.5원 줄 사이) · 없거나 깨지면 null */
+export function cut6Of(D) {
+  const C = D?.cut6; if (!C || C.rule !== 'cut6-v1' || !DAY.test(String(C.from ?? '')) || !Array.isArray(C.days) || !C.days.length || !Array.isArray(C.rows)) return null;
+  const L = C.days.length, ok = a => Array.isArray(a) && a.length === L && a.every(fin);
+  if (!C.days.every(d => DAY.test(String(d))) || !ok(C.b) || !ok(C.n)) return null;
+  const one = (r, ref) => { if (!r || !fin(r.line) || !ok(r.v) || !ok(r.sold)) return null;
+    const pl = r.v.map((v, i) => v - C.b[i]);
+    return {line: r.line, ref, pl, dd: pl.map((v, i) => (i ? v - pl[i - 1] : null)), sold: [...r.sold], held: r.sold.map((s, i) => C.n[i] - s), next: {c: Number.isInteger(r.next?.c) ? r.next.c : 0}}; };
+  const rows = [...C.rows.map(r => one(r, false)), one(C.ref, true)];
+  if (rows.some(r => !r)) return null;
+  return {from: C.from, q: fin(C.q) ? C.q : 10, days: [...C.days], live: DAY.test(String(C.live ?? '')) ? C.live : null, n: [...C.n], b: [...C.b], rows: rows.sort((a, b) => b.line - a.line)};
+}
+
 /* ── 더 사기 묶음 ── */
 export const UP_T = Object.freeze({head: '더 사기 묶음', aria: '더 사기 묶음', none: '「오를 것 같다」를 누른 날에 더 사기로 사요. 아직 산 것이 없어요.',
   say: '「오를 것 같다」를 누른 날에 산 것이에요. 꾀 장부와 따로 적어요.', due: '「내릴 것 같다」를 눌러 다음 장날 아침 9시에 팔아요.', sold: '판 묶음'});

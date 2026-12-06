@@ -13,7 +13,7 @@ const signed = (v, way) => (way === '늘었어요' ? '+' : '−') + v;
 
 /** 숫자 바꾸기 — 88원 줄 · 날 · 돈 · 프로 */
 export function normNum(s) {
-  return s.replace(/88원 줄/g, '88% line')
+  return s.replace(/88원 줄/g, '88% line').replace(/(\d{2}\.5)원 줄/g, '$1% line') // 파는 줄 여섯(주문 1206-1715) — 96.5원 줄 → 96.5% line(88원 줄과 같은 꼴)
     .replace(/(\d{4})년 (\d{1,2})월 (\d{1,2})일(?:\(([월화수목금토일])\))?/g, (m, y, mo, d, w) => MON[+mo - 1] + ' ' + +d + ', ' + y + (w ? ' (' + WDAY[w] + ')' : ''))
     .replace(/(\d{1,2})월 (\d{1,2})일(?:\(([월화수목금토일])\))?/g, (m, mo, d, w) => MON[+mo - 1] + ' ' + +d + (w ? ' (' + WDAY[w] + ')' : ''))
     .replace(/(\d[\d,]*\.\d+)원/g, '₩$1') // 「100원이 108.2원」(주문 1129-1340) — 소수 원은 그대로(「108.₩2」 0)
@@ -40,6 +40,11 @@ const buyEn = (h, n, pk, q, f, pf, pt, pn, af, ap, kf, kp) => `Looking at the ${
   + (af ? ` The price just before 3 PM is used from ${af}; ${ap ? 'through ' + ap : 'before that'}, it bought at that day's closing price.` : '')
   + (kf ? ` Picking at 2 PM starts ${kf}; ${kp ? 'through ' + kp : 'before that'}, it picked at 1 PM.` : '') + ' Before that, it bought every company the stratagems picked after the market closed, also at that day\'s closing price.'; // 주문 1205-0808
 const RULES = [
+  // 파는 줄 여섯(주문 1206-1715 · 기록 탭 #/l/c) — normNum 뒤(96.5원 줄 → 96.5% line · 돈 → ₩)
+  [/^지금까지 가장 (많이 늘어난|덜 줄어든) 줄은 ([\d.]+% line)이에요\.$/, (m, w, l) => `So far, the ${l} has the ${w === '많이 늘어난' ? 'biggest gain' : 'smallest loss'}.`],
+  [/^전날보다 (₩[\d,]+) (늘었어요|줄었어요)$/, (m, v, w) => (w === '늘었어요' ? '+' : '−') + v + ' vs the day before'],
+  [new RegExp(`^판 것 (${N})번 · 들고 있는 것 (${N})번$`), (m, a, b) => `${a} sold · ${b} held`],
+  [new RegExp(`^줄 밑이라 다음 장날 아침에 팔 것 (${N})번$`), (m, n) => `${n} to sell below the line next trading morning`],
   // 꾀가 사는 법(한 곳 su-buy-core.js buyRule · 주문 1202-2048 「어 맞춰」) — 돈 셈 「사요」 칸 · 꾀 탭 셈 풀이 · 꾀 쪽 첫 글 · 돈 셈 머리 네 곳이 같은 글 · 날 · 꾀 수는 자료 법(buy5)대로
   [new RegExp(`^${BUY_KO}$`), (m, ...g) => buyEn(...g)],
   [new RegExp(`^(?:(.+?)부터 )?날마다 셌어요\\. ${BUY_KO} 처음 넣은 ₩100이 가장 많이 늘어난 꾀가 1등이에요\\. 날마다 다시 줄을 세워요\\. 진짜 돈이 아니라 가짜 돈이에요\\.$`), (m, a, ...g) => `Counted every day${a ? ' since ' + a : ''}. ` + buyEn(...g) + ' The stratagem whose first ₩100 grew the most is #1. The ranking is redone every day. This is paper money, not real money.'],

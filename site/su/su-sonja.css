@@ -2732,3 +2732,27 @@ html.sj-on #su div.sj-dgc { margin: 14px 0 0; padding: 12px 14px 14px; border-ra
 #su .sj-twcv[data-st="up"] > .sj-shp, #su .sj-twrx[data-st="up"] > .sj-shp, #su .sj-upv[data-st="up"] > .sj-shp { border-color: #D32F2F; color: #D32F2F; }
 #su .sj-twcv[data-st="dn"] > .sj-shp, #su .sj-twrx[data-st="dn"] > .sj-shp, #su .sj-upv[data-st="dn"] > .sj-shp { background: #1565C0; border-color: #1565C0; color: #FFFFFF; }
 #su .sj-vbr[hidden], #su .sj-vbkd[hidden], #su .sj-vbn[hidden], #su .sj-vbm[hidden], #su .sj-vbkm[hidden], #su .sj-vbs[hidden] { display: none; } /* 오늘 단추 — 모습마다 숨긴 칸(위 display 가 hidden 을 이기지 않게) */
+
+/* 파는 줄 여섯(주문 1206-1715) — 줄마다 칸 · 88원 줄(지금 진짜 장부)은 점선 흰 칸 · 큰 돈 하나 · 전날보다 · 누르면 날마다(에이전트 100개 잡스 눈 — 꺾은선 · 표 뺌) */
+#su .sj-c6lead { margin: 4px 0 6px; font-size: 22px; font-weight: 800; line-height: 1.45; color: #1C2421; }
+#su .sj-c6cl { list-style: none; margin: 12px 0 4px; padding: 0; display: grid; gap: 10px; }
+#su .sj-c6c { min-width: 0; padding: 12px 14px; border-radius: 12px; background: #F3F8F6; border: 1px solid #DCE6E2; }
+#su .sj-c6c > p { margin: 0; }
+#su .sj-c6ref { background: #FFFFFF; border: 2px dashed #7C8C86; }
+#su .sj-c6n { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+#su .sj-c6n b { font-size: 22px; }
+#su .sj-c6tag { font-size: 17px; font-weight: 700; color: #3D4A45; }
+#su .sj-c6c > .sj-c6v { margin-top: 4px; font-size: 22px; }
+#su .sj-c6dd, #su .sj-c6k, #su .sj-c6rd, #su .sj-c6rv { font-size: 17px; }
+#su .sj-c6k { color: #3D4A45; }
+#su .sj-c6d { margin-top: 6px; }
+#su .sj-c6l { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 0; }
+#su .sj-c6r { padding: 8px 0; border-top: 1px solid #DCE6E2; }
+#su .sj-c6r > p { margin: 0; }
+#su .sj-c6rd { font-weight: 700; }
+#su .sj-c6c .sj-res { overflow-wrap: anywhere; }
+#su .sj-c6c .sj-res[data-st="up"] > b, #su .sj-c6c .sj-res[data-st="up"] > span { color: #D32F2F; }
+#su .sj-c6c .sj-res[data-st="dn"] > b, #su .sj-c6c .sj-res[data-st="dn"] > span { color: #1565C0; }
+#su .sj-c6c .sj-res[data-st="up"] > .sj-shp { border-color: #D32F2F; color: #D32F2F; }
+#su .sj-c6c .sj-res[data-st="dn"] > .sj-shp { background: #1565C0; border-color: #1565C0; color: #FFFFFF; }
+#su .sj-c6c > .sj-res, #su .sj-c6r > .sj-res { display: flex; flex-wrap: wrap; }

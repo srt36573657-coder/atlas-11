@@ -27,7 +27,7 @@ import {thenNowOf, w100Text} from '/su/su-note-core.js'; // 그때와 지금(주
 import {BUY5, ruleOf, buyRule, qtyOf} from '/su/su-buy-core.js'; // 꾀가 사는 법 글 한 곳(주문 1202-2048 — 네 곳이 같이 씀 · 법 = 정산 자료 buy5)
 import {atLine, atDay} from '/su/su-buy-core.js'; // 사고판 때 말(주문 1204-0557 — 산 때 · 판 때를 줄마다 · 날마다 카드에)
 import {WHEN_T, whenOf, whenHm, liveOfD, isLiveDay, heldLab} from '/su/su-when-core.js';
-import {VIEW_API, OWNER_LS, PIN_LS, PIN_RE, VIEWS, VIEW_NAME, VIEW_DO, BTN_T, btnState, btnWait, btnUntil, btnNow, btnDone, btnSaved, TWO_W, twoRows, gapSay, twoCount, IF_T, ifOf, ifLead, ifPick, ifRealSub, ifShadowSub, ifGap, UP_T, upOf, upLine, upPeak, upRowT, upHead, upSoldT, soldWhy, whyCount, KID_T, kidSteps} from '/su/su-view-core.js'; // 두 장부 · 오늘 단추 · 어린이 말 · 판 까닭 한 곳(주문 1205-2005) // 정산 쪽 맨 위 「몇 시 값」 띠 · 들고 있는 것 값 이름(주문 1202-1241)
+import {VIEW_API, OWNER_LS, PIN_LS, PIN_RE, VIEWS, VIEW_NAME, VIEW_DO, BTN_T, btnState, btnWait, btnUntil, btnNow, btnDone, btnSaved, TWO_W, twoRows, gapSay, twoCount, IF_T, ifOf, ifLead, ifPick, ifRealSub, ifShadowSub, ifGap, UP_T, upOf, upLine, upPeak, upRowT, upHead, upSoldT, soldWhy, whyCount, KID_T, kidSteps, CUT_T, cut6Of, cutName, cutFrom, cutCount, cutNext, cutDd, cutBest} from '/su/su-view-core.js'; // 두 장부 · 오늘 단추 · 어린이 말 · 판 까닭 한 곳(주문 1205-2005) // 정산 쪽 맨 위 「몇 시 값」 띠 · 들고 있는 것 값 이름(주문 1202-1241)
 import {ledgerOf, ledFind, tradesOf, ledgerView, LEDGER_VIEWS, LEDGER_SPANS, LEDGER_RES, LEDGER_SORTS, LEDGER_PICK0, judgeOf, judgeLines, judgeTail, JUDGE_DAYS, sameAgeOf, sameText} from '/su/su-ledger-core.js'; // 장부(주문 1120-1705) · 장부에서 회사 찾기(주문 1120-1804) // 회사 쪽 값과 실적 · 더 알아보기(주문 1120-1447) // 여러 꾀가 고른 회사(주문 1120-0950) · 회사 쪽 날마다 고른 꾀 수(주문 1120-1040)
 /** 그림 속 이야기 네 막(주문 1117-0102) — 큰 그림 바로 아래 · 그림이 그 막에 오면 그 줄이 밝아짐(꾸밈 sj-story) */
 const storyOl = k => STORY36[k] ? h('ol', {class: 'sj-story', 'aria-label': STORY_TAG}, ...STORY36[k].map((t, i) => h('li', {'data-act': String(i + 1)}, h('b', {class: 'sj-actt', text: ACTS[i]}), h('span', {class: 'sj-actb', text: t})))) : null;
@@ -834,7 +834,7 @@ export async function vWalk(X, rest = '') {
       lv > 0 ? h('a', {class: 'sj-go sj-wkback', href: hrefs[lv - 1]}, h('span', {text: '한 단 위로'}), h('i', {'aria-hidden': 'true', text: '›'})) : null,
       h('p', {class: 'sj-note', text: '오르면 빨강 ▲, 내리면 파랑 ▼이에요. 모두 10주씩 샀다고 쳤어요. 12월 4일부터는 오후 3시 바로 전에 사고, 아침 9시 시초가에 팔아요. 진짜 돈이 아니에요.'})), // 주문 1204-0557
     endSec(day(T?.asOf?.board), gotOf(S))];
-  return frame({title: '7단 사고판 기록', page: 'walk', kids, tab: 4, rec: 8, next: lv < 5 ? null : {href: '#/l/t', label: '처음 단으로 볼까?'}, when: lv === 0 || held ? D : null}); // 판 것 길은 띠 없음(판 값뿐 · 주문 1202-1241)
+  return frame({title: '7단 사고판 기록', page: 'walk', kids, tab: 4, rec: 99, next: lv < 5 ? null : {href: '#/l/t', label: '처음 단으로 볼까?'}, when: lv === 0 || held ? D : null}); // 판 것 길은 띠 없음(판 값뿐 · 주문 1202-1241)
 }
 /* ── 한눈에(#/l/a · 주문 1125-2101 · 사장님 2026-11-25(서울) 20:52 「전체 투자 자산, 수익률, 자산 배분, 기간별 추이까지 한 화면에서 … 어떠한 꾀가 많이 골랐던 업종이 어떠한 분야였는지 그림으로도 한 눈에」 · 21:01 「응 한시간 이내 만들어」) ──
  *  사고 팔기 셈(sell-v1 · 종가 · 10주) 모두 — 들인 돈 · 지금 값(판 돈 + 들고 있는 회사 가장 늦은 종가) · 늘고 준 돈 · 프로
@@ -1470,6 +1470,39 @@ export async function vTwo(X) {
     h('p', {class: 'sj-safe sj-sec', text: '지난 기록을 센 것이에요. 앞날을 맞히지 않아요. 사고팔기를 권하지 않아요.'}),
     recEnd(D, T, S)];
   return frame({title: '두 장부', page: 'two', kids, tab: 4, rec: 1, next: {href: '#/l', label: '기록장도 볼까?'}, when: D});
+}
+/** 파는 줄 여섯(주문 1206-1715 · 사장님 2026-12-06(서울) 17:15 · 17:39 「응」) — 기록 탭 갈래 「파는 줄」(#/l/c) · 셈 = 정산 자료 cut6(su21_settle.mjs cut6Of) · 화면 셈 = su-view-core.js cut6Of
+ *  에이전트 100개 잡스 눈(docs/design/cut6-2026-12-06/agents100.md) — 맨 위 한 문장 · 줄 차례 고정(96.5원 → 86.5원 · 88원 줄은 제자리 · 「지금 진짜 장부」 표) · 큰 돈 하나(12월 4일 장 끝부터 늘고 준 돈) · 전날보다 ▲▼ 빨강 · 파랑
+ *  · 판 것 · 들고 있는 것 · 줄 밑이라 다음 장날 아침에 팔 것 · 누르면 날마다(새 날 먼저) · 꺾은선 · 표 · 100원마다는 뺌 · 첫날은 「12월 7일 장이 끝나면 첫 줄이 나와요」 */
+function cut6Sec(D) {
+  const C = cut6Of(D);
+  if (!C) return h('section', {class: 'sj-sec sj-c6', 'data-n': '0', 'aria-label': CUT_T.aria}, h('h2', {class: 'sj-pfh2', text: CUT_T.head}), h('p', {class: 'sj-gllead', text: CUT_T.none}));
+  const at = C.days.length - 1, dayT = d => mday(d) + '(' + glWk(d) + ')';
+  const res = (cls, st, kid) => h('p', {class: 'sj-res ' + cls, 'data-st': st}, st === 'none' ? null : shapeI(st), kid);
+  const card = r => { const pl = r.pl[at], dd = r.dd[at], t = stOfD(pl), td = dd == null ? 'none' : stOfD(dd);
+    return h('li', {class: 'sj-c6c' + (r.ref ? ' sj-c6ref' : ''), 'data-line': String(r.line), 'data-st': t, 'data-pl': String(Math.round(pl)), 'data-dd': dd == null ? '' : String(Math.round(dd)), 'data-next': String(r.next.c), 'data-sold': String(r.sold[at]), 'data-held': String(r.held[at])},
+      h('p', {class: 'sj-c6n'}, h('b', {text: cutName(r.line)}), r.ref ? h('span', {class: 'sj-c6tag', text: CUT_T.base}) : null),
+      res('sj-c6v', t, h('b', {text: moved(pl)})), res('sj-c6dd', td, h('span', {text: cutDd(dd)})),
+      h('p', {class: 'sj-c6k', text: cutCount(r.sold[at], r.held[at])}), h('p', {class: 'sj-c6k sj-c6nx', text: cutNext(r.next.c)}),
+      h('details', {class: 'sj-drawer sj-c6d'}, h('summary', {}, h('span', {class: 'sj-s1', text: CUT_T.day}), chev()),
+        h('ol', {class: 'sj-c6l'}, ...C.days.map((d, i) => [d, i]).reverse().map(([d, i]) => { const s1 = stOfD(r.pl[i]), s2 = r.dd[i] == null ? 'none' : stOfD(r.dd[i]);
+          return h('li', {class: 'sj-c6r', 'data-d': d}, h('p', {class: 'sj-c6rd', text: dayT(d)}), res('sj-c6rv', s1, h('b', {text: moved(r.pl[i])})), res('sj-c6dd', s2, h('span', {text: cutDd(r.dd[i])}))); })))); };
+  return h('section', {class: 'sj-sec sj-c6', 'data-n': String(C.days.length), 'aria-label': CUT_T.aria},
+    h('h2', {class: 'sj-pfh2', text: CUT_T.head}),
+    h('p', {class: 'sj-c6lead', 'data-say': '', text: cutBest(C)}),
+    h('p', {class: 'sj-twd', text: CUT_T.past}), h('p', {class: 'sj-twd', text: cutFrom(C.from)}), h('p', {class: 'sj-twd', text: dayT(C.days[at]) + '까지 셌어요'}), h('p', {class: 'sj-twd', text: CUT_T.lead}),
+    h('ol', {class: 'sj-c6cl'}, ...C.rows.map(card)),
+    ...CUT_T.note.map(t => h('p', {class: 'sj-note', text: t})));
+}
+export async function vCut6(X) {
+  const [D, T, {S}] = await Promise.all([X.get(DST), load21(X.get), X.base()]);
+  if (!D || !Array.isArray(D.buys) || !Array.isArray(D.kinds)) return missPage(X, '파는 줄', CUT_T.none, true);
+  const kids = [
+    pageHead({kick: '가짜 돈 기록장 · 파는 줄', h1: '파는 줄 여섯', seal: '줄', say: '파는 줄만 바꾼 여섯 장부를 날마다 견줘요. 사고팔기를 권하지 않아요.'}),
+    cut6Sec(D),
+    h('p', {class: 'sj-safe sj-sec', text: '지난 기록을 센 것이에요. 앞날을 맞히지 않아요. 사고팔기를 권하지 않아요.'}),
+    recEnd(D, T, S)];
+  return frame({title: '파는 줄', page: 'cut6', kids, tab: 4, rec: 8, next: {href: '#/l/w', label: '두 장부도 볼까?'}, when: D});
 }
 export async function vSettle36(X) {
   const [D, T, {S}] = await Promise.all([X.get(DST), load21(X.get), X.base()]), G = await g36Of(X, T), nameOf = k => G.name[k] ?? kNo(k) + '번째 꾀';
