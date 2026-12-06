@@ -380,6 +380,10 @@ const RULES = [
   [new RegExp(`^${MD} \\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\)까지 셌어요$`), (m, d, w) => `Counted through ${d} (${w})`],
   [new RegExp(`^산 것 (${N})번 · 산 돈 (${W})$`), (m, n, w) => `${plural(n, 'buy', 'buys')} · cost ${w}`],
   [new RegExp(`^(진짜|연습) 장부가 (${W}) 더 많아요\\.$`), (m, a, w) => `The ${a === '진짜' ? 'real' : 'practice'} ledger is ${w} ahead.`],
+  // 만약 눌렀다면(주문 1206-1423) — 글은 su-view-core.js 한 곳 · 날 · 돈은 normNum 이 바꾼 꼴
+  [new RegExp(`^${MD}부터 ${MD}까지 장날마다 「오를 것 같다」를 눌렀다고 친 셈이에요\\.$`), (m, a, b) => `This assumes “Likely to rise” was pressed on every market day from ${a} to ${b}.`],
+  [new RegExp(`^처음 (${N})주, 다시 고르고 값이 오르면 (${N})주 더 사요\\.$`), (m, a, b) => `${a} shares first; ${b} more if picked again at a higher price.`],
+  [/^₩100마다 (더 사기|보통 사기)가 (₩[\d.,]+) 더 나아요\.$/, (m, k, w) => `Per ₩100, ${k === '더 사기' ? 'buying more' : 'plain buying'} did ${w} better.`],
   [new RegExp(`^지난 날 (${N})줄 더 보기$`), (m, n) => `Show ${n} more ${n === '1' ? 'day' : 'days'}`],
   [new RegExp(`^모두 (${N})주 · 산 돈 (${W})$`), (m, q, w) => `${q} shares in all · cost ${w}`],
   [new RegExp(`^${MD} (${N})주 · (${W})$`), (m, d, q, w) => `${d}: ${q} shares · ${w}`],

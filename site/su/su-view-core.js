@@ -64,6 +64,28 @@ export function twoRows(D) {
   return out.reverse();
 }
 
+/* ── 만약 눌렀다면(주문 1206-1423 · 사장님 2026-12-06(서울) 14:23 「… 11월 13일부터 … 내가 올랐다는 거 눌렀다 라고 치고 … 2개 정도를 만들어 봐」 · 14:28 · 14:30 「응」) ── */
+export const IF_T = Object.freeze({head: '만약 눌렀다면', aria: '만약 눌렀다면', real: '진짜 장부 · 더 사기', shadow: '연습 장부 · 보통 사기', realK: '더 사기', shadowK: '보통 사기',
+  tag: '「오를 것 같다」 눌렀다고 침', none: '꾀 기록이 없어 안 샀어요', why: '두 장부는 산 돈이 달라서 100원마다로 견줘요.', same: '100원마다 두 장부가 같아요.',
+  note: '산 값은 그날 진짜 장부가 산 때 값이에요. 12월 3일까지는 그날 마지막 값만 봤어요. 진짜로 누른 것이 아니에요. 모두 진짜 돈이 아니에요.'});
+export const ifLead = (from, to) => mdOf(from) + '부터 ' + mdOf(to) + '까지 장날마다 「오를 것 같다」를 눌렀다고 친 셈이에요.';
+export const ifPick = need => '꾀 ' + (NW[need] ?? '셋') + ' 이상이 함께 고른 회사를 사요.';
+export const ifRealSub = F => ['처음 ' + F.first + '주, 다시 고르고 값이 오르면 ' + F.add + '주 더 사요.', '가장 높았던 값에서 100원당 ' + F.drop + '원 내려오면 모두 팔아요.'];
+export const ifShadowSub = F => ['꾀마다 ' + F.q + '주씩 사요.', '가장 높았던 값에서 100원당 ' + F.drop + '원 내려오면 팔아요.'];
+/** 100원마다 견줌 — gap = 더 사기 100원마다 늘고 준 돈 − 보통 사기 것(0.1원까지) */
+export const ifGap = gap => { const p = Math.round(Math.abs(gap) * 10) / 10; return !(p > 0) ? IF_T.same : '100원마다 ' + (gap > 0 ? IF_T.realK : IF_T.shadowK) + '가 ' + p.toFixed(1).replace(/\.0$/, '') + '원 더 나아요.'; };
+/** 정산 자료 ifup → {from, to, need, first, add, drop, q, rows: [{d, buy, n1, c1, v1, d1, r1, n2, c2, v2, d2, r2, gap}](새 날 먼저)} · 없거나 깨지면 null
+ *  1 = 진짜 장부(더 사기) · 2 = 연습 장부(보통 사기) · r = 100원마다 늘고 준 돈 · buy = 그날 꾀가 고른 회사가 있었나(없으면 「꾀 기록이 없어 안 샀어요」) */
+export function ifOf(D) {
+  const F = D?.ifup; if (!F || F.rule !== 'ifup-v1' || !Array.isArray(F.days) || !DAY.test(String(F.from ?? '')) || !DAY.test(String(F.to ?? ''))) return null;
+  const rows = [], int = (v, d) => (Number.isInteger(v) && v > 0 ? v : d);
+  F.days.forEach((d, i) => { const c1 = F.c1?.[i], v1 = F.v1?.[i], c2 = F.c2?.[i], v2 = F.v2?.[i];
+    if (!DAY.test(String(d)) || ![c1, v1, c2, v2].every(fin) || !(c1 > 0) || !(c2 > 0)) return;
+    const r1 = (v1 - c1) / c1 * 100, r2 = (v2 - c2) / c2 * 100;
+    rows.push({d, buy: Array.isArray(F.cand?.[d]) && F.cand[d].length > 0, n1: int(F.n1?.[i], 0), c1, v1, d1: v1 - c1, r1, n2: int(F.n2?.[i], 0), c2, v2, d2: v2 - c2, r2, gap: r1 - r2}); });
+  return rows.length ? {from: F.from, to: F.to, need: int(F.need, 3), first: int(F.first, 10), add: int(F.add, 5), drop: int(F.drop, 5), q: int(F.q, 10), rows: rows.reverse()} : null;
+}
+
 /* ── 더 사기 묶음 ── */
 export const UP_T = Object.freeze({head: '더 사기 묶음', aria: '더 사기 묶음', none: '「오를 것 같다」를 누른 날에 더 사기로 사요. 아직 산 것이 없어요.',
   say: '「오를 것 같다」를 누른 날에 산 것이에요. 꾀 장부와 따로 적어요.', due: '「내릴 것 같다」를 눌러 다음 장날 아침 9시에 팔아요.', sold: '판 묶음'});
