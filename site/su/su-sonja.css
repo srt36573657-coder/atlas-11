@@ -2793,3 +2793,9 @@ html.sj-on #su div.sj-dgc { margin: 14px 0 0; padding: 12px 14px 14px; border-ra
 #su .sj-q4more { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 8px; }
 #su .sj-q4mb { display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid #DCE6E2; border-radius: 12px; background: #FFFFFF; color: #1C2421; font-size: 1.0625rem; font-weight: 700; text-decoration: none; }
 #su .sj-q4mb:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* ── 산 회사 · 판 회사 쉽게(주문 1207-0117) — 큰 답 하나 · 늘고 준 돈은 회사 이름 바로 아래 · 묶음 숫자 · 산 때 · 날수는 서랍 안(지우지 않음) ── */
+#su .sj-trbig { margin: 10px 0 0; font-size: 1.75rem; font-weight: 800; line-height: 1.3; color: #1C2421; }
+#su .sj-trsumd { margin-top: 10px; }
+#su .sj-trow > .sj-trr { margin-top: 2px; }
+#su .sj-trd { margin-top: 4px; }

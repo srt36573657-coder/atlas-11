@@ -728,13 +728,14 @@ function trRow(t, mode, nameOf, PX = null, D = null) { // D = 정산 자료(들�
   const st = stOfD(t.diff), sold = mode === 's', go = '#/c/' + t.code;
   const li = h('li', {class: 'sj-trow sj-trgo', 'data-how': t.how, 'data-st': st, 'data-i': String(t.i), 'data-code': t.code},
     h('p', {class: 'sj-trh'}, h('a', {class: 'sj-trha', href: go}, h('b', {'data-proper': '', text: t.co}), h('span', {class: 'sj-trk', text: nameOf(t.k)}), h('i', {'aria-hidden': 'true', text: '›'}))), // 회사 이름 = 남의 이름(영어판에서도 그대로 · 주문 1127-2320) · 회사 쪽 고리(주문 1201-1538)
+    h('p', {class: 'sj-trr sj-res', 'data-st': st}, shapeI(st), h('b', {text: pctText(t.r)}), h('span', {class: 'sj-trm', text: moved(t.diff)})), // 쉬운 줄(주문 1207-0117) — 늘고 준 돈을 회사 이름 바로 아래
     h('p', {class: 'sj-trl', 'data-f': 'buy', text: '산 날 ' + mday(t.d0) + ' · 산 값 ' + won(t.p0)}),
     h('p', {class: 'sj-trl', 'data-f': 'sell', text: sold ? '판 날 ' + mday(t.d1) + ' · 판 값 ' + won(t.p1) : heldLab(t.d1, D) + ' ' + won(t.p1)}), // 들고 있으면 그때 값 날은 「지금 값」(맨 위 띠 · 주문 1202-1241)
-    h('p', {class: 'sj-trw', 'data-f': 'when', text: atLine(t.hb, sold, t.hs, t.due)}), // 산 때 · 판 때(주문 1204-0557)
-    h('p', {class: 'sj-trl', 'data-f': 'days', text: (sold ? '들고 있은 날 ' : '들고 있는 날 ') + t.days + '일 · ' + (sold ? soldWhy(t.how, t.n) : '정한 날(' + t.n + '일째)까지 ' + Math.max(0, t.n - t.days) + '일')}),
     trPxLine(PX, t), // 그 회사 값 꺾은선(주문 1127-2306)
-    h('p', {class: 'sj-trr sj-res', 'data-st': st}, shapeI(st), h('b', {text: pctText(t.r)}), h('span', {class: 'sj-trm', text: moved(t.diff)})));
-  li.addEventListener('click', e => { if (!e.target?.closest?.('a')) location.hash = go; }); // 줄 몸을 눌러도 회사 쪽(주문 1201-1538)
+    h('details', {class: 'sj-drawer sj-trd'}, h('summary', {}, h('span', {class: 'sj-s1', text: '자세히'}), chev()), // 산 때 · 판 때 · 날수는 서랍 안(주문 1207-0117 — 지우지 않고 접음)
+      h('p', {class: 'sj-trw', 'data-f': 'when', text: atLine(t.hb, sold, t.hs, t.due)}), // 산 때 · 판 때(주문 1204-0557)
+      h('p', {class: 'sj-trl', 'data-f': 'days', text: (sold ? '들고 있은 날 ' : '들고 있는 날 ') + t.days + '일 · ' + (sold ? soldWhy(t.how, t.n) : '정한 날(' + t.n + '일째)까지 ' + Math.max(0, t.n - t.days) + '일')})));
+  li.addEventListener('click', e => { if (!e.target?.closest?.('a, details')) location.hash = go; }); // 줄 몸을 눌러도 회사 쪽(주문 1201-1538) · 「자세히」 서랍은 그 자리에서 열림(주문 1207-0117)
   return li;
 }
 export async function vTrades(X, mode = 's') {
@@ -747,17 +748,19 @@ export async function vTrades(X, mode = 's') {
   const fill = () => { const end = Math.min(L.length, shown + (shown ? TR_STEP : TR_FIRST)); for (; shown < end; shown++) list.append(trRow(L[shown], mode, nameOf, D?.sell?.px, D)); const left = L.length - shown; more.hidden = left <= 0; more.textContent = left > 0 ? Math.min(TR_STEP, left) + '개 더 보기 · 남은 ' + NF.format(left) + '개' : ''; };
   more.addEventListener('click', fill); fill();
   const kids = [
-    pageHead({kick: '기록 · ' + (sold ? '판 회사' : '산 회사'), h1: sold ? '판 회사' : '산 회사 · 들고 있는 것', seal: sold ? '팖' : '삼', sealDn: st === 'dn',
-      say: sold ? '사고 팔기 셈으로 판 회사예요. 언제 얼마에 샀는지 적었어요. 언제 얼마에 팔았는지도 적었어요. 며칠 들고 있었는지도 적었어요.' : '사고 팔기 셈으로 사서 아직 들고 있는 회사예요. 정한 날이 오면 팔아요. 그날 아침 9시 시초가로 팔아요.', // 주문 1204-0557
-      more: [h('dl', {class: 'sj-money sj-trsum', 'data-st': st}, // 회사 수 · 그대로 · 지금 값 모두(판 돈 모두) · 판 까닭(주문 1126-2137 · 일꾼 50명이 찾은 빈 곳)
+    pageHead({kick: '기록 · ' + (sold ? '판 회사' : '산 회사'), h1: sold ? '무엇을 팔았나요?' : '무엇을 샀나요?', seal: sold ? '팖' : '삼', sealDn: st === 'dn', // 물음 넷처럼 쉽게(주문 1207-0117 · 사장님 2026-12-07(서울) 01:14 「니가 말한 것도 처리하고」)
+      say: sold ? '판 회사예요. 판 날이 늦은 것부터 적었어요.' : '사서 아직 들고 있는 회사예요. 산 날이 늦은 것부터 적었어요.',
+      more: [h('p', {class: 'sj-trbig', text: NF.format(M.n) + (sold ? '번 팔았어요' : '번 들고 있어요')}), // 큰 답 하나(주문 1207-0117)
+        h('p', {class: 'sj-res sj-res-big', 'data-st': st}, shapeI(st), h('b', {text: (sold ? '판 것 모두 ' : '지금 값으로 모두 ') + moved(M.diff)})),
+        h('details', {class: 'sj-drawer sj-trsumd'}, h('summary', {}, h('span', {class: 'sj-s1', text: '숫자 더 보기'}), chev()), // 묶음 숫자는 서랍 안(주문 1207-0117 — 지우지 않고 접음)
+        h('dl', {class: 'sj-money sj-trsum', 'data-st': st}, // 회사 수 · 그대로 · 지금 값 모두(판 돈 모두) · 판 까닭(주문 1126-2137 · 일꾼 50명이 찾은 빈 곳)
         h('dt', {text: sold ? '판 것' : '들고 있는 것'}), h('dd', {text: NF.format(M.n) + '번 · ' + NF.format(new Set(L.map(t => t.code)).size) + '곳'}),
         h('dt', {text: '오른 · 내린 · 그대로'}), h('dd', {text: NF.format(M.up) + '번 · ' + NF.format(M.dn) + '번 · ' + NF.format(M.n - M.up - M.dn) + '번'}),
         h('dt', {text: sold ? '들고 있은 날' : '들고 있는 날'}), h('dd', {text: '보통 ' + (Math.round(M.days * 10) / 10) + '일'}),
         h('dt', {text: '산 돈'}), h('dd', {text: won(M.cost)}),
         h('dt', {text: sold ? '판 돈 모두' : '지금 값 모두'}), h('dd', {text: won(L.reduce((x, t) => x + t.p1 * TR.q, 0))}),
         ...(sold ? (W => [h('dt', {text: '정한 날 · 88원 줄 밑' + (W.v ? ' · 내릴 것 같다' : '')}), h('dd', {text: NF.format(W.d) + '번 · ' + NF.format(W.c) + '번' + (W.v ? ' · ' + NF.format(W.v) + '번' : '')})])(whyCount(L)) : [])),
-        h('p', {class: 'sj-res sj-res-big', 'data-st': st}, shapeI(st), h('b', {text: (sold ? '판 것 모두 ' : '지금 값으로 모두 ') + moved(M.diff)})),
-        h('p', {class: 'sj-note', text: '날은 장이 열린 날만 셌어요. ' + (sold ? '88원 줄은 100원에 산 것이 88원까지 내려온 값이에요. ' : '') + '모두 10주씩 샀다고 쳤어요. 산 때와 판 때는 줄마다 적었어요. 진짜 돈이 아니에요.'})]}), // 산 때 · 판 때(주문 1204-0557)
+        h('p', {class: 'sj-note', text: '날은 장이 열린 날만 셌어요. ' + (sold ? '88원 줄은 100원에 산 것이 88원까지 내려온 값이에요. ' : '') + '모두 10주씩 샀다고 쳤어요. 산 때와 판 때는 줄마다 적었어요. 진짜 돈이 아니에요.'}))]}), // 산 때 · 판 때(주문 1204-0557)
     h('section', {class: 'sj-sec sj-tr', 'data-mode': sold ? 's' : 'b', 'data-n': String(L.length), 'aria-label': title + ' 낱낱이'},
       head(sold ? '팖' : '삼', sold ? '판 것' : '산 것', h('h2', {class: 'sj-h2'}, h('span', {class: 'sj-brush', text: sold ? '판 날이 늦은 것부터' : '산 날이 늦은 것부터'}), h('span', {class: 'sj-h2n', text: ' ' + NF.format(L.length) + '번'}))),
       L.length ? list : h('p', {class: 'sj-svnote', text: sold ? '아직 판 회사가 없어요.' : '지금 들고 있는 회사가 없어요.'}),
