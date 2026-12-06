@@ -1,16 +1,16 @@
 {
  "schema": "atlas-t365-update-1",
- "at": "2026-12-06T06:59:35.886Z",
- "kst": "2026-12-06 15:59",
+ "at": "2026-12-06T07:59:43.411Z",
+ "kst": "2026-12-06 16:59",
  "slot": null,
- "reason": "16:00 회차",
+ "reason": "17:00 회차",
  "ci": true,
  "version": "ml-v1",
  "result": "그대로",
  "served": "rolled",
  "why": "새 값 없음 — 앞 회차와 같은 값으로 다시 만듦",
  "fetch": {
-  "file": "../../../../../tmp/atlas-roll-Hgpj7c/closes/20261206T065936Z.json.gz",
+  "file": "../../../../../tmp/atlas-roll-mt45Ip/closes/20261206T075943Z.json.gz",
   "ok": 2557,
   "failed": 0,
   "last": "20261204",
@@ -132,7 +132,7 @@
   "nEach": 111,
   "fail": 0,
   "ok": true,
-  "ms": 587,
+  "ms": 603,
   "lenses": [
    {
     "key": "apple",
@@ -170,7 +170,7 @@
  },
  "home": {
   "ok": true,
-  "kst": "2026-12-06 16:02",
+  "kst": "2026-12-06 17:03",
   "live": false,
   "idx": true,
   "flows": true,
@@ -215,7 +215,7 @@
   {
    "name": "바탕 회사 고르기(멍거 · 린치 조건)",
    "code": 0,
-   "sec": 4.8
+   "sec": 4.9
   },
   {
    "name": "업종 정리",
@@ -230,22 +230,22 @@
   {
    "name": "사이트 자료",
    "code": 0,
-   "sec": 11.9
+   "sec": 12
   },
   {
    "name": "사이트 자료 따로 세기",
    "code": 0,
-   "sec": 4
+   "sec": 3.8
   },
   {
    "name": "7단 범위 셈",
    "code": 0,
-   "sec": 58.9
+   "sec": 56.5
   },
   {
    "name": "7단 범위 따로 세기",
    "code": 0,
-   "sec": 32.8
+   "sec": 32.9
   },
   {
    "name": "첫 화면 원문 받기",
@@ -260,7 +260,7 @@
   {
    "name": "달력 셈",
    "code": 1,
-   "sec": 5.9
+   "sec": 6
   },
   {
    "name": "조건 찾기 셈",
