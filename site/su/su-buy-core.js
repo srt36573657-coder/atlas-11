@@ -28,7 +28,7 @@ export function buyLines(B = BUY5, q = 10, P = null) {
   const R = okB(B) ? B : BUY5, now = okNext(R) ? R.next : R, at = okAt(R.at) ? R.at : null, pk = okAt(R.pick) ? R.pick : null;
   if (okPre(P)) { const pv = DAY.test(String(pk?.prev ?? '')) && pk.prev < P.from ? pk.prev : null; // 그날 꾀 셋 이상으로 산 마지막 날(오후 1시에 고른 마지막 날과 같음 — 12월 4일)
     return [md(P.from) + '부터는 이틀 전에 고른 회사를 사요.', '장날 ' + (pk ? hmKo(pk.hm) : '오후 2시') + '에 꾀가 고른 회사가 모두 예비 후보예요.', '꾀가 많이 고른 회사부터 세워요.', '같으면 지난 기록이 높은 회사부터예요.',
-      '위에서 3분의 2를 이틀 뒤 장날 오후 3시 바로 전 값으로 사요.', '꾀마다 ' + q + '주씩 사요.', (pv ? md(pv) + '까지는' : '그 전에는') + ' 그날 꾀 ' + nw(now.need) + ' 이상이 함께 고른 회사를 샀어요.', '그 전에는 장이 끝난 뒤 꾀가 고른 회사를 모두 샀어요.']; }
+      '위에서 3분의 2를 이틀 뒤 장날 오후 3시 바로 전 값으로 사요.', '꾀마다 ' + q + '주씩 사요.', (pv ? md(pv) + '까지는' : '그 전에는') + ' 그날 꾀 ' + nw(now.need) + ' 이상이 함께 고른 회사를 샀어요.', '그 전에는 장이 끝난 뒤 꾀가 고른 회사를 모두 샀어요.', '그때도 그날 마지막 값으로 샀어요.']; }
   const L = [(pk ? hmKo(pk.hm) : '오후 1시') + ' 값을 보고 꾀 ' + nw(now.need) + ' 이상이 함께 고른 회사를 사요.', (at ? '그날 오후 3시 바로 전 값으로' : '그날 마지막 값으로') + ' 꾀마다 ' + q + '주씩 사요.', md(now.from) + '부터예요.'];
   if (okNext(R)) L.push(md(R.from) + (oneDay(R.from, R.next.from) ? ' 하루는' : '부터 ' + md(R.next.from) + ' 전까지는') + ' 꾀 ' + nw(R.need) + ' 이상이었어요.');
   if (at) L.push('오후 3시 바로 전 값은 ' + md(at.from) + '부터예요.', (DAY.test(String(at.prev ?? '')) && at.prev < at.from ? md(at.prev) + '까지는' : '그 전에는') + ' 그날 마지막 값으로 샀어요.'); // 주문 1204-0557
