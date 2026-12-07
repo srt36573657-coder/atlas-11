@@ -356,7 +356,37 @@ export const wayEqW = mx => { if (!Array.isArray(mx) || !mx.length) return null;
 export const wayCmp = G => { const L = G?.lists, W = G?.wayNow?.lists; if (!L || !W || G.wayNow.rule !== 's36-v3') return null;
   const codeOf = c => String(c?.code ?? c ?? ''), A = new Set(Object.values(L).flatMap(x => (Array.isArray(x) ? x.map(codeOf) : [])).filter(Boolean)), B = new Set(Object.values(W).flatMap(x => (Array.isArray(x) ? x.map(codeOf) : [])).filter(Boolean));
   const both = [...A].filter(c => B.has(c)).length; return {both, onlyNew: A.size - both, onlyNow: B.size - both}; };
-function waySec(g, G36 = null) {
+/** 날마다 두 방식이 고른 회사(주문 1207-1847 · 사장님 2026-12-07(서울) 18:47 「응」 — 물음 「다음으로 꾀 탭에서 두 방식이 날마다 고른 회사를 볼 수 있게 할까요?」의 답)
+ *  정산 자료 noon(새 방식 오후 2시 · 산 것) · noonW(지금 방식 같은 때 · 적기만 — su21_settle.mjs) · 같은 때 값인 날만 · 새 날 먼저 · 함께 · 새 방식만 · 지금 방식만 · 꾀 셋 이상(산 법 need)이 고른 곳 수 */
+export const WAYD_T = Object.freeze({h: '날마다 두 방식이 고른 회사', sub: '오후 2시 고르기', lead: '오후 2시에 두 방식이 고른 회사를 날마다 적어요. 사는 것은 새 방식이에요. 지금 방식은 적기만 해요.',
+  none: '12월 8일 오후 2시부터 날마다 적어요.', more: '회사 보기', onlyNew: '새 방식만 고른 회사', onlyNow: '지금 방식만 고른 회사', both: '함께 고른 회사', zero: '없어요'});
+export function wayDays(D, need = 3) {
+  const N = D?.noon, W = D?.noonW, DY = /^\d{4}-\d{2}-\d{2}$/;
+  if (!N || !W || typeof N !== 'object' || typeof W !== 'object') return [];
+  const cnt = g => { const m = new Map(); for (const [k, cs] of Object.entries(g && typeof g === 'object' ? g : {})) if (/^g(0[1-9]|[12]\d|3[0-6])$/.test(k) && Array.isArray(cs)) for (const c of new Set(cs.map(String))) if (/^[0-9A-Z]{6}$/.test(c)) m.set(c, (m.get(c) ?? 0) + 1); return m; };
+  return Object.keys(W).filter(d => DY.test(d) && N[d] && W[d] && N[d].hm === W[d].hm).sort().reverse().map(d => {
+    const a = cnt(N[d].g), b = cnt(W[d].g), buy = m => [...m.values()].filter(n => n >= need).length;
+    return {d, hm: N[d].hm, both: [...a.keys()].filter(c => b.has(c)), onlyNew: [...a.keys()].filter(c => !b.has(c)), onlyNow: [...b.keys()].filter(c => !a.has(c)), buyNew: buy(a), buyNow: buy(b)};
+  });
+}
+/** 날마다 두 방식 칸 — 줄마다 날 · 때 · 수 · 꾀 셋 이상 · 서랍(회사 이름 — 이름은 data-proper) */
+function wayDaysBox(D) {
+  const need = ruleOf(D)?.next?.need ?? 3, R = wayDays(D, need), nm = c => (Array.isArray(D?.co?.[c]) && typeof D.co[c][0] === 'string' && D.co[c][0].trim() ? D.co[c][0].trim() : c);
+  const names = cs => cs.map(nm).sort((x, y) => x.localeCompare(y, 'ko')).join(', ');
+  const grp = (key, label, cs) => h('p', {class: 'sj-kwdg', 'data-g': key, 'data-n': String(cs.length)}, h('b', {text: label + ' ' + cs.length + '곳'}), cs.length ? h('span', {class: 'sj-kwdn', 'data-proper': '', text: names(cs)}) : h('span', {class: 'sj-kwdn', text: WAYD_T.zero}));
+  return h('div', {class: 'sj-kwnow sj-kwdays', 'data-n': String(R.length), 'data-need': String(need)},
+    h('p', {class: 'sj-kwh'}, h('b', {text: WAYD_T.h}), h('span', {text: WAYD_T.sub})),
+    h('p', {class: 'sj-kweq', text: WAYD_T.lead}),
+    R.length ? h('ol', {class: 'sj-kwdl'}, ...R.map(r => h('li', {class: 'sj-kwd', 'data-day': r.d, 'data-both': String(r.both.length), 'data-new': String(r.onlyNew.length), 'data-now': String(r.onlyNow.length), 'data-bn': String(r.buyNew), 'data-bw': String(r.buyNow)},
+      h('p', {class: 'sj-kwdd', text: mday(r.d) + '(' + glWk(r.d) + ') ' + hmKo(r.hm)}),
+      h('p', {class: 'sj-kweq sj-kwdc', text: '함께 고른 곳 ' + r.both.length + '곳 · 새 방식만 ' + r.onlyNew.length + '곳 · 지금 방식만 ' + r.onlyNow.length + '곳'}),
+      h('p', {class: 'sj-kweq sj-kwdb', text: '꾀 ' + (NW_KO[need] ?? need) + ' 이상이 함께 고른 곳은 새 방식 ' + r.buyNew + '곳, 지금 방식 ' + r.buyNow + '곳이에요.'}),
+      h('details', {class: 'sj-drawer sj-kwdx'}, h('summary', {}, h('span', {class: 'sj-s1', text: WAYD_T.more}), chev()),
+        grp('new', WAYD_T.onlyNew, r.onlyNew), grp('now', WAYD_T.onlyNow, r.onlyNow), grp('both', WAYD_T.both, r.both)))))
+    : h('p', {class: 'sj-kweq sj-kwdnone', text: WAYD_T.none}));
+}
+const NW_KO = ['영', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열'];
+function waySec(g, G36 = null, D = null) {
   const W = WAY_NOW, ks = K36.filter(k => !BY36[k]), nL = ks.filter(k => LEARN36.kinds?.[k] === 'learned').length, cmp = wayCmp(G36);
   const ymd = d => (/^\d{4}-\d{2}-\d{2}$/.test(d ?? '') ? +d.slice(0, 4) + '년 ' + mday(d) : d);
   return h('section', {class: 'sj-sec sj-kway', 'aria-label': WAY_T.h2, 'data-rule': W.rule, 'data-saved': W.saved, 'data-mc': String(W.mc.runs * W.mc.paths), 'data-new': LEARN36.rule, 'data-total': String(LEARN36.total), 'data-learned': String(nL)},
@@ -373,6 +403,7 @@ function waySec(g, G36 = null) {
       h('p', {class: 'sj-kwh'}, h('b', {text: WAY_T.now}), h('span', {text: (mday(W.saved) ?? W.saved) + '에 저장했어요'})),
       h('ol', {class: 'sj-kwst'}, ...WAY_T.steps.map((t, i) => h('li', {'data-step': String(i + 1)}, h('span', {class: 'sj-kwsn', text: String(i + 1)}), h('span', {class: 'sj-kwst1', text: t})))),
       h('p', {class: 'sj-kweq', text: WAY_T.eq}), h('p', {class: 'sj-kwbk', text: WAY_T.back})),
+    wayDaysBox(D), // 날마다 두 방식이 고른 회사(주문 1207-1847)
     h('details', {class: 'sj-drawer sj-kwmore'}, h('summary', {}, h('span', {class: 'sj-s1', text: WAY_T.more}), chev()),
       h('ol', {class: 'sj-kwl'}, ...K36.map((k, i) => { const ch = LEARN36.kinds?.[k] === 'learned';
         return h('li', {class: 'sj-kwr', 'data-k': k, 'data-way': ch ? 'learned' : 'now'}, h('span', {class: 'sj-kwn', text: String(i + 1)}), h('b', {class: 'sj-kwk', text: g.name?.[k] ?? k}),
@@ -417,7 +448,7 @@ export async function vKkoeAll(X) {
     ...body,
     ...homeTwo, // 차례(또는 여섯 묶음) 바로 뒤 · 「여러 꾀가 고른 회사 보기」 앞(주문 1129-1955)
     h('section', {class: 'sj-sec sj-pkin'}, goLink('#/o', '여러 꾀가 고른 회사 보기')), // 주문 1120-0950
-    waySec(g, G36), // 꾀가 회사를 찾는 셈 · 새 방식 · 지금 방식(주문 1207-1347 — 「여러 꾀가 고른 회사」 아래 · 검사 52 의 차례는 그대로)
+    waySec(g, G36, D), // 꾀가 회사를 찾는 셈 · 새 방식 · 지금 방식(주문 1207-1347 — 「여러 꾀가 고른 회사」 아래 · 검사 52 의 차례는 그대로)
     h('p', {class: 'sj-safe sj-sec', text: '꾀 이름과 뜻은 옛 책에 나온 그대로예요. 차례는 지난 기록으로 정했어요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.'}),
     endSec(day(T?.asOf?.board), gotOf(S))];
   return frame({title: '서른여섯 꾀', page: 'kkoes', kids, tab: 1, lc: X.cur?.()?.code ?? null,

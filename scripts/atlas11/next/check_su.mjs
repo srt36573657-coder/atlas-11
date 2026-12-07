@@ -994,7 +994,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     //   검사가 형세 자료 rank(덜 잃은 차례)에서 다시 셈: 위에서부터 센 날 minN 넘게 · 잃은 번 < 아무렇게나 일곱이 잃을 번 · 꼬리 > 아무렇게나 일곱 꼬리 — 셋까지 · 차례 그대로 · 꾀 칸 맨 위(차례 말씀 바로 아래)
     const SV = okSunD && !sunBad.length ? SUN : null;
     const w3 = await p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), sec = document.querySelector('#su main.sj-page > section.sj-s36:not(.sj-wait)'), c = sec?.querySelector(':scope > .sj-win3');
-      if (!c) return {none: true, any: !!document.querySelector('#su .sj-win3')};
+      if (!c) return {miss: true, any: !!document.querySelector('#su .sj-win3')}; // 칸 없음(miss) — 칸 안 「없어요」 글(none)과 따로(주문 1207-1830 때 고침 · 두 조건을 갖춘 꾀가 0 인 날 「없어요」 글을 칸 없음으로 읽던 것)
       return {n: c.getAttribute('data-n'), k: t(c.querySelector('.sj-win3k')), l: t(c.querySelector('.sj-win3l')), f: t(c.querySelector('.sj-win3f')), s: t(c.querySelector('.sj-win3s')), none: t(c.querySelector('.sj-tnone')),
         items: [...c.querySelectorAll('li.sj-w3')].map(li => ({k: li.getAttribute('data-k'), href: li.querySelector('a.sj-w3a')?.getAttribute('href') ?? null, num: t(li.querySelector('.sj-w3n')), name: t(li.querySelector('.sj-w3t')), han: t(li.querySelector('.sj-w3h')),
           m: t(li.querySelector('.sj-w3m')), r: t(li.querySelector('.sj-w3r')), r2: t(li.querySelector('.sj-w3r2'))})),
@@ -1011,9 +1011,9 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
         s: '지금 같은 시장이었던 지난 기록으로 고른 꾀예요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.', none: ks.length ? '' : '오늘은 두 가지를 모두 갖춘 꾀가 없어요. 아래 꾀 차례를 보세요.',
         items: ks.map((k, i) => { const r = RBv[k]; return {k, href: '#/k/' + k, num: String(i + 1), name: G36.name?.[k] ?? k, han: G36.han?.[k] ?? '', m: G36.mean?.[k] ?? '',
           r: '100번 가운데 ' + ten3(r.lose / r.n) + '번 잃었어요. 아무 회사나 고르면 ' + ten3(r.exp / r.n) + '번 잃었어요.', r2: '가장 나빴던 때는 100원이 ' + w100(r.tail) + '이 됐어요. 아무 회사나 고르면 ' + w100(r.tail7) + '이 됐어요.'}; })};
-      const got3 = w3?.none ? null : {n: w3.n, k: w3.k, l: w3.l, f: w3.f, s: w3.s, none: w3.none, items: w3.items};
+      const got3 = w3?.miss ? null : {n: w3.n, k: w3.k, l: w3.l, f: w3.f, s: w3.s, none: w3.none, items: w3.items};
       const place3 = !ks || (!!got3 && /\bsj-q\b|\bsj-sh\b/.test(w3.prev) && /\bsj-loss\b|\bsj-calm\b|\bsj-lead7\b|\bsj-th\b|\bsj-tricks\b/.test(w3.next));
-      check(dataOk3 && JSON.stringify(got3) === JSON.stringify(want3) && place3 && !(w3?.none && w3.any),
+      check(dataOk3 && JSON.stringify(got3) === JSON.stringify(want3) && place3 && !(w3?.miss && w3.any),
         W + '지금 땅의 꾀 셋(주문 1117-1859) — 덜 잃은 차례 안에서 두 조건(아무렇게나 일곱보다 덜 잃음 · 가장 나빴던 열에 한 주가 얕음) · 셋까지 · 차례 그대로 · 꾀 칸 맨 위',
         JSON.stringify({dataOk3, place3, ks, W3: W3.slice(0, 5), prev: w3?.prev, next: w3?.next, diff: want3 && got3 ? Object.keys(want3).filter(k => JSON.stringify(want3[k]) !== JSON.stringify(got3[k])).map(k => [k, got3[k], want3[k]]) : [!!want3, !!got3]}).slice(0, 700));
     }
@@ -4586,6 +4586,57 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
       const w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (t && H.test(t) && !n.parentElement.closest('script, style, [data-proper], [aria-hidden="true"]')) out.push(t.slice(0, 40)); }
       return {has: true, lang: document.documentElement.lang, left: out, rows: s.querySelectorAll('li.sj-kwr').length, f1: s.querySelector('li.sj-kwr .sj-kwf')?.textContent ?? ''}; });
     check(e.has && e.lang === 'en' && !e.left.length && e.rows === 36 && /^New: Score = /.test(e.f1) && !errs.length, W + '나) 영어판 #/k 「꾀가 회사를 찾는 셈」 — 한국어 0 · 점수 식 서른여섯 · 「New: Score =」', JSON.stringify({...e, errs: errs.slice(0, 2)}).slice(0, 500));
+    await ctx.close();
+  }
+}
+{ // 75 날마다 두 방식이 고른 회사(주문 1207-1847 · 사장님 2026-12-07(서울) 18:47 「응」 — 물음 「다음으로 꾀 탭에서 두 방식이 날마다 고른 회사를 볼 수 있게 할까요?」의 답)
+  //   가) 꾀 탭 「꾀가 회사를 찾는 셈」 안 지금 방식 칸 바로 아래 · 정산 자료 noon(새 방식) · noonW(지금 방식) — 같은 때 값인 날만 · 새 날 먼저 · 함께 · 새 방식만 · 지금 방식만 · 꾀 셋 이상 수 · 서랍 회사 이름(가나다) · 날이 없으면 기다림 글 · 글 17 · 넘침 0
+  //   나) 영어판 — 그 칸 한국어 0(회사 이름은 data-proper)
+  const W = '75 ', D75 = await J('/su/data/su21-settle.json').catch(() => null), DY = /^\d{4}-\d{2}-\d{2}$/, KR75 = /^g(0[1-9]|[12]\d|3[0-6])$/;
+  const need75 = Number.isInteger(D75?.buy5?.next?.need) ? D75.buy5.next.need : 3, NWK = ['영', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열'];
+  const cnt75 = g => { const m = new Map(); for (const [k, cs] of Object.entries(g && typeof g === 'object' ? g : {})) if (KR75.test(k) && Array.isArray(cs)) for (const c of new Set(cs.map(String))) if (/^[0-9A-Z]{6}$/.test(c)) m.set(c, (m.get(c) ?? 0) + 1); return m; };
+  const nm75 = c => (Array.isArray(D75?.co?.[c]) && typeof D75.co[c][0] === 'string' && D75.co[c][0].trim() ? D75.co[c][0].trim() : c);
+  const hmK = hm => { const m = /^(\d{2}):(\d{2})$/.exec(String(hm ?? '')); if (!m) return ''; const H = +m[1], M = +m[2]; return (H < 12 ? '오전 ' : '오후 ') + (H % 12 || 12) + '시' + (M ? ' ' + M + '분' : ''); };
+  const N75 = D75?.noon ?? {}, W75 = D75?.noonW ?? {};
+  const noonWOk = !D75?.noonW || Object.entries(D75.noonW).every(([d, r]) => DY.test(d) && d >= '2026-12-08' && r && /^14:[0-5]\d$/.test(String(r.hm ?? '')) && N75[d]?.hm === r.hm && r.g && Object.entries(r.g).every(([k, cs]) => KR75.test(k) && Array.isArray(cs) && cs.length && cs.every(c => /^[0-9A-Z]{6}$/.test(String(c)))));
+  const days75 = Object.keys(W75).filter(d => DY.test(d) && N75[d] && N75[d].hm === W75[d]?.hm).sort().reverse();
+  const want75 = days75.map(d => { const a = cnt75(N75[d].g), b = cnt75(W75[d].g), both = [...a.keys()].filter(c => b.has(c)), on = [...a.keys()].filter(c => !b.has(c)), ow = [...b.keys()].filter(c => !a.has(c)), buy = m => [...m.values()].filter(n => n >= need75).length;
+    const wd = WDm[new Date(d + 'T00:00:00Z').getUTCDay()], names = cs => cs.map(nm75).sort((x, y) => x.localeCompare(y, 'ko')).join(', ');
+    return {day: d, d: +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일(' + wd + ') ' + hmK(N75[d].hm), c: '함께 고른 곳 ' + both.length + '곳 · 새 방식만 ' + on.length + '곳 · 지금 방식만 ' + ow.length + '곳',
+      b: '꾀 ' + (NWK[need75] ?? need75) + ' 이상이 함께 고른 곳은 새 방식 ' + buy(a) + '곳, 지금 방식 ' + buy(b) + '곳이에요.',
+      g: [['new', '새 방식만 고른 회사 ' + on.length + '곳', on.length ? names(on) : '없어요'], ['now', '지금 방식만 고른 회사 ' + ow.length + '곳', ow.length ? names(ow) : '없어요'], ['both', '함께 고른 회사 ' + both.length + '곳', both.length ? names(both) : '없어요']]}; });
+  for (const width of [390, 320]) {
+    const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await open(p, '#/k');
+    await p.waitForSelector('#su main.sj-page[data-page="kkoes"] > section.sj-kway', {timeout: 20000}).catch(() => {});
+    await p.evaluate(() => { for (const d of document.querySelectorAll('#su section.sj-kway div.sj-kwdays details')) d.open = true; });
+    await p.waitForTimeout(200);
+    const g = await p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), s = document.querySelector('#su main.sj-page[data-page="kkoes"] > section.sj-kway'), b = s?.querySelector(':scope > div.sj-kwdays');
+      const shown = b ? [...b.querySelectorAll('*')].filter(e => e.getBoundingClientRect().height > 0 && [...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim())) : [];
+      return {n: s ? s.querySelectorAll(':scope > div.sj-kwdays').length : 0, prev: b?.previousElementSibling ? [...b.previousElementSibling.classList].join('.') : '', next: b?.nextElementSibling ? [...b.nextElementSibling.classList].join('.') : '',
+        h: [t(b?.querySelector(':scope > .sj-kwh > b')), t(b?.querySelector(':scope > .sj-kwh > span'))], lead: t(b?.querySelector(':scope > p.sj-kweq')), none: t(b?.querySelector(':scope > p.sj-kwdnone')),
+        rows: [...(b?.querySelectorAll('ol.sj-kwdl > li.sj-kwd') ?? [])].map(li => ({day: li.dataset.day ?? '', d: t(li.querySelector('.sj-kwdd')), c: t(li.querySelector('.sj-kwdc')), b: t(li.querySelector('.sj-kwdb')),
+          g: [...li.querySelectorAll('details.sj-kwdx > p.sj-kwdg')].map(x => [x.dataset.g ?? '', t(x.querySelector('b')), t(x.querySelector('.sj-kwdn'))]), proper: [...li.querySelectorAll('.sj-kwdn')].every(x => x.textContent === '없어요' || x.hasAttribute('data-proper')),
+          sumH: Math.round(li.querySelector('details.sj-kwdx > summary')?.getBoundingClientRect().height ?? 0)})),
+        fs: shown.length ? Math.min(...shown.map(e => parseFloat(getComputedStyle(e).fontSize))) : 0, over: document.documentElement.scrollWidth - innerWidth, text: b?.innerText ?? ''}; });
+    const fix = a => JSON.stringify(a), rowsW = want75.map(r => ({day: r.day, d: r.d, c: r.c, b: r.b, g: r.g}));
+    check(!!D75 && noonWOk && g.n === 1 && /\bsj-kwnow\b/.test(g.prev) && !/\bsj-kwnew\b/.test(g.prev) && /\bsj-kwmore\b/.test(g.next) && fix(g.h) === fix(['날마다 두 방식이 고른 회사', '오후 2시 고르기'])
+      && g.lead === '오후 2시에 두 방식이 고른 회사를 날마다 적어요. 사는 것은 새 방식이에요. 지금 방식은 적기만 해요.' && (days75.length ? g.none === '' : g.none === '12월 8일 오후 2시부터 날마다 적어요.')
+      && fix(g.rows.map(r => ({day: r.day, d: r.d, c: r.c, b: r.b, g: r.g}))) === fix(rowsW) && g.rows.every(r => r.proper && r.sumH >= 47.5) && g.fs >= 16.95 && g.over <= 0 && !/%|매수|매도|추천/.test(g.text) && !errs.length,
+      W + width + ' 가) 꾀 탭 「날마다 두 방식이 고른 회사」 — 지금 방식 칸 바로 아래 · 같은 때 값인 날 ' + days75.length + '날 · 새 날 먼저 · 함께 · 새 방식만 · 지금 방식만 · 꾀 셋 이상 · 서랍 회사 이름(가나다 · data-proper) · 서랍 48 · 글 17 · 넘침 0',
+      JSON.stringify({noonWOk, days: days75.length, g: {...g, text: undefined, rows: g.rows.slice(0, 1)}, want: rowsW.slice(0, 1), errs: errs.slice(0, 2)}).slice(0, 1400));
+    await ctx.close();
+  }
+  { // 나) 영어판
+    const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await p.goto(base + '/su/?hl=en&v=' + Date.now() + '#/k', {waitUntil: 'networkidle'}).catch(() => {}); await p.waitForSelector('#su section.sj-kway div.sj-kwdays', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(600);
+    await p.evaluate(() => { for (const d of document.querySelectorAll('#su section.sj-kway div.sj-kwdays details')) d.open = true; }); await p.waitForTimeout(300);
+    const e = await p.evaluate(() => { const H = /[가-힣]/, out = []; const b = document.querySelector('#su section.sj-kway div.sj-kwdays'); if (!b) return {has: false, left: []};
+      const w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (t && H.test(t) && !n.parentElement.closest('script, style, [data-proper], [aria-hidden="true"]')) out.push(t.slice(0, 40)); }
+      return {has: true, lang: document.documentElement.lang, left: out, h: b.querySelector('.sj-kwh > b')?.textContent ?? ''}; });
+    check(e.has && e.lang === 'en' && !e.left.length && e.h === 'Companies the two methods picked each day' && !errs.length, W + '나) 영어판 #/k 「날마다 두 방식이 고른 회사」 — 한국어 0(회사 이름 data-proper 밖)', JSON.stringify({...e, errs: errs.slice(0, 2)}).slice(0, 500));
     await ctx.close();
   }
 }

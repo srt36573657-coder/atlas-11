@@ -292,6 +292,8 @@ export function siteSettle(B, L, asOf, days, start = START, X = null) { // X = {
   }
   // 오후 1시 꾀 다섯 이상(주문 1129-0018) — 그날 종가로 고른 꾀마다 10주(장부 값이 있을 때 · 장이 아직이면 다음 셈에)
   const noon = Object.fromEntries(Object.entries(B.noon ?? {}).filter(([d, r]) => DAY.test(d) && d >= start && d >= BUY5_FROM && r?.g).sort(([a], [b]) => (a < b ? -1 : 1)).map(([d, r]) => [d, {hm: r.hm, g: r.g}]));
+  // 지금 방식 오후 2시(주문 1207-1847 · 사장님 2026-12-07(서울) 18:47 「응」 — 물음 「꾀 탭에서 두 방식이 날마다 고른 회사를 볼 수 있게 할까요?」의 답) — 장부 noonW 가운데 새 방식 낮 꾀와 같은 때 값인 날만 · 화면 자료에만(사지 않음)
+  const noonW = Object.fromEntries(Object.entries(okNoonW(B.noonW, start)).filter(([d, r]) => d >= WAYW_FROM && noon[d] && noon[d].hm === r.hm).map(([d, r]) => [d, {hm: r.hm, g: r.g}]));
   // 12월 4일부터 그날 오후 3시 바로 전 값(장부 p3 · 주문 1204-0557) — 3시 값을 못 받은 날은 그날 종가(산 때 15:30) · 둘 다 없으면 아직 안 삼(다음 셈에)
   for (const [d, r] of Object.entries(noon)) {
     if (to && d > to) continue;
@@ -326,8 +328,8 @@ export function siteSettle(B, L, asOf, days, start = START, X = null) { // X = {
   const sell = sellsOf(B, buys, to, start, X ? {view: V, hours: X.hours ?? {}, upC} : null), up = sell.up ?? null; delete sell.up; // 오후 단추 셋(주문 1205-2005) — 더 사기 묶음 · 내릴 때 팔기는 사고 팔기와 한 번에 셈
   const view = X ? {rule: VIEW.rule, from: VIEW.from, down: VIEW.down, first: VIEW.first, add: VIEW.add, drop: VIEW.drop, days: Object.fromEntries(Object.entries(V).filter(([d, v]) => DAY.test(d) && d >= VIEW.from && VIEW.views.includes(v)))} : null;
   return {schema: SCHEMA, qty: B.qty, asOf: asOf ?? null, ...(to !== asOf ? {tradeTo: to} : {}), start, kinds: [...KINDS], from, replayTo: replay[replay.length - 1] ?? null,
-    co: Object.fromEntries([...new Set([...buys.map(b => b[2]), ...Object.values(pk).flatMap(g => Object.values(g).flat()), ...Object.values(noon).flatMap(r => Object.values(r.g).flat())])].sort().map(c => [c, B.co[c] ?? [c, null]])), buys,
-    buy5: {from: BUY5_FROM, need: BUY5_NEED, on: BUY5_ON, next: {from: BUY3_FROM, need: BUY3_NEED}, at: {from: TIME_FROM, hm: BUY_HM, prev: prevT}, pick: {from: PICK_FROM, hm: PICK_HM, prev: prevP}}, pre, pk, noon, now, miss, mk: mkLevels(B, asOf, start), hz: horizons(B, buys, asOf, start), sell, ...(X ? {up, view} : {})}; // sell = 사고 팔기(주문 1125-0049) · at = 오후 3시 바로 전 값으로 사기(주문 1204-0557)
+    co: Object.fromEntries([...new Set([...buys.map(b => b[2]), ...Object.values(pk).flatMap(g => Object.values(g).flat()), ...Object.values(noon).flatMap(r => Object.values(r.g).flat()), ...Object.values(noonW).flatMap(r => Object.values(r.g).flat())])].sort().map(c => [c, B.co[c] ?? [c, null]])), buys,
+    buy5: {from: BUY5_FROM, need: BUY5_NEED, on: BUY5_ON, next: {from: BUY3_FROM, need: BUY3_NEED}, at: {from: TIME_FROM, hm: BUY_HM, prev: prevT}, pick: {from: PICK_FROM, hm: PICK_HM, prev: prevP}}, pre, pk, noon, noonW, now, miss, mk: mkLevels(B, asOf, start), hz: horizons(B, buys, asOf, start), sell, ...(X ? {up, view} : {})}; // sell = 사고 팔기(주문 1125-0049) · at = 오후 3시 바로 전 값으로 사기(주문 1204-0557)
 }
 /** 사고 팔기(주문 1125-0049 · 사장님 2026-11-25(서울) 00:40 「이제는 매수 와 매도를 하자 · 매수는 지금처럼 하고 매도는 꾀에서 오르는 기준을 잡았잖아 그 기준 날짜로 팔고 … 매수 할때보다 12프로 하락이면 자동으로 팔게」
  *    · 00:45 「숫자로 이야기해봐」 · 00:49 「그래 이렇게 하고 … 모든 거래는 종가 기준으로 거래를 하는 것이다」 — docs/design/sell-2026-11-25/order-0049.txt)
