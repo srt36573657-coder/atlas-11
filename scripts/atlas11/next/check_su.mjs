@@ -1820,6 +1820,15 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
         return due ? ['h', lD ?? d0, lV ?? buy, lK, null, due] : ['h', lD ?? d0, lV ?? buy, lK];
       };
       let cost = 0, vB = 0, vS = 0, nd = 0, nc = 0, nh = 0, nv = 0, nt = 0, n = 0, n9 = 0, n3 = 0, n2 = 0, nw = 0, nhv = 0; // nhv = 「내릴 것 같다」 팔 차례인 들고 있음
+      // 모두 팔기(주문 1208-0100 · sell.v2.all) — 따로 다시 센 판 셈(「내릴 것 같다」는 자료 그대로)마다 ② 로 판 때(t) 같은 회사를 그때 들고 있는 다른 산 셈도 그때 그 값 · 때 차례 · 앞에서 함께 판 것은 다시 안 봄
+      const kOf2 = (d0, d1) => { let k = 0; for (let j = (PXi.get(d0) ?? 0) + 1; j < PXd.length && PXd[j] <= d1; j++) { if (PXd[j] === LV && !LVin) continue; k++; } return k; };
+      let nal = 0;
+      const allW = (() => { const B = D?.buys ?? [], xs = B.map((b, i) => { const k = D.kinds?.[b?.[1]], x = SV?.s?.[i]; if (!Array.isArray(b) || !KK.test(k ?? '') || !(b[3] > 0) || !Array.isArray(x)) return null; return x[0] === 'v' || x[5] === 'v' || !V2 ? x : walk2(b, SV.days?.[k]); });
+        if (!V2 || SV?.v2?.all !== true) return xs;
+        const key = x => x[1] + ' ' + (x[4] ?? '15:30'), orig = xs.slice(), ord = xs.map((x, i) => i).filter(i => Array.isArray(xs[i]) && xs[i][0] === 't' && xs[i][1] >= V2.from).sort((a, b) => (key(xs[a]) < key(xs[b]) ? -1 : key(xs[a]) > key(xs[b]) ? 1 : a - b));
+        for (const i of ord) { if (xs[i] !== orig[i]) continue; const T = key(xs[i]);
+          B.forEach((b, j) => { if (j === i || !Array.isArray(xs[j]) || b[2] !== B[i][2] || !((b[0] + ' ' + (b[4] ?? '15:30')) < T)) return; const y = xs[j]; if (y[0] !== 'h' && !(key(y) > T)) return; xs[j] = ['t', xs[i][1], xs[i][2], kOf2(b[0], xs[i][1]), xs[i][4]]; nal++; }); }
+        return xs; })();
       // 「내릴 것 같다」(주문 1205-2005) — 그날(장부 view.days down) 전에 산 것 가운데 그날 끝에 들고 있는 것을 회사마다 모아 산 꾀(다른 꾀 · 더 사기 묶음은 그 묶음 꾀)를 셈 · 다섯 이하면 다음 9시 시초가 날에 팖(v) · 시초가가 아직 없으면 팔 차례(h · v)
       const VD = D?.view?.days ?? {}, downs = Object.keys(VD).filter(d => VD[d] === 'down').sort(), VN = Number.isInteger(D?.view?.down) ? D.view.down : 5, opNext = (c, t) => Object.keys(OP?.[c] ?? {}).filter(d => d > t).sort()[0] ?? null;
       const heldK = (code, t) => { const ks = new Set(); (D?.buys ?? []).forEach((b2, j) => { const x2 = SV?.s?.[j]; if (!Array.isArray(b2) || !Array.isArray(x2) || b2[2] !== code || !KK.test(D.kinds[b2[1]] ?? '') || !(b2[0] < t) || (x2[0] !== 'h' && x2[1] <= t)) return; ks.add(b2[1]); });
@@ -1842,7 +1851,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
         else if (x[0] === 'h') { nh++; if (!(x[3] < N || x[5] === 'c' || x[5] === 'd' || x[5] === 'v') || (x[5] === 'v' && !vDue(b)) || (x[2] !== now && !(x[1] === b[0] && x[3] === 0 && x[2] === b[3]))) bad.push('들고 있음 ' + i); } // 팔 차례 표시(x[5] — v = 「내릴 것 같다」 주문 1205-2005) · 그날 3시 바로 전에 산 것(종가 전 · 그때 값 없음)은 산 값
         else bad.push('꼴 ' + i);
         if (V2 && x[0] !== 'v' && !(x[0] === 'h' && x[5] === 'v')) { // 새 파는 법(주문 1207-2144) — 처음부터 따로 다시 센 판 셈과 같음(「내릴 것 같다」로 앞당긴 것은 위 vSell · vDue)
-          const w = walk2(b, N); nw++; if (w && (x[1] >= V2.from || x[0] === 'h')) n2++;
+          const w = allW[i]; nw++; if (w && (x[1] >= V2.from || x[0] === 'h')) n2++; // 모두 팔기까지 따로 셈(주문 1208-0100)
           if (!w || (x[0] === 'h' ? !(w[0] === 'h' && w[3] === x[3] && (w[5] ?? null) === (x[5] ?? null)) : JSON.stringify(w) !== JSON.stringify(x.slice(0, 5)))) bad.push('따로 셈 ' + i + ' ' + JSON.stringify([x, w]).slice(0, 160));
         } else if (V2 && x[0] === 'h' && x[5] === 'v') nhv++; // 「내릴 것 같다」 팔 차례(다음 장날 9시 시초가를 기다림) — 위 vDue 가 봄
       });
@@ -1851,7 +1860,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
       if (det) det.open = true;
       const days = SV?.days ?? {}, byN = {}; for (const v of Object.values(days)) byN[v] = (byN[v] ?? 0) + 1;
       const order = [...document.querySelectorAll('#su main.sj-page[data-page="settle"] > section')].map(x => x.classList.contains('sj-sv') ? 'sv' : x.classList.contains('sj-svx') ? 'svx' : x.classList.contains('sj-st36') ? 'st36' : x.classList.contains('sj-ph') ? 'ph' : '');
-      return {ok: !!D, has: !!SV, rule: SV?.rule, cut: SV?.cut, time: TM, v2: V2, n2, nw, nhv, n9, n3, n, cost, vB, vS, nd, nc, nh, nv, nt, bad: bad.slice(0, 5), nbad: bad.length, per, days, byN,
+      return {ok: !!D, has: !!SV, rule: SV?.rule, cut: SV?.cut, time: TM, v2: V2, n2, nw, nhv, nal, n9, n3, n, cost, vB, vS, nd, nc, nh, nv, nt, bad: bad.slice(0, 5), nbad: bad.length, per, days, byN,
         ex: (SV?.ex ?? []).map(e => ({kind: e.kind, b: D.buys[e.i], x: SV.s[e.i], co: D.co?.[D.buys[e.i]?.[2]]?.[0] ?? null, n: days[D.kinds[D.buys[e.i]?.[1]]]})),
         sec: !!sec, sx: !!sx, order: order.filter(Boolean).join(' '),
         cards: [...(sec?.querySelectorAll('.sj-svc > .sj-svcard') ?? [])].map(c => ({m: c.dataset.m, st: c.dataset.st, t: txt(c.querySelector('.sj-svt b')), big: txt(c.querySelector('.sj-svbig b')), l: [...c.querySelectorAll('.sj-svl')].map(txt)})),
@@ -1864,7 +1873,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
         text: (sec?.innerText ?? '') + ' ' + (sx?.innerText ?? ''), over: document.documentElement.scrollWidth - innerWidth};
     });
     check(g.ok && g.has && g.rule === 'sell-v1' && g.cut === 88 && g.n > 0 && g.nbad === 0 && JSON.stringify(g.time) === JSON.stringify({rule: 'time-v1', from: '2026-12-04', buy: '14:59', sell: '09:00', close: '15:30'})
-      && g.v2?.rule === 'sell-v3' && g.v2.all === true && Number.isInteger(g.v2.al) && g.v2.cut === 88 && g.v2.drop === 5 && g.v2.open === '09:00' && g.v2.close === '15:30' && g.v2.from >= '2026-12-08' && g.nw === g.n - g.nv - g.nhv, // 새 파는 법(주문 1207-2144) — 판 셈마다 따로 다시 셈
+      && g.v2?.rule === 'sell-v3' && g.v2.all === true && g.v2.al === g.nal && g.v2.cut === 88 && g.v2.drop === 5 && g.v2.open === '09:00' && g.v2.close === '15:30' && g.v2.from >= '2026-12-08' && g.nw === g.n - g.nv - g.nhv, // 새 파는 법(주문 1207-2144) — 판 셈마다 따로 다시 셈
       W + width + ' 가) 판 셈마다 규칙 — 88원 줄 · 정한 날 · 들고 있음 · 판 날 차례 · 12월 4일부터 산 때 3시 바로 전(3시 값 표) · 판 때 9시 시초가(시초가 표 · 주문 1204-0557)(자료에서 따로 맞댐 · 3시 ' + g.n3 + ' · 9시 ' + g.n9 + ') · 새 파는 법 따로 다시 셈 ' + g.nw + '번(새 날 ' + g.n2 + ' · 높은 값 ' + g.nt + ')', JSON.stringify({ok: g.ok, has: g.has, rule: g.rule, cut: g.cut, time: g.time, v2: g.v2, n: g.n, nw: g.nw, nv: g.nv, nbad: g.nbad, bad: g.bad}));
     const dB = g.vB - g.cost, dS = g.vS - g.cost, gap = dS - dB, st = d => (Math.round(d) > 0 ? 'up' : Math.round(d) < 0 ? 'dn' : 'eq');
     const cB = g.cards.find(c => c.m === 'buy'), cS = g.cards.find(c => c.m === 'sell');
@@ -4451,10 +4460,18 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     return due ? ['h', lD ?? d, lV ?? buy, lK, null, due] : ['h', lD ?? d, lV ?? buy, lK]; };
   const downs72 = Object.entries(D72?.view?.days ?? {}).filter(([, v]) => v === 'down').map(([d]) => d).sort(), bad72 = [];
   const zOf = (j, k) => C72?.z?.[j]?.[k] ?? real72[C72?.it?.[k]?.[0]] ?? null;
-  if (okIt) C72.it.forEach(([i], k) => LN72.forEach((L, j) => { const g = zOf(j, k), w = one72(D72.buys[i], L);
-    const isV = Array.isArray(g) && (g[0] === 'v' || g[5] === 'v');
-    if (isV) { if (!downs72.some(d => d < (g[0] === 'v' ? g[1] : '9999')) || (w && w[0] !== 'h' && (w[1] < g[1] || (w[1] === g[1] && g[0] !== 'v')))) bad72.push(['v', L, i, g, w]); }
-    else if (JSON.stringify(g) !== JSON.stringify(w)) bad72.push(['z', L, i, g, w]); }));
+  // 모두 팔기(주문 1208-0100 · sell.v2.all) — 줄마다 따로 다시 센 판 셈(「내릴 것 같다」는 자료 그대로)에서 ② 로 판 때(t) 같은 회사를 그때 들고 있는 다른 산 셈도 그때 그 값
+  const kOf72 = (d0, d1) => { let k = 0; for (let j = (at72.get(d0) ?? 0) + 1; j < TD72.length && TD72[j] <= d1; j++) { if (TD72[j] === lvS72 && !LVin72) continue; k++; } return k; };
+  const all72 = (xs0, its) => { const xs = xs0.slice(); if (!F72 || D72?.sell?.v2?.all !== true) return xs; const key = x => x[1] + ' ' + (x[4] ?? '15:30'), orig = xs.slice();
+    const ord = xs.map((x, k) => k).filter(k => Array.isArray(xs[k]) && xs[k][0] === 't' && xs[k][1] >= F72).sort((a, b) => (key(xs[a]) < key(xs[b]) ? -1 : key(xs[a]) > key(xs[b]) ? 1 : its[a] - its[b]));
+    for (const k of ord) { if (xs[k] !== orig[k]) continue; const T = key(xs[k]), code = D72.buys[its[k]][2];
+      its.forEach((i, m) => { const b = D72.buys[i]; if (m === k || !Array.isArray(xs[m]) || b[2] !== code || !((b[0] + ' ' + (b[4] ?? '15:30')) < T)) return; const y = xs[m]; if (y[0] !== 'h' && !(key(y) > T)) return; xs[m] = ['t', xs[k][1], xs[k][2], kOf72(b[0], xs[k][1]), xs[k][4]]; }); }
+    return xs; };
+  if (okIt) LN72.forEach((L, j) => { const its = C72.it.map(([i]) => i), isVg = g => Array.isArray(g) && (g[0] === 'v' || g[5] === 'v');
+    const fin = all72(its.map((i, k) => (isVg(zOf(j, k)) ? zOf(j, k) : one72(D72.buys[i], L))), its);
+    its.forEach((i, k) => { const g = zOf(j, k), w = fin[k];
+      if (isVg(g)) { const own = one72(D72.buys[i], L); if (!downs72.some(d => d < (g[0] === 'v' ? g[1] : '9999')) || (own && own[0] !== 'h' && (own[1] < g[1] || (own[1] === g[1] && g[0] !== 'v')))) bad72.push(['v', L, i, g, own]); }
+      else if (JSON.stringify(g) !== JSON.stringify(w)) bad72.push(['z', L, i, g, w]); }); });
   const lv72 = /^\d{4}-\d{2}-\d{2}$/.test(D72?.live?.day ?? '') ? D72.live.day : null;
   const dW72 = [...new Set([...TD72.filter(t => t >= FROM72), ...(okIt ? C72.it.map(([i]) => (D72.buys[i][0] > FROM72 ? D72.buys[i][0] : FROM72)) : []), ...(lv72 ? [lv72] : [])])].filter(t => t >= FROM72).sort(), last72 = dW72[dW72.length - 1] ?? null;
   const liveP72 = c => (lv72 && Array.isArray(D72?.now?.[c]) && D72.now[c][1] === lv72 && D72.now[c][0] > 0 ? D72.now[c][0] : null);
@@ -4530,19 +4547,26 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   const F73 = /^\d{4}-\d{2}-\d{2}$/.test(String(D73?.sell?.v2?.from ?? '')) ? D73.sell.v2.from : null, HR73 = D73?.sell?.hr ?? {}, LV73 = /^\d{4}-\d{2}-\d{2}$/.test(D73?.live?.day ?? '') ? D73.live.day : null; // 새 파는 법(주문 1207-2144)
   const LVin73 = !!LV73 && ['op', 'p3'].some(k => Object.values(D73?.sell?.[k] ?? {}).some(m => m?.[LV73] != null));
   const tk73 = (c, d) => { const hs = HR73.d?.[d] ?? [], vs = HR73.c?.[c]?.[d] ?? []; return hs.map((h, j) => [h, vs[j]]).filter(([, v]) => v > 0); };
-  const z73 = (b, L) => { const [d, ki, code, buy, hm] = b, n = days73[K73[ki]], i0 = atP.get(d); if (!(n >= 1) || i0 == null) return null; let due = null, lV = buy, lD = d, pk = buy;
+  const z73 = (b, L) => { const [d, ki, code, buy, hm] = b, n = days73[K73[ki]], i0 = atP.get(d); if (!(n >= 1) || i0 == null) return null; let due = null, lV = buy, lD = d, pk = buy; // → 판 것 ['s', 값, 날, 때, 까닭(c · t · d)] · 들고 있음 ['h', 값]
     const cl = t => (F73 && t >= F73 && t === LV73 ? null : px73(code, t)); // 새 파는 법 날 장 중 그날 값 줄 끝은 그때 값(종가 아님)
-    const see = (t, v) => { if (!(v > 0)) return null; lV = v; lD = t; if (v * 100 <= buy * L || (pk > buy && v * 100 <= pk * 95)) return ['s', v]; if (v > pk) pk = v; return null; };
-    const rest = (t, after) => { for (const [h, v] of tk73(code, t)) { if (after && !(h > after)) continue; const r = see(t, v); if (r) return r; } return see(t, cl(t)); };
+    const see = (t, v, h) => { if (!(v > 0)) return null; lV = v; lD = t; if (v * 100 <= buy * L) return ['s', v, t, h, 'c']; if (pk > buy && v * 100 <= pk * 95) return ['s', v, t, h, 't']; if (v > pk) pk = v; return null; };
+    const rest = (t, after) => { for (const [h, v] of tk73(code, t)) { if (after && !(h > after)) continue; const r = see(t, v, h); if (r) return r; } return see(t, cl(t), '15:30'); };
     if (F73 && d >= F73) { if (hm === '14:59') { const r = rest(d, '14:59'); if (r) return r; } }
     else if (hm === '14:59') { const v0 = px73(code, d); if (v0) { lV = v0; lD = d; if (d >= FROM73 && v0 * 100 <= buy * L) due = 'c'; if (v0 > pk) pk = v0; } }
     for (let j = i0 + 1, k = 0; j < PD.length; j++) { const t = PD[j]; if (F73 && t >= F73 && t === LV73 && !LVin73) continue; k++;
-      if (F73 && t >= F73) { if (due === 'c') due = null; if (!due && k >= n) due = 'd'; if (due === 'd') { if (op73(code, t)) return ['s', op73(code, t)]; } else { const r = see(t, op73(code, t)); if (r) return r; } const r = rest(t, null); if (r) return r; continue; }
-      if (t >= FROM73) { if (!due && k >= n) due = 'd'; if (due && op73(code, t)) return ['s', op73(code, t)]; const v = px73(code, t); if (!v) continue; lV = v; lD = t; if (v > pk) pk = v; if (!due && v * 100 <= buy * L) due = 'c'; continue; }
-      const v = px73(code, t); if (!v) continue; lV = v; lD = t; if (v * 100 <= buy * L || k >= n) return ['s', v]; if (v > pk) pk = v; }
+      if (F73 && t >= F73) { if (due === 'c') due = null; if (!due && k >= n) due = 'd'; if (due === 'd') { if (op73(code, t)) return ['s', op73(code, t), t, '09:00', 'd']; } else { const r = see(t, op73(code, t), '09:00'); if (r) return r; } const r = rest(t, null); if (r) return r; continue; }
+      if (t >= FROM73) { if (!due && k >= n) due = 'd'; if (due && op73(code, t)) return ['s', op73(code, t), t, '09:00', due]; const v = px73(code, t); if (!v) continue; lV = v; lD = t; if (v > pk) pk = v; if (!due && v * 100 <= buy * L) due = 'c'; continue; }
+      const v = px73(code, t); if (!v) continue; lV = v; lD = t; if (v * 100 <= buy * L || k >= n) return ['s', v, t, '15:30', 'o']; if (v > pk) pk = v; }
     const cur = D73?.now?.[code]; return ['h', F73 && LV73 && LV73 >= F73 && Array.isArray(cur) && cur[1] === LV73 && LV73 >= lD ? cur[0] : lV]; }; // 들고 있음 = 그때 값(applyLive 와 같음)
+  // 모두 팔기(주문 1208-0100 · sell.v2.all) — 줄마다 따로 센 판 셈에서 ② 로 판 때(t) 같은 회사를 그때 들고 있는 다른 산 셈도 그때 그 값
+  const all73 = (zs, bs) => { const out = zs.slice(); if (!F73 || D73?.sell?.v2?.all !== true) return out; const key = z => z[2] + ' ' + z[3], orig = out.slice();
+    const ord = out.map((z, k) => k).filter(k => Array.isArray(out[k]) && out[k][0] === 's' && out[k][4] === 't' && out[k][2] >= F73).sort((a, b) => (key(out[a]) < key(out[b]) ? -1 : key(out[a]) > key(out[b]) ? 1 : a - b));
+    for (const k of ord) { if (out[k] !== orig[k]) continue; const T = key(out[k]);
+      bs.forEach((b, m) => { if (m === k || !Array.isArray(out[m]) || b[2] !== bs[k][2] || !((b[0] + ' ' + (b[4] ?? '15:30')) < T)) return; const y = out[m]; if (y[0] !== 'h' && !(key(y) > T)) return; out[m] = ['s', out[k][1], out[k][2], out[k][3], 't']; }); }
+    return out; };
   const hasV73 = S73.some(x => Array.isArray(x) && (x[0] === 'v' || x[5] === 'v'));
-  const rowsW73 = LN73.map(L => { let g = 0, ns = 0, nh = 0; (D73?.buys ?? []).forEach((b, i) => { const x = S73[i]; if (!Array.isArray(b) || !Array.isArray(x) || !KR73.test(K73[b[1]] ?? '') || !(b[3] > 0) || !(x[2] > 0)) return; const z = z73(b, L); if (!z) return; g += (z[1] - b[3]) * q73; if (z[0] === 'h') nh++; else ns++; }); return {line: L, g: Math.round(g), ns, nh}; });
+  const rowsW73 = LN73.map(L => { let g = 0, ns = 0, nh = 0; const bs = [], zs = []; (D73?.buys ?? []).forEach((b, i) => { const x = S73[i]; if (!Array.isArray(b) || !Array.isArray(x) || !KR73.test(K73[b[1]] ?? '') || !(b[3] > 0) || !(x[2] > 0)) return; const z = z73(b, L); if (!z) return; bs.push(b); zs.push(z); });
+    all73(zs, bs).forEach((z, k) => { g += (z[1] - bs[k][3]) * q73; if (z[0] === 'h') nh++; else ns++; }); return {line: L, g: Math.round(g), ns, nh}; }); // 모두 팔기까지(주문 1208-0100)
   const okC73 = !!C73 && C73.rule === 'cut7-v1' && JSON.stringify(C73.lines) === JSON.stringify(LN73) && C73.base === 88 && Array.isArray(C73.rows) && C73.rows.length === 7 && C73.rows.every((r, j) => r.line === LN73[j]);
   const r88 = okC73 ? C73.rows.find(r => r.line === 88) : null;
   const okRows73 = okC73 && r88.g === Math.round(tot73) && C73.rows.every(r => r.ns + r.nh === T73.length) && (hasV73 || JSON.stringify(C73.rows) === JSON.stringify(rowsW73));
