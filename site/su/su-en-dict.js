@@ -1419,7 +1419,24 @@ export const EX = Object.freeze({
 "정한 날이 되거나 값이 내려 판 것": "Sold on the set day or after a drop",
 "장날 한 시간마다 값을 봐요. 산 값보다 12프로 내려가면 바로 팔아요. 오른 뒤 가장 높았던 값보다 5프로 내려가도 바로 팔아요. 파는 날이 오기 전이라도 그때 팔아요.": "On trading days it checks the price every hour. If the price falls 12% below the buy price, it sells right away. After a rise, if the price falls 5% below its highest, it also sells right away, even before the selling day.",
 "정한 날 · 88원 줄 밑 · 가장 높았던 값": "Set day · Below 88% line · From the high",
-"정한 날 · 88원 줄 밑 · 가장 높았던 값 · 내릴 것 같다": "Set day · Below 88% line · From the high · Likely to fall"
+"정한 날 · 88원 줄 밑 · 가장 높았던 값 · 내릴 것 같다": "Set day · Below 88% line · From the high · Likely to fall",
+/* 칸(주문 1208-0056 · 기록 탭 맨 끝 갈래 #/l/k) — 새 파는 법을 첫날부터 썼다면 */
+"칸": "Replay", "가짜 돈 기록장 · 칸": "Play-money ledger · Replay", "파는 줄도 볼까?": "See the sell lines too?",
+"기록 갈래 — 한눈에 · 두 장부 · 기록장 · 돈 셈 · 따져 보기 · 일지 · 산 회사 · 판 회사 · 파는 줄 · 칸": "Record sections — Overview · Two ledgers · Ledger · Settlement · Analysis · Journal · Held stocks · Sold stocks · Sell lines · Replay",
+"새 파는 법을 첫날부터 썼다면 어땠을지 다시 셌어요. 사고팔기를 권하지 않아요.": "We recounted what would have happened with the new selling rule from day one. This is not advice to buy or sell.",
+"칸 셈이 아직 없어요. 잠시 뒤 다시 열어 주세요.": "The replay is not ready yet. Please open it again shortly.",
+"모두 합친 값": "All combined", "날마다": "Day by day", "새 파는 법으로": "With the new selling rule", "지금 장부": "Current ledger", "두 셈이 같아요.": "Both counts are the same.",
+"새 날이 먼저예요. 그날 장이 끝난 값으로 셌어요.": "Newest day first. Counted with each day's closing prices.", "그날": "That day",
+"산 날마다": "By buy day", "그날 산 것이 지금 얼마인지 셌어요.": "What each day's buys are worth now.", "판 까닭": "Why sold", "이렇게 셌어요": "How we counted",
+"정한 날에 판 것": "Sold on the set day", "12프로 내려 판 것": "Sold after a 12% fall", "가장 높은 값에서 5프로 내려 판 것": "Sold after a 5% fall from the high",
+"그 가운데 함께 판 것": "Of these, sold together", "「내릴 것 같다」로 판 것": "Sold on “likely to fall”",
+"11월 13일부터 꾀가 산 것을 모두 다시 셌어요.": "We recounted everything the stratagems bought from Nov 13.",
+"산 날과 산 값은 지금 장부와 같아요. 파는 것만 새 법으로 셌어요.": "Buy days and buy prices are the same as the current ledger. Only selling follows the new rule.",
+"장날마다 9시 값, 한 시간마다 받은 값, 그날 마지막 값을 차례로 봤어요.": "On each trading day we checked the 9:00 price, the hourly prices and the closing price in order.",
+"12월 4일 전 9시 값은 9시 1분쯤 받은 값이에요. 없는 날은 9시를 건너뛰었어요.": "Before Dec 4, the 9:00 price is the one received around 9:01. Days without it skip 9:00.",
+"9시 값이 없는 옛날 정한 날은 그날 마지막 값에 팔았어요.": "On earlier set days without a 9:00 price, it sold at the closing price.",
+"한 시간마다 받은 값은 11월 18일부터 있어요.": "Hourly prices are available from Nov 18.",
+"검사가 따로 처음부터 다시 세고 1만 번 맞대 봐요.": "A separate check recounts from scratch and compares 10,000 times."
 });
 export const NAMES_KO = Object.freeze({
 "몰래 바다 건너기": "Cross the Sea in Secret",

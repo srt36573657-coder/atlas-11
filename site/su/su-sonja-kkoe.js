@@ -1600,6 +1600,62 @@ export async function vCut6(X) {
     recEnd(D, T, S)];
   return frame({title: '파는 줄', page: 'cut6', kids, tab: 4, rec: 8, next: {href: '#/l/w', label: '두 장부도 볼까?'}, when: D});
 }
+/** 칸(주문 1208-0056 · 사장님 2026-12-08(서울) 00:56 「탭을 하나더 만들어 … 칸 이라고 이름을 정해! … 11월13일부터 너가 매수 매도한 모든 종목을 지금 변경하는 기준으로 … 날짜별 수익율을 나태내고 종합값을 또 찾아내봐」 · 01:12 「응」)
+ *  기록 탭 맨 끝 갈래 「칸」(#/l/k) · 자료 su/data/su21-kan.json(su_kan.mjs kanOf — 진짜 장부가 산 셈을 새 파는 법으로 처음부터 판 셈 · 파는 법 주문 1208-0100)
+ *  맨 위 모두 합친 값(새 파는 법으로 · 지금 장부 나란히) → 날마다(새 날 먼저 · 100원이 얼마 · 늘고 준 돈 · 그날 늘고 준 돈 · 판 수) → 산 날마다 → 판 까닭 → 이렇게 셌어요 · 빨강 = 늘어남 · 파랑 = 줄어듦 */
+export const DKAN = '/su/data/su21-kan.json';
+export const KAN_T = Object.freeze({aria: '칸', kick: '가짜 돈 기록장 · 칸', h1: '칸', say: '새 파는 법을 첫날부터 썼다면 어땠을지 다시 셌어요. 사고팔기를 권하지 않아요.',
+  none: '칸 셈이 아직 없어요. 잠시 뒤 다시 열어 주세요.', sum: '모두 합친 값', kan: '새 파는 법으로', real: '지금 장부', cost: '산 돈', val: '판 돈과 남은 것',
+  day: '날마다', dayLead: '새 날이 먼저예요. 그날 장이 끝난 값으로 셌어요.', that: '그날', by: '산 날마다', byLead: '그날 산 것이 지금 얼마인지 셌어요.', bought: '산 것',
+  why: '판 까닭', how: '이렇게 셌어요', whyD: '정한 날에 판 것', whyC: '12프로 내려 판 것', whyT: '가장 높은 값에서 5프로 내려 판 것', whyA: '그 가운데 함께 판 것', whyV: '「내릴 것 같다」로 판 것', whyH: '들고 있는 것',
+  same: '두 셈이 같아요.',
+  steps: Object.freeze(['11월 13일부터 꾀가 산 것을 모두 다시 셌어요.', '산 날과 산 값은 지금 장부와 같아요. 파는 것만 새 법으로 셌어요.', '장날마다 9시 값, 한 시간마다 받은 값, 그날 마지막 값을 차례로 봤어요.',
+    '12월 4일 전 9시 값은 9시 1분쯤 받은 값이에요. 없는 날은 9시를 건너뛰었어요.', '9시 값이 없는 옛날 정한 날은 그날 마지막 값에 팔았어요.', '한 시간마다 받은 값은 11월 18일부터 있어요.', '검사가 따로 처음부터 다시 세고 1만 번 맞대 봐요.'])});
+export const kanVs = (g, rg) => (Math.round(g - rg) === 0 ? KAN_T.same : '새 파는 법이 지금 장부보다 ' + won(Math.abs(g - rg)) + (g > rg ? ' 더 많아요.' : ' 더 적어요.'));
+export const kan100 = (v, c) => '100원이 ' + w100(v / c - 1);
+/** 칸 자료 꼴 — 날 줄 길이가 모두 같고 합친 값이 있으면 그대로 · 아니면 null */
+export const kanOk = K => (K && K.rule === 'kan-v1' && Array.isArray(K.days) && K.days.length && ['c', 'v', 'rv', 'ns', 'rns'].every(k => Array.isArray(K[k]) && K[k].length === K.days.length) && K.tot && fin(K.tot.c) && Array.isArray(K.by) ? K : null);
+function kanSec(K) {
+  const L = K.days.length - 1, T = K.tot, g = T.v - T.c, rg = T.rv - T.c, dayT = d => mday(d) + '(' + glWk(d) + ')';
+  const res = (cls, v, ...kid) => { const st = stOfD(v); return h('p', {class: 'sj-res ' + cls, 'data-st': st}, shapeI(st), ...kid); };
+  const card = (m, title, v, cnt) => h('li', {class: 'sj-c6c sj-kanc', 'data-m': m, 'data-g': String(Math.round(v - T.c)), 'data-st': stOfD(v - T.c)},
+    h('p', {class: 'sj-c6n'}, h('b', {text: title})), res('sj-c6v', v - T.c, h('b', {text: moved(v - T.c)})),
+    h('p', {class: 'sj-c6k', text: kan100(v, T.c)}), h('p', {class: 'sj-c6k', text: KAN_T.cost + ' ' + won(T.c)}), h('p', {class: 'sj-c6k', text: KAN_T.val + ' ' + won(v)}),
+    h('p', {class: 'sj-c6k', text: NF.format(cnt.sold) + '번 팔았어요'}), h('p', {class: 'sj-c6k', text: NF.format(cnt.held) + '번 들고 있어요'}));
+  const sold = r => r.nd + r.nc + r.nt + r.nv;
+  const rows = K.days.map((d, i) => [d, i]).reverse().map(([d, i]) => { const gi = K.v[i] - K.c[i], dg = i ? gi - (K.v[i - 1] - K.c[i - 1]) : null;
+    return h('li', {class: 'sj-c6r sj-kanr', 'data-d': d, 'data-v': String(K.v[i]), 'data-c': String(K.c[i]), 'data-rv': String(K.rv[i]), 'data-ns': String(K.ns[i])},
+      h('p', {class: 'sj-c6rd', text: dayT(d)}), h('p', {class: 'sj-c6k', text: kan100(K.v[i], K.c[i])}), res('sj-c6rv', gi, h('b', {text: moved(gi)})),
+      dg == null ? null : res('sj-c6dd', dg, h('span', {class: 'sj-kanl', text: KAN_T.that}), h('span', {text: moved(dg)})),
+      h('p', {class: 'sj-c6k', text: NF.format(K.ns[i]) + '번 팔았어요'}),
+      h('p', {class: 'sj-c6k sj-kanrl'}, h('span', {text: KAN_T.real}), h('span', {text: kan100(K.rv[i], K.c[i])}))); });
+  const byRows = [...K.by].reverse().map(([d, n, c, v, rv]) => h('li', {class: 'sj-c6r sj-kanb', 'data-d': d, 'data-n': String(n), 'data-c': String(c), 'data-v': String(v), 'data-rv': String(rv)},
+    h('p', {class: 'sj-c6rd', text: dayT(d)}), h('p', {class: 'sj-c6k', text: NF.format(n) + '번 샀어요'}), res('sj-c6rv', v - c, h('b', {text: kan100(v, c)})),
+    h('p', {class: 'sj-c6k sj-kanrl'}, h('span', {text: KAN_T.real}), h('span', {text: kan100(rv, c)}))));
+  const why = [[KAN_T.whyD, T.nd, 'd'], [KAN_T.whyC, T.nc, 'c'], [KAN_T.whyT, T.nt, 't'], [KAN_T.whyA, T.na, 'a'], [KAN_T.whyV, T.nv, 'v'], [KAN_T.whyH, T.nh, 'h']];
+  return [
+    h('section', {class: 'sj-sec sj-c6 sj-kan', 'data-n': String(K.days.length), 'aria-label': KAN_T.sum},
+      h('h2', {class: 'sj-pfh2', text: KAN_T.sum}),
+      h('p', {class: 'sj-c6lead', 'data-say': '', text: kanVs(g, rg)}),
+      h('p', {class: 'sj-twd', text: dayT(K.days[0]) + '부터 셌어요'}), h('p', {class: 'sj-twd', text: dayT(K.days[L]) + '까지 셌어요'}),
+      h('ol', {class: 'sj-c6cl sj-kancl'}, card('kan', KAN_T.kan, T.v, {sold: sold(T), held: T.nh}), card('real', KAN_T.real, T.rv, {sold: sold(T.r), held: T.r.nh}))),
+    h('section', {class: 'sj-sec sj-c6 sj-kand', 'data-n': String(K.days.length), 'aria-label': KAN_T.day},
+      h('h2', {class: 'sj-pfh2', text: KAN_T.day}), h('p', {class: 'sj-twd', text: KAN_T.dayLead}), h('ol', {class: 'sj-c6l sj-kanl'}, ...rows)),
+    h('section', {class: 'sj-sec sj-c6 sj-kanby', 'data-n': String(K.by.length), 'aria-label': KAN_T.by},
+      h('h2', {class: 'sj-pfh2', text: KAN_T.by}), h('p', {class: 'sj-twd', text: KAN_T.byLead}), h('ol', {class: 'sj-c6l sj-kanbl'}, ...byRows)),
+    h('section', {class: 'sj-sec sj-c6 sj-kanw', 'aria-label': KAN_T.why},
+      h('h2', {class: 'sj-pfh2', text: KAN_T.why}),
+      h('ul', {class: 'sj-q4rs sj-kanwl'}, ...why.map(([t, n, k]) => h('li', {class: 'sj-q4r', 'data-f': k, 'data-v': String(n)}, h('span', {class: 'sj-q4rl'}, h('span', {text: t})), h('b', {class: 'sj-q4rv', text: NF.format(n) + '번'}))))),
+    h('section', {class: 'sj-sec sj-c6 sj-kanh', 'aria-label': KAN_T.how},
+      h('h2', {class: 'sj-pfh2', text: KAN_T.how}), ...KAN_T.steps.map(t => h('p', {class: 'sj-note', text: t})))];
+}
+export async function vKan(X) {
+  const [K0, D, T, {S}] = await Promise.all([Promise.resolve(X.get(DKAN)).catch(() => null), Promise.resolve(X.get(DST)).catch(() => null), load21(X.get), X.base()]), K = kanOk(K0);
+  if (!K) return missPage(X, KAN_T.h1, KAN_T.none, true);
+  const kids = [pageHead({kick: KAN_T.kick, h1: KAN_T.h1, seal: '칸', say: KAN_T.say}), ...kanSec(K),
+    h('p', {class: 'sj-safe sj-sec', text: '지난 기록을 센 것이에요. 앞날을 맞히지 않아요. 사고팔기를 권하지 않아요.'}), recEnd(D ?? {asOf: K.asOf}, T, S)];
+  return frame({title: KAN_T.h1, page: 'kan', kids, tab: 4, rec: 9, next: {href: '#/l/c', label: '파는 줄도 볼까?'}, when: D});
+}
 /** 기록 창 「물음 넷」(주문 1206-2154 · 사장님 2026-12-06(서울) 21:54 「응」 — 물음 「다음으로 이 판대로 기록 창을 만들까요?」의 답 · 고른 판 docs/design/rec-2026-12-06/order-2055.txt)
  *  아래 탭 「기록」(#/l/q) 첫 쪽 — 카드 다섯: ① 얼마 벌었나요?(큰 돈 · 앞 장날보다 · 판 것에서 · 들고 있는 것에서) ② 무엇을 샀나요? ③ 무엇을 팔았나요?(그날 판 것 · 가장 많이 번 것 · 가장 많이 잃은 것)
  *  ④ 파는 줄마다 어땠나요?(「3.5프로 내리면」 ~ 「13.5프로 내리면」 일곱 줄 · 정산 자료 sell.c7 · 12프로 = 지금 장부) ⑤ 다른 기록 · 돈은 만 원 아래를 버림(「7,556만원」) · 빨강 = 늘어남 · 파랑 = 줄어듦 · 맨 위 갈래 줄 없음 */
