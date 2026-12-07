@@ -1,0 +1,5 @@
+all   n 1000000 mean 1.98 med -5.84 win 29.93 days 17.953 perDay 0.11 p5 -9.96 cvar5 -10.79 {"weak":388393,"hard":267022,"H":211067,"fade":133518}
+train n 601926 mean 1.57 med -5.66 win 30.98 days 19.53 perDay 0.08 p5 -9.67 cvar5 -10.40 {"weak":247525,"H":154135,"hard":136455,"fade":63811}
+test  n 398074 mean 2.62 med -6.18 win 28.34 days 15.569 perDay 0.17 p5 -10.32 cvar5 -11.23 {"weak":140868,"hard":130567,"fade":69707,"H":56932}
+ms 66157
+exit 0

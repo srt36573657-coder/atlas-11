@@ -1,0 +1,49 @@
+P1 L9 noBE hold                    mean   1.41 cvar5  -11.59 win 34.57 days 25.064 perDay 0.06 med -9.33 p5 -10.90 {"c":28042,"m":21958}
+P2 L9 X5 hold                      mean   1.00 cvar5  -11.13 win 19.59 days 17.818 perDay 0.06 med -0.85 p5 -10.48 {"b":21751,"c":17037,"m":11212}
+P3 L9 X10 hold                     mean   1.30 cvar5  -11.37 win 27.22 days 22.332 perDay 0.06 med -2.79 p5 -10.72 {"c":23177,"m":16441,"b":10382}
+P4 L9 X5 T10 hold                  mean   0.95 cvar5  -11.13 win 30.72 days 15.327 perDay 0.06 med -0.64 p5 -10.48 {"c":17037,"b":15394,"t":11481,"m":6088}
+P5 L12 X5 ifNotArmed               mean   0.41 cvar5  -13.13 win 26.10 days  8.766 perDay 0.05 med -0.93 p5 -12.27 {"d":30894,"b":12764,"m":3858,"c":2484}
+P6 L7 noBE hold                    mean   1.15 cvar5   -9.70 win 29.50 days 21.311 perDay 0.05 med -7.44 p5 -9.02 {"c":32574,"m":17426}
+P7 L7.5 noBE hold                  mean   1.22 cvar5  -10.16 win 30.90 days 22.301 perDay 0.05 med -7.92 p5 -9.48 {"c":31423,"m":18577}
+P8 L8 noBE hold                    mean   1.29 cvar5  -10.63 win 32.25 days 23.255 perDay 0.06 med -8.39 p5 -9.97 {"c":30282,"m":19718}
+P9 L8 X5 BEclose hold              mean   1.14 cvar5  -10.49 win 21.82 days 18.127 perDay 0.06 med -2.40 p5 -9.64 {"b":19294,"c":18725,"m":11981}
+P10 L8 X5 BEclose trigclose        mean   1.19 cvar5  -10.58 win 23.67 days 19.414 perDay 0.06 med -3.33 p5 -9.74 {"c":21440,"b":15453,"m":13107}
+P11 L8 X10 BEclose trigclose       mean   1.25 cvar5  -10.60 win 28.25 days 21.827 perDay 0.06 med -8.29 p5 -9.87 {"c":26384,"m":16466,"b":7150}
+P12 L8 X20 BEclose trigclose       mean   1.29 cvar5  -10.65 win 31.23 days 22.977 perDay 0.06 med -8.37 p5 -9.94 {"c":29190,"m":18866,"b":1944}
+G18a La9.4 Lb0.5                     mean   1.24 cvar5  -10.04 win 26.92 days 21.264 perDay 0.06 med -7.16 p5 -9.56 {"c":25772,"H":15768,"b":8460}
+G18b La10.8 Lb1                      mean   1.23 cvar5  -10.16 win 26.73 days 21.117 perDay 0.06 med -6.05 p5 -9.75 {"c":26075,"H":15935,"b":7990}
+G18c La12.2 Lb1.5                    mean   1.24 cvar5  -10.53 win 26.52 days 20.932 perDay 0.06 med -5.12 p5 -10.06 {"c":26474,"H":16074,"b":7452}
+G18d La13.6 Lb2                      mean   1.21 cvar5  -10.92 win 26.22 days 20.713 perDay 0.06 med -4.37 p5 -10.33 {"c":26800,"H":16194,"b":7006}
+G18e Lk2.8 (넓게)                      mean   1.25 cvar5  -17.08 win 25.23 days 20.748 perDay 0.06 med -4.97 p5 -14.43 {"c":26563,"H":13504,"b":9933}
+G26 LT6 d20                          mean   1.31 cvar5  -10.37 win 29.35 days 22.116 perDay 0.06 med -6.70 p5 -9.85 {"c":29381,"H":16818,"b":3801}
+G26 LT6 d15                          mean   1.27 cvar5  -10.31 win 28.59 days 21.574 perDay 0.06 med -6.60 p5 -9.78 {"c":29946,"H":16306,"b":3748}
+G26 LT6 d25                          mean   1.34 cvar5  -10.40 win 29.95 days 22.483 perDay 0.06 med -6.88 p5 -9.90 {"c":28954,"H":17225,"b":3821}
+G26 LT7.5 d20                        mean   1.35 cvar5  -10.38 win 30.53 days  22.67 perDay 0.06 med -7.86 p5 -9.86 {"c":27808,"H":18353,"b":3839}
+G26 LT4 d20                          mean   1.27 cvar5  -10.37 win 27.23 days 21.271 perDay 0.06 med -5.06 p5 -9.85 {"c":31701,"H":14729,"b":3570}
+G26 EARLY loose: La11 then LT8 d5    mean   1.39 cvar5  -10.93 win 30.72 days 22.772 perDay 0.06 med -8.32 p5 -10.30 {"c":27257,"H":18610,"b":4133}
+re S21                               mean  1.380 cvar5 -10.463 win 31.10 days 23.029 perDay 0.06 med -7.88 p5 -9.97 {"c":26721,"H":19436,"b":3843}
+re S28                               mean  1.381 cvar5 -10.457 win 36.12 days 22.631 perDay 0.06 med -7.84 p5 -9.97 {"c":26536,"H":18961,"b":4503}
+re S27                               mean  1.374 cvar5 -10.463 win 31.52 days 23.149 perDay 0.06 med -7.89 p5 -9.97 {"c":27417,"H":19436,"b":3147}
+G34 Lb0.25 La9.2                     mean  1.444 cvar5 -10.682 win 32.61 days 22.941 perDay 0.06 med -8.46 p5 -10.12 {"c":26308,"H":18517,"b":3536,"t":1639}
+G34 Lb0.25 La9.4                     mean  1.462 cvar5 -10.872 win 32.98 days 23.254 perDay 0.06 med -8.57 p5 -10.30 {"c":25886,"H":18868,"b":3593,"t":1653}
+G34 Lb0.75 La10.2                    mean  1.369 cvar5 -10.166 win 31.49 days 22.145 perDay 0.06 med -7.22 p5 -9.75 {"c":27449,"H":18039,"b":3034,"t":1478}
+G34 Lb0.75 La10.4                    mean  1.401 cvar5 -10.354 win 31.92 days 22.469 perDay 0.06 med -7.29 p5 -9.93 {"c":27001,"H":18393,"b":3102,"t":1504}
+G34 Lb1.0 La10.6                     mean  1.331 cvar5 -10.000 win 30.70 days 21.588 perDay 0.06 med -6.64 p5 -9.60 {"c":28311,"H":17620,"b":2694,"t":1375}
+G34 Lb1.0 La10.9                     mean  1.360 cvar5 -10.282 win 31.33 days  22.08 perDay 0.06 med -6.72 p5 -9.88 {"c":27621,"H":18157,"b":2824,"t":1398}
+G34 Lb0.25 La9.0                     mean  1.424 cvar5 -10.488 win 32.20 days 22.611 perDay 0.06 med -8.33 p5 -9.94 {"c":26763,"H":18141,"b":3480,"t":1616}
+G34 Lb0.5 La9.85                     mean  1.406 cvar5 -10.499 win 32.33 days 22.777 perDay 0.06 med -7.88 p5 -10.01 {"c":26559,"H":18530,"b":3341,"t":1570}
+G34 Lb0.75 La10.5                    mean  1.422 cvar5 -10.449 win 32.17 days 22.643 perDay 0.06 med -7.30 p5 -10.03 {"c":26745,"H":18591,"b":3148,"t":1516}
+G34 Lb0 L8.2                         mean  1.405 cvar5 -10.679 win 32.05 days 22.467 perDay 0.06 med -8.50 p5 -10.03 {"c":26986,"H":17755,"b":3596,"t":1663}
+G34 Lb0 L8.0                         mean  1.385 cvar5 -10.483 win 31.60 days 22.118 perDay 0.06 med -8.32 p5 -9.84 {"c":27441,"H":17372,"b":3538,"t":1649}
+G36 floor noOpen                     mean  1.418 cvar5 -10.640 win 32.26 days 22.713 perDay 0.06 med -7.30 p5 -10.13 {"c":26641,"H":18668,"b":3167,"t":1524}
+G36 T25                              mean  1.409 cvar5 -10.450 win 31.48 days 22.833 perDay 0.06 med -7.31 p5 -10.03 {"c":26785,"H":19093,"b":3453,"t":669}
+G36 X12                              mean  1.405 cvar5 -10.452 win 32.38 days 22.785 perDay 0.06 med -7.47 p5 -10.03 {"c":27318,"H":18681,"b":2463,"t":1538}
+G36 X8                               mean  1.419 cvar5 -10.442 win 31.88 days 22.443 perDay 0.06 med -7.03 p5 -10.02 {"c":25972,"H":18475,"b":4076,"t":1477}
+G36 La10.55                          mean  1.434 cvar5 -10.495 win 32.26 days 22.722 perDay 0.06 med -7.33 p5 -10.08 {"c":26643,"H":18670,"b":3165,"t":1522}
+CHK400k S34                          mean  1.491 cvar5 -10.456 win 32.44 days 22.708 perDay 0.07 med -7.33 p5 -10.03 {"c":213838,"H":149503,"b":24677,"t":11982}
+CHK400k La10.55                      mean  1.500 cvar5 -10.501 win 32.54 days 22.788 perDay 0.07 med -7.34 p5 -10.08 {"c":212952,"H":150212,"b":24813,"t":12023}
+CHK400k S29                          mean  1.491 cvar5 -10.453 win 32.55 days 22.773 perDay 0.07 med -7.88 p5 -9.97 {"c":213035,"H":148389,"b":26150,"t":12426}
+CHK400k noBE L8                      mean  1.374 cvar5 -10.641 win 32.32 days 23.328 perDay 0.06 med -8.39 p5 -9.96 {"c":242920,"H":157080}
+대조 마지막 바닥만(본전·트레일링 없음)               mean  1.335 cvar5 -10.475 win 32.34 days 23.599 perDay 0.06 med -7.84 p5 -10.05 {"c":29601,"H":20399}
+대조 마지막 + 모든 회사 본전                    mean  1.239 cvar5 -10.417 win 29.17 days 21.333 perDay 0.06 med -6.36 p5 -10.00 {"c":24922,"H":14836,"b":7790,"t":2452}
+CHK400k 대조 바닥만                       mean  1.418 cvar5 -10.479 win 32.65 days 23.653 perDay 0.06 med -7.83 p5 -10.05 {"c":235943,"H":164057}
