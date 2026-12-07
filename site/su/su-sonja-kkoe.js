@@ -26,6 +26,7 @@ import {seriesOf, sectorText, refillOf} from '/su/su-coval-core.js';
 import {thenNowOf, w100Text} from '/su/su-note-core.js'; // 그때와 지금(주문 1130-1243 · 한눈에 7단 길 바로 아래)
 import {BUY5, ruleOf, buyRule, qtyOf} from '/su/su-buy-core.js'; // 꾀가 사는 법 글 한 곳(주문 1202-2048 — 네 곳이 같이 씀 · 법 = 정산 자료 buy5)
 import {preOf} from '/su/su-buy-core.js'; // 미리 찾은 예비 후보(주문 1207-0851 — 살 차례 맨 아래 · 화면에만)
+import {WAY_NOW, wayEq} from '/su/su-way-now.js'; // 꾀가 회사를 찾는 셈 · 지금 방식 저장(주문 1207-1347 — 12월 7일 s36-v3 · 고치지 않음)
 import {atLine, atDay} from '/su/su-buy-core.js'; // 사고판 때 말(주문 1204-0557 — 산 때 · 판 때를 줄마다 · 날마다 카드에)
 import {WHEN_T, whenOf, whenHm, liveOfD, isLiveDay, heldLab} from '/su/su-when-core.js';
 import {VIEW_API, OWNER_LS, PIN_LS, PIN_RE, VIEWS, VIEW_NAME, VIEW_DO, BTN_T, btnState, btnWait, btnUntil, btnNow, btnDone, btnSaved, TWO_W, twoRows, gapSay, twoCount, IF_T, ifOf, ifLead, ifPick, ifRealSub, ifShadowSub, ifGap, UP_T, upOf, upLine, upPeak, upRowT, upHead, upSoldT, soldWhy, whyCount, KID_T, kidSteps, CUT_T, cut6Of, cutName, cutFrom, cutCount, cutNext, cutDd, cutBest} from '/su/su-view-core.js'; // 두 장부 · 오늘 단추 · 어린이 말 · 판 까닭 한 곳(주문 1205-2005) // 정산 쪽 맨 위 「몇 시 값」 띠 · 들고 있는 것 값 이름(주문 1202-1241)
@@ -341,6 +342,24 @@ function sortBar(ol, K, RB, T) {
   bs.forEach(b => b.addEventListener('click', () => go(b.dataset.sort)));
   return h('div', {class: 'sj-kso', role: 'group', 'aria-label': '줄 세우는 법', 'data-n': String(bs.length)}, ...bs);
 }
+/** 꾀가 회사를 찾는 셈 · 지금 방식(주문 1207-1347 · 사장님 2026-12-07(서울) 13:40 「어떻게 수학적으로 찾는지 각 꾀마다 나열을 해봐 꾀 칸에 말이야 … 지금현재 찾고 있는 방식도 꾀 탭에 지금방식에 저장 시켜줘」 · 13:47 「응」)
+ *  꾀 탭 「여러 꾀가 고른 회사 보기」 아래 — 지금 방식 = su-way-now.js WAY_NOW(12월 7일 저장 · 고치지 않음 · 새 방식이 더 못하면 되돌릴 바탕) · 걸음 넷 · 꾀마다 점수 식 서른여섯(서랍) */
+export const WAY_T = Object.freeze({h2: '꾀가 회사를 찾는 셈', lead: '365곳 가운데 꾀마다 이렇게 찾아요. 이 셈을 「지금 방식」으로 저장했어요.', now: '지금 방식',
+  steps: Object.freeze(['소거 열 가지로 믿을 만한 값만 남겨요.', '꾀 뜻을 일곱 쪽에서 맞대 봐요.', '흉내 내 보기를 2천 번 해서 우연이 아닌지 봐요.', '꾀 점수가 높은 곳부터 일곱 곳까지 골라요.']),
+  eq: '점수 식의 이름은 365곳 안 차례예요. 더하면 클수록, 빼면 작을수록 점수가 높아요.', back: '새 방식이 더 못하면 이 방식으로 되돌릴 수 있어요.', more: '꾀마다 점수 식 서른여섯 보기'});
+function waySec(g) {
+  const W = WAY_NOW;
+  return h('section', {class: 'sj-sec sj-kway', 'aria-label': WAY_T.h2, 'data-rule': W.rule, 'data-saved': W.saved, 'data-mc': String(W.mc.runs * W.mc.paths)},
+    head('셈', '찾는 법', h('h2', {class: 'sj-h2'}, h('span', {class: 'sj-brush', text: WAY_T.h2}))),
+    h('p', {class: 'sj-lead', text: WAY_T.lead}),
+    h('div', {class: 'sj-kwnow'},
+      h('p', {class: 'sj-kwh'}, h('b', {text: WAY_T.now}), h('span', {text: (mday(W.saved) ?? W.saved) + '에 저장했어요'})),
+      h('ol', {class: 'sj-kwst'}, ...WAY_T.steps.map((t, i) => h('li', {'data-step': String(i + 1)}, h('span', {class: 'sj-kwsn', text: String(i + 1)}), h('span', {class: 'sj-kwst1', text: t})))),
+      h('p', {class: 'sj-kweq', text: WAY_T.eq}), h('p', {class: 'sj-kwbk', text: WAY_T.back})),
+    h('details', {class: 'sj-drawer sj-kwmore'}, h('summary', {}, h('span', {class: 'sj-s1', text: WAY_T.more}), chev()),
+      h('ol', {class: 'sj-kwl'}, ...K36.map((k, i) => h('li', {class: 'sj-kwr', 'data-k': k}, h('span', {class: 'sj-kwn', text: String(i + 1)}), h('b', {class: 'sj-kwk', text: g.name?.[k] ?? k}), h('span', {class: 'sj-kwf', text: wayEq(W, k) ?? ''}))))),
+    endSeal('셈'));
+}
 export async function vKkoeAll(X) {
   const [T, {S}, D] = await Promise.all([load21(X.get), X.base(), Promise.resolve(X.get(DST)).catch(() => null)]), g = await g36Of(X, T);
   const RB = rankOf(T), sun = okSun(T?.sun) ? T.sun : null;
@@ -379,6 +398,7 @@ export async function vKkoeAll(X) {
     ...body,
     ...homeTwo, // 차례(또는 여섯 묶음) 바로 뒤 · 「여러 꾀가 고른 회사 보기」 앞(주문 1129-1955)
     h('section', {class: 'sj-sec sj-pkin'}, goLink('#/o', '여러 꾀가 고른 회사 보기')), // 주문 1120-0950
+    waySec(g), // 꾀가 회사를 찾는 셈 · 지금 방식(주문 1207-1347 — 「여러 꾀가 고른 회사」 아래 · 검사 52 의 차례는 그대로)
     h('p', {class: 'sj-safe sj-sec', text: '꾀 이름과 뜻은 옛 책에 나온 그대로예요. 차례는 지난 기록으로 정했어요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.'}),
     endSec(day(T?.asOf?.board), gotOf(S))];
   return frame({title: '서른여섯 꾀', page: 'kkoes', kids, tab: 1, lc: X.cur?.()?.code ?? null,

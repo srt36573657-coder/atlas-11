@@ -4534,6 +4534,50 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     await ctx.close();
   }
 }
+{ // 74 꾀가 회사를 찾는 셈 · 지금 방식(주문 1207-1347 · 사장님 2026-12-07(서울) 13:40 「어떻게 수학적으로 찾는지 각 꾀마다 나열을 해봐 꾀 칸에 말이야 … 지금현재 찾고 있는 방식도 꾀 탭에 지금방식에 저장 시켜줘」 · 13:47 「응」)
+  //   가) 꾀 탭 #/k — 「여러 꾀가 고른 회사 보기」 바로 아래 칸 하나 · 지금 방식 = 저장소 site/su/su-way-now.js(굳힌 s36-v3 · 시험 su-way 가 su21_s36_now.py --defs 와 맞댐)
+  //       걸음 넷 · 꾀마다 점수 식 서른여섯(이 검사가 따로 만든 글 · 더하면 + · 빼면 − · 이름 = 식 이름) · 꾀 이름 = 서른여섯 꾀 바탕 글 · 서랍 48 · 글 17 · 넘침 0 · 낱말 매수 · 매도 · 추천 · % 0
+  //   나) 영어판 — 그 칸 한국어 0
+  const W = '74 ', WN = await import(new URL('../../../site/su/su-way-now.js', import.meta.url)).then(m => m.WAY_NOW).catch(() => null);
+  const eqW = k => { const m = WN?.mix?.[k]; return Array.isArray(m) && m.length ? '점수 = ' + m.map(([e, d], i) => (d === 1 ? (i ? '+ ' : '') : '− ') + (WN.eq?.[e]?.[2] ?? e)).join(' ') : ''; };
+  const K74 = Array.from({length: 36}, (_, i) => 'g' + String(i + 1).padStart(2, '0'));
+  const want74 = {rule: 's36-v3', saved: '2026-12-07', mc: '2000', h2: '꾀가 회사를 찾는 셈', lead: '365곳 가운데 꾀마다 이렇게 찾아요. 이 셈을 「지금 방식」으로 저장했어요.', now: ['지금 방식', '12월 7일에 저장했어요'],
+    steps: ['소거 열 가지로 믿을 만한 값만 남겨요.', '꾀 뜻을 일곱 쪽에서 맞대 봐요.', '흉내 내 보기를 2천 번 해서 우연이 아닌지 봐요.', '꾀 점수가 높은 곳부터 일곱 곳까지 골라요.'],
+    eq: '점수 식의 이름은 365곳 안 차례예요. 더하면 클수록, 빼면 작을수록 점수가 높아요.', back: '새 방식이 더 못하면 이 방식으로 되돌릴 수 있어요.', more: '꾀마다 점수 식 서른여섯 보기',
+    rows: K74.map((k, i) => [k, String(i + 1), S36C.NAME?.[k] ?? k, eqW(k)])};
+  const okWN = !!WN && WN.rule === 's36-v3' && WN.saved === '2026-12-07' && WN.mc?.runs * WN.mc?.paths === 2000 && WN.cut?.length === 10 && WN.angles?.length === 7 && K74.every(k => eqW(k));
+  for (const width of [390, 320]) {
+    const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await open(p, '#/k');
+    await p.waitForSelector('#su main.sj-page[data-page="kkoes"] > section.sj-kway', {timeout: 20000}).catch(() => {});
+    const sm = await p.$('#su section.sj-kway details.sj-kwmore > summary'); if (sm) { await sm.click().catch(() => {}); await p.waitForTimeout(250); }
+    const g = await p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), m = document.querySelector('#su main.sj-page[data-page="kkoes"]'), s = m?.querySelector(':scope > section.sj-kway');
+      const shown = s ? [...s.querySelectorAll('*')].filter(e => e.getBoundingClientRect().height > 0 && [...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim())) : [];
+      return {n: m ? m.querySelectorAll(':scope > section.sj-kway').length : 0, prev: s?.previousElementSibling ? [...s.previousElementSibling.classList].join('.') : '', rule: s?.dataset.rule ?? '', saved: s?.dataset.saved ?? '', mc: s?.dataset.mc ?? '',
+        h2: t(s?.querySelector('h2')), lead: t(s?.querySelector(':scope > p.sj-lead')), now: [t(s?.querySelector('.sj-kwh > b')), t(s?.querySelector('.sj-kwh > span'))], steps: [...(s?.querySelectorAll('ol.sj-kwst > li') ?? [])].map(li => t(li.querySelector('.sj-kwst1'))),
+        eq: t(s?.querySelector('p.sj-kweq')), back: t(s?.querySelector('p.sj-kwbk')), more: t(s?.querySelector('details.sj-kwmore > summary')), open: !!s?.querySelector('details.sj-kwmore')?.open,
+        sumH: Math.round(s?.querySelector('details.sj-kwmore > summary')?.getBoundingClientRect().height ?? 0),
+        rows: [...(s?.querySelectorAll('ol.sj-kwl > li.sj-kwr') ?? [])].map(li => [li.dataset.k ?? '', t(li.querySelector('.sj-kwn')), t(li.querySelector('.sj-kwk')), t(li.querySelector('.sj-kwf'))]),
+        fs: shown.length ? Math.min(...shown.map(e => parseFloat(getComputedStyle(e).fontSize))) : 0, over: document.documentElement.scrollWidth - innerWidth, text: s?.innerText ?? ''}; });
+    const fix = a => JSON.stringify(a);
+    check(okWN && g.n === 1 && /\bsj-pkin\b/.test(g.prev) && g.rule === want74.rule && g.saved === want74.saved && g.mc === want74.mc && g.h2 === want74.h2 && g.lead === want74.lead && fix(g.now) === fix(want74.now) && fix(g.steps) === fix(want74.steps)
+      && g.eq === want74.eq && g.back === want74.back && g.more === want74.more && g.open && g.sumH >= 47.5 && fix(g.rows) === fix(want74.rows) && g.fs >= 16.95 && g.over <= 0 && !/%|매수|매도|추천/.test(g.text) && !errs.length,
+      W + width + ' 가) 꾀 탭 「꾀가 회사를 찾는 셈」 — 「여러 꾀가 고른 회사 보기」 바로 아래 · 지금 방식(굳힌 s36-v3 · 12월 7일 저장 · 흉내 내 보기 2천 번) · 걸음 넷 · 꾀마다 점수 식 서른여섯(따로 만든 글) · 서랍 48 · 글 17 · 넘침 0',
+      JSON.stringify({okWN, g: {...g, text: undefined, rows: g.rows.slice(0, 3)}, want: {...want74, rows: want74.rows.slice(0, 3)}, diff: g.rows.findIndex((r, i) => fix(r) !== fix(want74.rows[i])), errs: errs.slice(0, 2)}).slice(0, 1400));
+    await ctx.close();
+  }
+  { // 나) 영어판
+    const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await p.goto(base + '/su/?hl=en&v=' + Date.now() + '#/k', {waitUntil: 'networkidle'}).catch(() => {}); await p.waitForSelector('#su section.sj-kway', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(600);
+    const e = await p.evaluate(() => { const H = /[가-힣]/, out = []; const s = document.querySelector('#su section.sj-kway'); if (!s) return {has: false, left: []};
+      const w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (t && H.test(t) && !n.parentElement.closest('script, style, [data-proper], [aria-hidden="true"]')) out.push(t.slice(0, 40)); }
+      return {has: true, lang: document.documentElement.lang, left: out, rows: s.querySelectorAll('li.sj-kwr').length, f1: s.querySelector('li.sj-kwr .sj-kwf')?.textContent ?? ''}; });
+    check(e.has && e.lang === 'en' && !e.left.length && e.rows === 36 && /^Score = /.test(e.f1) && !errs.length, W + '나) 영어판 #/k 「꾀가 회사를 찾는 셈」 — 한국어 0 · 점수 식 서른여섯 · 「Score =」', JSON.stringify({...e, errs: errs.slice(0, 2)}).slice(0, 500));
+    await ctx.close();
+  }
+}
 await browser.close();
 R.ok = R.counts.fail === 0;
 console.log(`손자병법 두 길 검사 — 통과 ${R.counts.pass} · 실패 ${R.counts.fail}`);

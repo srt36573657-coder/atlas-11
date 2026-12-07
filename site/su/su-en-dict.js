@@ -159,6 +159,17 @@ export const EX = Object.freeze({
 "막대를 누르면 그날 숫자": "tap a bar for that day's numbers",
 "살 차례": "To buy",
 "미리 찾은 예비 후보": "Candidates found early",
+"꾀가 회사를 찾는 셈": "How each stratagem finds companies",
+"365곳 가운데 꾀마다 이렇게 찾아요. 이 셈을 「지금 방식」으로 저장했어요.": "Out of 365 companies, each stratagem finds companies this way. This method is saved as the current method.",
+"지금 방식": "Current method",
+"찾는 법": "How it finds",
+"소거 열 가지로 믿을 만한 값만 남겨요.": "Ten elimination rules keep only reliable prices.",
+"꾀 뜻을 일곱 쪽에서 맞대 봐요.": "Each stratagem's meaning is checked from seven angles.",
+"흉내 내 보기를 2천 번 해서 우연이 아닌지 봐요.": "2,000 simulations check that it is not just chance.",
+"꾀 점수가 높은 곳부터 일곱 곳까지 골라요.": "Up to seven companies with the highest stratagem score are picked.",
+"점수 식의 이름은 365곳 안 차례예요. 더하면 클수록, 빼면 작을수록 점수가 높아요.": "Each name in a score formula is a rank among the 365 companies. A plus term scores higher when larger; a minus term scores higher when smaller.",
+"새 방식이 더 못하면 이 방식으로 되돌릴 수 있어요.": "If the new method does worse, we can return to this method.",
+"꾀마다 점수 식 서른여섯 보기": "See all 36 score formulas",
 "사는 날 오후 3시 바로 전에 사면 산 곳에 「샀어요」를 붙여요.": "When it buys just before 3 PM on the buying day, the bought companies get a tag.",
 "사는 날 이틀 전에 꾀가 고른 회사를 모두 예비 후보로 적어요.": "Every company the stratagems picked two trading days before a buying day is listed as a candidate.",
 "꾀가 많이 고른 회사가 위예요. 같으면 지난 기록이 높은 회사가 위예요. 점 하나가 꾀 하나예요.": "Companies picked by more stratagems are higher. On a tie, the better past record is higher. One dot is one stratagem.",
@@ -1544,3 +1555,9 @@ export const DO_WORDS = Object.freeze({
 "택배": "parcel delivery", "은행": "a bank", "인터넷 서비스": "internet services", "게임": "games", "휴대폰 게임": "mobile games", "컴퓨터 게임": "PC games", "영화": "movies", "드라마": "TV dramas", "광고": "advertising",
 "보험": "insurance", "도시가스": "city gas", "면세품": "duty-free goods", "여행 상품": "travel packages", "여러 회사": "several companies", "여러 금융 회사": "several financial companies"
 });
+/** 점수 식 이름(주문 1207-1347 · 꾀 탭 「꾀가 회사를 찾는 셈」 — su-way-now.js eq 이름) */
+export const EQN_EN = Object.freeze({'하루 오름': '1-day rise', '어제 오름': "yesterday's rise", '닷새 오름': '5-day rise', '한 달 오름': '1-month rise', '석 달 오름': '3-month rise', '반년 오름': '6-month rise',
+  '바닥에서 오름': 'rebound from the low', '반년 보통 값 위': 'above the 6-month average', '오른 날 수': 'up days', '잇단 오름': 'up streak', '분야 오름': 'sector rise',
+  '닷새 흔들림': '5-day swings', '한 달 흔들림': '1-month swings', '앞 석 달 흔들림': 'earlier 3-month swings', '두 달 폭': '2-month range', '한 달 폭': '1-month range', '흔들림 바뀜': 'change in swings',
+  '분야보다 닷새': '5 days vs sector', '분야보다 한 달': '1 month vs sector', '1등보다 석 달': '3 months vs sector leader', '시장 내린 날': 'market down days', '분야 닮음': 'moves with sector', '시장 닮음': 'moves with market',
+  '오늘 쏠림': "today's crowding", '닷새 쏠림': '5-day crowding', '한 달 쏠림': '1-month crowding', '들뜸': 'jumps', '기억': 'near the yearly high'});

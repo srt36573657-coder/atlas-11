@@ -2825,3 +2825,17 @@ html.sj-on #su .sj-predot i.off { background: #D5DFDB; }
 html.sj-on #su .sj-pre[hidden] { display: none; }
 /* 사는 날에 실제로 산 곳(주문 1207-1241) — 예비 후보 줄의 「샀어요」 표 */
 html.sj-on #su .sj-preb { flex: none; padding: 2px 8px; border-radius: 10px; background: #20323A; color: #FFFFFF; font-size: 1.0625rem; font-weight: 800; line-height: 1.4; white-space: nowrap; }
+/* 꾀가 회사를 찾는 셈 · 지금 방식(주문 1207-1347) — 꾀 탭 「여러 꾀가 고른 회사 보기」 아래 · 걸음 넷 · 꾀마다 점수 식(서랍) */
+html.sj-on #su .sj-kwnow { margin: 12px 0 0; padding: 14px; border-radius: 14px; background: #E9F1EE; }
+html.sj-on #su .sj-kwh { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+html.sj-on #su .sj-kwh b { color: #20323A; font-size: 1.25rem; font-weight: 800; }
+html.sj-on #su .sj-kwh span { color: #3A3A3C; font-size: 1.0625rem; }
+html.sj-on #su ol.sj-kwst { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+html.sj-on #su ol.sj-kwst li { display: flex; gap: 10px; align-items: flex-start; color: #20323A; font-size: 1.0625rem; line-height: 1.5; }
+html.sj-on #su .sj-kwsn { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.8em; height: 1.8em; border-radius: 50%; background: #20323A; color: #FFFFFF; font-size: 1.0625rem; font-weight: 800; }
+html.sj-on #su .sj-kweq, html.sj-on #su .sj-kwbk { margin: 10px 0 0; color: #3A3A3C; font-size: 1.0625rem; line-height: 1.5; }
+html.sj-on #su ol.sj-kwl { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid #DCE6E2; }
+html.sj-on #su li.sj-kwr { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid #E6EEEB; }
+html.sj-on #su .sj-kwn { grid-row: span 2; color: #8A5A12; font-size: 1.0625rem; font-weight: 800; text-align: right; }
+html.sj-on #su .sj-kwk { color: #20323A; font-size: 1.125rem; font-weight: 800; }
+html.sj-on #su .sj-kwf { color: #3A3A3C; font-size: 1.0625rem; line-height: 1.5; overflow-wrap: anywhere; }
