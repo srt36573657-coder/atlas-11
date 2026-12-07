@@ -1,17 +1,17 @@
 {
- "when": "2026-12-07T15:17:28.128Z",
+ "when": "2026-12-07T15:52:19.700Z",
  "base": "https://aaa7377.com",
- "sec": 63,
+ "sec": 34,
  "xCodes": 1750,
  "all": true,
  "time": {
-  "old": 18.6,
-  "new": 40.9,
-  "wall": 63.5,
+  "old": 10.6,
+  "new": 20.7,
+  "wall": 33.6,
   "opensOld": 1765,
   "opensNew": 1824,
-  "oldPct": 29.3,
-  "oldShare": 31.3
+  "oldPct": 31.5,
+  "oldShare": 33.8
  },
  "net": {
   "req": 6,
