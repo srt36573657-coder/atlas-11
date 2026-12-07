@@ -4381,15 +4381,16 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   const TD72 = Array.isArray(D72?.sell?.px?.d) ? D72.sell.px.d : [], at72 = new Map(TD72.map((d, i) => [d, i])), q72 = D72?.qty ?? 10, real72 = Array.isArray(D72?.sell?.s) ? D72.sell.s : [], days72 = D72?.sell?.days ?? {};
   const px72 = (c, t) => { const j = at72.get(t), a = D72?.sell?.px?.c?.[c]; return j == null || !Array.isArray(a) || !(a[j] > 0) ? null : a[j]; }, op72 = (c, t) => (D72?.sell?.op?.[c]?.[t] > 0 ? D72.sell.op[c][t] : null);
   const close72 = (c, t, d0, buy) => { let v = buy; for (const x of TD72) if (x >= d0 && x <= t && px72(c, x)) v = px72(c, x); return v; };
+  const lvS72 = /^\d{4}-\d{2}-\d{2}$/.test(D72?.live?.day ?? '') ? D72.live.day : null, pxS72 = (c, t) => (t === lvS72 ? null : px72(c, t)); // 장 중 그날 값(정산 자료 live — sell.px 끝 점)은 종가가 아님 — 판 셈을 다시 셀 때는 안 씀(사이트 판 셈은 종가로 · 9시 시초가 판 것은 그대로 · 주문 1207-1125)
   const itW = [];
   (D72?.buys ?? []).forEach((b, i) => { if (!Array.isArray(b) || !KR72.test(K72[b[1]] ?? '') || !(b[3] > 0)) return; const x = real72[i]; if (!Array.isArray(x) || !(x[0] === 'h' || x[1] > FROM72)) return; itW.push([i, b[0] > FROM72 ? b[3] : close72(b[2], FROM72, b[0], b[3])]); });
   const okIt = okC && JSON.stringify(itW) === JSON.stringify(C72.it);
   const one72 = (b, L) => { const [d, ki, code, buy, hm] = b, n = days72[K72[ki]], i0 = at72.get(d); if (!(n >= 1) || i0 == null) return null;
     let due = null, lD = null, lV = null, lK = 0;
-    if (hm === '14:59') { const v0 = px72(code, d); if (v0) { lD = d; lV = v0; if (d >= FROM72 && v0 * 100 <= buy * L) due = 'c'; } }
+    if (hm === '14:59') { const v0 = pxS72(code, d); if (v0) { lD = d; lV = v0; if (d >= FROM72 && v0 * 100 <= buy * L) due = 'c'; } }
     for (let k = 1; i0 + k < TD72.length; k++) { const t = TD72[i0 + k];
-      if (t >= FROM72) { if (!due && k >= n) due = 'd'; if (due && op72(code, t)) return [due, t, op72(code, t), k, '09:00']; const v = px72(code, t); if (!v) continue; lD = t; lV = v; lK = k; if (!due && v * 100 <= buy * L) due = 'c'; }
-      else { const v = px72(code, t); if (v) { lD = t; lV = v; lK = k; } } } // 12월 4일 앞 — 들고 있던 것(88원 줄로 안 판 것)만이라 값만 따라감
+      if (t >= FROM72) { if (!due && k >= n) due = 'd'; if (due && op72(code, t)) return [due, t, op72(code, t), k, '09:00']; const v = pxS72(code, t); if (!v) continue; lD = t; lV = v; lK = k; if (!due && v * 100 <= buy * L) due = 'c'; }
+      else { const v = pxS72(code, t); if (v) { lD = t; lV = v; lK = k; } } } // 12월 4일 앞 — 들고 있던 것(88원 줄로 안 판 것)만이라 값만 따라감
     return due ? ['h', lD ?? d, lV ?? buy, lK, null, due] : ['h', lD ?? d, lV ?? buy, lK]; };
   const downs72 = Object.entries(D72?.view?.days ?? {}).filter(([, v]) => v === 'down').map(([d]) => d).sort(), bad72 = [];
   const zOf = (j, k) => C72?.z?.[j]?.[k] ?? real72[C72?.it?.[k]?.[0]] ?? null;
