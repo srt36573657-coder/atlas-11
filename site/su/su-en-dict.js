@@ -1397,7 +1397,29 @@ export const EX = Object.freeze({
 "엿보러 온 적을 내 편으로 돌리는 그림": "Turning an enemy spy to your side",
 "스스로 다쳐 머리에 붕대를 감은 그림": "A self-inflicted injury with a bandaged head",
 "배 세 척을 고리로 줄줄이 잇는 그림": "Three boats chained together in a row",
-"고개 너머로 달아나는 그림": "Running away over the hill"
+"고개 너머로 달아나는 그림": "Running away over the hill",
+// 새 파는 법(주문 1207-2144 · 사장님 2026-12-07(서울) 21:44 「응」) — 이렇게 사고 팔아요 · 어린이 말 · 단추 · 두 장부 · 팔 차례 · 7단 기록
+"3. 한 시간마다 봐요": "3. Check every hour",
+"4. 12프로 내리면 팔아요": "4. Sell after a 12% drop",
+"5. 오른 뒤 5프로 내리면 팔아요": "5. Sell after a 5% drop from the high",
+"6. 정한 날에 팔아요": "6. Sell on the set day",
+"7. 「내릴 것 같다」면 팔아요": "7. Sell after “Likely to fall”",
+"장날 아침 9시부터 오후 4시까지 한 시간마다 값을 봐요. 아래 네 가지 가운데 먼저 닿는 것으로 팔아요.": "On trading days it checks the price every hour from 9 AM to 4 PM. It sells by whichever of the four rules below comes first.",
+"산 값보다 12프로 내려가면 바로 그 값에 팔아요. 100원에 샀으면 88원이에요.": "If the price falls 12% below the buy price, it sells right away at that price. Bought at ₩100, that is ₩88.",
+"산 뒤 오른 적이 있으면 가장 높았던 값을 기억해요. 그 값보다 5프로 내려가면 바로 팔아요. 번 것을 지키는 법이에요.": "If the price has risen since buying, it remembers the highest price. If the price falls 5% below that, it sells right away. This protects the gain.",
+"사장님이 「내릴 것 같다」를 누르면 다음 장날 아침 9시에 팔아요. 산 꾀가 다섯 이하인 회사만이에요.": "When “Likely to fall” is pressed, it sells at 9 AM on the next trading day. Only companies bought by five or fewer stratagems.",
+"더 사기로 산 것은 정한 날이 없어요. 나머지 세 가지로 팔아요.": "Extra buys have no set day. They sell by the other three rules.",
+"장날 한 시간마다 값을 봐요.": "On trading days it checks the price every hour.",
+"산 값보다 12프로 내려가면 바로 팔아요.": "If the price falls 12% below the buy price, it sells right away.",
+"오른 뒤 가장 높았던 값보다 5프로 내려가면 바로 팔아요.": "After a rise, if the price falls 5% below its highest, it sells right away.",
+"「내릴 것 같다」를 누르면 다음 날 아침 9시에 팔아요.": "If “Likely to fall” is pressed, it sells at 9 AM the next day.",
+"더 사기로 산 것은 정한 날 없이 팔아요.": "Extra buys sell without a set day.",
+"12프로 내리거나 오른 뒤 5프로 내리면 모두 팔아요.": "It sells all after a 12% drop, or a 5% drop from the high after a rise.",
+"정한 날에 팔고, 12프로나 오른 뒤 5프로 내리면 팔아요": "Sells on the set day, or after a 12% drop or a 5% drop from the high",
+"정한 날이 되거나 값이 내려 판 것": "Sold on the set day or after a drop",
+"장날 한 시간마다 값을 봐요. 산 값보다 12프로 내려가면 바로 팔아요. 오른 뒤 가장 높았던 값보다 5프로 내려가도 바로 팔아요. 파는 날이 오기 전이라도 그때 팔아요.": "On trading days it checks the price every hour. If the price falls 12% below the buy price, it sells right away. After a rise, if the price falls 5% below its highest, it also sells right away, even before the selling day.",
+"정한 날 · 88원 줄 밑 · 가장 높았던 값": "Set day · Below 88% line · From the high",
+"정한 날 · 88원 줄 밑 · 가장 높았던 값 · 내릴 것 같다": "Set day · Below 88% line · From the high · Likely to fall"
 });
 export const NAMES_KO = Object.freeze({
 "몰래 바다 건너기": "Cross the Sea in Secret",

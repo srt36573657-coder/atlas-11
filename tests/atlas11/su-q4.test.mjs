@@ -22,7 +22,7 @@ test('sellOne all — 옛 셈 날도 그 줄로 · all 없으면 88원 줄 그�
 
 test('sellsOf c7 — 88원 줄은 진짜 장부 s 그대로 · 다른 줄은 all · 「내릴 것 같다」도 같음', () => {
   const t = fs.readFileSync(new URL('../../scripts/atlas11/next/su21_settle.mjs', import.meta.url), 'utf8');
-  assert.ok(t.includes("const sL = L === SELL_CUT ? s : buys.map(") && t.includes('cut: L, all: true}') && t.includes('if (X && L !== SELL_CUT) viewPass(B, buys, sL, tdays, X);'));
+  assert.ok(t.includes("const sL = L === SELL_CUT ? s : buys.map(") && t.includes('T0(code, hm, {cut: L, all: true})') && t.includes('if (XV && L !== SELL_CUT) viewPass(B, buys, sL, tdays, XV);')); // 새 파는 법(주문 1207-2144) — 줄마다 같은 셈 때(T0 · XV)
   assert.ok(t.includes('out.c7 = {rule: C7.rule, lines: [...C7.lines], base: SELL_CUT, from: tt.days[0] ?? null'));
 });
 
