@@ -15,7 +15,7 @@
   "323280",
   "000040"
  ],
- "made": "2026-12-07T16:55:56.630Z",
+ "made": "2026-12-07T17:34:03.059Z",
  "shard": "all/3",
  "units": {
   "total": 2562,
@@ -36,17 +36,17 @@
    }
   }
  },
- "sec": 216,
- "secondsSum": 643,
+ "sec": 174,
+ "secondsSum": 516,
  "time": {
-  "old": 262.7,
-  "new": 483.1,
-  "wall": 215.8,
-  "wallSum": 642.5,
+  "old": 173.3,
+  "new": 386.3,
+  "wall": 173.9,
+  "wallSum": 515.6,
   "opensOld": 25569,
   "opensNew": 33282,
-  "oldPct": 40.9,
-  "oldShare": 35.2
+  "oldPct": 33.6,
+  "oldShare": 31
  },
  "net": {
   "req": 2566,
@@ -84,7 +84,7 @@
    "shard": "1/3",
    "ok": true,
    "fails": 0,
-   "seconds": 213,
+   "seconds": 171,
    "mine": 854,
    "kinds": {
     "c": 853,
@@ -96,7 +96,7 @@
    "shard": "2/3",
    "ok": true,
    "fails": 0,
-   "seconds": 214,
+   "seconds": 171,
    "mine": 854,
    "kinds": {
     "c": 852,
@@ -108,7 +108,7 @@
    "shard": "3/3",
    "ok": true,
    "fails": 0,
-   "seconds": 216,
+   "seconds": 174,
    "mine": 854,
    "kinds": {
     "c": 852,

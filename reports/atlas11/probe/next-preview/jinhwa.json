@@ -1,6 +1,6 @@
 {
  "schema": "kkolttori-check-jinhwa-1",
- "at": "2026-12-07T16:35:26.439Z",
+ "at": "2026-12-07T17:14:57.151Z",
  "base": "http://127.0.0.1:8826",
  "mode": "local",
  "all": true,
@@ -177,6 +177,6 @@
    "pics": 495.59375
   }
  },
- "seconds": 45.3,
+ "seconds": 65.9,
  "ok": true
 }
