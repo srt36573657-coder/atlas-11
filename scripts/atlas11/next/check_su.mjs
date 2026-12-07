@@ -819,13 +819,13 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   //   가) 거른 법 s36-v2(흉내 내 보기 200번씩 10번 · 소거 열 가지 · 꾀 뜻 일곱 가지) · 꾀마다 걸러진 수(셋 다 ≤ 하나하나 · 고른 곳 = 셋 다와 7 가운데 작은 것 = 목록 수) · 빈 꾀 = 꾀 뜻에 맞는 곳 없음(채우지 않음)
   //   나) 꾀 뜻 = 고른 회사 — 한 달 값 21개(꾀 칸 꺾은선 = 꾀를 고른 값)로 잴 수 있는 꾀마다(한 달 · 닷새 · 오늘 방향 · 스무 날 높낮이) 고른 곳이 모두 맞음
   //   다) 큰 갈래 다섯 — 고른 회사를 갈래(ind)로 모아 회사가 많은 차례(같으면 꾀 답에 나온 번 · 이름) · 한 달 100원이 평균(넷째 자리) · 오른 곳 · 내린 곳 · 회사(나온 번 · 번호 차례) · 갈래 이름 영어 0
-  const PICK28 = 's36-v3', P28 = same ? G36.pick ?? null : null, v2 = P28?.rule === PICK28, NONE28 = '꾀 뜻에 맞는 곳이 없어 고르지 않음'; // v2 = 지금 거른 법(주문 1116-2134 부터 s36-v3 — 세 거름은 그대로 · 차례 = 꾀 점수)
+  const PICK28 = 's36-v4', P28 = same ? G36.pick ?? null : null, v2 = P28?.rule === PICK28, NONE28 = '꾀 뜻에 맞는 곳이 없어 고르지 않음'; // v2 = 지금 거른 법(주문 1116-2134 부터 s36-v3 — 세 거름은 그대로 · 차례 = 꾀 점수)
   const FUN28 = k => { const f = v2 ? G36.funnel?.[k] : null, L = same ? G36.lists[k] : null;
     return f && ['n', 'cut', 'mean', 'mc', 'all', 'k'].every(x => Number.isInteger(f[x]) && f[x] >= 0) && f.all <= Math.min(f.cut, f.mean, f.mc) && Math.max(f.cut, f.mean, f.mc) <= f.n && f.k === Math.min(7, f.all) && Array.isArray(L) && L.length === f.k ? f : null; };
   const volMiss28 = k => G36?.by?.[k] === 'vol' && /거래량/.test(G36?.why?.[k] ?? '') && !G36.lists[k].length;
   const funBad = !same || !v2 ? [] : K36.filter(k => !(FUN28(k) || volMiss28(k)) || (!G36.lists[k].length && !(G36.why?.[k] === NONE28 || volMiss28(k))));
   check(!same || (v2 && P28.runs === 10 && P28.paths === 200 && Array.isArray(P28.cut) && P28.cut.length === 10 && P28.cut.every(t => typeof t === 'string' && t && !/[A-Za-z%]/.test(t)) && Array.isArray(P28.angles) && P28.angles.length === 7 && !funBad.length),
-    '㉘ 세 거름 자료(주문 1116-1539 · 1116-2134) — 거른 법 s36-v3(흉내 내 보기 200번씩 10번 · 소거 열 가지 · 꾀 뜻 일곱 가지) · 꾀마다 걸러진 수 · 고른 곳 = 셋 다와 7 가운데 작은 것 = 목록 수 · 빈 꾀는 채우지 않음', JSON.stringify({rule: P28?.rule ?? null, runs: P28?.runs ?? null, paths: P28?.paths ?? null, bad: funBad.slice(0, 4)}));
+    '㉘ 세 거름 자료(주문 1116-1539 · 1116-2134 · 1207-1347) — 거른 법 s36-v4(흉내 내 보기 200번씩 10번 · 소거 열 가지 · 꾀 뜻 일곱 가지) · 꾀마다 걸러진 수 · 고른 곳 = 셋 다와 7 가운데 작은 것 = 목록 수 · 빈 꾀는 채우지 않음', JSON.stringify({rule: P28?.rule ?? null, runs: P28?.runs ?? null, paths: P28?.paths ?? null, bad: funBad.slice(0, 4)}));
   const mm28 = c => { const v = spW36(c); if (!v) return null; let st = 0; for (let i = 20; i > 0 && v[i] > v[i - 1]; i--) st++; const w20 = v.slice(1);
     return {r20: v[20] / v[0] - 1, r5: v[20] / v[15] - 1, r5p: v[15] / v[10] - 1, r1: v[20] / v[19] - 1, r1p: v[19] / v[18] - 1, up: w20.filter((x, i) => x > v[i]).length, hi: Math.max(...w20), lo: Math.min(...w20), st, v}; };
   const COND28 = {g01: x => x.r20 > 0, g02: x => x.r5 > 0, g03: x => x.r20 > 0, g04: x => x.r5 > 0, g06: x => x.r1 > 0 && x.r1p < 0, g07: x => x.r1 > 0, g08: x => Math.abs(Math.log(1 + x.r20)) < 0.05,
@@ -837,7 +837,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   // 라) 꾀 점수(주문 1116-2134 · 사장님 2026-11-16(마카오) 20:34 「이 방정식을 36걔 병법에 올려라 각 방에 맞게 … 이헎개 해서 찾아낸 종목이라고 하라」)
   //   여섯 식 · 꾀마다 섞은 식 = 화면 바탕 글(su-sonja-36.js EQ36 · MIX36) · 꾀마다 수학 하나 이상 + 정서 하나 이상 · 고른 곳마다 꾀 점수 = 식마다 차례(큰 곳 그대로 · 작은 곳 1 − 차례)의 평균 · 목록 = 점수 높은 차례
   //   꺾은선(꾀를 고른 값)으로 잴 수 있는 식 값(한 달 · 닷새 · 하루 · 어제 오름 · 들뜸 · 한 달 흔들림 · 한 달 폭 · 바닥에서 오름 · 오른 날 수) = 이 검사가 따로 셈(꾀를 고른 날 = 판 날일 때)
-  const MX28 = same && v2 && G36.mix?.rule === 'mix-v1' ? G36.mix : null, mxBad = []; let mxN = 0;
+  const MX28 = same && v2 && G36.mix?.rule === 'mix-v2' ? G36.mix : null, mxBad = []; let mxN = 0; // 식마다 무게(주문 1207-1347 · 새 방식)
   if (same && v2) {
     if (!MX28) mxBad.push('mix 없음');
     else {
@@ -846,12 +846,12 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
       if (JSON.stringify(RC) !== JSON.stringify(S36C.MIX36)) mxBad.push('섞은 식 ≠ 바탕 글');
       for (const k of K36) {
         const mx = RC?.[k];
-        if (!Array.isArray(mx) || !mx.length || !mx.every(([e, d]) => Array.isArray(EQ?.[e]) && (d === 1 || d === -1)) || !mx.some(([e]) => EQ[e][0] === '수학') || !mx.some(([e]) => EQ[e][0] === '정서')) { mxBad.push(k + ' 섞은 식'); continue; }
+        if (!Array.isArray(mx) || !mx.length || !mx.every(([e, d, w]) => Array.isArray(EQ?.[e]) && (d === 1 || d === -1) && w > 0) || !mx.some(([e]) => EQ[e][0] === '수학') || !mx.some(([e]) => EQ[e][0] === '정서')) { mxBad.push(k + ' 섞은 식'); continue; }
         let prev = Infinity;
         for (const c of G36.lists[k]) {
           const r = MX28.val?.[k]?.[c.code];
           if (!Array.isArray(r) || r.length !== 3 || !Array.isArray(r[1]) || !Array.isArray(r[2]) || r[1].length !== mx.length || r[2].length !== mx.length) { mxBad.push(k + ' ' + c.name + ' 값 없음'); break; }
-          const sc = mx.reduce((a, [, d], i) => a + (d > 0 ? r[1][i] : 1 - r[1][i]), 0) / mx.length;
+          const sc = mx.reduce((a, [, d, w], i) => a + w * (d > 0 ? r[1][i] : 1 - r[1][i]), 0) / mx.reduce((a, [, , w]) => a + w, 0); // 무게로 더한 값 ÷ 무게 합(주문 1207-1347)
           if (!(Math.abs(sc - r[0]) < 2e-4) || !r[1].every(q => q >= 0 && q <= 1)) mxBad.push(k + ' ' + c.name + ' 점수');
           if (r[0] > prev + 1e-9) mxBad.push(k + ' 차례'); prev = r[0];
           const v = lineOk ? spW36(c) : null; if (!v) continue; mxN++;
@@ -4540,12 +4540,19 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   //   나) 영어판 — 그 칸 한국어 0
   const W = '74 ', WN = await import(new URL('../../../site/su/su-way-now.js', import.meta.url)).then(m => m.WAY_NOW).catch(() => null);
   const eqW = k => { const m = WN?.mix?.[k]; return Array.isArray(m) && m.length ? '점수 = ' + m.map(([e, d], i) => (d === 1 ? (i ? '+ ' : '') : '− ') + (WN.eq?.[e]?.[2] ?? e)).join(' ') : ''; };
-  const K74 = Array.from({length: 36}, (_, i) => 'g' + String(i + 1).padStart(2, '0'));
-  const want74 = {rule: 's36-v3', saved: '2026-12-07', mc: '2000', h2: '꾀가 회사를 찾는 셈', lead: '365곳 가운데 꾀마다 이렇게 찾아요. 이 셈을 「지금 방식」으로 저장했어요.', now: ['지금 방식', '12월 7일에 저장했어요'],
-    steps: ['소거 열 가지로 믿을 만한 값만 남겨요.', '꾀 뜻을 일곱 쪽에서 맞대 봐요.', '흉내 내 보기를 2천 번 해서 우연이 아닌지 봐요.', '꾀 점수가 높은 곳부터 일곱 곳까지 골라요.'],
+  const K74 = Array.from({length: 36}, (_, i) => 'g' + String(i + 1).padStart(2, '0')), L74 = S36C.LEARN36, G74 = await J('/su/data/su21-s36.json').catch(() => null);
+  const eqN = k => { const mx = S36C.MIX36?.[k]; if (!Array.isArray(mx) || !mx.length) return ''; const ws = mx.map(x => (Number.isFinite(x?.[2]) ? x[2] : 1)), sum = ws.reduce((a, w) => a + w, 0), same = ws.every(w => Math.abs(w - ws[0]) < 1e-9);
+    return '점수 = ' + mx.map(([e, d], i) => (d === 1 ? (i ? '+ ' : '') : '− ') + (S36C.EQ36?.[e]?.[2] ?? e) + (same ? '' : ' ×' + Math.max(1, Math.round(ws[i] / sum * 100)))).join(' '); }; // 새 방식 식(무게를 백으로 · 이 검사가 따로 만듦)
+  const ks74 = K74.filter(k => !S36C.BY?.[k]), nL74 = ks74.filter(k => L74?.kinds?.[k] === 'learned').length, ymd74 = d => +d.slice(0, 4) + '년 ' + +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일';
+  const cmp74 = (() => { const L = G74?.lists, W = G74?.wayNow?.lists; if (!L || !W || G74.wayNow.rule !== 's36-v3') return null; const cs = o => new Set(Object.values(o).flatMap(x => (Array.isArray(x) ? x.map(c => String(c?.code ?? c ?? '')) : [])).filter(Boolean));
+    const A = cs(L), B = cs(W), both = [...A].filter(c => B.has(c)).length; return '오늘 두 방식이 함께 고른 회사는 ' + both + '곳이에요. 새 방식만 고른 곳은 ' + (A.size - both) + '곳, 지금 방식만 고른 곳은 ' + (B.size - both) + '곳이에요.'; })(); // 지금 방식도 날마다 따로 골라 둠(주문 1207-1347 — 꾀 칸 자료 wayNow)
+  const want74 = {rule: 's36-v3', saved: '2026-12-07', mc: '2000', nw: L74?.rule ?? '', total: String(L74?.total ?? ''), learned: String(nL74), h2: '꾀가 회사를 찾는 셈', lead: '365곳 가운데 꾀마다 이렇게 찾아요. 이제 새 방식으로 사요. 지금 방식도 저장해 두고 견줘요.',
+    nwBox: ['새 방식', '지금 이 셈으로 사요', '지난 기록으로 200만 번 시험해서 꾀마다 셈을 골랐어요.', L74 ? ymd74(L74.from) + '부터 ' + ymd74(L74.to) + '까지의 기록이에요.' : '', ks74.length + '가지 가운데 ' + nL74 + '가지는 셈을 바꿨어요. ' + (ks74.length - nL74) + '가지는 지금 셈이 더 나아 그대로예요.',
+      '사고판 양으로 고르는 다섯 꾀는 지난 기록에 사고판 양이 없어 그대로예요.', ...(cmp74 ? [cmp74] : [])],
+    now: ['지금 방식', '12월 7일에 저장했어요'], steps: ['소거 열 가지로 믿을 만한 값만 남겨요.', '꾀 뜻을 일곱 쪽에서 맞대 봐요.', '흉내 내 보기를 2천 번 해서 우연이 아닌지 봐요.', '꾀 점수가 높은 곳부터 일곱 곳까지 골라요.'],
     eq: '점수 식의 이름은 365곳 안 차례예요. 더하면 클수록, 빼면 작을수록 점수가 높아요.', back: '새 방식이 더 못하면 이 방식으로 되돌릴 수 있어요.', more: '꾀마다 점수 식 서른여섯 보기',
-    rows: K74.map((k, i) => [k, String(i + 1), S36C.NAME?.[k] ?? k, eqW(k)])};
-  const okWN = !!WN && WN.rule === 's36-v3' && WN.saved === '2026-12-07' && WN.mc?.runs * WN.mc?.paths === 2000 && WN.cut?.length === 10 && WN.angles?.length === 7 && K74.every(k => eqW(k));
+    rows: K74.map((k, i) => [k, String(i + 1), S36C.NAME?.[k] ?? k, L74?.kinds?.[k] === 'learned' ? '셈을 바꿨어요' : '그대로예요', '새 방식 — ' + eqN(k), '지금 방식 — ' + eqW(k)])};
+  const okWN = !!WN && WN.rule === 's36-v3' && WN.saved === '2026-12-07' && WN.mc?.runs * WN.mc?.paths === 2000 && WN.cut?.length === 10 && WN.angles?.length === 7 && K74.every(k => eqW(k) && eqN(k)) && L74?.total === 2000000 && G74?.wayNow?.rule === 's36-v3';
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
@@ -4555,15 +4562,17 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     const g = await p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), m = document.querySelector('#su main.sj-page[data-page="kkoes"]'), s = m?.querySelector(':scope > section.sj-kway');
       const shown = s ? [...s.querySelectorAll('*')].filter(e => e.getBoundingClientRect().height > 0 && [...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim())) : [];
       return {n: m ? m.querySelectorAll(':scope > section.sj-kway').length : 0, prev: s?.previousElementSibling ? [...s.previousElementSibling.classList].join('.') : '', rule: s?.dataset.rule ?? '', saved: s?.dataset.saved ?? '', mc: s?.dataset.mc ?? '',
-        h2: t(s?.querySelector('h2')), lead: t(s?.querySelector(':scope > p.sj-lead')), now: [t(s?.querySelector('.sj-kwh > b')), t(s?.querySelector('.sj-kwh > span'))], steps: [...(s?.querySelectorAll('ol.sj-kwst > li') ?? [])].map(li => t(li.querySelector('.sj-kwst1'))),
-        eq: t(s?.querySelector('p.sj-kweq')), back: t(s?.querySelector('p.sj-kwbk')), more: t(s?.querySelector('details.sj-kwmore > summary')), open: !!s?.querySelector('details.sj-kwmore')?.open,
+        nw: s?.dataset.new ?? '', total: s?.dataset.total ?? '', learned: s?.dataset.learned ?? '', nwBox: (b => (b ? [t(b.querySelector('.sj-kwh > b')), t(b.querySelector('.sj-kwh > span')), ...[...b.querySelectorAll(':scope > p.sj-kweq')].map(t)] : []))(s?.querySelector(':scope > div.sj-kwnew')),
+        h2: t(s?.querySelector('h2')), lead: t(s?.querySelector(':scope > p.sj-lead')), now: (b => [t(b?.querySelector('.sj-kwh > b')), t(b?.querySelector('.sj-kwh > span'))])(s?.querySelector(':scope > div.sj-kwnow:not(.sj-kwnew)')), steps: [...(s?.querySelectorAll('ol.sj-kwst > li') ?? [])].map(li => t(li.querySelector('.sj-kwst1'))),
+        eq: t(s?.querySelector(':scope > div.sj-kwnow:not(.sj-kwnew) > p.sj-kweq')), back: t(s?.querySelector('p.sj-kwbk')), more: t(s?.querySelector('details.sj-kwmore > summary')), open: !!s?.querySelector('details.sj-kwmore')?.open,
         sumH: Math.round(s?.querySelector('details.sj-kwmore > summary')?.getBoundingClientRect().height ?? 0),
-        rows: [...(s?.querySelectorAll('ol.sj-kwl > li.sj-kwr') ?? [])].map(li => [li.dataset.k ?? '', t(li.querySelector('.sj-kwn')), t(li.querySelector('.sj-kwk')), t(li.querySelector('.sj-kwf'))]),
+        rows: [...(s?.querySelectorAll('ol.sj-kwl > li.sj-kwr') ?? [])].map(li => [li.dataset.k ?? '', t(li.querySelector('.sj-kwn')), t(li.querySelector('.sj-kwk')), t(li.querySelector('.sj-kwt')), t(li.querySelector('.sj-kwf')), t(li.querySelector('.sj-kwo'))]),
         fs: shown.length ? Math.min(...shown.map(e => parseFloat(getComputedStyle(e).fontSize))) : 0, over: document.documentElement.scrollWidth - innerWidth, text: s?.innerText ?? ''}; });
     const fix = a => JSON.stringify(a);
     check(okWN && g.n === 1 && /\bsj-pkin\b/.test(g.prev) && g.rule === want74.rule && g.saved === want74.saved && g.mc === want74.mc && g.h2 === want74.h2 && g.lead === want74.lead && fix(g.now) === fix(want74.now) && fix(g.steps) === fix(want74.steps)
+      && g.nw === want74.nw && g.total === want74.total && g.learned === want74.learned && fix(g.nwBox) === fix(want74.nwBox)
       && g.eq === want74.eq && g.back === want74.back && g.more === want74.more && g.open && g.sumH >= 47.5 && fix(g.rows) === fix(want74.rows) && g.fs >= 16.95 && g.over <= 0 && !/%|매수|매도|추천/.test(g.text) && !errs.length,
-      W + width + ' 가) 꾀 탭 「꾀가 회사를 찾는 셈」 — 「여러 꾀가 고른 회사 보기」 바로 아래 · 지금 방식(굳힌 s36-v3 · 12월 7일 저장 · 흉내 내 보기 2천 번) · 걸음 넷 · 꾀마다 점수 식 서른여섯(따로 만든 글) · 서랍 48 · 글 17 · 넘침 0',
+      W + width + ' 가) 꾀 탭 「꾀가 회사를 찾는 셈」 — 「여러 꾀가 고른 회사 보기」 바로 아래 · 새 방식(200만 번 · 배운 꾀 ' + nL74 + '가지 · 오늘 두 방식이 고른 회사 견줌) · 지금 방식(굳힌 s36-v3 · 12월 7일 저장 · 흉내 내 보기 2천 번) · 걸음 넷 · 꾀마다 새 식 · 지금 식 서른여섯(따로 만든 글) · 서랍 48 · 글 17 · 넘침 0',
       JSON.stringify({okWN, g: {...g, text: undefined, rows: g.rows.slice(0, 3)}, want: {...want74, rows: want74.rows.slice(0, 3)}, diff: g.rows.findIndex((r, i) => fix(r) !== fix(want74.rows[i])), errs: errs.slice(0, 2)}).slice(0, 1400));
     await ctx.close();
   }
@@ -4574,7 +4583,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     const e = await p.evaluate(() => { const H = /[가-힣]/, out = []; const s = document.querySelector('#su section.sj-kway'); if (!s) return {has: false, left: []};
       const w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (t && H.test(t) && !n.parentElement.closest('script, style, [data-proper], [aria-hidden="true"]')) out.push(t.slice(0, 40)); }
       return {has: true, lang: document.documentElement.lang, left: out, rows: s.querySelectorAll('li.sj-kwr').length, f1: s.querySelector('li.sj-kwr .sj-kwf')?.textContent ?? ''}; });
-    check(e.has && e.lang === 'en' && !e.left.length && e.rows === 36 && /^Score = /.test(e.f1) && !errs.length, W + '나) 영어판 #/k 「꾀가 회사를 찾는 셈」 — 한국어 0 · 점수 식 서른여섯 · 「Score =」', JSON.stringify({...e, errs: errs.slice(0, 2)}).slice(0, 500));
+    check(e.has && e.lang === 'en' && !e.left.length && e.rows === 36 && /^New: Score = /.test(e.f1) && !errs.length, W + '나) 영어판 #/k 「꾀가 회사를 찾는 셈」 — 한국어 0 · 점수 식 서른여섯 · 「New: Score =」', JSON.stringify({...e, errs: errs.slice(0, 2)}).slice(0, 500));
     await ctx.close();
   }
 }

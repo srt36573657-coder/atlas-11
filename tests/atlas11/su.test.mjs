@@ -663,7 +663,7 @@ test('세 거름 · 큰 갈래 차례 — 흉내 내 보기 · 소거 · 꾀 뜻
   assert.ok(/#su \.sj-thco \{[^}]*min-height: 52px/.test(css) && /#su svg\.ik-anim\.sj-thbar \{ background-image: none; \}/.test(css), '갈래 회사 단추 누름 48 넘게 · 붓 막대에 종이 결 없음');
   for (const m of css.matchAll(/#su \.sj-(?:th|fun|pick)[^{]*\{[^}]*font-size: ([\d.]+)rem/g)) assert.ok(+m[1] * 16 >= 17, '글씨 17px 넘게 — ' + m[0].slice(0, 60));
   // 자료 — 꾀 칸 자료에 거른 법 · 걸러진 수 · 큰 갈래 · 회사마다 갈래 · 꺾은선 = 꾀를 고른 값
-  assert.ok(/RULE_ID = 's36-v3'/.test(s36) && /^MC_RUNS = 10\b/m.test(s36) && /^MC_PATHS = 200\b/m.test(s36), 'su21_s36.py — s36-v3 · 흉내 내 보기 200번씩 10번');
+  assert.ok(/RULE_ID = 's36-v4'/.test(s36) && /^MC_RUNS = 10\b/m.test(s36) && /^MC_PATHS = 200\b/m.test(s36), 'su21_s36.py — s36-v4(새 방식 · 주문 1207-1347) · 흉내 내 보기 200번씩 10번');
   assert.ok(/NONE_MEAN = '꾀 뜻에 맞는 곳이 없어 고르지 않음'/.test(s36) && !/BON|가장 가까운 곳으로 채움/.test(s36.split('\n').filter(l => !l.trim().startsWith('#')).join('\n')), '모자라면 모자란 대로(채우지 않음)');
   assert.ok(/rows\.sort\(key=lambda r: \(-r\['n'\], -r\['hits'\], r\['name'\]\)\)/.test(py) && /'ind': \{c: ind36\(c\) for c in sorted/.test(py) && /'line': \{c: line36\(c\) for c in sorted/.test(py), 'su21.py — 회사 수 차례(같으면 나온 번) · 회사마다 갈래 · 꺾은선 = 꾀를 고른 값');
   const easy = /EASY_IND = (\{[^}]*\})/.exec(py); assert.ok(easy && !/[A-Za-z]/.test(Object.values(JSON.parse(easy[1].replace(/'/g, '"'))).join('')), '영어 든 갈래 이름 = 우리말');

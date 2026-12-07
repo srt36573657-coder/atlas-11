@@ -74,7 +74,7 @@ export const none36 = w => (/거래량|사고판/.test(w ?? '') ? '그날 사고
 export const NONE36 = '오늘은 이 꾀에 맞는 회사가 없어요. 억지로 다른 회사를 채우지 않았어요.';
 /* ── 세 거름(주문 1116-1539 · 사장님 2026-11-16(마카오) 14:39 「몬테카를로 … 10번 돌리고 코로 10번 돌리고 … 일곱 가지를 필터링 … 말이 같아야 될 거 아니야」) ──
    꾀마다 소거 열 가지 · 꾀 뜻 · 흉내 내 보기(값을 섞어 200번씩 10번)를 모두 지난 곳만 · 걸러진 수 = 자료 funnel(su21_s36.py lists36 full) */
-export const PICK36 = 's36-v3'; // 주문 1116-2134 — 세 거름은 그대로 · 차례는 꾀 점수(수학 식 + 정서 식)
+export const PICK36 = 's36-v4'; // 주문 1207-1347 — 새 방식(꾀마다 배운 셈 · 세 거름은 그대로) · 옛 주문 1116-2134 — 차례는 꾀 점수(수학 식 + 정서 식)
 export const fun36 = (g, k) => { const f = g?.funnel?.[k], L = g?.lists?.[k];
   return g?.pick?.rule === PICK36 && f && ['n', 'cut', 'mean', 'mc', 'all', 'k'].every(x => Number.isInteger(f[x]) && f[x] >= 0) && f.all <= Math.min(f.cut, f.mean, f.mc)
     && Math.max(f.cut, f.mean, f.mc) <= f.n && f.k === Math.min(7, f.all) && Array.isArray(L) && L.length === f.k ? f : null; };

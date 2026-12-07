@@ -14,7 +14,7 @@ import {topBar, toolBar, stepTag, endSec, dockNav, tabNav, recNav, meanCap, retr
 import {PIC, PM} from '/su/su-sonja-mean.js'; // 그림 뜻 한 줄(주문 1116-1313 — 그림마다 맨 위)
 import {STORY36, ACTS, STORY_TAG} from '/su/su-sonja-story.js'; // 그림 속 이야기 네 막(주문 1117-0102 — 36초짜리 한 편 · 막마다 한 줄 · 감정)
 import {D36, DST, load21, n36of, okSun, sp36, rec36, chip, spark, head, endSeal, chev, mday, ym, day, w100, monOf, MONW, none36, fin, funnel36, eqBox, trSpark} from '/su/su-sonja.js';
-import {base36} from '/su/su-sonja-36.js'; // 꾀 칸 자료를 못 받은 날의 바탕 글(su21_s36.py 그대로)
+import {base36, MIX36, EQ36, LEARN36, BY as BY36} from '/su/su-sonja-36.js'; // 꾀 칸 자료를 못 받은 날의 바탕 글(su21_s36.py 그대로) · 새 방식 셈(주문 1207-1347)
 import {kkoePic, ridgePic, heroPic, brushBar, sonmuPic} from '/su/su-sonja-ink.js'; // 먹그림(주문 1116-0118 — 손무의 이야기: 제3장 꾀를 펼치다 · 제4장 성을 살피다 · 장부 · 병서)
 import {kkoeTile, fold7, FOLD7, trPath, trOf, lose10} from '/su/su-sonja.js'; // 긴 줄 접기 한 틀(주문 1127-1714 · 첫 쪽 격언도 같은 틀 — 주문 1127-2148) · 꾀 칸 쌓인 값(꾀 탭 카드 꺾은선 — 정산 자료가 없을 때)
 import {sunSec, trickSec, ok36} from '/su/su-sonja.js'; // 형세 · 서른여섯 꾀 칸을 첫 쪽에서 꾀 탭으로 옮김(주문 1129-1955 · 사장님 19:55 「어 고쳐」 — 지우지 않고 꾀 탭에서 똑같이)
@@ -344,20 +344,39 @@ function sortBar(ol, K, RB, T) {
 }
 /** 꾀가 회사를 찾는 셈 · 지금 방식(주문 1207-1347 · 사장님 2026-12-07(서울) 13:40 「어떻게 수학적으로 찾는지 각 꾀마다 나열을 해봐 꾀 칸에 말이야 … 지금현재 찾고 있는 방식도 꾀 탭에 지금방식에 저장 시켜줘」 · 13:47 「응」)
  *  꾀 탭 「여러 꾀가 고른 회사 보기」 아래 — 지금 방식 = su-way-now.js WAY_NOW(12월 7일 저장 · 고치지 않음 · 새 방식이 더 못하면 되돌릴 바탕) · 걸음 넷 · 꾀마다 점수 식 서른여섯(서랍) */
-export const WAY_T = Object.freeze({h2: '꾀가 회사를 찾는 셈', lead: '365곳 가운데 꾀마다 이렇게 찾아요. 이 셈을 「지금 방식」으로 저장했어요.', now: '지금 방식',
+export const WAY_T = Object.freeze({h2: '꾀가 회사를 찾는 셈', lead: '365곳 가운데 꾀마다 이렇게 찾아요. 이제 새 방식으로 사요. 지금 방식도 저장해 두고 견줘요.', now: '지금 방식',
   steps: Object.freeze(['소거 열 가지로 믿을 만한 값만 남겨요.', '꾀 뜻을 일곱 쪽에서 맞대 봐요.', '흉내 내 보기를 2천 번 해서 우연이 아닌지 봐요.', '꾀 점수가 높은 곳부터 일곱 곳까지 골라요.']),
-  eq: '점수 식의 이름은 365곳 안 차례예요. 더하면 클수록, 빼면 작을수록 점수가 높아요.', back: '새 방식이 더 못하면 이 방식으로 되돌릴 수 있어요.', more: '꾀마다 점수 식 서른여섯 보기'});
-function waySec(g) {
-  const W = WAY_NOW;
-  return h('section', {class: 'sj-sec sj-kway', 'aria-label': WAY_T.h2, 'data-rule': W.rule, 'data-saved': W.saved, 'data-mc': String(W.mc.runs * W.mc.paths)},
+  eq: '점수 식의 이름은 365곳 안 차례예요. 더하면 클수록, 빼면 작을수록 점수가 높아요.', back: '새 방식이 더 못하면 이 방식으로 되돌릴 수 있어요.', more: '꾀마다 점수 식 서른여섯 보기',
+  nw: '새 방식', nwSub: '지금 이 셈으로 사요', nw1: '지난 기록으로 200만 번 시험해서 꾀마다 셈을 골랐어요.', vol: '사고판 양으로 고르는 다섯 꾀는 지난 기록에 사고판 양이 없어 그대로예요.',
+  ch: '셈을 바꿨어요', same: '그대로예요', nwEq: '새 방식 — ', nowEq: '지금 방식 — '});
+/** 새 방식 점수 식 글(주문 1207-1347) — 무게를 백으로 나눠 「×89」처럼 · 무게가 모두 같으면 지금 방식처럼 무게 없이 */
+export const wayEqW = mx => { if (!Array.isArray(mx) || !mx.length) return null; const ws = mx.map(x => (Number.isFinite(x?.[2]) ? x[2] : 1)), sum = ws.reduce((a, w) => a + w, 0), same = ws.every(w => Math.abs(w - ws[0]) < 1e-9);
+  return '점수 = ' + mx.map(([e, d], i) => (d === 1 ? (i ? '+ ' : '') : '− ') + (EQ36[e]?.[2] ?? e) + (same ? '' : ' ×' + Math.max(1, Math.round(ws[i] / sum * 100)))).join(' '); };
+/** 오늘 두 방식이 고른 회사(정산 아닌 꾀 칸 자료 su21-s36.json lists · wayNow.lists) — 함께 · 새 방식만 · 지금 방식만(회사 번호 모음) */
+export const wayCmp = G => { const L = G?.lists, W = G?.wayNow?.lists; if (!L || !W || G.wayNow.rule !== 's36-v3') return null;
+  const codeOf = c => String(c?.code ?? c ?? ''), A = new Set(Object.values(L).flatMap(x => (Array.isArray(x) ? x.map(codeOf) : [])).filter(Boolean)), B = new Set(Object.values(W).flatMap(x => (Array.isArray(x) ? x.map(codeOf) : [])).filter(Boolean));
+  const both = [...A].filter(c => B.has(c)).length; return {both, onlyNew: A.size - both, onlyNow: B.size - both}; };
+function waySec(g, G36 = null) {
+  const W = WAY_NOW, ks = K36.filter(k => !BY36[k]), nL = ks.filter(k => LEARN36.kinds?.[k] === 'learned').length, cmp = wayCmp(G36);
+  const ymd = d => (/^\d{4}-\d{2}-\d{2}$/.test(d ?? '') ? +d.slice(0, 4) + '년 ' + mday(d) : d);
+  return h('section', {class: 'sj-sec sj-kway', 'aria-label': WAY_T.h2, 'data-rule': W.rule, 'data-saved': W.saved, 'data-mc': String(W.mc.runs * W.mc.paths), 'data-new': LEARN36.rule, 'data-total': String(LEARN36.total), 'data-learned': String(nL)},
     head('셈', '찾는 법', h('h2', {class: 'sj-h2'}, h('span', {class: 'sj-brush', text: WAY_T.h2}))),
     h('p', {class: 'sj-lead', text: WAY_T.lead}),
+    h('div', {class: 'sj-kwnow sj-kwnew'},
+      h('p', {class: 'sj-kwh'}, h('b', {text: WAY_T.nw}), h('span', {text: WAY_T.nwSub})),
+      h('p', {class: 'sj-kweq sj-kwn1', text: WAY_T.nw1}),
+      h('p', {class: 'sj-kweq sj-kwn2', text: ymd(LEARN36.from) + '부터 ' + ymd(LEARN36.to) + '까지의 기록이에요.'}),
+      h('p', {class: 'sj-kweq sj-kwn3', text: ks.length + '가지 가운데 ' + nL + '가지는 셈을 바꿨어요. ' + (ks.length - nL) + '가지는 지금 셈이 더 나아 그대로예요.'}),
+      h('p', {class: 'sj-kweq sj-kwn4', text: WAY_T.vol}),
+      ...(cmp ? [h('p', {class: 'sj-kweq sj-kwcmp', 'data-both': String(cmp.both), 'data-new': String(cmp.onlyNew), 'data-now': String(cmp.onlyNow), text: '오늘 두 방식이 함께 고른 회사는 ' + cmp.both + '곳이에요. 새 방식만 고른 곳은 ' + cmp.onlyNew + '곳, 지금 방식만 고른 곳은 ' + cmp.onlyNow + '곳이에요.'})] : [])),
     h('div', {class: 'sj-kwnow'},
       h('p', {class: 'sj-kwh'}, h('b', {text: WAY_T.now}), h('span', {text: (mday(W.saved) ?? W.saved) + '에 저장했어요'})),
       h('ol', {class: 'sj-kwst'}, ...WAY_T.steps.map((t, i) => h('li', {'data-step': String(i + 1)}, h('span', {class: 'sj-kwsn', text: String(i + 1)}), h('span', {class: 'sj-kwst1', text: t})))),
       h('p', {class: 'sj-kweq', text: WAY_T.eq}), h('p', {class: 'sj-kwbk', text: WAY_T.back})),
     h('details', {class: 'sj-drawer sj-kwmore'}, h('summary', {}, h('span', {class: 'sj-s1', text: WAY_T.more}), chev()),
-      h('ol', {class: 'sj-kwl'}, ...K36.map((k, i) => h('li', {class: 'sj-kwr', 'data-k': k}, h('span', {class: 'sj-kwn', text: String(i + 1)}), h('b', {class: 'sj-kwk', text: g.name?.[k] ?? k}), h('span', {class: 'sj-kwf', text: wayEq(W, k) ?? ''}))))),
+      h('ol', {class: 'sj-kwl'}, ...K36.map((k, i) => { const ch = LEARN36.kinds?.[k] === 'learned';
+        return h('li', {class: 'sj-kwr', 'data-k': k, 'data-way': ch ? 'learned' : 'now'}, h('span', {class: 'sj-kwn', text: String(i + 1)}), h('b', {class: 'sj-kwk', text: g.name?.[k] ?? k}),
+          h('span', {class: 'sj-kwt', text: ch ? WAY_T.ch : WAY_T.same}), h('span', {class: 'sj-kwf', text: WAY_T.nwEq + (wayEqW(MIX36[k]) ?? '')}), h('span', {class: 'sj-kwo', text: WAY_T.nowEq + (wayEq(W, k) ?? '')})); }))),
     endSeal('셈'));
 }
 export async function vKkoeAll(X) {
@@ -398,7 +417,7 @@ export async function vKkoeAll(X) {
     ...body,
     ...homeTwo, // 차례(또는 여섯 묶음) 바로 뒤 · 「여러 꾀가 고른 회사 보기」 앞(주문 1129-1955)
     h('section', {class: 'sj-sec sj-pkin'}, goLink('#/o', '여러 꾀가 고른 회사 보기')), // 주문 1120-0950
-    waySec(g), // 꾀가 회사를 찾는 셈 · 지금 방식(주문 1207-1347 — 「여러 꾀가 고른 회사」 아래 · 검사 52 의 차례는 그대로)
+    waySec(g, G36), // 꾀가 회사를 찾는 셈 · 새 방식 · 지금 방식(주문 1207-1347 — 「여러 꾀가 고른 회사」 아래 · 검사 52 의 차례는 그대로)
     h('p', {class: 'sj-safe sj-sec', text: '꾀 이름과 뜻은 옛 책에 나온 그대로예요. 차례는 지난 기록으로 정했어요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.'}),
     endSec(day(T?.asOf?.board), gotOf(S))];
   return frame({title: '서른여섯 꾀', page: 'kkoes', kids, tab: 1, lc: X.cur?.()?.code ?? null,

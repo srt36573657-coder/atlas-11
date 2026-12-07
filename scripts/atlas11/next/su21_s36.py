@@ -6,10 +6,10 @@
     종가로 재는 서른하나 + 그날 사고판 양으로 재는 다섯(올리기 작업만 네이버 일봉 거래량을 받음 — su21_vol.mjs)
     거래량을 받은 회사가 열에 아홉이 안 되면 그 다섯은 빈 목록(까닭을 적음) — 지어낸 값 없음 · 한 번 적으면 고치지 않으므로 일부 회사만으로 고르지 않음
   앞날을 맞히지 않음 — 지금 모습을 셀 뿐 · 사고팔기를 권하지 않음"""
-import hashlib, collections
+import hashlib, collections, json, os
 import numpy as np
 
-RULE_ID = 's36-v3'   # 주문 1116-2134 — 셋을 지난 곳 가운데 꾀 점수(수학 식 + 정서 식 · MIX) 차례 · 옛 s36-v2(주문 1116-1539) = 같은 세 거름 · 꾀를 닮은 값 하나의 차례 · 옛 s36-v1 = 모자라면 덜 닮은 곳으로 채움
+RULE_ID = 's36-v4'   # 주문 1207-1347 — 새 방식: 꾀마다 셈을 지난 기록 200만 번 시험으로 고름(su21_s36_learn.json · su21_learn.py) · 지금 방식 s36-v3 = su21_s36_now.py 그대로 · 옛 주문 1116-2134 — 셋을 지난 곳 가운데 꾀 점수(수학 식 + 정서 식 · MIX) 차례 · 옛 s36-v2(주문 1116-1539) = 같은 세 거름 · 꾀를 닮은 값 하나의 차례 · 옛 s36-v1 = 모자라면 덜 닮은 곳으로 채움
 K = 7
 KINDS = ['g%02d' % i for i in range(1, 37)]
 # 꾀 이름(사자성어) · 쉬운 이름(화면 표) · 꾀 뜻 · 고르는 법 · 갈래
@@ -271,7 +271,7 @@ def means(F, P, t):
 #   고르는 길은 그대로(빼기 열 가지 → 꾀 뜻 → 흉내 내 보기 → 일곱까지 · 채우지 않음) — 셋을 지난 곳 가운데 꾀 점수가 높은 차례(옛 「닮은 차례」 대신)
 #   쏠림(사고판 양)은 그날 사고판 양이 있어야 셈 — 사고판 양으로 고르는 다섯 꾀(BY)에만 · 나머지 서른하나의 정서 식은 값으로 세는 들뜸 · 기억
 #   바탕 연구(대부분 미국 주식 — 한국에서 같은지 모름 · brief.md): 오름 Jegadeesh · Titman 1993 · 흔들림 Ang 등 2006 · 견줌 Moskowitz · Grinblatt 1999 · 쏠림 Barber · Odean 2008 · 들뜸 Bali 등 2011 · 기억 George · Hwang 2004
-MIX_RULE = 'mix-v1'
+MIX_RULE = 'mix-v2'   # 주문 1207-1347 — 식마다 무게(배운 셈) · 옛 mix-v1 = 같은 무게
 FAM = ('수학', '정서')
 SIX = ('오름', '흔들림', '견줌', '쏠림', '들뜸', '기억')
 EQ = {   # 식 하나 — 갈래 · 여섯 식 가운데 · 이름 · 큰 곳 글 · 작은 곳 글(꾀 쪽 「이렇게 찾아요」 칸이 그대로 씀 · 쉬운 말 · 「%」 · 영어 0)
@@ -305,7 +305,7 @@ EQ = {   # 식 하나 — 갈래 · 여섯 식 가운데 · 이름 · 큰 곳 �
     'mem': ('정서', '기억', '기억', '한 해 가장 높은 값에 가까운 회사', '한 해 가장 높은 값에서 먼 회사'),
 }
 VOLQ = ('q1', 'q5', 'q20')   # 사고판 양이 있어야 세는 식(쏠림)
-MIX = {   # 꾀마다 (식, 1 = 큰 곳 · -1 = 작은 곳) — 꾀 뜻(SAY)에 맞게 · 수학 하나 이상 + 정서 하나 이상
+MIX0 = {   # 지금 방식의 셈(s36-v3 · 같은 무게) — 꾀마다 (식, 1 = 큰 곳 · -1 = 작은 곳) — 꾀 뜻(SAY)에 맞게 · 수학 하나 이상 + 정서 하나 이상
     'g01': (('r20', 1), ('v20', -1), ('jump', -1)), 'g02': (('x5', 1), ('r5', 1), ('jump', -1)), 'g03': (('ci', 1), ('ind', 1), ('mem', 1)),
     'g04': (('r5', 1), ('vq', -1), ('jump', 1)), 'g05': (('xw', 1), ('mem', 1)), 'g06': (('r1', 1), ('r1p', -1), ('jump', 1)),
     'g07': (('w60', -1), ('r1', 1), ('mem', 1)), 'g08': (('v20', -1), ('q5', 1)), 'g09': (('cm', -1), ('jump', -1)),
@@ -319,7 +319,16 @@ MIX = {   # 꾀마다 (식, 1 = 큰 곳 · -1 = 작은 곳) — 꾀 뜻(SAY)에 
     'g31': (('r1', 1), ('jump', 1)), 'g32': (('v20', -1), ('q20', -1)), 'g33': (('ci', -1), ('jump', -1)),
     'g34': (('r1', -1), ('mem', -1)), 'g35': (('run', 1), ('jump', -1)), 'g36': (('r20', -1), ('mem', -1)),
 }
-assert sorted(MIX) == KINDS
+assert sorted(MIX0) == KINDS
+# 새 방식의 셈(주문 1207-1347 · 사장님 2026-12-07(서울) 13:47 「응」 — 「새 방식은 지난 기록으로 이백만 번 시험해서 꾀마다 셈을 더 낫게 바꿔요 · 사는 것은 새 방식으로」)
+#   su21_s36_learn.json(su21_learn.py — 지금 셈 + 흉내 내 보기 후보 · 지난 날 다시 뽑기 · 소거 · 배울 때 안 본 날로 맞대 봄 · 모두 2,000,000번)
+#   배운 꾀 = 식마다 무게(지금 식 + 다른 쪽 식 하나까지) · 안 바뀐 꾀 = 지금 셈 그대로(같은 무게) · 꾀 점수 = 식마다 차례(큰 곳 그대로 · 작은 곳 1 − 차례)를 무게로 더한 값 ÷ 무게 합
+LEARN_F = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'su21_s36_learn.json')
+LEARN = json.load(open(LEARN_F, encoding='utf-8'))
+assert LEARN.get('schema') == 'su21-s36-learn-1' and LEARN.get('total') == 2_000_000 and sorted(LEARN['kinds']) == KINDS, '새 방식 셈 파일'
+MIX = {k: (tuple((e, int(d), float(w)) for e, d, w in LEARN['kinds'][k]['terms']) if LEARN['kinds'][k]['from'] == 'learned'
+           else tuple((e, d, 1.0 / len(MIX0[k])) for e, d in MIX0[k])) for k in KINDS}
+assert sorted(MIX) == KINDS and all([(e, d) for e, d, _ in MIX[k]][:len(MIX0[k])] == list(MIX0[k]) for k in KINDS), '새 셈은 지금 식을 앞에 그대로 둠'
 
 
 def _pct(x):
@@ -350,19 +359,19 @@ def terms(F, P, t):
 def mixscore(k, T, Q=None):
     """꾀 k 의 꾀 점수(회사마다 0~1 · 식 하나라도 값이 없으면 nan) · Q = 식마다 차례(나눠 씀)"""
     Q = {} if Q is None else Q
-    acc = None
-    for e, d in MIX[k]:
+    acc, ws = None, 0.0
+    for e, d, w in MIX[k]:
         if e not in Q: Q[e] = _pct(T[e])
         s = Q[e] if d > 0 else 1.0 - Q[e]
-        acc = s.copy() if acc is None else acc + s
-    return acc / len(MIX[k])
+        acc = w * s if acc is None else acc + w * s; ws += w
+    return acc / ws
 
 
 def mixrow(k, j, T, Q):
     """고른 회사 하나의 꾀 점수 · 식마다 차례 · 값(자료 mix.val — 검사가 꺾은선 값으로 다시 셈)"""
-    q = [float(Q[e][j]) for e, _ in MIX[k]]
-    s = sum(x if d > 0 else 1.0 - x for x, (_, d) in zip(q, MIX[k])) / len(MIX[k])
-    return [round(s, 4), [round(x, 4) for x in q], [round(float(T[e][j]), 6) for e, _ in MIX[k]]]
+    q = [float(Q[e][j]) for e, _, _ in MIX[k]]
+    s = sum(w * (x if d > 0 else 1.0 - x) for x, (_, d, w) in zip(q, MIX[k])) / sum(w for _, _, w in MIX[k])
+    return [round(s, 4), [round(x, 4) for x in q], [round(float(T[e][j]), 6) for e, _, _ in MIX[k]]]
 
 
 # ① 흉내 내 보기 — 꾀마다 (방법, 창, 쓰는 줄, 셈) · 줄: R 회사 · M 시장 · I 같은 업종 다른 회사 평균 · A 업종 평균 · L 업종 몸집 1등 · V 사고판 양(평소의 몇 배) · med 365곳 가운데 흔들림
@@ -627,7 +636,8 @@ if __name__ == '__main__':   # 스스로 시험 — python3 su21_s36.py --selfte
     import sys, json, time
     if '--defs' in sys.argv:
         print(json.dumps({'rule': RULE_ID, 'kinds': KINDS, 'han': HAN, 'name': NAME, 'mean': MEAN, 'say': SAY, 'set': SETOF, 'by': BY,
-                          'mixRule': MIX_RULE, 'eq': {e: list(v) for e, v in EQ.items()}, 'mix': {k: [list(x) for x in v] for k, v in MIX.items()}}, ensure_ascii=False))
+                          'mixRule': MIX_RULE, 'eq': {e: list(v) for e, v in EQ.items()}, 'mix': {k: [list(x) for x in v] for k, v in MIX.items()},
+                          'learn': {'rule': LEARN['rule'], 'total': LEARN['total'], 'from': LEARN['from'], 'to': LEARN['to'], 'now': LEARN['now'], 'kinds': {k: LEARN['kinds'][k]['from'] for k in KINDS}}}, ensure_ascii=False))
     if '--selftest' in sys.argv:
         assert len(KINDS) == 36 == len(DEF) and len(set(HAN.values())) == 36 and len(set(NAME.values())) == 36 and len(set(SAY.values())) == 36
         assert all('%' not in s and not any('A' <= ch <= 'z' for ch in s) for d in DEF for s in d), '「%」 · 영어 0'
@@ -635,9 +645,9 @@ if __name__ == '__main__':   # 스스로 시험 — python3 su21_s36.py --selfte
         # 여섯 식(주문 1116-2134) — 꾀마다 수학 하나 이상 + 정서 하나 이상 · 식은 여섯 가운데 · 쏠림은 사고판 양 꾀(BY)에만 · BY 는 쏠림을 꼭 씀 · 꾀마다 섞은 것이 서로 다름 · 글 「%」 · 영어 0 · 「가장」이 차례를 뜻하지 않음
         assert set(e[1] for e in EQ.values()) == set(SIX) and all(e[0] in FAM for e in EQ.values()) and set(VOLQ) == {k for k, e in EQ.items() if e[1] == '쏠림'}
         for k, mx in MIX.items():
-            fam = [EQ[e][0] for e, _ in mx]
-            assert '수학' in fam and '정서' in fam and all(d in (1, -1) for _, d in mx) and len({e for e, _ in mx}) == len(mx), (k, mx)
-            assert (k in BY) == any(e in VOLQ for e, _ in mx), (k, '쏠림은 사고판 양 꾀에만')
+            fam = [EQ[e][0] for e, _, _ in mx]
+            assert '수학' in fam and '정서' in fam and all(d in (1, -1) for _, d, _ in mx) and len({e for e, _, _ in mx}) == len(mx) and all(w > 0 for _, _, w in mx), (k, mx)
+            assert (k in BY) == any(e in VOLQ for e, _, _ in mx), (k, '쏠림은 사고판 양 꾀에만')
         assert len({tuple(m) for m in MIX.values()}) == 36, '꾀마다 섞은 식이 다름'
         assert all('%' not in x and not any('A' <= ch <= 'z' for ch in x) for e in EQ.values() for x in e), '식 글 「%」 · 영어 0'
         assert not any('가장' in SAY[k] and '가장 높은 값' not in SAY[k] and '가장 크게 내린 날' not in SAY[k] for k in KINDS), '고르는 법에 차례를 뜻하는 「가장」 없음(차례 = 꾀 점수)'
@@ -674,8 +684,8 @@ if __name__ == '__main__':   # 스스로 시험 — python3 su21_s36.py --selfte
             s = [Sc[k][j] for j in js]; assert s == sorted(s, reverse=True), (k, '꾀 점수 차례')
             for c, j in zip(Lk[k], js):   # 자료 mix.val = 꾀 점수 · 식마다 차례 · 값(검사가 다시 셈)
                 sv, qv, vv = r['mix'][k][c]
-                assert abs(sv - Sc[k][j]) < 1e-4 and abs(sv - sum(x if d > 0 else 1 - x for x, (_, d) in zip(qv, MIX[k])) / len(MIX[k])) < 2e-4, (k, c, sv)
-                assert all(abs(v - Tm[e][j]) < 1e-5 for v, (e, _) in zip(vv, MIX[k])), (k, c, '식 값')
+                assert abs(sv - Sc[k][j]) < 1e-4 and abs(sv - sum(w * (x if d > 0 else 1 - x) for x, (_, d, w) in zip(qv, MIX[k])) / sum(w for _, _, w in MIX[k])) < 2e-4, (k, c, sv)
+                assert all(abs(v - Tm[e][j]) < 1e-5 for v, (e, _, _) in zip(vv, MIX[k])), (k, c, '식 값')
             f = r['funnel'][k]
             assert f['n'] == N and f['k'] == len(js) and f['all'] <= min(f['mc'], f['cut'], f['mean']) and f['k'] == min(K, f['all']), (k, f)
             if not js: assert r['why'][k] == NONE_MEAN, (k, r['why'].get(k))

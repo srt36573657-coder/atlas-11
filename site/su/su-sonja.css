@@ -2836,6 +2836,13 @@ html.sj-on #su .sj-kwsn { flex: none; display: inline-flex; align-items: center;
 html.sj-on #su .sj-kweq, html.sj-on #su .sj-kwbk { margin: 10px 0 0; color: #3A3A3C; font-size: 1.0625rem; line-height: 1.5; }
 html.sj-on #su ol.sj-kwl { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid #DCE6E2; }
 html.sj-on #su li.sj-kwr { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid #E6EEEB; }
-html.sj-on #su .sj-kwn { grid-row: span 2; color: #8A5A12; font-size: 1.0625rem; font-weight: 800; text-align: right; }
+html.sj-on #su .sj-kwn { grid-row: span 4; color: #8A5A12; font-size: 1.0625rem; font-weight: 800; text-align: right; }
 html.sj-on #su .sj-kwk { color: #20323A; font-size: 1.125rem; font-weight: 800; }
 html.sj-on #su .sj-kwf { color: #3A3A3C; font-size: 1.0625rem; line-height: 1.5; overflow-wrap: anywhere; }
+/* 새 방식(주문 1207-1347) — 배운 셈 칸 · 꾀마다 바꿨는지 · 새 식 · 지금 식 */
+html.sj-on #su .sj-kwnew { background: #F3EBDD; }
+html.sj-on #su .sj-kwt { color: #8A5A12; font-size: 1.0625rem; font-weight: 800; }
+html.sj-on #su li.sj-kwr[data-way="now"] .sj-kwt { color: #5A6B70; }
+html.sj-on #su .sj-kwo { grid-column: 2; color: #5A6B70; font-size: 1.0625rem; line-height: 1.5; overflow-wrap: anywhere; }
+html.sj-on #su li.sj-kwr .sj-kwf { grid-column: 2; }
+html.sj-on #su li.sj-kwr .sj-kwt { grid-column: 2; }
