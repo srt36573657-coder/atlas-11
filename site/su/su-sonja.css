@@ -2855,3 +2855,9 @@ html.sj-on #su li.sj-kwd .sj-kweq { margin-top: 6px; }
 html.sj-on #su .sj-kwdx { margin: 8px 0 0; }
 html.sj-on #su .sj-kwdg { margin: 8px 0 0; color: #3A3A3C; font-size: 1.0625rem; line-height: 1.5; overflow-wrap: anywhere; }
 html.sj-on #su .sj-kwdg b { display: block; color: #20323A; font-weight: 800; }
+/* 늘고 준 돈(주문 1207-2030) — 빨강은 는 것만 · 파랑은 준 것만 · 글씨 17 */
+html.sj-on #su .sj-kwdall { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: #FFFFFF; }
+html.sj-on #su .sj-kwdv { margin: 6px 0 0; display: flex; align-items: flex-start; gap: 6px; color: #20323A; font-size: 1.0625rem; font-weight: 800; line-height: 1.5; }
+html.sj-on #su .sj-kwdv[data-st="up"] { color: #D32F2F; }
+html.sj-on #su .sj-kwdv[data-st="dn"] { color: #1565C0; }
+html.sj-on #su .sj-kwdv > span { min-width: 0; overflow-wrap: anywhere; }
