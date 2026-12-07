@@ -1817,7 +1817,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
         if (due === 'c' && V2 && !(lastT2 >= f2)) due = null; // 새 파는 법 첫날 앞에서 끝난 셈(올린 밤) — 옛 88원 줄 팔 차례 대신 그날 9시부터 12프로를 봄
         return due ? ['h', lD ?? d0, lV ?? buy, lK, null, due] : ['h', lD ?? d0, lV ?? buy, lK];
       };
-      let cost = 0, vB = 0, vS = 0, nd = 0, nc = 0, nh = 0, nv = 0, nt = 0, n = 0, n9 = 0, n3 = 0, n2 = 0, nw = 0;
+      let cost = 0, vB = 0, vS = 0, nd = 0, nc = 0, nh = 0, nv = 0, nt = 0, n = 0, n9 = 0, n3 = 0, n2 = 0, nw = 0, nhv = 0; // nhv = 「내릴 것 같다」 팔 차례인 들고 있음
       // 「내릴 것 같다」(주문 1205-2005) — 그날(장부 view.days down) 전에 산 것 가운데 그날 끝에 들고 있는 것을 회사마다 모아 산 꾀(다른 꾀 · 더 사기 묶음은 그 묶음 꾀)를 셈 · 다섯 이하면 다음 9시 시초가 날에 팖(v) · 시초가가 아직 없으면 팔 차례(h · v)
       const VD = D?.view?.days ?? {}, downs = Object.keys(VD).filter(d => VD[d] === 'down').sort(), VN = Number.isInteger(D?.view?.down) ? D.view.down : 5, opNext = (c, t) => Object.keys(OP?.[c] ?? {}).filter(d => d > t).sort()[0] ?? null;
       const heldK = (code, t) => { const ks = new Set(); (D?.buys ?? []).forEach((b2, j) => { const x2 = SV?.s?.[j]; if (!Array.isArray(b2) || !Array.isArray(x2) || b2[2] !== code || !KK.test(D.kinds[b2[1]] ?? '') || !(b2[0] < t) || (x2[0] !== 'h' && x2[1] <= t)) return; ks.add(b2[1]); });
@@ -1842,14 +1842,14 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
         if (V2 && x[0] !== 'v' && !(x[0] === 'h' && x[5] === 'v')) { // 새 파는 법(주문 1207-2144) — 처음부터 따로 다시 센 판 셈과 같음(「내릴 것 같다」로 앞당긴 것은 위 vSell · vDue)
           const w = walk2(b, N); nw++; if (w && (x[1] >= V2.from || x[0] === 'h')) n2++;
           if (!w || (x[0] === 'h' ? !(w[0] === 'h' && w[3] === x[3] && (w[5] ?? null) === (x[5] ?? null)) : JSON.stringify(w) !== JSON.stringify(x.slice(0, 5)))) bad.push('따로 셈 ' + i + ' ' + JSON.stringify([x, w]).slice(0, 160));
-        }
+        } else if (V2 && x[0] === 'h' && x[5] === 'v') nhv++; // 「내릴 것 같다」 팔 차례(다음 장날 9시 시초가를 기다림) — 위 vDue 가 봄
       });
       const sec = document.querySelector('#su main.sj-page[data-page="settle"] section.sj-sv'), sx = document.querySelector('#su main.sj-page[data-page="settle"] section.sj-svx');
       const det = sec?.querySelector('details.sj-svk'), sum = det?.querySelector('summary')?.getBoundingClientRect();
       if (det) det.open = true;
       const days = SV?.days ?? {}, byN = {}; for (const v of Object.values(days)) byN[v] = (byN[v] ?? 0) + 1;
       const order = [...document.querySelectorAll('#su main.sj-page[data-page="settle"] > section')].map(x => x.classList.contains('sj-sv') ? 'sv' : x.classList.contains('sj-svx') ? 'svx' : x.classList.contains('sj-st36') ? 'st36' : x.classList.contains('sj-ph') ? 'ph' : '');
-      return {ok: !!D, has: !!SV, rule: SV?.rule, cut: SV?.cut, time: TM, v2: V2, n2, nw, n9, n3, n, cost, vB, vS, nd, nc, nh, nv, nt, bad: bad.slice(0, 5), nbad: bad.length, per, days, byN,
+      return {ok: !!D, has: !!SV, rule: SV?.rule, cut: SV?.cut, time: TM, v2: V2, n2, nw, nhv, n9, n3, n, cost, vB, vS, nd, nc, nh, nv, nt, bad: bad.slice(0, 5), nbad: bad.length, per, days, byN,
         ex: (SV?.ex ?? []).map(e => ({kind: e.kind, b: D.buys[e.i], x: SV.s[e.i], co: D.co?.[D.buys[e.i]?.[2]]?.[0] ?? null, n: days[D.kinds[D.buys[e.i]?.[1]]]})),
         sec: !!sec, sx: !!sx, order: order.filter(Boolean).join(' '),
         cards: [...(sec?.querySelectorAll('.sj-svc > .sj-svcard') ?? [])].map(c => ({m: c.dataset.m, st: c.dataset.st, t: txt(c.querySelector('.sj-svt b')), big: txt(c.querySelector('.sj-svbig b')), l: [...c.querySelectorAll('.sj-svl')].map(txt)})),
@@ -1862,7 +1862,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
         text: (sec?.innerText ?? '') + ' ' + (sx?.innerText ?? ''), over: document.documentElement.scrollWidth - innerWidth};
     });
     check(g.ok && g.has && g.rule === 'sell-v1' && g.cut === 88 && g.n > 0 && g.nbad === 0 && JSON.stringify(g.time) === JSON.stringify({rule: 'time-v1', from: '2026-12-04', buy: '14:59', sell: '09:00', close: '15:30'})
-      && g.v2?.rule === 'sell-v2' && g.v2.cut === 88 && g.v2.drop === 5 && g.v2.open === '09:00' && g.v2.close === '15:30' && g.v2.from >= '2026-12-08' && g.nw === g.n - g.nv, // 새 파는 법(주문 1207-2144) — 판 셈마다 따로 다시 셈
+      && g.v2?.rule === 'sell-v2' && g.v2.cut === 88 && g.v2.drop === 5 && g.v2.open === '09:00' && g.v2.close === '15:30' && g.v2.from >= '2026-12-08' && g.nw === g.n - g.nv - g.nhv, // 새 파는 법(주문 1207-2144) — 판 셈마다 따로 다시 셈
       W + width + ' 가) 판 셈마다 규칙 — 88원 줄 · 정한 날 · 들고 있음 · 판 날 차례 · 12월 4일부터 산 때 3시 바로 전(3시 값 표) · 판 때 9시 시초가(시초가 표 · 주문 1204-0557)(자료에서 따로 맞댐 · 3시 ' + g.n3 + ' · 9시 ' + g.n9 + ') · 새 파는 법 따로 다시 셈 ' + g.nw + '번(새 날 ' + g.n2 + ' · 높은 값 ' + g.nt + ')', JSON.stringify({ok: g.ok, has: g.has, rule: g.rule, cut: g.cut, time: g.time, v2: g.v2, n: g.n, nw: g.nw, nv: g.nv, nbad: g.nbad, bad: g.bad}));
     const dB = g.vB - g.cost, dS = g.vS - g.cost, gap = dS - dB, st = d => (Math.round(d) > 0 ? 'up' : Math.round(d) < 0 ? 'dn' : 'eq');
     const cB = g.cards.find(c => c.m === 'buy'), cS = g.cards.find(c => c.m === 'sell');
