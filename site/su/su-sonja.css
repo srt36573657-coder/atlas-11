@@ -2823,3 +2823,5 @@ html.sj-on #su .sj-predot { flex: none; display: inline-flex; gap: 4px; }
 html.sj-on #su .sj-predot i { display: block; width: 12px; height: 12px; border-radius: 50%; background: #20323A; }
 html.sj-on #su .sj-predot i.off { background: #D5DFDB; }
 html.sj-on #su .sj-pre[hidden] { display: none; }
+/* 사는 날에 실제로 산 곳(주문 1207-1241) — 예비 후보 줄의 「샀어요」 표 */
+html.sj-on #su .sj-preb { flex: none; padding: 2px 8px; border-radius: 10px; background: #20323A; color: #FFFFFF; font-size: 1.0625rem; font-weight: 800; line-height: 1.4; white-space: nowrap; }

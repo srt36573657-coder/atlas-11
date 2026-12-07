@@ -114,3 +114,24 @@ test('화면 — 살 차례는 옛 칸 그대로 · 맨 아래 「미리 찾은 
   assert.deepEqual(preShown({pre: {lists: L}}, '2026-12-09').map(x => x.buy), ['2026-12-09']);
   assert.deepEqual(preShown({pre: {lists: L}}, '2026-12-11').map(x => x.buy), ['2026-12-09'], '지난 것만 있으면 가장 늦은 줄');
 });
+
+test('사는 날에 실제로 산 곳(주문 1207-1241) — 꾀 장부 + 더 사기 묶음에서 그날 산 회사 · 줄마다 「샀어요」 · 한 줄 글 · 영어판', async () => {
+  const k = src('site/su/su-sonja-kkoe.js'), css = src('site/su/su-sonja.css');
+  const body = k.slice(k.indexOf('export function preGot('), k.indexOf('function preSec('));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'su-pre-got-'));
+  fs.writeFileSync(path.join(dir, 'g.mjs'), body);
+  const {preGot, preGotSay} = await import(pathToFileURL(path.join(dir, 'g.mjs')).href);
+  const D = {kinds: ['hot', 'g01', 'g02'], buys: [['2026-12-07', 1, A, 1], ['2026-12-07', 0, B, 1], ['2026-12-08', 2, C, 1], ['2026-12-07', 2, A, 1]], up: {rows: [['2026-12-07', E, 1, '14:59', 5, [1]]]}};
+  assert.deepEqual([...preGot(D, '2026-12-07')].sort(), [A, E].sort(), '꾀 장부(꾀만 · hot 뺌) + 더 사기 묶음');
+  assert.deepEqual([...preGot(D, '2026-12-09')], []); assert.deepEqual([...preGot({}, '2026-12-07')], []);
+  assert.equal(preGotSay(57, 3, true), '이 가운데 57곳을 샀어요. 예비 후보 밖에서 산 곳은 3곳이에요.');
+  assert.equal(preGotSay(57, 0, true), '이 가운데 57곳을 샀어요.');
+  assert.equal(preGotSay(0, 0, false), '사는 날 오후 3시 바로 전에 사면 산 곳에 「샀어요」를 붙여요.');
+  assert.ok(k.includes("...(G.has(String(r[0])) ? [h('span', {class: 'sj-preb', text: '샀어요'})] : []),") && k.includes("h('p', {class: 'sj-ttl sj-pregs'"));
+  assert.ok(css.includes('html.sj-on #su .sj-preb {') && /\.sj-preb \{[^}]*font-size: 1\.0625rem/.test(css), '글씨 17');
+  const f = path.join(dir, 'su-en.mjs');
+  fs.writeFileSync(f, src('site/su/su-en.js').replace("from '/su/su-en-dict.js'", 'from ' + JSON.stringify(pathToFileURL(path.join(root, 'site/su/su-en-dict.js')).href)));
+  const {enText} = await import(pathToFileURL(f).href);
+  assert.equal(enText('이 가운데 57곳을 샀어요. 예비 후보 밖에서 산 곳은 3곳이에요.'), '57 of these were bought. 3 bought companies were not candidates.');
+  assert.ok(!/[가-힣]/.test(enText('사는 날 오후 3시 바로 전에 사면 산 곳에 「샀어요」를 붙여요.')));
+});

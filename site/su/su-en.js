@@ -59,6 +59,7 @@ const RULES = [
   [new RegExp(`^예비 후보로 사지는 않아요\\. 사는 날 오후 (\\d{1,2})(?:시|:00)에 꾀 (\\S+) 이상이 고른 회사를 사요\\.$`), (m, h, n) => `Candidates are not bought. On the buying day, it buys companies picked by ${NWE[n] ?? n} or more stratagems at ${h} PM.`],
   [new RegExp(`^${MD} 후보$`), (m, d) => `Candidates for ${d}`],
   [new RegExp(`^${MD} 사는 날의 예비 후보예요\\.$`), (m, d) => `Candidates for the buying day, ${d}.`],
+  [new RegExp(`^이 가운데 (${N})곳을 샀어요\\.(?: 예비 후보 밖에서 산 곳은 (${N})곳이에요\\.)?$`), (m, n, o) => `${n} of these were bought.` + (o ? ` ${o} bought companies were not candidates.` : '')], // 사는 날에 실제로 산 곳(주문 1207-1241)
   [new RegExp(`^(?:(.+?)부터 )?날마다 셌어요\\. ${BUY_KO} 처음 넣은 ₩100이 가장 많이 늘어난 꾀가 1등이에요\\. 날마다 다시 줄을 세워요\\. 진짜 돈이 아니라 가짜 돈이에요\\.$`), (m, a, ...g) => `Counted every day${a ? ' since ' + a : ''}. ` + buyEn(...g) + ' The stratagem whose first ₩100 grew the most is #1. The ranking is redone every day. This is paper money, not real money.'],
   [new RegExp(`^(?:(.+?)부터 )?날마다 셌어요\\. ${BUY_KO} 진짜 돈이 아니에요\\.$`), (m, a, ...g) => `Counted every day${a ? ' since ' + a : ''}. ` + buyEn(...g) + ' Not real money.'],
   [new RegExp(`^(?:(.+?)부터 셌어요\\. )?${BUY_KO} 진짜 돈이 아니에요\\. 돈이 줄어든 꾀도 숨기지 않아요\\.$`), (m, a, ...g) => (a ? `Counted from ${a}. ` : '') + buyEn(...g) + ' Not real money. Stratagems that lost money are not hidden.'],
