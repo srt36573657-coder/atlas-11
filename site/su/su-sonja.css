@@ -2765,6 +2765,7 @@ html.sj-on #su div.sj-dgc { margin: 14px 0 0; padding: 12px 14px 14px; border-ra
 #su main[data-page="kan"] .sj-c6r > .sj-res { gap: 2px 8px; align-items: baseline; }
 #su .sj-kanrl { display: flex; flex-wrap: wrap; gap: 2px 8px; }
 #su .sj-kancl { grid-template-columns: 1fr; }
+html[lang="en"] #su main[data-page="kan"] .sj-seal-big { font-size: 1.125rem; overflow-wrap: normal; word-break: keep-all; } /* 영어판 도장 「Replay」 한 줄 */
 
 /* ── 기록 창 물음 넷(주문 1206-2154 · 사장님 2026-12-06(서울) 21:54 「응」 — 고른 판 docs/design/rec-2026-12-06) — 카드 다섯 · 빨강 = 늘어남 · 파랑 = 줄어듦 · 글 17 넘게 · 누르는 곳 48 넘게 ── */
 #su main[data-page="rec4"] .sj-q4c { display: block; box-sizing: border-box; width: 100%; align-self: stretch; padding: 14px 16px; margin: 0 0 12px; border: 1px solid #DCE6E2; border-radius: 16px; background: #FFFFFF; word-break: keep-all; overflow-wrap: anywhere; }
