@@ -14,7 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {BUY5_FROM, BUY5_NEED, BUY3_FROM, needOf, pick5, S36, TIME_FROM, PICK_FROM, PRE, START, listsOf, readViews, siteSettle} from '../next/su21_settle.mjs';
+import {BUY5_FROM, BUY5_NEED, BUY3_FROM, needOf, pick5, S36, TIME_FROM, PICK_FROM} from '../next/su21_settle.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 export const MAX = 200, LINK = 'aaa7377.com/su/#/d';
@@ -64,35 +64,10 @@ export function pack(lines, max = MAX) {
   return out;
 }
 
-/** 이틀 전에 찾은 예비 후보 줄(주문 1207-0328) — 장부로 정산 셈(su21_settle.mjs siteSettle · 꾀 산 셈 · 지난 기록 · 줄 세우기 그대로)을 다시 해 pre.lists 를 받음 */
-export function preListsOf(B, {cal = null, view = {}} = {}) {
-  const L = listsOf({s36: B?.s36 ?? {}, ovl: B?.ovl ?? {}, quiet: B?.quiet ?? {}});
-  const site = siteSettle(B, L, null, null, START, {view, hours: {}, sessions: Array.isArray(cal?.sessions) ? cal.sessions : [], holidays: cal?.holidays && typeof cal.holidays === 'object' ? cal.holidays : {}});
-  return Array.isArray(site?.pre?.lists) ? site.pre.lists : [];
-}
-const md2 = d => `${+d.slice(5, 7)}월 ${+d.slice(8, 10)}일`;
-/** 예비 후보 법 카톡(주문 1207-0328) — 오늘 사는 줄(이틀 전에 찾음 · 위 3분의 2) · 앞 다섯 곳 · 오늘 새로 찾은 줄(사는 날) */
-function buildPre({B, day, cal, sample, final, view}) {
-  const head = `📋 손자병법 오늘 살 회사${sample ? ' [보기]' : ''} · ${mdw(day)}`, tail = ['가짜 돈 장부예요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.', '자세히 · ' + LINK];
-  const lists = preListsOf(B, {cal, view}), T = lists.find(x => x.buy === day), F = lists.find(x => x.pick === day), nm = c => (Array.isArray(B.co?.[c]) && typeof B.co[c][0] === 'string' && B.co[c][0].trim() ? B.co[c][0].trim() : c);
-  if (!F && !final) return {ok: true, day, hm: null, state: 'wait', n: 0, lots: 0, kn: 0, messages: [], why: '오늘 ' + pickSay(day) + ' 꾀가 아직 장부에 없음(오늘 찾은 예비 후보 줄을 함께 알림)'};
-  const lines = [head];
-  if (day === PRE.from) lines.push('오늘부터 이틀 전에 찾은 회사를 사요. 전에는 그날 꾀 셋 이상이 고른 회사를 샀어요.');
-  if (!T) lines.push('오늘 살 줄을 장부에서 못 찾았어요. 그래서 오늘은 사지 않아요.');
-  else {
-    const top = T.rows.slice(0, T.k), lots = top.reduce((a, r) => a + r[1], 0);
-    lines.push(`오늘 오후 3시 바로 전에 ${T.k}곳을 사요.`, `${md2(T.pick)}에 찾은 예비 후보 ${T.n}곳 가운데 위의 ${T.k}곳이에요.`, `고른 꾀마다 10주씩, 모두 ${lots}번 사요.`, '');
-    top.slice(0, 5).forEach((r, i) => lines.push(`${i + 1}. ${nm(r[0])} · 꾀 ${r[1]}`));
-    if (T.k > 5) lines.push(`나머지 ${T.k - 5}곳은 사이트에 있어요.`);
-  }
-  if (F) lines.push('', `오늘 ${pickSay(day)}에 찾은 예비 후보 ${F.n}곳은 ${md2(F.buy)}에 위의 ${F.k}곳을 사요.`);
-  return {ok: true, day, hm: F?.hm ?? null, state: T ? 'buy' : 'none', n: T?.k ?? 0, lots: T ? T.rows.slice(0, T.k).reduce((a, r) => a + r[1], 0) : 0, kn: 0, pre: {buy: T ? {pick: T.pick, n: T.n, k: T.k} : null, found: F ? {buy: F.buy, n: F.n, k: F.k} : null}, messages: pack([...lines, '', ...tail])};
-}
 /** 카톡 글 묶음 — {ok, day, hm, state, n, lots, kn, messages} */
-export function buildKakao({B, day, cal = null, ops = null, sample = false, final = false, need = needOf(day), from = BUY5_FROM, view = {}}) { // 꾀 수 = 그날 법(12월 1일부터 셋 · 주문 1130-1529)
+export function buildKakao({B, day, cal = null, ops = null, sample = false, final = false, need = needOf(day), from = BUY5_FROM}) { // 꾀 수 = 그날 법(12월 1일부터 셋 · 주문 1130-1529)
   const nw = NUMW[need] ?? need, head = `📋 손자병법 오늘 살 회사${sample ? ' [보기]' : ''} · ${mdw(day)}`, tail = ['가짜 돈 장부예요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.', '자세히 · ' + LINK];
   if (isSession(day, {cal, ops}) === false) return {ok: true, day, hm: null, state: 'holiday', n: 0, lots: 0, kn: 0, messages: []};
-  if (day >= PRE.from) return buildPre({B, day, cal, sample, final, view}); // 12월 7일부터 이틀 전에 찾은 예비 후보(주문 1207-0328)
   const r = B?.noon?.[day], L = buyList(B, r, need);
   if (!L) {
     if (!final) return {ok: true, day, hm: null, state: 'wait', n: 0, lots: 0, kn: 0, messages: [], why: '오늘 ' + pickSay(day) + ' 꾀가 아직 장부에 없음'};
@@ -120,7 +95,6 @@ function main() {
   const B = readJson(arg('--ledger', path.join(ROOT, 'reports/atlas11/su21/settle.json')));
   if (!B || typeof B.s36 !== 'object') { console.log(JSON.stringify({ok: false, day, why: '장부를 못 읽음'})); process.exit(1); }
   const cal = readJson(arg('--cal', path.join(ROOT, 'public/data/rolling-calendar.json'))), ops = readJson(arg('--ops', path.join(ROOT, 'reports/atlas11/operations/latest.json')));
-  const view = readViews(arg('--view', path.join(ROOT, 'reports/atlas11/su21/view.json'))); // 오후 단추(주문 1205-2005 · 「오를 것 같다」 날은 더 사기 — 꾀 지난 기록에서 빠짐 · 사이트 셈과 같게)
-  console.log(JSON.stringify(buildKakao({B, day, cal, ops, sample: a.includes('--sample'), final: a.includes('--final'), view})));
+  console.log(JSON.stringify(buildKakao({B, day, cal, ops, sample: a.includes('--sample'), final: a.includes('--final')})));
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
