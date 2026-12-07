@@ -76,14 +76,13 @@ export const TIME_FROM = '2026-12-04', TIME_RULE = 'time-v1', BUY_HM = '14:59', 
  *  · down(내릴 것 같다) = 그날 전에 산 것 가운데 그날 끝에 들고 있는 것을 회사마다 모아 산 꾀(다른 꾀 수 · 더 사기 묶음은 그 묶음을 산 날 고른 꾀)를 셈 · down 개 이하면 다음 장날 9시 시초가에 팖('v') · 그날 새로 산 것은 지금처럼
  *  장부 기록: 더 사기 묶음 = site.up {rows: [[날, 번호, 산 값, 산 때, 주 수, [꾀 차례…]]], s: [판 셈]} · 꾀 장부(buys)와 섞지 않음 · 판 까닭 t(높은 값에서 내려옴) · v(내릴 것 같다) */
 export const VIEW = Object.freeze({rule: 'view-v1', from: '2026-12-07', views: Object.freeze(['up', 'flat', 'down']), down: 5, first: 10, add: 5, drop: 5, slots: Object.freeze(['10', '11', '12', '13', '14'])});
-/** 이틀 전에 찾은 예비 후보(주문 1207-0328 · 사장님 2026-12-07(서울) 03:28 「응」 — 03:24 「하루에 보통 사는 게 100 종목이 넘잖아 그걸 이틀 전에 파악을 해가지고 100개면 150개에 예비를 둔 다음에
- *    그걸 다 화면에 보여 달란 얘기야 그거 화면을 보여 주면서 가장 오를 것 같은 종목 순으로 나열 하란 얘기야」 · 줄 세우는 차례 = 주문 1207-0117 샘플 1번(에이전트 100개 모두) — docs/design/pre-2026-12-07/order-0328.txt)
- *  12월 7일(월) 사는 날부터: 장날 오후 2시(12월 4일까지는 오후 1시) 꾀가 고른 회사 모두 = 예비 후보(noon · 거래량 꾀 다섯 뺌)
+/** 미리 찾은 예비 후보(주문 1207-0851 · 사장님 2026-12-07(서울) 08:51 「아니야 사는 거는 지금처럼 사 다만 살 예정일 후보만 먼저 발굴해 놓는 거야 알겠지?」
+ *    — 주문 1207-0328(03:28 「응」 · 위 3분의 2를 이틀 뒤에 삼)을 바로잡음: 사는 법은 그대로(장날 낮 꾀 셋 이상 · 그날 오후 3시 바로 전 값) · 예비 후보는 화면에만 · docs/design/pre-2026-12-07/order-0851.txt)
+ *  사는 날(12월 7일부터)마다 그 이틀 전 장날 낮(12월 4일까지는 오후 1시 · 12월 7일부터 오후 2시) 꾀가 고른 회사 모두 = 예비 후보(noon · 거래량 꾀 다섯 뺌)
  *    → 꾀가 많이 고른 회사부터 · 같으면 고른 꾀의 지난 기록(꾀 장부 — 고른 날 전 장날까지 산 것 · 그때 판 값이나 그때 값 ÷ 산 값 · 100원이 몇 원 · 꾀마다 하나 · 고른 꾀들의 평균 · 기록 없는 꾀는 빼고 다 없으면 100원)이 높은 회사부터 · 같으면 번호 차례
- *    → 위에서 3분의 2(올림 — 150곳이면 100곳)를 고른 날부터 장날 둘 뒤(사는 날)에 그날 오후 3시 바로 전 값(없으면 그날 종가)으로 고른 꾀마다 10주씩 삼 · 아래 3분의 1은 예비(화면에만 · 사지 않음)
- *    · 12월 7일 = 12월 3일에 찾은 회사 · 12월 8일 = 12월 4일에 찾은 회사 · 12월 4일까지 산 날은 그대로(그날 꾀 셋 이상) · 장날 = 장 달력(rolling-calendar sessions)이 덮으면 그것 · 아니면 장부 값 날 · 그 밖은 토 · 일 뺀 날
- *  파는 법 · 「오를 것 같다」 단추(사는 날 기준 · 더 사기)는 그대로 · 화면 자료 pre {rule, from, lag, take, lists: [{pick, hm, buy, at: day | plan, n, k, rows: [[번호, 꾀 수, 지난 기록]]}]} */
-export const PRE = Object.freeze({rule: 'pre-v1', from: '2026-12-07', lag: 2, take: Object.freeze([2, 3])});
+ *    · 이 줄로는 사지 않음(꾀 장부 buys 그대로) · 장날 = 장 달력(rolling-calendar sessions)이 덮으면 그것 · 아니면 장부 값 날 · 그 밖은 토 · 일 뺀 날
+ *  화면 자료 pre {rule, from, lag, lists: [{pick, hm, buy, at: day | plan, n, rows: [[번호, 꾀 수, 지난 기록]]}]} */
+export const PRE = Object.freeze({rule: 'pre-v2', from: '2026-12-07', lag: 2});
 /** 단추 자료 파일(reports/atlas11/su21/view.json · {schema, days: {날: {v, at}}}) → {날: v} — 12월 7일부터 · 꼴이 맞는 것만 */
 export function readViews(f) {
   const j = readJson(f), out = {};
@@ -97,15 +96,13 @@ export function pick5(x, need = BUY5_NEED) {
   for (const k of S36) for (const c of new Set(Array.isArray(x?.[k]) ? x[k] : [])) if (CODE.test(c ?? '')) n.set(c, (n.get(c) ?? 0) + 1);
   return new Set([...n].filter(([, v]) => v >= need).map(([c]) => c));
 }
-/** 예비 후보 줄 세우기(주문 1207-0328) — g = 그날 꾀가 고른 것 {꾀: [번호…]} · rec = 꾀마다 지난 기록 {꾀: 100원이 몇 원} → [{code, ks, n, w}] 꾀 수 많은 것부터 · 같으면 w 높은 것부터 · 같으면 번호 차례 */
+/** 예비 후보 줄 세우기(주문 1207-0328 · 1207-0851) — g = 그날 꾀가 고른 것 {꾀: [번호…]} · rec = 꾀마다 지난 기록 {꾀: 100원이 몇 원} → [{code, ks, n, w}] 꾀 수 많은 것부터 · 같으면 w 높은 것부터 · 같으면 번호 차례 */
 export function preRank(g, rec = {}) {
   const by = new Map();
   for (const k of S36) for (const c of new Set(Array.isArray(g?.[k]) ? g[k] : [])) if (CODE.test(c ?? '')) (by.get(c) ?? by.set(c, []).get(c)).push(k);
   const rows = [...by].map(([code, ks]) => { const ws = ks.map(k => rec?.[k]).filter(fin); return {code, ks, n: ks.length, w: ws.length ? ws.reduce((a, v) => a + v, 0) / ws.length : 100}; });
   return rows.sort((a, b) => b.n - a.n || b.w - a.w || (a.code < b.code ? -1 : a.code > b.code ? 1 : 0));
 }
-/** 예비 후보 가운데 사는 수 — 위에서 3분의 2(올림 · 150곳이면 100곳) */
-export const preTake = N => (Number.isInteger(N) && N > 0 ? Math.ceil(N * PRE.take[0] / PRE.take[1]) : 0);
 /** 고른 날 d 부터 장날 k 뒤 — 장 달력(sessions)이 덮으면 그것 · 아니면 장부 값 날(td) · 그 밖은 토 · 일 뺀 날(holidays 뺌) */
 export function nextSession(d, k, td = [], sessions = [], holidays = {}) {
   if (!DAY.test(d ?? '') || !(k >= 1)) return null;
@@ -117,7 +114,7 @@ export function nextSession(d, k, td = [], sessions = [], holidays = {}) {
   while (n < k) { x = new Date(x.getTime() + 864e5); const s = x.toISOString().slice(0, 10), wd = x.getUTCDay(); if (wd !== 0 && wd !== 6 && !holidays?.[s]) n++; }
   return x.toISOString().slice(0, 10);
 }
-/** 꾀마다 지난 기록(주문 1207-0328) — 고른 날 d 전 장날까지 산 것(꾀 g01 ~ g36) · 그때(d 전 장날까지) 판 값이나 들고 있는 값 ÷ 산 값 → {꾀: 100원이 몇 원} · 파는 셈은 장부 sellOne 그대로 */
+/** 꾀마다 지난 기록(주문 1207-0328 · 1207-0851) — 고른 날 d 전 장날까지 산 것(꾀 g01 ~ g36) · 그때(d 전 장날까지) 판 값이나 들고 있는 값 ÷ 산 값 → {꾀: 100원이 몇 원} · 파는 셈은 장부 sellOne 그대로 */
 export function kkoeRec(B, buys, d, start = START) {
   const td = tradeDays(B, null, start).filter(x => x < d), at = new Map(td.map((x, i) => [x, i])), q = Number.isInteger(B?.qty) && B.qty > 0 ? B.qty : QTY, per = {};
   for (const b of buys) {
@@ -278,10 +275,8 @@ export function siteSettle(B, L, asOf, days, start = START, X = null) { // X = {
   // 오후 1시 꾀 다섯 이상(주문 1129-0018) — 그날 종가로 고른 꾀마다 10주(장부 값이 있을 때 · 장이 아직이면 다음 셈에)
   const noon = Object.fromEntries(Object.entries(B.noon ?? {}).filter(([d, r]) => DAY.test(d) && d >= start && d >= BUY5_FROM && r?.g).sort(([a], [b]) => (a < b ? -1 : 1)).map(([d, r]) => [d, {hm: r.hm, g: r.g}]));
   // 12월 4일부터 그날 오후 3시 바로 전 값(장부 p3 · 주문 1204-0557) — 3시 값을 못 받은 날은 그날 종가(산 때 15:30) · 둘 다 없으면 아직 안 삼(다음 셈에)
-  const PF = DAY.test(String(X?.preFrom ?? '')) ? X.preFrom : PRE.from; // 예비 후보 법 첫 사는 날(주문 1207-0328 · X.preFrom = 시험이 옛 법 셈틀만 볼 때)
   for (const [d, r] of Object.entries(noon)) {
     if (to && d > to) continue;
-    if (d >= PF) continue; // 12월 7일부터는 그날 사지 않음 — 이틀 전에 찾은 예비 후보로 삼(주문 1207-0328 · 아래)
     const ok5 = pick5(r.g, needOf(d)), late = d >= TIME_FROM; // 12월 1일부터 꾀 셋 이상(주문 1130-1529)
     for (const k of S36) { const i = KINDS.indexOf(k);
       for (const code of new Set(Array.isArray(r.g[k]) ? r.g[k] : [])) {
@@ -291,21 +286,16 @@ export function siteSettle(B, L, asOf, days, start = START, X = null) { // X = {
         if (V[d] === 'up' && d >= VIEW.from) { const L0 = (upC[d] ??= []), c0 = L0.find(c => c.code === code) ?? (L0.push({code, px: v, hm: fin(p3) ? BUY_HM : CLOSE_HM, kis: []}), L0[L0.length - 1]); c0.kis.push(i); continue; } // 오를 것 같다 — 꾀마다 10주 대신 더 사기(주문 1205-2005)
         buys.push([d, i, code, v, fin(p3) ? BUY_HM : CLOSE_HM]); from[k] ??= d; } }
   }
-  // 이틀 전에 찾은 예비 후보(주문 1207-0328) — 고른 날마다 줄 세움(꾀 수 · 같으면 지난 기록 · 같으면 번호) · 위 3분의 2를 장날 둘 뒤(사는 날) 오후 3시 바로 전 값으로 고른 꾀마다 10주
-  //   사는 날이 아직 안 온 줄도 화면 자료에 적음(at plan — 장 달력으로 센 사는 날) · 지난 기록은 고른 날 전 장날까지(고른 때 이미 아는 것만 — 줄이 나중에 바뀌지 않음)
+  // 미리 찾은 예비 후보(주문 1207-0851) — 고른 날마다 줄 세움(꾀 수 · 같으면 지난 기록 · 같으면 번호) · 장날 둘 뒤(사는 날)의 예비 후보 · 화면에만(이 줄로는 사지 않음 — 사는 것은 위 그날 꾀 셋 이상)
+  //   사는 날이 아직 안 온 줄도 적음(at plan — 장 달력으로 센 사는 날) · 지난 기록은 고른 날 전 장날까지(고른 때 이미 아는 것만 — 줄이 나중에 바뀌지 않음)
+  const PF = DAY.test(String(X?.preFrom ?? '')) ? X.preFrom : PRE.from; // 예비 후보 첫 사는 날(X.preFrom = 시험)
   const tdA = tradeDays(B, to, start), sess = Array.isArray(X?.sessions) ? X.sessions : [], hol = X?.holidays && typeof X.holidays === 'object' ? X.holidays : {};
-  const pre = {rule: PRE.rule, from: PF, lag: PRE.lag, take: [...PRE.take], lists: []};
+  const pre = {rule: PRE.rule, from: PF, lag: PRE.lag, lists: []};
   for (const [d, r] of Object.entries(noon)) {
     const D = nextSession(d, PRE.lag, tdA, sess, hol);
     if (!D || D < PF) continue;
-    const rows = preRank(r.g, kkoeRec(B, buys, d, start)), K = preTake(rows.length), got = tdA.includes(D) && !(to && D > to);
-    pre.lists.push({pick: d, hm: r.hm, buy: D, at: got ? 'day' : 'plan', n: rows.length, k: K, rows: rows.map(x => [x.code, x.n, Math.round(x.w * 100) / 100])});
-    if (!got) continue;
-    for (const x of rows.slice(0, K)) for (const k of x.ks) { const i = KINDS.indexOf(k), code = x.code;
-      const p3 = B.p3?.[code]?.[D], v = fin(p3) ? p3 : B.px?.[code]?.[D];
-      if (!fin(v)) { if (!(asOf && D > asOf)) miss[k]++; continue; } // 판 날 뒤 장 중 그날(오후 3시 전) — 아직 안 산 것
-      if (V[D] === 'up' && D >= VIEW.from) { const L0 = (upC[D] ??= []), c0 = L0.find(c => c.code === code) ?? (L0.push({code, px: v, hm: fin(p3) ? BUY_HM : CLOSE_HM, kis: []}), L0[L0.length - 1]); c0.kis.push(i); continue; } // 오를 것 같다 — 사는 날 기준(주문 1205-2005)
-      buys.push([D, i, code, v, fin(p3) ? BUY_HM : CLOSE_HM]); from[k] ??= D; }
+    const rows = preRank(r.g, kkoeRec(B, buys, d, start)), got = tdA.includes(D) && !(to && D > to);
+    pre.lists.push({pick: d, hm: r.hm, buy: D, at: got ? 'day' : 'plan', n: rows.length, rows: rows.map(x => [x.code, x.n, Math.round(x.w * 100) / 100])});
   }
   buys.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)); // 날 차례(같은 날은 넣은 차례 그대로)
   for (const code of new Set([...buys.map(b => b[2]), ...Object.values(upC).flatMap(L0 => L0.map(c => c.code))])) { // 더 사기 회사도 「지금」(주문 1205-2005)
@@ -904,7 +894,7 @@ function main() {
   const {book, added, added36, addedO, addedN, lists, cut} = stepSettle(readJson(bookF), {su: S, suNext: N, board, stored, sbook, days, s36, cal, bars});
   // 오후 단추 셋(주문 1205-2005) — 사장님이 누른 것(올리기 작업이 받아 적은 파일) · 지금 시장 받기 한 시간 값(더 사기 묶음 · 연습 장부가 같이 씀)
   const H = storedHours(arg('--hours') ?? path.join(ROOT, 'reports/atlas11/su-now')), V = readViews(arg('--view') ?? path.join(ROOT, 'reports/atlas11/su21/view.json'));
-  const RC = readJson(arg('--rcal') ?? path.join(ROOT, 'public/data/rolling-calendar.json')); // 장 달력(주문 1207-0328 — 예비 후보를 사는 날 · 장날 둘 뒤)
+  const RC = readJson(arg('--rcal') ?? path.join(ROOT, 'public/data/rolling-calendar.json')); // 장 달력(주문 1207-0328 · 1207-0851 — 예비 후보의 사는 날 · 장날 둘 뒤)
   const site = siteSettle(book, lists, board.asOf, days, START, {view: V, hours: H, sessions: Array.isArray(RC?.sessions) ? RC.sessions : [], holidays: RC?.holidays && typeof RC.holidays === 'object' ? RC.holidays : {}});
   // 날마다 기록(주문 1119-0829) — 올리기 작업(--keep)만 덧붙임 · 지문이 끊겼으면 덧붙이지 않음 · 화면은 적은 줄 + 아직 안 적은 날(지금 센 값)
   const trackF = path.join(path.dirname(bookF), 'settle-track.jsonl'), T0 = readTrack(trackF), TD = trackDays(book, site), broken = T0 === null ? -1 : checkTrack(T0).length;

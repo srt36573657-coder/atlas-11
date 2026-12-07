@@ -13,8 +13,7 @@ const ki = k => KINDS.indexOf(k);
 const A = '000010', C = '000030';
 const NOON = g => ({hm: '14:01', at: null, g});
 const pick = (codes6, codes3) => Object.fromEntries(K(6).map((k, j) => [k, [...codes6, ...(j < 3 ? codes3 : [])]]));
-// 오후 단추 셈틀만 봄 — 사는 회사는 그날 고른 것(옛 법 셈틀 · preFrom 을 먼 날로 · 예비 후보 법과 단추가 함께 도는 것은 su-pre.test.mjs · 주문 1207-0328)
-const run = (book, V, H = {}, asOf = '2026-12-11') => siteSettle(book, {}, asOf, {days: {}}, '2026-11-12', {view: V, hours: H, preFrom: '2099-12-31'});
+const run = (book, V, H = {}, asOf = '2026-12-11') => siteSettle(book, {}, asOf, {days: {}}, '2026-11-12', {view: V, hours: H});
 
 test('바탕 — 12월 7일부터 · 단추 셋 · 다섯 · 10주 · 5주 · 100원당 5원 · 단추 파일 읽기', () => {
   assert.deepEqual({rule: VIEW.rule, from: VIEW.from, views: [...VIEW.views], down: VIEW.down, first: VIEW.first, add: VIEW.add, drop: VIEW.drop}, {rule: 'view-v1', from: '2026-12-07', views: ['up', 'flat', 'down'], down: 5, first: 10, add: 5, drop: 5});
