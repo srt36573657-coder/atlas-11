@@ -50,6 +50,11 @@ export const KINDS = Object.freeze(['top3', 'hot', 'bloom', 'money', 'quiet', 'h
 /** 고르는 때를 오후 2시로(주문 1205-0808 · 사장님 2026-12-05(서울) 08:08 「장이 끝나고 고르지말고 2시에 골라서 당일 매수하는전햑느로 변경해봐」 · 08:11 물음 「살 회사를 고르는 때를 낮 1시에서 2시로 바꿔라.」 · 08:19 「그래 이렇게 변경해」
  *    — docs/design/pick2-2026-12-05/order-0808.txt) — 12월 7일(월) 고르기부터 지금 시장 값(14:00 ~ 14:59)으로 다시 센 꾀를 적음 · 그날 오후 3시 바로 전 값으로 삼(그대로) · 12월 4일까지 적은 오후 1시 꾀는 그대로 */
 export const PICK_FROM = '2026-12-07', PICK_HM = '14:00', NOON_HM2 = /^14:[0-5]\d$/;
+/** 지금 방식이 오후 2시에 따로 고른 곳(주문 1207-1542 · 사장님 2026-12-07(서울) 15:42 「응」 — 물음 「다음으로 한 주 뒤에 두 방식 가운데 어느 쪽이 나았는지 견줘서 보고할까요?」의 답)
+ *  su21-s36.json noon.way(su21.py 가 같은 오후 2시 값으로 지금 방식 s36-v3 — su21_s36_now.py — 을 따로 셈) → 장부 noonW 에 그날 처음 한 번(새 방식 noon 과 같은 때 값일 때만) · 사지는 않음
+ *  12월 8일부터(새 방식으로 사는 첫날 · 주문 1207-1347) · 값을 적는 회사(need)에 넣어 그날 값 · 9시 시초가 · 3시 바로 전 값도 적음 → 한 주 뒤 같은 법으로 견줌(scripts/atlas11/next/way_compare.mjs)
+ *  꼴이 틀린 날은 버림(장부 꼴 맞대기 okSettle 에 넣지 않음 — 이 칸이 틀려 장부 전체를 새로 쓰는 일이 없게) */
+export const WAY_RULE = 's36-v3', WAYW_FROM = '2026-12-08';
 /** 그날 고른 때가 맞나 — 12월 7일부터 14:00 ~ 14:59 · 그 전은 13:00 ~ 13:59 */
 export const noonHmOk = (d, hm) => (typeof d === 'string' && d >= PICK_FROM ? NOON_HM2 : NOON_HM).test(String(hm ?? ''));
 export const BUY5_FROM = '2026-11-30', BUY5_NEED = 5, BUY5_ON = 'noon', NOON_HM = /^13:[0-5]\d$/; // 첫 사는 날 · 꾀 수 · 오후 1시에 고른 회사를 그날 종가로 · 고르는 때(13:00 ~ 13:59)
@@ -133,6 +138,11 @@ const readJson = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } c
 const readGz = f => { try { return JSON.parse(zlib.gunzipSync(fs.readFileSync(f)).toString('utf8')); } catch { return null; } };
 
 export const emptySettle = () => ({schema: BOOK_SCHEMA, qty: QTY, note: '정산 장부 — 조용한 힘 일곱(그날 판) · 서른여섯 꾀 일곱씩(그날 판) · 겹친 곳(그날 판) · 회사마다 날마다 마지막 값 · 한 번 적은 날 · 값은 고치지 않음', quiet: {}, s36: {}, ovl: {}, noon: {}, px: {}, co: {}});
+/** 지금 방식 오후 2시 칸(주문 1207-1542) — 꼴이 맞는 날만 남김(첫날 전 · 틀린 꼴은 버림 · 장부 전체는 비우지 않음) */
+export const okNoonW = (W, start = START) => Object.fromEntries(Object.entries(W && typeof W === 'object' && !Array.isArray(W) ? W : {})
+  .filter(([d, r]) => DAY.test(d) && d >= start && !!r && typeof r === 'object' && noonHmOk(d, r.hm) && r.rule === WAY_RULE && !!r.g && typeof r.g === 'object' && !Array.isArray(r.g)
+    && Object.entries(r.g).every(([k, cs]) => S36.includes(k) && Array.isArray(cs) && cs.length > 0 && cs.every(c => CODE.test(c))))
+  .sort(([a], [b]) => (a < b ? -1 : 1)));
 /** 장부 꼴 맞대기 */
 export function okSettle(B) {
   return !!B && B.schema === BOOK_SCHEMA && B.qty === QTY && B.quiet && typeof B.quiet === 'object' && B.px && typeof B.px === 'object' && B.co && typeof B.co === 'object'
@@ -166,7 +176,7 @@ export function listsOf({days, sbook, su, suNext, quiet, s36 = {}, ovl = {}, sta
 export function stepSettle(book0, {su, suNext, board, stored = {}, sbook, days, s36 = null, start = START, cal = [], bars = {}}) { // cal = 장이 열린 날(atlas/data/days.json dates · 판 전체 하루 몫의 21 장날 — 주문 1123-2358) · bars = 사고팔기 때 값(storedBars · 주문 1204-0557)
   const B = JSON.parse(JSON.stringify(okSettle(book0) ? book0 : emptySettle()));
   B.s36 ??= {}; B.ovl ??= {};
-  let added = null, added36 = [], addedO = null, addedN = null;
+  let added = null, added36 = [], addedO = null, addedN = null, addedW = null;
   // ⓪ 첫날 전 기록은 지움(주문 1112-2042) — 조용한 힘 · 값(이름은 ② 뒤에 쓰는 회사만 남김)
   const cut = {quiet: Object.keys(B.quiet).filter(d => d < start).length, px: Object.values(B.px).reduce((a, m) => a + Object.keys(m).filter(d => d < start).length, 0)};
   if (B.t11) { cut.t11 = Object.keys(B.t11).length; delete B.t11; } // 주문 1113-2224 「11 가지로 하지 말고」 — 특징 열하나 기록은 지움
@@ -174,6 +184,7 @@ export function stepSettle(book0, {su, suNext, board, stored = {}, sbook, days, 
   B.s36 = Object.fromEntries(Object.entries(B.s36).filter(([d]) => d >= start));
   B.ovl = Object.fromEntries(Object.entries(B.ovl).filter(([d]) => d >= start));
   B.noon = Object.fromEntries(Object.entries(B.noon ?? {}).filter(([d]) => d >= start));
+  B.noonW = okNoonW(B.noonW, start); // 지금 방식 오후 2시(주문 1207-1542) — 꼴이 틀린 날은 버림
   for (const code of Object.keys(B.px)) { B.px[code] = Object.fromEntries(Object.entries(B.px[code]).filter(([d]) => d >= start)); if (!Object.keys(B.px[code]).length) delete B.px[code]; }
   // ① 조용한 힘 일곱 — 그날 판(su21.json asOf.board)으로 한 번 적음(먼저 적은 날은 그대로) · su21 판 날 = 오늘 판 날일 때만(묵은 su21 로 지난 날을 적지 않음 — 11-13 08:59 묵은 판이 11월 6일을 적은 일)
   const sd = su?.asOf?.board, q = (su?.lists?.quiet ?? []).map(c => c?.code).filter(c => CODE.test(c ?? ''));
@@ -197,8 +208,14 @@ export function stepSettle(book0, {su, suNext, board, stored = {}, sbook, days, 
     B.noon[nn.day] = {hm: nn.hm, at: typeof nn.at === 'string' ? nn.at : null, g}; addedN = nn.day;
     B.noon = Object.fromEntries(Object.keys(B.noon).sort().map(d => [d, B.noon[d]]));
   }
+  // ①''' 지금 방식 오후 2시(주문 1207-1542) — su21-s36.json noon.way · 새 방식 낮 꾀를 적은 그 때 값(hm 같음)일 때만 · 12월 8일부터 · 그날 처음 한 번(고치지 않음) · 사지는 않음
+  const nw = nn?.way;
+  if (nn && DAY.test(nn.day ?? '') && nn.day >= start && nn.day >= WAYW_FROM && B.noon[nn.day] && B.noon[nn.day].hm === nn.hm && nw && nw.rule === WAY_RULE && nw.lists && typeof nw.lists === 'object' && !B.noonW[nn.day]) {
+    const g = {}; for (const k of S36) { const cs = [...new Set((Array.isArray(nw.lists[k]) ? nw.lists[k] : []).map(String).filter(c => CODE.test(c)))]; if (cs.length) g[k] = cs; }
+    if (Object.keys(g).length) { B.noonW[nn.day] = {hm: nn.hm, at: typeof nn.at === 'string' ? nn.at : null, rule: WAY_RULE, g}; addedW = nn.day; B.noonW = Object.fromEntries(Object.keys(B.noonW).sort().map(d => [d, B.noonW[d]])); }
+  }
   const L = listsOf({days, sbook, su, suNext, quiet: B.quiet, s36: B.s36, ovl: B.ovl, start});
-  const need = new Set([...Object.values(L).flatMap(x => Object.values(x).flat()), ...Object.values(B.noon).flatMap(r => Object.values(r.g ?? {}).flat())]); // 오후 1시 꾀가 고른 회사도 값 · 이름을 적음(그날 종가로 사려면)
+  const need = new Set([...Object.values(L).flatMap(x => Object.values(x).flat()), ...Object.values(B.noon).flatMap(r => Object.values(r.g ?? {}).flat()), ...Object.values(B.noonW).flatMap(r => Object.values(r.g ?? {}).flat())]); // 오후 1시 꾀가 고른 회사도 값 · 이름을 적음(그날 종가로 사려면)
   for (const code of Object.keys(B.co)) if (!need.has(code)) { delete B.co[code]; cut.co = (cut.co ?? 0) + 1; }
   // ② 이름 · 업종 — 오늘 판 → 저장된 판(늦은 날 먼저) → 그대로
   const co = new Map((board?.companies ?? []).map(c => [c.code, c]));
@@ -249,7 +266,8 @@ export function stepSettle(book0, {su, suNext, board, stored = {}, sbook, days, 
     }
   }
   B.mk = Object.fromEntries(Object.keys(B.mk).sort().map(d => [d, B.mk[d]]));
-  return {book: B, added, added36, addedO, addedN, lists: L, cut};
+  if (!Object.keys(B.noonW).length && book0?.noonW == null) delete B.noonW; // 지금 방식 오후 2시 — 처음 적을 때까지 칸을 만들지 않음(주문 1207-1542)
+  return {book: B, added, added36, addedO, addedN, addedW, lists: L, cut};
 }
 
 /** 화면 자료 — 산 셈(날 · 묶음 · 번호 · 산 값) · 지금(회사마다 오늘 판 날까지 가장 늦은 값 · 그 날) · 묶음 첫날 · 다시 센 날 끝 · 못 센 수 */
@@ -902,7 +920,7 @@ function main() {
   if (!board || !Array.isArray(board.companies)) { console.error('판을 못 읽음'); process.exit(1); }
   const stored = storedBoards(boardsDir), cal = calF ? readJson(calF)?.dates ?? [] : []; // 장이 열린 날(판 전체 하루 몫 21 장날 · 며칠째)
   const bars = storedBars(arg('--bars') ?? path.join(ROOT, 'reports/atlas11/su-now/bars')); // 사고팔기 때 값(주문 1204-0557 · 지금 시장 받기 다음 걸음이 적음)
-  const {book, added, added36, addedO, addedN, lists, cut} = stepSettle(readJson(bookF), {su: S, suNext: N, board, stored, sbook, days, s36, cal, bars});
+  const {book, added, added36, addedO, addedN, addedW, lists, cut} = stepSettle(readJson(bookF), {su: S, suNext: N, board, stored, sbook, days, s36, cal, bars});
   // 오후 단추 셋(주문 1205-2005) — 사장님이 누른 것(올리기 작업이 받아 적은 파일) · 지금 시장 받기 한 시간 값(더 사기 묶음 · 연습 장부가 같이 씀)
   const H = storedHours(arg('--hours') ?? path.join(ROOT, 'reports/atlas11/su-now')), V = readViews(arg('--view') ?? path.join(ROOT, 'reports/atlas11/su21/view.json'));
   const RC = readJson(arg('--rcal') ?? path.join(ROOT, 'public/data/rolling-calendar.json')); // 장 달력(주문 1207-0328 · 1207-0851 — 예비 후보의 사는 날 · 장날 둘 뒤)
@@ -949,6 +967,7 @@ function main() {
     + (added ? ' · 조용한 힘 새로 적음 ' + added : '') + (added36.length ? ' · 서른여섯 꾀 새로 적음 ' + board.asOf + '(' + added36.length + '꾀)' : ' · 서른여섯 꾀 새로 적은 꾀 0(판 ' + (s36?.asOf?.board ?? '없음') + ' · 자료 ' + (s36?.asOf?.data ?? '없음') + ')')
     + (addedO ? ' · 겹친 곳 새로 적음 ' + addedO + '(' + book.ovl[addedO].length + '곳)' : '')
     + (addedN ? ' · 낮 꾀 새로 적음 ' + addedN + ' ' + book.noon[addedN].hm + '(꾀 ' + Object.keys(book.noon[addedN].g).length + '가지)' : '')
+    + (addedW ? ' · 지금 방식 낮 꾀 새로 적음 ' + addedW + ' ' + book.noonW[addedW].hm + '(꾀 ' + Object.keys(book.noonW[addedW].g).length + '가지 · 사지 않음)' : '')
     + ' · 첫 쪽 기록 ' + U.length + '줄' + (sunAdded ? '(새로 ' + sunAdded + ')' : '') + (sunBroken ? ' · 첫 쪽 기록 지문 끊김 ' + sunBroken : '') + ' · 날마다 기록 ' + T.length + '줄' + (sealed.length ? '(새로 ' + sealed.join(' · ') + ')' : '') + (broken ? ' · 지문 끊김 ' + broken : '') + (diff.length ? ' · 다시 센 값 다름 ' + diff.join(' · ') : '') + (keep ? ' · 장부 씀' : ' · 장부 안 씀(올리기 작업 아님)') + ' · 며칠째 꾀 ' + M.n36 + '곳 · 조용한 힘 ' + M.nq + '곳 · 겹친 곳 ' + M.no + '곳'
     + ' · 사고팔기 때 값 ' + Object.keys(bars).length + '날(9시 시초가 ' + Object.values(book.op ?? {}).reduce((a, m) => a + Object.keys(m).length, 0) + ' · 3시 바로 전 ' + Object.values(book.p3 ?? {}).reduce((a, m) => a + Object.keys(m).length, 0) + ')' + (site.tradeTo ? ' · 사고팔기 셈 ' + site.tradeTo + '까지' : ''));
   console.log(`오후 단추 셋 — 누른 날 ${nV} · 더 사기 ${nUp}줄 · 내릴 때 판 셈 ${nVs} · 두 장부 ${site.two?.days?.length ?? 0}날`

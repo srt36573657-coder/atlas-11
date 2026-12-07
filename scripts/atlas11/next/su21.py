@@ -522,8 +522,15 @@ _nlo, _nhi = ('14:00', '14:59') if str((NOWJ or {}).get('day') or '') >= PICK_FR
 if NCOL is not None and isinstance(NOWJ.get('hm'), str) and _nlo <= NOWJ['hm'] <= _nhi:
     try:
         _ncol = _np.where(_np.isfinite(NCOL), NCOL, PM[:, CTX.T])
-        _nr = S36.lists36(CODES, IXc, _np.hstack([PM[:, :CTX.T + 1], _ncol[:, None]]), CTX.T + 1, capv, vol=None, dates=DATES[:CTX.T + 1] + [NOWJ['day']], late=late)
+        _nmat, _ndates = _np.hstack([PM[:, :CTX.T + 1], _ncol[:, None]]), DATES[:CTX.T + 1] + [NOWJ['day']]
+        _nr = S36.lists36(CODES, IXc, _nmat, CTX.T + 1, capv, vol=None, dates=_ndates, late=late)
         NOON = {'day': NOWJ['day'], 'hm': NOWJ['hm'], 'at': NOWJ.get('at'), 'rule': S36.RULE_ID, 'lists': {k: [str(c) for c in (L or [])] for k, L in _nr['lists'].items()}}
+        # 지금 방식도 같은 오후 2시 값으로 따로 고름(주문 1207-1542 — 한 주 뒤 두 방식을 같은 법으로 견줌 · 사지는 않음) → 정산 장부 noonW · 못 세면 이 칸만 뺌(새 방식 낮 꾀는 그대로)
+        try:
+            _nw = S36N.lists36(CODES, IXc, _nmat, CTX.T + 1, capv, vol=None, dates=_ndates, late=late)
+            NOON['way'] = {'rule': S36N.RULE_ID, 'lists': {k: [str(c) for c in (L or [])] for k, L in _nw['lists'].items()}}
+        except Exception as e:
+            print('지금 방식 낮 꾀 셈 실패:', repr(e)[:200], file=sys.stderr)
     except Exception as e:
         print('낮 꾀 셈 실패:', repr(e)[:200], file=sys.stderr); NOON = None
 # 크게 덜 잃는 일곱(주문 1117-1731 · 사장님 2026-11-17(마카오) 17:31 「응」 — docs/design/sonja-wise2-2026-11-17/order-1720.txt) — 오늘 꾀들이 고른 곳 가운데 두 꾀 넘게 · 덜 흔들린 차례 · 업종 둘까지
@@ -551,7 +558,7 @@ def _s36_now(codes):
     return {'day': d, 'hm': hm, 'open': bool(NOWJ.get('open')), 'board': b['asOf'], 'p': p} if p else None
 json.dump({'schema': 'su21-s36-1', 'asOf': {'board': b['asOf'], 'data': _vday}, 'rule': S36.RULE_ID, 'k': S36.K, 'kinds': S36.KINDS, 'han': S36.HAN, 'name': S36.NAME, 'mean': S36.MEAN, 'say': S36.SAY,
            'set': S36.SETOF, 'by': S36.BY, 'lists': {k: [{'code': c, 'name': nm(c)} for c in L] for k, L in S36R['lists'].items()}, 'why': S36R['why'],
-           'noon': ({**NOON, 'names': {c: nm(c) for L in NOON['lists'].values() for c in L}} if NOON else None), # 오후 1시 꾀(주문 1129-0018)
+           'noon': ({**NOON, 'names': {c: nm(c) for L in [*NOON['lists'].values(), *((NOON.get('way') or {}).get('lists') or {}).values()] for c in L}} if NOON else None), # 오후 1시 꾀(주문 1129-0018)
            # 주문 1114-0325(사장님 2026-11-14 03:25 「모든곳에 꺽기 그래프도 종목마다 넣어라」) — 꾀 칸 회사 단추마다 한 달 꺾은선 = 42칸과 같은 값(판 21 마지막 값 c · 그날 마지막 값 close · 판 날 date)
            #   같은 회사가 여러 꾀에 들어도 한 번만(회사 번호 → 값 · 꾀 칸 자료를 가볍게 — 그림을 그린 뒤에 받음)
            'line': {c: line36(c) for c in sorted({c for L in S36R['lists'].values() for c in L} | {c for c, _, _ in OV}) if c in B},
