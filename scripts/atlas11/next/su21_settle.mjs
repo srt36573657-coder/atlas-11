@@ -411,12 +411,15 @@ export function sellsOf(B, buys, asOf, start = START, X = null) { // X = 오후 
   // 파는 줄 여섯(주문 1206-1715) — 같은 산 셈 · 같은 정한 날 · 같은 「내릴 것 같다」로 파는 줄만 바꿔 따로 셈(진짜 장부 s 는 그대로 · 화면 자료에는 cut6Of 가 줄인 것만 · 이것은 JSON 에 안 씀)
   Object.defineProperty(out, 's6', {value: CUT6.lines.map(L => { const sL = buys.map(([d, ki, code, buy, hm]) => { const n = SELL_DAYS[KINDS[ki]]; return n ? sellOne(B?.px?.[code], tdays, at.get(d), buy, n, {op: B?.op?.[code], from: TIME_FROM, at0: hm === BUY_HM, cut: L}) : null; }); if (X) viewPass(B, buys, sL, tdays, X); return sL; }), enumerable: false});
   // 파는 줄 일곱 지난 기록(주문 1206-2154 · 기록 창 물음 넷 ④) — 첫날부터 그 줄로 팔았다면 · 88원 줄 = 진짜 장부 s 그대로 · 줄마다 늘고 준 돈(판 것 = 판 값 · 들고 있음 = 가장 늦은 값) · 판 수 · 들고 있는 수
+  const c7s = []; // 줄마다 판 셈(JSON 에는 안 씀) — 장 중 그때 값으로 줄마다 늘고 준 돈을 다시 셀 때 applyLive 가 씀(주문 1207-1125)
   out.c7 = {rule: C7.rule, lines: [...C7.lines], base: SELL_CUT, from: tt.days[0] ?? null, to: tt.days[tt.days.length - 1] ?? null, rows: C7.lines.map(L => {
     const sL = L === SELL_CUT ? s : buys.map(([d, ki, code, buy, hm]) => { const n = SELL_DAYS[KINDS[ki]]; return n ? sellOne(B?.px?.[code], tdays, at.get(d), buy, n, {op: B?.op?.[code], from: TIME_FROM, at0: hm === BUY_HM, cut: L, all: true}) : null; });
     if (X && L !== SELL_CUT) viewPass(B, buys, sL, tdays, X);
+    c7s.push(sL); // 88원 줄 = 진짜 장부 s 그 배열(applyLive 가 「들고 있음」을 그때 값으로 바꾸는 바로 그것)
     let c = 0, v = 0, ns = 0, nh = 0;
     buys.forEach(([, , , buy], i) => { const x = sL[i]; if (!x || !(buy > 0) || !(x[2] > 0)) return; c += buy * QTY; v += x[2] * QTY; if (x[0] === 'h') nh++; else ns++; });
     return {line: L, g: Math.round(v - c), ns, nh}; })};
+  Object.defineProperty(out.c7, 'sl', {value: c7s, enumerable: false});
   return out;
 }
 /** 오후 단추 셋 셈 한 곳(주문 1205-2005) — 장날을 차례로 걸으며 더 사기 묶음과 내릴 때 팔기를 함께 셈(서로 맞물림: 내릴 때 판 묶음은 다음 오를 날 새 묶음 · 묶음도 산 꾀 수에 듦)
@@ -674,6 +677,14 @@ export function applyLive(site, live) {
       if (Array.isArray(TK?.c) && Array.isArray(TK?.v)) ks.forEach((_, j) => { put(TK.c[j], cK[j] > 0 ? Math.round(cK[j]) : null); put(TK.v[j], cK[j] > 0 ? Math.round(vK[j]) : null); });
     }
   }
+  // 파는 줄 일곱(sell.c7 · 기록 창 물음 넷 ④ · 주문 1206-2154)도 그때 값으로(주문 1207-1125 · 사장님 2026-12-07(서울) 11:25 「응」 — 장 중 진짜 사이트 검사 73 가) 걸림)
+  //   · 줄마다 「들고 있음」 = 그때 값(진짜 장부 「들고 있음」과 같은 셈 · 88원 줄 = 「얼마 벌었나요?」 큰 수) · 판 것 · 판 수 · 들고 있는 수는 그대로 · 줄마다 판 셈이 없으면(옛 자료) 그대로
+  const R7 = site?.sell?.c7, S7 = R7?.sl;
+  if (n && Array.isArray(R7?.rows) && Array.isArray(S7) && S7.length === R7.rows.length && Array.isArray(site?.buys))
+    R7.rows.forEach((r, j) => { const sL = S7[j]; if (!Array.isArray(sL)) return; let c = 0, v = 0;
+      site.buys.forEach((b, i) => { const x = sL[i], buy = b?.[3]; if (!Array.isArray(x) || !(buy > 0) || !(x[2] > 0)) return; const cur = site.now?.[b[2]];
+        c += buy * QTY; v += (x[0] === 'h' && Array.isArray(cur) && cur[1] === live.day && live.day >= x[1] ? cur[0] : x[2]) * QTY; });
+      r.g = Math.round(v - c); });
   return n;
 }
 

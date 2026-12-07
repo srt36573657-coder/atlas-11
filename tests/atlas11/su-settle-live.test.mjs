@@ -75,3 +75,28 @@ test('수익률 추이 — 그때 한 점 더(끝 점 = 총 평가 금액 · 꾀
   assert.equal(last, sum.v / sum.c, '끝 점 = 총 평가 금액 셈');
   assert.equal(applyLive(site, liveOf({...NOW, prices: {...NOW.prices, p: {'000001': 1200}}}, '2026-12-01')), 0); assert.equal(site.sell.tt.days.length, 3);
 });
+
+test('파는 줄 일곱(기록 창 ④) — 장 중 「들고 있음」은 그때 값 · 88원 줄 = 진짜 장부(「얼마 벌었나요?」 큰 수와 같음) · 판 것 · 판 수 · 들고 있는 수는 그대로 · 줄마다 판 셈이 없으면 그대로(주문 1207-1125)', () => {
+  const s = [['h', '2026-12-01', 1000, 7], ['c', '2026-11-27', 830, 4], ['h', '2026-12-01', 900, 4]];
+  const mk = (withSl = true) => { const S = s.map(x => [...x]), L1 = [['h', '2026-12-01', 1000, 7], ['h', '2026-12-01', 950, 4], ['c', '2026-11-30', 880, 3]];
+    const c7 = {rule: 'cut7-v1', lines: [96.5, 88], base: 88, rows: [{line: 96.5, g: -2500, ns: 1, nh: 2}, {line: 88, g: -3200, ns: 1, nh: 2}]};
+    if (withSl) Object.defineProperty(c7, 'sl', {value: [L1, S], enumerable: false});
+    return {qty: 10, now: {'000001': [1000, '2026-12-01'], '000002': [950, '2026-12-01'], '000009': [900, '2026-12-01']},
+      buys: [['2026-11-20', 1, '000001', 1100], ['2026-11-21', 1, '000002', 950], ['2026-11-25', 1, '000009', 1000]], sell: {s: S, c7}}; };
+  const site = mk();
+  assert.equal(applyLive(site, liveOf({...NOW, prices: {...NOW.prices, p: {'000001': 1200, '000002': 1000}}}, '2026-12-01')), 2);
+  // 96.5 줄: 000001 들고 있음 1200(그때) · 000002 들고 있음 1000(그때) · 000009 판 것 880 → (1200 − 1100 + 1000 − 950 + 880 − 1000) × 10 = 300
+  assert.deepEqual(site.sell.c7.rows.map(r => [r.line, r.g, r.ns, r.nh]), [[96.5, 300, 1, 2], [88, -1200, 1, 2]], '88원 줄 = (1200 − 1100 + 830 − 950 + 900 − 1000) × 10');
+  const big = site.sell.s.reduce((a, x, i) => a + (x[2] - site.buys[i][3]) * 10, 0);
+  assert.equal(site.sell.c7.rows[1].g, big, '88원 줄 = 진짜 장부(그때 값)');
+  assert.ok(!Object.keys(site.sell.c7).includes('sl') && !JSON.stringify(site.sell.c7).includes('"sl"'), '줄마다 판 셈은 JSON 에 안 씀');
+  // 줄마다 판 셈이 없는 옛 자료 — 그대로
+  const old = mk(false); const rows0 = JSON.stringify(old.sell.c7.rows);
+  applyLive(old, liveOf({...NOW, prices: {...NOW.prices, p: {'000001': 1200}}}, '2026-12-01')); assert.equal(JSON.stringify(old.sell.c7.rows), rows0);
+});
+
+test('sellsOf — 줄마다 판 셈(c7.sl)을 JSON 밖에 둠 · 88원 줄은 진짜 장부 s 그 배열(주문 1207-1125)', () => {
+  const t = src('scripts/atlas11/next/su21_settle.mjs');
+  assert.ok(t.includes("Object.defineProperty(out.c7, 'sl', {value: c7s, enumerable: false});") && t.includes('c7s.push(sL);'));
+  assert.ok(t.indexOf('const R7 = site?.sell?.c7, S7 = R7?.sl;') > t.indexOf('export function applyLive('), 'applyLive 가 다시 셈');
+});

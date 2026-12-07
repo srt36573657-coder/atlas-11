@@ -944,7 +944,7 @@ if (RUN(13)) {
       if (isMember) { if (s.note !== MEMBER || s.page.includes('이름도 열쇠도 받지 않아요') || !String(s.sub).startsWith(MEMBER)) fail('가입함 → 「카카오로 지켜요.」 · 옛 문장 0', `${tag} 「${s.note}」 「${s.sub}」 옛문장 ${s.page.includes('이름도 열쇠도')}`); }
       else if (s.note !== DEVICE || String(s.sub) !== '이 기기에만 남아요. 판 것도 지우지 않아요.' || s.page.includes('카카오로 지켜요')) fail('가입 안 함 → 「이 기기에만 남아요. 이름도 열쇠도 받지 않아요.」 그대로 · 「카카오로 지켜요.」 0', `${tag} 「${s.note}」 「${s.sub}」`);
       // [4] 5 기록 파일 — 누르면 파일 하나 · 열쇠 넷 · 내 돈 칸 0 · 망 요청 0
-      const reqs = []; p.on('request', r => { if (/^https?:/.test(r.url())) reqs.push(r.url()); });
+      const reqs = []; p.on('request', r => { if (/^https?:/.test(r.url()) && r.resourceType() !== 'font') reqs.push(r.url()); }); // 글꼴 조각(나눠 받는 woff2 — 새 글자가 보일 때 받음)은 내 기록을 보내는 요청이 아님 — 빼고 셈(주문 1207-1125 · 진짜 사이트 장 중 검사에서 PretendardVariable.subset.80.woff2 로 걸림)
       const before = await p.evaluate(() => Object.keys(localStorage).sort().map(k => k + '=' + localStorage.getItem(k)).join('\n'));
       const KEYSNAP = await p.evaluate(() => Object.fromEntries(['atlas:godori-why', 'atlas:new:sub', 'atlas:new:later', 'atlas:godori-hold'].map(k => [k, localStorage.getItem(k)]))); // 누르기 바로 전 이 기기 기록(쪽이 g0 같은 줄을 더 적을 수 있어 심은 값이 아니라 이 값과 맞댐)
       const useFake = !!kk && !kk.exportFalse; // 카카오 쪽 exportFile 이 있으면(꺼져 있어도 — 기록 파일은 늘 됨) 그것 · 없거나 false 면 여기서 만듦
