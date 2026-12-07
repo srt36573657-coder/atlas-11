@@ -4605,6 +4605,16 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     return {day: d, d: +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일(' + wd + ') ' + hmK(N75[d].hm), c: '함께 고른 곳 ' + both.length + '곳 · 새 방식만 ' + on.length + '곳 · 지금 방식만 ' + ow.length + '곳',
       b: '꾀 ' + (NWK[need75] ?? need75) + ' 이상이 함께 고른 곳은 새 방식 ' + buy(a) + '곳, 지금 방식 ' + buy(b) + '곳이에요.',
       g: [['new', '새 방식만 고른 회사 ' + on.length + '곳', on.length ? names(on) : '없어요'], ['now', '지금 방식만 고른 회사 ' + ow.length + '곳', ow.length ? names(ow) : '없어요'], ['both', '함께 고른 회사 ' + both.length + '곳', both.length ? names(both) : '없어요']]}; });
+  // 다) 늘고 준 돈(주문 1207-2030 · 사장님 2026-12-07(서울) 20:30 「응」) — 정산 자료 wayVs(su21_settle.mjs wayVsOf = way_compare.mjs 같은 법) · 날마다 두 줄 · 모두 칸(100원 말) · 셈 꼴(늘고 준 돈 = 값 − 산 돈 · 모두 = 날마다 합) · 값이 오기 전 날은 기다림 글
+  const V75 = D75?.wayVs && D75.wayVs.rule === 'wayvs-v1' && D75.wayVs.days && typeof D75.wayVs.days === 'object' ? D75.wayVs : null, w100c = r => (100 * (1 + r)).toFixed(1).replace(/\.0$/, '') + '원';
+  const okX = X => !!X && [X.lots, X.miss, X.up, X.down].every(Number.isInteger) && [X.cost, X.value, X.gain].every(Number.isFinite) && Math.abs(X.gain - (X.value - X.cost)) <= 1;
+  const vKs = V75 ? Object.keys(V75.days).sort() : [], vsOk = !D75?.wayVs || (!!V75 && DY.test(V75.at ?? '') && vKs.every(d => days75.includes(d) && d <= V75.at && okX(V75.days[d].new) && okX(V75.days[d].now)) && Number.isInteger(V75.all?.n) && V75.all.n === vKs.length
+    && okX(V75.all.new) && okX(V75.all.now) && ['new', 'now'].every(m => V75.all[m].lots === vKs.reduce((a, d) => a + V75.days[d][m].lots, 0) && Math.abs(V75.all[m].gain - vKs.reduce((a, d) => a + V75.days[d][m].gain, 0)) <= vKs.length));
+  const vsT = (key, X, all = false) => { const label = key === 'new' ? '새 방식으로 산 곳은' : '지금 방식이었다면';
+    return !X || (!(X.lots > 0) && X.miss > 0) ? label + ' 값이 아직 없어요' : !(X.lots > 0) ? (key === 'new' ? '새 방식으로 산 곳은 없어요' : '지금 방식이었다면 산 곳이 없어요') : label + ' ' + movedM(X.gain) + (all && X.cost > 0 ? ' · 100원이 ' + w100c(X.value / X.cost - 1) + '이 됐어요' : ''); };
+  const vsSt = X => (!X || !(X.lots > 0) ? 'none' : Math.round(X.gain) > 0 ? 'up' : Math.round(X.gain) < 0 ? 'dn' : 'eq');
+  const vsRow = d => (V75?.days?.[d] ? {v: [[vsSt(V75.days[d].new), vsT('new', V75.days[d].new)], [vsSt(V75.days[d].now), vsT('now', V75.days[d].now)]], w: ''} : {v: [], w: '장이 끝난 뒤 늘고 준 돈을 셈해요.'});
+  const vsAll = V75 && V75.all.n > 0 ? {h: mdM(vKs[0]) + '부터 ' + mdM(V75.at) + '까지 모두', v: [[vsSt(V75.all.new), vsT('new', V75.all.new, true)], [vsSt(V75.all.now), vsT('now', V75.all.now, true)]]} : null;
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
@@ -4616,16 +4626,18 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
       const shown = b ? [...b.querySelectorAll('*')].filter(e => e.getBoundingClientRect().height > 0 && [...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim())) : [];
       return {n: s ? s.querySelectorAll(':scope > div.sj-kwdays').length : 0, prev: b?.previousElementSibling ? [...b.previousElementSibling.classList].join('.') : '', next: b?.nextElementSibling ? [...b.nextElementSibling.classList].join('.') : '',
         h: [t(b?.querySelector(':scope > .sj-kwh > b')), t(b?.querySelector(':scope > .sj-kwh > span'))], lead: t(b?.querySelector(':scope > p.sj-kweq')), none: t(b?.querySelector(':scope > p.sj-kwdnone')),
-        rows: [...(b?.querySelectorAll('ol.sj-kwdl > li.sj-kwd') ?? [])].map(li => ({day: li.dataset.day ?? '', d: t(li.querySelector('.sj-kwdd')), c: t(li.querySelector('.sj-kwdc')), b: t(li.querySelector('.sj-kwdb')),
+        vs: t(b?.querySelector(':scope > p.sj-kwdvs')), all: (x => (x ? {h: t(x.querySelector('.sj-kwdd')), v: [...x.querySelectorAll('p.sj-kwdv')].map(e => [e.dataset.st ?? '', t(e.querySelector(':scope > span'))])} : null))(b?.querySelector(':scope > div.sj-kwdall')),
+        rows: [...(b?.querySelectorAll('ol.sj-kwdl > li.sj-kwd') ?? [])].map(li => ({day: li.dataset.day ?? '', d: t(li.querySelector('.sj-kwdd')), c: t(li.querySelector('.sj-kwdc')), b: t(li.querySelector('.sj-kwdb')), v: [...li.querySelectorAll(':scope > p.sj-kwdv')].map(e => [e.dataset.st ?? '', t(e.querySelector(':scope > span'))]), w: t(li.querySelector(':scope > p.sj-kwdw')),
           g: [...li.querySelectorAll('details.sj-kwdx > p.sj-kwdg')].map(x => [x.dataset.g ?? '', t(x.querySelector('b')), t(x.querySelector('.sj-kwdn'))]), proper: [...li.querySelectorAll('.sj-kwdn')].every(x => x.textContent === '없어요' || x.hasAttribute('data-proper')),
           sumH: Math.round(li.querySelector('details.sj-kwdx > summary')?.getBoundingClientRect().height ?? 0)})),
         fs: shown.length ? Math.min(...shown.map(e => parseFloat(getComputedStyle(e).fontSize))) : 0, over: document.documentElement.scrollWidth - innerWidth, text: b?.innerText ?? ''}; });
     const fix = a => JSON.stringify(a), rowsW = want75.map(r => ({day: r.day, d: r.d, c: r.c, b: r.b, g: r.g}));
     check(!!D75 && noonWOk && g.n === 1 && /\bsj-kwnow\b/.test(g.prev) && !/\bsj-kwnew\b/.test(g.prev) && /\bsj-kwmore\b/.test(g.next) && fix(g.h) === fix(['날마다 두 방식이 고른 회사', '오후 2시 고르기'])
       && g.lead === '오후 2시에 두 방식이 고른 회사를 날마다 적어요. 사는 것은 새 방식이에요. 지금 방식은 적기만 해요.' && (days75.length ? g.none === '' : g.none === '12월 8일 오후 2시부터 날마다 적어요.')
-      && fix(g.rows.map(r => ({day: r.day, d: r.d, c: r.c, b: r.b, g: r.g}))) === fix(rowsW) && g.rows.every(r => r.proper && r.sumH >= 47.5) && g.fs >= 16.95 && g.over <= 0 && !/%|매수|매도|추천/.test(g.text) && !errs.length,
-      W + width + ' 가) 꾀 탭 「날마다 두 방식이 고른 회사」 — 지금 방식 칸 바로 아래 · 같은 때 값인 날 ' + days75.length + '날 · 새 날 먼저 · 함께 · 새 방식만 · 지금 방식만 · 꾀 셋 이상 · 서랍 회사 이름(가나다 · data-proper) · 서랍 48 · 글 17 · 넘침 0',
-      JSON.stringify({noonWOk, days: days75.length, g: {...g, text: undefined, rows: g.rows.slice(0, 1)}, want: rowsW.slice(0, 1), errs: errs.slice(0, 2)}).slice(0, 1400));
+      && fix(g.rows.map(r => ({day: r.day, d: r.d, c: r.c, b: r.b, g: r.g}))) === fix(rowsW) && g.rows.every(r => r.proper && r.sumH >= 47.5) && g.fs >= 16.95 && g.over <= 0 && !/%|매수|매도|추천/.test(g.text) && !errs.length
+      && vsOk && g.vs === (days75.length ? '산 곳은 꾀마다 10주씩 그날 오후 3시 바로 전 값에 산 것으로 쳐요. 두 방식 모두 팔지 않고 마지막 값으로 맞대요.' : '') && fix(g.all) === fix(vsAll) && fix(g.rows.map(r => ({v: r.v, w: r.w}))) === fix(days75.map(vsRow)),
+      W + width + ' 가) 꾀 탭 「날마다 두 방식이 고른 회사」 — 지금 방식 칸 바로 아래 · 같은 때 값인 날 ' + days75.length + '날 · 새 날 먼저 · 함께 · 새 방식만 · 지금 방식만 · 꾀 셋 이상 · 서랍 회사 이름(가나다 · data-proper) · 서랍 48 · 글 17 · 넘침 0 · 다) 늘고 준 돈(날마다 두 줄 · 모두 칸 · 셈 꼴)',
+      JSON.stringify({noonWOk, vsOk, days: days75.length, vs: {all: vsAll, row0: days75.length ? vsRow(days75[0]) : null}, g: {...g, text: undefined, rows: g.rows.slice(0, 1)}, want: rowsW.slice(0, 1), errs: errs.slice(0, 2)}).slice(0, 1400));
     await ctx.close();
   }
   { // 나) 영어판

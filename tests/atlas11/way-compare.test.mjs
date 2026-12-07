@@ -124,3 +124,22 @@ test('꾀 탭 「날마다 두 방식이 고른 회사」(주문 1207-1847) — 
     assert.equal(enText(ko), en, ko);
   assert.doesNotMatch(enText(WAYD_T.lead), /[가-힣]/);
 });
+
+test('날마다 두 방식이 산 곳 늘고 준 돈(주문 1207-2030) — wayVsOf = compareWays 같은 법 · 판 날 뒤 날은 뺌 · 화면 자료 wayVs', async () => {
+  const {wayVsOf, siteSettle} = await import('../../scripts/atlas11/next/su21_settle.mjs');
+  const g3 = c => ({g01: [c], g02: [c], g03: [c]});
+  const book = {...emptySettle(),
+    noon: {[D1]: {hm: '14:01', at: null, g: g3(A)}, [D2]: {hm: '14:01', at: null, g: g3(B)}, [D3]: {hm: '14:01', at: null, g: g3(A)}},
+    noonW: {[D1]: {hm: '14:01', at: null, rule: 's36-v3', g: g3(C)}, [D2]: {hm: '14:01', at: null, rule: 's36-v3', g: g3(D)}, [D3]: {hm: '14:01', at: null, rule: 's36-v3', g: g3(C)}},
+    p3: {[A]: {[D1]: 1000}, [B]: {[D2]: 2000}, [C]: {[D1]: 500}, [D]: {[D2]: 400}},
+    px: {[A]: {[D1]: 1010, [D2]: 1100}, [B]: {[D2]: 1900}, [C]: {[D1]: 490, [D2]: 520}, [D]: {[D2]: 410}}, co: {}};
+  const V = wayVsOf(book, D2);
+  assert.equal(V.rule, 'wayvs-v1'); assert.equal(V.at, D2); assert.deepEqual(Object.keys(V.days), [D1, D2], '판 날(12월 9일) 뒤 12월 10일은 뺌');
+  const C1 = compareWays(book, {from: D1, to: D1, at: D2});
+  assert.equal(V.days[D1].new.gain, C1.new.gain); assert.equal(V.days[D1].new.gain, 30 * (1100 - 1000)); assert.equal(V.days[D1].now.gain, 30 * (520 - 500));
+  assert.equal(V.days[D2].new.gain, 30 * (1900 - 2000)); assert.equal(V.days[D2].now.gain, 30 * (410 - 400));
+  assert.equal(V.all.n, 2); assert.equal(V.all.new.gain, 30 * 100 - 30 * 100); assert.equal(V.all.now.gain, 30 * 20 + 30 * 10); assert.equal(V.all.new.lots, 2);
+  assert.equal(wayVsOf(book, '2026-12-07'), null, '판 날이 첫 날 전이면 없음'); assert.equal(wayVsOf({...book, noonW: {}}, D2), null);
+  const S = siteSettle(book, {}, D2, {days: {}}, '2026-11-12');
+  assert.deepEqual(S.wayVs, V, '화면 자료에 같은 값');
+});

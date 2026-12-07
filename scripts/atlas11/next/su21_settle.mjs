@@ -28,6 +28,7 @@ import crypto from 'node:crypto'; // 날마다 기록 지문(주문 1119-0829)
 import {fileURLToPath} from 'node:url';
 import {calendarOf, runOf} from './su21_days.mjs'; // 며칠째 셈(주문 1114-0151 — 42칸과 같은 셈)
 import {okBars} from '../../../lib/atlas11/su-bars.mjs'; // 사고팔기 때 값 파일 꼴(주문 1204-0557)
+import {compareWays} from './way_compare.mjs'; // 날마다 두 방식이 산 곳 늘고 준 돈(주문 1207-2030 — 12월 14일 견줌과 같은 법)
 
 export const SCHEMA = 'su21-settle-1', BOOK_SCHEMA = 'su21-settle-book-1', QTY = 10;
 /** 판 전체 하루 몫을 적을 때 셀 회사가 이만큼은 있어야 함(주문 1123-2358) */
@@ -143,6 +144,18 @@ export const okNoonW = (W, start = START) => Object.fromEntries(Object.entries(W
   .filter(([d, r]) => DAY.test(d) && d >= start && !!r && typeof r === 'object' && noonHmOk(d, r.hm) && r.rule === WAY_RULE && !!r.g && typeof r.g === 'object' && !Array.isArray(r.g)
     && Object.entries(r.g).every(([k, cs]) => S36.includes(k) && Array.isArray(cs) && cs.length > 0 && cs.every(c => CODE.test(c))))
   .sort(([a], [b]) => (a < b ? -1 : 1)));
+/** 날마다 두 방식이 산 곳 늘고 준 돈(주문 1207-2030 · 사장님 2026-12-07(서울) 20:30 「응」 — 물음 「이 칸에 두 방식이 산 곳이 날마다 얼마나 늘고 줄었는지도 보여 드릴까요?」의 답)
+ *  way_compare.mjs compareWays 와 같은 법(주문 1207-1542 에 12월 7일 미리 정함) — 그날 꾀 셋 이상이 함께 고른 곳 · 꾀마다 10주 · 그날 오후 3시 바로 전 값(없으면 그날 마지막 값) · 판 날(asOf)까지 가장 늦은 마지막 값으로 맞댐 · 팔지 않음
+ *  날 = 장부 noonW 가운데 12월 8일부터 · 새 방식 낮 꾀와 같은 때 값 · 판 날까지(그날 마지막 값이 오기 전 날은 뺌) → {rule, at, need, qty, days: {날: {new, now}}, all: {new, now, n}} | null */
+export function wayVsOf(B, asOf, start = START) {
+  if (!DAY.test(asOf ?? '')) return null;
+  const W = okNoonW(B?.noonW, start), days = Object.keys(W).filter(d => d >= WAYW_FROM && d <= asOf && B?.noon?.[d]?.hm === W[d].hm).sort();
+  if (!days.length) return null;
+  const side = X => ({lots: X.lots, miss: X.miss, cost: X.cost, value: X.value, gain: X.gain, up: X.up, down: X.down, per100: X.per100});
+  const days1 = Object.fromEntries(days.map(d => { const C = compareWays(B, {from: d, to: d, at: asOf, need: BUY3_NEED, qty: QTY}); return [d, {new: side(C.new), now: side(C.now)}]; }));
+  const A = compareWays(B, {from: days[0], to: days[days.length - 1], at: asOf, need: BUY3_NEED, qty: QTY});
+  return {rule: 'wayvs-v1', at: asOf, need: BUY3_NEED, qty: QTY, days: days1, all: {new: side(A.new), now: side(A.now), n: A.days.length}};
+}
 /** 장부 꼴 맞대기 */
 export function okSettle(B) {
   return !!B && B.schema === BOOK_SCHEMA && B.qty === QTY && B.quiet && typeof B.quiet === 'object' && B.px && typeof B.px === 'object' && B.co && typeof B.co === 'object'
@@ -329,7 +342,7 @@ export function siteSettle(B, L, asOf, days, start = START, X = null) { // X = {
   const view = X ? {rule: VIEW.rule, from: VIEW.from, down: VIEW.down, first: VIEW.first, add: VIEW.add, drop: VIEW.drop, days: Object.fromEntries(Object.entries(V).filter(([d, v]) => DAY.test(d) && d >= VIEW.from && VIEW.views.includes(v)))} : null;
   return {schema: SCHEMA, qty: B.qty, asOf: asOf ?? null, ...(to !== asOf ? {tradeTo: to} : {}), start, kinds: [...KINDS], from, replayTo: replay[replay.length - 1] ?? null,
     co: Object.fromEntries([...new Set([...buys.map(b => b[2]), ...Object.values(pk).flatMap(g => Object.values(g).flat()), ...Object.values(noon).flatMap(r => Object.values(r.g).flat()), ...Object.values(noonW).flatMap(r => Object.values(r.g).flat())])].sort().map(c => [c, B.co[c] ?? [c, null]])), buys,
-    buy5: {from: BUY5_FROM, need: BUY5_NEED, on: BUY5_ON, next: {from: BUY3_FROM, need: BUY3_NEED}, at: {from: TIME_FROM, hm: BUY_HM, prev: prevT}, pick: {from: PICK_FROM, hm: PICK_HM, prev: prevP}}, pre, pk, noon, noonW, now, miss, mk: mkLevels(B, asOf, start), hz: horizons(B, buys, asOf, start), sell, ...(X ? {up, view} : {})}; // sell = 사고 팔기(주문 1125-0049) · at = 오후 3시 바로 전 값으로 사기(주문 1204-0557)
+    buy5: {from: BUY5_FROM, need: BUY5_NEED, on: BUY5_ON, next: {from: BUY3_FROM, need: BUY3_NEED}, at: {from: TIME_FROM, hm: BUY_HM, prev: prevT}, pick: {from: PICK_FROM, hm: PICK_HM, prev: prevP}}, pre, pk, noon, noonW, wayVs: wayVsOf(B, asOf, start), now, miss, mk: mkLevels(B, asOf, start), hz: horizons(B, buys, asOf, start), sell, ...(X ? {up, view} : {})}; // sell = 사고 팔기(주문 1125-0049) · at = 오후 3시 바로 전 값으로 사기(주문 1204-0557)
 }
 /** 사고 팔기(주문 1125-0049 · 사장님 2026-11-25(서울) 00:40 「이제는 매수 와 매도를 하자 · 매수는 지금처럼 하고 매도는 꾀에서 오르는 기준을 잡았잖아 그 기준 날짜로 팔고 … 매수 할때보다 12프로 하락이면 자동으로 팔게」
  *    · 00:45 「숫자로 이야기해봐」 · 00:49 「그래 이렇게 하고 … 모든 거래는 종가 기준으로 거래를 하는 것이다」 — docs/design/sell-2026-11-25/order-0049.txt)

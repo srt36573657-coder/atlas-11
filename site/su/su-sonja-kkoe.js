@@ -359,7 +359,8 @@ export const wayCmp = G => { const L = G?.lists, W = G?.wayNow?.lists; if (!L ||
 /** 날마다 두 방식이 고른 회사(주문 1207-1847 · 사장님 2026-12-07(서울) 18:47 「응」 — 물음 「다음으로 꾀 탭에서 두 방식이 날마다 고른 회사를 볼 수 있게 할까요?」의 답)
  *  정산 자료 noon(새 방식 오후 2시 · 산 것) · noonW(지금 방식 같은 때 · 적기만 — su21_settle.mjs) · 같은 때 값인 날만 · 새 날 먼저 · 함께 · 새 방식만 · 지금 방식만 · 꾀 셋 이상(산 법 need)이 고른 곳 수 */
 export const WAYD_T = Object.freeze({h: '날마다 두 방식이 고른 회사', sub: '오후 2시 고르기', lead: '오후 2시에 두 방식이 고른 회사를 날마다 적어요. 사는 것은 새 방식이에요. 지금 방식은 적기만 해요.',
-  none: '12월 8일 오후 2시부터 날마다 적어요.', more: '회사 보기', onlyNew: '새 방식만 고른 회사', onlyNow: '지금 방식만 고른 회사', both: '함께 고른 회사', zero: '없어요'});
+  none: '12월 8일 오후 2시부터 날마다 적어요.', more: '회사 보기', onlyNew: '새 방식만 고른 회사', onlyNow: '지금 방식만 고른 회사', both: '함께 고른 회사', zero: '없어요',
+  vs: '산 곳은 꾀마다 10주씩 그날 오후 3시 바로 전 값에 산 것으로 쳐요. 두 방식 모두 팔지 않고 마지막 값으로 맞대요.', wait: '장이 끝난 뒤 늘고 준 돈을 셈해요.', nw: '새 방식으로 산 곳은', nowIf: '지금 방식이었다면', noBuyNew: '새 방식으로 산 곳은 없어요', noBuyNow: '지금 방식이었다면 산 곳이 없어요', noPx: '값이 아직 없어요'}); // 늘고 준 돈(주문 1207-2030)
 export function wayDays(D, need = 3) {
   const N = D?.noon, W = D?.noonW, DY = /^\d{4}-\d{2}-\d{2}$/;
   if (!N || !W || typeof N !== 'object' || typeof W !== 'object') return [];
@@ -369,18 +370,27 @@ export function wayDays(D, need = 3) {
     return {d, hm: N[d].hm, both: [...a.keys()].filter(c => b.has(c)), onlyNew: [...a.keys()].filter(c => !b.has(c)), onlyNow: [...b.keys()].filter(c => !a.has(c)), buyNew: buy(a), buyNow: buy(b)};
   });
 }
+/** 늘고 준 돈 한 줄(주문 1207-2030) — 정산 자료 wayVs 한쪽 {lots, miss, cost, value, gain} · 산 곳이 없으면 · 값이 아직 없으면 그 말 · 100원 말은 모두 칸에만 */
+const wayVsLine = (label, X, key, all = false) => { const st = !X || !(X.lots > 0) ? 'none' : stOfD(X.gain);
+  const say = !X || (!(X.lots > 0) && X.miss > 0) ? label + ' ' + WAYD_T.noPx : !(X.lots > 0) ? (key === 'new' ? WAYD_T.noBuyNew : WAYD_T.noBuyNow) : label + ' ' + moved(X.gain);
+  return h('p', {class: 'sj-res sj-kwdv', 'data-st': st, 'data-w': key, 'data-gain': X && X.lots > 0 ? String(X.gain) : ''}, st === 'none' ? null : shapeI(st), h('span', {text: say + (all && X && X.lots > 0 && X.cost > 0 ? ' · 100원이 ' + w100(X.value / X.cost - 1) + '이 됐어요' : '')})); };
 /** 날마다 두 방식 칸 — 줄마다 날 · 때 · 수 · 꾀 셋 이상 · 서랍(회사 이름 — 이름은 data-proper) */
 function wayDaysBox(D) {
   const need = ruleOf(D)?.next?.need ?? 3, R = wayDays(D, need), nm = c => (Array.isArray(D?.co?.[c]) && typeof D.co[c][0] === 'string' && D.co[c][0].trim() ? D.co[c][0].trim() : c);
   const names = cs => cs.map(nm).sort((x, y) => x.localeCompare(y, 'ko')).join(', ');
   const grp = (key, label, cs) => h('p', {class: 'sj-kwdg', 'data-g': key, 'data-n': String(cs.length)}, h('b', {text: label + ' ' + cs.length + '곳'}), cs.length ? h('span', {class: 'sj-kwdn', 'data-proper': '', text: names(cs)}) : h('span', {class: 'sj-kwdn', text: WAYD_T.zero}));
-  return h('div', {class: 'sj-kwnow sj-kwdays', 'data-n': String(R.length), 'data-need': String(need)},
+  const V = D?.wayVs && D.wayVs.rule === 'wayvs-v1' && D.wayVs.days && typeof D.wayVs.days === 'object' ? D.wayVs : null; // 늘고 준 돈(주문 1207-2030 · su21_settle.mjs wayVsOf)
+  return h('div', {class: 'sj-kwnow sj-kwdays', 'data-n': String(R.length), 'data-need': String(need), 'data-vs': V ? String(V.all?.n ?? 0) : '0'},
     h('p', {class: 'sj-kwh'}, h('b', {text: WAYD_T.h}), h('span', {text: WAYD_T.sub})),
     h('p', {class: 'sj-kweq', text: WAYD_T.lead}),
+    ...(R.length ? [h('p', {class: 'sj-kweq sj-kwdvs', text: WAYD_T.vs})] : []),
+    ...(V && V.all?.n > 0 ? [h('div', {class: 'sj-kwdall', 'data-n': String(V.all.n)}, h('p', {class: 'sj-kwdd', text: mday(Object.keys(V.days).sort()[0]) + '부터 ' + mday(V.at) + '까지 모두'}),
+      wayVsLine(WAYD_T.nw, V.all.new, 'new', true), wayVsLine(WAYD_T.nowIf, V.all.now, 'now', true))] : []),
     R.length ? h('ol', {class: 'sj-kwdl'}, ...R.map(r => h('li', {class: 'sj-kwd', 'data-day': r.d, 'data-both': String(r.both.length), 'data-new': String(r.onlyNew.length), 'data-now': String(r.onlyNow.length), 'data-bn': String(r.buyNew), 'data-bw': String(r.buyNow)},
       h('p', {class: 'sj-kwdd', text: mday(r.d) + '(' + glWk(r.d) + ') ' + hmKo(r.hm)}),
       h('p', {class: 'sj-kweq sj-kwdc', text: '함께 고른 곳 ' + r.both.length + '곳 · 새 방식만 ' + r.onlyNew.length + '곳 · 지금 방식만 ' + r.onlyNow.length + '곳'}),
       h('p', {class: 'sj-kweq sj-kwdb', text: '꾀 ' + (NW_KO[need] ?? need) + ' 이상이 함께 고른 곳은 새 방식 ' + r.buyNew + '곳, 지금 방식 ' + r.buyNow + '곳이에요.'}),
+      ...(V?.days?.[r.d] ? [wayVsLine(WAYD_T.nw, V.days[r.d].new, 'new'), wayVsLine(WAYD_T.nowIf, V.days[r.d].now, 'now')] : [h('p', {class: 'sj-kweq sj-kwdw', text: WAYD_T.wait})]),
       h('details', {class: 'sj-drawer sj-kwdx'}, h('summary', {}, h('span', {class: 'sj-s1', text: WAYD_T.more}), chev()),
         grp('new', WAYD_T.onlyNew, r.onlyNew), grp('now', WAYD_T.onlyNow, r.onlyNow), grp('both', WAYD_T.both, r.both)))))
     : h('p', {class: 'sj-kweq sj-kwdnone', text: WAYD_T.none}));

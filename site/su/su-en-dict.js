@@ -181,6 +181,10 @@ export const EX = Object.freeze({
 "오후 2시에 두 방식이 고른 회사를 날마다 적어요. 사는 것은 새 방식이에요. 지금 방식은 적기만 해요.": "Each day we record the companies both methods picked at 2 PM. Buying uses the new method. The current method is only recorded.",
 "12월 8일 오후 2시부터 날마다 적어요.": "Recorded every day from Dec 8, 2 PM.",
 "회사 보기": "See companies",
+"산 곳은 꾀마다 10주씩 그날 오후 3시 바로 전 값에 산 것으로 쳐요. 두 방식 모두 팔지 않고 마지막 값으로 맞대요.": "Bought places count as 10 shares per stratagem at that day's price just before 3 PM. Both methods are compared at the latest close without selling.", // 주문 1207-2030
+"장이 끝난 뒤 늘고 준 돈을 셈해요.": "Gains and losses are counted after the market closes.",
+"새 방식으로 산 곳은 없어요": "The new method bought nothing",
+"지금 방식이었다면 산 곳이 없어요": "The current method would have bought nothing",
 "꾀마다 점수 식 서른여섯 보기": "See all 36 score formulas",
 "사는 날 오후 3시 바로 전에 사면 산 곳에 「샀어요」를 붙여요.": "When it buys just before 3 PM on the buying day, the bought companies get a tag.",
 "사는 날 이틀 전에 꾀가 고른 회사를 모두 예비 후보로 적어요.": "Every company the stratagems picked two trading days before a buying day is listed as a candidate.",
