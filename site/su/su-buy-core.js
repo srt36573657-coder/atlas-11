@@ -39,7 +39,10 @@ export const buyRule = (B = BUY5, q = 10) => buyLines(B, q).join(' ');
 /** 사고판 때 말(주문 1204-0557 · 사장님 2026-12-04(서울) 05:57 「… 매수 매도 시간을 기록 하라」 · 06:02 「응」 — 「기록 탭 카드에도 「오후 3시 바로 전에 샀어요」처럼 보여요」)
  *  정산 자료 산 셈 b[4](14:59 · 15:30) · 판 셈 s[4](09:00 · 15:30) · 들고 있음 s[5](다음 장날 9시 시초가에 팔 차례) — 때가 없는 옛 자료는 그날 마지막 값(15:30) */
 export const AT_T = Object.freeze({buy: Object.freeze({'14:59': '오후 3시 바로 전'}), sell: Object.freeze({'09:00': '아침 9시 시초가'}), close: '그날 마지막 값', due: '다음 장날 아침 9시 시초가에 팔아요'});
-const atName = (kind, hm) => (kind === 'buy' ? AT_T.buy : AT_T.sell)[hm] ?? AT_T.close;
+const hmMin = hm => { const m = /^(\d{2}):(\d{2})$/.exec(hm ?? ''); if (!m) return null; const H = +m[1], M = +m[2]; return (H < 12 ? '오전 ' : '오후 ') + (H % 12 || 12) + '시' + (M ? ' ' + M + '분' : ''); };
+/** 판 때 — 새 파는 법(주문 1207-2144)은 장날 한 시간마다 본 값에 팖(10:00 ~ 15:29 · 「오전 11시 1분 값」) · 9시 = 시초가 · 장 끝 = 그날 마지막 값 */
+export const isTick = hm => /^\d{2}:\d{2}$/.test(String(hm ?? '')) && hm >= '10:00' && hm < '15:30';
+const atName = (kind, hm) => (kind === 'buy' ? AT_T.buy : AT_T.sell)[hm] ?? (kind === 'sell' && isTick(hm) ? hmMin(hm) + ' 값' : AT_T.close);
 export const buyAt = hm => atName('buy', hm) + '에 샀어요';
 export const sellAt = hm => atName('sell', hm) + '에 팔았어요';
 /** 줄 하나 — 산 때 · 판 때(아직 들고 있으면 정해진 팔 차례) */

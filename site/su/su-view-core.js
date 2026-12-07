@@ -11,7 +11,7 @@ export const VIEWS = Object.freeze(['up', 'flat', 'down']);
 export const VIEW_NAME = Object.freeze({up: '오를 것 같다', flat: '옆으로 갈 것 같다', down: '내릴 것 같다'});
 /** 단추마다 하는 일(단추 밑 · 어린이 말 셋째 걸음) */
 export const VIEW_DO = Object.freeze({
-  up: Object.freeze(['꾀 수와 상관없이 회사마다 10주를 사요.', '다른 날 또 고르고 값이 오르면 5주 더 사요.', '가장 높았던 값에서 100원당 5원 내려오면 모두 팔아요.']),
+  up: Object.freeze(['꾀 수와 상관없이 회사마다 10주를 사요.', '다른 날 또 고르고 값이 오르면 5주 더 사요.', '12프로 내리거나 오른 뒤 5프로 내리면 모두 팔아요.']), // 새 파는 법(주문 1207-2144) — 더 사기 묶음은 정한 날 없이 ① ② ④
   flat: Object.freeze(['지금처럼 사고팔아요.', '안 누르면 이것과 같아요.']),
   down: Object.freeze(['들고 있는 회사마다 산 꾀를 세요.', '다섯 이하면 다음 날 아침 9시에 팔아요.', '새로 사는 것은 지금처럼 사요.'])});
 export const viewName = v => VIEW_NAME[v] ?? '안 누름';
@@ -90,9 +90,11 @@ export function ifOf(D) {
    기록 탭 갈래 「파는 줄」(#/l/c) · 에이전트 100개 잡스 눈 검토(docs/design/cut6-2026-12-06/agents100.md — 맨 위 한 문장 100 · 차례 고정 86 · 늘고 준 돈 하나 70 · ▲▼ 빨강 파랑 92 · 88원 줄 제자리 100 · 누르면 날마다 90 · 줄마다 다음 장날 팔 것 59 · 첫날 한 줄 95 · 꺾은선 · 표 · 100원마다 뺌) */
 export const CUT_T = Object.freeze({head: '파는 줄 여섯', aria: '파는 줄 여섯', base: '지금 진짜 장부', first: '첫날이에요', same: '전날과 같아요', day: '날마다 보기',
   wait: '12월 7일 장이 끝나면 첫 줄이 나와요.', all: '여섯 줄이 모두 같아요.', tie: '가장 많이 늘어난 줄이 여럿이에요.', tieDn: '가장 덜 줄어든 줄이 여럿이에요.', past: '지난 기록을 센 것이에요. 앞날을 맞히지 않아요.',
-  lead: '100원에 산 것이 줄 밑으로 끝나면 다음 장날 아침 9시에 팔아요.', none: '파는 줄 기록을 받지 못했어요. 잠시 뒤 다시 열어 주세요.',
+  lead: '100원에 산 것이 줄 밑으로 끝나면 다음 장날 아침 9시에 팔아요.', lead2: '부터는 한 시간마다 보다가 줄에 닿으면 바로 팔아요.', none: '파는 줄 기록을 받지 못했어요. 잠시 뒤 다시 열어 주세요.',
   note: Object.freeze(['산 것과 정한 날은 진짜 장부와 같아요. 파는 줄만 달라요.', '12월 4일 장이 끝난 때 들고 있던 것은 그날 마지막 값에서 셌어요.', '꾀가 산 것만 셌어요. 더 사기로 산 것은 넣지 않았어요.', '진짜 장부는 지금처럼 88원 줄로 팔아요. 모두 진짜 돈이 아니에요.'])});
 export const cutName = line => String(line) + '원 줄';
+/** 맨 위 파는 법 한 줄 — 새 파는 법(주문 1207-2144 · 정산 자료 sell.v2.from)이 있으면 그날부터 한 시간마다 봄 */
+export const cutLead = f2 => (DAY.test(String(f2 ?? '')) ? '100원에 산 것이 줄 밑으로 끝나면 다음 장날 아침 9시에 팔았어요. ' + mdOf(f2) + CUT_T.lead2 : CUT_T.lead);
 export const cutFrom = d => mdOf(d) + ' 장이 끝난 때부터 셌어요.';
 export const cutCount = (sold, held) => '판 것 ' + NF.format(sold) + '번 · 들고 있는 것 ' + NF.format(held) + '번';
 export const cutNext = c => (c > 0 ? '줄 밑이라 다음 장날 아침에 팔 것 ' + NF.format(c) + '번' : '줄 밑이라 다음 장날 아침에 팔 것은 없어요');
@@ -126,7 +128,7 @@ export const upLine = line => '값이 ' + wonV(line) + '이거나 더 낮아지�
 export const upPeak = peak => '가장 높았던 값 ' + wonV(peak);
 export const upRowT = r => mdOf(r.d) + ' ' + NF.format(r.q) + '주 · ' + wonV(r.px);
 export const upHead = (q, cost) => '모두 ' + NF.format(q) + '주 · 산 돈 ' + wonV(cost);
-export const upSoldT = o => mdOf(o.d1) + ' ' + (o.how === 'v' ? '「내릴 것 같다」로 팔았어요' : '가장 높았던 값에서 내려와 팔았어요');
+export const upSoldT = o => mdOf(o.d1) + ' ' + (o.how === 'v' ? '「내릴 것 같다」로 팔았어요' : o.how === 'c' ? '산 값보다 12프로 내려가 팔았어요' : '가장 높았던 값에서 내려와 팔았어요'); // c = 새 파는 법 ①(주문 1207-2144)
 const mdOf = d => (DAY.test(String(d ?? '')) ? +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일' : '');
 /** 정산 자료 up → {drop, n, open: [회사마다 들고 있는 묶음], sold: [판 묶음]} · 자료가 없으면 null
  *  들고 있는 묶음 = {code, name, rows: [{d, px, q, hm}], q, cost, last, lastD, val, peak, line(이 값이거나 더 낮아지면 팖), due('v' = 다음 장날 9시)} — 새로 산 것 먼저 */
@@ -140,17 +142,19 @@ export function upOf(D) {
     if (x[0] === 'h') { if (!open.has(r[1])) open.set(r[1], {code: r[1], name: nm(r[1]), rows: [], q: 0, cost: 0, last: x[2], lastD: x[1], due: x[5] === 'v' ? 'v' : null}); const o = open.get(r[1]); o.rows.push(row); o.q += r[4]; o.cost += r[2] * r[4]; }
     else { const key = r[1] + ' ' + x[1] + ' ' + x[4]; if (!sold.has(key)) sold.set(key, {code: r[1], name: nm(r[1]), rows: [], q: 0, cost: 0, p1: x[2], d1: x[1], hm: x[4] ?? null, how: x[0]}); const o = sold.get(key); o.rows.push(row); o.q += r[4]; o.cost += r[2] * r[4]; } });
   const newer = (a, b) => (a < b ? 1 : a > b ? -1 : 0);
-  const O = [...open.values()].map(o => { const peak = Math.max(fin(U.pk?.[o.code]) ? U.pk[o.code] : 0, o.last, ...o.rows.map(r => r.px)); return {...o, val: o.last * o.q, peak, line: Math.floor(peak * (100 - drop) / 100)}; })
+  const v2 = D?.sell?.v2 && DAY.test(String(D.sell.v2.from ?? '')) ? D.sell.v2 : null; // 새 파는 법(주문 1207-2144) — 오른 뒤(가장 높았던 값 > 고른 산 값) 5프로 줄 · 아니면 고른 산 값 12프로 줄
+  const O = [...open.values()].map(o => { const peak = Math.max(fin(U.pk?.[o.code]) ? U.pk[o.code] : 0, o.last, ...o.rows.map(r => r.px)), avg = o.q > 0 ? o.cost / o.q : 0;
+      return {...o, val: o.last * o.q, peak, line: v2 ? Math.floor(peak > avg ? peak * (100 - (fin(v2.drop) ? v2.drop : drop)) / 100 : avg * (fin(v2.cut) ? v2.cut : 88) / 100) : Math.floor(peak * (100 - drop) / 100)}; })
     .sort((a, b) => newer(a.rows[0].d, b.rows[0].d) || (a.code < b.code ? -1 : 1));
   const S = [...sold.values()].map(o => ({...o, val: o.p1 * o.q})).sort((a, b) => newer(a.d1, b.d1) || (a.code < b.code ? -1 : 1));
   return {drop, n: U.rows.length, open: O, sold: S};
 }
 
 /* ── 판 까닭(기록 줄 · 한 곳) ── */
-export const WHY_T = Object.freeze({c: '88원 줄 밑으로 내려 팔았어요', v: '「내릴 것 같다」를 눌러 다음 장날 팔았어요', t: '가장 높았던 값에서 내려와 팔았어요'});
+export const WHY_T = Object.freeze({c: '88원 줄 밑으로 내려 팔았어요', v: '「내릴 것 같다」를 눌러 다음 장날 팔았어요', t: '가장 높았던 값에서 내려와 팔았어요'}); // t = 새 파는 법 ②(주문 1207-2144 · 오른 뒤 5프로)도 같은 말
 export const soldWhy = (how, n) => WHY_T[how] ?? '정한 날(' + n + '일째)에 팔았어요';
 /** 판 까닭 셈 — 정한 날 · 88원 줄 · 내릴 것 같다 */
-export const whyCount = L => ({d: L.filter(t => t.how === 'd').length, c: L.filter(t => t.how === 'c').length, v: L.filter(t => t.how === 'v').length});
+export const whyCount = L => ({d: L.filter(t => t.how === 'd').length, c: L.filter(t => t.how === 'c').length, v: L.filter(t => t.how === 'v').length, t: L.filter(t => t.how === 't').length}); // t = 새 파는 법 ②(주문 1207-2144)
 
 /* ── 어린이도 아는 사고파는 법(⑨ 「기록 탭 맨 위에 사고파는 법을 그림과 함께 어린이 말로」) — 한눈에 맨 위 · 두 장부 쪽이 같은 글 ── */
 export const KID_T = Object.freeze({head: '어린이도 아는 사고파는 법', aria: '어린이도 아는 사고파는 법', lead: '가짜 돈으로 이렇게 사고팔아요.', go: '두 장부와 오늘 단추 보기', upNote: '더 사기로 산 것은 두 장부 쪽에 따로 적어요.'});
@@ -162,6 +166,6 @@ export function kidSteps(R = null, q = 10) {
     {ic: 'pick', t: '꾀가 골라요', L: ['장날 ' + pick + '에 꾀가 회사를 골라요.', '꾀 ' + need + ' 이상이 함께 고른 회사를 사요.']},
     {ic: 'buy', t: '사요', L: ['오후 3시 바로 전 값으로 사요.', '꾀마다 ' + q + '주씩 사요.']},
     {ic: 'btn', t: '단추를 눌러요', L: ['오후 2시부터 3시 20분까지 눌러요.', '사장님 휴대폰에서만 눌러요.'], B: VIEWS.map(v => ({v, t: VIEW_NAME[v], L: [...VIEW_DO[v]]}))},
-    {ic: 'sell', t: '팔아요', L: ['꾀마다 정한 날 아침 9시에 팔아요.', '100원에 산 것이 88원이거나 더 낮게 끝나면 팔아요.', '그러면 다음 날 아침 9시에 팔아요.', '더 사기로 산 것은 따로 팔아요.', '가장 높았던 값에서 100원당 5원 내려오면 팔아요.']},
+    {ic: 'sell', t: '팔아요', L: ['장날 한 시간마다 값을 봐요.', '산 값보다 12프로 내려가면 바로 팔아요.', '오른 뒤 가장 높았던 값보다 5프로 내려가면 바로 팔아요.', '꾀마다 정한 날 아침 9시에 팔아요.', '「내릴 것 같다」를 누르면 다음 날 아침 9시에 팔아요.', '더 사기로 산 것은 정한 날 없이 팔아요.']}, // 새 파는 법(주문 1207-2144)
     {ic: 'two', t: '두 장부를 견줘요', L: ['진짜 장부와 연습 장부를 날마다 견줘요.', '연습 장부는 가장 높았던 값에서 100원당 5원 내려오면 팔아요.', '모두 진짜 돈이 아니에요.']}];
 }

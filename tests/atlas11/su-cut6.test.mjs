@@ -39,10 +39,11 @@ test('cut6Of — 12월 4일 장 끝에 들고 있던 것 + 뒤에 산 것 · 출
   const R = Object.fromEntries(X.rows.map(r => [r.line, r]));
   assert.deepEqual([R[96.5].v, R[96.5].sold, R[96.5].next], [[29500, 28000, 28200], [0, 1, 2], {c: 0, d: 0, v: 0}], 'A 950(12월 7일) · B 1870(12월 8일 — 12월 7일 1850 ≤ 1930)');
   assert.deepEqual([R[94.5].v, R[94.5].sold], [[29500, 28200, 28500], [0, 0, 1]]);
-  assert.deepEqual([R[92.5].v, R[92.5].sold], [[29500, 28200, 28500], [0, 0, 1]], '1850 = 2000 × 92.5 ÷ 100 — 같아도 팖');
+  // 새 파는 법(주문 1207-2144 · 12월 8일부터) — 92.5원 줄: 12월 7일 종가 1850 = 2000 × 92.5 ÷ 100(옛 셈 팔 차례)이지만 12월 8일은 9시 1870 이 줄 위라 들고 있음(오른 적 없어 5프로 법도 아님)
+  assert.deepEqual([R[92.5].v, R[92.5].sold], [[29500, 28200, 28600], [0, 0, 0]], '12월 8일부터는 한 시간마다 본 값으로 팖');
   for (const L of [90.5, 88.5, 86.5]) assert.deepEqual([R[L].v, R[L].sold], [[29500, 28200, 28600], [0, 0, 0]]);
   assert.deepEqual([X.ref.line, X.ref.v, X.ref.sold], [88, [29500, 28200, 28600], [0, 0, 0]], '88원 줄 = 진짜 장부 판 셈 그대로');
-  assert.deepEqual(X.z.map(z => Object.keys(z)), [['0', '1'], ['1'], ['1'], [], [], []]);
+  assert.deepEqual(X.z.map(z => Object.keys(z)), [['0', '1'], ['1'], [], [], [], []]);
   assert.equal(cut6Of(Bk, {qty: 10, buys, sell: {s: sell.s}}, '2026-12-08'), null, 's6 이 없으면 없음');
 });
 
