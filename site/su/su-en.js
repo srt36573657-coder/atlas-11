@@ -62,6 +62,10 @@ const RULES = [
   [new RegExp(`^${MD} 사는 날의 예비 후보예요\\.$`), (m, d) => `Candidates for the buying day, ${d}.`],
   [new RegExp(`^${MD}에 저장했어요$`), (m, d) => `Saved on ${d}`], // 지금 방식(주문 1207-1347)
   [/^점수 = (.+)$/, (m, f) => { const e = f.replace(EQN_RE, x => EQN_EN[x]); return /[가-힣]/.test(e) ? null : 'Score = ' + e; }], // 꾀마다 점수 식(주문 1207-1347)
+  [/^(새 방식|지금 방식) — 점수 = (.+)$/, (m, w, f) => { const e = f.replace(EQN_RE, x => EQN_EN[x]); return /[가-힣]/.test(e) ? null : (w === '새 방식' ? 'New: ' : 'Current: ') + 'Score = ' + e; }], // 새 방식 · 지금 방식 식(주문 1207-1347)
+  [new RegExp(`^${MD}부터 ${MD}까지의 기록이에요\\.$`), (m, a, b) => `Records from ${a} to ${b}.`],
+  [new RegExp(`^(${N})가지 가운데 (${N})가지는 셈을 바꿨어요\\. (${N})가지는 지금 셈이 더 나아 그대로예요\\.$`), (m, a, b, c) => `Of ${a}, ${b} formulas changed. ${c} stayed because the current formula did better.`],
+  [new RegExp(`^오늘 두 방식이 함께 고른 회사는 (${N})곳이에요\\. 새 방식만 고른 곳은 (${N})곳, 지금 방식만 고른 곳은 (${N})곳이에요\\.$`), (m, a, b, c) => `Today both methods picked ${a} companies. Only the new method picked ${b}; only the current method picked ${c}.`],
   [new RegExp(`^이 가운데 (${N})곳을 샀어요\\.(?: 예비 후보 밖에서 산 곳은 (${N})곳이에요\\.)?$`), (m, n, o) => `${n} of these were bought.` + (o ? ` ${o} bought companies were not candidates.` : '')], // 사는 날에 실제로 산 곳(주문 1207-1241)
   [new RegExp(`^(?:(.+?)부터 )?날마다 셌어요\\. ${BUY_KO} 처음 넣은 ₩100이 가장 많이 늘어난 꾀가 1등이에요\\. 날마다 다시 줄을 세워요\\. 진짜 돈이 아니라 가짜 돈이에요\\.$`), (m, a, ...g) => `Counted every day${a ? ' since ' + a : ''}. ` + buyEn(...g) + ' The stratagem whose first ₩100 grew the most is #1. The ranking is redone every day. This is paper money, not real money.'],
   [new RegExp(`^(?:(.+?)부터 )?날마다 셌어요\\. ${BUY_KO} 진짜 돈이 아니에요\\.$`), (m, a, ...g) => `Counted every day${a ? ' since ' + a : ''}. ` + buyEn(...g) + ' Not real money.'],

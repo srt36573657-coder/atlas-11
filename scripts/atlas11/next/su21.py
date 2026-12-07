@@ -431,11 +431,13 @@ out['top3'] = None if T3 is None else {'v': T3['v'], 'n': T3['n'], 'pool': T3['p
 #   옛 병법에 전하는 서른여섯 꾀(삼십육계 — 손자병법 13편과 따로 뒤에 엮은 책)로 고른 서른여섯 묶음(일곱 곳씩 · su21_s36.py) — 정산 장부(su21_settle.mjs)가 그날 판 날일 때 적고 10주씩 산 셈 · 화면은 정산 쪽 표 하나(수익률 높은 차례)
 #   주문 1113-2033 특징 열하나 묶음(그 셈 파일 · 자료 파일)은 이 주문으로 뺌
 import su21_s36 as S36
+import su21_s36_now as S36N   # 지금 방식(주문 1207-1347 — 12월 7일 s36-v3 그대로 · 날마다 따로 골라 새 방식과 견줌 · 사지는 않음)
 try:
     VOL = json.load(open(A.vol, encoding='utf-8')) if A.vol else None
 except Exception: VOL = None
 _vday = DATES[CTX.T] if DATES and 0 <= CTX.T < len(DATES) else None
 S36R = S36.lists36(CODES, IXc, PM, CTX.T, capv, vol=(VOL or {}).get('rows'), dates=DATES, late=late, full=True) if PM is not None else S36.lists36(CODES, IXc, None, 0, capv)
+S36W = S36N.lists36(CODES, IXc, PM, CTX.T, capv, vol=(VOL or {}).get('rows'), dates=DATES, late=late) if PM is not None else None   # 지금 방식이 고른 곳(주문 1207-1347)
 # 주문 1116-1601(사장님 2026-11-16(마카오) 15:01 어떤 분 의견 「서른 여섯가지의 답에 나오는 회사들이 큰 테마로 보면 항공 쪽인건지 반도체 쪽인건지 … 큰 테마들의 1~5위 … 등수 별로 오르고 내린 주식의 평균 퍼센트」 · 「이작업도 같이해」)
 #   큰 갈래 다섯 — 서른여섯 꾀가 고른 회사(같은 회사는 한 번)를 판의 업종 묶음으로 모아, 회사가 많은 차례(같으면 꾀 답에 나온 번 · 이름)로 다섯
 #   갈래마다 한 달(꾀를 고른 값 = 회사 단추 꺾은선과 같은 값) 100원이 평균 몇 원 · 오른 곳 · 내린 곳 · 회사들(꾀에 많이 나온 차례)
@@ -565,7 +567,8 @@ json.dump({'schema': 'su21-s36-1', 'asOf': {'board': b['asOf'], 'data': _vday}, 
            'calm': {'rule': S36.CALM_RULE, 'k': S36.K, 'need': S36.CALM_NEED, 'cap': S36.CALM_CAP, 'win': S36.CALM_WIN, 'list': [{'code': c, 'name': nm(c), 'n': n, 'ind': ind36(c)} for c, n, _ in CALM],
                     'rec': CALMREC, 'src': 'docs/design/sonja-wise2-2026-11-17/order-1720.txt'}, # 크게 덜 잃는 일곱(주문 1117-1731)
            'ind': {c: ind36(c) for c in sorted({c for L in S36R['lists'].values() for c in L}) if c in B}, # 고른 회사마다 갈래 이름(검사가 큰 갈래를 따로 다시 셈)
-           'now': _s36_now({c for L in S36R['lists'].values() for c in L})}, # 주문 1130-1450 — 그림 카드 「꾀가 고른 회사」 값을 한 시간마다(그때 값 · 판 날 뒤 그날만)
+           'now': _s36_now({c for L in S36R['lists'].values() for c in L}),
+           'wayNow': {'rule': S36N.RULE_ID, 'lists': {k: list(L) for k, L in S36W['lists'].items()}} if S36W else None},  # 지금 방식이 고른 곳(주문 1207-1347 — 꾀 탭 「꾀가 회사를 찾는 셈」이 새 방식과 견줌 · 사지는 않음) # 주문 1130-1450 — 그림 카드 「꾀가 고른 회사」 값을 한 시간마다(그때 값 · 판 날 뒤 그날만)
           open(A.out.replace('su21.json', 'su21-s36.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump({'schema': 'su21-next-1', 'asOf': out['asOf'], 'lists': {k: [item(c, k) for c in lists[k]] for k in ('hotNext', 'moneyNext', 'bloomNext')}}, open(A.out.replace('su21.json', 'su21-next.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')) # 될 듯 회사의 출목표 쪽(#/c/<번호>/more)만 받음
 print('ok', {k: [nm(c) for c in L] for k, L in lists.items()}, 'quiet', [(n, k) for n, k in Q['steps']], 'distinct', len(inl), 'overlap', [o['name'] for o in out['overlap']], 'lands', len(lands_out),

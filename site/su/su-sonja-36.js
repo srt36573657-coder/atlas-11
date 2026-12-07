@@ -2,7 +2,7 @@
    = scripts/atlas11/next/su21_s36.py NAME · HAN · MEAN · SAY · SETOF · BY 그대로(시험 tests/atlas11/su-settle.test.mjs 가 --defs 와 맞댐)
    꾀 칸 자료(su21-s36.json)를 못 받은 날에도 꾀 모음 · 꾀 쪽 · 정산이 꾀 이름과 뜻을 보이게(오늘 고른 곳 · 한 달 값은 자료가 있을 때만)
    보안 규칙: 글만(스크립트 · 꾸밈 0) */
-export const RULE = 's36-v3'; // 주문 1116-2134 — 세 거름을 지난 곳 가운데 꾀 점수(수학 식 + 정서 식) 차례
+export const RULE = 's36-v4'; // 주문 1207-1347 — 새 방식(꾀마다 셈을 지난 기록 200만 번 시험으로 고름) · 옛 주문 1116-2134 — 세 거름을 지난 곳 가운데 꾀 점수(수학 식 + 정서 식) 차례
 export const K36 = Object.freeze(['g01','g02','g03','g04','g05','g06','g07','g08','g09','g10','g11','g12','g13','g14','g15','g16','g17','g18','g19','g20','g21','g22','g23','g24','g25','g26','g27','g28','g29','g30','g31','g32','g33','g34','g35','g36']);
 export const NAME = Object.freeze({
   g01: '몰래 바다 건너기',
@@ -162,7 +162,7 @@ export const BY = Object.freeze({'g08':'vol','g13':'vol','g19':'vol','g29':'vol'
 /* 여섯 식(주문 1116-2134 · 사장님 2026-11-16(마카오) 20:34 「이 방정식을 36걔 병법에 올려라 각 방에 맞게 그리고 앚 쉽게 설명 하라 이헎개 해서 찾아낸 종목이라고 하라」)
    = su21_s36.py MIX_RULE · EQ · MIX 그대로(시험 tests/atlas11/su-settle.test.mjs 가 --defs 와 맞댐)
    EQ36[식] = [갈래(수학 · 정서), 여섯 식 가운데, 이름, 큰 곳 글, 작은 곳 글] · MIX36[꾀] = [[식, 1 = 큰 곳 · -1 = 작은 곳], …] — 꾀 쪽 「이렇게 점수를 매겨요」 칸이 그대로 씀 */
-export const MIXRULE = 'mix-v1';
+export const MIXRULE = 'mix-v2'; // 식마다 무게(주문 1207-1347 · su21_s36_learn.json)
 export const EQ36 = Object.freeze({
   r1: Object.freeze(['수학','오름','하루 오름','오늘 많이 오른 회사','오늘 많이 내린 회사']),
   r1p: Object.freeze(['수학','오름','어제 오름','어제 많이 오른 회사','어제 많이 내린 회사']),
@@ -193,43 +193,45 @@ export const EQ36 = Object.freeze({
   jump: Object.freeze(['정서','들뜸','들뜸','한 달 안에 크게 뛴 하루가 있는 회사','한 달 안에 크게 뛴 하루가 없는 회사']),
   mem: Object.freeze(['정서','기억','기억','한 해 가장 높은 값에 가까운 회사','한 해 가장 높은 값에서 먼 회사']),
 });
-export const MIX36 = Object.freeze({
-  g01: Object.freeze([['r20', 1], ['v20', -1], ['jump', -1]]),
-  g02: Object.freeze([['x5', 1], ['r5', 1], ['jump', -1]]),
-  g03: Object.freeze([['ci', 1], ['ind', 1], ['mem', 1]]),
-  g04: Object.freeze([['r5', 1], ['vq', -1], ['jump', 1]]),
-  g05: Object.freeze([['xw', 1], ['mem', 1]]),
-  g06: Object.freeze([['r1', 1], ['r1p', -1], ['jump', 1]]),
-  g07: Object.freeze([['w60', -1], ['r1', 1], ['mem', 1]]),
-  g08: Object.freeze([['v20', -1], ['q5', 1]]),
-  g09: Object.freeze([['cm', -1], ['jump', -1]]),
-  g10: Object.freeze([['r20', 1], ['r5', -1], ['mem', 1]]),
-  g11: Object.freeze([['x5', -1], ['mem', -1]]),
-  g12: Object.freeze([['up', 1], ['jump', -1]]),
-  g13: Object.freeze([['q1', 1], ['v5', 1]]),
-  g14: Object.freeze([['reb', 1], ['mem', -1]]),
-  g15: Object.freeze([['ma', 1], ['mem', 1]]),
-  g16: Object.freeze([['r120', 1], ['r20', -1], ['jump', -1]]),
-  g17: Object.freeze([['r5', 1], ['jump', 1]]),
-  g18: Object.freeze([['ind', 1], ['mem', 1]]),
-  g19: Object.freeze([['r60', 1], ['q5', -1]]),
-  g20: Object.freeze([['v5', 1], ['jump', 1]]),
-  g21: Object.freeze([['mem', 1], ['r1', 1]]),
-  g22: Object.freeze([['w20', -1], ['jump', -1]]),
-  g23: Object.freeze([['cm', 1], ['ci', -1], ['jump', -1]]),
-  g24: Object.freeze([['r5', 1], ['ci', 1], ['mem', -1]]),
-  g25: Object.freeze([['vc', 1], ['jump', 1]]),
-  g26: Object.freeze([['x20', 1], ['mem', 1]]),
-  g27: Object.freeze([['v20', -1], ['mem', -1], ['jump', -1]]),
-  g28: Object.freeze([['r20', 1], ['mem', 1]]),
-  g29: Object.freeze([['r5', 1], ['q5', -1]]),
-  g30: Object.freeze([['xl', 1], ['mem', 1]]),
-  g31: Object.freeze([['r1', 1], ['jump', 1]]),
-  g32: Object.freeze([['v20', -1], ['q20', -1]]),
-  g33: Object.freeze([['ci', -1], ['jump', -1]]),
-  g34: Object.freeze([['r1', -1], ['mem', -1]]),
-  g35: Object.freeze([['run', 1], ['jump', -1]]),
-  g36: Object.freeze([['r20', -1], ['mem', -1]]),
+/** 새 방식 배운 셈 요약(주문 1207-1347 · su21_s36_learn.json — su21_s36.py --defs learn 그대로 · 시험 su-settle 이 맞댐) — 꾀마다 learned(셈을 바꿈) · now(지금 셈 그대로) */
+export const LEARN36 = Object.freeze({rule: "s36-learn-v1", total: 2000000, from: "2024-05-24", to: "2026-09-23", now: "s36-v3", kinds: Object.freeze({"g01": "learned", "g02": "learned", "g03": "now", "g04": "learned", "g05": "learned", "g06": "learned", "g07": "learned", "g08": "now", "g09": "learned", "g10": "learned", "g11": "now", "g12": "learned", "g13": "now", "g14": "learned", "g15": "learned", "g16": "learned", "g17": "learned", "g18": "now", "g19": "now", "g20": "now", "g21": "learned", "g22": "now", "g23": "learned", "g24": "now", "g25": "now", "g26": "now", "g27": "learned", "g28": "now", "g29": "now", "g30": "now", "g31": "learned", "g32": "now", "g33": "learned", "g34": "now", "g35": "learned", "g36": "now"})});
+export const MIX36 = Object.freeze({ // 꾀마다 [식, 1 = 큰 곳 · -1 = 작은 곳, 무게](주문 1207-1347 — su21_s36.py MIX = su21_s36_learn.json · 안 바뀐 꾀는 같은 무게)
+  g01: Object.freeze([["r20", 1, 0.8896], ["v20", -1, 0.0091], ["jump", -1, 0.1013]]),
+  g02: Object.freeze([["x5", 1, 0.457], ["r5", 1, 0.1455], ["jump", -1, 0.0035], ["w60", 1, 0.394]]),
+  g03: Object.freeze([["ci", 1, 0.3333333333333333], ["ind", 1, 0.3333333333333333], ["mem", 1, 0.3333333333333333]]),
+  g04: Object.freeze([["r5", 1, 0.403], ["vq", -1, 0.0217], ["jump", 1, 0.2539], ["v20", 1, 0.3213]]),
+  g05: Object.freeze([["xw", 1, 0.1085], ["mem", 1, 0.3825], ["vq", 1, 0.509]]),
+  g06: Object.freeze([["r1", 1, 0.3184], ["r1p", -1, 0.0294], ["jump", 1, 0.2546], ["v20", 1, 0.3975]]),
+  g07: Object.freeze([["w60", -1, 0.0149], ["r1", 1, 0.1395], ["mem", 1, 0.2285], ["vq", 1, 0.617]]),
+  g08: Object.freeze([["v20", -1, 0.5], ["q5", 1, 0.5]]),
+  g09: Object.freeze([["cm", -1, 0.4235], ["jump", -1, 0.0284], ["mem", -1, 0.548]]),
+  g10: Object.freeze([["r20", 1, 0.7925], ["r5", -1, 0.1183], ["mem", 1, 0.0892]]),
+  g11: Object.freeze([["x5", -1, 0.5], ["mem", -1, 0.5]]),
+  g12: Object.freeze([["up", 1, 0.3305], ["jump", -1, 0.0389], ["v5", 1, 0.6306]]),
+  g13: Object.freeze([["q1", 1, 0.5], ["v5", 1, 0.5]]),
+  g14: Object.freeze([["reb", 1, 0.0747], ["mem", -1, 0.8252], ["vq", 1, 0.1001]]),
+  g15: Object.freeze([["ma", 1, 0.0424], ["mem", 1, 0.1207], ["r20", 1, 0.8369]]),
+  g16: Object.freeze([["r120", 1, 0.3254], ["r20", -1, 0.0913], ["jump", -1, 0.0735], ["w20", 1, 0.5098]]),
+  g17: Object.freeze([["r5", 1, 0.4358], ["jump", 1, 0.4699], ["v20", 1, 0.0943]]),
+  g18: Object.freeze([["ind", 1, 0.5], ["mem", 1, 0.5]]),
+  g19: Object.freeze([["r60", 1, 0.5], ["q5", -1, 0.5]]),
+  g20: Object.freeze([["v5", 1, 0.5], ["jump", 1, 0.5]]),
+  g21: Object.freeze([["mem", 1, 0.0669], ["r1", 1, 0.4247], ["w20", 1, 0.5084]]),
+  g22: Object.freeze([["w20", -1, 0.5], ["jump", -1, 0.5]]),
+  g23: Object.freeze([["cm", 1, 0.267], ["ci", -1, 0.2092], ["jump", -1, 0.0247], ["v20", 1, 0.499]]),
+  g24: Object.freeze([["r5", 1, 0.3333333333333333], ["ci", 1, 0.3333333333333333], ["mem", -1, 0.3333333333333333]]),
+  g25: Object.freeze([["vc", 1, 0.5], ["jump", 1, 0.5]]),
+  g26: Object.freeze([["x20", 1, 0.5], ["mem", 1, 0.5]]),
+  g27: Object.freeze([["v20", -1, 0.0326], ["mem", -1, 0.1567], ["jump", -1, 0.0215], ["reb", 1, 0.7892]]),
+  g28: Object.freeze([["r20", 1, 0.5], ["mem", 1, 0.5]]),
+  g29: Object.freeze([["r5", 1, 0.5], ["q5", -1, 0.5]]),
+  g30: Object.freeze([["xl", 1, 0.5], ["mem", 1, 0.5]]),
+  g31: Object.freeze([["r1", 1, 0.0673], ["jump", 1, 0.1312], ["w20", 1, 0.8015]]),
+  g32: Object.freeze([["v20", -1, 0.5], ["q20", -1, 0.5]]),
+  g33: Object.freeze([["ci", -1, 0.0727], ["jump", -1, 0.0874], ["w20", 1, 0.8399]]),
+  g34: Object.freeze([["r1", -1, 0.5], ["mem", -1, 0.5]]),
+  g35: Object.freeze([["run", 1, 0.1239], ["jump", -1, 0.017], ["w20", 1, 0.859]]),
+  g36: Object.freeze([["r20", -1, 0.5], ["mem", -1, 0.5]]),
 });
 /** 꾀 칸 자료를 못 받은 날의 바탕(su21-s36.json 과 같은 꼴 · 오늘 고른 곳 · 한 달 값 · 까닭은 빈 것 · fallback = true) */
 export const base36 = () => ({schema: 'su21-s36-1', rule: RULE, kinds: K36, name: NAME, han: HAN, mean: MEAN, say: SAY, set: SETOF, by: BY, lists: {}, line: {}, why: {}, asOf: {}, fallback: true});

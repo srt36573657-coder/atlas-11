@@ -371,6 +371,7 @@ test('서른여섯 꾀 바탕 글(su-sonja-36.js) = su21_s36.py --defs — 쉬�
   assert.equal(M.MIXRULE, defs.mixRule); assert.deepEqual(JSON.parse(JSON.stringify(M.EQ36)), defs.eq, '여섯 식 글'); assert.deepEqual(JSON.parse(JSON.stringify(M.MIX36)), defs.mix, '꾀마다 섞은 식');
   for (const k of M.K36) { const f = M.MIX36[k].map(([e]) => M.EQ36[e][0]); assert.ok(f.includes('수학') && f.includes('정서'), k + ' 수학 하나 이상 + 정서 하나 이상'); assert.equal(M.MIX36[k].some(([e]) => M.EQ36[e][1] === '쏠림'), k in M.BY, k + ' 쏠림 = 사고판 양 꾀만'); }
   assert.equal(M.RULE, defs.rule, '거른 법 이름');
+  assert.deepEqual(JSON.parse(JSON.stringify(M.LEARN36)), defs.learn, '새 방식 배운 셈 요약(주문 1207-1347)'); assert.equal(defs.learn.total, 2000000);
   const B = M.base36();
   assert.ok(B.fallback === true && B.schema === 'su21-s36-1' && B.kinds.length === 36 && Object.keys(B.lists).length === 0, '바탕 = 오늘 고른 곳 0');
   for (const t of [...Object.values(M.NAME), ...Object.values(M.MEAN), ...Object.values(M.SAY), ...M.SET6]) { assert.ok(!t.includes('%') && !/[A-Za-z]/.test(t), t); assert.deepEqual([...screenHits(t), ...ruinHits(t)], [], t); }
