@@ -4540,11 +4540,13 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   //   나) 영어판 — 그 칸 한국어 0
   const W = '74 ', WN = await import(new URL('../../../site/su/su-way-now.js', import.meta.url)).then(m => m.WAY_NOW).catch(() => null);
   const eqW = k => { const m = WN?.mix?.[k]; return Array.isArray(m) && m.length ? '점수 = ' + m.map(([e, d], i) => (d === 1 ? (i ? '+ ' : '') : '− ') + (WN.eq?.[e]?.[2] ?? e)).join(' ') : ''; };
-  const K74 = Array.from({length: 36}, (_, i) => 'g' + String(i + 1).padStart(2, '0')), L74 = S36C.LEARN36, G74 = await J('/su/data/su21-s36.json').catch(() => null);
+  const K74 = Array.from({length: 36}, (_, i) => 'g' + String(i + 1).padStart(2, '0')), L74 = S36C.LEARN36, G74 = await J('/su/data/su21-s36.json').catch(() => null), T74 = await J('/su/data/su21.json').catch(() => null);
+  const use74 = !!G74 && G74.schema === 'su21-s36-1' && Array.isArray(G74.kinds) && G74.kinds.length === 36 && !!G74.lists && typeof G74.lists === 'object' && G74.asOf?.board === T74?.asOf?.board
+    && G74.kinds.every(k => (G74.lists[k] ?? []).length === T74?.s36n?.[k]); // 쪽이 꾀 칸 자료를 쓰는 때(su-sonja.js ok36 과 같은 잣대를 따로 적음 — 같은 판 · 꾀마다 고른 수가 su21.json s36n 과 같음) · 아니면 쪽은 바탕 글(견줌 줄 없음)
   const eqN = k => { const mx = S36C.MIX36?.[k]; if (!Array.isArray(mx) || !mx.length) return ''; const ws = mx.map(x => (Number.isFinite(x?.[2]) ? x[2] : 1)), sum = ws.reduce((a, w) => a + w, 0), same = ws.every(w => Math.abs(w - ws[0]) < 1e-9);
     return '점수 = ' + mx.map(([e, d], i) => (d === 1 ? (i ? '+ ' : '') : '− ') + (S36C.EQ36?.[e]?.[2] ?? e) + (same ? '' : ' ×' + Math.max(1, Math.round(ws[i] / sum * 100)))).join(' '); }; // 새 방식 식(무게를 백으로 · 이 검사가 따로 만듦)
   const ks74 = K74.filter(k => !S36C.BY?.[k]), nL74 = ks74.filter(k => L74?.kinds?.[k] === 'learned').length, ymd74 = d => +d.slice(0, 4) + '년 ' + +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일';
-  const cmp74 = (() => { const L = G74?.lists, W = G74?.wayNow?.lists; if (!L || !W || G74.wayNow.rule !== 's36-v3') return null; const cs = o => new Set(Object.values(o).flatMap(x => (Array.isArray(x) ? x.map(c => String(c?.code ?? c ?? '')) : [])).filter(Boolean));
+  const cmp74 = (() => { const L = use74 ? G74.lists : null, W = G74?.wayNow?.lists; if (!L || !W || G74.wayNow.rule !== 's36-v3') return null; const cs = o => new Set(Object.values(o).flatMap(x => (Array.isArray(x) ? x.map(c => String(c?.code ?? c ?? '')) : [])).filter(Boolean));
     const A = cs(L), B = cs(W), both = [...A].filter(c => B.has(c)).length; return '오늘 두 방식이 함께 고른 회사는 ' + both + '곳이에요. 새 방식만 고른 곳은 ' + (A.size - both) + '곳, 지금 방식만 고른 곳은 ' + (B.size - both) + '곳이에요.'; })(); // 지금 방식도 날마다 따로 골라 둠(주문 1207-1347 — 꾀 칸 자료 wayNow)
   const want74 = {rule: 's36-v3', saved: '2026-12-07', mc: '2000', nw: L74?.rule ?? '', total: String(L74?.total ?? ''), learned: String(nL74), h2: '꾀가 회사를 찾는 셈', lead: '365곳 가운데 꾀마다 이렇게 찾아요. 이제 새 방식으로 사요. 지금 방식도 저장해 두고 견줘요.',
     nwBox: ['새 방식', '지금 이 셈으로 사요', '지난 기록으로 200만 번 시험해서 꾀마다 셈을 골랐어요.', L74 ? ymd74(L74.from) + '부터 ' + ymd74(L74.to) + '까지의 기록이에요.' : '', ks74.length + '가지 가운데 ' + nL74 + '가지는 셈을 바꿨어요. ' + (ks74.length - nL74) + '가지는 지금 셈이 더 나아 그대로예요.',
@@ -4552,7 +4554,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     now: ['지금 방식', '12월 7일에 저장했어요'], steps: ['소거 열 가지로 믿을 만한 값만 남겨요.', '꾀 뜻을 일곱 쪽에서 맞대 봐요.', '흉내 내 보기를 2천 번 해서 우연이 아닌지 봐요.', '꾀 점수가 높은 곳부터 일곱 곳까지 골라요.'],
     eq: '점수 식의 이름은 365곳 안 차례예요. 더하면 클수록, 빼면 작을수록 점수가 높아요.', back: '새 방식이 더 못하면 이 방식으로 되돌릴 수 있어요.', more: '꾀마다 점수 식 서른여섯 보기',
     rows: K74.map((k, i) => [k, String(i + 1), S36C.NAME?.[k] ?? k, L74?.kinds?.[k] === 'learned' ? '셈을 바꿨어요' : '그대로예요', '새 방식 — ' + eqN(k), '지금 방식 — ' + eqW(k)])};
-  const okWN = !!WN && WN.rule === 's36-v3' && WN.saved === '2026-12-07' && WN.mc?.runs * WN.mc?.paths === 2000 && WN.cut?.length === 10 && WN.angles?.length === 7 && K74.every(k => eqW(k) && eqN(k)) && L74?.total === 2000000 && G74?.wayNow?.rule === 's36-v3';
+  const okWN = !!WN && WN.rule === 's36-v3' && WN.saved === '2026-12-07' && WN.mc?.runs * WN.mc?.paths === 2000 && WN.cut?.length === 10 && WN.angles?.length === 7 && K74.every(k => eqW(k) && eqN(k)) && L74?.total === 2000000 && (!use74 || G74.wayNow?.rule === 's36-v3'); // 쪽이 꾀 칸 자료(su21-s36.json)를 쓰면 지금 방식이 따로 고른 곳(wayNow · s36-v3)이 꼭 있어야 함 · 미리 보기는 numpy 가 없어 꾀 칸 자료를 만들지 않음(올리기는 만듦) — 그때는 쪽이 견줌 줄을 빼고 이 검사도 뺌
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
