@@ -1,64 +1,86 @@
 {
  "schema": "atlas-t365-update-1",
- "at": "2026-12-06T23:59:20.761Z",
- "kst": "2026-12-07 08:59",
+ "at": "2026-12-07T00:10:43.955Z",
+ "kst": "2026-12-07 09:10",
  "slot": null,
- "reason": "09:00 회차",
+ "reason": "지금 시장 09:02",
  "ci": true,
  "version": "ml-v1",
- "result": "실패",
- "served": "live",
- "why": "사이트 자료 멈춤: site_build: 365곳 마지막 종가 날 2026-12-04 이 고르는 날 2026-12-07 과 다름 — 지금 사이트 자료 그대로 다시 올림",
+ "result": "바꿈",
+ "served": "rolled",
+ "why": null,
  "fetch": {
-  "file": "../../../../../tmp/atlas-roll-Bg6H1B/closes/20261206T235920Z.json.gz",
+  "file": "../../../../../tmp/atlas-roll-7OLOPW/closes/20261207T001044Z.json.gz",
   "ok": 2557,
   "failed": 0,
   "last": "20261207",
-  "sec": 94,
+  "sec": 85,
   "firstErrors": []
  },
- "asOf": null,
- "base": null,
- "provisional": null,
- "roll": null,
- "digest": null,
- "in": null,
- "out": null,
- "counts": null,
+ "asOf": "2026-12-07",
+ "base": "2026-11-09",
+ "provisional": true,
+ "roll": {
+  "files": 1,
+  "added": 99634,
+  "mismatch": 0,
+  "rebased": 37
+ },
+ "digest": "d7f2a369a68f04de",
+ "in": [],
+ "out": [],
+ "counts": {
+  "picked": 56,
+  "mg": 27,
+  "ly": 32,
+  "both": 3,
+  "q": 1768
+ },
  "tiers": null,
  "kinds": null,
- "stay": null,
- "ruleChanged": null,
- "prevVersion": null,
- "buffer": null,
- "all": null,
- "top": null,
- "range": null,
+ "stay": 56,
+ "ruleChanged": false,
+ "prevVersion": "ml-v1",
+ "buffer": false,
+ "all": {
+  "chg": 2.14,
+  "up": 25,
+  "down": 30
+ },
+ "top": {
+  "short": "IT·통신",
+  "chg": 15.07,
+  "scope": "mkt"
+ },
+ "range": {
+  "eligible": 56,
+  "reused": false
+ },
  "market": {
   "schema": "atlas-market-read-1",
   "rule": "mr-v2",
   "n": 2557,
-  "asOf": "2026-12-04",
-  "base": "2026-11-06",
+  "asOf": "2026-12-07",
+  "base": "2026-11-09",
   "days": 20,
-  "provisional": false,
+  "provisional": true,
   "day": {
-   "date": "2026-12-04",
-   "prev": "2026-12-03",
-   "up": 421,
-   "down": 1990,
-   "flat": 143,
+   "date": "2026-12-07",
+   "prev": "2026-12-04",
+   "up": 1272,
+   "down": 1032,
+   "flat": 250,
    "none": 3,
-   "avg": -2.34,
-   "cw": -4.01,
-   "word": "넓게 내린 날"
+   "avg": 0.3,
+   "cw": 0.41,
+   "word": "오른 곳 · 내린 곳이 섞인 날"
   },
   "span": {
-   "up": 1446,
-   "down": 1003,
+   "up": 1517,
+   "down": 932,
    "flat": 105,
-   "chg": 5.41,
-   "cwChg": 3.38,
+   "chg": 6.65,
+   "cwChg": 7.49,
    "word": "오른 곳 · 내린 곳이 섞임",
    "size": "회사 크기와 상관없이 비슷"
   },
@@ -70,11 +92,11 @@
     "IT·통신",
     "반도체",
     "조선·방산",
-    "지주·유통",
-    "전자부품",
     "전력·에너지",
-    "바이오",
+    "전자부품",
+    "지주·유통",
     "금융",
+    "바이오",
     "K-소비재",
     "소재·건설"
    ],
@@ -82,13 +104,13 @@
    "top": {
     "id": "it",
     "short": "IT·통신",
-    "chg": 13.22,
+    "chg": 15.07,
     "tr": "▲ 오름 · 힘 붙음"
    },
    "low": {
     "id": "mat",
     "short": "소재·건설",
-    "chg": 0.8,
+    "chg": 1.93,
     "tr": "▶ 옆걸음 · 힘 붙음"
    }
   },
@@ -99,10 +121,10 @@
    "prevTop": "IT·통신"
   },
   "lines": [
-   "12월 4일(금) 마감 값 — 모든 회사 2,557곳 가운데 421곳 오름 · 1,990곳 내림 → 넓게 내린 날",
-   "20거래일(11월 6일(금)부터) — 한 회사 한 표 +5.4% · 큰 회사는 크게 +3.4% → 회사 크기와 상관없이 비슷",
-   "가장 센 갈래 IT·통신 +13.2%(▲ 오름 · 힘 붙음) · 가장 약한 갈래 소재·건설 +0.8%",
-   "앞 회차(12월 4일(금))와 같은 값 — 하루 오른 곳 421곳 · 1등 갈래 IT·통신 그대로"
+   "12월 7일(월) 장 중 값(아직 바뀜) — 모든 회사 2,557곳 가운데 1,272곳 오름 · 1,032곳 내림 → 오른 곳 · 내린 곳이 섞인 날",
+   "20거래일(11월 9일(월)부터) — 한 회사 한 표 +6.7% · 큰 회사는 크게 +7.5% → 회사 크기와 상관없이 비슷",
+   "가장 센 갈래 IT·통신 +15.1%(▲ 오름 · 힘 붙음) · 가장 약한 갈래 소재·건설 +1.9%",
+   "앞 회차(12월 4일(금))와 견줌 — 하루 오른 곳 421곳 → 1,272곳 · 1등 갈래 그대로 IT·통신"
   ]
  },
  "inspect": {
@@ -110,7 +132,7 @@
   "nEach": 111,
   "fail": 0,
   "ok": true,
-  "ms": 720,
+  "ms": 709,
   "lenses": [
    {
     "key": "apple",
@@ -125,7 +147,7 @@
     "name": "구글",
     "n": 111,
     "fail": 0,
-    "things": 641850,
+    "things": 641929,
     "first": []
    },
    {
@@ -133,7 +155,7 @@
     "name": "클로드",
     "n": 111,
     "fail": 0,
-    "things": 531174,
+    "things": 531219,
     "first": []
    },
    {
@@ -141,28 +163,54 @@
     "name": "CIA",
     "n": 111,
     "fail": 0,
-    "things": 202975,
+    "things": 203021,
     "first": []
    }
   ]
  },
- "home": null,
- "homeFetch": null,
- "surge": null,
- "cal": null,
+ "home": {
+  "ok": true,
+  "kst": "2026-12-07 09:14",
+  "live": true,
+  "idx": true,
+  "flows": true,
+  "sectors": true,
+  "us": true,
+  "stale": {},
+  "errors": [],
+  "alerts": 0
+ },
+ "homeFetch": {
+  "ok": 10,
+  "failed": []
+ },
+ "surge": {
+  "kind": "carry",
+  "from": "2026-12-06T08:59:26.609Z",
+  "fromKst": "2026-12-06 17:59",
+  "fromSlot": "18:00",
+  "digest": "55ef75a9fae65d4f"
+ },
+ "cal": {
+  "kind": "fail",
+  "why": "달력 셈 멈춤: surgetr: 공개 파일이 너무 큼(첫 화면 164285 · 종목 파일 376763 바이트 — 문 150000 · 400000)"
+ },
  "verify": {
-  "pick": "멍거 · 린치 조건 따로 세기 — 고른 곳 56 · 멍거 27 · 린치 32 · 둘 다 3 · 틀림 0"
+  "pick": "멍거 · 린치 조건 따로 세기 — 고른 곳 56 · 멍거 27 · 린치 32 · 둘 다 3 · 틀림 0",
+  "site": "{\"checks\":162412,\"bad\":0,\"first\":[]}",
+  "range": "{\"checks\":15322,\"mcChecks\":184,\"skipped\":4,\"bad\":0,\"first\":[]}",
+  "cond": "조건 찾기 따로 세기: 회사 2557 · 짝 100 · 맞댐 36526 · 틀림 0 · 기본 2557 → 271 → 11 → 7"
  },
  "steps": [
   {
    "name": "일봉 받기",
    "code": 0,
-   "sec": 94.3
+   "sec": 84.8
   },
   {
    "name": "후보 표",
    "code": 0,
-   "sec": 4.3
+   "sec": 4.5
   },
   {
    "name": "바탕 회사 고르기(멍거 · 린치 조건)",
@@ -181,13 +229,66 @@
   },
   {
    "name": "사이트 자료",
+   "code": 0,
+   "sec": 14.3
+  },
+  {
+   "name": "사이트 자료 따로 세기",
+   "code": 0,
+   "sec": 4.6
+  },
+  {
+   "name": "7단 범위 셈",
+   "code": 0,
+   "sec": 66.5
+  },
+  {
+   "name": "7단 범위 따로 세기",
+   "code": 0,
+   "sec": 39.9
+  },
+  {
+   "name": "첫 화면 원문 받기",
+   "code": 0,
+   "sec": 3
+  },
+  {
+   "name": "첫 화면 자료",
+   "code": 0,
+   "sec": 0
+  },
+  {
+   "name": "달력 셈",
    "code": 1,
-   "sec": 8.5
+   "sec": 7.4
+  },
+  {
+   "name": "조건 찾기 셈",
+   "code": 0,
+   "sec": 0.5
+  },
+  {
+   "name": "조건 찾기 따로 세기",
+   "code": 0,
+   "sec": 0.3
   },
   {
    "name": "네 눈 점검",
    "code": 0,
    "sec": 0.8
   }
- ]
+ ],
+ "cond": {
+  "version": "cd-v1",
+  "n": 2557,
+  "bytes": 186690,
+  "rise": 11,
+  "rc": 11,
+  "up": 35,
+  "x5": 162,
+  "q5": 14,
+  "f3": 1061,
+  "f3q": 18,
+  "noRank": 0
+ }
 }
