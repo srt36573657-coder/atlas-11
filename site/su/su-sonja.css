@@ -2757,6 +2757,15 @@ html.sj-on #su div.sj-dgc { margin: 14px 0 0; padding: 12px 14px 14px; border-ra
 #su .sj-c6c .sj-res[data-st="dn"] > .sj-shp { background: #1565C0; border-color: #1565C0; color: #FFFFFF; }
 #su .sj-c6c > .sj-res, #su .sj-c6r > .sj-res { display: flex; flex-wrap: wrap; }
 
+/* 칸(주문 1208-0056) — 파는 줄 여섯 칸을 그대로 쓰고 날마다 · 산 날마다 줄에도 빨강 = 늘어남 · 파랑 = 줄어듦 */
+#su main[data-page="kan"] .sj-c6r .sj-res[data-st="up"] > b, #su main[data-page="kan"] .sj-c6r .sj-res[data-st="up"] > span { color: #D32F2F; }
+#su main[data-page="kan"] .sj-c6r .sj-res[data-st="dn"] > b, #su main[data-page="kan"] .sj-c6r .sj-res[data-st="dn"] > span { color: #1565C0; }
+#su main[data-page="kan"] .sj-c6r .sj-res[data-st="up"] > .sj-shp { border-color: #D32F2F; color: #D32F2F; }
+#su main[data-page="kan"] .sj-c6r .sj-res[data-st="dn"] > .sj-shp { background: #1565C0; border-color: #1565C0; color: #FFFFFF; }
+#su main[data-page="kan"] .sj-c6r > .sj-res { gap: 2px 8px; align-items: baseline; }
+#su .sj-kanrl { display: flex; flex-wrap: wrap; gap: 2px 8px; }
+#su .sj-kancl { grid-template-columns: 1fr; }
+
 /* ── 기록 창 물음 넷(주문 1206-2154 · 사장님 2026-12-06(서울) 21:54 「응」 — 고른 판 docs/design/rec-2026-12-06) — 카드 다섯 · 빨강 = 늘어남 · 파랑 = 줄어듦 · 글 17 넘게 · 누르는 곳 48 넘게 ── */
 #su main[data-page="rec4"] .sj-q4c { display: block; box-sizing: border-box; width: 100%; align-self: stretch; padding: 14px 16px; margin: 0 0 12px; border: 1px solid #DCE6E2; border-radius: 16px; background: #FFFFFF; word-break: keep-all; overflow-wrap: anywhere; }
 #su .sj-q4h { margin: 0 0 2px; font-size: 1.375rem; font-weight: 800; color: #20323A; }

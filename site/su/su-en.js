@@ -474,7 +474,11 @@ const RULES = [
   [/^가장 크게 떨어진 바닥 (₩[\d,]+)$/, (m, w) => `bottom of the biggest fall ${w}`],
   [new RegExp(`^네이버 증권이 ${MD} 값으로 센 수예요\\.$`), (m, d) => `Figures counted by Naver Finance with ${d} prices.`],
   [/^회사 값은 한 해 남은 돈의 ([\d.]+)배였어요\.$/, (m, x) => `Company value was ${x} times a year's net profit.`],
-  [/^회사 값은 자기 돈의 ([\d.]+)배였어요\.$/, (m, x) => `Company value was ${x} times its own money.`],
+  [/^회사 값은 자기 돈의 ([\d.]+)배였어요\.$/, (m, x) => `Company value was ${x} times its own money.`],  // 칸(주문 1208-0056) — 새 파는 법을 첫날부터 썼다면
+  [new RegExp(`^${MD} \\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\)부터 셌어요$`), (m, d, w) => `Counted from ${d} (${w})`],
+  [new RegExp(`^새 파는 법이 지금 장부보다 (${W}) 더 (많아요|적어요)\\.$`), (m, w, x) => `The new rule comes to ${w} ${x === '많아요' ? 'more' : 'less'} than the current ledger.`],
+  [new RegExp(`^판 돈과 남은 것 (${W})$`), (m, w) => `Proceeds and holdings ${w}`],
+  [new RegExp(`^(${N})번$`), (m, n) => (n === '1' ? '1 time' : `${n} times`)],
 ];
 const DO_VERB_EN = Object.freeze({만들어요: 'It makes', 팔아요: 'It sells', 해요: 'It runs', 지어요: 'It builds', 거느려요: 'It owns'});
 /** 낱말 — 문장 틀에 안 맞을 때 남은 한국어 낱말을 바꿈(긴 것 먼저) */

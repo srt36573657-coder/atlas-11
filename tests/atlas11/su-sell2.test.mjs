@@ -13,7 +13,7 @@ const V2 = tk => ({from: SELL2.from, drop: SELL2.drop, tk});
 const one = (px, i0, buy, n, {op = {}, at0 = false, tk = {}, cut} = {}) => sellOne(px, T, i0, buy, n, {op, from: TIME_FROM, at0, v2: V2(tk), ...(cut ? {cut} : {})});
 
 test('바탕 — 12월 8일부터 · 12프로(88원 줄) · 5프로 · 9시 · 장 끝 · 10시 ~ 3시 받은 값', () => {
-  assert.deepEqual({...SELL2, tick: [...SELL2.tick]}, {rule: 'sell-v2', from: '2026-12-08', cut: 88, drop: 5, open: '09:00', close: '15:30', tick: ['10:00', '15:30']});
+  assert.deepEqual({...SELL2, tick: [...SELL2.tick]}, {rule: 'sell-v3', from: '2026-12-08', cut: 88, drop: 5, open: '09:00', close: '15:30', tick: ['10:00', '15:30'], all: true});
   assert.equal(SELL_CUT, 88);
 });
 
@@ -103,7 +103,7 @@ test('sellsOf — 진짜 장부 · 파는 줄 여섯 · 일곱이 같은 한 시
   const S = sellsOf(book, buys, '2026-12-08', '2026-11-12', {view: {}, hours: {}, upC: {}, ticks});
   assert.deepEqual(S.s[0], ['c', '2026-12-08', 870, 1, '11:01']);
   assert.deepEqual(S.s[1], ['h', '2026-12-08', 510, 1], 'B 는 오른 뒤(520) 5프로 밑(494) 아님');
-  assert.deepEqual(S.v2, {rule: 'sell-v2', from: '2026-12-08', cut: 88, drop: 5, open: '09:00', close: '15:30'});
+  assert.deepEqual(S.v2, {rule: 'sell-v3', from: '2026-12-08', cut: 88, drop: 5, open: '09:00', close: '15:30', all: true, al: S.v2.al}); assert.ok(Number.isInteger(S.v2.al));
   assert.deepEqual(S.hr, {d: {'2026-12-08': ['10:01', '11:01']}, c: {[A]: {'2026-12-08': [950, 870]}, [B]: {'2026-12-08': [520, 515]}}}, '12월 9일(셈 밖) · 고르지 않은 회사는 안 적음');
   assert.deepEqual(S.s6[0][0], ['c', '2026-12-08', 950, 1, '10:01'], '96.5원 줄은 10시 950 에서');
   assert.deepEqual(S.c7.sl[5], S.s, '88원 줄 = 진짜 장부');
