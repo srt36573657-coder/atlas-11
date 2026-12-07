@@ -1,24 +1,24 @@
 {
  "schema": "atlas11-next-chx-1",
- "at": "2026-12-07T14:10:23.350Z",
+ "at": "2026-12-07T16:36:45.919Z",
  "base": "http://127.0.0.1:8826",
  "asOf": "2026-12-07",
  "pages": 87,
  "of": 87,
  "widthPages": 87,
  "full": true,
- "seconds": 32,
+ "seconds": 195,
  "time": {
-  "old": 0.1,
-  "new": 22.5,
-  "wall": 32.1,
-  "opensOld": 1,
+  "old": 160.6,
+  "new": 23.3,
+  "wall": 194.9,
+  "opensOld": 698,
   "opensNew": 703,
-  "oldPct": 0.3,
-  "oldShare": 0.4
+  "oldPct": 82.4,
+  "oldShare": 87.3
  },
  "net": {
-  "req": 17,
+  "req": 2,
   "retry": 0,
   "waitSec": 0,
   "why": {},
@@ -40,12 +40,12 @@
   "자체 시험": 8,
   "맞댄 화면": 174,
   "oldSnap": {
-   "use": true,
-   "why": "",
-   "made": "2026-12-07T13:46:27.627Z",
+   "use": false,
+   "why": "기준값 파일 없음",
+   "made": null,
    "inputs": 15,
    "reads": 174,
-   "note": "기준값 다시 씀"
+   "note": "기준값 새로 씀(파일 15개 · 값 174개)"
   },
   "세 폭 화면": 265,
   "소리 글": 1,
