@@ -2,7 +2,8 @@
  *  맨 위 「한국어 · 영어」 탭에서 영어를 고르면(이 휴대폰에 기억) 화면을 다 그린 뒤 #su 안 글 · 이름표(aria-label · placeholder · title · alt)를 영어로 바꿈
  *  한국어판은 그대로(이 파일은 영어를 고른 때만 받음) · 바꾸는 차례 = ① 통째 말(EX) ② 숫자 바꾸기(원 → ₩ · 날 → Nov 18 · 프로 → %) ③ 문장 틀(RULES) ④ 낱말(PH · 꾀 이름 · 업종)
  *  못 바꾼 글은 한국어 그대로 둠(첫 판 = 기록 탭 · 위아래 길잡이 — 나머지 쪽은 이어서) */
-import {EX, NAMES_KO, SECTORS, DO_WORDS} from '/su/su-en-dict.js';
+import {EX, NAMES_KO, SECTORS, DO_WORDS, EQN_EN} from '/su/su-en-dict.js';
+const EQN_RE = new RegExp(Object.keys(EQN_EN).sort((a, b) => b.length - a.length).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g'); // 점수 식 이름(주문 1207-1347)
 
 const HAN = /[가-힣]/, MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const WDAY = {월: 'Mon', 화: 'Tue', 수: 'Wed', 목: 'Thu', 금: 'Fri', 토: 'Sat', 일: 'Sun'};
@@ -59,6 +60,8 @@ const RULES = [
   [new RegExp(`^예비 후보로 사지는 않아요\\. 사는 날 오후 (\\d{1,2})(?:시|:00)에 꾀 (\\S+) 이상이 고른 회사를 사요\\.$`), (m, h, n) => `Candidates are not bought. On the buying day, it buys companies picked by ${NWE[n] ?? n} or more stratagems at ${h} PM.`],
   [new RegExp(`^${MD} 후보$`), (m, d) => `Candidates for ${d}`],
   [new RegExp(`^${MD} 사는 날의 예비 후보예요\\.$`), (m, d) => `Candidates for the buying day, ${d}.`],
+  [new RegExp(`^${MD}에 저장했어요$`), (m, d) => `Saved on ${d}`], // 지금 방식(주문 1207-1347)
+  [/^점수 = (.+)$/, (m, f) => { const e = f.replace(EQN_RE, x => EQN_EN[x]); return /[가-힣]/.test(e) ? null : 'Score = ' + e; }], // 꾀마다 점수 식(주문 1207-1347)
   [new RegExp(`^이 가운데 (${N})곳을 샀어요\\.(?: 예비 후보 밖에서 산 곳은 (${N})곳이에요\\.)?$`), (m, n, o) => `${n} of these were bought.` + (o ? ` ${o} bought companies were not candidates.` : '')], // 사는 날에 실제로 산 곳(주문 1207-1241)
   [new RegExp(`^(?:(.+?)부터 )?날마다 셌어요\\. ${BUY_KO} 처음 넣은 ₩100이 가장 많이 늘어난 꾀가 1등이에요\\. 날마다 다시 줄을 세워요\\. 진짜 돈이 아니라 가짜 돈이에요\\.$`), (m, a, ...g) => `Counted every day${a ? ' since ' + a : ''}. ` + buyEn(...g) + ' The stratagem whose first ₩100 grew the most is #1. The ranking is redone every day. This is paper money, not real money.'],
   [new RegExp(`^(?:(.+?)부터 )?날마다 셌어요\\. ${BUY_KO} 진짜 돈이 아니에요\\.$`), (m, a, ...g) => `Counted every day${a ? ' since ' + a : ''}. ` + buyEn(...g) + ' Not real money.'],
