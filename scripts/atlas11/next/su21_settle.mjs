@@ -29,6 +29,7 @@ import {fileURLToPath} from 'node:url';
 import {calendarOf, runOf} from './su21_days.mjs'; // 며칠째 셈(주문 1114-0151 — 42칸과 같은 셈)
 import {okBars} from '../../../lib/atlas11/su-bars.mjs'; // 사고팔기 때 값 파일 꼴(주문 1204-0557)
 import {kanOf, storedSnaps, KAN} from './su_kan.mjs'; // 칸(주문 1208-0056 — 새 파는 법을 11월 13일부터 썼다면 · 화면 자료 su21-kan.json)
+import {gyOf, gyVal, sigOf, histOf, readSigs, GY} from './su_gyeon.mjs'; // 견줌 · 1등 법(주문 1208-0557 — 같은 산 셈을 1등 법으로 · 연습 장부도 1등 법 · 화면 자료 su21-gyeon.json)
 import {compareWays} from './way_compare.mjs'; // 날마다 두 방식이 산 곳 늘고 준 돈(주문 1207-2030 — 12월 14일 견줌과 같은 법)
 
 export const SCHEMA = 'su21-settle-1', BOOK_SCHEMA = 'su21-settle-book-1', QTY = 10;
@@ -339,7 +340,7 @@ export function siteSettle(B, L, asOf, days, start = START, X = null) { // X = {
   const replay = Object.entries(days?.days ?? {}).filter(([d, x]) => x?.how === 'replay' && d >= start).map(([d]) => d).sort();
   const prevP = Object.keys(noon).filter(d => d < PICK_FROM).sort().pop() ?? null; // 오후 1시에 고른 마지막 날(주문 1205-0808 — 사는 법 글 「12월 4일까지는 오후 1시에 골랐어요」)
   const prevT = Object.keys(noon).filter(d => d < TIME_FROM).sort().pop() ?? null; // 그날 종가로 산 마지막 날(사는 법 글 「12월 3일까지는 그날 마지막 값으로 샀어요」 · 주문 1204-0557)
-  const sell = sellsOf(B, buys, to, start, X ? {view: V, hours: X.hours ?? {}, upC, ticks: X.ticks ?? {}, ...(X.kan ? {kan: X.kan} : {})} : null), up = sell.up ?? null; delete sell.up; // ticks = 새 파는 법 한 시간 값(주문 1207-2144) // 오후 단추 셋(주문 1205-2005) — 더 사기 묶음 · 내릴 때 팔기는 사고 팔기와 한 번에 셈
+  const sell = sellsOf(B, buys, to, start, X ? {view: V, hours: X.hours ?? {}, upC, ticks: X.ticks ?? {}, ...(X.kan ? {kan: X.kan} : {}), ...(X.gy ? {gy: X.gy} : {})} : null), up = sell.up ?? null; delete sell.up; // ticks = 새 파는 법 한 시간 값(주문 1207-2144) // 오후 단추 셋(주문 1205-2005) — 더 사기 묶음 · 내릴 때 팔기는 사고 팔기와 한 번에 셈
   const view = X ? {rule: VIEW.rule, from: VIEW.from, down: VIEW.down, first: VIEW.first, add: VIEW.add, drop: VIEW.drop, days: Object.fromEntries(Object.entries(V).filter(([d, v]) => DAY.test(d) && d >= VIEW.from && VIEW.views.includes(v)))} : null;
   return {schema: SCHEMA, qty: B.qty, asOf: asOf ?? null, ...(to !== asOf ? {tradeTo: to} : {}), start, kinds: [...KINDS], from, replayTo: replay[replay.length - 1] ?? null,
     co: Object.fromEntries([...new Set([...buys.map(b => b[2]), ...Object.values(pk).flatMap(g => Object.values(g).flat()), ...Object.values(noon).flatMap(r => Object.values(r.g).flat()), ...Object.values(noonW).flatMap(r => Object.values(r.g).flat())])].sort().map(c => [c, B.co[c] ?? [c, null]])), buys,
@@ -539,6 +540,8 @@ export function sellsOf(B, buys, asOf, start = START, X = null) { // X = 오후 
   // 칸(주문 1208-0056) — 같은 산 셈을 새 파는 법으로 11월 13일부터 처음부터 판 셈(진짜 장부 s 는 그대로 · JSON 에는 안 씀 → main 이 su21-kan.json)
   if (X?.kan) Object.defineProperty(out, 'kan', {value: kanOf({B, buys, real: s, tdays, nOf: ki => SELL_DAYS[KINDS[ki]] ?? 0, ticks: X.kan.ticks, nine: X.kan.nine,
     vp: XV ? s2 => viewPass(B, buys, s2, tdays, XV) : null, all: (s2, from) => allSell(buys, s2, at, from)}), enumerable: false});
+  // 견줌 · 1등 법(주문 1208-0557) — 칸과 같은 산 셈 · 같은 장날 · 같은 값으로 1등 법을 11월 13일부터 처음부터 판 셈(JSON 에는 안 씀 → main 이 su21-gyeon.json · 연습 장부 shadowOf 가 12월 7일부터 씀)
+  if (X?.kan && X?.gy) Object.defineProperty(out, 'gy', {value: gyOf({B, buys, tdays, nOf: ki => SELL_DAYS[KINDS[ki]] ?? 0, ticks: X.kan.ticks, nine: X.kan.nine, sig: X.gy.sig, kan: out.kan}), enumerable: false});
   return out;
 }
 /** 오후 단추 셋 셈 한 곳(주문 1205-2005) — 장날을 차례로 걸으며 더 사기 묶음과 내릴 때 팔기를 함께 셈(서로 맞물림: 내릴 때 판 묶음은 다음 오를 날 새 묶음 · 묶음도 산 꾀 수에 듦)
@@ -844,13 +847,12 @@ export function liveMk(board, live) {
   return xs.length >= MK_MIN ? Math.round(xs.reduce((s, x) => s + x, 0) / xs.length * 1e6) / 1e6 : null;
 }
 
-/** 연습 장부(주문 1205-1646 · 사장님 2026-12-05(서울) 16:46 「좋아 그렇게 먼저 해봐」 — 물음 「이렇게 두 장부로 한 달 동안 적어 볼까요?」의 답
- *    · 셈 바탕 = 주문 1205-1609 지난 1년 셈에서 크게 잃는 칸을 가장 많이 줄인 파는 법 — docs/design/sell7-2026-12-05/result.md)
- *  사는 것은 진짜 장부와 같음(12월 7일부터 꾀가 산 셈 그대로) · 파는 것만 따로 셈: 산 뒤 가장 높았던 값(산 값 포함)에서 100원당 5원 넘게(같아도) 내려오면 그 때 값에 팖('t')
- *    · 꾀마다 정한 날 9시 시초가('d') · 종가 88원 줄 다음 장날 9시('c')는 진짜와 같음 · 정한 날부터는 9시 시초가만 봄(값이 없으면 다음 장날)
- *  값을 보는 때(하루 여덟) = 9시 시초가(장부 op) · 10 · 11 · 12 · 13 · 14시(지금 시장 받기 su-now 그 시의 첫 값 · 2시 59분 앞) · 3시 바로 전(장부 p3) · 종가(장부 px) · 산 날은 종가만
- *  진짜 장부 · 날마다 기록은 바꾸지 않음 · 화면은 견주기만(su-sonja-kkoe.js shadowSec) */
-export const SHADOW = Object.freeze({rule: 'trail5-v1', from: '2026-12-07', drop: 5, big: 10, slots: Object.freeze(['10', '11', '12', '13', '14'])});
+/** 연습 장부(주문 1205-1646 · 사장님 2026-12-05(서울) 16:46 「좋아 그렇게 먼저 해봐」 → 주문 1208-0557 · 2026-12-08(서울) 06:00 「응」 — 물음 「다음으로 연습 장부를 1등 법으로 바꿔 날마다 견줘 볼까요?」의 답)
+ *  사는 것은 진짜 장부와 같음(12월 7일부터 꾀가 산 셈 그대로) · 파는 것만 1등 법 「비탈 손절 끝까지 들기」(su_gyeon.mjs gyOne — 견줌 셈 sell.gy 의 그 산 셈 그대로 · 칸과 같은 값 · 같은 때)
+ *    · 옛 연습 장부(trail5-v1 · 가장 높았던 값에서 100원당 5원)는 그만둠 — 12월 8일부터 진짜 장부가 같은 줄(sell-v3)을 써서 두 장부가 거의 같아졌음
+ *  진짜 장부 · 날마다 기록은 바꾸지 않음 · 화면은 견주기만(su-sonja-kkoe.js shadowSec · 두 장부 쪽) */
+export const SHADOW = Object.freeze({rule: GY.rule, from: '2026-12-07', big: 10, name: GY.name});
+const HOUR_SLOTS = Object.freeze(['10', '11', '12', '13', '14']); // 더 사기 묶음이 보는 한 시간 값(storedHours)
 /** 지금 시장 받기 파일(reports/atlas11/su-now/<날>/<시분>.json) → {날: {시: {번호: 그때 값}}} — SHADOW.from 부터 · 그 시(10 ~ 14시)의 첫 파일 · 2시 59분 앞 · 꼴이 맞는 것만 */
 export function storedHours(dir, from = SHADOW.from) {
   const out = {};
@@ -861,7 +863,7 @@ export function storedHours(dir, from = SHADOW.from) {
     for (const f of fl) {
       const j = readJson(path.join(dir, d, f)), hm = j?.hm, p = j?.prices?.p;
       if (j?.day !== d || typeof hm !== 'string' || !/^\d{2}:\d{2}$/.test(hm) || hm >= BUY_HM || !p || typeof p !== 'object' || Array.isArray(p) || (j.prices.day != null && j.prices.day !== d)) continue;
-      const hh = hm.slice(0, 2); if (!SHADOW.slots.includes(hh) || m[hh]) continue;
+      const hh = hm.slice(0, 2); if (!HOUR_SLOTS.includes(hh) || m[hh]) continue;
       m[hh] = Object.fromEntries(Object.entries(p).filter(([c, v]) => CODE.test(c) && fin(v) && v > 0));
     }
     if (Object.keys(m).length) out[d] = m;
@@ -885,54 +887,26 @@ export function storedTicks(dir, from = SELL2.from) {
   }
   return out;
 }
-/** 산 셈 하나의 연습 장부 팔기 — px 그 회사 {날: 종가} · op {날: 9시 시초가} · p3 {날: 3시 바로 전} · H storedHours · tdays 장날 · i0 산 날 차례 · buy 산 값 · n 정한 날 · at0 3시 바로 전에 삼
- *  → 판 것 [how('t' 높은 값에서 내려옴 · 'd' 정한 날 · 'c' 88원 줄), 날, 값, 며칠째, 때 'HH:MM'] · 들고 있음 ['h', 가장 늦은 날, 그 값, 며칠째, 때] · 다음 장날 9시에 팔 차례면 ['h', …, null, 'c' | 'd'] */
-export function shadowOne(code, px, op, p3, H, tdays, i0, buy, n, at0 = true) {
-  if (i0 == null || !fin(buy) || !(buy > 0) || !(n >= 1)) return null;
-  let peak = buy, due = null, lastD = tdays[i0], lastV = buy, lastK = 0, lastHm = at0 ? BUY_HM : CLOSE_HM;
-  const see = (t, k, v, hm) => { // 그 때 값을 봄 — 가장 높았던 값에서 100원당 drop 원 넘게(같아도) 내려왔으면 팖 · 아니면 가장 높았던 값을 새로 씀
-    if (!fin(v) || !(v > 0)) return null;
-    lastD = t; lastV = v; lastK = k; lastHm = hm;
-    if (v * 100 <= peak * (100 - SHADOW.drop)) return ['t', t, v, k, hm];
-    if (v > peak) peak = v;
-    return null;
-  };
-  const t0 = tdays[i0];
-  if (at0) { const r = see(t0, 0, px?.[t0], CLOSE_HM); if (r) return r; }
-  if (fin(px?.[t0]) && px[t0] * 100 <= buy * SELL_CUT) due = 'c';
-  for (let k = 1; i0 + k < tdays.length; k++) {
-    const t = tdays[i0 + k];
-    if (!due && k >= n) due = 'd';
-    if (due) { if (fin(op?.[t]) && op[t] > 0) return [due, t, op[t], k, SELL_HM]; if (fin(px?.[t]) && px[t] > 0) { lastD = t; lastV = px[t]; lastK = k; lastHm = CLOSE_HM; } continue; }
-    let r = see(t, k, op?.[t], SELL_HM); if (r) return r;
-    for (const hh of SHADOW.slots) { r = see(t, k, H?.[t]?.[hh]?.[code], hh + ':00'); if (r) return r; }
-    r = see(t, k, p3?.[t], BUY_HM); if (r) return r;
-    r = see(t, k, px?.[t], CLOSE_HM); if (r) return r;
-    if (fin(px?.[t]) && px[t] * 100 <= buy * SELL_CUT) due = 'c';
-  }
-  return due ? ['h', lastD, lastV, lastK, null, due] : ['h', lastD, lastV, lastK, lastHm];
-}
-/** 연습 장부 모두 — site = siteSettle 뒤(지금 값 applyLive 까지 한 뒤) · {rule, from, drop, s: [산 셈 차례대로 연습 팔기 | null], sum: {n, real: {won, big, sold}, shadow: {…}}}
- *  견줌 = SHADOW.from 부터 꾀가 산 셈 · 남은 돈 = (판 값 또는 지금 값 − 산 값) × 주 수 · big = 100원당 big 원 넘게 잃은 셈 · 장날 = 사고팔기 장날 ∪ 지금 시장 받기 날 · 검사 check_su 69 */
+/** 연습 장부 모두 — site = siteSettle 뒤(지금 값 applyLive 까지 한 뒤) · site.sell.gy = 견줌 셈(1등 법 · 산 셈마다 gyOne)
+ *  → {rule, name, from, big, days, s: [산 셈 차례대로 1등 법 판 셈 | null], sum: {n, real: {won, big, sold}, shadow: {…}}}
+ *  견줌 = SHADOW.from 부터 꾀가 산 셈 · 남은 돈 = (판 값 또는 지금 값 − 산 값) × 주 수(1등 법은 판 조각 + 남은 몫) · big = 100원당 big 원 넘게 잃은 셈 · sold = 다 판 셈 · 검사 check_su 69 */
 export function shadowOf(B, site, H, to) {
-  const q = Number.isFinite(site?.qty) ? site.qty : QTY, buys = Array.isArray(site?.buys) ? site.buys : [];
-  const tdays = [...new Set([...tradeDays(B, to), ...Object.keys(H ?? {}).filter(d => DAY.test(d) && d >= START)])].sort(); // 지금 시장 받기 날 = 장이 열린 날(받은 파일이 있는 날만)
-  const at = new Map(tdays.map((d, i) => [d, i]));
-  const s = buys.map(b => { if (!Array.isArray(b)) return null; const [d, ki, code, buy, hm] = b, n = SELL_DAYS[KINDS[ki]];
-    return n && DAY.test(d ?? '') && d >= SHADOW.from ? shadowOne(code, B?.px?.[code], B?.op?.[code], B?.p3?.[code], H, tdays, at.get(d), buy, n, hm === BUY_HM) : null; });
+  const q = Number.isFinite(site?.qty) ? site.qty : QTY, buys = Array.isArray(site?.buys) ? site.buys : [], G = site?.sell?.gy;
+  const tdays = [...new Set([...tradeDays(B, to), ...Object.keys(H ?? {}).filter(d => DAY.test(d) && d >= START)])].sort();
+  const s = buys.map((b, i) => (Array.isArray(b) && DAY.test(b[0] ?? '') && b[0] >= SHADOW.from && Array.isArray(G?.s?.[i]) ? G.s[i] : null));
   const real = Array.isArray(site?.sell?.s) ? site.sell.s : [], sum = {n: 0, real: {won: 0, big: 0, sold: 0}, shadow: {won: 0, big: 0, sold: 0}};
   buys.forEach((b, i) => {
     const y = s[i], x = real[i]; if (!Array.isArray(y) || !Array.isArray(x) || !(b[3] > 0) || !(x[2] > 0) || !(y[2] > 0)) return;
     sum.n++;
     for (const [o, z] of [[sum.real, x], [sum.shadow, y]]) { o.won += (z[2] - b[3]) * q; if (z[2] * 100 < b[3] * (100 - SHADOW.big)) o.big++; if (z[0] !== 'h') o.sold++; }
   });
-  (site?.up?.rows ?? []).forEach((r, i) => { // 더 사기 묶음(주문 1205-2005) — 연습 장부도 같은 팔기(이미 가장 높았던 값에서 5원) · 두 장부 모두에 같은 값으로 듦
+  (site?.up?.rows ?? []).forEach((r, i) => { // 더 사기 묶음(주문 1205-2005) — 두 장부 모두에 같은 값으로 듦(연습 장부도 진짜와 같은 팔기)
     const y = site.up.s?.[i]; if (!Array.isArray(r) || !Array.isArray(y) || !(r[2] > 0) || !(y[2] > 0) || !(r[0] >= SHADOW.from)) return;
     sum.n++;
     for (const o of [sum.real, sum.shadow]) { o.won += (y[2] - r[2]) * r[4]; if (y[2] * 100 < r[2] * (100 - SHADOW.big)) o.big++; if (y[0] !== 'h') o.sold++; }
   });
   sum.real.won = Math.round(sum.real.won); sum.shadow.won = Math.round(sum.shadow.won);
-  return {rule: SHADOW.rule, from: SHADOW.from, drop: SHADOW.drop, big: SHADOW.big, hours: Object.keys(H ?? {}).length, days: tdays.filter(d => d >= SHADOW.from), s, sum}; // days = 며칠째를 세는 장날(검사가 따로 맞댐)
+  return {rule: SHADOW.rule, name: SHADOW.name, from: SHADOW.from, big: SHADOW.big, days: tdays.filter(d => d >= SHADOW.from), s, sum};
 }
 
 /** 날마다 두 장부(주문 1205-2005 · 사장님 「매일 매일 대조하는 장부를 기록 창에 직관적으로 보이게」) — 12월 7일부터 산 것(꾀 장부 + 더 사기 묶음)을 그날 끝 값으로 진짜 · 연습 두 가지로 셈
@@ -945,7 +919,8 @@ export function twoOf(B, site, to) {
   const days = [...new Set([...tradeDays(B, to, from), ...items.map(it => it.d), ...(DAY.test(site?.live?.day ?? '') ? [site.live.day] : [])])].filter(d => d >= from).sort(), last = days[days.length - 1] ?? null;
   const closeAt = (code, t, d0, buy) => { let bd = null, bv = buy; for (const [dd, v] of Object.entries(B?.px?.[code] ?? {})) if (dd >= d0 && dd <= t && fin(v) && (bd === null || dd > bd)) { bd = dd; bv = v; } return bv; };
   const lv = DAY.test(site?.live?.day ?? '') ? site.live.day : null, liveV = code => (lv && Array.isArray(site?.now?.[code]) && site.now[code][1] === lv && fin(site.now[code][0]) ? site.now[code][0] : null); // 장 중 그날 = 두 장부 모두 그때 값(같은 값)
-  const val = (it, z, t) => (z[0] !== 'h' && z[1] <= t ? z[2] : t === last && z[0] === 'h' ? (t === lv ? liveV(it.code) ?? z[2] : z[2]) : closeAt(it.code, t, it.d, it.buy));
+  const val = (it, z, t) => (Array.isArray(z[6]) ? gyVal(z, t, t === last && z[0] === 'h' ? (t === lv ? liveV(it.code) ?? z[7] : z[7]) : closeAt(it.code, t, it.d, it.buy)) // 연습 장부 1등 법(주문 1208-0557) — 판 조각 + 남은 몫
+    : z[0] !== 'h' && z[1] <= t ? z[2] : t === last && z[0] === 'h' ? (t === lv ? liveV(it.code) ?? z[2] : z[2]) : closeAt(it.code, t, it.d, it.buy));
   const out = {rule: VIEW.rule, from, days: [], view: [], n: [], c: [], real: [], shadow: []};
   for (const t of days) {
     const L = items.filter(it => it.d <= t); if (!L.length) continue;
@@ -1070,7 +1045,10 @@ function main() {
   const TKS = storedTicks(arg('--hours') ?? path.join(ROOT, 'reports/atlas11/su-now')); // 새 파는 법 한 시간 값(주문 1207-2144) — 진짜 장부 · 더 사기 묶음 · 파는 줄 여섯 · 일곱
   const RC = readJson(arg('--rcal') ?? path.join(ROOT, 'public/data/rolling-calendar.json')); // 장 달력(주문 1207-0328 · 1207-0851 — 예비 후보의 사는 날 · 장날 둘 뒤)
   const hrDir = arg('--hours') ?? path.join(ROOT, 'reports/atlas11/su-now'), KANX = {ticks: storedSnaps(hrDir, KAN.tick[0], KAN.tick[1], KAN.from), nine: storedSnaps(hrDir, KAN.nine[0], KAN.nine[1], KAN.from, KAN.opFrom)}; // 칸(주문 1208-0056) — 11월 13일부터 받아 둔 한 시간 값 · 12월 4일 앞 9시 값
-  const site = siteSettle(book, lists, board.asOf, days, START, {view: V, hours: H, ticks: TKS, kan: KANX, sessions: Array.isArray(RC?.sessions) ? RC.sessions : [], holidays: RC?.holidays && typeof RC.holidays === 'object' ? RC.holidays : {}});
+  // 견줌 · 1등 법(주문 1208-0557) — σ = 산 날까지 60장날 흔들림 · 굳힌 표(reports/atlas11/su21/gyeon-sig.json)에 있으면 그 값 · 없으면 지금 60날 값(view/stocks closes60) + 장부 마지막 값으로 셈(올리기 작업만 표에 덧붙임)
+  const sigF = path.join(path.dirname(bookF), 'gyeon-sig.json'), SIG = readSigs(sigF), sigNew = {}, stocksDir = arg('--stocks') ?? path.join(path.dirname(boardF), 'stocks'), hC = new Map();
+  const sigFn = (d, code) => { const k = d + '|' + code; if (fin(SIG[k])) return SIG[k]; if (fin(sigNew[k])) return sigNew[k]; if (!hC.has(code)) hC.set(code, histOf(code, {coDir: arg('--co'), cal, stocksDir, px: book?.px?.[code]})); return (sigNew[k] = sigOf(hC.get(code), d)); }; // --co = 긴 값(처음 표를 만들 때만)
+  const site = siteSettle(book, lists, board.asOf, days, START, {view: V, hours: H, ticks: TKS, kan: KANX, gy: {sig: sigFn}, sessions: Array.isArray(RC?.sessions) ? RC.sessions : [], holidays: RC?.holidays && typeof RC.holidays === 'object' ? RC.holidays : {}});
   // 날마다 기록(주문 1119-0829) — 올리기 작업(--keep)만 덧붙임 · 지문이 끊겼으면 덧붙이지 않음 · 화면은 적은 줄 + 아직 안 적은 날(지금 센 값)
   const trackF = path.join(path.dirname(bookF), 'settle-track.jsonl'), T0 = readTrack(trackF), TD = trackDays(book, site), broken = T0 === null ? -1 : checkTrack(T0).length;
   let T = T0 ?? [], sealed = [];
@@ -1092,6 +1070,8 @@ function main() {
   site.ifup = ifUpOf(book, lists); // 만약 눌렀다면(주문 1206-1423) — 11월 13일 ~ 12월 4일 날마다 「오를 것 같다」를 눌렀다고 친 두 장부(따로 셈 · 장부에는 적지 않음)
   if (out) fs.writeFileSync(out, JSON.stringify(site) + '\n');
   if (out && site.sell?.kan) fs.writeFileSync(path.join(path.dirname(out), 'su21-kan.json'), JSON.stringify({...site.sell.kan, asOf: board.asOf}) + '\n'); // 칸(주문 1208-0056) — 화면 #/l/k · 검사 76
+  if (out && site.sell?.gy) fs.writeFileSync(path.join(path.dirname(out), 'su21-gyeon.json'), JSON.stringify({...site.sell.gy, asOf: board.asOf}) + '\n'); // 견줌(주문 1208-0557) — 화면 #/l/g · 검사 77
+  if ((keep || arg('--sig-out')) && Object.keys(sigNew).length) { const all = {...sigNew, ...SIG}, f = arg('--sig-out') ?? sigF, tmp = f + '.tmp' + process.pid; fs.writeFileSync(tmp, JSON.stringify({schema: 'su21-gyeon-sig-1', rule: GY.rule, note: '산 날 σ — 한 번 적으면 바꾸지 않음(주문 1208-0557)', sig: Object.fromEntries(Object.keys(all).sort().map(k => [k, all[k]]))}, null, 0) + '\n'); fs.renameSync(tmp, f); } // 굳힌 σ — 있던 값이 먼저 · --sig-out = 처음 표 만들기
   if (keep) { const tmp = bookF + '.tmp' + process.pid; fs.writeFileSync(tmp, JSON.stringify(book, null, 1) + '\n'); fs.renameSync(tmp, bookF); }
   // 며칠째(주문 1114-0151) — 서른여섯 꾀(su21-s36.json) · 조용한 힘(su21.json)에 회사마다 days · found · since
   const trade = calF ? readJson(calF)?.dates ?? [] : [], R = runsOf(book, trade, board.asOf), w = (f, o) => { const tmp = f + '.tmp' + process.pid; fs.writeFileSync(tmp, JSON.stringify(o)); fs.renameSync(tmp, f); };

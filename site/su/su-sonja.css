@@ -2871,3 +2871,36 @@ html.sj-on #su .sj-kwdv { margin: 6px 0 0; display: flex; align-items: flex-star
 html.sj-on #su .sj-kwdv[data-st="up"] { color: #D32F2F; }
 html.sj-on #su .sj-kwdv[data-st="dn"] { color: #1565C0; }
 html.sj-on #su .sj-kwdv > span { min-width: 0; overflow-wrap: anywhere; }
+/* 견줌(주문 1208-0557 · 기록 탭 맨 끝 갈래 #/l/g) — 애플 활동 겨루기처럼: 맨 위 한 문장 · 두 점수 칸(앞선 쪽 「앞서요」) · 두 줄 달리기(1등 법 = 먹 실선 · 지금 법 = 옅은 먹 점선 — 색만으로 가르지 않음) · 누르면 그날 값 · 날마다는 눌러서 펼침 */
+#su .sj-gylead { margin: 4px 0 6px; font-size: 26px; font-weight: 900; line-height: 1.4; color: #1C2421; }
+#su .sj-gycl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#su .sj-gyc6 .sj-c6n { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+#su .sj-gyc6.sj-gyon { border: 2px solid #20323A; background: #FFFFFF; }
+#su .sj-gyah { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #20323A; color: #FFFFFF; font-size: 17px; font-weight: 800; line-height: 1.5; }
+#su .sj-gyc6 > .sj-gy100 { font-size: 20px; }
+#su .sj-gyrl { grid-column: 1 / -1; }
+#su .sj-gykl { list-style: none; margin: 10px 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+#su .sj-gyk { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; color: #20323A; }
+#su .sj-gyk > b { font-weight: 900; }
+#su .sj-gyks { display: inline-block; width: 26px; height: 0; border-top: 4px solid #20323A; }
+#su .sj-gyk[data-m="now"] .sj-gyks { border-top: 4px dashed #7D969B; }
+#su .sj-gycw { margin: 4px 0 0; }
+#su .sj-gyc { display: block; width: 100%; height: auto; touch-action: pan-y; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#su .sj-gy0 { fill: none; stroke: #C9DAD6; stroke-width: 1.5; stroke-dasharray: 4 5; }
+#su .sj-gyln1 { fill: none; stroke: #20323A; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+#su .sj-gyln0 { fill: none; stroke: #7D969B; stroke-width: 2.5; stroke-dasharray: 7 5; stroke-linejoin: round; stroke-linecap: round; }
+#su .sj-gye1, #su .sj-gymk1 { fill: #20323A; stroke: #FCFEFD; stroke-width: 2; }
+#su .sj-gye0, #su .sj-gymk0 { fill: #FCFEFD; stroke: #7D969B; stroke-width: 2.5; }
+#su .sj-gymkl { fill: none; stroke: #4A6168; stroke-width: 1.5; stroke-dasharray: 3 4; }
+#su .sj-gyax { display: flex; justify-content: space-between; margin: 2px 0 0; font-size: 17px; color: #3D4A45; }
+#su .sj-gyread { margin-top: 8px; padding: 10px 14px; border-radius: 14px; background: #F3F8F6; color: #20323A; font-size: 1.125rem; font-weight: 800; line-height: 1.5; }
+#su .sj-gydd > summary.sj-gysum { min-height: 52px; display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 14px; background: #F3F8F6; border: 1px solid #DCE6E2; font-size: 19px; font-weight: 800; color: #20323A; cursor: pointer; list-style: none; }
+#su .sj-gydd > summary.sj-gysum::-webkit-details-marker { display: none; }
+#su .sj-gydd > summary.sj-gysum::after { content: '▾'; margin-left: auto; }
+#su .sj-gydd[open] > summary.sj-gysum::after { content: '▴'; }
+#su main[data-page="gyeon"] .sj-c6r .sj-res[data-st="up"] > b, #su main[data-page="gyeon"] .sj-c6r .sj-res[data-st="up"] > span { color: #D32F2F; }
+#su main[data-page="gyeon"] .sj-c6r .sj-res[data-st="dn"] > b, #su main[data-page="gyeon"] .sj-c6r .sj-res[data-st="dn"] > span { color: #1565C0; }
+#su main[data-page="gyeon"] .sj-c6r .sj-res[data-st="up"] > .sj-shp { border-color: #D32F2F; color: #D32F2F; }
+#su main[data-page="gyeon"] .sj-c6r .sj-res[data-st="dn"] > .sj-shp { background: #1565C0; border-color: #1565C0; color: #FFFFFF; }
+@media (max-width: 359px) { #su .sj-gycl { grid-template-columns: 1fr; } }
+html[lang="en"] #su main[data-page="gyeon"] .sj-seal-big { font-size: 1.5rem; overflow-wrap: normal; word-break: keep-all; } /* 영어판 도장 「VS」(주문 1208-0557) */

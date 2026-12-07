@@ -669,14 +669,14 @@ function twoSumSec(SV, cur) {
     goLink('#/r/t', TWO_T.go));
 }
 /** 연습 장부(주문 1205-1646 · 사장님 2026-12-05(서울) 16:46 「좋아 그렇게 먼저 해봐」 — 물음 「이렇게 두 장부로 한 달 동안 적어 볼까요?」의 답) — 정산 자료 shadow(su21_settle.mjs shadowOf)
- *  12월 7일부터 같은 날 · 같은 회사 · 같은 값에 산 것을 두 가지로 판 셈 — 진짜 장부(정한 날 · 88원 줄) · 연습 장부(가장 높았던 값에서 100원당 5원 내려오면) · 진짜 장부는 그대로 · 견주기만
+ *  12월 7일부터 같은 날 · 같은 회사 · 같은 값에 산 것을 두 가지로 판 셈 — 진짜 장부(지금 법) · 연습 장부(1등 법 · 주문 1208-0557 — 옛 「가장 높았던 값에서 100원당 5원」은 그만둠) · 진짜 장부는 그대로 · 견주기만
  *  값은 먹색(두 셈 띠와 같은 틀 · 수익 자랑 아님) · 아직 산 것이 없으면 언제부터 적는지만 */
-export const SHADOW_T = Object.freeze({head: '연습 장부 · 가장 높았던 값에서 100원당 5원 내려오면 팔기', aria: '연습 장부', real: '진짜 장부', realSub: '정한 날에 팔고, 12프로나 오른 뒤 5프로 내리면 팔아요', // 새 파는 법(주문 1207-2144)
-  sh: '연습 장부', shSub: '가장 높았던 값에서 100원당 5원 내려오면 그때 팔아요', keep: '진짜 장부는 바꾸지 않고, 한 달 동안 나란히 적어 견줘요.'});
+export const SHADOW_T = Object.freeze({head: '연습 장부 · 1등 법으로 팔기', aria: '연습 장부', real: '진짜 장부', realSub: '정한 날에 팔고, 12프로나 오른 뒤 5프로 내리면 팔아요', // 새 파는 법(주문 1207-2144)
+  sh: '연습 장부', shSub: '1등 법 — 내리면 조금씩 팔고, 오르면 40장날까지 들고 가요', keep: '진짜 장부는 바꾸지 않고, 나란히 적어 견줘요.'}); // 연습 장부 = 1등 법(주문 1208-0557)
 export const shadowWait = from => mday(from) + ' 오후 3시 바로 전에 산 것부터 나란히 적어요. ' + SHADOW_T.keep;
 export const shadowSay = (S, from) => mday(from) + '부터 산 ' + NF.format(S.n) + '번을 두 가지로 셌어요. 100원당 10원 넘게 잃은 것은 진짜 장부 ' + NF.format(S.real.big) + '번, 연습 장부 ' + NF.format(S.shadow.big) + '번이에요. ' + SHADOW_T.keep;
 function shadowSec(D) {
-  const X = D?.shadow; if (!X || X.rule !== 'trail5-v1' || typeof X.from !== 'string') return null;
+  const X = D?.shadow; if (!X || X.rule !== 'r04-v1' || typeof X.from !== 'string') return null; // 1등 법(주문 1208-0557)
   const S = X.sum, row = (m, name, sub, o) => h('li', {class: 'sj-t2r', 'data-m': m}, h('p', {class: 'sj-t2n'}, h('b', {text: name})), h('p', {class: 'sj-t2s', text: sub}), h('p', {class: 'sj-t2v', text: moved(o?.won)}));
   return h('section', {class: 'sj-sh2', 'aria-label': SHADOW_T.aria, 'data-n': String(S?.n ?? 0)},
     h('p', {class: 'sj-t2k', text: SHADOW_T.head}),
@@ -1656,6 +1656,83 @@ export async function vKan(X) {
     h('p', {class: 'sj-safe sj-sec', text: '지난 기록을 센 것이에요. 앞날을 맞히지 않아요. 사고팔기를 권하지 않아요.'}), recEnd(D ?? {asOf: K.asOf}, T, S)];
   return frame({title: KAN_T.h1, page: 'kan', kids, tab: 4, rec: 9, next: {href: '#/l/c', label: '파는 줄도 볼까?'}, when: D});
 }
+/** 견줌(주문 1208-0557 · 사장님 2026-12-08(서울) 05:57 「응 상대비교 할수 있도록 챕을 만들어 직관적우로 볼수 있게 해라 잡스라면 애플이라면 어떻개 만들었겠는가 학습하고 최고에 방식을 찾아 만들어라」 · 06:00 「응」)
+ *  기록 탭 맨 끝 갈래 「견줌」(#/l/g) · 자료 su/data/su21-gyeon.json(su_gyeon.mjs gyOf — 칸과 같은 산 셈 · 같은 값으로 1등 법을 11월 13일부터 · now = 칸 지금 법)
+ *  애플처럼(사람이 「지금 누가 앞서나」를 한눈에 — 활동 겨루기 · 주식 앱 꺾은선 · 날씨 앱 맨 위 한 문장) — 맨 위 한 문장 → 두 점수 칸(앞선 쪽 표시) → 두 줄 달리기 그림(누르면 그날 값)
+ *    → 날마다(눌러서 펼침) → 두 법 → 이렇게 셌어요 · 빨강 = 늘어남 · 파랑 = 줄어듦 · 선 색은 먹(1등 법) · 옅은 먹(지금 법) — 늘고 줆과 섞지 않음 */
+export const DGY = '/su/data/su21-gyeon.json';
+export const GY_T = Object.freeze({aria: '견줌', kick: '가짜 돈 기록장 · 견줌', h1: '견줌', say: '같은 날 산 것을 두 법으로 팔았다면 누가 더 버는지 나란히 봐요. 사고팔기를 권하지 않아요.',
+  none: '견줌 셈이 아직 없어요. 잠시 뒤 다시 열어 주세요.', now: '지금 법', one: '1등 법', ahead: '앞서요', same: '두 법이 같아요.', cost: '산 돈', val: '판 돈과 남은 것',
+  race: '날마다 달리기', raceLead: '그날 장이 끝난 값으로 100원이 얼마인지 그렸어요. 그림을 누르면 그날 값이 나와요.', base: '가운데 점선이 100원이에요.',
+  day: '날마다', dayOpen: '날마다 보기', dayLead: '새 날이 먼저예요.', rules: '두 법', how: '이렇게 셌어요', gap: '차이',
+  nowL: Object.freeze(['꾀가 정한 날 아침 9시에 팔아요.', '산 값보다 12프로 내리면 팔아요.', '오른 뒤 가장 높은 값에서 5프로 내리면 팔아요. 그 회사는 다른 꾀 것까지 모두 팔아요.', '「내릴 것 같다」를 누르면 다음 장날 아침 9시에 팔아요.']),
+  oneL: Object.freeze(['1만 원에 샀다면 9,545원 아래부터 조금씩 팔아요. 8,635원이면 다 팔아요. 하루 3프로 출렁이던 회사예요.', '많이 출렁이던 회사는 조금 일찍, 잔잔하던 회사는 조금 늦게 팔기 시작해요.',
+    '하루 6프로 넘게 출렁이던 회사는 산 다음 장날 아침 9시에 팔아요.', '오르면 정한 날에도 팔지 않고, 40장날째 장 끝까지 들고 가요.']),
+  steps: Object.freeze(['11월 13일부터 꾀가 산 것을 두 법으로 처음부터 다시 셌어요.', '산 날과 산 값은 두 법이 같아요. 파는 것만 달라요.', '값은 칸과 같아요. 9시 값, 한 시간마다 받은 값, 그날 마지막 값을 차례로 봤어요.',
+    '1등 법은 산 다음 장날부터 봐요. 들고 있는 것은 그날 마지막 값으로 셌어요.', '출렁임은 산 날까지 60장날 값으로 한 번 셌어요. 그 뒤로 바꾸지 않아요.', '1등 법은 파는 법 서른여섯에서 1등 한 법이에요.',
+    '연습 장부도 12월 7일부터 1등 법으로 팔아요.', '검사가 따로 처음부터 다시 세요.'])});
+export const gy100 = (v, c) => Math.round(v / c * 1000) / 10;
+/** 맨 위 한 문장 — a = 1등 법 100원이 · b = 지금 법 100원이(소수 한 자리) */
+export const gyVs = (a, b) => { const d = Math.round((a - b) * 10) / 10; return !d ? GY_T.same : (d > 0 ? GY_T.one : GY_T.now) + '이 100원에 ' + Math.abs(d).toFixed(1).replace(/\.0$/, '') + '원 더 벌었어요.'; };
+export const gyOk = G => (G && G.rule === 'r04-v1' && Array.isArray(G.days) && G.days.length && ['c', 'v', 'now', 'ns'].every(k => Array.isArray(G[k]) && G[k].length === G.days.length) && G.tot && fin(G.tot.c) ? G : null);
+const GYW = 340, GYH = 190, GYP = 14;
+function gyRace(G) {
+  const n = G.days.length, A = G.v.map((v, i) => v / G.c[i] * 100), B = G.now.map((v, i) => v / G.c[i] * 100), f = v => Math.round(v * 10) / 10;
+  const lo0 = Math.min(100, ...A, ...B), hi0 = Math.max(100, ...A, ...B), pad = Math.max(0.6, (hi0 - lo0) * 0.12), lo = lo0 - pad, hi = hi0 + pad;
+  const x = i => (n < 2 ? GYW / 2 : GYP + (GYW - 2 * GYP) * i / (n - 1)), y = v => GYH - GYP - (GYH - 2 * GYP) * (v - lo) / (hi - lo);
+  const g = s('svg', {class: 'sj-gyc', viewBox: `0 0 ${GYW} ${GYH}`, 'aria-hidden': 'true', focusable: 'false'});
+  g.append(s('path', {class: 'sj-gy0', d: `M${GYP} ${f(y(100))}H${GYW - GYP}`}));
+  const line = (P, cls) => (n > 1 ? s('polyline', {class: cls, points: P.map((v, i) => f(x(i)) + ',' + f(y(v))).join(' ')}) : null);
+  for (const el of [line(B, 'sj-gyln0'), line(A, 'sj-gyln1')]) if (el) g.append(el);
+  g.append(s('circle', {class: 'sj-gye0', cx: f(x(n - 1)), cy: f(y(B[n - 1])), r: 4.5}), s('circle', {class: 'sj-gye1', cx: f(x(n - 1)), cy: f(y(A[n - 1])), r: 5.5}));
+  const mk = s('g', {class: 'sj-gymk', 'aria-hidden': 'true'}); g.append(mk);
+  const read = h('p', {class: 'sj-gyread', 'aria-live': 'polite'});
+  const show = i => { mk.replaceChildren(s('path', {class: 'sj-gymkl', d: `M${f(x(i))} ${GYP - 4}V${GYH - GYP}`}), s('circle', {class: 'sj-gymk0', cx: f(x(i)), cy: f(y(B[i])), r: 6}), s('circle', {class: 'sj-gymk1', cx: f(x(i)), cy: f(y(A[i])), r: 7}));
+    read.textContent = mday(G.days[i]) + '(' + glWk(G.days[i]) + ') · ' + GY_T.one + ' 100원이 ' + f(A[i]) + '원 · ' + GY_T.now + ' ' + f(B[i]) + '원';
+    read.setAttribute('data-d', G.days[i]); read.setAttribute('data-a', String(f(A[i]))); read.setAttribute('data-b', String(f(B[i]))); g.setAttribute('data-i', String(i)); };
+  const pick = ev => { const r = g.getBoundingClientRect(); if (!r.width) return; const vx = (ev.clientX - r.left) / r.width * GYW; let best = 0, bd = Infinity; for (let i = 0; i < n; i++) { const dd = Math.abs(x(i) - vx); if (dd < bd) { bd = dd; best = i; } } show(best); };
+  g.addEventListener('pointerdown', e => { pick(e); try { g.setPointerCapture(e.pointerId); } catch { /* 못 잡으면 누른 것만 */ } });
+  g.addEventListener('pointermove', e => { if (e.buttons) pick(e); });
+  show(n - 1);
+  const key = (m, name, v) => h('li', {class: 'sj-gyk', 'data-m': m}, h('span', {class: 'sj-gyks', 'aria-hidden': 'true'}), h('span', {text: name}), h('b', {text: f(v) + '원'}));
+  return [h('ul', {class: 'sj-gykl', 'aria-label': GY_T.race}, key('one', GY_T.one, A[n - 1]), key('now', GY_T.now, B[n - 1])),
+    h('div', {class: 'sj-gycw', role: 'img', 'aria-label': GY_T.race + ' — ' + mday(G.days[0]) + '부터 ' + mday(G.days[n - 1]) + '까지 · ' + GY_T.one + ' 100원이 ' + f(A[n - 1]) + '원 · ' + GY_T.now + ' ' + f(B[n - 1]) + '원'}, g),
+    h('p', {class: 'sj-gyax'}, h('span', {text: mday(G.days[0])}), h('span', {text: mday(G.days[n - 1])})), read];
+}
+function gySec(G) {
+  const L = G.days.length - 1, T = G.tot, a = gy100(T.v, T.c), b = gy100(T.now, T.c), lead = Math.round((a - b) * 10) / 10, dayT = d => mday(d) + '(' + glWk(d) + ')';
+  const res = (cls, v, ...kid) => { const st = stOfD(v); return h('p', {class: 'sj-res ' + cls, 'data-st': st}, shapeI(st), ...kid); };
+  const card = (m, title, v, on) => h('li', {class: 'sj-c6c sj-gyc6' + (on ? ' sj-gyon' : ''), 'data-m': m, 'data-v': String(Math.round(v)), 'data-st': stOfD(v - T.c)},
+    h('p', {class: 'sj-c6n'}, h('b', {text: title}), on ? h('span', {class: 'sj-gyah', text: GY_T.ahead}) : null),
+    res('sj-c6v sj-gy100', v - T.c, h('b', {text: kan100(v, T.c)}))); // 한 칸에 숫자 하나(「100원이 ○원」 — 잡스 판 28)
+  const rows = G.days.map((d, i) => [d, i]).reverse().map(([d, i]) => { const ai = gy100(G.v[i], G.c[i]), bi = gy100(G.now[i], G.c[i]), gi = Math.round((ai - bi) * 10) / 10;
+    return h('li', {class: 'sj-c6r sj-gyr', 'data-d': d, 'data-a': String(ai), 'data-b': String(bi), 'data-c': String(G.c[i])},
+      h('p', {class: 'sj-c6rd', text: dayT(d)}), h('p', {class: 'sj-c6k sj-kanrl'}, h('span', {text: GY_T.one}), h('span', {text: '100원이 ' + ai + '원'})),
+      h('p', {class: 'sj-c6k sj-kanrl'}, h('span', {text: GY_T.now}), h('span', {text: '100원이 ' + bi + '원'})),
+      res('sj-c6rv', gi, h('span', {class: 'sj-kanl', text: GY_T.gap}), h('b', {text: !gi ? '같아요' : GY_T.one + ' ' + (gi > 0 ? '+' : '−') + Math.abs(gi).toFixed(1).replace(/\.0$/, '') + '원'}))); });
+  const rule = (m, title, L2) => h('li', {class: 'sj-c6c sj-gyrl', 'data-m': m}, h('p', {class: 'sj-c6n'}, h('b', {text: title})), ...L2.map(t => h('p', {class: 'sj-c6k', text: t})));
+  return [
+    h('section', {class: 'sj-sec sj-c6 sj-gy', 'data-n': String(G.days.length), 'aria-label': GY_T.h1},
+      h('p', {class: 'sj-gylead', 'data-say': '', text: gyVs(a, b)}),
+      h('p', {class: 'sj-twd', text: dayT(G.days[0]) + '부터 ' + dayT(G.days[L]) + '까지 셌어요'}),
+      h('ol', {class: 'sj-c6cl sj-gycl'}, card('one', GY_T.one, T.v, lead > 0), card('now', GY_T.now, T.now, lead < 0)),
+      h('p', {class: 'sj-twd', text: '꾀가 산 ' + NF.format(T.n) + '번을 두 법으로 셌어요.'})),
+    h('section', {class: 'sj-sec sj-c6 sj-gyrace', 'aria-label': GY_T.race},
+      h('h2', {class: 'sj-pfh2', text: GY_T.race}), h('p', {class: 'sj-twd', text: GY_T.raceLead}), ...gyRace(G), h('p', {class: 'sj-note', text: GY_T.base})),
+    h('section', {class: 'sj-sec sj-c6 sj-gyd', 'data-n': String(G.days.length), 'aria-label': GY_T.day},
+      h('details', {class: 'sj-gydd'}, h('summary', {class: 'sj-gysum', text: GY_T.dayOpen}), h('p', {class: 'sj-twd', text: GY_T.dayLead}), h('ol', {class: 'sj-c6l sj-gyl'}, ...rows))),
+    h('section', {class: 'sj-sec sj-c6 sj-gyrs', 'aria-label': GY_T.rules},
+      h('h2', {class: 'sj-pfh2', text: GY_T.rules}), h('ol', {class: 'sj-c6cl sj-gycl'}, rule('one', GY_T.one + ' · ' + (G.name ?? ''), GY_T.oneL), rule('now', GY_T.now, GY_T.nowL))),
+    h('section', {class: 'sj-sec sj-c6 sj-gyh', 'aria-label': GY_T.how},
+      h('details', {class: 'sj-gydd'}, h('summary', {class: 'sj-gysum', text: GY_T.how}), ...GY_T.steps.map(t => h('p', {class: 'sj-note', text: t}))))];
+}
+export async function vGyeon(X) {
+  const [G0, D, T, {S}] = await Promise.all([Promise.resolve(X.get(DGY)).catch(() => null), Promise.resolve(X.get(DST)).catch(() => null), load21(X.get), X.base()]), G = gyOk(G0);
+  if (!G) return missPage(X, GY_T.h1, GY_T.none, true);
+  const kids = [pageHead({kick: GY_T.kick, h1: GY_T.h1, seal: '겨', say: GY_T.say}), ...gySec(G),
+    h('p', {class: 'sj-safe sj-sec', text: '지난 기록을 센 것이에요. 앞날을 맞히지 않아요. 사고팔기를 권하지 않아요.'}), recEnd(D ?? {asOf: G.asOf}, T, S)];
+  return frame({title: GY_T.h1, page: 'gyeon', kids, tab: 4, rec: 10, next: {href: '#/l/k', label: '칸도 볼까?'}, when: D});
+}
 /** 기록 창 「물음 넷」(주문 1206-2154 · 사장님 2026-12-06(서울) 21:54 「응」 — 물음 「다음으로 이 판대로 기록 창을 만들까요?」의 답 · 고른 판 docs/design/rec-2026-12-06/order-2055.txt)
  *  아래 탭 「기록」(#/l/q) 첫 쪽 — 카드 다섯: ① 얼마 벌었나요?(큰 돈 · 앞 장날보다 · 판 것에서 · 들고 있는 것에서) ② 무엇을 샀나요? ③ 무엇을 팔았나요?(그날 판 것 · 가장 많이 번 것 · 가장 많이 잃은 것)
  *  ④ 파는 줄마다 어땠나요?(「3.5프로 내리면」 ~ 「13.5프로 내리면」 일곱 줄 · 정산 자료 sell.c7 · 12프로 = 지금 장부) ⑤ 다른 기록 · 돈은 만 원 아래를 버림(「7,556만원」) · 빨강 = 늘어남 · 파랑 = 줄어듦 · 맨 위 갈래 줄 없음 */
@@ -1739,7 +1816,7 @@ export async function vSettle36(X) {
         h('p', {class: 'sj-note', text: (first ? mday(first) + '부터 · ' : '') + '산 횟수 ' + NF.format(rows.length) + '번 · 고른 날 ' + NF.format(TT.days) + '일' + (ST.miss ? ' · 값이 없어 못 센 ' + NF.format(ST.miss) + '번' : '') + (liveOfD(D) ? ' · ' + mday(D.live.day) + ' ' + whenHm(D.live.hm) + ' 값까지' : ST.asOf ? ' · ' + mday(ST.asOf) + ' 값까지' : '')}),
         SVS ? h('p', {class: 'sj-t2tag', text: TWO_T.tag}) : null]}), // 장날 낮은 그때 시각까지(주문 1202-1241) · 이 쪽 = 사기만 셈(주문 1202-1655)
     ...(SVS ? [svCompare(SVS, nameOf), svExplain(SVS, D, nameOf)] : []), // 사고 팔기 견줌 · 설명칸(주문 1125-0049)
-    shadowSec(D), // 연습 장부 — 가장 높았던 값에서 100원당 5원 내려오면 팔기를 진짜 장부와 나란히(주문 1205-1646)
+    shadowSec(D), // 연습 장부 — 1등 법으로 팔기를 진짜 장부와 나란히(주문 1205-1646 → 1208-0557)
     h('section', {class: 'sj-sec sj-st36', 'aria-label': '꾀마다 돈 셈', 'data-n': String(K.length)},
       head('셈', '첫째 장', h('h2', {class: 'sj-h2'}, h('span', {class: 'sj-brush', text: '꾀마다 돈 셈'}), h('span', {class: 'sj-h2n', text: ' ' + K.length + '가지'}))),
       h('p', {class: 'sj-rule', text: rated ? '산 돈에 비해 많이 늘어난 꾀가 맨 위예요. 날마다 다시 줄을 세워요. 줄어든 꾀도 숨기지 않아요.' : '아직 하루밖에 안 지나서 꾀 차례대로 놓았어요. 하루가 더 지나면 많이 늘어난 꾀가 맨 위로 가요.'}),

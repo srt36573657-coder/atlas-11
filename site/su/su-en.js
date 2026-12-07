@@ -407,8 +407,8 @@ const RULES = [
   [new RegExp(`^「지금」은 ${MD} 값이에요\\. ${HM}에 받았어요\\. 장이 열린 날은 한 시간마다 새로 셈해요\\.$`), (m, d, ap, h, mm) => `"Now" is the price on ${d} (received ${tmEn(ap, h, mm)}). On market days it is recounted every hour.`], // 정산 한 시간마다(주문 1202-1033)
   [new RegExp(`^두 셈은 (${W}) 달라요\\. 산 돈은 (${W})으로 같아요\\.$`), (m, a, b) => `The two counts differ by ${a}. The cost is the same: ${b}.`], // 두 셈 띠(주문 1202-1655)
   [new RegExp(`^두 셈이 같아요\\. 산 돈은 (${W})이에요\\.$`), (m, b) => `The two counts are the same. Cost: ${b}.`],
-  [new RegExp(`^${MD} ${HM} 바로 전에 산 것부터 나란히 적어요\\. 진짜 장부는 바꾸지 않고, 한 달 동안 나란히 적어 견줘요\\.$`), (m, d, ap, h, mm) => `Both ledgers start with the buys just before ${tmEn(ap, h, mm)} on ${d}. The real ledger stays as it is; the two are kept side by side for one month and compared.`], // 연습 장부(주문 1205-1646)
-  [new RegExp(`^${MD}부터 산 (${N})번을 두 가지로 셌어요\\. ₩100당 ₩10 넘게 잃은 것은 진짜 장부 (${N})번, 연습 장부 (${N})번이에요\\. 진짜 장부는 바꾸지 않고, 한 달 동안 나란히 적어 견줘요\\.$`), (m, d, n, a, b) => `${n} buys since ${d}, counted two ways. Lost more than 10%: real ledger ${a}, practice ledger ${b}. The real ledger stays as it is; the two are kept side by side for one month and compared.`],
+  [new RegExp(`^${MD} ${HM} 바로 전에 산 것부터 나란히 적어요\\. 진짜 장부는 바꾸지 않고, 나란히 적어 견줘요\\.$`), (m, d, ap, h, mm) => `Both ledgers start with the buys just before ${tmEn(ap, h, mm)} on ${d}. The real ledger stays as it is; the two are kept side by side and compared.`], // 연습 장부(주문 1205-1646)
+  [new RegExp(`^${MD}부터 산 (${N})번을 두 가지로 셌어요\\. ₩100당 ₩10 넘게 잃은 것은 진짜 장부 (${N})번, 연습 장부 (${N})번이에요\\. 진짜 장부는 바꾸지 않고, 나란히 적어 견줘요\\.$`), (m, d, n, a, b) => `${n} buys since ${d}, counted two ways. Lost more than 10%: real ledger ${a}, practice ledger ${b}. The real ledger stays as it is; the two are kept side by side and compared.`],
   // 두 장부 · 오늘 단추 · 어린이 말 사고파는 법 · 판 까닭 v(주문 1205-2005) — 글은 su-view-core.js 한 곳 · 날 · 돈 · 때는 normNum 이 바꾼 꼴
   [new RegExp(`^장날 ${HM}에 꾀가 회사를 골라요\\.$`), (m, ap, h, mm) => `On market days at ${tmEn(ap, h, mm)}, the stratagems pick companies.`],
   [/^꾀 (\S+) 이상이 함께 고른 회사를 사요\.$/, (m, n) => `It buys companies picked by ${NWE[n] ?? n} or more stratagems together.`],
@@ -478,6 +478,13 @@ const RULES = [
   [new RegExp(`^${MD} \\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\)부터 셌어요$`), (m, d, w) => `Counted from ${d} (${w})`],
   [new RegExp(`^새 파는 법이 지금 장부보다 (${W}) 더 (많아요|적어요)\\.$`), (m, w, x) => `The new rule comes to ${w} ${x === '많아요' ? 'more' : 'less'} than the current ledger.`],
   [new RegExp(`^판 돈과 남은 것 (${W})$`), (m, w) => `Proceeds and holdings ${w}`],
+  // 견줌(주문 1208-0557) — 맨 위 한 문장 · 셌어요 · 그림 읽기 · 차이
+  [/^(1등 법|지금 법)이 ₩100에 (₩[\d.,]+) 더 벌었어요\.$/, (m, who, w) => `The ${who === '1등 법' ? 'first-place' : 'current'} rule made ${w} more per ₩100.`],
+  [new RegExp(`^${MD} \\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\)부터 ${MD} \\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\)까지 셌어요$`), (m, d1, w1, d2, w2) => `Counted from ${d1} (${w1}) to ${d2} (${w2})`],
+  [new RegExp(`^${MD} \\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\) · 1등 법 ₩100이 (₩[\\d.,]+) · 지금 법 (₩[\\d.,]+)$`), (m, d, w, a, b) => `${d} (${w}) · First-place rule ₩100 → ${a} · Current rule ${b}`],
+  [new RegExp(`^날마다 달리기 — ${MD}부터 ${MD}까지 · 1등 법 ₩100이 (₩[\\d.,]+) · 지금 법 (₩[\\d.,]+)$`), (m, d1, d2, a, b) => `Daily race — ${d1} to ${d2} · First-place rule ₩100 → ${a} · Current rule ${b}`],
+  [/^1등 법 ([+−])(₩[\d.,]+)$/, (m, sg, w) => `First-place rule ${sg}${w}`],
+  [new RegExp(`^꾀가 산 (${N})번을 두 법으로 셌어요\\.$`), (m, n) => `Counted the ${n} stratagem buys under both rules.`],
   [new RegExp(`^(${N})번$`), (m, n) => (n === '1' ? '1 time' : `${n} times`)],
 ];
 const DO_VERB_EN = Object.freeze({만들어요: 'It makes', 팔아요: 'It sells', 해요: 'It runs', 지어요: 'It builds', 거느려요: 'It owns'});
