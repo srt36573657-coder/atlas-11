@@ -13,7 +13,7 @@ const ki = k => KINDS.indexOf(k);
 const A = '000010', C = '000030';
 const NOON = g => ({hm: '14:01', at: null, g});
 const pick = (codes6, codes3) => Object.fromEntries(K(6).map((k, j) => [k, [...codes6, ...(j < 3 ? codes3 : [])]]));
-const run = (book, V, H = {}, asOf = '2026-12-11', ticks = {}) => siteSettle(book, {}, asOf, {days: {}}, '2026-11-12', {view: V, hours: H, ticks}); // ticks = 새 파는 법 한 시간 값(주문 1207-2144 · 12월 8일부터)
+const run = (book, V, H = {}, asOf = '2026-12-11', ticks = {}) => siteSettle(book, {}, asOf, {days: {}}, '2026-11-12', {view: V, hours: H, ticks, kan: {ticks: {}, nine: {}}, gy: {sig: () => 0.02}}); // ticks = 새 파는 법 한 시간 값(주문 1207-2144 · 12월 8일부터) · kan · gy = 견줌 · 연습 장부 1등 법(주문 1208-0557)
 
 test('바탕 — 12월 7일부터 · 단추 셋 · 다섯 · 10주 · 5주 · 100원당 5원 · 단추 파일 읽기', () => {
   assert.deepEqual({rule: VIEW.rule, from: VIEW.from, views: [...VIEW.views], down: VIEW.down, first: VIEW.first, add: VIEW.add, drop: VIEW.drop}, {rule: 'view-v1', from: '2026-12-07', views: ['up', 'flat', 'down'], down: 5, first: 10, add: 5, drop: 5});
@@ -119,7 +119,7 @@ test('연습 장부 · 날마다 두 장부 — 더 사기 묶음은 두 장부�
   assert.deepEqual(T.days, ['2026-12-07', '2026-12-08', '2026-12-09']);
   assert.deepEqual(T.view, [null, 'down', null]);
   assert.deepEqual(T.c, [3 * 10000 + 6 * 50000, 3 * 10000 + 6 * 50000 + 3 * 10100, 3 * 10000 + 6 * 50000 + 3 * 10100]);
-  // 12월 9일 — 진짜: A(12/7) 셋은 9시 1015 에 팖 · A(12/8) 셋은 종가 1100 · C 여섯은 종가 5030 / 연습: A 여섯 모두 종가 1100(5원 안 내려옴)
+  // 12월 9일 — 진짜: A(12/7) 셋은 9시 1015 에 팖 · A(12/8) 셋은 종가 1100 · C 여섯은 종가 5030 / 연습(1등 법): A 여섯 모두 종가 1100(산 값 아래로 안 내려감)
   assert.equal(T.real[2], 3 * 10150 + 3 * 11000 + 6 * 50300);
   assert.equal(T.shadow[2], 6 * 11000 + 6 * 50300);
   const up = run({...book, noon: {'2026-12-07': NOON(pick([], [A]))}}, {'2026-12-07': 'up'}, {}, '2026-12-09');

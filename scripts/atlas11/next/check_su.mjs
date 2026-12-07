@@ -20,6 +20,7 @@ import {screenHits, ruinHits} from '../../../site/next/words.js'; // 화면 낱�
 import {essenceData, essenceLines} from '../../../site/next/essence.js'; // 본질 세 줄(첫 화면)
 import {START as SETTLE_START} from './su21_settle.mjs';
 import {allSell} from './su21_settle.mjs'; // 모두 팔기(주문 1208-0100 — 검사 76 이 1만 번 맞댐)
+import {gyOne} from './su_gyeon.mjs'; // 견줌 · 1등 법(주문 1208-0557 — 검사 77 이 1만 번 맞댐)
 import {kanOne} from './su_kan.mjs'; // 칸(주문 1208-0056 — 검사 76 이 1만 번 맞댐) // 정산 첫날(주문 1112-2042 「정산을 오늘 부터 한다 그동안에 기록은 다 지운다」)
 import * as S36C from '../../../site/su/su-sonja-36.js'; // 서른여섯 꾀 바탕 글(= su21_s36.py --defs · 시험 su-settle.test.mjs 가 맞댐) — 꾀 칸 자료가 없는 날 쪽이 쓰는 글과 맞댐(주문 1115-2328)
 import * as MEANC from '../../../site/su/su-sonja-mean.js'; // 그림 뜻 한 줄(주문 1116-1313 — 그림마다 맨 위 · 글만)
@@ -33,7 +34,7 @@ const base = String(arg('--base', 'http://127.0.0.1:8826')).replace(/\/$/, ''), 
 const R = {schema: 'su-check-1', at: new Date().toISOString(), base, counts: {pass: 0, fail: 0}, fails: [], m: {}};
 const check = (ok, name, why = '') => { if (ok) R.counts.pass++; else { R.counts.fail++; R.fails.push([name, String(why).slice(0, 300)]); console.log('실패', name, why ? '— ' + String(why).slice(0, 300) : ''); } };
 const SAFE = '지난 기록만 보여 줘요. 앞날을 맞히지 않고 사고팔기를 권하지 않아요.';
-const LINK_OK = /^(https:\/\/finance\.naver\.com\/item\/(news|coinfo)\.naver\?code=[0-9A-Z]{6}|#\/|#\/[kqpjoldm]|#\/l\/[abcdkqsw]|#\/[cqp]\/[0-9A-Z]{6}|#\/q\/all|#\/k\/g(0[1-9]|[12]\d|3[0-6])|#\/r\/t|#\/gift|\/next\/|\/next\/\?lang=en|\/next\/#\/(why|share|gift|me|jinhwa|find)(\/[0-9A-Z]{6})?|\/hello\.html|https:\/\/shin-yxy\.gino\.im\/|\/next\/\?(lang=en&)?su=[a-z]+#\/(?!(talk|surge|cal|today)(\/|$))[\w\/.%-]*|\/(hello|letter|invite|privacy)\.html\?su=[a-z]+(#[\w-]+)?|\/su\/privacy\.html(#[\w-]+)?)$/; // 주문 1115-2328 — 손자병법 길뿐: 첫 쪽 #/ · 꾀 모음 #/k · 사고팔 #/d(주문 1128-1609) · 꾀 #/k/g01 ~ g36 · 회사 #/c/<번호> · 멈춤 #/q(/<번호>) · #/p · 일지 #/j · 정산 #/r/t · 선물 · /next/ 옛 쪽(찾기 · 고객센터 …) · 지운 쪽(#/b · #/m · #/n · #/s · #/f · #/r · #/r/<서랍> · #/i/<업종> · #/c/<번호>/more · t · y)으로 가는 고리 0 // 주문 1114-1306 ⑧ · ② — 옛 기능 쪽 #/g · 닫히는 옛 쪽(#/talk · #/surge · #/cal · #/today)과 /atlas/ 화면으로 가는 고리 0
+const LINK_OK = /^(https:\/\/finance\.naver\.com\/item\/(news|coinfo)\.naver\?code=[0-9A-Z]{6}|#\/|#\/[kqpjoldm]|#\/l\/[abcdgkqsw]|#\/[cqp]\/[0-9A-Z]{6}|#\/q\/all|#\/k\/g(0[1-9]|[12]\d|3[0-6])|#\/r\/t|#\/gift|\/next\/|\/next\/\?lang=en|\/next\/#\/(why|share|gift|me|jinhwa|find)(\/[0-9A-Z]{6})?|\/hello\.html|https:\/\/shin-yxy\.gino\.im\/|\/next\/\?(lang=en&)?su=[a-z]+#\/(?!(talk|surge|cal|today)(\/|$))[\w\/.%-]*|\/(hello|letter|invite|privacy)\.html\?su=[a-z]+(#[\w-]+)?|\/su\/privacy\.html(#[\w-]+)?)$/; // 주문 1115-2328 — 손자병법 길뿐: 첫 쪽 #/ · 꾀 모음 #/k · 사고팔 #/d(주문 1128-1609) · 꾀 #/k/g01 ~ g36 · 회사 #/c/<번호> · 멈춤 #/q(/<번호>) · #/p · 일지 #/j · 정산 #/r/t · 선물 · /next/ 옛 쪽(찾기 · 고객센터 …) · 지운 쪽(#/b · #/m · #/n · #/s · #/f · #/r · #/r/<서랍> · #/i/<업종> · #/c/<번호>/more · t · y)으로 가는 고리 0 // 주문 1114-1306 ⑧ · ② — 옛 기능 쪽 #/g · 닫히는 옛 쪽(#/talk · #/surge · #/cal · #/today)과 /atlas/ 화면으로 가는 고리 0
 
 /** 판 까닭 글(주문 1205-2005 — 「내릴 것 같다」 v · 화면 su-view-core.js soldWhy 와 같은 뜻을 이 검사가 따로 적음) */
 const whyM = (how, n) => ({c: '88원 줄 밑으로 내려 팔았어요', v: '「내릴 것 같다」를 눌러 다음 장날 팔았어요', t: '가장 높았던 값에서 내려와 팔았어요'})[how] ?? '정한 날(' + n + '일째)에 팔았어요';
@@ -1740,7 +1741,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
 }
 { // ㊱ 주문 1124-1942(사장님 2026-11-24(서울) 20:01 「너 잘못하고 있어 이앱에 구조를 1000가지로 파악 하라고 한거야」 — 치지 앱 짜임 1000가지(에이전트 100명 × 10가지)를 손자병법 짜임에)
   //   아래 탭 여덟(일곱 보임 · 좁은 폰은 옆으로 밂) → 다섯(오늘 · 꾀 · 회사 · 멈춤 · 기록) · 장부 · 정산 · 분석 · 일지는 「기록」 탭 하나 · 기록 쪽 맨 위 갈래 줄 넷(켜진 갈래 하나 · 칸마다 48 · 글씨 17 넘게) · 320 폭에서도 옆으로 밀 일 없음
-  const W = '㊱ ', REC = '한눈에 두 장부 기록장 돈 셈 따져 보기 일지 산 회사 판 회사 파는 줄 칸', RECN = ['한눈에', '두 장부', '기록장', '돈 셈', '따져 보기', '일지', '산 회사', '판 회사', '파는 줄', '칸'], RECH = ['#/l/a', '#/l/w', '#/l', '#/r/t', '#/l/d', '#/j', '#/l/b', '#/l/s', '#/l/c', '#/l/k']; // 칸(주문 1208-0056 — 맨 끝 갈래) // 갈래 여덟(주문 1205-2005 두 장부 — 한눈에 다음) // 갈래 일곱(주문 1125-1144 산 회사 · 판 회사 · 1125-2101 한눈에 맨 앞)
+  const W = '㊱ ', REC = '한눈에 두 장부 기록장 돈 셈 따져 보기 일지 산 회사 판 회사 파는 줄 칸 견줌', RECN = ['한눈에', '두 장부', '기록장', '돈 셈', '따져 보기', '일지', '산 회사', '판 회사', '파는 줄', '칸', '견줌'], RECH = ['#/l/a', '#/l/w', '#/l', '#/r/t', '#/l/d', '#/j', '#/l/b', '#/l/s', '#/l/c', '#/l/k', '#/l/g']; // 견줌(주문 1208-0557 — 맨 끝 갈래) // 칸(주문 1208-0056 — 맨 끝 갈래) // 갈래 여덟(주문 1205-2005 두 장부 — 한눈에 다음) // 갈래 일곱(주문 1125-1144 산 회사 · 판 회사 · 1125-2101 한눈에 맨 앞)
   const ctx = await browser.newContext({viewport: {width: 320, height: 640}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
   await QUIET(ctx);
   const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
@@ -1751,14 +1752,14 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
       onVis: (() => { const a = nav?.querySelector('a.sj-recon'); if (!a) return false; const r = a.getBoundingClientRect(), q = nav.getBoundingClientRect(); return r.left >= q.left - 1 && r.right <= q.right + 1; })(), // 글자 탭 한 줄 — 켜진 탭이 보임(주문 1126-0229)
       under: !!nav && !!document.querySelector('#su .sj-top') && nav.getBoundingClientRect().top >= document.querySelector('#su .sj-top').getBoundingClientRect().bottom - 1 && (nav.nextElementSibling?.tagName ?? '') === 'MAIN',
       wide: document.documentElement.scrollWidth <= innerWidth + 1, tabsW: (() => { const n = document.querySelector('#su .sj-tabs'); return n ? n.scrollWidth <= n.clientWidth + 1 : false; })()}; });
-  for (const [k, hash, page] of [[0, '#/l/a', 'glance'], [1, '#/l/w', 'two'], [2, '#/l', 'ledger'], [3, '#/r/t', 'settle'], [4, '#/l/d', 'fall'], [5, '#/j', 'journal'], [6, '#/l/b', 'held'], [7, '#/l/s', 'sold'], [8, '#/l/c', 'cut6'], [9, '#/l/k', 'kan']]) { // 파는 줄(주문 1206-1715) · 칸(주문 1208-0056 — 맨 끝 갈래)
+  for (const [k, hash, page] of [[0, '#/l/a', 'glance'], [1, '#/l/w', 'two'], [2, '#/l', 'ledger'], [3, '#/r/t', 'settle'], [4, '#/l/d', 'fall'], [5, '#/j', 'journal'], [6, '#/l/b', 'held'], [7, '#/l/s', 'sold'], [8, '#/l/c', 'cut6'], [9, '#/l/k', 'kan'], [10, '#/l/g', 'gyeon']]) { // 견줌(주문 1208-0557) // 파는 줄(주문 1206-1715) · 칸(주문 1208-0056 — 맨 끝 갈래)
     await open(p, hash);
     await p.waitForSelector('#su nav.sj-rec', {timeout: 15000}).catch(() => {});
     const g = await look(), nm = RECN[k];
     check(g.tabs === '오늘 꾀 사고팔 멈춤 기록' && g.tabOn === '기록' && g.hid === 0 && g.tabBox.every(b => b[0] >= 47.5 && b[1] >= 47.5) && g.tabsW && g.wide,
       W + '가) ' + nm + ' 쪽(' + hash + ') — 아래 탭 넷 오늘 · 꾀 · 멈춤 · 기록(잡스 판) · 「기록」 켜짐 · 숨긴 탭 0 · 칸마다 48 · 320 폭에서 옆으로 밀 일 없음', JSON.stringify({tabs: g.tabs, on: g.tabOn, hid: g.hid, box: g.tabBox, tabsW: g.tabsW, wide: g.wide}));
     check(g.navN === 1 && g.recs === REC && JSON.stringify(g.hrefs) === JSON.stringify(RECH) && g.on.length === 1 && g.on[0] === nm && g.recBox.every(b => b[1] >= 47.5 && b[0] >= 47.5) && g.fs.every(f => f >= 16.9) && g.under && g.onVis,
-      W + '나) ' + nm + ' 쪽 맨 위 기록 갈래 줄 열(한눈에 · 두 장부 · 장부 · 정산 · 분석 · 일지 · 산 회사 · 판 회사 · 파는 줄 · 칸 — 글자 탭 한 줄) · 「' + nm + '」 켜짐 · 칸마다 48 · 글씨 17 넘게 · 머리 줄 바로 아래', JSON.stringify({n: g.navN, recs: g.recs, hrefs: g.hrefs, on: g.on, box: g.recBox, fs: g.fs, under: g.under}));
+      W + '나) ' + nm + ' 쪽 맨 위 기록 갈래 줄 열하나(한눈에 · 두 장부 · 장부 · 정산 · 분석 · 일지 · 산 회사 · 판 회사 · 파는 줄 · 칸 · 견줌 — 글자 탭 한 줄) · 「' + nm + '」 켜짐 · 칸마다 48 · 글씨 17 넘게 · 머리 줄 바로 아래', JSON.stringify({n: g.navN, recs: g.recs, hrefs: g.hrefs, on: g.on, box: g.recBox, fs: g.fs, under: g.under}));
   }
   for (const [hash, nm] of [['#/', '오늘'], ['#/k', '꾀'], ['#/d', '사고팔'], ['#/o', ''], ['#/q', '멈춤']]) { // 잡스 판(주문 1128-0755) — 탭 넷 · 「여러 꾀가 고른 회사」(#/o)는 머리 줄 「⋯」 찾기로 가는 쪽(켜진 탭 0)
     await open(p, hash);
@@ -4068,41 +4069,25 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   }
 }
 { // 69 연습 장부(주문 1205-1646 · 사장님 2026-12-05(서울) 16:46 「좋아 그렇게 먼저 해봐」 — 물음 「이렇게 두 장부로 한 달 동안 적어 볼까요?」의 답)
-  //   가) 자료 su21-settle.json shadow — 규칙 trail5-v1 · 12월 7일부터 · 100원당 5원 · 10원 넘게 잃은 셈 · 산 셈마다 한 칸(꾀가 12월 7일부터 산 셈만 · 나머지 null)
+  //   가) 자료 su21-settle.json shadow — 규칙 r04-v1(1등 법 · 주문 1208-0557) · 12월 7일부터 · 10원 넘게 잃은 셈 · 산 셈마다 한 칸 = 견줌 자료(su21-gyeon.json s) 그 칸(꾀가 12월 7일부터 산 셈만 · 나머지 null)
   //       칸마다 꼴 · 판 날 ≥ 산 날 · 며칠째 = 장날 차례 · 9시 = sell.op · 3시 바로 전 = sell.p3 · 종가 = sell.px · 정한 날(d)은 며칠째 ≥ 꾀 날 · 9시 · 88원 줄(c)은 그 앞 종가가 줄 밑 · 높은 값(t)은 정한 날 앞
   //       · 장부에 있는 값(9시 · 3시 바로 전 · 종가)만으로도 이미 가장 높았던 값에서 5원 내려온 때가 판 때 앞이면 틀림(가장 높았던 값 ≥ 아는 값 가운데 가장 높은 값)
   //       · 모두(셈 수 · 남은 돈 · 100원당 10원 넘게 잃은 셈 · 판 셈 — 진짜 장부 · 연습 장부) = 이 검사가 따로 셈
   //   나) 돈 셈 #/r/t(390 · 320) — 칸 하나(aria 연습 장부) · 사고 팔기 설명칸 바로 다음 · data-n · 머리 · 두 줄(진짜 장부 · 연습 장부 · 늘고 준 돈 = 따로 셈) · 한 줄 = 따로 쓴 글 · 글 17 · 빨강 0 · 넘침 0 · 오류 0
   //   다) 영어판 — 칸 글 · 이름표에 한국어 0
   const W = '69 ', D69 = await J('/su/data/su21-settle.json').catch(() => null), X69 = D69?.shadow, SV69 = D69?.sell, q69 = Number.isFinite(D69?.qty) ? D69.qty : 10, KR69 = /^g(0[1-9]|[12]\d|3[0-6])$/;
-  const NF69 = new Intl.NumberFormat('ko-KR'), HM69 = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '14:59', '15:30'], KEEP69 = '진짜 장부는 바꾸지 않고, 한 달 동안 나란히 적어 견줘요.';
+  const NF69 = new Intl.NumberFormat('ko-KR'), KEEP69 = '진짜 장부는 바꾸지 않고, 나란히 적어 견줘요.', G69 = await J('/su/data/su21-gyeon.json').catch(() => null); // 연습 장부 = 1등 법(주문 1208-0557 — 산 셈마다 견줌 자료 그 칸 · 견줌은 검사 77 이 따로 다시 셈)
   const PXi69 = new Map((SV69?.px?.d ?? []).map((d, j) => [d, j])), close69 = (code, d) => { const j = PXi69.get(d), c = SV69?.px?.c?.[code]; return j == null || !Array.isArray(c) ? null : c[j]; };
   const days69 = Array.isArray(X69?.days) ? X69.days : [], dI69 = new Map(days69.map((d, j) => [d, j])), bad69 = [], sum69 = {n: 0, real: {won: 0, big: 0, sold: 0}, shadow: {won: 0, big: 0, sold: 0}};
-  const okX69 = !!X69 && !!SV69 && X69.rule === 'trail5-v1' && X69.from === '2026-12-07' && X69.drop === 5 && X69.big === 10 && Array.isArray(X69.s) && X69.s.length === (D69?.buys?.length ?? -1)
-    && days69.every((d, j) => /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= X69.from && (j === 0 || d > days69[j - 1]));
+  const okX69 = !!X69 && !!SV69 && X69.rule === 'r04-v1' && X69.name === '비탈 손절 끝까지 들기' && X69.from === '2026-12-07' && X69.big === 10 && Array.isArray(X69.s) && X69.s.length === (D69?.buys?.length ?? -1)
+    && !!G69 && G69.rule === 'r04-v1' && Array.isArray(G69.s) && G69.s.length === X69.s.length && days69.every((d, j) => /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= X69.from && (j === 0 || d > days69[j - 1]));
   if (okX69) D69.buys.forEach((b, i) => {
-    const y = X69.s[i], k = D69.kinds?.[b?.[1]], N = SV69.days?.[k], want = Array.isArray(b) && KR69.test(k ?? '') && Number.isInteger(N) && typeof b[0] === 'string' && b[0] >= X69.from && b[3] > 0;
+    const y = X69.s[i], k = D69.kinds?.[b?.[1]], N = SV69.days?.[k], want = Array.isArray(b) && KR69.test(k ?? '') && Number.isInteger(N) && typeof b[0] === 'string' && b[0] >= X69.from && b[3] > 0 && Array.isArray(G69.s[i]);
     if (!want) { if (y != null) bad69.push('셈 밖인데 칸 ' + i); return; }
     if (!Array.isArray(y)) { bad69.push('칸 없음 ' + i); return; }
-    const [how, d1, v, kk, hm] = y, code = b[2], j0 = dI69.get(b[0]);
-    if (!['t', 'd', 'c', 'h'].includes(how) || !(v > 0) || !(typeof d1 === 'string' && d1 >= b[0]) || !Number.isInteger(kk) || kk < 0 || j0 == null || days69[j0 + kk] !== d1) { bad69.push('꼴 · 며칠째 ' + i); return; }
-    if (how !== 'h') {
-      if (!HM69.includes(hm)) bad69.push('때 ' + i);
-      if (hm === '09:00' && v !== SV69.op?.[code]?.[d1]) bad69.push('9시 값 ' + i);
-      if (hm === '14:59' && v !== SV69.p3?.[code]?.[d1]) bad69.push('3시 바로 전 값 ' + i);
-      if (hm === '15:30' && v !== close69(code, d1)) bad69.push('종가 ' + i);
-    }
-    if (how === 'd' && !(kk >= N && hm === '09:00')) bad69.push('정한 날 ' + i);
-    if (how === 't' && !(kk < N)) bad69.push('정한 날 뒤 높은 값 ' + i); // 정한 날부터는 9시 시초가만
-    if (how === 'c') { let hit = false; for (let j = j0; j < j0 + kk; j++) { const c = close69(code, days69[j]); if (c > 0 && c * 100 <= b[3] * 88) hit = true; } if (!hit || hm !== '09:00') bad69.push('88원 줄 ' + i); }
-    if (how === 'h' && !(kk < N || y[5] === 'c' || y[5] === 'd')) bad69.push('들고 있음 ' + i);
-    // 장부에 있는 값만으로 이미 내려온 때가 판 때 앞이면 틀림
-    const end = how === 'h' ? null : [kk, HM69.indexOf(hm)], before = (a, z) => a[0] < z[0] || (a[0] === z[0] && a[1] < z[1]);
-    let pk = b[3], early = null;
-    const seen = (kd, h, val) => { if (early || !(val > 0)) return; const at = [kd, HM69.indexOf(h)]; if (end && !before(at, end)) return; if (val * 100 <= pk * 95) early = days69[j0 + kd] + ' ' + h; else if (val > pk) pk = val; };
-    if (b[4] === '14:59' && b[0] !== D69?.live?.day) seen(0, '15:30', close69(code, b[0]));
-    for (let kd = 1; kd < N && j0 + kd < days69.length; kd++) { const dd = days69[j0 + kd]; seen(kd, '09:00', SV69.op?.[code]?.[dd]); seen(kd, '14:59', SV69.p3?.[code]?.[dd]); if (dd !== D69?.live?.day) seen(kd, '15:30', close69(code, dd)); } // 장 중 그날 「지금」 값(applyLive 가 값 줄 끝에 붙임)은 종가가 아님
-    if (early) bad69.push('늦게 팖 ' + i + ' ' + early);
+    if (JSON.stringify(y) !== JSON.stringify(G69.s[i])) { bad69.push('견줌 자료와 다름 ' + i); return; }
+    const [how, d1, v, , , held, parts, lastV] = y, sold = (parts ?? []).reduce((z, q) => z + q[0] * q[2], 0);
+    if (!['h', 'c', 's', 'e'].includes(how) || !(typeof d1 === 'string' && d1 >= b[0]) || !(held >= 0 && held <= 1) || !Array.isArray(parts) || !(lastV > 0) || Math.abs(sold + held * lastV - v) > 1e-6 * Math.max(1, v) || (how === 'h') !== (held > 0)) { bad69.push('꼴 ' + i); return; }
     const x = SV69.s?.[i];
     if (Array.isArray(x) && x[2] > 0) { sum69.n++; for (const [o, z] of [[sum69.real, x], [sum69.shadow, y]]) { o.won += (z[2] - b[3]) * q69; if (z[2] * 100 < b[3] * 90) o.big++; if (z[0] !== 'h') o.sold++; } }
   });
@@ -4110,11 +4095,11 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     sum69.n++; for (const o of [sum69.real, sum69.shadow]) { o.won += (y[2] - r[2]) * r[4]; if (y[2] * 100 < r[2] * 90) o.big++; if (y[0] !== 'h') o.sold++; } });
   sum69.real.won = Math.round(sum69.real.won); sum69.shadow.won = Math.round(sum69.shadow.won);
   check(okX69 && !bad69.length && JSON.stringify(X69.sum) === JSON.stringify(sum69),
-    W + '가) 연습 장부 자료 — 규칙 · 12월 7일부터 · 산 셈마다 한 칸 · 판 때 값(9시 · 3시 바로 전 · 종가) · 정한 날 · 88원 줄 · 장부 값으로 이미 내려온 때 앞에 팖 · 모두(셈 ' + sum69.n + ') = 따로 셈',
+    W + '가) 연습 장부 자료 — 1등 법(r04-v1) · 12월 7일부터 · 산 셈마다 한 칸 = 견줌 자료 그 칸(판 조각 + 남은 몫 = 값) · 모두(셈 ' + sum69.n + ') = 따로 셈',
     JSON.stringify({ok: okX69, bad: bad69.slice(0, 4), nbad: bad69.length, sum: X69?.sum ?? null, want: sum69}).slice(0, 900));
   const sayW69 = sum69.n ? mdM(X69?.from ?? '2026-12-07') + '부터 산 ' + NF69.format(sum69.n) + '번을 두 가지로 셌어요. 100원당 10원 넘게 잃은 것은 진짜 장부 ' + NF69.format(sum69.real.big) + '번, 연습 장부 ' + NF69.format(sum69.shadow.big) + '번이에요. ' + KEEP69
     : mdM(X69?.from ?? '2026-12-07') + ' 오후 3시 바로 전에 산 것부터 나란히 적어요. ' + KEEP69;
-  const rowsW69 = sum69.n ? [['real', '진짜 장부', '정한 날에 팔고, 12프로나 오른 뒤 5프로 내리면 팔아요', movedM(sum69.real.won)] /* 새 파는 법(주문 1207-2144) */, ['shadow', '연습 장부', '가장 높았던 값에서 100원당 5원 내려오면 그때 팔아요', movedM(sum69.shadow.won)]] : [];
+  const rowsW69 = sum69.n ? [['real', '진짜 장부', '정한 날에 팔고, 12프로나 오른 뒤 5프로 내리면 팔아요', movedM(sum69.real.won)] /* 새 파는 법(주문 1207-2144) */, ['shadow', '연습 장부', '1등 법 — 내리면 조금씩 팔고, 오르면 40장날까지 들고 가요', movedM(sum69.shadow.won)]] : [];
   const look69 = p => p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), M = document.querySelector('#su main.sj-page[data-page="settle"]'), s = M?.querySelector(':scope > section.sj-sh2');
     const fs = []; if (s) { const w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { const e = n.parentElement; if (n.nodeValue.trim() && e && e.getBoundingClientRect().height) fs.push(parseFloat(getComputedStyle(e).fontSize)); } }
     const red = s ? [...s.querySelectorAll('*')].filter(e => { const m = /rgba?\((\d+), (\d+), (\d+)/.exec(getComputedStyle(e).color); return m && +m[1] > 170 && +m[2] < 90 && +m[3] < 90; }).length : -1, r = s?.getBoundingClientRect();
@@ -4126,7 +4111,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
     await open(p, '#/r/t'); await p.waitForSelector('#su main.sj-page[data-page="settle"] section.sj-sh2', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(200);
     const g = await look69(p);
-    check(okX69 && g.n === 1 && g.aria === '연습 장부' && g.prev && g.dn === String(sum69.n) && g.head === '연습 장부 · 가장 높았던 값에서 100원당 5원 내려오면 팔기' && JSON.stringify(g.rows) === JSON.stringify(rowsW69) && g.say === sayW69
+    check(okX69 && g.n === 1 && g.aria === '연습 장부' && g.prev && g.dn === String(sum69.n) && g.head === '연습 장부 · 1등 법으로 팔기' && JSON.stringify(g.rows) === JSON.stringify(rowsW69) && g.say === sayW69
       && g.fs >= 16.95 && g.red === 0 && g.inW && g.over <= 0 && !/%|[A-Za-z]/.test(g.text) && !errs.length,
       W + width + ' 나) 돈 셈 연습 장부 칸 — 사고 팔기 설명칸 다음 하나 · 머리 · 두 줄(진짜 장부 · 연습 장부 · 늘고 준 돈) · 한 줄 = 따로 셈 · 17 · 빨강 0 · 넘침 0 · 「%」 · 영어 0 · 오류 0',
       JSON.stringify({g: {...g, text: undefined}, want: {rows: rowsW69, say: sayW69, n: sum69.n}, errs: errs.slice(0, 2)}).slice(0, 900));
@@ -4199,7 +4184,9 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   const LV70 = DAY70.test(D70?.live?.day ?? '') ? D70.live.day : null, liveP70 = c => (LV70 && Array.isArray(D70?.now?.[c]) && D70.now[c][1] === LV70 && D70.now[c][0] > 0 ? D70.now[c][0] : null);
   const at70 = (c, t, d0, buy) => { let v = buy; for (const d of PXd70) { if (d < d0 || d > t) continue; const z = close70(c, d); if (z > 0) v = z; } return v; };
   const days70 = Array.isArray(T70?.days) ? T70.days : [], last70 = days70[days70.length - 1] ?? null;
-  const val70 = (it, z, t) => (z[0] !== 'h' && z[1] <= t ? z[2] : t === last70 && z[0] === 'h' ? (t === LV70 ? liveP70(it.code) ?? z[2] : z[2]) : at70(it.code, t, it.d, it.buy));
+  const part70 = (z, t, c) => { let g = 0, f = 0; for (const q of z[6]) if (q[1] <= t) { g += q[0] * q[2]; f += q[0]; } const r = Math.max(0, 1 - f); return g + (r > 1e-9 ? r * c : 0); }; // 연습 장부 1등 법(주문 1208-0557) — 판 조각 + 남은 몫
+  const val70 = (it, z, t) => (Array.isArray(z[6]) ? part70(z, t, t === last70 && z[0] === 'h' ? (t === LV70 ? liveP70(it.code) ?? z[7] : z[7]) : at70(it.code, t, it.d, it.buy))
+    : z[0] !== 'h' && z[1] <= t ? z[2] : t === last70 && z[0] === 'h' ? (t === LV70 ? liveP70(it.code) ?? z[2] : z[2]) : at70(it.code, t, it.d, it.buy));
   const want70 = days70.map(t => { const L = items70.filter(it => it.d <= t); return {d: t, v: V70?.days?.[t] ?? null, n: L.length, c: Math.round(L.reduce((a, it) => a + it.buy * it.q, 0)), real: Math.round(L.reduce((a, it) => a + val70(it, it.x, t) * it.q, 0)), shadow: Math.round(L.reduce((a, it) => a + val70(it, it.y, t) * it.q, 0))}; });
   const okT70 = !!T70 && T70.rule === 'view-v1' && T70.from === '2026-12-07' && days70.every((d, j) => DAY70.test(d) && d >= '2026-12-07' && (j === 0 || d > days70[j - 1])) && (items70.length ? days70[0] === items70.map(it => it.d).sort()[0] : !days70.length)
     && JSON.stringify(want70.map(w => [w.d, w.v, w.n, w.c, w.real, w.shadow])) === JSON.stringify(days70.map((d, j) => [d, T70.view?.[j] ?? null, T70.n?.[j], T70.c?.[j], T70.real?.[j], T70.shadow?.[j]]));
@@ -4319,7 +4306,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   { const B5 = D70?.buy5 ?? {}, now5 = B5?.next && Number.isInteger(B5.next.need) ? B5.next : B5, NW70 = ['영', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열'], hm70 = hm => { const h = +String(hm).slice(0, 2), m = +String(hm).slice(3, 5); return (h < 12 ? '오전 ' : '오후 ') + (h % 12 || 12) + '시' + (m ? ' ' + m + '분' : ''); };
     const kidW = [['pick', '꾀가 골라요', ['장날 ' + hm70(/^\d{2}:\d{2}$/.test(B5?.pick?.hm ?? '') ? B5.pick.hm : '14:00') + '에 꾀가 회사를 골라요.', '꾀 ' + (NW70[now5?.need] ?? '셋') + ' 이상이 함께 고른 회사를 사요.']], ['buy', '사요', ['오후 3시 바로 전 값으로 사요.', '꾀마다 ' + q70 + '주씩 사요.']],
       ['btn', '단추를 눌러요', ['오후 2시부터 3시 20분까지 눌러요.', '사장님 휴대폰에서만 눌러요.']], ['sell', '팔아요', ['장날 한 시간마다 값을 봐요.', '산 값보다 12프로 내려가면 바로 팔아요.', '오른 뒤 가장 높았던 값보다 5프로 내려가면 바로 팔아요.', '꾀마다 정한 날 아침 9시에 팔아요.', '「내릴 것 같다」를 누르면 다음 날 아침 9시에 팔아요.', '더 사기로 산 것은 정한 날 없이 팔아요.']], // 새 파는 법(주문 1207-2144)
-      ['two', '두 장부를 견줘요', ['진짜 장부와 연습 장부를 날마다 견줘요.', '연습 장부는 가장 높았던 값에서 100원당 5원 내려오면 팔아요.', '모두 진짜 돈이 아니에요.']]];
+      ['two', '두 장부를 견줘요', ['진짜 장부와 연습 장부를 날마다 견줘요.', '연습 장부는 1등 법으로 팔아요. 내리면 조금씩 팔고, 오르면 40장날까지 들고 가요.', '모두 진짜 돈이 아니에요.']]];
     for (const width of [390, 320]) {
       const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
       await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
@@ -4874,6 +4861,122 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
       while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (t && H.test(t) && !n.parentElement.closest('script, style, [data-proper]')) out.push(t.slice(0, 40)); }
       return {lang: document.documentElement.lang, left: out, wide: document.documentElement.scrollWidth <= innerWidth + 1, has: !!document.querySelector('#su main.sj-page[data-page="kan"]')}; });
     check(e.has && e.lang === 'en' && !e.left.length && e.wide && !errs.length, W + '라) 영어판 #/l/k — 한국어 글 0 · 넘침 0', JSON.stringify({has: e.has, lang: e.lang, left: e.left.slice(0, 6), n: e.left.length, wide: e.wide, errs: errs.slice(0, 2)}).slice(0, 900));
+    await ctx.close();
+  }
+}
+{ // 77 견줌(주문 1208-0557 · 사장님 2026-12-08(서울) 05:57 「응 상대비교 할수 있도록 챕을 만들어 직관적우로 볼수 있게 해라 잡스라면 애플이라면 어떻개 만들었겠는가 학습하고 최고에 방식을 찾아 만들어라」 · 06:00 「응」)
+  //   1등 법 = 파는 법 서른여섯 1등 r04(손절폭 9.85프로 − 0.25σ · 0.5배에서 팔기 시작 · 1.5배면 다 팖 · σ 6프로 넘으면 다음 장날 첫 때 · 40장날째 장 끝 · 산 다음 장날부터 9시 → 한 시간마다 → 장 끝)
+  //   가) 자료 su/data/su21-gyeon.json — 꾀 산 셈마다 이 검사가 1등 법으로 처음부터 따로 다시 셈(σ = 자료 sig · 9시 = 견줌 o9(12월 4일부터 = sell.op · 앞은 칸 o9 와 같음) · 한 시간 = 견줌 hr · 마지막 값 = sell.px)
+  //       → 판 조각 · 남은 몫 · 날마다 산 돈 · 1등 법 값 · 다 판 수 · 지금 법 값(= 칸 v · 같은 날 · 같은 산 돈) · 합친 값 = 따로 셈 · σ 0.005 ~ 1 · 굳힌 표(reports/atlas11/su21/gyeon-sig.json)에 있는 것은 같은 값
+  //   나) 1만 번 맞댐 — 씨앗 고정 지어낸 값으로 su_gyeon.mjs gyOne 과 이 검사 셈이 모두 같음
+  //   다) 기록 탭 「견줌」(#/l/g · 390 · 320) — 맨 위 한 문장 · 두 칸(앞선 쪽 「앞서요」) · 그림(두 줄 · 읽기 = 마지막 날) · 날마다 줄 = 따로 셈 · 두 법 · 글 17 · 넘침 0 · 「%」 0 · 오류 0
+  //   라) 영어판 — 한국어 0 · 넘침 0
+  const W = '77 ', G = await J('/su/data/su21-gyeon.json').catch(() => null), K = await J('/su/data/su21-kan.json').catch(() => null), D = await J('/su/data/su21-settle.json').catch(() => null);
+  const KR = /^g(0[1-9]|[12]\d|3[0-6])$/, FROM = '2026-11-13', q = D?.qty ?? 10, SLA = 0.0985, SLB = 0.25, LOK = 0.5, HIK = 1.5, SIGC = 0.06, HOLD = 40;
+  /** 산 셈 하나 따로 셈 — I = {td, i0, buy, sig, cl(j), o9(d), tk(d) [[때, 값]]} → [how, 날, 값, 며칠째, 때, 남은 몫, 판 조각, 가장 늦은 값](견줌 셈과 같은 꼴) */
+  const refR = I => {
+    const {td, i0, buy, sig} = I; if (i0 == null || !(buy > 0) || !(sig > 0)) return null;
+    const sl = Math.min(1, Math.max(0, SLA - SLB * sig)), a = LOK * sl, z = HIK * sl, parts = [], c0 = I.cl(i0);
+    let left = 1, last = [td[i0], c0 > 0 ? c0 : buy, 0, c0 > 0 ? '15:30' : null];
+    const look = (d, k, hm, v) => {
+      if (!(v > 0)) return false; last = [d, v, k, hm];
+      if (sig >= SIGC) { parts.push([left, d, v, k, hm, 's']); left = 0; return true; }
+      const keep = Math.min(1, Math.max(0, (z - (1 - v / buy)) / (z - a)));
+      if (left - keep > 1e-6) { const f = keep <= 1e-6 ? left : left - keep; parts.push([f, d, v, k, hm, 'c']); left -= f; if (keep <= 1e-6) { left = 0; return true; } }
+      return false;
+    };
+    walk: for (let j = i0 + 1; j < td.length; j++) {
+      const d = td[j], k = j - i0;
+      if (look(d, k, '09:00', I.o9(d))) break;
+      for (const [hm, v] of I.tk(d)) if (look(d, k, hm, v)) break walk;
+      const c = I.cl(j);
+      if (look(d, k, '15:30', c)) break;
+      if (k >= HOLD && c > 0) { parts.push([left, d, c, k, '15:30', 'e']); left = 0; break; }
+    }
+    const got = parts.reduce((g, p) => g + p[0] * p[2], 0); if (left <= 1e-9) left = 0;
+    return [left > 0 ? 'h' : parts[parts.length - 1][5], last[0], got + left * last[1], last[2], last[3], left, parts, last[1]];
+  };
+  const partV = (x, t, c) => { let g = 0, f = 0; for (const p of x[6]) if (p[1] <= t) { g += p[0] * p[2]; f += p[0]; } const r = Math.max(0, 1 - f); return g + (r > 1e-9 ? r * c : 0); };
+  const PXd = Array.isArray(D?.sell?.px?.d) ? D.sell.px.d : [], LV = D?.live?.day ?? null, LVin = !!LV && ['op', 'p3'].some(k => Object.values(D?.sell?.[k] ?? {}).some(m => m?.[LV] != null));
+  const td = PXd.filter(d => !(d === LV && !LVin)), tdI = new Map(td.map((d, i) => [d, i])), pxI = new Map(PXd.map((d, i) => [d, i]));
+  const cl = (code, d) => { const v = D?.sell?.px?.c?.[code]?.[pxI.get(d)]; return d !== LV && v > 0 ? v : null; };
+  const hrOf = (code, d) => { const hs = G?.hr?.d?.[d] ?? [], vs = G?.hr?.c?.[code]?.[d] ?? []; return hs.map((hm, j) => [hm, vs[j]]).filter(([, v]) => v > 0); }; // 1등 법이 본 날의 값(견줌 자료 hr — 칸보다 오래 들고 감)
+  let SIGT = {}; try { SIGT = JSON.parse(await fs.readFile(new URL('../../../reports/atlas11/su21/gyeon-sig.json', import.meta.url), 'utf8')).sig ?? {}; } catch { SIGT = null; }
+  const okShape = !!G && !!K && !!D && G.schema === 'su21-gyeon-1' && G.rule === 'r04-v1' && G.name === '비탈 손절 끝까지 들기' && G.from === FROM
+    && JSON.stringify(G.sell) === JSON.stringify({slA: SLA, slB: SLB, lo: LOK, hi: HIK, sigCut: SIGC, hold: HOLD, open: '09:00', close: '15:30'})
+    && Array.isArray(G.s) && Array.isArray(G.sig) && G.s.length === (D.buys?.length ?? -1) && G.sig.length === G.s.length && Array.isArray(G.days) && ['c', 'v', 'now', 'ns'].every(k => Array.isArray(G[k]) && G[k].length === G.days.length);
+  const bad = [], idx = [], xs = []; let nSigT = 0;
+  (D?.buys ?? []).forEach((b, i) => {
+    const kind = D.kinds?.[b?.[1]], n = D.sell?.days?.[kind], sg = G?.sig?.[i];
+    if (!Array.isArray(b) || !KR.test(kind ?? '') || !(b[0] >= FROM) || !(n >= 1) || !tdI.has(b[0])) { if (G?.s?.[i] != null || sg != null) bad.push('꾀 아닌 셈 ' + i); return; }
+    if (!(typeof sg === 'number' && sg >= 0.005 && sg <= 1)) { bad.push('σ ' + i); return; }
+    const key = b[0] + '|' + b[2]; if (SIGT && SIGT[key] != null) { nSigT++; if (SIGT[key] !== sg) bad.push('굳힌 σ와 다름 ' + key); }
+    const w = refR({td, i0: tdI.get(b[0]), buy: b[3], sig: sg, cl: j => cl(b[2], td[j]), o9: d => (G?.o9?.[b[2]]?.[d] > 0 ? G.o9[b[2]][d] : null), tk: d => hrOf(b[2], d)});
+    const x = G?.s?.[i]; if (JSON.stringify(x) !== JSON.stringify(w)) bad.push('따로 셈 ' + i + ' ' + JSON.stringify([x, w]).slice(0, 160));
+    idx.push(i); xs.push(w);
+  });
+  for (const [code, m] of Object.entries(G?.o9 ?? {})) for (const [d, v] of Object.entries(m)) if (d >= '2026-12-04' && D?.sell?.op?.[code]?.[d] !== v) bad.push('9시 값 ' + code + ' ' + d); // 12월 4일부터 9시 값 = 장부 9시 시초가
+  for (const [code, m] of Object.entries(G?.o9 ?? {})) for (const [d, v] of Object.entries(m)) if (d < '2026-12-04' && K?.o9?.[code]?.[d] != null && K.o9[code][d] !== v) bad.push('9시 값 칸과 다름 ' + code + ' ' + d);
+  const ser = (() => { const out = {days: [], c: [], v: [], ns: []}, last = new Map();
+    for (const t of td) { let c = 0, v = 0, m = 0, ns = 0; idx.forEach((i, k) => { const b = D.buys[i], x = xs[k]; if (!Array.isArray(x) || b[0] > t) return; const p = cl(b[2], t); if (p) last.set(k, p);
+      c += b[3] * q; v += partV(x, t, last.get(k) ?? b[3]) * q; m++; if (x[0] !== 'h' && x[6].length && x[6][x[6].length - 1][1] === t) ns++; });
+      if (m) { out.days.push(t); out.c.push(Math.round(c)); out.v.push(Math.round(v)); out.ns.push(ns); } } return out; })();
+  const cnt = {n: 0, nh: 0, np: 0, nc: 0, ns: 0, ne: 0, big: 0}; xs.forEach(x => { if (!Array.isArray(x)) return; cnt.n++; if (x[0] === 'h') { cnt.nh++; if (x[6].length) cnt.np++; } else cnt[{c: 'nc', s: 'ns', e: 'ne'}[x[0]]]++; });
+  const Lz = ser.days.length - 1, nowOk = !!K && JSON.stringify(K.days) === JSON.stringify(ser.days) && JSON.stringify(K.c) === JSON.stringify(ser.c) && JSON.stringify(G?.now) === JSON.stringify(K.v);
+  const totW = Lz >= 0 ? {c: ser.c[Lz], v: ser.v[Lz], now: nowOk ? K.v[Lz] : null, ...cnt} : null;
+  const serOk = okShape && nowOk && JSON.stringify([G.days, G.c, G.v, G.ns]) === JSON.stringify([ser.days, ser.c, ser.v, ser.ns]) && JSON.stringify(G.tot) === JSON.stringify(totW);
+  check(okShape && !bad.length && serOk && idx.length > 0 && G.days[0] === FROM && SIGT !== null && nSigT > 0,
+    W + '가) 견줌 자료 — 꾀 산 셈 ' + idx.length + '번을 1등 법으로 따로 처음부터 다시 셈(판 조각 · 남은 몫 · 굳힌 σ ' + nSigT + '번 같음) · 날마다 ' + ser.days.length + '장날 · 지금 법 = 칸 · 합친 값 = 따로 셈',
+    JSON.stringify({okShape, bad: bad.slice(0, 4), nbad: bad.length, nowOk, serOk, sigT: SIGT === null ? '없음' : nSigT, tot: [G?.tot, totW]}).slice(0, 1400));
+  R.m.gyeon = {n: idx.length, days: ser.days.length, bad: bad.length, tot: totW};
+  // 나) 1만 번 맞댐 — 지어낸 값(씨앗 고정 · 흔들림 큰 회사 · 9시 값이 없는 날 · 값이 빠진 때 · 40장날 넘는 길)
+  { let seed = 20261208; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const ri = (a, b) => a + Math.floor(rnd() * (b - a + 1)), HMS = ['10:01', '11:01', '12:01', '13:01', '14:01', '15:01'];
+    let nMis = 0, nPart = 0, nAll = 0, nEnd = 0; const mis = [];
+    for (let zz = 0; zz < 10000; zz++) {
+      const nd = ri(2, 48), d0 = Date.UTC(2026, 10, ri(1, 30)), tdz = Array.from({length: nd}, (_, j) => new Date(d0 + j * 864e5).toISOString().slice(0, 10)), px = {}, o9 = {}, tk = {};
+      let v = ri(1000, 60000); const vol = 0.02 + rnd() * 0.12;
+      for (const d of tdz) { const step = () => { v = Math.max(50, Math.round(v * (1 + (rnd() - 0.52) * vol))); return v; }; if (rnd() < 0.8) o9[d] = step(); const hs = HMS.filter(() => rnd() < 0.5); if (hs.length) tk[d] = hs.map(hm => [hm, step()]); if (rnd() < 0.95) px[d] = step(); }
+      const j0 = ri(0, nd - 1), bp = px[tdz[j0]] ?? ri(1000, 60000), sig = rnd() < 0.15 ? 0.06 + rnd() * 0.05 : 0.005 + rnd() * 0.06;
+      const a1 = gyOne(px, o9, tk, tdz, j0, bp, sig), b1 = refR({td: tdz, i0: j0, buy: bp, sig, cl: j => (px[tdz[j]] > 0 ? px[tdz[j]] : null), o9: d => (o9[d] > 0 ? o9[d] : null), tk: d => tk[d] ?? []});
+      if (JSON.stringify(a1) !== JSON.stringify(b1)) { nMis++; if (mis.length < 2) mis.push(JSON.stringify([a1, b1]).slice(0, 300)); }
+      if (Array.isArray(a1)) { if (a1[6].length && a1[0] === 'h') nPart++; if (a1[0] === 's' || a1[0] === 'c') nAll++; if (a1[0] === 'e') nEnd++; }
+    }
+    check(nMis === 0 && nPart > 100 && nAll > 100 && nEnd > 10, W + '나) 1만 번 맞댐 — 견줌 셈(su_gyeon gyOne) = 이 검사 셈 · 조금 판 ' + nPart + ' · 다 판 ' + nAll + ' · 40장날 ' + nEnd, JSON.stringify({nMis, mis}).slice(0, 700));
+  }
+  // 다) 화면 — 따로 쓴 글과 맞댐
+  const g100 = (v, c) => Math.round(v / c * 1000) / 10, f1 = x => Math.abs(x).toFixed(1).replace(/\.0$/, '');
+  const aT = totW ? g100(totW.v, totW.c) : null, bT = totW && totW.now ? g100(totW.now, totW.c) : null, dT = aT != null && bT != null ? Math.round((aT - bT) * 10) / 10 : null;
+  const leadW = dT == null ? null : !dT ? '두 법이 같아요.' : (dT > 0 ? '1등 법' : '지금 법') + '이 100원에 ' + f1(dT) + '원 더 벌었어요.';
+  const WKD = ['일', '월', '화', '수', '목', '금', '토'], dayW = d => { const [y, m, dd] = d.split('-').map(Number); return m + '월 ' + dd + '일(' + WKD[new Date(Date.UTC(y, m - 1, dd)).getUTCDay()] + ')'; };
+  const rowsW = ser.days.map((d, i) => [d, String(g100(ser.v[i], ser.c[i])), String(g100(K?.v?.[i] ?? 0, ser.c[i]))]).reverse();
+  const look = p => p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), M = document.querySelector('#su main.sj-page[data-page="gyeon"]');
+    const fs2 = []; if (M) { const w = document.createTreeWalker(M, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { const e = n.parentElement; if (n.nodeValue.trim() && e && e.getBoundingClientRect().height) fs2.push(parseFloat(getComputedStyle(e).fontSize)); } }
+    const cards = [...(M?.querySelectorAll('ol.sj-gycl > li.sj-gyc6') ?? [])].map(li => [li.dataset.m, t(li.querySelector('.sj-c6n b')), t(li.querySelector('.sj-gy100 b')), !!li.querySelector('.sj-gyah'), li.querySelector('.sj-gy100')?.dataset.st ?? '']);
+    const ln = M?.querySelectorAll('svg.sj-gyc polyline').length ?? 0, sum = M?.querySelector('details.sj-gydd > summary');
+    return {has: !!M, h1: t(M?.querySelector('h1')), lead: t(M?.querySelector('.sj-gylead')), cards, ln, read: t(M?.querySelector('.sj-gyread')), keys: [...(M?.querySelectorAll('li.sj-gyk') ?? [])].map(li => li.dataset.m + ':' + t(li.querySelector('b'))),
+      rows: [...(M?.querySelectorAll('ol.sj-gyl > li.sj-gyr') ?? [])].map(li => [li.dataset.d, li.dataset.a, li.dataset.b]), sumH: sum ? sum.getBoundingClientRect().height : 0,
+      on: [...document.querySelectorAll('#su nav.sj-rec a[aria-current="page"]')].map(a => t(a)), fs: fs2.length ? Math.min(...fs2) : 0, text: M?.innerText ?? '', over: document.documentElement.scrollWidth - innerWidth}; });
+  for (const width of [390, 320]) {
+    const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await open(p, '#/l/g'); await p.waitForSelector('#su main.sj-page[data-page="gyeon"] .sj-gylead', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(200);
+    const g = await look(p), L = ser.days.length - 1, last = L >= 0 ? ser.days[L] : null;
+    const cardsW = [['one', '1등 법', '100원이 ' + aT + '원', dT > 0, aT > 100 ? 'up' : aT < 100 ? 'dn' : 'eq'], ['now', '지금 법', '100원이 ' + bT + '원', dT < 0, bT > 100 ? 'up' : bT < 100 ? 'dn' : 'eq']];
+    const readW = last ? dayW(last) + ' · 1등 법 100원이 ' + aT + '원 · 지금 법 ' + bT + '원' : '';
+    check(g.has && g.h1 === '견줌' && JSON.stringify(g.on) === JSON.stringify(['견줌']) && g.lead === leadW && JSON.stringify(g.cards.map(c => c.slice(0, 4))) === JSON.stringify(cardsW.map(c => c.slice(0, 4))) && g.ln === 2 && g.read === readW
+      && JSON.stringify(g.keys) === JSON.stringify(['one:' + aT + '원', 'now:' + bT + '원']) && JSON.stringify(g.rows) === JSON.stringify(rowsW) && g.sumH >= 47.5 && g.fs >= 16.95 && g.over <= 0 && !/%/.test(g.text) && !errs.length,
+      W + width + ' 다) 기록 탭 「견줌」 — 갈래 줄 「견줌」 켜짐 · 맨 위 한 문장 · 두 칸(앞선 쪽 「앞서요」) · 그림 두 줄 · 읽기 = 마지막 날 · 날마다 ' + rowsW.length + '줄 = 따로 셈 · 누르는 곳 48 · 글 17 · 넘침 0 · 「%」 0 · 오류 0',
+      JSON.stringify({g: {...g, text: undefined, rows: g.rows.slice(0, 2)}, want: {lead: leadW, cards: cardsW, read: readW, rows: rowsW.slice(0, 2), n: rowsW.length}, errs: errs.slice(0, 2)}).slice(0, 1200));
+    await ctx.close();
+  }
+  { // 라) 영어판
+    const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
+    await QUIET(ctx); const p = await ctx.newPage();
+    await p.goto(base + '/su/?hl=en&v=' + Date.now() + '#/l/g', {waitUntil: 'networkidle', timeout: 30000}).catch(() => {}); await p.waitForSelector('#su main.sj-page[data-page="gyeon"] .sj-gylead', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(1500);
+    const e = await p.evaluate(() => { const M = document.querySelector('#su main.sj-page[data-page="gyeon"]'); const lab = [...(M?.querySelectorAll('[aria-label]') ?? [])].map(x => x.getAttribute('aria-label')).join(' ');
+      return {lang: document.documentElement.lang, t: (M?.innerText ?? '').replace(/\s+/g, ' ').trim(), lab, over: document.documentElement.scrollWidth - innerWidth}; });
+    check(e.lang === 'en' && !!e.t && !/[가-힣]/.test(e.t + e.lab) && e.over <= 0, W + '라) 영어판 견줌 — 한국어 0 · 넘침 0', JSON.stringify({...e, t: e.t.slice(0, 200), bad: (e.t + ' ' + e.lab).match(/[가-힣][^ ]*/g)?.slice(0, 6) ?? []}).slice(0, 600));
     await ctx.close();
   }
 }
