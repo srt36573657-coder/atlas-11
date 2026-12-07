@@ -1957,17 +1957,29 @@ export function preShown(D, today) {
   const up = L.filter(x => x.buy >= today).slice(0, 2);
   return up.length ? up : L.slice(-1);
 }
+/** 사는 날에 실제로 산 회사(주문 1207-1241 · 사장님 2026-12-07(서울) 12:41 「응 1시간 이내로 작업 하라」 — 물음 「사는 날에 예비 후보 가운데 실제로 산 곳을 표시할까요?」의 답)
+ *  정산 자료 꾀 장부(buys · 꾀 g01 ~ g36) + 「오를 것 같다」 날 더 사기 묶음(up.rows)에서 그날 산 회사 번호 모음 */
+export function preGot(D, day) {
+  const K = Array.isArray(D?.kinds) ? D.kinds : [], KR = /^g(0[1-9]|[12]\d|3[0-6])$/, got = new Set();
+  for (const b of Array.isArray(D?.buys) ? D.buys : []) if (Array.isArray(b) && b[0] === day && KR.test(String(K[b[1]] ?? ''))) got.add(String(b[2]));
+  for (const r of Array.isArray(D?.up?.rows) ? D.up.rows : []) if (Array.isArray(r) && r[0] === day) got.add(String(r[1]));
+  return got;
+}
+export const preGotSay = (n, out, on) => (on ? '이 가운데 ' + n + '곳을 샀어요.' + (out > 0 ? ' 예비 후보 밖에서 산 곳은 ' + out + '곳이에요.' : '') : '사는 날 오후 3시 바로 전에 사면 산 곳에 「샀어요」를 붙여요.');
 function preSec(D, x, i, on) {
   const N = x.rows.length, mx = Math.max(5, ...x.rows.map(r => (Number.isInteger(r?.[1]) ? r[1] : 0)));
   const nmC = c => (Array.isArray(D?.co?.[c]) && typeof D.co[c][0] === 'string' && D.co[c][0].trim() ? D.co[c][0].trim() : c);
-  const row = (r, j) => h('li', {class: 'sj-prer', 'data-code': String(r[0]), 'data-n': String(r[1]), 'data-i': String(j + 1)},
+  const G = preGot(D, x.buy), gOn = G.size > 0, nG = x.rows.filter(r => G.has(String(r[0]))).length; // 사는 날에 실제로 산 곳(주문 1207-1241)
+  const row = (r, j) => h('li', {class: 'sj-prer', 'data-code': String(r[0]), 'data-n': String(r[1]), 'data-i': String(j + 1), 'data-got': G.has(String(r[0])) ? '1' : '0'},
     h('span', {class: 'sj-pren', text: String(j + 1)}), h('a', {class: 'sj-prea', href: '#/q/' + r[0], 'aria-label': nmC(r[0]) + ' — 사기 전에 「왜 사?」'}, h('b', {'data-proper': '', text: nmC(r[0])})),
+    ...(G.has(String(r[0])) ? [h('span', {class: 'sj-preb', text: '샀어요'})] : []),
     h('span', {class: 'sj-predot', 'aria-hidden': 'true'}, ...Array.from({length: mx}, (_, k) => h('i', {class: k < r[1] ? 'on' : 'off'}))));
   const st = (on1, b, s) => h('p', {class: 'sj-prest' + (on1 ? ' on' : '')}, h('b', {text: b}), h('span', {text: s}));
   return h('section', {class: 'sj-pre', id: 'sj-pre' + (i + 1), 'data-pick': x.pick, 'data-buy': x.buy, 'data-n': String(N), 'data-at': x.at === 'day' ? 'day' : 'plan', hidden: !on},
     h('div', {class: 'sj-pref'}, st(true, mday(x.pick) ?? x.pick, PRE_T.found), h('span', {class: 'sj-prear', 'aria-hidden': 'true', text: '›'}), st(false, N + '곳', PRE_T.cand), h('span', {class: 'sj-prear', 'aria-hidden': 'true', text: '›'}), st(false, mday(x.buy) ?? x.buy, PRE_T.day)),
     h('p', {class: 'sj-prek', text: N + '곳'}),
     h('p', {class: 'sj-ttl sj-prew', text: (mday(x.buy) ?? x.buy) + ' 사는 날의 예비 후보예요.'}),
+    h('p', {class: 'sj-ttl sj-pregs', 'data-got': String(nG), 'data-out': String(gOn ? G.size - nG : 0), text: preGotSay(nG, G.size - nG, gOn)}), // 사는 날에 실제로 산 곳(주문 1207-1241)
     h('ol', {class: 'sj-preo'}, ...x.rows.map(row)));
 }
 export async function vDeal(X) {
