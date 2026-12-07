@@ -1,12 +1,17 @@
 {
  "schema": "su-check-1",
- "at": "2026-12-07T17:54:38.611Z",
+ "at": "2026-12-07T22:44:52.496Z",
  "base": "https://aaa7377.com",
  "counts": {
-  "pass": 1003,
-  "fail": 0
+  "pass": 1009,
+  "fail": 1
  },
- "fails": [],
+ "fails": [
+  [
+   "[390] 화면 오류 0",
+   "Failed to load resource: the server responded with a status of 403 ()"
+  ]
+ ],
  "m": {
   "data": {
    "fk": "g15",
@@ -21,6 +26,26 @@
    "listed": 2557,
    "board": "2026-12-07"
   },
+  "reopen": [
+   {
+    "hash": "#/c/029460",
+    "try": 1,
+    "status": 403,
+    "err": null,
+    "url": "https://aaa7377.com/su/?v=1796683537511#/c/029460",
+    "title": "aaa7377.com",
+    "body": "aaa7377.com\n\nWe are verifying your connection.\nThis will only take a few seconds.\n\nSecurity by Netlify\n\nChallenge ID: 01M99AY73Q0CVTQWBP9G0H6T8Q"
+   },
+   {
+    "hash": "#/l",
+    "try": 1,
+    "status": 403,
+    "err": null,
+    "url": "https://aaa7377.com/su/?v=1796683857491#/l",
+    "title": "aaa7377.com",
+    "body": "aaa7377.com\n\nWe are verifying your connection.\nThis will only take a few seconds.\n\nSecurity by Netlify\n\nChallenge ID: 01M99B7ZK0EZ17T4JXMDGYHEME"
+   }
+  ],
   "path": [
    {
     "h1": "오늘",
@@ -116,9 +141,9 @@
    "주식"
   ],
   "speed": {
-   "lcp": 684,
+   "lcp": 688,
    "cls": 0.66,
-   "pic": 674
+   "pic": 679
   },
   "white": {
    "light #/": {
@@ -965,8 +990,8 @@
    "missO": 0
   },
   "s36": {
-   "all": 268,
-   "now": 24,
+   "all": 272,
+   "now": 28,
    "next": 21,
    "s36": 223,
    "sn": true,
@@ -1000,7 +1025,11 @@
     "q": [
      8,
      2,
-     1
+     1,
+     1,
+     1,
+     1,
+     2
     ],
     "qFrom": "2026-11-12"
    },
@@ -1082,7 +1111,24 @@
     "t": 22279,
     "a": 1555
    }
+  },
+  "gyeon": {
+   "n": 2449,
+   "days": 17,
+   "bad": 0,
+   "tot": {
+    "c": 2242070890,
+    "v": 2301171751,
+    "now": 2280554000,
+    "n": 2449,
+    "nh": 2031,
+    "np": 687,
+    "nc": 149,
+    "ns": 269,
+    "ne": 0,
+    "big": 0
+   }
   }
  },
- "ok": true
+ "ok": false
 }
