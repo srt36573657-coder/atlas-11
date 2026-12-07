@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-kakao-1",
- "at": "2026-12-07T11:47:12.519Z",
+ "at": "2026-12-07T13:45:43.907Z",
  "base": "http://127.0.0.1:8826",
  "all": true,
  "limit": null,
@@ -14,7 +14,7 @@
  "units": {
   "total": 241,
   "mine": 241,
-  "hash": "3cfc46cdf2eb37a7",
+  "hash": "8fd66fd9cc2b3374",
   "kinds": {
    "r": {
     "total": 241,
@@ -22,12 +22,12 @@
    }
   }
  },
- "seconds": 125,
+ "seconds": 123,
  "counts": {
   "routes": 241,
-  "rows": 5816,
-  "btns": 5816,
-  "links": 6679,
+  "rows": 5814,
+  "btns": 5814,
+  "links": 6677,
   "clicks": 461,
   "fail": 0,
   "places": {
@@ -74,10 +74,10 @@
     "routes": 1
    },
    "me.hist": {
-    "rows": 5,
-    "btns": 5,
+    "rows": 3,
+    "btns": 3,
     "surge": 0,
-    "share": 5,
+    "share": 3,
     "routes": 1
    },
    "why.rec": {
@@ -163,9 +163,9 @@
    },
    {
     "route": "#/me",
-    "rows": 6,
-    "btns": 6,
-    "links": 6,
+    "rows": 4,
+    "btns": 4,
+    "links": 4,
     "clicked": "hold.card",
     "fail": 0
    },
@@ -1290,7 +1290,7 @@
     "fail": 0
    },
    {
-    "route": "#/w/071050",
+    "route": "#/w/030210",
     "rows": 6,
     "btns": 6,
     "links": 11,
