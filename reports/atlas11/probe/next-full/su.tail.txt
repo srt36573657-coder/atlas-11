@@ -1,4 +1,3 @@
-느린 4G 첫 화면 — 가장 큰 칠함 700ms · 무하 큰 그림 694ms
-실패 ㉔ 꾀 탭 [390] 지금 땅의 꾀 셋(주문 1117-1859) — 덜 잃은 차례 안에서 두 조건(아무렇게나 일곱보다 덜 잃음 · 가장 나빴던 열에 한 주가 얕음) · 셋까지 · 차례 그대로 · 꾀 칸 맨 위 — {"dataOk3":true,"place3":false,"ks":[],"W3":[],"prev":"sj-q","next":"sj-loss","diff":[true,false]}
-실패 ㉔ 꾀 탭 [320] 지금 땅의 꾀 셋(주문 1117-1859) — 덜 잃은 차례 안에서 두 조건(아무렇게나 일곱보다 덜 잃음 · 가장 나빴던 열에 한 주가 얕음) · 셋까지 · 차례 그대로 · 꾀 칸 맨 위 — {"dataOk3":true,"place3":false,"ks":[],"W3":[],"prev":"sj-q","next":"sj-loss","diff":[true,false]}
-손자병법 두 길 검사 — 통과 991 · 실패 2
+느린 4G 첫 화면 — 가장 큰 칠함 752ms · 무하 큰 그림 747ms
+실패 ㉟ 다) 홈 화면 앱 — 설명 파일(이름 · 주소창 없이 · 먹 바탕) · 앱 얼굴 그림 다섯(둥근 네모 · 휴대폰 · 설명 파일) — {"man":{"name":"손자병법","start":"/su/","display":"standalone","bg":"#20323A","n":4},"links":{"m":"/su/su.webmanifest","t":"/su/su-icon-180.png","i":"/su/su-icon.svg"},"pics":[true,true,false,true,true]}
+손자병법 두 길 검사 — 통과 995 · 실패 1
