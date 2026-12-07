@@ -40,7 +40,7 @@ test('점수 식 글 — 더하면 + · 빼면 − · 이름 = 식 이름 · 서
 
 test('꾀 탭 — 「여러 꾀가 고른 회사 보기」 바로 아래 칸 · 걸음 넷 · 꾀마다 식 서랍 · 글 17 · 영어판 한국어 0', async () => {
   const k = src('site/su/su-sonja-kkoe.js'), css = src('site/su/su-sonja.css');
-  assert.ok(k.includes("import {WAY_NOW, wayEq} from '/su/su-way-now.js';") && k.includes("    h('section', {class: 'sj-sec sj-pkin'}, goLink('#/o', '여러 꾀가 고른 회사 보기')), // 주문 1120-0950\n    waySec(g, G36),"));
+  assert.ok(k.includes("import {WAY_NOW, wayEq} from '/su/su-way-now.js';") && k.includes("    h('section', {class: 'sj-sec sj-pkin'}, goLink('#/o', '여러 꾀가 고른 회사 보기')), // 주문 1120-0950\n    waySec(g, G36, D),"));
   const seg = k.slice(k.indexOf('export const WAY_T'), k.indexOf('export async function vKkoeAll'));
   assert.ok(!/style\s*[:=]/.test(seg), '인라인 꾸밈 0');
   for (const c of ['.sj-kwh span', 'ol.sj-kwst li', '.sj-kwsn', '.sj-kwn', '.sj-kwf']) assert.match(css, new RegExp(c.replace(/[.]/g, '\\.') + '[^{]*\\{[^}]*font-size: 1\\.0625rem'), c);

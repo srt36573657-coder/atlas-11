@@ -78,3 +78,49 @@ test('정산 장부가 지금 방식 오후 2시를 적음(stepSettle noonW) —
   const r5 = stepSettle(bad, {su, board, stored: {}, sbook: {days: []}, days: {days: {}}, s36: null, start: '2026-11-12'});
   assert.deepEqual(Object.keys(r5.book.noonW), [T]); assert.deepEqual(r5.book.noon, r1.book.noon, '장부의 다른 칸은 그대로');
 });
+
+test('화면 자료 noonW(주문 1207-1847) — 새 방식 낮 꾀와 같은 때 값인 날만 · 12월 8일부터 · 회사 이름(co)도 · 사는 셈(buys)은 그대로', async () => {
+  const {siteSettle, KINDS} = await import('../../scripts/atlas11/next/su21_settle.mjs');
+  const D0 = '2026-12-07', N = '000099';
+  const g3 = c => ({g01: [c], g02: [c], g03: [c]});
+  const base = {...emptySettle(), noon: {[D1]: {hm: '14:01', at: null, g: g3(A)}, [D2]: {hm: '14:01', at: null, g: g3(A)}},
+    px: {[A]: {[D0]: 1000, [D1]: 1010, [D2]: 1020}, [N]: {[D0]: 500, [D1]: 510, [D2]: 520}}, co: {[A]: ['가회사', null], [N]: ['나회사', null]}};
+  const book = {...base, noonW: {[D1]: {hm: '14:01', at: null, rule: 's36-v3', g: {g01: [N], g02: [N, A]}}, [D2]: {hm: '14:57', at: null, rule: 's36-v3', g: {g01: [N]}}}};
+  const S = siteSettle(book, {}, D2, {days: {}}, '2026-11-12'), S0 = siteSettle(base, {}, D2, {days: {}}, '2026-11-12');
+  assert.deepEqual(S.noonW, {[D1]: {hm: '14:01', g: {g01: [N], g02: [N, A]}}}, '때가 다른 날(12월 9일 14:57)은 뺌');
+  assert.equal(S.co[N]?.[0], '나회사', '지금 방식만 고른 회사 이름');
+  assert.deepEqual(S.buys, S0.buys, '사는 셈은 지금 방식 기록과 상관없음');
+  assert.deepEqual(S0.noonW, {}, '지금 방식 기록이 없으면 빈 칸');
+  assert.ok(Array.isArray(KINDS));
+});
+
+test('꾀 탭 「날마다 두 방식이 고른 회사」(주문 1207-1847) — wayDays 셈 · 칸 자리 · 글 · 영어', async () => {
+  const fs = await import('node:fs'), os = await import('node:os'), path = await import('node:path'), {pathToFileURL, fileURLToPath} = await import('node:url');
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), src = f => fs.readFileSync(path.join(root, f), 'utf8');
+  const k = src('site/su/su-sonja-kkoe.js'), css = src('site/su/su-sonja.css');
+  const body = k.slice(k.indexOf('export const WAYD_T'), k.indexOf('/** 날마다 두 방식 칸'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'su-wayd-')); fs.writeFileSync(path.join(dir, 'w.mjs'), body);
+  const {wayDays, WAYD_T} = await import(pathToFileURL(path.join(dir, 'w.mjs')).href);
+  const g3 = c => ({g01: [c], g02: [c], g03: [c]});
+  const X = {noon: {[D1]: {hm: '14:01', g: {...g3(A), g04: [B]}}, [D2]: {hm: '14:01', g: g3(C)}, '2026-12-07': {hm: '14:01', g: g3(A)}},
+    noonW: {[D1]: {hm: '14:01', g: {g01: [B, D], g02: [B], g03: [B]}}, [D2]: {hm: '14:59', g: g3(C)}}};
+  const R = wayDays(X);
+  assert.deepEqual(R.map(r => r.d), [D1], '같은 때 값인 날만(12월 9일은 때가 다름) · 지금 방식이 없는 날은 뺌');
+  assert.deepEqual({both: R[0].both, onlyNew: R[0].onlyNew, onlyNow: R[0].onlyNow, buyNew: R[0].buyNew, buyNow: R[0].buyNow}, {both: [B], onlyNew: [A], onlyNow: [D], buyNew: 1, buyNow: 1});
+  const D2x = {...X, noonW: {...X.noonW, [D2]: {hm: '14:01', g: g3(C)}}};
+  assert.deepEqual(wayDays(D2x).map(r => r.d), [D2, D1], '새 날 먼저');
+  assert.deepEqual(wayDays({noon: {}}), []); assert.deepEqual(wayDays(null), []);
+  assert.equal(WAYD_T.h, '날마다 두 방식이 고른 회사'); assert.equal(WAYD_T.none, '12월 8일 오후 2시부터 날마다 적어요.');
+  assert.ok(k.includes('wayDaysBox(D), // 날마다 두 방식이 고른 회사(주문 1207-1847)') && k.includes('waySec(g, G36, D)'), '지금 방식 칸 아래 · 정산 자료를 넘김');
+  assert.ok(k.includes("'data-proper': ''") && /class: 'sj-kwdn', 'data-proper': ''/.test(k), '회사 이름은 data-proper');
+  for (const c of ['.sj-kwdays', 'ol.sj-kwdl', 'li.sj-kwd', '.sj-kwdd', '.sj-kwdg']) assert.ok(css.includes(c), c);
+  // 영어
+  const ed = fs.mkdtempSync(path.join(os.tmpdir(), 'su-wayd-en-'));
+  for (const f of ['su-en.js', 'su-en-dict.js']) fs.writeFileSync(path.join(ed, f), src('site/su/' + f).replace(/from '\/su\//g, "from './"));
+  const {enText} = await import(pathToFileURL(path.join(ed, 'su-en.js')).href);
+  for (const [ko, en] of [['날마다 두 방식이 고른 회사', 'Companies the two methods picked each day'], ['오후 2시 고르기', 'Picked at 2 PM'], ['12월 8일 오후 2시부터 날마다 적어요.', 'Recorded every day from Dec 8, 2 PM.'],
+    ['12월 8일(화) 오후 2시 1분', 'Dec 8 (Tue), 2:01 p.m.'], ['함께 고른 곳 81곳 · 새 방식만 17곳 · 지금 방식만 21곳', 'Both: 81 · New only: 17 · Current only: 21'],
+    ['꾀 셋 이상이 함께 고른 곳은 새 방식 5곳, 지금 방식 7곳이에요.', 'Picked by three or more stratagems together: 5 with the new method, 7 with the current method.'], ['새 방식만 고른 회사 17곳', 'New method only: 17'], ['함께 고른 회사 0곳', 'Both methods: 0'], ['회사 보기', 'See companies']])
+    assert.equal(enText(ko), en, ko);
+  assert.doesNotMatch(enText(WAYD_T.lead), /[가-힣]/);
+});

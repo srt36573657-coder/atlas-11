@@ -2846,3 +2846,12 @@ html.sj-on #su li.sj-kwr[data-way="now"] .sj-kwt { color: #5A6B70; }
 html.sj-on #su .sj-kwo { grid-column: 2; color: #5A6B70; font-size: 1.0625rem; line-height: 1.5; overflow-wrap: anywhere; }
 html.sj-on #su li.sj-kwr .sj-kwf { grid-column: 2; }
 html.sj-on #su li.sj-kwr .sj-kwt { grid-column: 2; }
+/* 날마다 두 방식이 고른 회사(주문 1207-1847) — 꾀 탭 「꾀가 회사를 찾는 셈」 · 글씨 17 · 서랍 48(.sj-drawer) */
+html.sj-on #su .sj-kwdays { background: #EEF0F3; }
+html.sj-on #su ol.sj-kwdl { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+html.sj-on #su li.sj-kwd { padding: 10px 0 0; border-top: 1px solid #DCE2E6; }
+html.sj-on #su .sj-kwdd { margin: 0; color: #20323A; font-size: 1.125rem; font-weight: 800; }
+html.sj-on #su li.sj-kwd .sj-kweq { margin-top: 6px; }
+html.sj-on #su .sj-kwdx { margin: 8px 0 0; }
+html.sj-on #su .sj-kwdg { margin: 8px 0 0; color: #3A3A3C; font-size: 1.0625rem; line-height: 1.5; overflow-wrap: anywhere; }
+html.sj-on #su .sj-kwdg b { display: block; color: #20323A; font-weight: 800; }

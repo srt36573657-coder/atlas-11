@@ -66,6 +66,11 @@ const RULES = [
   [new RegExp(`^${MD}부터 ${MD}까지의 기록이에요\\.$`), (m, a, b) => `Records from ${a} to ${b}.`],
   [new RegExp(`^(${N})가지 가운데 (${N})가지는 셈을 바꿨어요\\. (${N})가지는 지금 셈이 더 나아 그대로예요\\.$`), (m, a, b, c) => `Of ${a}, ${b} formulas changed. ${c} stayed because the current formula did better.`],
   [new RegExp(`^오늘 두 방식이 함께 고른 회사는 (${N})곳이에요\\. 새 방식만 고른 곳은 (${N})곳, 지금 방식만 고른 곳은 (${N})곳이에요\\.$`), (m, a, b, c) => `Today both methods picked ${a} companies. Only the new method picked ${b}; only the current method picked ${c}.`],
+  // 날마다 두 방식이 고른 회사(주문 1207-1847) — 꾀 탭 「꾀가 회사를 찾는 셈」 · normNum 뒤(「12월 8일(화)」 → 「Dec 8 (Tue)」 · 「2시 1분」 → 「2:01」)
+  [new RegExp(`^${MD} \\(([A-Z][a-z]{2})\\) ${HM}$`), (m, d, w, ap, h, mm) => `${d} (${w}), ${tmEn(ap, h, mm)}`],
+  [new RegExp(`^함께 고른 곳 (${N})곳 · 새 방식만 (${N})곳 · 지금 방식만 (${N})곳$`), (m, a, b, c) => `Both: ${a} · New only: ${b} · Current only: ${c}`],
+  [new RegExp(`^꾀 (\\S+) 이상이 함께 고른 곳은 새 방식 (${N})곳, 지금 방식 (${N})곳이에요\\.$`), (m, n, a, b) => `Picked by ${NWE[n] ?? n} or more stratagems together: ${a} with the new method, ${b} with the current method.`],
+  [new RegExp(`^(새 방식만|지금 방식만|함께) 고른 회사 (${N})곳$`), (m, w, n) => (w === '새 방식만' ? 'New method only' : w === '지금 방식만' ? 'Current method only' : 'Both methods') + `: ${n}`],
   [new RegExp(`^이 가운데 (${N})곳을 샀어요\\.(?: 예비 후보 밖에서 산 곳은 (${N})곳이에요\\.)?$`), (m, n, o) => `${n} of these were bought.` + (o ? ` ${o} bought companies were not candidates.` : '')], // 사는 날에 실제로 산 곳(주문 1207-1241)
   [new RegExp(`^(?:(.+?)부터 )?날마다 셌어요\\. ${BUY_KO} 처음 넣은 ₩100이 가장 많이 늘어난 꾀가 1등이에요\\. 날마다 다시 줄을 세워요\\. 진짜 돈이 아니라 가짜 돈이에요\\.$`), (m, a, ...g) => `Counted every day${a ? ' since ' + a : ''}. ` + buyEn(...g) + ' The stratagem whose first ₩100 grew the most is #1. The ranking is redone every day. This is paper money, not real money.'],
   [new RegExp(`^(?:(.+?)부터 )?날마다 셌어요\\. ${BUY_KO} 진짜 돈이 아니에요\\.$`), (m, a, ...g) => `Counted every day${a ? ' since ' + a : ''}. ` + buyEn(...g) + ' Not real money.'],
