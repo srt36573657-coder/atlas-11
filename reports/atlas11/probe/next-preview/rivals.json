@@ -1,21 +1,21 @@
 {
  "schema": "atlas11-next-rivals-1",
- "at": "2026-12-07T03:49:31.297Z",
+ "at": "2026-12-07T05:00:00.029Z",
  "base": "http://127.0.0.1:8826",
  "asOf": "2026-12-07",
  "companies": 2557,
  "missing": 7,
  "all": true,
  "limit": null,
- "seconds": 99,
+ "seconds": 98,
  "time": {
-  "old": 74,
-  "new": 77.9,
-  "wall": 99.2,
+  "old": 73.9,
+  "new": 77.3,
+  "wall": 98.1,
   "opensOld": 5130,
   "opensNew": 5195,
-  "oldPct": 74.6,
-  "oldShare": 48.7
+  "oldPct": 75.4,
+  "oldShare": 48.9
  },
  "net": {
   "req": 2561,
