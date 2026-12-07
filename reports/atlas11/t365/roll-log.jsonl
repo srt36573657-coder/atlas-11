@@ -1512,3 +1512,4 @@
 {"at":"2026-12-06T23:59:20.761Z","kst":"2026-12-07 08:59","slot":null,"result":"실패","served":"live","asOf":null,"base":null,"in":null,"out":null,"inspectFail":0,"surge":null,"why":"사이트 자료 멈춤: site_build: 365곳 마지막 종가 날 2026-12-04 이 고르는 날 2026-12-07 과 다름 — 지금 사이트 자료 그대로 다시 올림"}
 {"at":"2026-12-07T00:10:43.955Z","kst":"2026-12-07 09:10","slot":null,"result":"바꿈","served":"rolled","asOf":"2026-12-07","base":"2026-11-09","in":0,"out":0,"inspectFail":0,"surge":"carry","why":null}
 {"at":"2026-12-07T00:51:18.693Z","kst":"2026-12-07 09:51","slot":null,"result":"바꿈","served":"rolled","asOf":"2026-12-07","base":"2026-11-09","in":0,"out":0,"inspectFail":0,"surge":"carry","why":null}
+{"at":"2026-12-07T01:03:47.783Z","kst":"2026-12-07 10:03","slot":null,"result":"바꿈","served":"rolled","asOf":"2026-12-07","base":"2026-11-09","in":0,"out":0,"inspectFail":0,"surge":"carry","why":null}
