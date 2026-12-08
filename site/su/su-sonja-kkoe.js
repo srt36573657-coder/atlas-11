@@ -1657,7 +1657,7 @@ export async function vKan(X) {
   return frame({title: KAN_T.h1, page: 'kan', kids, tab: 4, rec: 9, next: {href: '#/l/c', label: '파는 줄도 볼까?'}, when: D});
 }
 /** 견줌(주문 1208-0557 · 사장님 2026-12-08(서울) 05:57 「응 상대비교 할수 있도록 챕을 만들어 직관적우로 볼수 있게 해라 잡스라면 애플이라면 어떻개 만들었겠는가 학습하고 최고에 방식을 찾아 만들어라」 · 06:00 「응」)
- *  기록 탭 맨 끝 갈래 「견줌」(#/l/g) · 자료 su/data/su21-gyeon.json(su_gyeon.mjs gyOf — 칸과 같은 산 셈 · 같은 값으로 1등 법을 11월 13일부터 · now = 칸 지금 법)
+ *  아래 탭 여섯째 「견줌」(#/l/g · 주문 1208-1303 — 처음엔 기록 탭 맨 끝 갈래) · 자료 su/data/su21-gyeon.json(su_gyeon.mjs gyOf — 칸과 같은 산 셈 · 같은 값으로 1등 법을 11월 13일부터 · now = 칸 지금 법)
  *  애플처럼(사람이 「지금 누가 앞서나」를 한눈에 — 활동 겨루기 · 주식 앱 꺾은선 · 날씨 앱 맨 위 한 문장) — 맨 위 한 문장 → 두 점수 칸(앞선 쪽 표시) → 두 줄 달리기 그림(누르면 그날 값)
  *    → 날마다(눌러서 펼침) → 두 법 → 이렇게 셌어요 · 빨강 = 늘어남 · 파랑 = 줄어듦 · 선 색은 먹(1등 법) · 옅은 먹(지금 법) — 늘고 줆과 섞지 않음 */
 export const DGY = '/su/data/su21-gyeon.json';
@@ -1731,7 +1731,7 @@ export async function vGyeon(X) {
   if (!G) return missPage(X, GY_T.h1, GY_T.none, true);
   const kids = [pageHead({kick: GY_T.kick, h1: GY_T.h1, seal: '겨', say: GY_T.say}), ...gySec(G),
     h('p', {class: 'sj-safe sj-sec', text: '지난 기록을 센 것이에요. 앞날을 맞히지 않아요. 사고팔기를 권하지 않아요.'}), recEnd(D ?? {asOf: G.asOf}, T, S)];
-  return frame({title: GY_T.h1, page: 'gyeon', kids, tab: 4, rec: 10, next: {href: '#/l/k', label: '칸도 볼까?'}, when: D});
+  return frame({title: GY_T.h1, page: 'gyeon', kids, tab: 6, next: {href: '#/l/k', label: '칸도 볼까?'}, when: D}); // 아래 탭 여섯째 「견줌」(주문 1208-1303 — 기록 갈래 줄 없음)
 }
 /** 기록 창 「물음 넷」(주문 1206-2154 · 사장님 2026-12-06(서울) 21:54 「응」 — 물음 「다음으로 이 판대로 기록 창을 만들까요?」의 답 · 고른 판 docs/design/rec-2026-12-06/order-2055.txt)
  *  아래 탭 「기록」(#/l/q) 첫 쪽 — 카드 다섯: ① 얼마 벌었나요?(큰 돈 · 앞 장날보다 · 판 것에서 · 들고 있는 것에서) ② 무엇을 샀나요? ③ 무엇을 팔았나요?(그날 판 것 · 가장 많이 번 것 · 가장 많이 잃은 것)

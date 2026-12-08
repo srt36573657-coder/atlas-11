@@ -301,7 +301,7 @@ html.sj-opening-calm::before, html.sj-opening-calm::after { animation: none; }
 #su .sj-nk { flex: none; font-family: var(--sj-serif); font-size: 1.0625rem; font-weight: 700; color: #DCEBE7; }
 #su .sj-next b { flex: 1 1 auto; min-width: 0; font-size: 1.125rem; font-weight: 800; line-height: 1.25; }
 #su .sj-next i { flex: none; font-style: normal; font-size: 1.5rem; }
-#su .sj-tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 31; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; padding: 5px max(6px, env(safe-area-inset-right, 0px)) calc(5px + env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px)); background: #F3F8F6; border-top: 1.5px solid #20323A; }
+#su .sj-tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 31; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; padding: 5px max(6px, env(safe-area-inset-right, 0px)) calc(5px + env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px)); background: #F3F8F6; border-top: 1.5px solid #20323A; }
 #su .sj-tab { display: flex; align-items: center; justify-content: center; min-height: 50px; min-width: 0; padding: 0 2px; border-radius: 3px; color: #20323A; font-family: var(--sj-sans); font-size: 1.0625rem; font-weight: 700; line-height: 1.15; text-align: center; text-decoration: none; white-space: nowrap; }
 #su .sj-tab.sj-cur { background: #20323A; color: #F3F8F6; font-weight: 800; }
 html.sj-on.su-lg #su .sj-tab { white-space: normal; font-size: 1rem; }
@@ -2224,7 +2224,7 @@ html.sj-on #su .sj-jh > .sj-jhk { flex: 1 0 100%; }
 html.sj-on #su .sj-jh > .sj-jht { flex: none; }
 html.sj-on #su .sj-jh > .sj-cheer { flex: 0 1 auto; margin: 4px 0 0 auto; }
 /* 탭 넷(잡스 판 · 주문 1128-0755 — 오늘 · 꾀 · 멈춤 · 기록 · 회사 찾기는 머리 줄 「⋯」) */
-html.sj-on #su .sj-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); } /* 탭 다섯(주문 1128-1501 · 16:09 「꾀 옆 그리고 멈춤 사이에 탭」) */
+html.sj-on #su .sj-tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); } /* 탭 여섯(주문 1208-1303 — 맨 끝 「견줌」) · 탭 다섯(주문 1128-1501 · 16:09 「꾀 옆 그리고 멈춤 사이에 탭」) */
 /* ── 잡스 판 안쪽 쪽들(주문 1128-0755 — 첫 쪽부터 마지막 쪽까지 같은 모양 · 샘플 1 꾀 화면) — 흰 판 · 쪽 이름은 큰 고딕 · 황토 이름표 · 칸 상자 대신 가는 줄
    쪽 머리 수채화 띠(꾸밈 · 그림 뜻 없는 배경)는 뺌 — 애플 공식 안내서 Delight 「Don't mistake delight for decoration」 · 그림 뜻이 붙은 그림은 그대로 ── */
 html.sj-on #su main.sj-page:not([data-page="sonja"]) { background-color: #FFFFFF; margin-top: 0; }
@@ -2904,3 +2904,4 @@ html.sj-on #su .sj-kwdv > span { min-width: 0; overflow-wrap: anywhere; }
 #su main[data-page="gyeon"] .sj-c6r .sj-res[data-st="dn"] > .sj-shp { background: #1565C0; border-color: #1565C0; color: #FFFFFF; }
 @media (max-width: 359px) { #su .sj-gycl { grid-template-columns: 1fr; } }
 html[lang="en"] #su main[data-page="gyeon"] .sj-seal-big { font-size: 1.5rem; overflow-wrap: normal; word-break: keep-all; } /* 영어판 도장 「VS」(주문 1208-0557) */
+@media (max-width: 370px) { html.sj-on #su .sj-tabs { gap: 0; padding-left: max(4px, env(safe-area-inset-left, 0px)); padding-right: max(4px, env(safe-area-inset-right, 0px)); } html.sj-on #su .sj-tab > span { letter-spacing: -0.06em; white-space: nowrap; } } /* 탭 여섯이 320 폭에서도 한 줄 · 칸마다 48 넘게 · 글씨 17 그대로(주문 1208-1303) */
