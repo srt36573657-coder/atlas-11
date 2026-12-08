@@ -1,3 +1,2 @@
-실패 [390] 화면 오류 0 — Failed to load resource: the server responded with a status of 403 ()
-느린 4G 첫 화면 — 가장 큰 칠함 688ms · 무하 큰 그림 679ms
-손자병법 두 길 검사 — 통과 1009 · 실패 1
+느린 4G 첫 화면 — 가장 큰 칠함 696ms · 무하 큰 그림 688ms
+손자병법 두 길 검사 — 통과 1010 · 실패 0

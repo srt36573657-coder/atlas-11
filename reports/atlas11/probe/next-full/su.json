@@ -1,17 +1,12 @@
 {
  "schema": "su-check-1",
- "at": "2026-12-07T22:44:52.496Z",
+ "at": "2026-12-07T23:26:12.122Z",
  "base": "https://aaa7377.com",
  "counts": {
-  "pass": 1009,
-  "fail": 1
+  "pass": 1010,
+  "fail": 0
  },
- "fails": [
-  [
-   "[390] 화면 오류 0",
-   "Failed to load resource: the server responded with a status of 403 ()"
-  ]
- ],
+ "fails": [],
  "m": {
   "data": {
    "fk": "g15",
@@ -26,26 +21,6 @@
    "listed": 2557,
    "board": "2026-12-07"
   },
-  "reopen": [
-   {
-    "hash": "#/c/029460",
-    "try": 1,
-    "status": 403,
-    "err": null,
-    "url": "https://aaa7377.com/su/?v=1796683537511#/c/029460",
-    "title": "aaa7377.com",
-    "body": "aaa7377.com\n\nWe are verifying your connection.\nThis will only take a few seconds.\n\nSecurity by Netlify\n\nChallenge ID: 01M99AY73Q0CVTQWBP9G0H6T8Q"
-   },
-   {
-    "hash": "#/l",
-    "try": 1,
-    "status": 403,
-    "err": null,
-    "url": "https://aaa7377.com/su/?v=1796683857491#/l",
-    "title": "aaa7377.com",
-    "body": "aaa7377.com\n\nWe are verifying your connection.\nThis will only take a few seconds.\n\nSecurity by Netlify\n\nChallenge ID: 01M99B7ZK0EZ17T4JXMDGYHEME"
-   }
-  ],
   "path": [
    {
     "h1": "오늘",
@@ -141,9 +116,9 @@
    "주식"
   ],
   "speed": {
-   "lcp": 688,
+   "lcp": 696,
    "cls": 0.66,
-   "pic": 679
+   "pic": 688
   },
   "white": {
    "light #/": {
@@ -1130,5 +1105,5 @@
    }
   }
  },
- "ok": false
+ "ok": true
 }
