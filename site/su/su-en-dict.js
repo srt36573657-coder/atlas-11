@@ -195,7 +195,7 @@ export const EX = Object.freeze({
 "팔 차례": "To sell",
 "사고팔": "Trades",
 "사고팔 차례": "What the paper money buys and sells", // 「사라」로 읽히던 꼴을 뺌(주문 1202-1248 ⑤ · 본질 3)
-"탭 — 오늘 · 꾀 · 사고팔 · 멈춤 · 기록": "Tabs — Today · Ploys · Trades · Pause · Records",
+"탭 — 오늘 · 꾀 · 사고팔 · 멈춤 · 기록 · 견줌": "Tabs — Today · Ploys · Trades · Pause · Records · Compare", /* 탭 여섯(주문 1208-1303) */
 "살 차례와 팔 차례": "To buy and to sell",
 "이 꾀 기록 없음": "No record for this ploy",
 "이날 고른 회사가 없어요.": "No companies were picked that day.",
@@ -1439,7 +1439,6 @@ export const EX = Object.freeze({
 "검사가 따로 처음부터 다시 세고 1만 번 맞대 봐요.": "A separate check recounts from scratch and compares 10,000 times.",
 /* 견줌(주문 1208-0557 · 기록 탭 맨 끝 갈래 #/l/g) — 지금 법과 1등 법을 같은 산 셈으로 나란히 · 연습 장부 = 1등 법 */
 "견줌": "Compare", "겨": "VS", "가짜 돈 기록장 · 견줌": "Play-money ledger · Compare", "칸도 볼까?": "See the replay too?",
-"기록 갈래 — 한눈에 · 두 장부 · 기록장 · 돈 셈 · 따져 보기 · 일지 · 산 회사 · 판 회사 · 파는 줄 · 칸 · 견줌": "Record sections — Overview · Two ledgers · Ledger · Settlement · Analysis · Journal · Held stocks · Sold stocks · Sell lines · Replay · Compare",
 "같은 날 산 것을 두 법으로 팔았다면 누가 더 버는지 나란히 봐요. 사고팔기를 권하지 않아요.": "Side by side: if the same buys were sold under two rules, which earns more. This is not advice to buy or sell.",
 "견줌 셈이 아직 없어요. 잠시 뒤 다시 열어 주세요.": "The comparison is not ready yet. Please open it again shortly.",
 "지금 법": "Current rule", "1등 법": "First-place rule", "앞서요": "Ahead", "두 법이 같아요.": "The two rules are even.", "같아요": "Even", "차이": "Gap",
