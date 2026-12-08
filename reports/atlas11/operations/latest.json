@@ -1,88 +1,88 @@
 {
   "schema": "atlas11-operation-3",
-  "at": "2026-12-07T08:15:55Z",
-  "dayKST": "2026-12-07",
+  "at": "2026-12-08T08:14:00Z",
+  "dayKST": "2026-12-08",
   "status": "partial",
   "exitCode": 2,
   "steps": [
     {
       "step": "1_calendar",
-      "startedAt": "2026-12-07T08:15:55.686Z",
+      "startedAt": "2026-12-08T08:14:00.810Z",
       "status": "ok",
-      "durationMs": 245,
+      "durationMs": 33,
       "session": true,
       "afterClose": true,
-      "day": "2026-12-07",
-      "cutoff": "2026-12-07"
+      "day": "2026-12-08",
+      "cutoff": "2026-12-08"
     },
     {
       "step": "2_collect",
-      "startedAt": "2026-12-07T08:15:55.931Z",
+      "startedAt": "2026-12-08T08:14:00.843Z",
       "status": "ok",
-      "durationMs": 215813,
+      "durationMs": 220052,
       "attempted": true,
       "observations": 364,
       "errors": 8,
-      "recordId": "collection-68f71659a0b14e86"
+      "recordId": "collection-a23c3f38390af255"
     },
     {
       "step": "3_validate_store",
-      "startedAt": "2026-12-07T08:19:31.744Z",
+      "startedAt": "2026-12-08T08:17:40.895Z",
       "status": "ok",
-      "durationMs": 8324,
+      "durationMs": 8772,
       "changed": true,
       "confirmedToday": 364,
       "actualAsOf": "2026-10-01",
-      "inputSnapshotSHA256": "c8af225cd35f9fae76d5967a86aebc39f558d7438bba2e599dfad9e8da61802d"
+      "inputSnapshotSHA256": "1b496f70b645f33ae2dfdeef9c26da3b9b0494b923d3f6890d059843b69e0592"
     },
     {
       "step": "5_record_view",
-      "startedAt": "2026-12-07T08:19:40.069Z",
+      "startedAt": "2026-12-08T08:17:49.669Z",
       "view": {
-        "boardId": "board-2026-12-07-484a9705",
-        "asOf": "2026-12-07",
+        "boardId": "board-2026-12-08-93465f76",
+        "asOf": "2026-12-08",
         "companies": 365,
         "files": 368,
         "dir": "public/data/atlas11/view",
         "universeNext": null,
-        "bytes": 2984757,
+        "bytes": 2992971,
         "similar": [
-          "한올바이오파마",
+          "드림시큐리티",
           "미래에셋벤처투자",
-          "쎄트렉아이",
           "티엘비",
-          "엘티씨",
-          "세아베스틸지주",
-          "현대오토에버"
+          "쎄트렉아이",
+          "현대오토에버",
+          "한올바이오파마",
+          "세아베스틸지주"
         ],
-        "moves": "2026-12-03 → 2026-12-04",
+        "moves": "2026-12-04 → 2026-12-07",
         "evening": null,
         "lead6": {
           "groups": 15,
           "companies": 73,
-          "both": 38,
-          "index": "코스피 2026-12-07 -42.7%"
+          "both": 39,
+          "index": "코스피 2026-12-08 -41.5%"
         },
         "market": {
           "file": "public/data/atlas11/market/KOSPI.json",
           "added": [
-            "2026-12-07"
+            "2026-12-08"
           ],
           "mismatch": []
         },
         "changelog": {
-          "file": "reports/atlas11/changelog/data-kr/kr-20261207T171555.json",
+          "file": "reports/atlas11/changelog/data-kr/kr-20261208T171400.json",
           "wrote": true,
-          "title": "12월 7일(월) 종가로 판을 새로 만듦"
+          "title": "12월 8일(화) 종가로 판을 새로 만듦"
         },
         "issue": {
-          "file": "reports/atlas11/changelog/data-kr/issue-kr-20261207T171555.json",
+          "file": "reports/atlas11/changelog/data-kr/issue-kr-20261208T171400.json",
           "wrote": true,
-          "title": "12월 7일(월) 한국 장 이슈"
+          "title": "12월 8일(화) 한국 장 이슈"
         }
       },
       "status": "ok",
-      "durationMs": 2011
+      "durationMs": 2200
     }
   ],
   "runtime": {
@@ -91,10 +91,10 @@
     "event": "workflow_dispatch",
     "workflow": "atlas11-daily",
     "repository": "srt36573657-coder/atlas-11",
-    "runId": "47778242056",
+    "runId": "48017095944",
     "runAttempt": "1",
-    "runUrl": "https://github.com/srt36573657-coder/atlas-11/actions/runs/47778242056",
-    "commit": "bff68fc6a1fe02e8ee839a9511747da5c82546ce",
+    "runUrl": "https://github.com/srt36573657-coder/atlas-11/actions/runs/48017095944",
+    "commit": "a4a20abcc2cf578552404e37451285b18b25fb66",
     "serverInstalled": true,
     "scheduledRun": false
   },
@@ -103,11 +103,11 @@
   "prediction": "off",
   "warnings": [],
   "universeId": "u2-n365-v2-2026-12-02",
-  "day": "2026-12-07",
+  "day": "2026-12-08",
   "session": true,
   "afterClose": true,
   "calendarGate": {
-    "day": "2026-12-07",
+    "day": "2026-12-08",
     "status": "await_final_provider_close",
     "regularClose": "15:30",
     "mayCollectFinalClose": true,
@@ -115,7 +115,7 @@
     "targetDeadline": "16:00",
     "beforeTargetDeadline": false
   },
-  "cutoff": "2026-12-07",
+  "cutoff": "2026-12-08",
   "deadlineKST": "16:00",
   "previousActualAsOf": "2026-10-01",
   "collection": {
@@ -127,12 +127,6 @@
         "code": "DAY_MISSING",
         "stockCode": "065710",
         "day": "2026-12-04",
-        "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
-      },
-      {
-        "code": "DAY_MISSING",
-        "stockCode": "066790",
-        "day": "2026-11-27",
         "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
       },
       {
@@ -166,9 +160,15 @@
         "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
       },
       {
-        "code": "TODAY_NOT_FINAL",
+        "code": "DAY_MISSING",
         "stockCode": "066790",
         "day": "2026-12-07",
+        "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
+      },
+      {
+        "code": "TODAY_NOT_FINAL",
+        "stockCode": "066790",
+        "day": "2026-12-08",
         "message": "종가 단일가 봉(15:30 ~ 15:39)이 아직 없음"
       }
     ],
@@ -180,12 +180,12 @@
       "finalizedToday": 364,
       "crossChecked": 364,
       "requests": 736,
-      "durationMs": 215796,
+      "durationMs": 220021,
       "corporateActionAdjusted": []
     },
-    "durationMs": 215796
+    "durationMs": 220021
   },
-  "collectionRecordId": "collection-68f71659a0b14e86",
+  "collectionRecordId": "collection-a23c3f38390af255",
   "inputChanged": true,
   "actualAsOf": "2026-10-01",
   "freshStocks": 364,
@@ -556,11 +556,11 @@
     "475150",
     "900290"
   ],
-  "inputSnapshotSHA256": "c8af225cd35f9fae76d5967a86aebc39f558d7438bba2e599dfad9e8da61802d",
+  "inputSnapshotSHA256": "1b496f70b645f33ae2dfdeef9c26da3b9b0494b923d3f6890d059843b69e0592",
   "unconfirmedCodes": [
     "066790"
   ],
   "expectedStocks": 365,
-  "incompleteReason": "오늘(2026-12-07) 확정 종가 364/365 · 다음 시도에서 다시 받음",
-  "finishedAt": "2026-12-07T08:19:42.080Z"
+  "incompleteReason": "오늘(2026-12-08) 확정 종가 364/365 · 다음 시도에서 다시 받음",
+  "finishedAt": "2026-12-08T08:17:51.869Z"
 }
