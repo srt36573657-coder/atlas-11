@@ -1,6 +1,6 @@
 {
  "schema": "godori-verify2-1",
- "at": "2026-12-08T00:45:54Z",
+ "at": "2026-12-08T02:40:45Z",
  "version": "gdr-v2",
  "by": "G4x verify2.py (결정표만 · 만든 쪽 코드 안 엶)",
  "readings": [
@@ -62,12 +62,12 @@
   "gdr": {
    "path": "site/next/data/gdr.json",
    "error": null,
-   "sha256": "a23daa79a5aa34c6214f8d03e9568df0fa27909bea9f830ed70f2f193930ddad"
+   "sha256": "6a827217f7c5f924fdb37c152cf7d709dbabbc217ae8d329ff2176e469c3a6a6"
   },
   "gates": {
    "path": "site/next/data/gates.json",
    "error": null,
-   "sha256": "f702ea02b7dbd841169fb3af58c19e5228c16f88ae66619c78b6b71d92acaec0"
+   "sha256": "215a7d793ec24548389786c962aba1715809547e4fa714e175fdc78a6b999e7c"
   },
   "private": {
    "path": "/home/runner/work/_temp/gdr/private.json",
@@ -91,23 +91,23 @@
    "outThin": 1761,
    "outThinQ": 40,
    "outHalt": 1,
-   "outList": 0,
-   "listQ": 795,
-   "afterOut": 795,
+   "outList": 4,
+   "listQ": 791,
+   "afterOut": 791,
    "g1": 233,
    "g2": 517,
    "g3": 39,
-   "g4": 653,
+   "g4": 652,
    "g5": 110,
    "passAll": 0,
    "cutInd": 0,
    "cutBig": 0,
    "picked": 0,
    "cash": 100.0,
-   "loss3": 786,
+   "loss3": 782,
    "why": "lists"
   },
-  "loss3Years": 786,
+  "loss3Years": 782,
   "status": {
    "lists": "partial",
    "quarters": "ok"
@@ -380,8 +380,8 @@
    "detail": [
     1761,
     1,
-    0,
-    795,
+    4,
+    791,
     2557
    ]
   },
@@ -398,20 +398,20 @@
   "outThin": 1761,
   "outThinQ": 40,
   "outHalt": 1,
-  "outList": 0,
-  "listQ": 795,
-  "afterOut": 795,
+  "outList": 4,
+  "listQ": 791,
+  "afterOut": 791,
   "g1": 233,
   "g2": 517,
   "g3": 39,
-  "g4": 653,
+  "g4": 652,
   "g5": 110,
   "passAll": 0,
   "cutInd": 0,
   "cutBig": 0,
   "picked": 0,
   "cash": 100,
-  "loss3": 786,
+  "loss3": 782,
   "why": "lists"
  },
  "compared": 2693,
@@ -421,9 +421,9 @@
  "ok": true,
  "exit": 0,
  "secs": {
-  "readBundle": 2.4,
-  "build": 1.4,
-  "recount": 0.6,
-  "total": 4.4
+  "readBundle": 2.5,
+  "build": 1.8,
+  "recount": 0.7,
+  "total": 5.0
  }
 }
