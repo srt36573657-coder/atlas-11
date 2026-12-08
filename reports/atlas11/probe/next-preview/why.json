@@ -1,11 +1,11 @@
 {
  "schema": "atlas11-next-why-4",
- "when": "2026-12-07T21:59:08.654Z",
+ "when": "2026-12-08T04:32:37.882Z",
  "base": "http://127.0.0.1:8826",
  "path": "/next/?dev=1",
  "all": true,
  "quick": false,
- "gdrAsOf": "2026-12-04",
+ "gdrAsOf": "2026-12-07",
  "gdrVersion": "gdr-v2",
  "picks": 0,
  "stocks": {
@@ -17,12 +17,12 @@
  },
  "laterDays": {
   "in": [
-   "2026-11-09",
-   "2026-12-07"
+   "2026-11-10",
+   "2026-12-08"
   ],
   "out": [
-   "2026-09-04",
-   "2026-10-07"
+   "2026-09-07",
+   "2026-10-08"
   ]
  },
  "accept": {
@@ -34,7 +34,7 @@
    "coFiles": 2557,
    "coMissing": 0,
    "rowsChecked": 10,
-   "fileRows": 858
+   "fileRows": 859
   },
   "taps": {
    "모두 초록": 23,
@@ -73,12 +73,12 @@
   "leftScreens": 113
  },
  "timing": {
-  "flowMs": 930,
+  "flowMs": 873,
   "taps": 23,
   "qTaps": 22,
   "qTapsOneTap1018": 11
  },
- "sec": 65,
+ "sec": 53,
  "counts": {
   "gdr-v2 — 공개 파일에 팔 선 없음([9] 1) · gdr.json 팔 선 맞대기 건너뜀": 1,
   "맞댄 시작 화면": 70,
