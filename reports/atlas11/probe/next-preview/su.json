@@ -1,0 +1,1063 @@
+{
+ "schema": "su-check-1",
+ "at": "2026-12-09T05:55:19.064Z",
+ "base": "http://127.0.0.1:8826",
+ "counts": {
+  "pass": 954,
+  "fail": 4
+ },
+ "fails": [
+  [
+   "㊽ 390 가) 회사 줄 값 꺾은선 — 꾀 사고판 회사 · 산 회사 · 판 회사 줄마다 산 날부터 판 날까지 종가(점 수 = 자료) · 산 값 점선 · 오름 빨강 · 내림 파랑 · 하나뿐이면 없음 · 넘침 0 · 오류 0",
+   "#/l/b rows 0 wide true []"
+  ],
+  [
+   "㊽ 320 가) 회사 줄 값 꺾은선 — 꾀 사고판 회사 · 산 회사 · 판 회사 줄마다 산 날부터 판 날까지 종가(점 수 = 자료) · 산 값 점선 · 오름 빨강 · 내림 파랑 · 하나뿐이면 없음 · 넘침 0 · 오류 0",
+   "#/l/b rows 0 wide true []"
+  ],
+  [
+   "㊾ 390 가) 영어판 — 맨 위 「한국어 · 영어」 탭(48 · 17 · 눌림) · 영어를 누르면 한눈에 · 꾀 사고판 회사 · 산 회사 · 판 회사 · 7단에 한국어 글 0 · 쪽 이름 영어 · 넘침 0 · 「한국어」로 돌아옴 · 오류 0",
+   "{\"hh\":\"#/l/b\",\"lang\":\"en\",\"title\":\"Held stocks · Sun Tzu\",\"left\":[\"지금 값으로 모두 그대로예요\",\"지금 들고 있는 회사가 없어요.\"],\"wide\":true,\"t\":[{\"l\":\"ko\",\"t\":\"Korean\",\"on\":\"false\",\"h\":48,\"fs\":17},{\"l\":\"en\",\"t\":\"English\",\"on\":\"true\",\"h\":48,\"fs\":17}]} []"
+  ],
+  [
+   "㊾ 320 가) 영어판 — 맨 위 「한국어 · 영어」 탭(48 · 17 · 눌림) · 영어를 누르면 한눈에 · 꾀 사고판 회사 · 산 회사 · 판 회사 · 7단에 한국어 글 0 · 쪽 이름 영어 · 넘침 0 · 「한국어」로 돌아옴 · 오류 0",
+   "{\"hh\":\"#/l/b\",\"lang\":\"en\",\"title\":\"Held stocks · Sun Tzu\",\"left\":[\"지금 값으로 모두 그대로예요\",\"지금 들고 있는 회사가 없어요.\"],\"wide\":true,\"t\":[{\"l\":\"ko\",\"t\":\"Korean\",\"on\":\"false\",\"h\":48,\"fs\":17},{\"l\":\"en\",\"t\":\"English\",\"on\":\"true\",\"h\":48,\"fs\":17}]} []"
+  ]
+ ],
+ "m": {
+  "data": {
+   "fk": "g01",
+   "fc": null,
+   "sun": false
+  },
+  "home": {
+   "screens": 1.78,
+   "links": 20
+  },
+  "t21": {
+   "listed": 2557,
+   "board": "2026-11-06"
+  },
+  "path": [
+   {
+    "h1": "오늘",
+    "page": "sonja",
+    "kids": [
+     "sj-jh",
+     "sj-jkk",
+     "sj-jst",
+     "sj-mkt",
+     "sj-mind",
+     "sj-jend",
+     "sj-jmore",
+     "sj-more",
+     "sj-jsafe",
+     "sj-end"
+    ],
+    "seals": 0,
+    "hard": 3,
+    "hardWords": "코스피,코스닥,주식"
+   },
+   {
+    "h1": "몰래 바다 건너기",
+    "page": "kkoe",
+    "kids": [
+     "sj-ph",
+     "sj-kway",
+     "sj-krec",
+     "sj-kco",
+     "sj-kst",
+     "sj-kpn",
+     "sj-end"
+    ],
+    "seals": 0,
+    "hard": 1,
+    "hardWords": "주식"
+   },
+   {
+    "h1": "왜 사?",
+    "page": "why",
+    "kids": [
+     "sj-ph",
+     "sj-two",
+     "sj-act",
+     "sj-body",
+     "sj-figs",
+     "sj-whymore",
+     "sj-end"
+    ],
+    "seals": 0,
+    "hard": 0,
+    "hardWords": ""
+   },
+   {
+    "h1": "내 매매일지",
+    "page": "journal",
+    "kids": [
+     "sj-ph",
+     "sj-two",
+     "sj-act",
+     "sj-body",
+     "sj-figs",
+     "sj-whymore",
+     "sj-end"
+    ],
+    "seals": 0,
+    "hard": 2,
+    "hardWords": "코스피,주식"
+   }
+  ],
+  "hard": 6,
+  "hardWords": [
+   "코스피",
+   "코스닥",
+   "주식"
+  ],
+  "speed": {
+   "lcp": 2396,
+   "cls": 0.64,
+   "pic": 2390
+  },
+  "white": {
+   "light #/": {
+    "sj": true,
+    "body": "rgb(243, 248, 246)",
+    "top": "rgb(255, 255, 255)",
+    "dock": "rgba(0, 0, 0, 0)",
+    "tabs": "rgb(255, 255, 255)",
+    "h1": "rgb(29, 29, 31)",
+    "frame": "none",
+    "orn": 0,
+    "cover": 0,
+    "tc": [
+     "#F3F8F6"
+    ]
+   },
+   "light #/k": {
+    "sj": true,
+    "body": "rgb(243, 248, 246)",
+    "top": "rgb(255, 255, 255)",
+    "dock": "rgba(0, 0, 0, 0)",
+    "tabs": "rgb(255, 255, 255)",
+    "h1": "rgb(32, 50, 58)",
+    "frame": "none",
+    "orn": 0,
+    "old": 0,
+    "cover": 0,
+    "tc": [
+     "#F3F8F6"
+    ]
+   },
+   "light #/k/g01": {
+    "sj": true,
+    "body": "rgb(243, 248, 246)",
+    "top": "rgb(255, 255, 255)",
+    "dock": "rgba(0, 0, 0, 0)",
+    "tabs": "rgb(255, 255, 255)",
+    "h1": "rgb(32, 50, 58)",
+    "frame": "none",
+    "orn": 0,
+    "old": 0,
+    "cover": 0,
+    "tc": [
+     "#F3F8F6"
+    ]
+   },
+   "light #/r/t": {
+    "sj": true,
+    "body": "rgb(243, 248, 246)",
+    "top": "rgb(255, 255, 255)",
+    "dock": "rgba(0, 0, 0, 0)",
+    "tabs": "rgb(255, 255, 255)",
+    "h1": "rgb(32, 50, 58)",
+    "frame": "none",
+    "orn": 0,
+    "old": 0,
+    "cover": 0,
+    "tc": [
+     "#F3F8F6"
+    ]
+   },
+   "light #/q": {
+    "sj": true,
+    "body": "rgb(243, 248, 246)",
+    "top": "rgb(255, 255, 255)",
+    "dock": "rgba(0, 0, 0, 0)",
+    "tabs": "rgb(255, 255, 255)",
+    "h1": "rgb(32, 50, 58)",
+    "frame": "none",
+    "orn": 0,
+    "old": 0,
+    "cover": 0,
+    "tc": [
+     "#F3F8F6"
+    ]
+   },
+   "light #/j": {
+    "sj": true,
+    "body": "rgb(243, 248, 246)",
+    "top": "rgb(255, 255, 255)",
+    "dock": "rgba(0, 0, 0, 0)",
+    "tabs": "rgb(255, 255, 255)",
+    "h1": "rgb(32, 50, 58)",
+    "frame": "none",
+    "orn": 0,
+    "old": 0,
+    "cover": 0,
+    "tc": [
+     "#F3F8F6"
+    ]
+   },
+   "dark #/": {
+    "sj": true,
+    "body": "rgb(243, 248, 246)",
+    "top": "rgb(255, 255, 255)",
+    "dock": "rgba(0, 0, 0, 0)",
+    "tabs": "rgb(255, 255, 255)",
+    "h1": "rgb(29, 29, 31)",
+    "frame": "none",
+    "orn": 0,
+    "cover": 0,
+    "tc": [
+     "#F3F8F6"
+    ]
+   },
+   "dark #/k": {
+    "sj": true,
+    "body": "rgb(243, 248, 246)",
+    "top": "rgb(255, 255, 255)",
+    "dock": "rgba(0, 0, 0, 0)",
+    "tabs": "rgb(255, 255, 255)",
+    "h1": "rgb(32, 50, 58)",
+    "frame": "none",
+    "orn": 0,
+    "old": 0,
+    "cover": 0,
+    "tc": [
+     "#F3F8F6"
+    ]
+   },
+   "dark #/k/g01": {
+    "sj": true,
+    "body": "rgb(243, 248, 246)",
+    "top": "rgb(255, 255, 255)",
+    "dock": "rgba(0, 0, 0, 0)",
+    "tabs": "rgb(255, 255, 255)",
+    "h1": "rgb(32, 50, 58)",
+    "frame": "none",
+    "orn": 0,
+    "old": 0,
+    "cover": 0,
+    "tc": [
+     "#F3F8F6"
+    ]
+   },
+   "dark #/r/t": {
+    "sj": true,
+    "body": "rgb(243, 248, 246)",
+    "top": "rgb(255, 255, 255)",
+    "dock": "rgba(0, 0, 0, 0)",
+    "tabs": "rgb(255, 255, 255)",
+    "h1": "rgb(32, 50, 58)",
+    "frame": "none",
+    "orn": 0,
+    "old": 0,
+    "cover": 0,
+    "tc": [
+     "#F3F8F6"
+    ]
+   },
+   "dark #/q": {
+    "sj": true,
+    "body": "rgb(243, 248, 246)",
+    "top": "rgb(255, 255, 255)",
+    "dock": "rgba(0, 0, 0, 0)",
+    "tabs": "rgb(255, 255, 255)",
+    "h1": "rgb(32, 50, 58)",
+    "frame": "none",
+    "orn": 0,
+    "old": 0,
+    "cover": 0,
+    "tc": [
+     "#F3F8F6"
+    ]
+   },
+   "dark #/j": {
+    "sj": true,
+    "body": "rgb(243, 248, 246)",
+    "top": "rgb(255, 255, 255)",
+    "dock": "rgba(0, 0, 0, 0)",
+    "tabs": "rgb(255, 255, 255)",
+    "h1": "rgb(32, 50, 58)",
+    "frame": "none",
+    "orn": 0,
+    "old": 0,
+    "cover": 0,
+    "tc": [
+     "#F3F8F6"
+    ]
+   }
+  },
+  "fresh": {
+   "same": 1,
+   "after": 2,
+   "lost": 2,
+   "at": "#/"
+  },
+  "live": {
+   "asked": 0,
+   "first": "none",
+   "sub": 0
+  },
+  "old": {
+   "light /next/?su=guide#/find": {
+    "cls": "m4 white space su-jobs su-wrapped",
+    "body": "rgb(232, 241, 238)",
+    "view": "rgb(232, 241, 238)",
+    "top": "rgb(232, 241, 238)",
+    "bar": "rgb(232, 241, 238)",
+    "frame": "normal",
+    "tc": [
+     "#E8F1EE"
+    ],
+    "darkMax": 0,
+    "darkSel": "",
+    "low": [],
+    "lowN": 0
+   },
+   "light /next/?su=guide#/gift": {
+    "cls": "m4 white space su-jobs su-wrapped",
+    "body": "rgb(232, 241, 238)",
+    "view": "rgb(232, 241, 238)",
+    "top": "rgb(232, 241, 238)",
+    "bar": "rgb(232, 241, 238)",
+    "frame": "normal",
+    "tc": [
+     "#E8F1EE"
+    ],
+    "darkMax": 0,
+    "darkSel": "",
+    "low": [],
+    "lowN": 0
+   },
+   "light /next/?su=guest#/share": {
+    "cls": "m4 white space su-jobs su-wrapped home",
+    "body": "rgb(232, 241, 238)",
+    "view": "rgb(232, 241, 238)",
+    "top": "rgb(232, 241, 238)",
+    "bar": "rgb(232, 241, 238)",
+    "frame": "normal",
+    "tc": [
+     "#E8F1EE"
+    ],
+    "darkMax": 0.012,
+    "darkSel": "a.nh-mans",
+    "low": [],
+    "lowN": 0
+   },
+   "light /next/?su=stop#/me": {
+    "cls": "m4 white space su-jobs su-wrapped",
+    "body": "rgb(232, 241, 238)",
+    "view": "rgb(232, 241, 238)",
+    "top": "rgb(232, 241, 238)",
+    "bar": "rgb(232, 241, 238)",
+    "frame": "normal",
+    "tc": [
+     "#E8F1EE"
+    ],
+    "darkMax": 0.014,
+    "darkSel": "b.hpi-b.b1",
+    "low": [],
+    "lowN": 0
+   },
+   "light /next/?su=guide#/": {
+    "cls": "m4 white home space su-jobs su-wrapped",
+    "body": "rgb(232, 241, 238)",
+    "view": "rgb(232, 241, 238)",
+    "top": "rgb(232, 241, 238)",
+    "bar": "rgb(232, 241, 238)",
+    "frame": "normal",
+    "tc": [
+     "#E8F1EE"
+    ],
+    "darkMax": 0.012,
+    "darkSel": "a.nh-mans",
+    "low": [],
+    "lowN": 0
+   },
+   "light /next/?su=back#/jinhwa": {
+    "cls": "m4 white space su-jobs su-wrapped",
+    "body": "rgb(232, 241, 238)",
+    "view": "rgb(232, 241, 238)",
+    "top": "rgb(232, 241, 238)",
+    "bar": "rgb(232, 241, 238)",
+    "frame": "normal",
+    "tc": [
+     "#E8F1EE"
+    ],
+    "darkMax": 0,
+    "darkSel": "",
+    "low": [],
+    "lowN": 0
+   },
+   "light /next/?su=back#/help": {
+    "cls": "m4 white space su-jobs su-wrapped",
+    "body": "rgb(232, 241, 238)",
+    "view": "rgb(232, 241, 238)",
+    "top": "rgb(232, 241, 238)",
+    "bar": "rgb(232, 241, 238)",
+    "frame": "normal",
+    "tc": [
+     "#E8F1EE"
+    ],
+    "darkMax": 0.012,
+    "darkSel": "button.hp-vb",
+    "low": [],
+    "lowN": 0
+   },
+   "light /hello.html?su=guest": {
+    "cls": "su-jobs su-wrapped",
+    "body": "rgb(232, 241, 238)",
+    "view": null,
+    "top": null,
+    "bar": "rgb(232, 241, 238)",
+    "frame": "normal",
+    "tc": [
+     "#E8F1EE"
+    ],
+    "darkMax": 0.026,
+    "darkSel": "a.hp-go",
+    "low": [],
+    "lowN": 0
+   },
+   "light /su/privacy.html": {
+    "cls": "su-jobs su-wrapped",
+    "body": "rgb(232, 241, 238)",
+    "view": null,
+    "top": null,
+    "bar": "rgb(232, 241, 238)",
+    "frame": "normal",
+    "tc": [
+     "#E8F1EE"
+    ],
+    "darkMax": 0,
+    "darkSel": "",
+    "low": [],
+    "lowN": 0
+   },
+   "dark /next/?su=guide#/find": {
+    "cls": "m4 white space su-jobs su-wrapped",
+    "body": "rgb(232, 241, 238)",
+    "view": "rgb(232, 241, 238)",
+    "top": "rgb(232, 241, 238)",
+    "bar": "rgb(232, 241, 238)",
+    "frame": "normal",
+    "tc": [
+     "#E8F1EE"
+    ],
+    "darkMax": 0,
+    "darkSel": "",
+    "low": [],
+    "lowN": 0
+   },
+   "dark /next/?su=guide#/gift": {
+    "cls": "m4 white space su-jobs su-wrapped",
+    "body": "rgb(232, 241, 238)",
+    "view": "rgb(232, 241, 238)",
+    "top": "rgb(232, 241, 238)",
+    "bar": "rgb(232, 241, 238)",
+    "frame": "normal",
+    "tc": [
+     "#E8F1EE"
+    ],
+    "darkMax": 0,
+    "darkSel": "",
+    "low": [],
+    "lowN": 0
+   },
+   "dark /next/?su=guest#/share": {
+    "cls": "m4 white space su-jobs su-wrapped home",
+    "body": "rgb(232, 241, 238)",
+    "view": "rgb(232, 241, 238)",
+    "top": "rgb(232, 241, 238)",
+    "bar": "rgb(232, 241, 238)",
+    "frame": "normal",
+    "tc": [
+     "#E8F1EE"
+    ],
+    "darkMax": 0.012,
+    "darkSel": "a.nh-mans",
+    "low": [],
+    "lowN": 0
+   },
+   "dark /next/?su=stop#/me": {
+    "cls": "m4 white space su-jobs su-wrapped",
+    "body": "rgb(232, 241, 238)",
+    "view": "rgb(232, 241, 238)",
+    "top": "rgb(232, 241, 238)",
+    "bar": "rgb(232, 241, 238)",
+    "frame": "normal",
+    "tc": [
+     "#E8F1EE"
+    ],
+    "darkMax": 0.014,
+    "darkSel": "b.hpi-b.b1",
+    "low": [],
+    "lowN": 0
+   },
+   "dark /next/?su=guide#/": {
+    "cls": "m4 white home space su-jobs su-wrapped",
+    "body": "rgb(232, 241, 238)",
+    "view": "rgb(232, 241, 238)",
+    "top": "rgb(232, 241, 238)",
+    "bar": "rgb(232, 241, 238)",
+    "frame": "normal",
+    "tc": [
+     "#E8F1EE"
+    ],
+    "darkMax": 0.012,
+    "darkSel": "a.nh-mans",
+    "low": [],
+    "lowN": 0
+   },
+   "dark /next/?su=back#/jinhwa": {
+    "cls": "m4 white space su-jobs su-wrapped",
+    "body": "rgb(232, 241, 238)",
+    "view": "rgb(232, 241, 238)",
+    "top": "rgb(232, 241, 238)",
+    "bar": "rgb(232, 241, 238)",
+    "frame": "normal",
+    "tc": [
+     "#E8F1EE"
+    ],
+    "darkMax": 0,
+    "darkSel": "",
+    "low": [],
+    "lowN": 0
+   },
+   "dark /next/?su=back#/help": {
+    "cls": "m4 white space su-jobs su-wrapped",
+    "body": "rgb(232, 241, 238)",
+    "view": "rgb(232, 241, 238)",
+    "top": "rgb(232, 241, 238)",
+    "bar": "rgb(232, 241, 238)",
+    "frame": "normal",
+    "tc": [
+     "#E8F1EE"
+    ],
+    "darkMax": 0.012,
+    "darkSel": "button.hp-vb",
+    "low": [],
+    "lowN": 0
+   },
+   "dark /hello.html?su=guest": {
+    "cls": "su-jobs su-wrapped",
+    "body": "rgb(232, 241, 238)",
+    "view": null,
+    "top": null,
+    "bar": "rgb(232, 241, 238)",
+    "frame": "normal",
+    "tc": [
+     "#E8F1EE"
+    ],
+    "darkMax": 0.026,
+    "darkSel": "a.hp-go",
+    "low": [],
+    "lowN": 0
+   },
+   "dark /su/privacy.html": {
+    "cls": "su-jobs su-wrapped",
+    "body": "rgb(232, 241, 238)",
+    "view": null,
+    "top": null,
+    "bar": "rgb(232, 241, 238)",
+    "frame": "normal",
+    "tc": [
+     "#E8F1EE"
+    ],
+    "darkMax": 0,
+    "darkSel": "",
+    "low": [],
+    "lowN": 0
+   },
+   "direct light /next/#/sage": {
+    "cls": "m4 white space su-jobs pg-sage",
+    "body": "rgb(255, 255, 255)",
+    "view": "rgb(253, 249, 245)",
+    "top": "rgb(255, 255, 255)",
+    "bar": null,
+    "frame": "normal",
+    "tc": [
+     "#FFFFFF"
+    ],
+    "darkMax": 0.047,
+    "darkSel": "button.sg-allb",
+    "low": [],
+    "lowN": 0,
+    "tabs": "rgb(255, 255, 255)"
+   },
+   "direct light /next/#/roman": {
+    "cls": "m4 white space su-jobs pg-roman",
+    "body": "rgb(255, 255, 255)",
+    "view": "rgb(253, 249, 245)",
+    "top": "rgb(255, 255, 255)",
+    "bar": null,
+    "frame": "normal",
+    "tc": [
+     "#FFFFFF"
+    ],
+    "darkMax": 0.041,
+    "darkSel": "button.rm-allb",
+    "low": [],
+    "lowN": 0,
+    "tabs": "rgb(255, 255, 255)"
+   },
+   "direct light /next/#/why": {
+    "cls": "m4 white space su-jobs pg-why",
+    "body": "rgb(255, 255, 255)",
+    "view": "rgb(255, 255, 255)",
+    "top": "rgb(255, 255, 255)",
+    "bar": null,
+    "frame": "normal",
+    "tc": [
+     "#FFFFFF"
+    ],
+    "darkMax": 0.05,
+    "darkSel": "button.wy-go",
+    "low": [],
+    "lowN": 0,
+    "tabs": "rgb(255, 255, 255)"
+   },
+   "direct light /next/#/": {
+    "cls": "m4 white space su-jobs home",
+    "body": "rgb(255, 255, 255)",
+    "view": "rgb(255, 255, 255)",
+    "top": "rgb(255, 255, 255)",
+    "bar": null,
+    "frame": "normal",
+    "tc": [
+     "#FFFFFF"
+    ],
+    "darkMax": 0.012,
+    "darkSel": "a.nh-mans",
+    "low": [],
+    "lowN": 0,
+    "tabs": "rgb(255, 255, 255)"
+   },
+   "direct light /next/#/jinhwa": {
+    "cls": "m4 white space su-jobs",
+    "body": "rgb(255, 255, 255)",
+    "view": "rgb(255, 255, 255)",
+    "top": "rgb(255, 255, 255)",
+    "bar": null,
+    "frame": "normal",
+    "tc": [
+     "#FFFFFF"
+    ],
+    "darkMax": 0,
+    "darkSel": "",
+    "low": [],
+    "lowN": 0,
+    "tabs": "rgb(255, 255, 255)"
+   },
+   "direct light /hello.html": {
+    "cls": "su-jobs",
+    "body": "rgb(255, 255, 255)",
+    "view": null,
+    "top": null,
+    "bar": null,
+    "frame": "normal",
+    "tc": [
+     "#FFFFFF"
+    ],
+    "darkMax": 0.026,
+    "darkSel": "a.hp-go",
+    "low": [],
+    "lowN": 0,
+    "tabs": "rgb(255, 255, 255)"
+   },
+   "direct light /letter.html": {
+    "cls": "su-jobs",
+    "body": "rgb(255, 255, 255)",
+    "view": null,
+    "top": null,
+    "bar": null,
+    "frame": "normal",
+    "tc": [
+     "#FFFFFF"
+    ],
+    "darkMax": 0,
+    "darkSel": "",
+    "low": [],
+    "lowN": 0,
+    "tabs": "rgb(255, 255, 255)"
+   },
+   "direct light /invite.html": {
+    "cls": "su-jobs",
+    "body": "rgb(255, 255, 255)",
+    "view": null,
+    "top": null,
+    "bar": null,
+    "frame": "normal",
+    "tc": [
+     "#FFFFFF"
+    ],
+    "darkMax": 0,
+    "darkSel": "",
+    "low": [],
+    "lowN": 0,
+    "tabs": null
+   },
+   "direct light /privacy.html": {
+    "cls": "su-jobs",
+    "body": "rgb(255, 255, 255)",
+    "view": null,
+    "top": null,
+    "bar": null,
+    "frame": "normal",
+    "tc": [
+     "#FFFFFF"
+    ],
+    "darkMax": 0,
+    "darkSel": "",
+    "low": [],
+    "lowN": 0,
+    "tabs": "rgb(255, 255, 255)"
+   },
+   "direct dark /next/#/sage": {
+    "cls": "m4 white space su-jobs pg-sage",
+    "body": "rgb(255, 255, 255)",
+    "view": "rgb(253, 249, 245)",
+    "top": "rgb(255, 255, 255)",
+    "bar": null,
+    "frame": "normal",
+    "tc": [
+     "#FFFFFF"
+    ],
+    "darkMax": 0.047,
+    "darkSel": "button.sg-allb",
+    "low": [],
+    "lowN": 0,
+    "tabs": "rgb(255, 255, 255)"
+   },
+   "direct dark /next/#/roman": {
+    "cls": "m4 white space su-jobs pg-roman",
+    "body": "rgb(255, 255, 255)",
+    "view": "rgb(253, 249, 245)",
+    "top": "rgb(255, 255, 255)",
+    "bar": null,
+    "frame": "normal",
+    "tc": [
+     "#FFFFFF"
+    ],
+    "darkMax": 0.041,
+    "darkSel": "button.rm-allb",
+    "low": [],
+    "lowN": 0,
+    "tabs": "rgb(255, 255, 255)"
+   },
+   "direct dark /next/#/why": {
+    "cls": "m4 white space su-jobs pg-why",
+    "body": "rgb(255, 255, 255)",
+    "view": "rgb(255, 255, 255)",
+    "top": "rgb(255, 255, 255)",
+    "bar": null,
+    "frame": "normal",
+    "tc": [
+     "#FFFFFF"
+    ],
+    "darkMax": 0.05,
+    "darkSel": "button.wy-go",
+    "low": [],
+    "lowN": 0,
+    "tabs": "rgb(255, 255, 255)"
+   },
+   "direct dark /next/#/": {
+    "cls": "m4 white space su-jobs home",
+    "body": "rgb(255, 255, 255)",
+    "view": "rgb(255, 255, 255)",
+    "top": "rgb(255, 255, 255)",
+    "bar": null,
+    "frame": "normal",
+    "tc": [
+     "#FFFFFF"
+    ],
+    "darkMax": 0.012,
+    "darkSel": "a.nh-mans",
+    "low": [],
+    "lowN": 0,
+    "tabs": "rgb(255, 255, 255)"
+   },
+   "direct dark /next/#/jinhwa": {
+    "cls": "m4 white space su-jobs",
+    "body": "rgb(255, 255, 255)",
+    "view": "rgb(255, 255, 255)",
+    "top": "rgb(255, 255, 255)",
+    "bar": null,
+    "frame": "normal",
+    "tc": [
+     "#FFFFFF"
+    ],
+    "darkMax": 0,
+    "darkSel": "",
+    "low": [],
+    "lowN": 0,
+    "tabs": "rgb(255, 255, 255)"
+   },
+   "direct dark /hello.html": {
+    "cls": "su-jobs",
+    "body": "rgb(255, 255, 255)",
+    "view": null,
+    "top": null,
+    "bar": null,
+    "frame": "normal",
+    "tc": [
+     "#FFFFFF"
+    ],
+    "darkMax": 0.026,
+    "darkSel": "a.hp-go",
+    "low": [],
+    "lowN": 0,
+    "tabs": "rgb(255, 255, 255)"
+   },
+   "direct dark /letter.html": {
+    "cls": "su-jobs",
+    "body": "rgb(255, 255, 255)",
+    "view": null,
+    "top": null,
+    "bar": null,
+    "frame": "normal",
+    "tc": [
+     "#FFFFFF"
+    ],
+    "darkMax": 0,
+    "darkSel": "",
+    "low": [],
+    "lowN": 0,
+    "tabs": "rgb(255, 255, 255)"
+   },
+   "direct dark /invite.html": {
+    "cls": "su-jobs",
+    "body": "rgb(255, 255, 255)",
+    "view": null,
+    "top": null,
+    "bar": null,
+    "frame": "normal",
+    "tc": [
+     "#FFFFFF"
+    ],
+    "darkMax": 0,
+    "darkSel": "",
+    "low": [],
+    "lowN": 0,
+    "tabs": null
+   },
+   "direct dark /privacy.html": {
+    "cls": "su-jobs",
+    "body": "rgb(255, 255, 255)",
+    "view": null,
+    "top": null,
+    "bar": null,
+    "frame": "normal",
+    "tc": [
+     "#FFFFFF"
+    ],
+    "darkMax": 0,
+    "darkSel": "",
+    "low": [],
+    "lowN": 0,
+    "tabs": "rgb(255, 255, 255)"
+   }
+  },
+  "settle": {
+   "buys": 3937,
+   "kinds": [
+    54,
+    126,
+    126,
+    126,
+    112,
+    126,
+    126,
+    126
+   ],
+   "s36": [
+    74,
+    85,
+    78,
+    68,
+    96,
+    75,
+    57,
+    69,
+    76,
+    76,
+    67,
+    75,
+    70,
+    83,
+    101,
+    71,
+    38,
+    37,
+    39,
+    91,
+    42,
+    76,
+    78,
+    57,
+    83,
+    92,
+    77,
+    88,
+    26,
+    90,
+    77,
+    68,
+    24,
+    76,
+    62,
+    73
+   ],
+   "up36": [
+    "g23",
+    "g19",
+    "g36"
+   ],
+   "inds": 70,
+   "cos": 198,
+   "miss": 0,
+   "miss36": 0,
+   "late": 0,
+   "ovl": 500,
+   "missO": 0
+  },
+  "s36": {
+   "all": 49,
+   "now": 28,
+   "next": 21,
+   "s36": 0,
+   "sn": false,
+   "same": false,
+   "empty": null,
+   "data": null,
+   "sp": {
+    "want": 0,
+    "chips": 0,
+    "got": 0
+   },
+   "ovl": {
+    "n": 0,
+    "sp": 0,
+    "top": [],
+    "days": [],
+    "from": null
+   },
+   "days": {
+    "from": null,
+    "max": 0,
+    "n2": 0,
+    "q": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "qFrom": null
+   },
+   "pick": {
+    "rule": null,
+    "empty": null,
+    "mm": {
+     "n": 0,
+     "bad": 0
+    },
+    "mix": {
+     "n": 0,
+     "bad": 0
+    },
+    "themes": []
+   }
+  },
+  "home1955": {
+   "H": 1500,
+   "fonts": [
+    17,
+    28,
+    19,
+    22
+   ],
+   "colors": [
+    "rgb(29, 29, 31)",
+    "rgb(99, 99, 102)"
+   ],
+   "jstTop": 492,
+   "mindTop": 780
+  },
+  "money62": {
+   "checks": 24265,
+   "bad": 0,
+   "trades": 2515,
+   "days": 19,
+   "cost": 2325790990
+  },
+  "buy63": {
+   "pairs": 1261,
+   "bad": 0
+  },
+  "kan": {
+   "n": 2515,
+   "af": 320,
+   "days": 19,
+   "bad": 0,
+   "tot": {
+    "c": 2325790990,
+    "v": 2363032250,
+    "rv": 2406998560,
+    "n": 2515,
+    "nd": 1040,
+    "nc": 96,
+    "nt": 1225,
+    "na": 320,
+    "nv": 0,
+    "nh": 154,
+    "r": {
+     "nd": 2081,
+     "nc": 164,
+     "nt": 77,
+     "nv": 0,
+     "nh": 0,
+     "undefined": null
+    }
+   },
+   "xv": {
+    "n": 10000,
+    "mis": 0,
+    "pos": 35160,
+    "t": 22279,
+    "a": 1555
+   }
+  },
+  "gyeon": {
+   "n": 2515,
+   "days": 19,
+   "bad": 0,
+   "tot": {
+    "c": 2325790990,
+    "v": 2371834286,
+    "now": 2363032250,
+    "n": 2515,
+    "nh": 2043,
+    "np": 790,
+    "nc": 199,
+    "ns": 273,
+    "ne": 0,
+    "big": 0
+   }
+  }
+ },
+ "ok": false
+}

@@ -1,6 +1,6 @@
 {
  "schema": "kkolttori-essence-render-1",
- "at": "2026-12-09T05:51:40.280Z",
+ "at": "2026-12-09T05:57:54.103Z",
  "base": "http://127.0.0.1:8826",
  "shard": "1/1",
  "units": [
@@ -66,5 +66,5 @@
    }
   }
  ],
- "seconds": 7.5
+ "seconds": 7
 }
