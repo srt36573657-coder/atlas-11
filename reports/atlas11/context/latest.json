@@ -1,11 +1,11 @@
 {
  "schema": "atlas11-context-latest-1",
  "day": "2026-12-09",
- "fetchedAt": "2026-12-09T08:13:49Z",
- "file": "reports/atlas11/context/2026-12-09/2026-12-09T08-13-49Z.json",
+ "fetchedAt": "2026-12-09T10:14:47Z",
+ "file": "reports/atlas11/context/2026-12-09/2026-12-09T10-14-47Z.json",
  "summary": {
   "day": "2026-12-09",
-  "fetchedAt": "2026-12-09T08:13:49Z",
+  "fetchedAt": "2026-12-09T10:14:47Z",
   "index": {
    "KOSPI": {
     "date": "2026-12-09",
@@ -32,16 +32,16 @@
   "news": {
    "stocks": 365,
    "raw": 7220,
-   "distinct": 7166,
-   "republished": 54,
+   "distinct": 7165,
+   "republished": 55,
    "sameArticle": 0,
-   "stocksWithTodayNews": 195,
-   "todayDistinct": 1428
+   "stocksWithTodayNews": 204,
+   "todayDistinct": 1525
   },
   "disclosures": {
    "stocks": 365,
    "items": 7300,
-   "corporateActions": 850
+   "corporateActions": 851
   },
   "macro": [
    {
@@ -60,8 +60,8 @@
     "factorId": "F06",
     "latest": {
      "date": "2026-12-09",
-     "value": 1320.3,
-     "changePct": 0.06
+     "value": 1321.3,
+     "changePct": 0.14
     },
     "rows": 10
    },
@@ -238,8 +238,14 @@
    "observed": true,
    "stocks": 365,
    "latestObservation": "2026-12-09",
-   "corporateActions": 850,
+   "corporateActions": 851,
    "recentActions": [
+    {
+     "code": "009240",
+     "title": "(주)한샘 자기주식취득 신탁계약 해지 결정",
+     "publishedAt": "2026-12-09T17:59:28+09:00",
+     "word": "자기주식"
+    },
     {
      "code": "006120",
      "title": "에스케이디스커버리(주) 자기주식취득 신탁계약 체결 결정(자회사의 주요경영사항)",
@@ -305,12 +311,6 @@
      "title": "성호전자(주) 회사합병 결정(소규모합병)",
      "publishedAt": "2026-12-07T17:27:22+09:00",
      "word": "합병"
-    },
-    {
-     "code": "043260",
-     "title": "성호전자(주) 회사합병 결정(소규모합병)",
-     "publishedAt": "2026-12-07T17:27:03+09:00",
-     "word": "합병"
     }
    ],
    "label": "기업행위 공시 제목(배당락·권리락·증자·분할·병합 등)",
@@ -339,7 +339,7 @@
      "series": "FX_USDKRW",
      "label": "원/달러(네이버 표기 · 은행 고시 기준)",
      "latestObservation": "2026-12-09",
-     "value": 1320.3,
+     "value": 1321.3,
      "unit": "KRW_per_USD",
      "sourceUrl": "https://api.stock.naver.com/marketindex/exchange/FX_USDKRW/prices?page=1&pageSize=10"
     }
