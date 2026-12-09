@@ -2601,8 +2601,8 @@ html.sj-on #su main.sj-page[data-page="kkoes"] > section.sj-sun .sj-says > .sj-d
 #su .sj-when[data-live="0"] .sj-whenb > b { font-size: max(26px, 1.625rem); }
 #su .sj-when .sj-whens { font-size: max(17px, 1.0625rem); line-height: 1.45; color: #4A6168; }
 /* 사고팔기 멈춤 띠(주문 1209-1418 · 사장님 2026-12-09(서울) 14:18 「그리고 매수 매도 다 중단해」 · 이해한 것 7번 「기록 탭 맨 위에 크게」) — 쪽 맨 위 · 먹색 바탕 흰 글(빨강 · 파랑 없음) · 큰 글 28 · 줄 글 17 넘게 · 쪽 폭 가득 */
-#su main.sj-page > section.sj-halt { box-sizing: border-box; flex: 1 1 100%; width: 100%; max-width: 100%; display: grid; gap: 4px; margin: 12px 0 6px; padding: 14px 16px 16px; border: 2px solid #20323A; border-radius: 16px; background: #20323A; color: #FCFEFD; }
-#su main.sj-page > section.sj-halt > p { margin: 0; }
+#su main.sj-page > section.sj-halt, html.sj-on #su main.sj-page > section.sj-sec.sj-halt { box-sizing: border-box; flex: 1 1 100%; width: 100%; max-width: 100%; display: grid; gap: 4px; margin: 12px 0 6px; padding: 14px 16px 16px; border: 2px solid #20323A; border-radius: 16px; background: #20323A; color: #FCFEFD; }
+#su main.sj-page > section.sj-halt > p { margin: 0; } /* 위 두 번째 고르개 = 기록 탭 칸 비움(html.sj-on … > :is(.sj-sec, .sj-ph) — 바탕 · 둥근 끝 · 위 금 · 안쪽 띄움)보다 세게 */
 #su .sj-halt .sj-haltk { display: flex; align-items: center; gap: 8px; line-height: 1.2; }
 #su .sj-halt .sj-haltk > b { font-size: max(28px, 1.75rem); font-weight: 800; color: #FCFEFD; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 #su .sj-halt .sj-halti { width: 30px; height: 30px; flex: none; fill: #FCFEFD; stroke: none; }

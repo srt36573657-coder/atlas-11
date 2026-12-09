@@ -5146,7 +5146,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   const look79 = p => p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), M = document.querySelector('#su main.sj-page'), b = M?.querySelector(':scope > section.sj-halt'), bb = b?.querySelector(':scope > p.sj-haltk > b');
     const vis = b ? [...b.querySelectorAll('p, b')].filter(e => e.getBoundingClientRect().height > 0 && [...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim())) : [];
     const q1 = M?.querySelector('#sj-dp1'), kid = M?.querySelector(':scope > section.sj-kid > p.sj-gllead'), vb = M?.querySelector(':scope > section.sj-vb > p.sj-vbhalt');
-    return {page: M?.dataset.page ?? null, has: !!b, first: !!b && M.firstElementChild === b, n: M ? M.querySelectorAll('section.sj-halt').length : 0, big: t(bb), bigFs: bb ? parseFloat(getComputedStyle(bb).fontSize) : 0, lines: [...(b?.querySelectorAll(':scope > p.sj-halts') ?? [])].map(t),
+    return {page: M?.dataset.page ?? null, has: !!b, first: !!b && M.firstElementChild === b, n: M ? M.querySelectorAll('section.sj-halt').length : 0, big: t(bb), bg: b ? getComputedStyle(b).backgroundColor : '', ink: vis.every(e => getComputedStyle(e).color === 'rgb(252, 254, 253)'), bigFs: bb ? parseFloat(getComputedStyle(bb).fontSize) : 0, lines: [...(b?.querySelectorAll(':scope > p.sj-halts') ?? [])].map(t),
       fs: vis.length ? Math.min(...vis.map(e => parseFloat(getComputedStyle(e).fontSize))) : 0, rb: vis.filter(e => /rgb\(211, 47, 47\)|rgb\(21, 101, 192\)/.test(getComputedStyle(e).color)).length, full: !!b && b.getBoundingClientRect().width >= M.getBoundingClientRect().width - 40, over: document.documentElement.scrollWidth - innerWidth,
       p1: q1 ? {first: t(q1.querySelector(':scope > p.sj-ttl')), buy: /사요/.test(t(q1)), pre: !!q1.querySelector('div.sj-prebox')} : null, kid: kid ? t(kid) : null, vb: vb ? t(vb) : null}; });
   const PAGES79 = [['#/l/q', 'rec4'], ['#/l/a', 'glance'], ['#/l/w', 'two'], ['#/l', 'ledger'], ['#/r/t', 'settle'], ['#/l/b', 'held'], ['#/l/s', 'sold'], ['#/l/c', 'cut6'], ['#/l/k', 'kan'], ['#/l/g', 'gyeon'], ['#/d', 'deal'], ['#/l/j', 'steady']];
@@ -5159,12 +5159,12 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
       const g = await look79(p); got.push([page, g.has, g.first, g.fs]);
       if (g.page !== page) { bad.push(page + ' 쪽 못 엶 ' + g.page); continue; }
       if (page === 'steady') { if (g.n) bad.push('꾸준 띠 있음'); continue; }
-      if (!(g.has && g.first && g.n === 1 && g.big === '사고팔기를 멈췄어요' && g.bigFs >= 27.95 && JSON.stringify(g.lines) === JSON.stringify(LINES79) && g.fs >= 16.95 && !g.rb && g.full && g.over <= 0)) bad.push(page + ' 띠 ' + JSON.stringify({has: g.has, first: g.first, n: g.n, big: g.big, bigFs: g.bigFs, lines: g.lines, fs: g.fs, rb: g.rb, full: g.full, over: g.over}).slice(0, 300));
+      if (!(g.has && g.first && g.n === 1 && g.big === '사고팔기를 멈췄어요' && g.bigFs >= 27.95 && JSON.stringify(g.lines) === JSON.stringify(LINES79) && g.fs >= 16.95 && !g.rb && g.bg === 'rgb(32, 50, 58)' && g.ink && g.full && g.over <= 0)) bad.push(page + ' 띠 ' + JSON.stringify({has: g.has, first: g.first, n: g.n, big: g.big, bigFs: g.bigFs, lines: g.lines, fs: g.fs, rb: g.rb, bg: g.bg, ink: g.ink, full: g.full, over: g.over}).slice(0, 300));
       if (page === 'deal' && !(g.p1 && g.p1.first === '사고팔기를 멈춰서 사지 않아요.' && !g.p1.buy && !g.p1.pre)) bad.push('살 차례 ' + JSON.stringify(g.p1));
       if (page === 'glance' && g.kid !== '지금은 멈췄어요. 다시 하면 이렇게 사고팔아요.') bad.push('어린이 말 ' + g.kid);
       if (page === 'two' && g.vb !== '사고팔기를 멈춰서 눌러도 사고팔지 않아요.') bad.push('오늘 단추 ' + g.vb);
     }
-    check(!bad.length && !errs.length, W + width + ' 나) 화면 — 기록 탭 첫 쪽 · 한눈에 · 두 장부 · 기록장 · 돈 셈 · 산 회사 · 판 회사 · 파는 줄 · 칸 · 견줌 · 사고팔 맨 위 띠 「사고팔기를 멈췄어요」(28 · 언제부터 · 진짜 장부 · 견주는 장부 · 17 · 빨강 파랑 0 · 넘침 0) · 꾸준 띠 0 · 살 차례 「사요」 0 · 예비 후보 0 · 오늘 단추 · 어린이 말 멈춤 줄',
+    check(!bad.length && !errs.length, W + width + ' 나) 화면 — 기록 탭 첫 쪽 · 한눈에 · 두 장부 · 기록장 · 돈 셈 · 산 회사 · 판 회사 · 파는 줄 · 칸 · 견줌 · 사고팔 맨 위 띠 「사고팔기를 멈췄어요」(28 · 언제부터 · 진짜 장부 · 견주는 장부 · 17 · 먹색 바탕 흰 글 · 빨강 파랑 0 · 넘침 0) · 꾸준 띠 0 · 살 차례 「사요」 0 · 예비 후보 0 · 오늘 단추 · 어린이 말 멈춤 줄',
       JSON.stringify({bad: bad.slice(0, 4), got, errs: errs.slice(0, 2)}).slice(0, 900));
     await ctx.close();
   }
