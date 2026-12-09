@@ -1,12 +1,12 @@
 {
  "schema": "atlas11-next-full-1",
- "at": "2026-12-09T03:00:25.382Z",
+ "at": "2026-12-09T03:03:10.543Z",
  "base": "https://aaa7377.com",
  "mode": "live",
  "ref": "main",
- "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a",
- "run": 48212819745,
- "wallSeconds": 2145,
+ "sha": "80fce5963d9d3fb82a8a2ebfdf7d467adf103da5",
+ "run": 48217808217,
+ "wallSeconds": 25,
  "pages": [
   {
    "name": "cal",
@@ -17,161 +17,139 @@
   },
   {
    "name": "chx",
-   "code": 0,
-   "seconds": 183,
-   "mode": "live",
-   "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a"
+   "code": 99,
+   "seconds": 0,
+   "why": "결과 없음 — 작업이 끝나지 못함"
   },
   {
    "name": "co",
-   "code": 0,
-   "seconds": 600,
-   "mode": "live",
-   "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a"
+   "code": 99,
+   "seconds": 0,
+   "why": "결과 없음 — 작업이 끝나지 못함"
   },
   {
    "name": "cond",
-   "code": 0,
-   "seconds": 32,
-   "mode": "live",
-   "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a"
+   "code": 99,
+   "seconds": 0,
+   "why": "결과 없음 — 작업이 끝나지 못함"
   },
   {
    "name": "en",
-   "code": 0,
-   "seconds": 1070,
+   "code": 1,
+   "seconds": 0,
    "shards": 3,
    "codes": [
+    99,
+    99,
+    99
+   ],
+   "shardSeconds": [
     0,
     0,
     0
-   ],
-   "shardSeconds": [
-    912,
-    1070,
-    890
-   ],
-   "mode": "live",
-   "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a"
+   ]
   },
   {
    "name": "essence",
-   "code": 0,
-   "seconds": 11,
-   "mode": "live",
-   "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a"
+   "code": 99,
+   "seconds": 0,
+   "why": "결과 없음 — 작업이 끝나지 못함"
   },
   {
    "name": "gdr",
-   "code": 0,
-   "seconds": 116,
-   "mode": "live",
-   "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a"
+   "code": 99,
+   "seconds": 0,
+   "why": "결과 없음 — 작업이 끝나지 못함"
   },
   {
    "name": "gift",
-   "code": 0,
-   "seconds": 107,
-   "mode": "live",
-   "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a"
+   "code": 99,
+   "seconds": 0,
+   "why": "결과 없음 — 작업이 끝나지 못함"
   },
   {
    "name": "grow",
-   "code": 0,
-   "seconds": 431,
-   "mode": "live",
-   "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a"
+   "code": 99,
+   "seconds": 0,
+   "why": "결과 없음 — 작업이 끝나지 못함"
   },
   {
    "name": "help",
-   "code": 0,
-   "seconds": 20,
-   "mode": "live",
-   "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a"
+   "code": 99,
+   "seconds": 0,
+   "why": "결과 없음 — 작업이 끝나지 못함"
   },
   {
    "name": "hold",
-   "code": 0,
-   "seconds": 78,
-   "mode": "live",
-   "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a"
+   "code": 99,
+   "seconds": 0,
+   "why": "결과 없음 — 작업이 끝나지 못함"
   },
   {
    "name": "jinhwa",
-   "code": 0,
-   "seconds": 40,
-   "mode": "live",
-   "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a"
+   "code": 99,
+   "seconds": 0,
+   "why": "결과 없음 — 작업이 끝나지 못함"
   },
   {
    "name": "kakao",
-   "code": 0,
-   "seconds": 141,
-   "mode": "live",
-   "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a"
+   "code": 99,
+   "seconds": 0,
+   "why": "결과 없음 — 작업이 끝나지 못함"
   },
   {
    "name": "misc",
-   "code": 0,
-   "seconds": 33,
-   "mode": "live",
-   "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a"
+   "code": 99,
+   "seconds": 0,
+   "why": "결과 없음 — 작업이 끝나지 못함"
   },
   {
    "name": "next",
-   "code": 0,
-   "seconds": 324,
-   "mode": "live",
-   "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a"
+   "code": 99,
+   "seconds": 0,
+   "why": "결과 없음 — 작업이 끝나지 못함"
   },
   {
    "name": "past",
-   "code": 0,
-   "seconds": 945,
-   "mode": "live",
-   "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a"
+   "code": 99,
+   "seconds": 0,
+   "why": "결과 없음 — 작업이 끝나지 못함"
   },
   {
    "name": "range",
-   "code": 0,
-   "seconds": 386,
-   "mode": "live",
-   "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a"
+   "code": 99,
+   "seconds": 0,
+   "why": "결과 없음 — 작업이 끝나지 못함"
   },
   {
    "name": "rivals",
-   "code": 0,
-   "seconds": 411,
-   "mode": "live",
-   "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a"
+   "code": 99,
+   "seconds": 0,
+   "why": "결과 없음 — 작업이 끝나지 못함"
   },
   {
    "name": "roman",
-   "code": 0,
-   "seconds": 269,
-   "mode": "live",
-   "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a"
+   "code": 99,
+   "seconds": 0,
+   "why": "결과 없음 — 작업이 끝나지 못함"
   },
   {
    "name": "sage",
-   "code": 0,
-   "seconds": 123,
-   "mode": "live",
-   "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a"
+   "code": 99,
+   "seconds": 0,
+   "why": "결과 없음 — 작업이 끝나지 못함"
   },
   {
    "name": "share",
-   "code": 0,
-   "seconds": 62,
-   "mode": "live",
-   "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a"
+   "code": 99,
+   "seconds": 0,
+   "why": "결과 없음 — 작업이 끝나지 못함"
   },
   {
    "name": "su",
-   "code": 0,
-   "seconds": 1333,
-   "mode": "live",
-   "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a"
+   "code": 99,
+   "seconds": 0,
+   "why": "결과 없음 — 작업이 끝나지 못함"
   },
   {
    "name": "surge",
@@ -182,10 +160,9 @@
   },
   {
    "name": "theme",
-   "code": 1,
-   "seconds": 187,
-   "mode": "live",
-   "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a"
+   "code": 99,
+   "seconds": 0,
+   "why": "결과 없음 — 작업이 끝나지 못함"
   },
   {
    "name": "today",
@@ -196,24 +173,21 @@
   },
   {
    "name": "white",
-   "code": 0,
-   "seconds": 127,
-   "mode": "live",
-   "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a"
+   "code": 99,
+   "seconds": 0,
+   "why": "결과 없음 — 작업이 끝나지 못함"
   },
   {
    "name": "why",
-   "code": 0,
-   "seconds": 68,
-   "mode": "live",
-   "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a"
+   "code": 99,
+   "seconds": 0,
+   "why": "결과 없음 — 작업이 끝나지 못함"
   },
   {
    "name": "why11",
-   "code": 0,
-   "seconds": 62,
-   "mode": "live",
-   "sha": "deacd2b042ca18f27daa15f940b4b33f6a2f718a"
+   "code": 99,
+   "seconds": 0,
+   "why": "결과 없음 — 작업이 끝나지 못함"
   }
  ],
  "ok": false
