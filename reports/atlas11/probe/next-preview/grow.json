@@ -7,7 +7,7 @@
  "all": true,
  "limit": null,
  "wide": 10,
- "at": "2026-12-09T01:38:03.277Z",
+ "at": "2026-12-09T05:52:12.824Z",
  "shard": "all/3",
  "units": {
   "total": 2569,
@@ -32,20 +32,20 @@
    }
   }
  },
- "seconds": 74,
- "secondsSum": 222,
+ "seconds": 62,
+ "secondsSum": 186,
  "time": {
-  "old": 179.2,
-  "new": 181.1,
-  "wall": 73.9,
-  "wallSum": 221.3,
+  "old": 156.2,
+  "new": 160.4,
+  "wall": 62.2,
+  "wallSum": 186.4,
   "opensOld": 7684,
   "opensNew": 10286,
-  "oldPct": 81,
-  "oldShare": 49.7
+  "oldPct": 83.8,
+  "oldShare": 49.3
  },
  "net": {
-  "req": 5280,
+  "req": 2684,
   "retry": 0,
   "waitSec": 0,
   "why": {},
@@ -66,7 +66,7 @@
   "회사": 2557,
   "oldSnap": {
    "use": false,
-   "why": "바뀐 파일 780개(/atlas/data/core.json · /atlas/data/surge.json · /atlas/data/comp.json) | 바뀐 파일 763개(/atlas/data/core.json · /atlas/data/surge.json · /atlas/data/comp.json) | 바뀐 파일 772개(/atlas/data/core.json · /atlas/data/surge.json · /atlas/data/comp.json)",
+   "why": "기준값 파일 없음",
    "made": null,
    "inputs": 2596,
    "reads": 2557,
@@ -82,7 +82,7 @@
    "shard": "1/3",
    "ok": true,
    "fails": 0,
-   "seconds": 74,
+   "seconds": 62,
    "mine": 857,
    "kinds": {
     "c": 853,
@@ -95,7 +95,7 @@
    "shard": "2/3",
    "ok": true,
    "fails": 0,
-   "seconds": 74,
+   "seconds": 62,
    "mine": 856,
    "kinds": {
     "c": 852,
@@ -108,7 +108,7 @@
    "shard": "3/3",
    "ok": true,
    "fails": 0,
-   "seconds": 74,
+   "seconds": 62,
    "mine": 856,
    "kinds": {
     "c": 852,
