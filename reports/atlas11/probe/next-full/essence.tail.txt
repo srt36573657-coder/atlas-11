@@ -1,12 +1,9 @@
 · r2-home
 · r4-gdr
-· r4-home
-· r4-company
-· r4-open
-· r5-friend
-· r7-old
-② 첫 화면 세 줄과 숫자 — 지나감
+② 첫 화면 세 줄과 숫자 — 보지 못함
+   ② 보지 못함 — 화면 검사가 멈춤 — page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://aaa7377.com/next/#/gdr", waiting until "domcontentloaded"
+
 ④ 손자병법 칸은 열한 질문 뒤에만 — 지나감
-⑤ 친구가 연 쪽은 질문부터 — 지나감
-⑦ 오래된 날짜에 「?」 — 지나감
-화면 층 1/1 · 일감 7개(r2-home · r4-gdr · r4-home · r4-company · r4-open · r5-friend · r7-old) · 11.5초 · 지나감
+화면 층 1/1 · 일감 2개(r2-home · r4-gdr) · 34.3초 · 막음
