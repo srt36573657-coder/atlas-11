@@ -486,6 +486,13 @@ const RULES = [
   [/^1등 법 ([+−])(₩[\d.,]+)$/, (m, sg, w) => `First-place rule ${sg}${w}`],
   [new RegExp(`^꾀가 산 (${N})번을 두 법으로 셌어요\\.$`), (m, n) => `Counted the ${n} stratagem buys under both rules.`],
   [new RegExp(`^(${N})번$`), (m, n) => (n === '1' ? '1 time' : `${n} times`)],
+  // 꾸준(주문 1209-0841) — 자세히 줄 · 차례 이름표 · 그림 이름표
+  [new RegExp(`^가장 크게 떨어진 폭은 (${P})예요\\.$`), (m, p) => `Biggest drop: ${p}.`],
+  [new RegExp(`^(${N})번 가운데 (${N})번 올랐어요\\.$`), (m, a, b) => `Rose on ${b} of ${a} days.`],
+  [new RegExp(`^고른 회사는 (${N})곳이에요\\.$`), (m, n) => (n === '1' ? '1 company picked.' : `${n} companies picked.`)],
+  [new RegExp(`^전 장날에(는|도) (${N})번째였어요\\.$`), (m, x, n) => (x === '도' ? `Also #${n} on the previous trading day.` : `#${n} on the previous trading day.`)],
+  [/^(\d+)번째$/, (m, n) => `#${n}`],
+  [new RegExp(`^${MD}부터 ${MD}까지$`), (m, d1, d2) => `${d1} to ${d2}`],
 ];
 const DO_VERB_EN = Object.freeze({만들어요: 'It makes', 팔아요: 'It sells', 해요: 'It runs', 지어요: 'It builds', 거느려요: 'It owns'});
 /** 낱말 — 문장 틀에 안 맞을 때 남은 한국어 낱말을 바꿈(긴 것 먼저) */

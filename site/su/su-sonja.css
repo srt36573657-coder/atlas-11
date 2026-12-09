@@ -301,7 +301,7 @@ html.sj-opening-calm::before, html.sj-opening-calm::after { animation: none; }
 #su .sj-nk { flex: none; font-family: var(--sj-serif); font-size: 1.0625rem; font-weight: 700; color: #DCEBE7; }
 #su .sj-next b { flex: 1 1 auto; min-width: 0; font-size: 1.125rem; font-weight: 800; line-height: 1.25; }
 #su .sj-next i { flex: none; font-style: normal; font-size: 1.5rem; }
-#su .sj-tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 31; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; padding: 5px max(6px, env(safe-area-inset-right, 0px)) calc(5px + env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px)); background: #F3F8F6; border-top: 1.5px solid #20323A; }
+#su .sj-tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 31; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; padding: 5px max(6px, env(safe-area-inset-right, 0px)) calc(5px + env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px)); background: #F3F8F6; border-top: 1.5px solid #20323A; }
 #su .sj-tab { display: flex; align-items: center; justify-content: center; min-height: 50px; min-width: 0; padding: 0 2px; border-radius: 3px; color: #20323A; font-family: var(--sj-sans); font-size: 1.0625rem; font-weight: 700; line-height: 1.15; text-align: center; text-decoration: none; white-space: nowrap; }
 #su .sj-tab.sj-cur { background: #20323A; color: #F3F8F6; font-weight: 800; }
 html.sj-on.su-lg #su .sj-tab { white-space: normal; font-size: 1rem; }
@@ -2224,7 +2224,7 @@ html.sj-on #su .sj-jh > .sj-jhk { flex: 1 0 100%; }
 html.sj-on #su .sj-jh > .sj-jht { flex: none; }
 html.sj-on #su .sj-jh > .sj-cheer { flex: 0 1 auto; margin: 4px 0 0 auto; }
 /* 탭 넷(잡스 판 · 주문 1128-0755 — 오늘 · 꾀 · 멈춤 · 기록 · 회사 찾기는 머리 줄 「⋯」) */
-html.sj-on #su .sj-tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); } /* 탭 여섯(주문 1208-1303 — 맨 끝 「견줌」) · 탭 다섯(주문 1128-1501 · 16:09 「꾀 옆 그리고 멈춤 사이에 탭」) */
+html.sj-on #su .sj-tabs { grid-template-columns: repeat(7, minmax(0, 1fr)); } /* 탭 일곱(주문 1209-0841 — 맨 끝 「꾸준」) · 탭 여섯(주문 1208-1303 — 「견줌」) · 탭 다섯(주문 1128-1501 · 16:09 「꾀 옆 그리고 멈춤 사이에 탭」) */
 /* ── 잡스 판 안쪽 쪽들(주문 1128-0755 — 첫 쪽부터 마지막 쪽까지 같은 모양 · 샘플 1 꾀 화면) — 흰 판 · 쪽 이름은 큰 고딕 · 황토 이름표 · 칸 상자 대신 가는 줄
    쪽 머리 수채화 띠(꾸밈 · 그림 뜻 없는 배경)는 뺌 — 애플 공식 안내서 Delight 「Don't mistake delight for decoration」 · 그림 뜻이 붙은 그림은 그대로 ── */
 html.sj-on #su main.sj-page:not([data-page="sonja"]) { background-color: #FFFFFF; margin-top: 0; }
@@ -2905,3 +2905,53 @@ html.sj-on #su .sj-kwdv > span { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 359px) { #su .sj-gycl { grid-template-columns: 1fr; } }
 html[lang="en"] #su main[data-page="gyeon"] .sj-seal-big { font-size: 1.5rem; overflow-wrap: normal; word-break: keep-all; } /* 영어판 도장 「VS」(주문 1208-0557) */
 @media (max-width: 370px) { html.sj-on #su .sj-tabs { gap: 0; padding-left: max(4px, env(safe-area-inset-left, 0px)); padding-right: max(4px, env(safe-area-inset-right, 0px)); } html.sj-on #su .sj-tab > span { letter-spacing: -0.06em; white-space: nowrap; } } /* 탭 여섯이 320 폭에서도 한 줄 · 칸마다 48 넘게 · 글씨 17 그대로(주문 1208-1303) */
+/* 탭 일곱(주문 1209-0841) — 344 폭 아래(320 휴대폰)는 칸 50 그대로 옆으로 밀어 봄(켜진 탭은 su-sonja-top.js tabNav 가 보이게 옮김 · 글 17 · 잘림 0) */
+@media (max-width: 344px) { html.sj-on #su .sj-tabs { grid-template-columns: repeat(7, 50px); justify-content: start; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; } html.sj-on #su .sj-tabs::-webkit-scrollbar { display: none; } }
+/* 탭 일곱 영어판(주문 1209-0841) — 영어 이름은 길어(Records · Compare) 칸마다 이름 길이만큼 · 다 안 들어가면 옆으로 밀어 봄(글 17 그대로 · 잘림 0) */
+html.sj-on[lang="en"] #su .sj-tabs { grid-template-columns: repeat(7, max-content); justify-content: space-between; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+html.sj-on[lang="en"] #su .sj-tabs::-webkit-scrollbar { display: none; }
+html.sj-on[lang="en"] #su .sj-tab { min-width: 50px; padding: 2px 6px; } html.sj-on[lang="en"] #su .sj-tab > span { letter-spacing: -0.02em; white-space: nowrap; }
+/* 꾸준(주문 1209-0841) — 맨 위 큰 답 · 띠(접지 않음) · 두 선 견주기 · 서른여섯 줄(차례 동그라미 · 이름 · 꾸준함 막대 · ▲ ▼ 100원이 · 같은 눈금 작은 꺾은선) · 누르면 그 자리에서 펼침 · 빨강 = 100원보다 오름 · 파랑 = 내림 */
+html.sj-on #su .sj-kjlk { margin: 4px 0 0; color: #3E5560; font-size: 1.125rem; font-weight: 700; line-height: 1.4; }
+html.sj-on #su .sj-kjln1 { margin: 2px 0 0; color: #1D1D1F; font-size: 1.875rem; font-weight: 900; line-height: 1.25; text-wrap: balance; }
+html.sj-on #su .sj-kjband { margin: 12px 0 0; padding: 10px 14px; border-radius: 14px; background: #EFEFF4; }
+html.sj-on #su .sj-kjband > p { margin: 0; color: #1D1D1F; font-size: 1.125rem; font-weight: 700; line-height: 1.5; }
+html.sj-on #su .sj-kjcnt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; margin: 8px 0 0; color: #1D1D1F; font-size: 1.125rem; font-weight: 700; }
+html.sj-on #su .sj-kjcnt > b { margin-right: 12px; font-size: 1.25rem; font-weight: 900; }
+html.sj-on #su .sj-kjud[data-st="up"], html.sj-on #su .sj-kjkey[data-st="up"] > .sj-kjud { color: #D32F2F; }
+html.sj-on #su .sj-kjud[data-st="dn"], html.sj-on #su .sj-kjkey[data-st="dn"] > .sj-kjud { color: #1565C0; }
+html.sj-on #su .sj-kjfig { margin: 0; }
+html.sj-on #su .sj-kjhw { margin: 6px 0 0; }
+html.sj-on #su svg.sj-kjhero, html.sj-on #su svg.sj-kjbig { display: block; width: 100%; height: auto; overflow: visible; }
+html.sj-on #su .sj-kj0 { fill: none; stroke: #B9C3C7; stroke-width: 1.5; stroke-dasharray: 4 5; }
+html.sj-on #su .sj-kjln { fill: none; stroke: #636366; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+html.sj-on #su .sj-kjln[data-st="up"] { stroke: #D32F2F; } html.sj-on #su .sj-kjln[data-st="dn"] { stroke: #1565C0; }
+html.sj-on #su svg.sj-kjhero .sj-kjln { stroke-width: 4; } html.sj-on #su svg.sj-kjbig .sj-kjln { stroke-width: 3; }
+html.sj-on #su .sj-kjv { fill: #636366; font-size: 17px; font-weight: 800; } html.sj-on #su .sj-kjv[data-st="up"] { fill: #D32F2F; } html.sj-on #su .sj-kjv[data-st="dn"] { fill: #1565C0; }
+html.sj-on #su .sj-kjdraw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sj-kjdraw .8s ease-out .1s forwards; }
+@keyframes sj-kjdraw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { html.sj-on #su .sj-kjdraw { animation: none; stroke-dashoffset: 0; } }
+html.sj-on #su .sj-kjkeys { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+html.sj-on #su .sj-kjkey { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; color: #1D1D1F; font-size: 1.125rem; line-height: 1.45; }
+html.sj-on #su .sj-kjkey > b { font-weight: 900; } html.sj-on #su .sj-kjkey[data-st="up"] > b { color: #D32F2F; } html.sj-on #su .sj-kjkey[data-st="dn"] > b { color: #1565C0; }
+html.sj-on #su .sj-kjkn { font-weight: 800; } html.sj-on #su .sj-kjks { color: #3E5560; font-weight: 600; }
+html.sj-on #su .sj-kjmean { margin: 12px 0 0; padding: 12px 14px; border-radius: 14px; background: #F3F8F6; border: 1px solid #DCE6E2; color: #1D1D1F; font-size: 1.1875rem; font-weight: 800; line-height: 1.5; }
+html.sj-on #su ol.sj-kjl { list-style: none; margin: 8px 0 0; padding: 0; }
+html.sj-on #su li.sj-kjli { border-bottom: 1px solid #EFEFF4; }
+html.sj-on #su details.sj-kjr > summary.sj-kjs { list-style: none; display: grid; grid-template-columns: 44px minmax(0, 1fr) 96px; align-items: center; column-gap: 10px; min-height: 68px; padding: 8px 2px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+html.sj-on #su details.sj-kjr > summary.sj-kjs::-webkit-details-marker { display: none; }
+html.sj-on #su details.sj-kjr[open] > summary.sj-kjs { background: #F7F7FA; }
+html.sj-on #su .sj-kjk { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #636366; color: #FFFFFF; font-size: 1.25rem; font-weight: 900; }
+html.sj-on #su .sj-kjk[data-st="up"] { background: #D32F2F; } html.sj-on #su .sj-kjk[data-st="dn"] { background: #1565C0; }
+html.sj-on #su .sj-kjn { min-width: 0; display: grid; gap: 4px; }
+html.sj-on #su .sj-kjnm { color: #1D1D1F; font-size: 1.1875rem; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+html.sj-on #su .sj-kjm { display: flex; align-items: center; gap: 8px; min-width: 0; }
+html.sj-on #su svg.sj-kjbar { flex: 1 1 auto; min-width: 36px; max-width: 120px; height: 10px; }
+html.sj-on #su .sj-kjbar0 { fill: #EFEFF4; } html.sj-on #su .sj-kjbar1 { fill: #D32F2F; }
+html.sj-on #su .sj-kjm > .sj-kjud { font-size: 1.0625rem; font-weight: 800; white-space: nowrap; }
+html.sj-on #su svg.sj-kjsp { display: block; width: 96px; height: 40px; }
+html.sj-on #su .sj-kjd { padding: 4px 2px 14px; }
+html.sj-on #su ul.sj-kjfacts { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
+html.sj-on #su ul.sj-kjfacts > li { color: #1D1D1F; font-size: 1.125rem; font-weight: 700; line-height: 1.45; }
+html.sj-on #su li.sj-kjcut { display: flex; align-items: center; gap: 8px; margin: 12px 0 4px; padding: 8px 12px; border-radius: 12px; background: #EFEFF4; color: #1565C0; font-size: 1.125rem; font-weight: 800; }
+@media (max-width: 370px) { html.sj-on #su details.sj-kjr > summary.sj-kjs { grid-template-columns: 40px minmax(0, 1fr) 72px; column-gap: 8px; } html.sj-on #su .sj-kjk { width: 40px; height: 40px; } html.sj-on #su svg.sj-kjsp { width: 72px; height: 34px; } }

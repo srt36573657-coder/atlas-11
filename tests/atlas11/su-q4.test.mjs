@@ -28,7 +28,7 @@ test('sellsOf c7 — 88원 줄은 진짜 장부 s 그대로 · 다른 줄은 all
 
 test('화면 — 아래 탭 「기록」 = #/l/q · 카드 다섯 · 갈래 줄 없음 · 돈은 만 원 아래 버림', () => {
   const top = src('su-sonja-top.js'), su = src('su.js'), k = src('su-sonja-kkoe.js'), css = src('su-sonja.css'), en = src('su-en.js'), dict = src('su-en-dict.js');
-  assert.ok(top.includes("['멈춤', '#/q/all'], ['기록', '#/l/q'], ['견줌', '#/l/g']]);")); // 탭 여섯(주문 1208-1303)
+  assert.ok(top.includes("['멈춤', '#/q/all'], ['기록', '#/l/q'], ['견줌', '#/l/g'], ['꾸준', '#/l/j']]);")); // 탭 일곱(주문 1209-0841) · 견줌(주문 1208-1303)
   assert.ok(su.includes("if (hh === '#/l/q') { const M = await kkoeM(); return await paintSj(hh, root, () => M.vQ4(XS)); }"));
   assert.ok(k.includes("return frame({title: '기록', page: 'rec4', kids, tab: 4, when: D});"), '맨 위 갈래 줄 없음(rec 없음)');
   for (const w of ["money: '얼마 벌었나요?'", "buy: '무엇을 샀나요?'", "sell: '무엇을 팔았나요?'", "line: '파는 줄마다 어땠나요?'", "more: '다른 기록'"]) assert.ok(k.includes(w), w);

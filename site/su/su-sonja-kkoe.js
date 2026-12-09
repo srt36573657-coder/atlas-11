@@ -15,6 +15,7 @@ import {PIC, PM} from '/su/su-sonja-mean.js'; // 그림 뜻 한 줄(주문 1116-
 import {STORY36, ACTS, STORY_TAG} from '/su/su-sonja-story.js'; // 그림 속 이야기 네 막(주문 1117-0102 — 36초짜리 한 편 · 막마다 한 줄 · 감정)
 import {D36, DST, load21, n36of, okSun, sp36, rec36, chip, spark, head, endSeal, chev, mday, ym, day, w100, monOf, MONW, none36, fin, funnel36, eqBox, trSpark} from '/su/su-sonja.js';
 import {base36, MIX36, EQ36, LEARN36, BY as BY36} from '/su/su-sonja-36.js'; // 꾀 칸 자료를 못 받은 날의 바탕 글(su21_s36.py 그대로) · 새 방식 셈(주문 1207-1347)
+import {NAME as NM36, SAY as SAY36} from '/su/su-sonja-36.js'; // 꾸준 쪽 꾀 이름 · 고르는 회사(주문 1209-0841)
 import {kkoePic, ridgePic, heroPic, brushBar, sonmuPic} from '/su/su-sonja-ink.js'; // 먹그림(주문 1116-0118 — 손무의 이야기: 제3장 꾀를 펼치다 · 제4장 성을 살피다 · 장부 · 병서)
 import {kkoeTile, fold7, FOLD7, trPath, trOf, lose10} from '/su/su-sonja.js'; // 긴 줄 접기 한 틀(주문 1127-1714 · 첫 쪽 격언도 같은 틀 — 주문 1127-2148) · 꾀 칸 쌓인 값(꾀 탭 카드 꺾은선 — 정산 자료가 없을 때)
 import {sunSec, trickSec, ok36} from '/su/su-sonja.js'; // 형세 · 서른여섯 꾀 칸을 첫 쪽에서 꾀 탭으로 옮김(주문 1129-1955 · 사장님 19:55 「어 고쳐」 — 지우지 않고 꾀 탭에서 똑같이)
@@ -1732,6 +1733,89 @@ export async function vGyeon(X) {
   const kids = [pageHead({kick: GY_T.kick, h1: GY_T.h1, seal: '겨', say: GY_T.say}), ...gySec(G),
     h('p', {class: 'sj-safe sj-sec', text: '지난 기록을 센 것이에요. 앞날을 맞히지 않아요. 사고팔기를 권하지 않아요.'}), recEnd(D ?? {asOf: G.asOf}, T, S)];
   return frame({title: GY_T.h1, page: 'gyeon', kids, tab: 6, next: {href: '#/l/k', label: '칸도 볼까?'}, when: D}); // 아래 탭 여섯째 「견줌」(주문 1208-1303 — 기록 갈래 줄 없음)
+}
+/** 꾸준(주문 1209-0841 · 사장님 2026-12-09(서울) 08:41 「이자료를 지금 6개 탭이밚아 7번째 택을 만들어서 직관적이면서도 상세한 도식화로 … 어린이도 쉽게 판별하고 아이큐 90도 딱보면 알수 있게 …」 · 08:44 「응」)
+ *  아래 탭 일곱째 「꾸준」(#/l/j) · 자료 su/data/su21-steady.json(su_steady.mjs steadyAll — 꾀 서른여섯이 고른 회사를 고른 날 장 끝 값에 샀다고 보고 팔지 않고 들고 있었다면 그린 꺾은선
+ *    · 꾸준함 = 날마다 오른 크기 평균 ÷ 출렁임 · 큰 차례 · prev = 전 장날 자리) · 앞선 물음 1209-0823 · 1209-0834(사장님 「매도 와 상관없이 가장 안정적인 상승 그래프를 그린 것이 어떤 꾀 였냐」)
+ *  참모 서른여섯(11단계) · 샘플 셋(줄과 꺾은선 · 막대 순위표 · 두 선과 계단)에서 모은 좋은 점 — 맨 위 큰 답과 「지난 기록」 띠(접지 않음) → 1위 · 36위 두 선 견주기(같은 눈금)
+ *    → 한 줄 뜻 → 서른여섯 줄(차례 동그라미 · 이름 · 꾸준함 막대(오른 꾀만) · ▲ ▼ 100원이 · 같은 눈금 작은 꺾은선) · 누르면 그 자리에서 펼침(큰 꺾은선 · 떨어진 폭 · 오른 날 · 고른 회사 · 전 장날 자리 · 고르는 회사)
+ *    → 이렇게 셌어요 · 빨강 = 100원보다 오른 꾀 · 파랑 = 내린 꾀(색만 말고 ▲ ▼ 글자도) · 메달 · 왕관 · 별점 없음(지난 모양 차례일 뿐) */
+export const DSJ = '/su/data/su21-steady.json';
+export const KJ_T = Object.freeze({kick: '가짜 돈 기록장 · 꾸준', h1: '꾸준', say: '팔지 않고 들고 있었다면 어느 꾀가 덜 흔들리며 올랐는지 차례로 봐요. 사고팔기를 권하지 않아요.',
+  none: '꾸준 셈이 아직 없어요. 잠시 뒤 다시 열어 주세요.', top: '가장 꾸준히 오른 꾀', notMoney: '번 돈 순서가 아니라 덜 흔들린 순서예요.', past: '지난 기록이에요. 앞날을 맞히지 않아요.',
+  mean: '꾸준은 덜 흔들리며 오른 정도예요. 선이 곧게 오를수록 위예요.', vs: '이렇게 달라요', up: '덜 흔들리며 올랐어요', dn: '흔들리며 내렸어요', low: '가장 덜 꾸준했어요',
+  rose: '오른 꾀', fell: '내린 꾀', list: '서른여섯 차례', tap: '줄을 누르면 자세히 나와요.', cut: '여기서부터는 내린 꾀예요', base: '점선이 100원이에요. 모든 꺾은선이 같은 눈금이에요.',
+  how: '이렇게 셌어요', few: '고른 회사가 적어 차례가 쉽게 바뀌어요.', pick: '고르는 회사', upW: '오름', dnW: '내림', hi: '맨 위', lo: '맨 아래', // 「1위」는 쓰지 않을 말(site/next/words.js) — 맨 위 · 맨 아래 · ○번째
+  steps: Object.freeze(['11월 13일부터 꾀마다 날마다 고른 회사를 모두 셌어요.', '고른 날 장 끝 값에 샀다고 보고, 팔지 않고 들고 있었다고 셌어요.', '회사마다 같은 돈을 넣었어요. 같은 회사를 또 고르면 따로 셌어요.',
+    '날마다 오른 크기의 평균을 출렁인 크기로 나눠 꾸준함을 셌어요.', '꾸준함이 큰 차례예요. 같으면 100원이 더 큰 쪽이 위예요.', '빨강은 100원보다 오른 꾀, 파랑은 내린 꾀예요.', '그날 장 끝 값이 들어오면 새로 세어요.', '검사가 따로 처음부터 다시 세요.'])});
+export const kjOk = G => (G && G.rule === 'steady-v1' && Array.isArray(G.days) && G.days.length >= 2 && Array.isArray(G.rows) && G.rows.length === 36
+  && G.rows.every((r, i) => r && r.rank === i + 1 && Array.isArray(r.I) && r.I.length === G.days.length && r.I.every(fin) && fin(r.end) && fin(r.sh) && fin(r.mdd)) ? G : null);
+const kjSt = r => (r.end > 100 ? 'up' : r.end < 100 ? 'dn' : 'eq'), kjF = v => (Math.round(v * 10) / 10).toFixed(1), kjP = v => (Math.round(v * 1000) / 10).toFixed(1);
+/** 같은 눈금 — 서른여섯 꺾은선 모두와 100원 */
+export function kjScale(G) { const all = G.rows.flatMap(r => r.I), lo0 = Math.min(100, ...all), hi0 = Math.max(100, ...all), pad = Math.max(0.5, (hi0 - lo0) * 0.06); return {lo: lo0 - pad, hi: hi0 + pad}; }
+function kjPts(I, w, hh, p, sc) { const n = I.length, x = i => (n < 2 ? w / 2 : p + (w - 2 * p) * i / (n - 1)), y = v => hh - p - (hh - 2 * p) * (v - sc.lo) / (sc.hi - sc.lo), f = v => Math.round(v * 10) / 10; return {x, y, pts: I.map((v, i) => f(x(i)) + ',' + f(y(v))).join(' ')}; }
+function kjSpark(r, sc, w = 96, hh = 40) {
+  const {y, pts} = kjPts(r.I, w, hh, 3, sc), g = s('svg', {class: 'sj-kjsp', viewBox: `0 0 ${w} ${hh}`, 'aria-hidden': 'true', focusable: 'false'});
+  g.append(s('path', {class: 'sj-kj0', d: `M3 ${Math.round(y(100) * 10) / 10}H${w - 3}`}), s('polyline', {class: 'sj-kjln', 'data-st': kjSt(r), points: pts}));
+  return g;
+}
+function kjHero(G, sc) {
+  const a = G.rows[0], b = G.rows[G.rows.length - 1], W2 = 340, H2 = 200, P2 = 14, f = v => Math.round(v * 10) / 10;
+  const A = kjPts(a.I, W2 - 52, H2, P2, sc), B2 = kjPts(b.I, W2 - 52, H2, P2, sc);
+  const g = s('svg', {class: 'sj-kjhero', viewBox: `0 0 ${W2} ${H2}`, 'aria-hidden': 'true', focusable: 'false'});
+  g.append(s('path', {class: 'sj-kj0', d: `M${P2} ${f(A.y(100))}H${W2 - 52 - P2}`}),
+    s('polyline', {class: 'sj-kjln sj-kjdraw', 'data-st': kjSt(b), points: B2.pts, pathLength: 1}), s('polyline', {class: 'sj-kjln sj-kjdraw sj-kjtop', 'data-st': kjSt(a), points: A.pts, pathLength: 1}),
+    s('text', {class: 'sj-kjv', 'data-st': kjSt(a), x: W2 - 48, y: f(A.y(a.I[a.I.length - 1]) + 6), text: kjF(a.end)}), s('text', {class: 'sj-kjv', 'data-st': kjSt(b), x: W2 - 48, y: f(B2.y(b.I[b.I.length - 1]) + 6), text: kjF(b.end)}));
+  const key = (r, at, say) => h('li', {class: 'sj-kjkey', 'data-st': kjSt(r), 'data-rank': String(r.rank)}, h('span', {class: 'sj-kjud', 'aria-hidden': 'true', text: kjSt(r) === 'dn' ? '▼' : kjSt(r) === 'up' ? '▲' : ''}),
+    h('b', {text: at}), h('span', {class: 'sj-kjkn', text: r.name}), h('span', {class: 'sj-kjks', text: say}));
+  return h('figure', {class: 'sj-kjfig'}, h('figcaption', {class: 'sj-pfh2', text: KJ_T.vs}),
+    h('div', {class: 'sj-kjhw', role: 'img', 'aria-label': [KJ_T.vs, KJ_T.hi, a.name, '100원이 ' + kjF(a.end) + '원', KJ_T.lo, b.name, '100원이 ' + kjF(b.end) + '원'].join(' · ')}, g),
+    h('ul', {class: 'sj-kjkeys'}, key(a, KJ_T.hi, KJ_T.up), key(b, KJ_T.lo, kjSt(b) === 'dn' ? KJ_T.dn : KJ_T.low)), h('p', {class: 'sj-note', text: KJ_T.base}));
+}
+function kjBar(r, mx) { // 꾸준함 막대 — 오른 꾀만(내린 꾀는 막대 대신 ▼ 내림) · 가장 꾸준한 꾀 = 가득
+  const g = s('svg', {class: 'sj-kjbar', viewBox: '0 0 100 10', preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false'});
+  g.append(s('rect', {class: 'sj-kjbar0', x: 0, y: 0, width: 100, height: 10, rx: 5}), s('rect', {class: 'sj-kjbar1', x: 0, y: 0, width: Math.max(3, Math.round(Math.max(0, r.sh) / mx * 1000) / 10), height: 10, rx: 5}));
+  return g;
+}
+function kjRow(r, sc, mx, G, nm, say) {
+  const st = kjSt(r), name = nm[r.id] ?? r.name ?? r.id, big = (() => { const {y, pts} = kjPts(r.I, 340, 150, 12, sc); const g = s('svg', {class: 'sj-kjbig', viewBox: '0 0 340 150', 'aria-hidden': 'true', focusable: 'false'});
+    g.append(s('path', {class: 'sj-kj0', d: `M12 ${Math.round(y(100) * 10) / 10}H328`}), s('polyline', {class: 'sj-kjln', 'data-st': st, points: pts})); return g; })();
+  const prev = Number.isInteger(r.prev) ? (r.prev === r.rank ? '전 장날에도 ' : '전 장날에는 ') + r.prev + '번째였어요.' : null; // 그 전 장날까지 같은 셈의 차례(월요일이면 금요일)
+  return h('li', {class: 'sj-kjli'}, h('details', {class: 'sj-kjr', name: 'sj-kj', 'data-id': r.id, 'data-rank': String(r.rank), 'data-st': st, 'data-end': kjF(r.end), 'data-sh': String(r.sh), 'data-mdd': kjP(r.mdd), 'data-up': String(r.up), 'data-n': String(r.n)},
+    h('summary', {class: 'sj-kjs', 'aria-label': [name, r.rank + '번째', '100원이 ' + kjF(r.end) + '원'].join(' · ')}, // 이름 먼저(「○번째 · …」는 아래 탭 이름표 꼴이라 영어판이 Tab ○ 으로 읽음)
+      h('span', {class: 'sj-kjk', 'data-st': st, text: String(r.rank)}),
+      h('span', {class: 'sj-kjn'}, h('b', {class: 'sj-kjnm', text: name}),
+        h('span', {class: 'sj-kjm'}, st === 'dn' ? null : kjBar(r, mx), h('span', {class: 'sj-kjud', 'data-st': st, text: (st === 'dn' ? '▼ ' : st === 'up' ? '▲ ' : '') + kjF(r.end) + '원'}))),
+      kjSpark(r, sc)),
+    h('div', {class: 'sj-kjd'}, h('div', {class: 'sj-kjbw', role: 'img', 'aria-label': [name, mday(G.days[0]) + '부터 ' + mday(G.days[G.days.length - 1]) + '까지', '100원이 ' + kjF(r.end) + '원'].join(' · ')}, big),
+      h('p', {class: 'sj-gyax'}, h('span', {text: mday(G.days[0])}), h('span', {text: mday(G.days[G.days.length - 1])})),
+      h('ul', {class: 'sj-kjfacts'}, h('li', {'data-k': 'end', text: '100원이 ' + kjF(r.end) + '원'}), h('li', {'data-k': 'mdd', text: '가장 크게 떨어진 폭은 ' + kjP(r.mdd) + '프로예요.'}),
+        h('li', {'data-k': 'up', text: r.nd + '번 가운데 ' + r.up + '번 올랐어요.'}), h('li', {'data-k': 'n', text: '고른 회사는 ' + NF.format(r.n) + '곳이에요.'}), prev ? h('li', {'data-k': 'prev', text: prev}) : null),
+      say[r.id] ? h('p', {class: 'sj-twd'}, h('b', {text: KJ_T.pick}), ' ', h('span', {text: say[r.id]})) : null,
+      r.n < 60 ? h('p', {class: 'sj-note', text: KJ_T.few}) : null)));
+}
+export function kjSec(G, nm = {}, say = {}) {
+  const sc = kjScale(G), mx = Math.max(1e-9, ...G.rows.map(r => r.sh)), a = G.rows[0], L = G.days.length - 1, dayT = d => mday(d) + '(' + glWk(d) + ')';
+  const items = []; let cut = false;
+  for (const r of G.rows) { if (!cut && kjSt(r) === 'dn') { cut = true; items.push(h('li', {class: 'sj-kjcut', 'aria-hidden': 'true'}, h('span', {class: 'sj-kjud', 'data-st': 'dn', text: '▼'}), h('span', {text: KJ_T.cut}))); } items.push(kjRow(r, sc, mx, G, nm, say)); }
+  return [
+    h('section', {class: 'sj-sec sj-kj', 'aria-label': KJ_T.top},
+      h('p', {class: 'sj-kjlk', text: KJ_T.top}), h('p', {class: 'sj-kjln1', 'data-say': '', 'data-id': a.id, text: nm[a.id] ?? a.name ?? a.id}),
+      h('div', {class: 'sj-kjband'}, h('p', {text: KJ_T.notMoney}), h('p', {text: KJ_T.past})),
+      h('p', {class: 'sj-twd', text: dayT(G.days[0]) + '부터 ' + dayT(G.days[L]) + '까지 셌어요'}),
+      h('p', {class: 'sj-kjcnt'}, h('span', {class: 'sj-kjud', 'data-st': 'up', text: '▲'}), h('span', {text: KJ_T.rose}), h('b', {text: String(G.up)}), h('span', {class: 'sj-kjud', 'data-st': 'dn', text: '▼'}), h('span', {text: KJ_T.fell}), h('b', {text: String(G.down)}))),
+    h('section', {class: 'sj-sec sj-kj sj-kjvs', 'aria-label': KJ_T.vs}, kjHero({...G, rows: G.rows.map(r => ({...r, name: nm[r.id] ?? r.name ?? r.id}))}, sc), h('p', {class: 'sj-kjmean', text: KJ_T.mean})),
+    h('section', {class: 'sj-sec sj-kj sj-kjlist', 'aria-label': KJ_T.list, 'data-n': String(G.rows.length)},
+      h('h2', {class: 'sj-pfh2', text: KJ_T.list}), h('p', {class: 'sj-twd', text: KJ_T.tap}), h('ol', {class: 'sj-kjl'}, ...items)),
+    h('section', {class: 'sj-sec sj-kj sj-kjhow', 'aria-label': KJ_T.how},
+      h('details', {class: 'sj-gydd'}, h('summary', {class: 'sj-gysum', text: KJ_T.how}), ...KJ_T.steps.map(t => h('p', {class: 'sj-note', text: t}))))];
+}
+export async function vSteady(X) {
+  const [G0, D, T, {S}] = await Promise.all([Promise.resolve(X.get(DSJ)).catch(() => null), Promise.resolve(X.get(DST)).catch(() => null), load21(X.get), X.base()]), G = kjOk(G0);
+  if (!G) return missPage(X, KJ_T.h1, KJ_T.none, true);
+  const kids = [pageHead({kick: KJ_T.kick, h1: KJ_T.h1, seal: '꾸', say: KJ_T.say}), ...kjSec(G, NM36, SAY36),
+    h('p', {class: 'sj-safe sj-sec', text: '지난 기록을 센 것이에요. 앞날을 맞히지 않아요. 사고팔기를 권하지 않아요.'}), recEnd(D ?? {asOf: G.asOf}, T, S)];
+  return frame({title: KJ_T.h1, page: 'steady', kids, tab: 7, next: {href: '#/l/g', label: '견줌도 볼까?'}, when: D}); // 아래 탭 일곱째 「꾸준」(주문 1209-0841 — 기록 갈래 줄 없음)
 }
 /** 기록 창 「물음 넷」(주문 1206-2154 · 사장님 2026-12-06(서울) 21:54 「응」 — 물음 「다음으로 이 판대로 기록 창을 만들까요?」의 답 · 고른 판 docs/design/rec-2026-12-06/order-2055.txt)
  *  아래 탭 「기록」(#/l/q) 첫 쪽 — 카드 다섯: ① 얼마 벌었나요?(큰 돈 · 앞 장날보다 · 판 것에서 · 들고 있는 것에서) ② 무엇을 샀나요? ③ 무엇을 팔았나요?(그날 판 것 · 가장 많이 번 것 · 가장 많이 잃은 것)

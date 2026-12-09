@@ -30,6 +30,7 @@ import {calendarOf, runOf} from './su21_days.mjs'; // 며칠째 셈(주문 1114-
 import {okBars} from '../../../lib/atlas11/su-bars.mjs'; // 사고팔기 때 값 파일 꼴(주문 1204-0557)
 import {kanOf, storedSnaps, KAN} from './su_kan.mjs'; // 칸(주문 1208-0056 — 새 파는 법을 11월 13일부터 썼다면 · 화면 자료 su21-kan.json)
 import {gyOf, gyVal, sigOf, histOf, readSigs, GY} from './su_gyeon.mjs'; // 견줌 · 1등 법(주문 1208-0557 — 같은 산 셈을 1등 법으로 · 연습 장부도 1등 법 · 화면 자료 su21-gyeon.json)
+import {steadyAll} from './su_steady.mjs'; // 꾸준(주문 1209-0841 — 꾀 서른여섯이 고른 회사를 팔지 않고 들고 있었다면 그린 꺾은선 · 꾸준함 차례 · 화면 자료 su21-steady.json)
 import {compareWays} from './way_compare.mjs'; // 날마다 두 방식이 산 곳 늘고 준 돈(주문 1207-2030 — 12월 14일 견줌과 같은 법)
 
 export const SCHEMA = 'su21-settle-1', BOOK_SCHEMA = 'su21-settle-book-1', QTY = 10;
@@ -1071,6 +1072,8 @@ function main() {
   if (out) fs.writeFileSync(out, JSON.stringify(site) + '\n');
   if (out && site.sell?.kan) fs.writeFileSync(path.join(path.dirname(out), 'su21-kan.json'), JSON.stringify({...site.sell.kan, asOf: board.asOf}) + '\n'); // 칸(주문 1208-0056) — 화면 #/l/k · 검사 76
   if (out && site.sell?.gy) fs.writeFileSync(path.join(path.dirname(out), 'su21-gyeon.json'), JSON.stringify({...site.sell.gy, asOf: board.asOf}) + '\n'); // 견줌(주문 1208-0557) — 화면 #/l/g · 검사 77
+  const steady = steadyAll({B: book, to: board.asOf}); // 꾸준(주문 1209-0841) — 장부 s36 · px(장 끝 값)만 · 화면 #/l/j · 검사 78
+  if (out && steady) fs.writeFileSync(path.join(path.dirname(out), 'su21-steady.json'), JSON.stringify({...steady, asOf: board.asOf}) + '\n');
   if ((keep || arg('--sig-out')) && Object.keys(sigNew).length) { const all = {...sigNew, ...SIG}, f = arg('--sig-out') ?? sigF, tmp = f + '.tmp' + process.pid; fs.writeFileSync(tmp, JSON.stringify({schema: 'su21-gyeon-sig-1', rule: GY.rule, note: '산 날 σ — 한 번 적으면 바꾸지 않음(주문 1208-0557)', sig: Object.fromEntries(Object.keys(all).sort().map(k => [k, all[k]]))}, null, 0) + '\n'); fs.renameSync(tmp, f); } // 굳힌 σ — 있던 값이 먼저 · --sig-out = 처음 표 만들기
   if (keep) { const tmp = bookF + '.tmp' + process.pid; fs.writeFileSync(tmp, JSON.stringify(book, null, 1) + '\n'); fs.renameSync(tmp, bookF); }
   // 며칠째(주문 1114-0151) — 서른여섯 꾀(su21-s36.json) · 조용한 힘(su21.json)에 회사마다 days · found · since
