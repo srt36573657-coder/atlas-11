@@ -1782,12 +1782,12 @@ function kjRow(r, sc, mx, G, nm, say) {
     g.append(s('path', {class: 'sj-kj0', d: `M12 ${Math.round(y(100) * 10) / 10}H328`}), s('polyline', {class: 'sj-kjln', 'data-st': st, points: pts})); return g; })();
   const prev = Number.isInteger(r.prev) ? (r.prev === r.rank ? '전 장날에도 ' : '전 장날에는 ') + r.prev + '번째였어요.' : null; // 그 전 장날까지 같은 셈의 차례(월요일이면 금요일)
   return h('li', {class: 'sj-kjli'}, h('details', {class: 'sj-kjr', name: 'sj-kj', 'data-id': r.id, 'data-rank': String(r.rank), 'data-st': st, 'data-end': kjF(r.end), 'data-sh': String(r.sh), 'data-mdd': kjP(r.mdd), 'data-up': String(r.up), 'data-n': String(r.n)},
-    h('summary', {class: 'sj-kjs', 'aria-label': r.rank + '번째 · ' + name + ' · 100원이 ' + kjF(r.end) + '원'},
+    h('summary', {class: 'sj-kjs', 'aria-label': [name, r.rank + '번째', '100원이 ' + kjF(r.end) + '원'].join(' · ')}, // 이름 먼저(「○번째 · …」는 아래 탭 이름표 꼴이라 영어판이 Tab ○ 으로 읽음)
       h('span', {class: 'sj-kjk', 'data-st': st, text: String(r.rank)}),
       h('span', {class: 'sj-kjn'}, h('b', {class: 'sj-kjnm', text: name}),
         h('span', {class: 'sj-kjm'}, st === 'dn' ? null : kjBar(r, mx), h('span', {class: 'sj-kjud', 'data-st': st, text: (st === 'dn' ? '▼ ' : st === 'up' ? '▲ ' : '') + kjF(r.end) + '원'}))),
       kjSpark(r, sc)),
-    h('div', {class: 'sj-kjd'}, h('div', {class: 'sj-kjbw', role: 'img', 'aria-label': name + ' — ' + mday(G.days[0]) + '부터 ' + mday(G.days[G.days.length - 1]) + '까지 · 100원이 ' + kjF(r.end) + '원'}, big),
+    h('div', {class: 'sj-kjd'}, h('div', {class: 'sj-kjbw', role: 'img', 'aria-label': [name, mday(G.days[0]) + '부터 ' + mday(G.days[G.days.length - 1]) + '까지', '100원이 ' + kjF(r.end) + '원'].join(' · ')}, big),
       h('p', {class: 'sj-gyax'}, h('span', {text: mday(G.days[0])}), h('span', {text: mday(G.days[G.days.length - 1])})),
       h('ul', {class: 'sj-kjfacts'}, h('li', {'data-k': 'end', text: '100원이 ' + kjF(r.end) + '원'}), h('li', {'data-k': 'mdd', text: '가장 크게 떨어진 폭은 ' + kjP(r.mdd) + '프로예요.'}),
         h('li', {'data-k': 'up', text: r.nd + '번 가운데 ' + r.up + '번 올랐어요.'}), h('li', {'data-k': 'n', text: '고른 회사는 ' + NF.format(r.n) + '곳이에요.'}), prev ? h('li', {'data-k': 'prev', text: prev}) : null),

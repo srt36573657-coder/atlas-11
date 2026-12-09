@@ -199,7 +199,13 @@ export function tabNav(cur = 0, lc = null) {
   const on = Number.isInteger(cur) && cur >= 0 && cur < C4.length ? C4[cur] : -1;
   const nav = h('nav', {class: 'sj-tabs', 'aria-label': '탭 — ' + TAB6.map(x => x[0]).join(' · ')}, TAB6.map(([t, href], i) =>
     h('a', {class: 'sj-tab' + (i === on ? ' sj-cur' : ''), href, 'aria-current': i === on ? 'page' : null, 'aria-label': (i + 1) + '번째 · ' + t}, tabIco(i), h('span', {text: t}))));
-  // 탭 일곱(주문 1209-0841) — 320 휴대폰은 탭 줄을 옆으로 밀어 봄 · 켜진 탭이 가려지면 보이게 옮김(세로로는 안 움직임)
-  if (on >= 0 && typeof requestAnimationFrame === 'function') requestAnimationFrame(() => { const a = nav.children[on]; if (a && nav.scrollWidth > nav.clientWidth + 1 && a.offsetLeft + a.offsetWidth > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = a.offsetLeft + a.offsetWidth - nav.clientWidth + 4; });
+  // 탭 일곱(주문 1209-0841) — 탭 줄이 넘치면(320 휴대폰 · 영어판) 켜진 탭이 보이게 옆으로 옮김(세로로는 안 움직임)
+  //   영어판은 그린 뒤에 글을 바꿔 칸 폭이 커짐 → 켜진 탭 · 탭 줄 크기가 바뀔 때마다 다시(미리 보기 검사 78 라 · 영어 글이 늦게 오면 꾸준 탭이 가려졌음) · 사람이 민 것은 크기가 안 바뀌면 그대로
+  if (on >= 0) {
+    const show = () => { const a = nav.children[on]; if (!a || nav.scrollWidth <= nav.clientWidth + 1) return; const L = a.offsetLeft, R = L + a.offsetWidth;
+      if (R > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = R - nav.clientWidth + 4; else if (L < nav.scrollLeft) nav.scrollLeft = Math.max(0, L - 4); };
+    if (typeof ResizeObserver === 'function') { let seen = false; const ro = new ResizeObserver(() => { if (nav.isConnected) { seen = true; show(); } else if (seen) ro.disconnect(); }); ro.observe(nav); ro.observe(nav.children[on]); }
+    else if (typeof requestAnimationFrame === 'function') requestAnimationFrame(show);
+  }
   return nav;
 }

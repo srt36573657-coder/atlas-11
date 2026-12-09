@@ -4991,7 +4991,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   //   나) 1000번 맞댐 — 씨앗 고정 지어낸 장부로 su_steady.mjs steadyAll 과 이 검사 셈이 모두 같음(셈 바탕 src 까지)
   //   다) 아래 탭 일곱째 「꾸준」(#/l/j · 390 · 320) — 탭 일곱(칸마다 48 · 글 17 · 글이 칸 안 · 켜진 탭 보임 · 320 은 탭 줄만 밂) · 기록 갈래 줄 없음 · 맨 위 1위 이름 · 센 날 · 오른 꾀 · 내린 꾀 수
   //       · 두 선(1위 · 36위 · 끝 값) · 서른여섯 줄(차례 · 이름 · 값 · 빨강 위 · 파랑 아래 · ▲ ▼) · 「내린 꾀」 띠 자리 · 줄 누르면 자세히(사실 넷 · 전 장날 자리 · 고르는 회사 · 한 줄만 열림) · 쪽 규칙 · 「%」 0 · 오류 0
-  //   라) 영어판(390 · 320) — 한국어 0 · 넘침 0 · 탭 글이 칸 안 · 켜진 탭 보임
+  //   라) 영어판(390 · 320 · 영어 글 파일을 1.2초 늦게 받아 봄 — 미리 보기 1/11 에서 영어 글이 늦게 오면 꾸준 탭이 탭 줄 밖으로 밀렸음) — 한국어 0 · 넘침 0 · 탭 글이 칸 안 · 켜진 탭 보임
   const W = '78 ', T = await J('/su/data/su21-steady.json').catch(() => null), D = await J('/su/data/su21-settle.json').catch(() => null);
   const FROM = '2026-11-13', IDS = Array.from({length: 36}, (_, i) => 'g' + String(i + 1).padStart(2, '0')), DY = /^\d{4}-\d{2}-\d{2}$/, CD = /^[0-9A-Z]{6}$/;
   const r4 = x => Math.round(x * 1e4) / 1e4, r6 = x => Math.round(x * 1e6) / 1e6;
@@ -5097,13 +5097,13 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   }
   for (const width of [390, 320]) { // 라) 영어판
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage();
+    await QUIET(ctx); await ctx.route('**/su/su-en*.js*', async r => { await new Promise(z => setTimeout(z, 1200)); await r.continue().catch(() => {}); }); const p = await ctx.newPage(); // 느린 망 — 영어 글이 그린 뒤에 바뀌어도 켜진 탭이 보이는지
     await p.goto(base + '/su/?hl=en&v=' + Date.now() + '#/l/j', {waitUntil: 'networkidle', timeout: 30000}).catch(() => {}); await p.waitForSelector('#su main.sj-page[data-page="steady"] ol.sj-kjl', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(1500);
     const e = await p.evaluate(() => { const M = document.querySelector('#su main.sj-page[data-page="steady"]'), nav = document.querySelector('#su nav.sj-tabs'); const lab = [...(M?.querySelectorAll('[aria-label]') ?? []), ...(nav ? [nav, ...nav.querySelectorAll('[aria-label]')] : [])].map(x => x.getAttribute('aria-label')).join(' ');
       return {lang: document.documentElement.lang, t: ((M?.innerText ?? '') + ' ' + (nav?.innerText ?? '')).replace(/\s+/g, ' ').trim(), lab, tabs: (() => { const nav = document.querySelector('#su nav.sj-tabs'), nr = nav?.getBoundingClientRect(); return [...(nav?.querySelectorAll('a.sj-tab') ?? [])].map(a => { const sp = a.querySelector('span'), rg = document.createRange(); rg.selectNodeContents(sp); const tr = rg.getBoundingClientRect(), q = a.getBoundingClientRect(); return [(sp?.textContent ?? '').trim(), a.getAttribute('href'), a.getAttribute('aria-current') === 'page', Math.round(q.width), Math.round(q.height), parseFloat(getComputedStyle(sp).fontSize), tr.left >= q.left - 0.5 && tr.right <= q.right + 0.5, q.left >= nr.left - 1 && q.right <= nr.right + 1]; }); })(), over: document.documentElement.scrollWidth - innerWidth}; });
     const tabOk = e.tabs.length === 7 && e.tabs.filter(x => x[2]).length === 1 && e.tabs[6][2] && e.tabs[6][7] && e.tabs.every(x => x[3] >= 47.5 && x[4] >= 47.5 && x[6]);
-    check(e.lang === 'en' && !!e.t && !/[가-힣]/.test(e.t + e.lab) && tabOk && e.over <= 0, W + width + ' 라) 영어판 꾸준 — 한국어 0 · 탭 글이 칸 안 · 켜진 탭 보임 · 넘침 0',
-      JSON.stringify({...e, t: e.t.slice(0, 200), bad: (e.t + ' ' + e.lab).match(/[가-힣][^ ]*/g)?.slice(0, 6) ?? []}).slice(0, 700));
+    check(e.lang === 'en' && !!e.t && !/[가-힣]/.test(e.t + e.lab) && tabOk && e.over <= 0, W + width + ' 라) 영어판 꾸준 — 한국어 0 · 탭 글이 칸 안 · 켜진 탭 보임(영어 글 1.2초 늦게) · 넘침 0',
+      JSON.stringify({lang: e.lang, tabOk, over: e.over, bad: (e.t + ' ' + e.lab).match(/[가-힣][^ ]*/g)?.slice(0, 6) ?? [], tabs: e.tabs.map(x => [x[0], x[2], x[3], x[6], x[7]]), t: e.t.slice(0, 120)}).slice(0, 700));
     await ctx.close();
   }
 }
