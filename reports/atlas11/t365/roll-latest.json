@@ -1,7 +1,7 @@
 {
  "schema": "atlas-t365-update-1",
- "at": "2026-12-09T22:13:28.932Z",
- "kst": "2026-12-10 07:13",
+ "at": "2026-12-09T22:26:56.425Z",
+ "kst": "2026-12-10 07:26",
  "slot": null,
  "reason": "",
  "ci": true,
@@ -10,11 +10,11 @@
  "served": "rolled",
  "why": "새 값 없음 — 앞 회차와 같은 값으로 다시 만듦",
  "fetch": {
-  "file": "../../../../../tmp/atlas-roll-g8aloD/closes/20261209T221329Z.json.gz",
+  "file": "../../../../../tmp/atlas-roll-BqsY7e/closes/20261209T222656Z.json.gz",
   "ok": 2557,
   "failed": 0,
   "last": "20261209",
-  "sec": 175,
+  "sec": 194,
   "firstErrors": []
  },
  "asOf": "2026-12-09",
@@ -54,7 +54,7 @@
  },
  "range": {
   "eligible": 56,
-  "reused": false
+  "reused": true
  },
  "market": {
   "schema": "atlas-market-read-1",
@@ -132,7 +132,7 @@
   "nEach": 111,
   "fail": 0,
   "ok": true,
-  "ms": 517,
+  "ms": 592,
   "lenses": [
    {
     "key": "apple",
@@ -170,7 +170,7 @@
  },
  "home": {
   "ok": true,
-  "kst": "2026-12-10 07:18",
+  "kst": "2026-12-10 07:31",
   "live": false,
   "idx": true,
   "flows": true,
@@ -205,17 +205,17 @@
   {
    "name": "일봉 받기",
    "code": 0,
-   "sec": 175.5
+   "sec": 193.7
   },
   {
    "name": "후보 표",
    "code": 0,
-   "sec": 3
+   "sec": 3.5
   },
   {
    "name": "바탕 회사 고르기(멍거 · 린치 조건)",
    "code": 0,
-   "sec": 4.4
+   "sec": 4.9
   },
   {
    "name": "업종 정리",
@@ -225,32 +225,32 @@
   {
    "name": "고르기 따로 세기",
    "code": 0,
-   "sec": 1.7
+   "sec": 2
   },
   {
    "name": "사이트 자료",
    "code": 0,
-   "sec": 10.5
+   "sec": 12
   },
   {
    "name": "사이트 자료 따로 세기",
    "code": 0,
-   "sec": 3.5
+   "sec": 4.1
   },
   {
    "name": "7단 범위 셈",
    "code": 0,
-   "sec": 50.2
+   "sec": 6
   },
   {
    "name": "7단 범위 따로 세기",
    "code": 0,
-   "sec": 25.6
+   "sec": 32.8
   },
   {
    "name": "첫 화면 원문 받기",
    "code": 0,
-   "sec": 3.3
+   "sec": 3.8
   },
   {
    "name": "첫 화면 자료",
@@ -260,7 +260,7 @@
   {
    "name": "달력 셈",
    "code": 1,
-   "sec": 5.1
+   "sec": 6
   },
   {
    "name": "조건 찾기 셈",
@@ -270,7 +270,7 @@
   {
    "name": "조건 찾기 따로 세기",
    "code": 0,
-   "sec": 0.2
+   "sec": 0.3
   },
   {
    "name": "네 눈 점검",
