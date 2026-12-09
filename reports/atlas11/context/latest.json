@@ -1,11 +1,11 @@
 {
  "schema": "atlas11-context-latest-1",
  "day": "2026-12-10",
- "fetchedAt": "2026-12-09T22:12:20Z",
- "file": "reports/atlas11/context/2026-12-10/2026-12-09T22-12-20Z.json",
+ "fetchedAt": "2026-12-09T22:25:36Z",
+ "file": "reports/atlas11/context/2026-12-10/2026-12-09T22-25-36Z.json",
  "summary": {
   "day": "2026-12-10",
-  "fetchedAt": "2026-12-09T22:12:20Z",
+  "fetchedAt": "2026-12-09T22:25:36Z",
   "index": {
    "KOSPI": {
     "date": "2026-12-09",
@@ -36,7 +36,7 @@
    "republished": 56,
    "sameArticle": 0,
    "stocksWithTodayNews": 94,
-   "todayDistinct": 316
+   "todayDistinct": 313
   },
   "disclosures": {
    "stocks": 365,
@@ -90,9 +90,9 @@
     "label": "필라델피아 반도체지수 종가",
     "factorId": "F09",
     "latest": {
-     "date": "2026-12-08",
-     "value": 8933.82,
-     "changePct": -0.65
+     "date": "2026-12-09",
+     "value": 9228.14,
+     "changePct": 3.29
     },
     "rows": 10
    },
@@ -354,7 +354,7 @@
    "observed": true,
    "stocks": null,
    "scope": "market",
-   "latestObservation": "2026-12-08",
+   "latestObservation": "2026-12-09",
    "calendarLagDays": 2,
    "series": [
     {
@@ -376,8 +376,8 @@
     {
      "series": ".SOX",
      "label": "필라델피아 반도체지수 종가",
-     "latestObservation": "2026-12-08",
-     "value": 8933.82,
+     "latestObservation": "2026-12-09",
+     "value": 9228.14,
      "unit": "index",
      "sourceUrl": "https://api.stock.naver.com/index/.SOX/price?page=1&pageSize=10"
     }
