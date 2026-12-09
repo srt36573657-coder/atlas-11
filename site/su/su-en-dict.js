@@ -195,7 +195,6 @@ export const EX = Object.freeze({
 "팔 차례": "To sell",
 "사고팔": "Trades",
 "사고팔 차례": "What the paper money buys and sells", // 「사라」로 읽히던 꼴을 뺌(주문 1202-1248 ⑤ · 본질 3)
-"탭 — 오늘 · 꾀 · 사고팔 · 멈춤 · 기록 · 견줌": "Tabs — Today · Ploys · Trades · Pause · Records · Compare", /* 탭 여섯(주문 1208-1303) */
 "살 차례와 팔 차례": "To buy and to sell",
 "이 꾀 기록 없음": "No record for this ploy",
 "이날 고른 회사가 없어요.": "No companies were picked that day.",
@@ -1437,6 +1436,23 @@ export const EX = Object.freeze({
 "9시 값이 없는 옛날 정한 날은 그날 마지막 값에 팔았어요.": "On earlier set days without a 9:00 price, it sold at the closing price.",
 "한 시간마다 받은 값은 11월 18일부터 있어요.": "Hourly prices are available from Nov 18.",
 "검사가 따로 처음부터 다시 세고 1만 번 맞대 봐요.": "A separate check recounts from scratch and compares 10,000 times.",
+/* 꾸준(주문 1209-0841 · 아래 탭 일곱째 #/l/j) — 꾀 서른여섯이 고른 회사를 팔지 않고 들고 있었다면 덜 흔들리며 오른 차례 */
+"꾸준": "Steady", "꾸": "ST", "가짜 돈 기록장 · 꾸준": "Play-money ledger · Steady", "견줌도 볼까?": "See Compare too?",
+"팔지 않고 들고 있었다면 어느 꾀가 덜 흔들리며 올랐는지 차례로 봐요. 사고팔기를 권하지 않아요.": "If every pick had been held without selling, which stratagems rose with the least wobble, in order. This is not advice to buy or sell.",
+"꾸준 셈이 아직 없어요. 잠시 뒤 다시 열어 주세요.": "The steady ranking is not ready yet. Please open it again shortly.",
+"가장 꾸준히 오른 꾀": "The steadiest riser", "번 돈 순서가 아니라 덜 흔들린 순서예요.": "Ranked by least wobble, not by money made.", "지난 기록이에요. 앞날을 맞히지 않아요.": "Past record. It does not predict the future.",
+"꾸준은 덜 흔들리며 오른 정도예요. 선이 곧게 오를수록 위예요.": "Steady means rising with less wobble. The straighter the line climbs, the higher it ranks.",
+"이렇게 달라요": "See the difference", "맨 위": "First", "맨 아래": "Last", "덜 흔들리며 올랐어요": "rose with little wobble", "흔들리며 내렸어요": "fell with wobbles", "가장 덜 꾸준했어요": "was the least steady",
+"오른 꾀": "Rose", "내린 꾀": "Fell", "서른여섯 차례": "All 36 in order", "줄을 누르면 자세히 나와요.": "Tap a row for details.", "여기서부터는 내린 꾀예요": "From here down, they fell",
+"점선이 100원이에요. 모든 꺾은선이 같은 눈금이에요.": "The dotted line is ₩100. Every line uses the same scale.", "고른 회사가 적어 차례가 쉽게 바뀌어요.": "Few companies were picked, so this rank can change easily.",
+"고르는 회사": "What it picks:", "11월 13일부터 꾀마다 날마다 고른 회사를 모두 셌어요.": "Counted every company each stratagem picked each day since Nov 13.",
+"고른 날 장 끝 값에 샀다고 보고, 팔지 않고 들고 있었다고 셌어요.": "Each pick is bought at that day's close and held without selling.",
+"회사마다 같은 돈을 넣었어요. 같은 회사를 또 고르면 따로 셌어요.": "Each company gets the same money. A company picked again counts again.",
+"날마다 오른 크기의 평균을 출렁인 크기로 나눠 꾸준함을 셌어요.": "Steadiness is the average daily rise divided by how much it swung.",
+"꾸준함이 큰 차례예요. 같으면 100원이 더 큰 쪽이 위예요.": "Ranked from steadiest. On a tie, the higher ₩100 value goes first.",
+"빨강은 100원보다 오른 꾀, 파랑은 내린 꾀예요.": "Red rose above ₩100. Blue fell below it.", "그날 장 끝 값이 들어오면 새로 세어요.": "It is recounted when each day's closing prices come in.",
+"검사가 따로 처음부터 다시 세요.": "A separate check recounts it from scratch.",
+"탭 — 오늘 · 꾀 · 사고팔 · 멈춤 · 기록 · 견줌 · 꾸준": "Tabs — Today · Ploys · Trades · Pause · Records · Compare · Steady", /* 탭 일곱(주문 1209-0841) */
 /* 견줌(주문 1208-0557 · 기록 탭 맨 끝 갈래 #/l/g) — 지금 법과 1등 법을 같은 산 셈으로 나란히 · 연습 장부 = 1등 법 */
 "견줌": "Compare", "겨": "VS", "가짜 돈 기록장 · 견줌": "Play-money ledger · Compare", "칸도 볼까?": "See the replay too?",
 "같은 날 산 것을 두 법으로 팔았다면 누가 더 버는지 나란히 봐요. 사고팔기를 권하지 않아요.": "Side by side: if the same buys were sold under two rules, which earns more. This is not advice to buy or sell.",
