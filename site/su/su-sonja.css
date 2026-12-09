@@ -2600,6 +2600,15 @@ html.sj-on #su main.sj-page[data-page="kkoes"] > section.sj-sun .sj-says > .sj-d
 #su .sj-when .sj-whenb > b { font-size: max(30px, 1.875rem); font-weight: 800; color: #20323A; letter-spacing: -0.01em; }
 #su .sj-when[data-live="0"] .sj-whenb > b { font-size: max(26px, 1.625rem); }
 #su .sj-when .sj-whens { font-size: max(17px, 1.0625rem); line-height: 1.45; color: #4A6168; }
+/* 사고팔기 멈춤 띠(주문 1209-1418 · 사장님 2026-12-09(서울) 14:18 「그리고 매수 매도 다 중단해」 · 이해한 것 7번 「기록 탭 맨 위에 크게」) — 쪽 맨 위 · 먹색 바탕 흰 글(빨강 · 파랑 없음) · 큰 글 28 · 줄 글 17 넘게 · 쪽 폭 가득 */
+#su main.sj-page > section.sj-halt { box-sizing: border-box; flex: 1 1 100%; width: 100%; max-width: 100%; display: grid; gap: 4px; margin: 12px 0 6px; padding: 14px 16px 16px; border: 2px solid #20323A; border-radius: 16px; background: #20323A; color: #FCFEFD; }
+#su main.sj-page > section.sj-halt > p { margin: 0; }
+#su .sj-halt .sj-haltk { display: flex; align-items: center; gap: 8px; line-height: 1.2; }
+#su .sj-halt .sj-haltk > b { font-size: max(28px, 1.75rem); font-weight: 800; color: #FCFEFD; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+#su .sj-halt .sj-halti { width: 30px; height: 30px; flex: none; fill: #FCFEFD; stroke: none; }
+#su .sj-halt .sj-halts { font-size: max(17px, 1.0625rem); line-height: 1.5; color: #FCFEFD; overflow-wrap: anywhere; }
+#su .sj-vb .sj-vbhalt { margin: 4px 0 6px; font-size: max(17px, 1.0625rem); line-height: 1.5; font-weight: 800; color: #20323A; }
+#su .sj-ttp > p.sj-tthalt { font-weight: 800; color: #20323A; }
 /* 다시 받기 단추(주문 1202-1543 · 사장님 2026-12-02(서울) 15:43 「응」 — 「받지 못했어요」 화면에서 그 자리에서 다시 받기) — 쪽 폭 가득 · 52 넘게 · 글 17 넘게 · 먹색 바탕 흰 글(누를 곳 하나) · 받는 중에는 회청 · 빨강 없음 */
 #su button.sj-retry { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 52px; margin: 14px 0 4px; padding: 8px 18px; border: 2px solid #20323A; border-radius: 16px; background: #20323A; color: #FCFEFD; font: inherit; font-size: max(17px, 1.125rem); font-weight: 800; text-align: left; cursor: pointer; }
 #su button.sj-retry i { font-style: normal; font-size: 1.5rem; line-height: 1; }

@@ -30,7 +30,7 @@ import {preOf} from '/su/su-buy-core.js'; // 미리 찾은 예비 후보(주문 
 import {WAY_NOW, wayEq} from '/su/su-way-now.js'; // 꾀가 회사를 찾는 셈 · 지금 방식 저장(주문 1207-1347 — 12월 7일 s36-v3 · 고치지 않음)
 import {atLine, atDay} from '/su/su-buy-core.js'; // 사고판 때 말(주문 1204-0557 — 산 때 · 판 때를 줄마다 · 날마다 카드에)
 import {WHEN_T, whenOf, whenHm, liveOfD, isLiveDay, heldLab} from '/su/su-when-core.js';
-import {VIEW_API, OWNER_LS, PIN_LS, PIN_RE, VIEWS, VIEW_NAME, VIEW_DO, BTN_T, btnState, btnWait, btnUntil, btnNow, btnDone, btnSaved, TWO_W, twoRows, gapSay, twoCount, IF_T, ifOf, ifLead, ifPick, ifRealSub, ifShadowSub, ifGap, UP_T, upOf, upLine, upPeak, upRowT, upHead, upSoldT, soldWhy, whyCount, KID_T, kidSteps, CUT_T, cut6Of, cutName, cutLead, cutFrom, cutCount, cutNext, cutDd, cutBest} from '/su/su-view-core.js'; // 두 장부 · 오늘 단추 · 어린이 말 · 판 까닭 한 곳(주문 1205-2005) // 정산 쪽 맨 위 「몇 시 값」 띠 · 들고 있는 것 값 이름(주문 1202-1241)
+import {VIEW_API, OWNER_LS, PIN_LS, PIN_RE, VIEWS, VIEW_NAME, VIEW_DO, BTN_T, btnState, btnWait, btnUntil, btnNow, btnDone, btnSaved, TWO_W, twoRows, gapSay, twoCount, IF_T, ifOf, ifLead, ifPick, ifRealSub, ifShadowSub, ifGap, UP_T, upOf, upLine, upPeak, upRowT, upHead, upSoldT, soldWhy, whyCount, KID_T, kidSteps, CUT_T, cut6Of, cutName, cutLead, cutFrom, cutCount, cutNext, cutDd, cutBest, STOP_T, stopFrom, stopOf, stopHold} from '/su/su-view-core.js'; // STOP_T · stopOf = 사고팔기 멈춤(주문 1209-1418) // 두 장부 · 오늘 단추 · 어린이 말 · 판 까닭 한 곳(주문 1205-2005) // 정산 쪽 맨 위 「몇 시 값」 띠 · 들고 있는 것 값 이름(주문 1202-1241)
 import {ledgerOf, ledFind, tradesOf, ledgerView, LEDGER_VIEWS, LEDGER_SPANS, LEDGER_RES, LEDGER_SORTS, LEDGER_PICK0, judgeOf, judgeLines, judgeTail, JUDGE_DAYS, sameAgeOf, sameText} from '/su/su-ledger-core.js'; // 장부(주문 1120-1705) · 장부에서 회사 찾기(주문 1120-1804) // 회사 쪽 값과 실적 · 더 알아보기(주문 1120-1447) // 여러 꾀가 고른 회사(주문 1120-0950) · 회사 쪽 날마다 고른 꾀 수(주문 1120-1040)
 /** 그림 속 이야기 네 막(주문 1117-0102) — 큰 그림 바로 아래 · 그림이 그 막에 오면 그 줄이 밝아짐(꾸밈 sj-story) */
 const storyOl = k => STORY36[k] ? h('ol', {class: 'sj-story', 'aria-label': STORY_TAG}, ...STORY36[k].map((t, i) => h('li', {'data-act': String(i + 1)}, h('b', {class: 'sj-actt', text: ACTS[i]}), h('span', {class: 'sj-actb', text: t})))) : null;
@@ -213,9 +213,17 @@ function whenSec(D) {
     h('p', {class: 'sj-whenb'}, h('b', {text: w.big})),
     h('p', {class: 'sj-whens', text: w.say}));
 }
-/** 쪽 하나 — 머리 줄 · main(쪽 이름 data-page) · 이야기 막대 · 탭 · 풀이 없이 남은 어려운 낱말 셈(main data-hard) */
-function frame({title, page, kids, step = null, next = null, tab = -1, rec = null, lc = null, attrs = {}, when = null}) {
-  const main = h('main', {class: 'sj-page sj-sub', 'data-page': page, ...attrs}, when ? whenSec(when) : null, ...kids); // when = 정산 자료 — 맨 위 「몇 시 값」 띠(주문 1202-1241)
+/** 사고팔기 멈춤 띠(주문 1209-1418 · 이해한 것 7번 「기록 탭 맨 위에 「사고팔기를 멈췄어요」를 크게」) — 쪽 맨 위 · 큰 글 · 언제부터 · 진짜 장부 · 견주는 장부 · 먹색(빨강 · 파랑 없음) */
+function haltSec(E) {
+  return h('section', {class: 'sj-sec sj-halt', 'data-day': E.day, 'data-hm': E.hm, 'aria-label': STOP_T.aria},
+    h('p', {class: 'sj-haltk'}, s('svg', {class: 'sj-halti', viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false'}, s('rect', {x: 6, y: 5, width: 4, height: 14, rx: 1.5}), s('rect', {x: 14, y: 5, width: 4, height: 14, rx: 1.5})), h('b', {text: STOP_T.big})),
+    h('p', {class: 'sj-halts', text: stopFrom(E)}), h('p', {class: 'sj-halts', text: STOP_T.real}), h('p', {class: 'sj-halts', text: STOP_T.cmp}));
+}
+/** 쪽 하나 — 머리 줄 · main(쪽 이름 data-page) · 이야기 막대 · 탭 · 풀이 없이 남은 어려운 낱말 셈(main data-hard)
+ *  halt = 사고팔기 멈춤(주문 1209-1418) — 기록 탭(4) · 견줌(6) 쪽은 정산 자료(when)에서 저절로 · 그 밖은 쪽이 넘김(사고팔 · 판 회사 · 7단 길) */
+function frame({title, page, kids, step = null, next = null, tab = -1, rec = null, lc = null, attrs = {}, when = null, halt = null}) {
+  const H = halt ?? ((tab === 4 || tab === 6) && when ? stopOf(when) : null);
+  const main = h('main', {class: 'sj-page sj-sub', 'data-page': page, ...attrs}, H ? haltSec(H) : null, when ? whenSec(when) : null, ...kids); // when = 정산 자료 — 맨 위 「몇 시 값」 띠(주문 1202-1241)
   const c = main.cloneNode(true); for (const e of c.querySelectorAll('svg, [aria-hidden="true"], [data-proper]')) e.remove();
   const left = hardLeft(c.textContent ?? '', []); main.dataset.hard = String(left.length); main.dataset.hardWords = left.join(','); main.dataset.glossed = '';
   return {title, dom: [topBar(), toolBar(), rec == null ? null : recNav(rec), main, dockNav(step, next), tabNav(tab, lc)].filter(Boolean)}; // 도구 줄(글씨 크게 · 읽어 주기 · 주문 1130-0209) // 기록 탭 쪽은 맨 위 갈래 줄(주문 1124-1942)
@@ -706,11 +714,11 @@ function svCompare(SV, nameOf) {
     h('p', {class: 'sj-rule', text: '같은 날, 같은 회사를, 같은 값에 샀어요. 파는 법만 달라요.'}),
     h('div', {class: 'sj-svc'},
       card('buy', '사기만', '오늘까지 한 셈', dB, '지금 ' + won(T.valB)),
-      card('sell', '사고 팔기', '새 규칙으로 다시 센 셈', dS, '판 돈과 남은 것 ' + won(T.valS), h('p', {class: 'sj-svl', text: '판 것 ' + NF.format(T.d + T.c + (T.v ?? 0) + (T.t ?? 0)) + '번 · 들고 있는 것 ' + NF.format(T.h) + '번'}))),
+      card('sell', '사고 팔기', '새 규칙으로 다시 센 셈', dS, '판 돈과 남은 것 ' + won(T.valS), h('p', {class: 'sj-svl', text: '판 것 ' + NF.format(T.d + T.c + (T.v ?? 0) + (T.t ?? 0) + (T.o ?? 0)) + '번 · 들고 있는 것 ' + NF.format(T.h) + '번'}))),
     h('figure', {class: 'sj-svfig', 'aria-label': '두 셈의 늘고 준 돈'}, svBar('buy', '사기만', dB, mx), svBar('sell', '사고 팔기', dS, mx),
       h('figcaption', {class: 'sj-svcap', text: '가운데 줄보다 오른쪽은 늘어난 돈, 왼쪽은 줄어든 돈이에요.'})),
     h('p', {class: 'sj-svsay', 'data-say': '', text: Math.round(gap) === 0 ? '두 셈이 같아요.' : '사고 팔기 셈이 사기만 셈보다 ' + won(Math.abs(gap)) + (gap > 0 ? ' 더 많아요.' : ' 더 적어요.')}),
-    h('p', {class: 'sj-svnote', text: '정한 날에 판 것은 ' + NF.format(T.d) + '번이에요. 88원 줄에서 판 것은 ' + NF.format(T.c) + '번이에요. ' + (T.t ? '가장 높았던 값에서 내려와 판 것은 ' + NF.format(T.t) + '번이에요. ' : '') + (T.v ? '「내릴 것 같다」로 판 것은 ' + NF.format(T.v) + '번이에요. ' : '') + '판 돈으로 다시 사지 않아요. 아직 정한 날이 안 온 것도 있어요. 그것은 지금 값으로 셌어요.'}), // 「지금 값」 = 맨 위 띠(주문 1202-1241)
+    h('p', {class: 'sj-svnote', text: '정한 날에 판 것은 ' + NF.format(T.d) + '번이에요. 88원 줄에서 판 것은 ' + NF.format(T.c) + '번이에요. ' + (T.t ? '가장 높았던 값에서 내려와 판 것은 ' + NF.format(T.t) + '번이에요. ' : '') + (T.v ? '「내릴 것 같다」로 판 것은 ' + NF.format(T.v) + '번이에요. ' : '') + (T.o ? '사장님 말씀으로 판 것은 ' + NF.format(T.o) + '번이에요. ' : '') + '판 돈으로 다시 사지 않아요. 아직 정한 날이 안 온 것도 있어요. 그것은 지금 값으로 셌어요.'}), // 「지금 값」 = 맨 위 띠(주문 1202-1241)
     h('div', {class: 'sj-svgo'}, goLink('#/l/s', '판 회사 낱낱이 보기'), goLink('#/l/b', '산 회사 낱낱이 보기')), // 주문 1125-1144
     h('details', {class: 'sj-svk'}, h('summary', {class: 'sj-svks'}, h('span', {text: '꾀마다 견줘 보기'}), h('span', {class: 'sj-svksn', text: kd.length + '가지'})),
       h('ol', {class: 'sj-svkl'}, ...kd.map(g => h('li', {class: 'sj-svkr', 'data-k': g.k},
@@ -853,14 +861,14 @@ export async function vTrades(X, mode = 's') {
         h('dt', {text: sold ? '들고 있은 날' : '들고 있는 날'}), h('dd', {text: '보통 ' + (Math.round(M.days * 10) / 10) + '일'}),
         h('dt', {text: '산 돈'}), h('dd', {text: won(M.cost)}),
         h('dt', {text: sold ? '판 돈 모두' : '지금 값 모두'}), h('dd', {text: won(L.reduce((x, t) => x + t.p1 * TR.q, 0))}),
-        ...(sold ? (W => [h('dt', {text: '정한 날 · 88원 줄 밑' + (W.t ? ' · 가장 높았던 값' : '') + (W.v ? ' · 내릴 것 같다' : '')}), h('dd', {text: NF.format(W.d) + '번 · ' + NF.format(W.c) + '번' + (W.t ? ' · ' + NF.format(W.t) + '번' : '') + (W.v ? ' · ' + NF.format(W.v) + '번' : '')})])(whyCount(L)) : [])), // 가장 높았던 값 = 새 파는 법 ②(주문 1207-2144)
+        ...(sold ? (W => [h('dt', {text: '정한 날 · 88원 줄 밑' + (W.t ? ' · 가장 높았던 값' : '') + (W.v ? ' · 내릴 것 같다' : '') + (W.o ? ' · 사장님 말씀' : '')}), h('dd', {text: NF.format(W.d) + '번 · ' + NF.format(W.c) + '번' + (W.t ? ' · ' + NF.format(W.t) + '번' : '') + (W.v ? ' · ' + NF.format(W.v) + '번' : '') + (W.o ? ' · ' + NF.format(W.o) + '번' : '')})])(whyCount(L)) : [])), // 가장 높았던 값 = 새 파는 법 ②(주문 1207-2144)
         h('p', {class: 'sj-note', text: '날은 장이 열린 날만 셌어요. ' + (sold ? '88원 줄은 100원에 산 것이 88원까지 내려온 값이에요. ' : '') + '모두 10주씩 샀다고 쳤어요. 산 때와 판 때는 줄마다 적었어요. 진짜 돈이 아니에요.'}))]}), // 산 때 · 판 때(주문 1204-0557)
     h('section', {class: 'sj-sec sj-tr', 'data-mode': sold ? 's' : 'b', 'data-n': String(L.length), 'aria-label': title + ' 낱낱이'},
       head(sold ? '팖' : '삼', sold ? '판 것' : '산 것', h('h2', {class: 'sj-h2'}, h('span', {class: 'sj-brush', text: sold ? '판 날이 늦은 것부터' : '산 날이 늦은 것부터'}), h('span', {class: 'sj-h2n', text: ' ' + NF.format(L.length) + '번'}))),
       L.length ? list : h('p', {class: 'sj-svnote', text: sold ? '아직 판 회사가 없어요.' : '지금 들고 있는 회사가 없어요.'}),
       L.length ? more : null),
     endSec(day(T?.asOf?.board), gotOf(S))];
-  return frame({title, page: sold ? 'sold' : 'held', kids, tab: 4, rec: sold ? 7 : 6, next: {href: '#/r/t', label: '두 셈 견줌도 볼까?'}, when: sold ? null : D}); // 산 회사만 맨 위 「몇 시 값」 띠(판 회사는 판 날 마지막 값뿐 · 주문 1202-1241)
+  return frame({title, page: sold ? 'sold' : 'held', kids, tab: 4, rec: sold ? 7 : 6, next: {href: '#/r/t', label: '두 셈 견줌도 볼까?'}, when: sold ? null : D, halt: stopOf(D)}); // 산 회사만 맨 위 「몇 시 값」 띠(판 회사는 판 날 마지막 값뿐 · 주문 1202-1241)
 }
 /* ── 7단 사고판 기록(#/l/t · 주문 1127-1457 · 사장님 2026-11-27(서울) 14:57 「그리고 기록을 누르면 어떤 종목들 매매했고 얼마에 사서 얼마에 매도해서 얼마 수익났는지도 하고 7단 클릭 구조로 만들어」
    · docs/design/record-2026-11-27/order-1457.txt) — 1단 기록 → 2단 판 것 · 들고 있는 것 → 3단 꾀 → 4단 업종 → 5단 종목 → 6단 사고판 건 → 7단 한 건(산 값 · 판 값 · 수익)
@@ -931,7 +939,7 @@ export async function vWalk(X, rest = '') {
       lv > 0 ? h('a', {class: 'sj-go sj-wkback', href: hrefs[lv - 1]}, h('span', {text: '한 단 위로'}), h('i', {'aria-hidden': 'true', text: '›'})) : null,
       h('p', {class: 'sj-note', text: '오르면 빨강 ▲, 내리면 파랑 ▼이에요. 모두 10주씩 샀다고 쳤어요. ' + sellWhen(D) + ' 진짜 돈이 아니에요.'})), // 주문 1204-0557 · 새 파는 법(주문 1207-2144)
     endSec(day(T?.asOf?.board), gotOf(S))];
-  return frame({title: '7단 사고판 기록', page: 'walk', kids, tab: 4, rec: 99, next: lv < 5 ? null : {href: '#/l/t', label: '처음 단으로 볼까?'}, when: lv === 0 || held ? D : null}); // 판 것 길은 띠 없음(판 값뿐 · 주문 1202-1241)
+  return frame({title: '7단 사고판 기록', page: 'walk', kids, tab: 4, rec: 99, next: lv < 5 ? null : {href: '#/l/t', label: '처음 단으로 볼까?'}, when: lv === 0 || held ? D : null, halt: stopOf(D)}); // 판 것 길은 띠 없음(판 값뿐 · 주문 1202-1241)
 }
 /* ── 한눈에(#/l/a · 주문 1125-2101 · 사장님 2026-11-25(서울) 20:52 「전체 투자 자산, 수익률, 자산 배분, 기간별 추이까지 한 화면에서 … 어떠한 꾀가 많이 골랐던 업종이 어떠한 분야였는지 그림으로도 한 눈에」 · 21:01 「응 한시간 이내 만들어」) ──
  *  사고 팔기 셈(sell-v1 · 종가 · 10주) 모두 — 들인 돈 · 지금 값(판 돈 + 들고 있는 회사 가장 늦은 종가) · 늘고 준 돈 · 프로
@@ -1376,7 +1384,7 @@ export async function vGlance(X) {
       h('div', {class: 'sj-glsc', 'data-f': 'cost'}, h('dt', {text: '산 돈'}), h('dd', {text: won(A.cost)}), h('dd', {class: 'sj-glss', text: '산 것 ' + NF.format(A.n) + '번'}))),
     h('ul', {class: 'sj-glsplit', 'aria-label': '늘고 준 돈 나눠 보기'}, // 들고 있는 것 · 판 것 · 모두 — 같은 크기(줄어든 것을 숨기지 않음)
       ...[['hold', '들고 있는 것', TR.H.diff, '산 돈 ' + won(TR.H.cost) + ' → 지금 ' + won(A.held), '오른 것 ' + NF.format(TR.H.up) + '번 · 내린 것 ' + NF.format(TR.H.dn) + '번 · 그대로 ' + NF.format(TR.H.n - TR.H.up - TR.H.dn) + '번'],
-        ['sold', '판 것', TR.S.diff, '산 돈 ' + won(TR.S.cost) + ' → 판 돈 ' + won(A.cash), (W => '정한 날에 판 것 ' + NF.format(W.d) + '번 · 88원 줄 밑으로 판 것 ' + NF.format(W.c) + '번' + (W.t ? ' · 가장 높았던 값에서 판 것 ' + NF.format(W.t) + '번' : '') + (W.v ? ' · 「내릴 것 같다」로 판 것 ' + NF.format(W.v) + '번' : ''))(whyCount(TR.sold))],
+        ['sold', '판 것', TR.S.diff, '산 돈 ' + won(TR.S.cost) + ' → 판 돈 ' + won(A.cash), (W => '정한 날에 판 것 ' + NF.format(W.d) + '번 · 88원 줄 밑으로 판 것 ' + NF.format(W.c) + '번' + (W.t ? ' · 가장 높았던 값에서 판 것 ' + NF.format(W.t) + '번' : '') + (W.v ? ' · 「내릴 것 같다」로 판 것 ' + NF.format(W.v) + '번' : '') + (W.o ? ' · 사장님 말씀으로 판 것 ' + NF.format(W.o) + '번' : ''))(whyCount(TR.sold))], // 사장님 말씀(주문 1209-1355)
         ['all', '모두', A.diff, '들고 있는 것과 판 것을 더했어요', null]].map(([f, k, v, l1, l2]) => { const t = stOfD(v);
         return h('li', {class: 'sj-glsr', 'data-f': f, 'data-st': t}, h('b', {class: 'sj-glsrk', text: k}), h('p', {class: 'sj-res sj-glsrv', 'data-st': t}, shapeI(t), h('span', {text: moved(v)})),
           h('p', {class: 'sj-glsrs', text: l1}), l2 ? h('p', {class: 'sj-glsrs', text: l2}) : null); })),
@@ -1428,10 +1436,10 @@ function kidTrail() {
 }
 /** 어린이도 아는 사고파는 법(⑨) — 걸음 다섯 · 걸음마다 그림 · 단추 셋 · 높은 값에서 5원 그림 · mode glance = 한눈에 맨 위(두 장부 쪽 고리) · two = 두 장부 쪽 */
 function kidSec(D, mode = 'two') {
-  const K = kidSteps(ruleOf(D), qtyOf(D));
-  return h('section', {class: 'sj-sec sj-kid', 'data-mode': mode, 'aria-label': KID_T.aria},
+  const K = kidSteps(ruleOf(D), qtyOf(D)), halt = stopOf(D); // 멈춘 때(주문 1209-1418) — 「지금은 멈췄어요. 다시 하면 이렇게 사고팔아요.」
+  return h('section', {class: 'sj-sec sj-kid', 'data-mode': mode, 'data-halt': halt ? '1' : '0', 'aria-label': KID_T.aria},
     h('h2', {class: 'sj-pfh2', text: KID_T.head}),
-    h('p', {class: 'sj-gllead', text: KID_T.lead}),
+    h('p', {class: 'sj-gllead', text: halt ? STOP_T.kid : KID_T.lead}),
     h('ol', {class: 'sj-kids'}, ...K.map((x, i) => h('li', {class: 'sj-kidst', 'data-ic': x.ic, 'data-step': String(i + 1)},
       kidIcon(x.ic),
       h('div', {class: 'sj-kidb'},
@@ -1444,14 +1452,14 @@ function kidSec(D, mode = 'two') {
 }
 /** 오늘 단추 칸 — 서버 때(한국 시각)로 모습 다섯 · 비번 네 자리(주문 1206-0359) 또는 옛 사장님 열쇠가 맞는 휴대폰에서만 단추 셋(48 넘게 · 누른 것 aria-pressed)
  *  · 비번은 한 번 맞게 넣으면 이 휴대폰에 남음(PIN_LS) · 옛 열쇠(편지 여는 밤과 같은 이름 OWNER_LS)가 든 휴대폰도 그대로 */
-function viewBtnSec() {
+function viewBtnSec(halt = null) { // halt = 사고팔기 멈춤(주문 1209-1418) — 단추는 그대로(적기만) · 「사고팔기를 멈춰서 눌러도 사고팔지 않아요.」
   const say = h('p', {class: 'sj-vbs', text: BTN_T.load}), now = h('p', {class: 'sj-vbn', hidden: true}), msg = h('p', {class: 'sj-vbm', 'aria-live': 'polite', hidden: true});
   const btns = VIEWS.map(v => h('button', {class: 'sj-vbb', type: 'button', 'data-v': v, 'aria-pressed': 'false'}, viewIcon(v), h('span', {class: 'sj-vbbt'}, h('b', {text: VIEW_NAME[v]}), h('span', {class: 'sj-vbbd', text: VIEW_DO[v][0]}))));
   const row = h('div', {class: 'sj-vbr', role: 'group', 'aria-label': BTN_T.head, hidden: true}, ...btns);
   const inp = h('input', {class: 'sj-vbk', type: 'password', inputmode: 'numeric', pattern: '[0-9]*', maxlength: '4', autocomplete: 'off', enterkeyhint: 'done', 'aria-label': BTN_T.keyIn, placeholder: BTN_T.keyIn}); // 숫자 자판 · 네 자리까지
   const kgo = h('button', {class: 'sj-vbkb', type: 'button', text: BTN_T.keyGo}), kmsg = h('p', {class: 'sj-vbkm', 'aria-live': 'polite', hidden: true});
   const kbox = h('details', {class: 'sj-vbkd', hidden: true}, h('summary', {class: 'sj-vbks'}, h('span', {text: BTN_T.key}), chev()), h('p', {class: 'sj-vbkn', text: BTN_T.keySay}), h('div', {class: 'sj-vbkr'}, inp, kgo), kmsg);
-  const sec = h('section', {class: 'sj-sec sj-vb', 'data-state': 'load', 'data-owner': '0', 'aria-label': BTN_T.aria}, h('h2', {class: 'sj-pfh2', text: BTN_T.head}), say, row, now, msg, kbox);
+  const sec = h('section', {class: 'sj-sec sj-vb', 'data-state': 'load', 'data-owner': '0', 'data-halt': halt ? '1' : '0', 'aria-label': BTN_T.aria}, h('h2', {class: 'sj-pfh2', text: BTN_T.head}), halt ? h('p', {class: 'sj-vbhalt', text: STOP_T.btn}) : null, say, row, now, msg, kbox);
   let st = null, owner = false, mem = null; // mem = 저장소가 없을 때 이 쪽을 여는 동안만 쥔 비번
   const keyOf = () => { try { return localStorage.getItem(OWNER_LS) || null; } catch { return null; } };
   const pinOf = () => { if (mem) return mem; try { const p = localStorage.getItem(PIN_LS); return PIN_RE.test(p ?? '') ? p : null; } catch { return null; } };
@@ -1563,7 +1571,7 @@ export async function vTwo(X) {
   if (!D || !Array.isArray(D.buys) || !Array.isArray(D.kinds)) return missPage(X, '두 장부', '두 장부 기록을 받지 못했어요. 잠시 뒤 다시 열어 주세요.', true);
   const kids = [
     pageHead({kick: '가짜 돈 기록장 · 두 장부', h1: '두 장부', seal: '견', say: '진짜 장부와 연습 장부를 날마다 견줘요. 사고팔기를 권하지 않아요.'}),
-    viewBtnSec(), twoSec(D), ifSec(D), upSec(D), kidSec(D, 'two'), // ifSec = 만약 눌렀다면(주문 1206-1423)
+    viewBtnSec(stopOf(D)), twoSec(D), ifSec(D), upSec(D), kidSec(D, 'two'), // ifSec = 만약 눌렀다면(주문 1206-1423)
     h('p', {class: 'sj-safe sj-sec', text: '지난 기록을 센 것이에요. 앞날을 맞히지 않아요. 사고팔기를 권하지 않아요.'}),
     recEnd(D, T, S)];
   return frame({title: '두 장부', page: 'two', kids, tab: 4, rec: 1, next: {href: '#/l', label: '기록장도 볼까?'}, when: D});
@@ -2293,7 +2301,7 @@ function preSec(D, x, i, on) {
 }
 export async function vDeal(X) {
   const [T, D, {S}] = await Promise.all([load21(X.get), X.get(DST).catch(() => null), X.base()]), g = await g36Of(X, T), gg = g.fallback ? null : g, nm = k => g.name?.[k] ?? k;
-  const R5 = ruleOf(D), NO = noonOf(D, gg); // 법 = 한 곳(su-buy-core.js ruleOf · 주문 1202-2048)
+  const R5 = ruleOf(D), NO = noonOf(D, gg), HALT = stopOf(D); // 법 = 한 곳(su-buy-core.js ruleOf · 주문 1202-2048) · HALT = 사고팔기 멈춤(주문 1209-1418 — 살 차례는 꾀가 고른 회사만 · 예비 후보 칸 없음 · 팔 차례는 들고 있는 수와 멈춤 한 줄)
   const hr12 = hm => { const m = /^(\d{2}):\d{2}$/.exec(hm ?? ''); return m ? (+m[1] % 12 || 12) : null; };
   const nextH = hr12(R5.pick && /^\d{4}-\d{2}-\d{2}$/.test(String(R5.pick.from ?? '')) ? R5.pick.hm : null) ?? 1, noH = hr12(NO?.hm) ?? nextH; // 다음에 고르는 때(주문 1205-0808 — 12월 7일부터 오후 2시) · 이번에 고른 때
   const at3 = d => !!R5.at && /^\d{4}-\d{2}-\d{2}$/.test(String(R5.at.from ?? '')) && typeof d === 'string' && d >= R5.at.from; // 그날 오후 3시 바로 전 값으로 사나(주문 1204-0557)
@@ -2303,7 +2311,7 @@ export async function vDeal(X) {
   const chipS = c => h('li', {}, h('a', {class: 'sj-dc', href: '#/c/' + c.code, 'aria-label': c.name + ' — 회사 쪽'}, h('b', {'data-proper': '', text: c.name}), h('span', {class: 'sj-dcv'}, h('span', {text: ' 100원이 '}), dv(c.r))));
   const row5 = (x, i) => h('li', {class: 'sj-dg', 'data-code': x.code, 'data-n': String(x.ks.length)},
     h('p', {class: 'sj-dgh'}, h('span', {class: 'sj-dgn', text: String(i + 1)}), h('a', {class: 'sj-dc', href: '#/q/' + x.code, 'aria-label': x.name + ' — 사기 전에 「왜 사?」'}, h('b', {'data-proper': '', text: x.name})),
-      h('span', {class: 'sj-dgs', text: '꾀 ' + x.ks.length + '가지가 골랐어요 · 꾀마다 10주씩 모두 ' + x.ks.length * 10 + '주'})),
+      h('span', {class: 'sj-dgs', text: '꾀 ' + x.ks.length + '가지가 골랐어요' + (HALT ? '' : ' · 꾀마다 10주씩 모두 ' + x.ks.length * 10 + '주')})),
     h('p', {class: 'sj-dgk'}, h('span', {class: 'sj-dgkl', text: '고른 꾀 '}), h('span', {text: x.ks.map(nm).join(' · ')})));
   const groupS = (x, i) => h('li', {class: 'sj-dg', 'data-k': x.k, 'data-n': String(x.L.length), 'data-r': String(Math.round(x.L[0].r * 100) / 100)},
     h('p', {class: 'sj-dgh'}, h('span', {class: 'sj-dgn', text: String(i + 1)}), h('b', {class: 'sj-dgt', text: nm(x.k)}), h('span', {class: 'sj-dgs', text: x.L.length + '곳 · 다음 장날이 ' + x.n + '일째'})),
@@ -2316,20 +2324,22 @@ export async function vDeal(X) {
   const preTabs = PL.map((x, i) => h('button', {type: 'button', class: 'sj-pretb', role: 'tab', id: 'sj-pret' + (i + 1), 'aria-selected': String(i === 0), 'aria-controls': 'sj-pre' + (i + 1), text: (mday(x.buy) ?? x.buy) + ' 후보'}));
   const preSecs = PL.map((x, i) => preSec(D, x, i, i === 0));
   preTabs.forEach((b, i) => b.addEventListener('click', () => { preTabs.forEach((c, j) => c.setAttribute('aria-selected', String(i === j))); preSecs.forEach((s, j) => { s.hidden = i !== j; }); }));
-  const preBox = PL.length ? h('div', {class: 'sj-prebox', 'data-rule': 'pre-v2', 'data-lists': String(PL.length)},
+  const preBox = PL.length && !HALT ? h('div', {class: 'sj-prebox', 'data-rule': 'pre-v2', 'data-lists': String(PL.length)},
     h('p', {class: 'sj-preh', text: PRE_T.head}), h('p', {class: 'sj-ttl', text: PRE_T.lead}), h('p', {class: 'sj-ttl', text: preNot(nextH, nw(needAt(PL[0].buy)))}), h('p', {class: 'sj-ttl', text: PRE_T.how}),
     ...(PL.length > 1 ? [h('div', {class: 'sj-prets', role: 'tablist', 'aria-label': '사는 날'}, ...preTabs)] : []), ...preSecs) : null;
   const p1 = h('div', {class: 'sj-ttp', role: 'tabpanel', id: 'sj-dp1', 'aria-labelledby': 'sj-dt1', 'data-n': B ? String(B.n) : '', 'data-co': B ? String(B.G.length) : '', 'data-all': B ? String(B.all) : '', 'data-need': String(NEED), 'data-day': NO?.day ?? '', 'data-kn': NO ? String(NO.kn) : ''},
-    ...(NO && B ? [h('p', {class: 'sj-ttl', text: (mday(NO.day) ? mday(NO.day) + ' ' : '') + '오후 ' + hmSay(NO.hm) + ' 값으로 고른 회사예요. 꾀 ' + nw(NEED) + ' 이상이 함께 고른 회사만 적었어요. ' + (at3(NO.day) ? '그날 오후 3시 바로 전 값으로 사요.' : '그날 마지막 값으로 사요.') + ' 고른 꾀마다 10주씩 사요.'}), // 주문 1204-0557
-      ...(D?.view?.days?.[NO.day] === 'up' ? [h('p', {class: 'sj-ttl sj-ttup', text: '이날은 「오를 것 같다」를 눌렀어요. 꾀마다 10주 대신 더 사기로 사요.'})] : []), // 오후 단추(주문 1205-2005) — 더 사기 묶음은 두 장부 쪽
-      h('p', {class: 'sj-ttl', text: B.G.length ? B.G.length + '곳을 모두 ' + B.n + '번 사요. 고른 꾀가 ' + nw(NEED - 1) + ' 이하인 회사 ' + (B.all - B.G.length) + '곳은 사지 않아요.' : '고른 꾀가 ' + nw(NEED - 1) + ' 이하인 회사 ' + B.all + '곳은 사지 않아요.'}),
+    ...(HALT ? [h('p', {class: 'sj-ttl sj-tthalt', text: STOP_T.buy})] : []), // 사고팔기 멈춤(주문 1209-1418)
+    ...(NO && B ? [h('p', {class: 'sj-ttl', text: (mday(NO.day) ? mday(NO.day) + ' ' : '') + '오후 ' + hmSay(NO.hm) + ' 값으로 고른 회사예요. 꾀 ' + nw(NEED) + ' 이상이 함께 고른 회사만 적었어요.' + (HALT ? '' : ' ' + (at3(NO.day) ? '그날 오후 3시 바로 전 값으로 사요.' : '그날 마지막 값으로 사요.') + ' 고른 꾀마다 10주씩 사요.')}), // 주문 1204-0557
+      ...(!HALT && D?.view?.days?.[NO.day] === 'up' ? [h('p', {class: 'sj-ttl sj-ttup', text: '이날은 「오를 것 같다」를 눌렀어요. 꾀마다 10주 대신 더 사기로 사요.'})] : []), // 오후 단추(주문 1205-2005) — 더 사기 묶음은 두 장부 쪽
+      ...(HALT ? [] : [h('p', {class: 'sj-ttl', text: B.G.length ? B.G.length + '곳을 모두 ' + B.n + '번 사요. 고른 꾀가 ' + nw(NEED - 1) + ' 이하인 회사 ' + (B.all - B.G.length) + '곳은 사지 않아요.' : '고른 꾀가 ' + nw(NEED - 1) + ' 이하인 회사 ' + B.all + '곳은 사지 않아요.'})]),
       h('p', {class: 'sj-ttl', text: '오후 ' + noH + '시에는 꾀 다섯을 빼고 골라요. 그 다섯은 사고판 주식 수를 보는 꾀예요. 회사를 고른 꾀는 ' + NO.kn + '가지예요. ' + (noH === nextH ? '다음에도' : '다음부터는') + ' 장날 오후 ' + nextH + '시에 골라요.'}), // 주문 1205-0808
       ...(B.G.length ? [h('p', {class: 'sj-ttl', text: '고른 꾀가 많은 회사가 맨 위예요. 회사를 누르면 「왜 사?」 질문으로 가요.'}), h('ol', {class: 'sj-dgo'}, ...B.G.map(row5))]
-        : [h('p', {class: 'sj-ttw', text: '이날은 꾀 ' + nw(NEED) + ' 이상이 함께 고른 회사가 없어요. 그래서 사지 않아요.'})])]
+        : [h('p', {class: 'sj-ttw', text: '이날은 꾀 ' + nw(NEED) + ' 이상이 함께 고른 회사가 없어요.' + (HALT ? '' : ' 그래서 사지 않아요.')})])]
       : [h('p', {class: 'sj-ttl sj-tt5', text: '이 규칙은 ' + (mday(R5.from) || R5.from) + '부터 써요. 그 전에는 장이 끝난 뒤에 꾀가 회사를 골랐어요. 고른 회사를 그날 마지막 값으로 모두 샀어요.'}),
-        h('p', {class: 'sj-ttw', text: (mday(R5.from) || R5.from) + '부터는 장날 오후 ' + nextH + '시에 꾀가 회사를 골라요. 꾀 ' + nw(NEED) + ' 이상이 함께 고른 회사만 사요. ' + (at3(new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)) ? '그날 오후 3시 바로 전 값으로 사요.' : '그날 마지막 값으로 사요.') + ' 아직 고른 날이 없어요.'})]), preBox); // 미리 찾은 예비 후보 = 살 차례 맨 아래(주문 1207-0851)
-  const p2 = h('div', {class: 'sj-ttp', role: 'tabpanel', id: 'sj-dp2', 'aria-labelledby': 'sj-dt2', hidden: true, 'data-n': V ? String(V.n) : '', 'data-hold': V ? String(V.hold) : ''},
+        h('p', {class: 'sj-ttw', text: (mday(R5.from) || R5.from) + '부터는 장날 오후 ' + nextH + '시에 꾀가 회사를 골라요. ' + (HALT ? '' : '꾀 ' + nw(NEED) + ' 이상이 함께 고른 회사만 사요. ' + (at3(new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)) ? '그날 오후 3시 바로 전 값으로 사요.' : '그날 마지막 값으로 사요.') + ' ') + '아직 고른 날이 없어요.'})]), preBox); // 멈춘 때(주문 1209-1418)는 사는 글 없음 // 미리 찾은 예비 후보 = 살 차례 맨 아래(주문 1207-0851)
+  const p2 = h('div', {class: 'sj-ttp', role: 'tabpanel', id: 'sj-dp2', 'aria-labelledby': 'sj-dt2', hidden: true, 'data-n': V ? String(HALT ? 0 : V.n) : '', 'data-hold': V ? String(V.hold) : '', 'data-halt': HALT ? '1' : '0'},
     ...(!V ? [h('p', {class: 'sj-ttw', text: '가짜 돈 기록장을 받지 못했어요. 억지로 채우지 않았어요.'})]
+      : HALT ? [h('p', {class: 'sj-ttl', text: stopHold(sd, V.hold)}), h('p', {class: 'sj-ttl sj-tthalt', text: STOP_T.sell})] // 사고팔기 멈춤(주문 1209-1418) — 파는 날 · 파는 법 글 없음
       : [h('p', {class: 'sj-ttl', text: (sd ? sd + '에 ' : '') + '가짜 돈으로 들고 있는 것은 ' + V.hold + '개예요. 그 가운데 ' + V.n + '개는 다음 장날이 파는 날이에요. 그날 아침 9시 시초가로 팔아요.'}), // 주문 1204-0557
         h('p', {class: 'sj-ttl', text: D?.sell?.v2 ? SELL2_T.deal : '100원에 산 것이 그날 88원까지 내려가 끝나면 팔아요. 파는 날이 오기 전이라도 다음 장날 아침 9시 시초가로 팔아요. 잃는 돈이 너무 커지지 않게 정한 규칙이에요.'}), // 주문 1204-0557 · 새 파는 법(주문 1207-2144)
         ...(V.n ? [h('div', {class: 'sj-dgyt', 'data-rand': V.rand == null ? '' : String(V.rand)}, h('p', {class: 'sj-dgyth', text: '파는 날은 이렇게 정했어요'}), ...sellHow(V.rand, V.basis).map(t => h('p', {class: 'sj-dgytl', text: t})),
@@ -2346,7 +2356,7 @@ export async function vDeal(X) {
     h('section', {class: 'sj-sec sj-deal', 'aria-label': '살 차례와 팔 차례'}, h('div', {class: 'sj-tts', role: 'tablist', 'aria-label': '살 차례와 팔 차례'}, b1, b2), p1, p2),
     h('p', {class: 'sj-safe sj-sec', text: '지난 기록을 센 것이에요. 앞날을 맞히지 않아요. 사고팔기를 권하지 않아요.'}),
     endSec(day(gg?.asOf?.board ?? T?.asOf?.board), gotOf(S))];
-  return frame({title: '사고팔 차례', page: 'deal', kids, tab: 5, lc: X.cur?.()?.code ?? null, next: {href: '#/q', label: '사기 전에 멈추고 물어볼까?'}});
+  return frame({title: '사고팔 차례', page: 'deal', kids, tab: 5, lc: X.cur?.()?.code ?? null, next: {href: '#/q', label: '사기 전에 멈추고 물어볼까?'}, halt: HALT});
 }
 export async function vPicks(X) {
   const [T, D, {S}] = await Promise.all([load21(X.get), X.get(DST).catch(() => null), X.base()]), g = await g36Of(X, T);
