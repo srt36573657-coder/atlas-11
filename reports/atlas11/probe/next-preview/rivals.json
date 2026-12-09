@@ -1,20 +1,20 @@
 {
  "schema": "atlas11-next-rivals-1",
- "at": "2026-12-08T04:31:02.472Z",
+ "at": "2026-12-09T00:43:58.952Z",
  "base": "http://127.0.0.1:8826",
- "asOf": "2026-12-08",
+ "asOf": "2026-12-09",
  "companies": 2557,
  "missing": 7,
  "all": true,
  "limit": null,
- "seconds": 68,
+ "seconds": 70,
  "time": {
-  "old": 49.4,
-  "new": 51.5,
-  "wall": 67.9,
+  "old": 51.2,
+  "new": 53.3,
+  "wall": 69.9,
   "opensOld": 5130,
   "opensNew": 5195,
-  "oldPct": 72.7,
+  "oldPct": 73.2,
   "oldShare": 49
  },
  "net": {
@@ -33,10 +33,10 @@
  "counts": {
   "sec": {
    "pick": 0,
-   "compare": 64
+   "compare": 66
   },
   "글 마디": 54126,
-  "숫자 낱말": 53935,
+  "숫자 낱말": 56493,
   "막대 줄": 14892,
   "회사": 2557,
   "경쟁 회사": 163,
