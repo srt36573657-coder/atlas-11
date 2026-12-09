@@ -1,4 +1,2 @@
-느린 4G 첫 화면 — 가장 큰 칠함 2420ms · 무하 큰 그림 2413ms
-실패 78 390 라) 영어판 꾸준 — 한국어 0 · 탭 글이 칸 안 · 켜진 탭 보임 · 넘침 0 — {"lang":"en","t":"Price now · Dec 9 9:01 a.m. On market days it is recounted every hour. Play-money ledger · Steady Steady ST If every pick had been held without selling, which stratagems rose with the least wobble, in","lab":"What time the prices are from Steady The steadiest riser See the differen
-실패 78 320 라) 영어판 꾸준 — 한국어 0 · 탭 글이 칸 안 · 켜진 탭 보임 · 넘침 0 — {"lang":"en","t":"Price now · Dec 9 9:01 a.m. On market days it is recounted every hour. Play-money ledger · Steady Steady ST If every pick had been held without selling, which stratagems rose with the least wobble, in","lab":"What time the prices are from Steady The steadiest riser See the differen
-손자병법 두 길 검사 — 통과 956 · 실패 2
+느린 4G 첫 화면 — 가장 큰 칠함 2396ms · 무하 큰 그림 2389ms
+손자병법 두 길 검사 — 통과 958 · 실패 0

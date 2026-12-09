@@ -1,21 +1,12 @@
 {
  "schema": "su-check-1",
- "at": "2026-12-09T00:44:01.709Z",
+ "at": "2026-12-09T01:17:20.636Z",
  "base": "http://127.0.0.1:8826",
  "counts": {
-  "pass": 956,
-  "fail": 2
+  "pass": 958,
+  "fail": 0
  },
- "fails": [
-  [
-   "78 390 라) 영어판 꾸준 — 한국어 0 · 탭 글이 칸 안 · 켜진 탭 보임 · 넘침 0",
-   "{\"lang\":\"en\",\"t\":\"Price now · Dec 9 9:01 a.m. On market days it is recounted every hour. Play-money ledger · Steady Steady ST If every pick had been held without selling, which stratagems rose with the least wobble, in\",\"lab\":\"What time the prices are from Steady The steadiest riser See the differen"
-  ],
-  [
-   "78 320 라) 영어판 꾸준 — 한국어 0 · 탭 글이 칸 안 · 켜진 탭 보임 · 넘침 0",
-   "{\"lang\":\"en\",\"t\":\"Price now · Dec 9 9:01 a.m. On market days it is recounted every hour. Play-money ledger · Steady Steady ST If every pick had been held without selling, which stratagems rose with the least wobble, in\",\"lab\":\"What time the prices are from Steady The steadiest riser See the differen"
-  ]
- ],
+ "fails": [],
  "m": {
   "data": {
    "fk": "g01",
@@ -23,7 +14,7 @@
    "sun": false
   },
   "home": {
-   "screens": 1.78,
+   "screens": 1.75,
    "links": 20
   },
   "t21": {
@@ -106,9 +97,9 @@
    "주식"
   ],
   "speed": {
-   "lcp": 2420,
-   "cls": 0.353,
-   "pic": 2413
+   "lcp": 2396,
+   "cls": 0.64,
+   "pic": 2389
   },
   "white": {
    "light #/": {
@@ -975,7 +966,7 @@
    }
   },
   "home1955": {
-   "H": 1500,
+   "H": 1477,
    "fonts": [
     17,
     28,
@@ -1050,5 +1041,5 @@
    }
   }
  },
- "ok": false
+ "ok": true
 }
