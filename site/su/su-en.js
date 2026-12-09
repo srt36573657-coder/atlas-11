@@ -300,6 +300,7 @@ const RULES = [
   [new RegExp(`^(.+?) 종가로 셌어요 · 모두 가짜 돈이에요$`), (m, d) => `Counted at the ${d} close · all paper money`],
   [new RegExp(`^지금 값으로 모두 (${W}) (늘었어요|줄었어요)$`), (m, w, way) => `At current value, ${signed(w, way)} in total`],
   [new RegExp(`^판 것 모두 (${W}) (늘었어요|줄었어요)$`), (m, w, way) => `All sold: ${signed(w, way)} in total`],
+  [/^지금 값으로 모두 그대로예요$/, () => 'At current value, unchanged in total'], [/^판 것 모두 그대로예요$/, () => 'All sold: unchanged in total'], // 들고 있는 것이 없을 때(주문 1209-1355 뒤 — 모두 팔아 0번)
   [new RegExp(`^오른 것 (${N})번 · 내린 것 (${N})번 · 그대로 (${N})번$`), (m, a, b, c) => `Up ${a} · down ${b} · unchanged ${c}`],
   [new RegExp(`^정한 날에 판 것 (${N})번 · 88% line 밑으로 판 것 (${N})번$`), (m, a, b) => `Sold on the set day ${a} · sold below the 88% line ${b}`],
   [new RegExp(`^산 것 (${N})번 · 들고 있는 것 (${N})번 · 판 것 (${N})번\\. 모두 종가로 (${N})주씩 샀다고 친 가짜 돈이에요\\.$`), (m, a, b, c, q) => `Bought ${a} · held ${b} · sold ${c}. All paper money: ${q} shares at the closing price.`],

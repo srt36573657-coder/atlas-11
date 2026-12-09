@@ -2559,6 +2559,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     let n = 0; if (i0 >= 0 && i1 >= i0) for (let j = i0; j <= i1; j++) if (Number.isFinite(c[j]) && c[j] > 0) n++; const dv = Math.round((x[2] - b[3]) * q); return {n: n >= 2 ? n : 0, st: dv > 0 ? 'up' : dv < 0 ? 'dn' : 'eq', co: D.co?.[b[2]]?.[0] ?? b[2]}; };
   const T = (D?.buys ?? []).map((b, i) => [D?.kinds?.[b?.[1]], SV?.s?.[i]]).filter(([k, x]) => KR.test(k ?? '') && Array.isArray(x)).map(([k]) => k), cnt = {}; for (const k of T) cnt[k] = (cnt[k] ?? 0) + 1;
   const kPick = Object.entries(cnt).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] ?? 'g01';
+  const heldN = (D?.buys ?? []).filter((b, i) => KR.test(D?.kinds?.[b?.[1]] ?? '') && Array.isArray(SV?.s?.[i]) && SV.s[i][0] === 'h').length; // 들고 있는 꾀 산 셈 수(주문 1209-1355 모두 팔기 뒤 0 — 산 회사 쪽은 「지금 들고 있는 회사가 없어요.」)
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
@@ -2574,7 +2575,8 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
       for (const r of rows) { const w = want(r.i); if (!w) { ok = false; why = why || hh + ' no data ' + r.i; continue; }
         const good = w.n ? !!r.sv && r.sv.n === w.n && r.sv.st === w.st && r.sv.line && r.sv.base && r.sv.h >= 40 && r.sv.lab.startsWith(w.co + ' 값 꺾은선 — ') : !r.sv;
         if (w.n) drawn++; if (!good) { ok = false; why = why || JSON.stringify({hh, r, w}).slice(0, 600); } }
-      seen[hh] = [rows.length, drawn]; if (!rows.length || !wide) { ok = false; why = why || hh + ' rows ' + rows.length + ' wide ' + wide; }
+      const none = hh === '#/l/b' && heldN === 0, note = none ? await p.evaluate(() => (document.querySelector('#su main.sj-page section.sj-tr > p.sj-svnote')?.textContent ?? '').trim()) : '';
+      seen[hh] = [rows.length, drawn]; if ((none ? rows.length || note !== '지금 들고 있는 회사가 없어요.' : !rows.length) || !wide) { ok = false; why = why || hh + ' rows ' + rows.length + ' wide ' + wide + (none ? ' 들고 있는 것 0 · 글 ' + note : ''); }
     }
     if (!Object.values(seen).some(([, dn]) => dn > 0)) { ok = false; why = why || 'no line drawn'; }
     check(ok && !errs.length, W + width + ' 가) 회사 줄 값 꺾은선 — 꾀 사고판 회사 · 산 회사 · 판 회사 줄마다 산 날부터 판 날까지 종가(점 수 = 자료) · 산 값 점선 · 오름 빨강 · 내림 파랑 · 하나뿐이면 없음 · 넘침 0 · 오류 0',
