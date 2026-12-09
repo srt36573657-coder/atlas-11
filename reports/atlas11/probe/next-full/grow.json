@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-grow-check-1",
- "at": "2026-12-09T07:34:10.284Z",
+ "at": "2026-12-09T08:25:41.863Z",
  "base": "https://aaa7377.com",
  "asOf": "2026-12-09",
  "companies": 2557,
@@ -32,18 +32,18 @@
    }
   }
  },
- "seconds": 571,
+ "seconds": 468,
  "time": {
-  "old": 283.2,
-  "new": 295.2,
-  "wall": 571.5,
+  "old": 308.2,
+  "new": 235.4,
+  "wall": 468.2,
   "opensOld": 7682,
   "opensNew": 10286,
-  "oldPct": 49.6,
-  "oldShare": 49
+  "oldPct": 65.8,
+  "oldShare": 56.7
  },
  "net": {
-  "req": 2560,
+  "req": 5130,
   "retry": 0,
   "waitSec": 0,
   "why": {},
@@ -64,7 +64,7 @@
   "회사": 2557,
   "oldSnap": {
    "use": false,
-   "why": "검사 · 브라우저 · 목록이 바뀜",
+   "why": "바뀐 파일 1744개(/atlas/data/core.json · /atlas/data/comp.json · /atlas/data/lines.json)",
    "made": null,
    "inputs": 2570,
    "reads": 2557,
