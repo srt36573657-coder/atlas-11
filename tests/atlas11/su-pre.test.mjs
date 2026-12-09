@@ -102,7 +102,7 @@ test('화면 — 살 차례는 옛 칸 그대로 · 맨 아래 「미리 찾은 
   assert.ok(seg.includes('function preSec(') && seg.includes('export function preShown(') && !/style\s*[:=]/.test(seg), '인라인 꾸밈 0');
   assert.ok(!/sj-precut|여기까지|3분의 2|boughtD/.test(seg), '사는 선 · 사는 수 없음');
   assert.ok(k.includes("const TODAY = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), PL = preOf(D) ? preShown(D, TODAY) : [];"));
-  assert.ok(k.includes("' 아직 고른 날이 없어요.'})]), preBox);"), '예비 후보 칸 = 살 차례 맨 아래');
+  assert.ok(k.includes("'아직 고른 날이 없어요.'})]), preBox);"), '예비 후보 칸 = 살 차례 맨 아래'); // 멈춘 때(주문 1209-1418)는 사는 글을 빼고 「아직 고른 날이 없어요.」만 — 띄어쓰기는 앞 글이 붙임
   assert.ok(css.includes('html.sj-on #su .sj-prebox {') && css.includes('html.sj-on #su li.sj-prer { display: flex; align-items: center; gap: 10px; min-height: 48px;') && css.includes('html.sj-on #su button.sj-pretb { flex: 1 1 0; min-height: 48px;') && !css.includes('sj-precut'));
   // preShown — 사는 날이 오늘이나 그 뒤인 줄 앞 둘 · 없으면 가장 늦은 줄 · 회사 없는 줄은 뺌
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'su-pre-ui-'));

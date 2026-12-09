@@ -288,7 +288,9 @@ export function stepSettle(book0, {su, suNext, board, stored = {}, sbook, days, 
 
 /** 화면 자료 — 산 셈(날 · 묶음 · 번호 · 산 값) · 지금(회사마다 오늘 판 날까지 가장 늦은 값 · 그 날) · 묶음 첫날 · 다시 센 날 끝 · 못 센 수 */
 export function siteSettle(B, L, asOf, days, start = START, X = null) { // X = {view: {날: up | flat | down}, hours: storedHours} — 오후 단추 셋(주문 1205-2005 · 없으면 지금처럼)
-  const V = X?.view ?? {}, upC = {}; // upC = 오를 것 같다 날 더 사기 고를 곳 {날: [{code, px, hm, kis}]}
+  const SE = Array.isArray(X?.stop) ? X.stop.filter(E => DAY.test(E?.day ?? '') && /^\d{2}:\d{2}$/.test(E?.hm ?? '')) : [], halt = (d, hm) => stopAt(SE, d, hm); // 사고팔기 멈춤(주문 1209-1418) — X.stop(올리기 셈은 STOP.ev · 시험은 넣을 때만)
+  let nStop = 0; // 멈춰서 안 산 산 셈 수(꾀 장부 · 여덟 묶음 · 겹친 곳)
+  const V = Object.fromEntries(Object.entries(X?.view ?? {}).filter(([d]) => !halt(d, BUY_HM))), upC = {}; // upC = 오를 것 같다 날 더 사기 고를 곳 {날: [{code, px, hm, kis}]} · 멈춘 뒤 단추는 듣지 않음(그날 2시 59분부터 드는 단추 — 주문 1209-1418)
   const buys = [], miss = Object.fromEntries(KINDS.map(k => [k, 0])), from = {}, now = {}, pk = {}; // pk = 장이 끝난 뒤 꾀가 고른 곳(11월 30일 판부터 — 꾀 산 셈은 오후 1시 꾀 다섯 이상만이라 「여러 꾀가 고른 회사」 · 회사 쪽 날마다 꾀 수는 이것으로 셈)
   // 사고팔기 셈이 닿는 날(주문 1204-0557) — 판 날 뒤라도 9시 시초가 · 3시 바로 전 값을 받은 장날(장 중 그날)까지: 아침 9시에 판 것 · 오후 3시 바로 전에 산 것을 그날 바로 적음
   const xd = [...new Set([B?.op, B?.p3].flatMap(m => Object.values(m ?? {}).flatMap(x => Object.keys(x ?? {}))))].filter(d => DAY.test(d) && d >= TIME_FROM).sort();
@@ -300,6 +302,7 @@ export function siteSettle(B, L, asOf, days, start = START, X = null) { // X = {
     KINDS.forEach((k, i) => {
       if (late && S36.includes(k)) return;
       for (const code of x[k] ?? []) {
+        if (halt(d, CLOSE_HM)) { nStop++; continue; } // 멈춘 뒤 장 끝에 살 것(주문 1209-1418)
         const v = B.px?.[code]?.[d];
         if (!fin(v)) { miss[k]++; continue; }
         buys.push(S36.includes(k) ? [d, i, code, v, CLOSE_HM] : [d, i, code, v]); from[k] ??= d; // 꾀는 산 때를 적음(주문 1204-0557 — 장이 끝난 뒤 고른 꾀는 그날 종가 15:30)
@@ -318,6 +321,7 @@ export function siteSettle(B, L, asOf, days, start = START, X = null) { // X = {
       for (const code of new Set(Array.isArray(r.g[k]) ? r.g[k] : [])) {
         if (!ok5.has(code)) continue;
         const p3 = late ? B.p3?.[code]?.[d] : null, v = fin(p3) ? p3 : B.px?.[code]?.[d];
+        if (halt(d, late && fin(p3) ? BUY_HM : CLOSE_HM)) { nStop++; continue; } // 멈춘 뒤 살 것(주문 1209-1418) — 산다면 살 때(3시 바로 전 값이 있으면 2시 59분 · 없으면 장 끝)
         if (!fin(v)) { if (!(asOf && d > asOf)) miss[k]++; continue; } // 판 날 뒤 장 중 그날(오후 3시 전) — 아직 안 산 것이지 값이 없는 것이 아님(못 센 수에 넣지 않음)
         if (V[d] === 'up' && d >= VIEW.from) { const L0 = (upC[d] ??= []), c0 = L0.find(c => c.code === code) ?? (L0.push({code, px: v, hm: fin(p3) ? BUY_HM : CLOSE_HM, kis: []}), L0[L0.length - 1]); c0.kis.push(i); continue; } // 오를 것 같다 — 꾀마다 10주 대신 더 사기(주문 1205-2005)
         buys.push([d, i, code, v, fin(p3) ? BUY_HM : CLOSE_HM]); from[k] ??= d; } }
@@ -341,11 +345,11 @@ export function siteSettle(B, L, asOf, days, start = START, X = null) { // X = {
   const replay = Object.entries(days?.days ?? {}).filter(([d, x]) => x?.how === 'replay' && d >= start).map(([d]) => d).sort();
   const prevP = Object.keys(noon).filter(d => d < PICK_FROM).sort().pop() ?? null; // 오후 1시에 고른 마지막 날(주문 1205-0808 — 사는 법 글 「12월 4일까지는 오후 1시에 골랐어요」)
   const prevT = Object.keys(noon).filter(d => d < TIME_FROM).sort().pop() ?? null; // 그날 종가로 산 마지막 날(사는 법 글 「12월 3일까지는 그날 마지막 값으로 샀어요」 · 주문 1204-0557)
-  const sell = sellsOf(B, buys, to, start, X ? {view: V, hours: X.hours ?? {}, upC, ticks: X.ticks ?? {}, ...(X.kan ? {kan: X.kan} : {}), ...(X.gy ? {gy: X.gy} : {})} : null), up = sell.up ?? null; delete sell.up; // ticks = 새 파는 법 한 시간 값(주문 1207-2144) // 오후 단추 셋(주문 1205-2005) — 더 사기 묶음 · 내릴 때 팔기는 사고 팔기와 한 번에 셈
+  const sell = sellsOf(B, buys, to, start, X ? {view: V, hours: X.hours ?? {}, upC, ticks: X.ticks ?? {}, ...(X.kan ? {kan: X.kan} : {}), ...(X.gy ? {gy: X.gy} : {}), ...(Array.isArray(X.own) ? {own: X.own} : {})} : null), up = sell.up ?? null; delete sell.up; // ticks = 새 파는 법 한 시간 값(주문 1207-2144) // 오후 단추 셋(주문 1205-2005) — 더 사기 묶음 · 내릴 때 팔기는 사고 팔기와 한 번에 셈
   const view = X ? {rule: VIEW.rule, from: VIEW.from, down: VIEW.down, first: VIEW.first, add: VIEW.add, drop: VIEW.drop, days: Object.fromEntries(Object.entries(V).filter(([d, v]) => DAY.test(d) && d >= VIEW.from && VIEW.views.includes(v)))} : null;
   return {schema: SCHEMA, qty: B.qty, asOf: asOf ?? null, ...(to !== asOf ? {tradeTo: to} : {}), start, kinds: [...KINDS], from, replayTo: replay[replay.length - 1] ?? null,
     co: Object.fromEntries([...new Set([...buys.map(b => b[2]), ...Object.values(pk).flatMap(g => Object.values(g).flat()), ...Object.values(noon).flatMap(r => Object.values(r.g).flat()), ...Object.values(noonW).flatMap(r => Object.values(r.g).flat())])].sort().map(c => [c, B.co[c] ?? [c, null]])), buys,
-    buy5: {from: BUY5_FROM, need: BUY5_NEED, on: BUY5_ON, next: {from: BUY3_FROM, need: BUY3_NEED}, at: {from: TIME_FROM, hm: BUY_HM, prev: prevT}, pick: {from: PICK_FROM, hm: PICK_HM, prev: prevP}}, pre, pk, noon, noonW, wayVs: wayVsOf(B, asOf, start), now, miss, mk: mkLevels(B, asOf, start), hz: horizons(B, buys, asOf, start), sell, ...(X ? {up, view} : {})}; // sell = 사고 팔기(주문 1125-0049) · at = 오후 3시 바로 전 값으로 사기(주문 1204-0557)
+    buy5: {from: BUY5_FROM, need: BUY5_NEED, on: BUY5_ON, next: {from: BUY3_FROM, need: BUY3_NEED}, at: {from: TIME_FROM, hm: BUY_HM, prev: prevT}, pick: {from: PICK_FROM, hm: PICK_HM, prev: prevP}}, pre, pk, noon, noonW, wayVs: wayVsOf(B, asOf, start), now, miss, mk: mkLevels(B, asOf, start), hz: horizons(B, buys, asOf, start), sell, ...(X ? {up, view} : {}), ...(Array.isArray(X?.stop) ? {stop: {rule: STOP.rule, ev: SE.map(e => ({id: e.id ?? null, day: e.day, hm: e.hm})), n: nStop}} : {})}; // stop = 사고팔기 멈춤(주문 1209-1418 — 화면 「사고팔기를 멈췄어요」 · 검사 79 · n = 멈춰서 안 산 산 셈 수) // sell = 사고 팔기(주문 1125-0049) · at = 오후 3시 바로 전 값으로 사기(주문 1204-0557)
 }
 /** 사고 팔기(주문 1125-0049 · 사장님 2026-11-25(서울) 00:40 「이제는 매수 와 매도를 하자 · 매수는 지금처럼 하고 매도는 꾀에서 오르는 기준을 잡았잖아 그 기준 날짜로 팔고 … 매수 할때보다 12프로 하락이면 자동으로 팔게」
  *    · 00:45 「숫자로 이야기해봐」 · 00:49 「그래 이렇게 하고 … 모든 거래는 종가 기준으로 거래를 하는 것이다」 — docs/design/sell-2026-11-25/order-0049.txt)
@@ -466,6 +470,45 @@ export function allSell(buys, s, at, from = SELL2.from) {
   }
   return out;
 }
+/** 사장님 모두 팔기(주문 1209-1355 · 사장님 2026-12-09(서울) 13:55 「지금 매수한 종목을 모두 매도 하라」 · 14:01 「응」 — docs/design/sellall-2026-12-09/order-1355.txt)
+ *  말씀하신 때(ev day · hm)에 진짜 장부가 들고 있던 꾀 장부 산 셈(그때 앞에 산 것 · 그때 뒤에 팔 셈이었거나 아직 들고 있음)을 그 뒤 첫 값에 모두 팖('o')
+ *  첫 값 = 그 회사의 그때 뒤 값 가운데 가장 이른 것 — 그날 한 시간 값(14:01 받기부터) → 그날 장 끝 → 다음 장날 9시 시초가 → 한 시간 값 → 장 끝 …(값이 없는 회사는 값이 생기는 첫 때)
+ *  · 그 첫 값까지(같은 때 포함) 제 법(① 12프로 · ② 오른 뒤 5프로 · ③ 정한 날 · ④ 내릴 것 같다 · 모두 팔기)으로 판 것은 그대로 · 며칠째 = 산 날부터 판 날까지 장날 수
+ *  · 더 사기 묶음(그때 0줄) · 연습 장부 · 견줌 · 칸 · 파는 줄 여섯 · 일곱(88원 줄 = 진짜 장부 빼고) · 만약 눌렀다면 = 견주는 장부라 그대로(이해한 것 5번 · 13:01 마카오 「응」) */
+export const OWN = Object.freeze({rule: 'own-v1', ev: Object.freeze([Object.freeze({id: '1209-1355', day: '2026-12-09', hm: '13:55'})])});
+/** 사고팔기 멈춤(주문 1209-1418 · 사장님 2026-12-09(서울) 14:18 「그리고 매수 매도 다 중단해」 — docs/design/sellall-2026-12-09/order-1418.txt)
+ *  말씀하신 때(ev day · hm) 뒤에 살 셈은 모두 사지 않음(꾀 장부 · 여덟 묶음 · 겹친 곳 — 견주는 장부도 같은 산 셈이라 새로 사지 않음) · 그 뒤에 할 오늘 단추(그날 2시 59분부터 듦)는 듣지 않음(더 사기 · 내릴 것 같다 0)
+ *  · 진짜 장부는 바로 앞 사장님 모두 팔기(1209-1355)로 들고 있는 것이 없음 · 견주는 장부가 이미 들고 있다고 친 것은 제 법대로 셈을 이어감 · 꾀가 고르는 것(noon · pk · 예비 후보)과 꾸준은 그대로
+ *  · 다시 하라고 하실 때까지(끝 때 없음) */
+export const STOP = Object.freeze({rule: 'stop-v1', ev: Object.freeze([Object.freeze({id: '1209-1418', day: '2026-12-09', hm: '14:18'})])});
+/** 멈춘 때인가 — ev = 멈춤 말씀 [{day, hm}] · d · hm = 살 때(날 · 'HH:MM') */
+export const stopAt = (ev, d, hm) => Array.isArray(ev) && ev.some(E => DAY.test(E?.day ?? '') && /^\d{2}:\d{2}$/.test(E?.hm ?? '') && String(d) + ' ' + String(hm ?? CLOSE_HM) > E.day + ' ' + E.hm);
+/** buys · s(이 함수가 고침) · tdays = 장날 · B = 장부(px 장 끝 · op 9시) · tkOf = 회사 → {날: [[때, 값]]}(한 시간 값) · ev = 말씀 → [판 산 셈 차례…] */
+export function ownSell(buys, s, tdays, B, tkOf, ev = OWN.ev) {
+  const at = new Map(tdays.map((d, i) => [d, i])), out = [];
+  for (const E of ev) {
+    if (!DAY.test(E?.day ?? '') || !/^\d{2}:\d{2}$/.test(E?.hm ?? '')) continue;
+    const T = E.day + ' ' + E.hm, got = new Map();
+    const first = code => { // 그때 뒤 첫 값 [날, 때, 값] | null(아직 없음)
+      if (got.has(code)) return got.get(code);
+      let r = null;
+      for (const d of tdays) {
+        if (d < E.day) continue;
+        const obs = [[SELL_HM, B?.op?.[code]?.[d]], ...(tkOf(code)?.[d] ?? []), [CLOSE_HM, B?.px?.[code]?.[d]]].filter(([hm, v]) => typeof hm === 'string' && fin(v) && v > 0 && d + ' ' + hm > T).sort((a, c) => a[0].localeCompare(c[0]));
+        if (obs.length) { r = [d, obs[0][0], obs[0][1]]; break; }
+      }
+      got.set(code, r); return r;
+    };
+    buys.forEach((b, i) => {
+      const x = s[i];
+      if (!Array.isArray(b) || !Array.isArray(x) || !at.has(b[0]) || !(b[0] + ' ' + (b[4] ?? CLOSE_HM) < T)) return; // 그때 앞에 산 것만
+      const f = first(b[2]); if (!f) return; // 그 뒤 값이 아직 없음 — 다음 셈에
+      if (x[0] !== 'h' && x[1] + ' ' + (x[4] ?? CLOSE_HM) <= f[0] + ' ' + f[1]) return; // 첫 값까지 제 법으로 판 것은 그대로
+      s[i] = ['o', f[0], f[2], at.get(f[0]) - at.get(b[0]), f[1]]; out.push(i);
+    });
+  }
+  return out;
+}
 /** 산 셈마다 사고 팔기 — 꾀(g01 ~ g36)가 산 셈만(다른 묶음은 null) · 장날 = 장부 값 날 ∪ 판 전체 하루 몫 날(horizons 와 같음)
  *  {rule, cut, days, s: [산 셈 차례대로 [how, 날, 값, 며칠째] | null], ex: 실제 보기 셋(정한 날 바로 그날 판 것 — 오른 것 · 안 오른 것 / 88원 줄에서 판 것 · 종가가 하루도 안 빠진 것 · 가장 이른 산 날 · 꾀 차례 · 번호 차례로 하나씩 · 산 날부터 판 날까지 종가)} */
 /** 장날 = 장부 값 날 ∪ 판 전체 하루 몫 날(첫날 뒤 · 판 날까지) — 사고 팔기 · 다음 장날 사기가 같은 장날을 씀 */
@@ -482,6 +525,7 @@ export function sellsOf(B, buys, asOf, start = START, X = null) { // X = 오후 
   const s = buys.map(([d, ki, code, buy, hm]) => { const n = SELL_DAYS[KINDS[ki]]; return n ? sellOne(B?.px?.[code], tdays, at.get(d), buy, n, T0(code, hm)) : null; });
   const VP = XV ? viewPass(B, buys, s, tdays, XV) : null; // 내릴 것 같다 = 꾀 장부 판 셈을 다음 장날 9시로 앞당김(s 를 고침) · 오를 것 같다 = 더 사기 묶음(따로)
   const AL = allSell(buys, s, at); // 모두 팔기(주문 1208-0100) — ② 로 판 때 같은 회사를 들고 있는 다른 산 셈도 그때 팖(s 를 고침)
+  const EV = Array.isArray(X?.own) ? X.own : [], OW = ownSell(buys, s, tdays, B, tkOf, EV); // 사장님 모두 팔기(주문 1209-1355) — 말씀하신 때 들고 있던 것을 그 뒤 첫 값에 팖(s 를 고침 · 파는 줄 여섯 · 일곱 다른 줄은 그대로) · 말씀 = X.own(올리기 셈은 OWN.ev · 시험은 넣을 때만)
   const order = s.map((x, i) => [x, i]).filter(([x]) => x).sort(([, a], [, b]) => buys[a][0].localeCompare(buys[b][0]) || buys[a][1] - buys[b][1] || buys[a][2].localeCompare(buys[b][2]));
   const full = i => { const [d, , code] = buys[i], i0 = at.get(d), i1 = at.get(s[i][1]); return i0 != null && i1 != null && tdays.slice(i0, i1 + 1).every(t => fin(B?.px?.[code]?.[t])); }; // 보기는 종가가 하루도 안 빠진 것만
   const pick = f => order.find(([x, i]) => f(x, buys[i]) && full(i))?.[1] ?? null;
@@ -512,7 +556,8 @@ export function sellsOf(B, buys, asOf, start = START, X = null) { // X = 오후 
   // 사고팔기 때 값(주문 1204-0557) — 꾀가 산 회사의 9시 시초가(op) · 3시 바로 전 값(p3) · 12월 4일부터 · 산 값 · 판 값을 화면과 검사가 따로 맞대게
   const xo = M => Object.fromEntries(Object.keys(px.c).filter(c => M?.[c]).map(c => [c, Object.fromEntries(Object.entries(M[c]).filter(([d, v]) => d >= TIME_FROM && (!asOf || d <= asOf) && fin(v)))]).filter(([, x]) => Object.keys(x).length));
   const out = {rule: SELL_RULE, cut: SELL_CUT, days: {...SELL_DAYS}, base: {...SELL_BASE}, rand: SELL_RAND, basis: {...SELL_BASIS}, time: {rule: TIME_RULE, from: TIME_FROM, buy: BUY_HM, sell: SELL_HM, close: CLOSE_HM}, to: tdays[tdays.length - 1] ?? null, s, ex, tt, tk, px, op: xo(B?.op), p3: xo(B?.p3), ...(VP ? {up: {rule: VIEW.rule, drop: VIEW.drop, rows: VP.rows, s: VP.s, pk: VP.pk}} : {})}; // to = 셈이 닿은 마지막 장날(팔 차례 「다음 장날」의 바탕 — 주문 1204-0557)
-  out.v2 = {rule: SELL2.rule, from: SELL2.from, cut: SELL2.cut, drop: SELL2.drop, open: SELL2.open, close: SELL2.close, all: SELL2.all, al: AL.length}; // 새 파는 법(주문 1207-2144) — 화면 「이렇게 사고 팔아요」 · 검사가 따로 다시 셈 · all = 모두 팔기(주문 1208-0100) · al = 함께 판 산 셈 수
+  out.v2 = {rule: SELL2.rule, from: SELL2.from, cut: SELL2.cut, drop: SELL2.drop, open: SELL2.open, close: SELL2.close, all: SELL2.all, al: AL.length};
+  out.own = {rule: OWN.rule, ev: EV.map(e => ({...e})), n: OW.length}; // 사장님 모두 팔기(주문 1209-1355) — 화면 판 까닭 · 검사 ㊲ 가 따로 다시 셈 · n = 이 말씀으로 판 산 셈 수 // 새 파는 법(주문 1207-2144) — 화면 「이렇게 사고 팔아요」 · 검사가 따로 다시 셈 · all = 모두 팔기(주문 1208-0100) · al = 함께 판 산 셈 수
   // 파는 줄 여섯(주문 1206-1715) — 같은 산 셈 · 같은 정한 날 · 같은 「내릴 것 같다」로 파는 줄만 바꿔 따로 셈(진짜 장부 s 는 그대로 · 화면 자료에는 cut6Of 가 줄인 것만 · 이것은 JSON 에 안 씀)
   //   · 새 파는 법 날(주문 1207-2144)부터는 줄마다 한 시간마다 봄 · 오른 뒤 5프로 내림도 같음(줄만 다름)
   Object.defineProperty(out, 's6', {value: CUT6.lines.map(L => { const sL = buys.map(([d, ki, code, buy, hm]) => { const n = SELL_DAYS[KINDS[ki]]; return n ? sellOne(B?.px?.[code], tdays, at.get(d), buy, n, T0(code, hm, {cut: L})) : null; }); if (XV) viewPass(B, buys, sL, tdays, XV); allSell(buys, sL, at); return sL; }), enumerable: false}); // 모두 팔기도 줄마다(주문 1208-0100)
@@ -1049,7 +1094,7 @@ function main() {
   // 견줌 · 1등 법(주문 1208-0557) — σ = 산 날까지 60장날 흔들림 · 굳힌 표(reports/atlas11/su21/gyeon-sig.json)에 있으면 그 값 · 없으면 지금 60날 값(view/stocks closes60) + 장부 마지막 값으로 셈(올리기 작업만 표에 덧붙임)
   const sigF = path.join(path.dirname(bookF), 'gyeon-sig.json'), SIG = readSigs(sigF), sigNew = {}, stocksDir = arg('--stocks') ?? path.join(path.dirname(boardF), 'stocks'), hC = new Map();
   const sigFn = (d, code) => { const k = d + '|' + code; if (fin(SIG[k])) return SIG[k]; if (fin(sigNew[k])) return sigNew[k]; if (!hC.has(code)) hC.set(code, histOf(code, {coDir: arg('--co'), cal, stocksDir, px: book?.px?.[code]})); return (sigNew[k] = sigOf(hC.get(code), d)); }; // --co = 긴 값(처음 표를 만들 때만)
-  const site = siteSettle(book, lists, board.asOf, days, START, {view: V, hours: H, ticks: TKS, kan: KANX, gy: {sig: sigFn}, sessions: Array.isArray(RC?.sessions) ? RC.sessions : [], holidays: RC?.holidays && typeof RC.holidays === 'object' ? RC.holidays : {}});
+  const site = siteSettle(book, lists, board.asOf, days, START, {view: V, hours: H, ticks: TKS, kan: KANX, gy: {sig: sigFn}, own: OWN.ev, stop: STOP.ev, sessions: Array.isArray(RC?.sessions) ? RC.sessions : [], holidays: RC?.holidays && typeof RC.holidays === 'object' ? RC.holidays : {}});
   // 날마다 기록(주문 1119-0829) — 올리기 작업(--keep)만 덧붙임 · 지문이 끊겼으면 덧붙이지 않음 · 화면은 적은 줄 + 아직 안 적은 날(지금 센 값)
   const trackF = path.join(path.dirname(bookF), 'settle-track.jsonl'), T0 = readTrack(trackF), TD = trackDays(book, site), broken = T0 === null ? -1 : checkTrack(T0).length;
   let T = T0 ?? [], sealed = [];
@@ -1100,6 +1145,7 @@ function main() {
     + (addedW ? ' · 지금 방식 낮 꾀 새로 적음 ' + addedW + ' ' + book.noonW[addedW].hm + '(꾀 ' + Object.keys(book.noonW[addedW].g).length + '가지 · 사지 않음)' : '')
     + ' · 첫 쪽 기록 ' + U.length + '줄' + (sunAdded ? '(새로 ' + sunAdded + ')' : '') + (sunBroken ? ' · 첫 쪽 기록 지문 끊김 ' + sunBroken : '') + ' · 날마다 기록 ' + T.length + '줄' + (sealed.length ? '(새로 ' + sealed.join(' · ') + ')' : '') + (broken ? ' · 지문 끊김 ' + broken : '') + (diff.length ? ' · 다시 센 값 다름 ' + diff.join(' · ') : '') + (keep ? ' · 장부 씀' : ' · 장부 안 씀(올리기 작업 아님)') + ' · 며칠째 꾀 ' + M.n36 + '곳 · 조용한 힘 ' + M.nq + '곳 · 겹친 곳 ' + M.no + '곳'
     + ' · 사고팔기 때 값 ' + Object.keys(bars).length + '날(9시 시초가 ' + Object.values(book.op ?? {}).reduce((a, m) => a + Object.keys(m).length, 0) + ' · 3시 바로 전 ' + Object.values(book.p3 ?? {}).reduce((a, m) => a + Object.keys(m).length, 0) + ')' + (site.tradeTo ? ' · 사고팔기 셈 ' + site.tradeTo + '까지' : ''));
+  console.log(`사고팔기 멈춤 — ${(site.stop?.ev ?? []).map(e => e.day + ' ' + e.hm).join(' · ') || '없음'} 뒤 안 산 산 셈 ${site.stop?.n ?? 0}번 · 사장님 모두 팔기 ${site.sell?.own?.n ?? 0}번`);
   console.log(`오후 단추 셋 — 누른 날 ${nV} · 더 사기 ${nUp}줄 · 내릴 때 판 셈 ${nVs} · 두 장부 ${site.two?.days?.length ?? 0}날`
     + ` · 만약 눌렀다면 ${site.ifup?.days?.length ?? 0}날(더 사기 ${site.ifup?.up?.rows?.length ?? 0}줄 · 보통 사기 ${site.ifup?.n2?.[site.ifup.n2.length - 1] ?? 0}번)`);
 }

@@ -150,11 +150,26 @@ export function upOf(D) {
   return {drop, n: U.rows.length, open: O, sold: S};
 }
 
+/* ── 사고팔기 멈춤(주문 1209-1418 · 사장님 2026-12-09(서울) 14:18 「그리고 매수 매도 다 중단해」 · 이해한 것 7번 「기록 탭 맨 위에 「사고팔기를 멈췄어요」를 크게」) ──
+   정산 자료 stop(su21_settle.mjs STOP — 그 뒤에 살 셈 0 · 그 뒤 단추는 듣지 않음) → 기록 탭 · 사고팔 · 견줌 쪽 맨 위 띠 · 사고팔 쪽 살 차례 · 팔 차례 · 오늘 단추 · 어린이 말 · 검사 check_su 79 */
+export const STOP_T = Object.freeze({big: '사고팔기를 멈췄어요', aria: '사고팔기를 멈췄어요', real: '진짜 장부는 다시 하라고 하실 때까지 사지도 팔지도 않아요.', cmp: '견주는 장부도 새로 사지 않아요. 들고 있다고 친 것만 제 법대로 셈해요.',
+  buy: '사고팔기를 멈춰서 사지 않아요.', sell: '사고팔기를 멈춰서 팔지 않아요.', btn: '사고팔기를 멈춰서 눌러도 사고팔지 않아요.', kid: '지금은 멈췄어요. 다시 하면 이렇게 사고팔아요.'});
+/** 「12월 9일 오후 2시 18분 사장님 말씀부터예요.」 */
+export const stopFrom = E => mdOf(E.day) + ' ' + hmSay(E.hm) + ' 사장님 말씀부터예요.';
+/** 정산 자료 stop → 가장 늦은 멈춤 말씀 {id, day, hm} · 없거나 깨지면 null(멈추지 않음) */
+export function stopOf(D) {
+  const S = D?.stop; if (!S || S.rule !== 'stop-v1' || !Array.isArray(S.ev)) return null;
+  const E = S.ev.filter(e => DAY.test(String(e?.day ?? '')) && HM.test(String(e?.hm ?? ''))).at(-1);
+  return E ? {id: typeof E.id === 'string' ? E.id : null, day: E.day, hm: E.hm} : null;
+}
+/** 「n개예요」 — 팔 차례 멈춘 때 들고 있는 것 */
+export const stopHold = (sd, n) => (sd ? sd + '에 ' : '') + '가짜 돈으로 들고 있는 것은 ' + NF.format(n) + '개예요.';
+
 /* ── 판 까닭(기록 줄 · 한 곳) ── */
-export const WHY_T = Object.freeze({c: '88원 줄 밑으로 내려 팔았어요', v: '「내릴 것 같다」를 눌러 다음 장날 팔았어요', t: '가장 높았던 값에서 내려와 팔았어요'}); // t = 새 파는 법 ②(주문 1207-2144 · 오른 뒤 5프로)도 같은 말
+export const WHY_T = Object.freeze({c: '88원 줄 밑으로 내려 팔았어요', v: '「내릴 것 같다」를 눌러 다음 장날 팔았어요', t: '가장 높았던 값에서 내려와 팔았어요', o: '사장님이 모두 팔라고 하셨어요'}); // o = 사장님 모두 팔기(주문 1209-1355) // t = 새 파는 법 ②(주문 1207-2144 · 오른 뒤 5프로)도 같은 말
 export const soldWhy = (how, n) => WHY_T[how] ?? '정한 날(' + n + '일째)에 팔았어요';
 /** 판 까닭 셈 — 정한 날 · 88원 줄 · 내릴 것 같다 */
-export const whyCount = L => ({d: L.filter(t => t.how === 'd').length, c: L.filter(t => t.how === 'c').length, v: L.filter(t => t.how === 'v').length, t: L.filter(t => t.how === 't').length}); // t = 새 파는 법 ②(주문 1207-2144)
+export const whyCount = L => ({d: L.filter(t => t.how === 'd').length, c: L.filter(t => t.how === 'c').length, v: L.filter(t => t.how === 'v').length, t: L.filter(t => t.how === 't').length, o: L.filter(t => t.how === 'o').length}); // o = 사장님 모두 팔기(주문 1209-1355) // t = 새 파는 법 ②(주문 1207-2144)
 
 /* ── 어린이도 아는 사고파는 법(⑨ 「기록 탭 맨 위에 사고파는 법을 그림과 함께 어린이 말로」) — 한눈에 맨 위 · 두 장부 쪽이 같은 글 ── */
 export const KID_T = Object.freeze({head: '어린이도 아는 사고파는 법', aria: '어린이도 아는 사고파는 법', lead: '가짜 돈으로 이렇게 사고팔아요.', go: '두 장부와 오늘 단추 보기', upNote: '더 사기로 산 것은 두 장부 쪽에 따로 적어요.'});

@@ -37,14 +37,14 @@ test('들고 있는 것 값 이름 — 그때 값 날이면 「지금 값」 · 
 test('길 — 쪽 틀이 main 첫 칸에 띠 · 띠를 붙이는 쪽 여섯 · 판 회사 · 판 것 길은 빼고 · 들고 있는 줄 · 한눈에 기준 날 · 돈 셈 작은 줄 · 꾸밈', () => {
   const kk = src('site/su/su-sonja-kkoe.js'), css = src('site/su/su-sonja.css');
   assert.ok(kk.includes("import {WHEN_T, whenOf, whenHm, liveOfD, isLiveDay, heldLab} from '/su/su-when-core.js';"));
-  assert.ok(kk.includes("const main = h('main', {class: 'sj-page sj-sub', 'data-page': page, ...attrs}, when ? whenSec(when) : null, ...kids);"), 'main 첫 칸');
+  assert.ok(kk.includes("const main = h('main', {class: 'sj-page sj-sub', 'data-page': page, ...attrs}, H ? haltSec(H) : null, when ? whenSec(when) : null, ...kids);"), 'main 첫 칸(사고팔기 멈춤 띠가 있으면 그 바로 아래 — 주문 1209-1418)');
   assert.ok(kk.includes("h('section', {class: 'sj-sec sj-when', 'data-live': w.live ? '1' : '0', 'data-day': w.day, 'aria-label': WHEN_T.aria},"));
   for (const page of ["page: 'glance', kids, tab: 4, rec: 0, next: {href: '#/l/b', label: '산 회사도 볼까?'}, when: D}", "page: 'settle', kids, tab: 4, rec: 3", "page: 'ledger', kids, tab: 4, rec: 2", "page: 'ktr', kids, tab: 4, rec: 0, next: {href: '#/l/a', label: '한눈에 쪽으로 돌아갈까?'}, when: D}"])
     assert.ok(kk.includes(page), page);
   assert.equal((kk.match(/next: \{href: '#\/k', label: '서른여섯 꾀는 어떤 꾀일까\?'\}, when: D\}\);/g) ?? []).length, 1, '돈 셈');
   assert.equal((kk.match(/next: \{href: '#\/r\/t', label: '꾀마다 돈 셈은 어떻게 됐을까\?'\}, when: D\}\);/g) ?? []).length, 1, '기록장');
-  assert.ok(kk.includes("when: sold ? null : D});"), '산 회사만');
-  assert.ok(kk.includes("when: lv === 0 || held ? D : null});"), '7단 — 처음 단과 들고 있는 것 길만');
+  assert.ok(kk.includes("when: sold ? null : D, halt: stopOf(D)});"), '산 회사만(멈춤 띠는 판 회사도 — 주문 1209-1418)');
+  assert.ok(kk.includes("when: lv === 0 || held ? D : null, halt: stopOf(D)});"), '7단 — 처음 단과 들고 있는 것 길만(멈춤 띠는 모든 길 — 주문 1209-1418)');
   assert.equal((kk.match(/heldLab\(t\.d1, D\) \+ ' ' \+ won\(t\.p1\)/g) ?? []).length, 2, '산 회사 · 꾀 사고판 회사 줄과 회사 쪽 줄');
   assert.ok(!kk.includes("mday(t.d1) + ' 마지막 값 ' + won(t.p1)"), '옛 줄 글 0');
   assert.ok(kk.includes("(isLiveDay(asOf, D) ? whenHm(D.live.hm) + ' 값으로 셌어요' : '마지막 값으로 셌어요') + ' · 모두 가짜 돈이에요'"), '한눈에 기준 날');
