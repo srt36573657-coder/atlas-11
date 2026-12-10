@@ -504,6 +504,16 @@ const RULES = [
   [new RegExp(`^전 장날에(는|도) (${N})번째였어요\\.$`), (m, x, n) => (x === '도' ? `Also #${n} on the previous trading day.` : `#${n} on the previous trading day.`)],
   [/^(\d+)번째$/, (m, n) => `#${n}`],
   [new RegExp(`^${MD}부터 ${MD}까지$`), (m, d1, d2) => `${d1} to ${d2}`],
+  // 꾀 일곱 새 장부(주문 1211-0150 — su-sonja-kkoe.js p7Sec · 날 · 돈 · 때는 normNum 이 바꾼 꼴)
+  [new RegExp(`^${MD}부터 다섯 장날 동안 사요\\.$`), (m, d) => `Buys over five trading days from ${d}.`],
+  [new RegExp(`^가짜 돈 (${W})을 하루 (${W})씩 써요\\.$`), (m, a, b) => `Spends ${a} of paper money, ${b} a day.`],
+  [new RegExp(`^${MD} \\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\) ${HM} 값으로 처음 골라요\\.$`), (m, d, w, ap, h, mm) => `First pick on ${d} (${w}) with the ${tmEn(ap, h, mm)} prices.`],
+  [new RegExp(`^${MD} \\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\)에 고른 (${N})곳은 ${HM} 바로 전 값에 사요\\.$`), (m, d, w, n, ap, h, mm) => `The ${plural(n, 'company', 'companies')} picked on ${d} (${w}) are bought at the price just before ${tmEn(ap, h, mm)}`.replace(/^The 1 company (.*) are /, 'The 1 company $1 is ')], // tmEn 이 「p.m.」로 끝남(마침표 하나)
+  [new RegExp(`^다음은 ${MD} \\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\) ${HM} 값으로 골라요\\.$`), (m, d, w, ap, h, mm) => `Next pick: ${d} (${w}) with the ${tmEn(ap, h, mm)} prices.`],
+  [new RegExp(`^지금 값은 ${MD} 장 끝 값이에요\\.$`), (m, d) => `The value now uses the closing price on ${d}.`],
+  [new RegExp(`^지금 값은 ${MD} ${HM} 값이에요\\.$`), (m, d, ap, h, mm) => `The value now uses the ${tmEn(ap, h, mm)} price on ${d}.`],
+  [new RegExp(`^${MD} ${HM}$`), (m, d, ap, h, mm) => `${d}, ${tmEn(ap, h, mm)}`],
+  [new RegExp(`^${MD} (${N})곳 가운데 남은 (${N})곳$`), (m, d, a, b) => `${b} of the ${a} picked on ${d} remain`],
 ];
 const DO_VERB_EN = Object.freeze({만들어요: 'It makes', 팔아요: 'It sells', 해요: 'It runs', 지어요: 'It builds', 거느려요: 'It owns'});
 /** 낱말 — 문장 틀에 안 맞을 때 남은 한국어 낱말을 바꿈(긴 것 먼저) */

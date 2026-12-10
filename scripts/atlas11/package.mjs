@@ -115,6 +115,15 @@ export async function buildDist() {
     if (keepJob) { try { const {stdout} = await run('node', [path.join(root, 'scripts/atlas11/next/su_view_pull.mjs'), '--out', viewF], {maxBuffer: 1e6, timeout: 30000}); console.log('수르 ' + String(stdout).trim().slice(0, 200)); } catch (e) { console.warn('오후 단추 받기 못 함 — 적어 둔 것 그대로: ' + String(e.stderr || e.stdout || e.message).trim().slice(-200)); } }
     try { const {stdout} = await run('node', [path.join(root, 'scripts/atlas11/next/su21_settle.mjs'), '--su', suData, '--board', path.join(dist, 'data/atlas11/view/board.json'), '--days', daysFile, '--book', path.join(root, 'reports/atlas11/su21/settle.json'), '--boards', path.join(root, 'reports/atlas11/su21/boards'), '--cal', path.join(dd, 'days.json'), '--view', viewF, ...(fsSync.existsSync(nowF) ? ['--now', nowF] : []), ...(keepJob ? ['--keep'] : [])], {maxBuffer: 1e7}); console.log('수르 ' + String(stdout).trim().slice(0, 300) + ' … ' + String(stdout).trim().slice(-40)); } // --cal = 며칠째(주문 1114-0151)
     catch (e) { console.warn('정산 장부 못 함 — 정산 쪽은 「받지 못했어요」: ' + String(e.stderr || e.stdout || e.message).trim().slice(-300)); }
+    // 꾀 일곱 새 장부(주문 1211-0150 · 사장님 2026-12-11(서울) 01:41 · 01:50 「총 2570개 종목중에 이 7가지에 꾀에 가까운 365개에 종목을 우선적으로 발굴해 단 만원 이하에 종목은 제외 …
+    //   몬테카를로 소거법 100만번 다영한 각도」 · 01:55 「응」 — docs/design/pick7-2026-12-11/order-0150.txt)
+    //   ① 고르기(su_pick7.py) — 다섯 장날(12월 11일 ~ 17일)마다 오후 2시 값이 모이면(장날 14:01 회차부터) 그날 한 번만 셈해 장부 reports/atlas11/su21/pick7.json 에 봉함
+    //      · 올리기 작업(site · daily · evening)만 장부에 적음(--keep · 그 작업이 reports/ 를 저장소에 넣음) · 봉한 날은 다시 세지 않음 · 멈추면 장부 그대로(올리기는 멈추지 않음)
+    //   ② 산 셈(su_pick7.mjs) — 묶을 때마다 장부 + 3시 바로 전 값 + 지금 값으로 꾸준 탭 자료 su/data/su-pick7.json(가짜 돈 · 팔지 않음)
+    try { const {stdout} = await run('python3', [path.join(root, 'scripts/atlas11/next/su_pick7.py'), '--live', dist, '--repo', root, ...(keepJob ? ['--keep'] : [])], {maxBuffer: 1e7, timeout: 900000}); console.log(String(stdout).trim().split('\n').slice(-3).join(' · ').slice(0, 400)); }
+    catch (e) { console.warn('꾀 일곱 고르기 못 함 — 장부 그대로: ' + String(e.stderr || e.stdout || e.message).trim().slice(-300)); }
+    try { const {stdout} = await run('node', [path.join(root, 'scripts/atlas11/next/su_pick7.mjs'), '--repo', root, '--live', dist, '--out', path.join(suData, 'su-pick7.json')], {maxBuffer: 1e7}); console.log(String(stdout).trim().slice(0, 300)); }
+    catch (e) { console.warn('꾀 일곱 새 장부 못 함 — 꾸준 탭 새 장부 칸은 「아직」: ' + String(e.stderr || e.stdout || e.message).trim().slice(-300)); }
   }
   // 미국 판(2026-10-05 18:02 사장님 「이제는 미국 주식도 같은 개념으로 365개를 만들어라」) — 판 묶음이 있으면 같은 화면 코드를 /us/ 에
   //   한국 매일·저녁 실행도 이 함수로 싸서 올리므로(사이트 전체를 바꿈) 미국 판을 여기서 함께 싸야 지워지지 않는다
