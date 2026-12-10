@@ -1,6 +1,6 @@
 {
  "schema": "godori-verify2-1",
- "at": "2026-12-10T01:38:46Z",
+ "at": "2026-12-10T03:46:15Z",
  "version": "gdr-v2",
  "by": "G4x verify2.py (결정표만 · 만든 쪽 코드 안 엶)",
  "readings": [
@@ -62,12 +62,12 @@
   "gdr": {
    "path": "site/next/data/gdr.json",
    "error": null,
-   "sha256": "9eea3d805bf4460e9eea88d3c83233c26a7c25f137236c7809e92a7ac6a5ca0c"
+   "sha256": "6abc33c48726730e5e08bb664b27bde78d9afff4c4794235dee02b94f62edf09"
   },
   "gates": {
    "path": "site/next/data/gates.json",
    "error": null,
-   "sha256": "1af90ed1490cb1e2358b934d5056aa63a33e3d77b3a7d0a8cad3327c5cf1a414"
+   "sha256": "7fa16e65212ba879203fa0665c5c1476d408316185f0e921946d116b507b51bf"
   },
   "private": {
    "path": "/home/runner/work/_temp/gdr/private.json",
@@ -91,23 +91,23 @@
    "outThin": 1750,
    "outThinQ": 41,
    "outHalt": 1,
-   "outList": 6,
-   "listQ": 800,
-   "afterOut": 800,
+   "outList": 0,
+   "listQ": 806,
+   "afterOut": 806,
    "g1": 234,
-   "g2": 540,
+   "g2": 542,
    "g3": 44,
-   "g4": 656,
-   "g5": 136,
+   "g4": 659,
+   "g5": 137,
    "passAll": 0,
    "cutInd": 0,
    "cutBig": 0,
    "picked": 0,
    "cash": 100.0,
-   "loss3": 789,
+   "loss3": 795,
    "why": "lists"
   },
-  "loss3Years": 789,
+  "loss3Years": 795,
   "status": {
    "lists": "partial",
    "quarters": "ok"
@@ -380,8 +380,8 @@
    "detail": [
     1750,
     1,
-    6,
-    800,
+    0,
+    806,
     2557
    ]
   },
@@ -398,20 +398,20 @@
   "outThin": 1750,
   "outThinQ": 41,
   "outHalt": 1,
-  "outList": 6,
-  "listQ": 800,
-  "afterOut": 800,
+  "outList": 0,
+  "listQ": 806,
+  "afterOut": 806,
   "g1": 234,
-  "g2": 540,
+  "g2": 542,
   "g3": 44,
-  "g4": 656,
-  "g5": 136,
+  "g4": 659,
+  "g5": 137,
   "passAll": 0,
   "cutInd": 0,
   "cutBig": 0,
   "picked": 0,
   "cash": 100,
-  "loss3": 789,
+  "loss3": 795,
   "why": "lists"
  },
  "compared": 2693,
@@ -421,9 +421,9 @@
  "ok": true,
  "exit": 0,
  "secs": {
-  "readBundle": 3.3,
-  "build": 2.3,
-  "recount": 0.9,
-  "total": 6.5
+  "readBundle": 2.5,
+  "build": 1.4,
+  "recount": 0.6,
+  "total": 4.5
  }
 }
