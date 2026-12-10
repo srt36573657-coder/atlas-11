@@ -1,23 +1,23 @@
 {
  "schema": "atlas11-context-latest-1",
  "day": "2026-12-10",
- "fetchedAt": "2026-12-09T22:45:19Z",
- "file": "reports/atlas11/context/2026-12-10/2026-12-09T22-45-19Z.json",
+ "fetchedAt": "2026-12-10T07:27:18Z",
+ "file": "reports/atlas11/context/2026-12-10/2026-12-10T07-27-18Z.json",
  "summary": {
   "day": "2026-12-10",
-  "fetchedAt": "2026-12-09T22:45:19Z",
+  "fetchedAt": "2026-12-10T07:27:18Z",
   "index": {
    "KOSPI": {
-    "date": "2026-12-09",
-    "close": 5260.88,
-    "changePct": -1.27,
-    "status": "earlier_day"
+    "date": "2026-12-10",
+    "close": 5351.09,
+    "changePct": 1.71,
+    "status": "same_day"
    },
    "KOSDAQ": {
-    "date": "2026-12-09",
-    "close": 724.63,
-    "changePct": -0.67,
-    "status": "earlier_day"
+    "date": "2026-12-10",
+    "close": 733.78,
+    "changePct": 1.26,
+    "status": "same_day"
    }
   },
   "flows": {
@@ -31,17 +31,17 @@
   },
   "news": {
    "stocks": 365,
-   "raw": 7221,
-   "distinct": 7167,
-   "republished": 54,
+   "raw": 7220,
+   "distinct": 7165,
+   "republished": 55,
    "sameArticle": 0,
-   "stocksWithTodayNews": 99,
-   "todayDistinct": 331
+   "stocksWithTodayNews": 194,
+   "todayDistinct": 1378
   },
   "disclosures": {
    "stocks": 365,
    "items": 7300,
-   "corporateActions": 850
+   "corporateActions": 847
   },
   "macro": [
    {
@@ -59,9 +59,9 @@
     "label": "원/달러(네이버 표기 · 은행 고시 기준)",
     "factorId": "F06",
     "latest": {
-     "date": "2026-12-09",
-     "value": 1319.5,
-     "changePct": 0
+     "date": "2026-12-10",
+     "value": 1320,
+     "changePct": 0.04
     },
     "rows": 10
    },
@@ -80,8 +80,8 @@
     "label": "나스닥 종합 종가",
     "factorId": "F09",
     "latest": {
-     "date": "2026-12-08",
-     "value": 24026.1
+     "date": "2026-12-09",
+     "value": 24063.38
     },
     "rows": 60
    },
@@ -162,9 +162,9 @@
     "label": "국고채 10년",
     "factorId": "F03",
     "latest": {
-     "date": "2026-12-08",
-     "value": 3.819,
-     "changePct": -1.98
+     "date": "2026-12-09",
+     "value": 3.751,
+     "changePct": -1.78
     },
     "rows": 10
    },
@@ -189,7 +189,7 @@
     "rows": 17
    }
   ],
-  "revisions": 0,
+  "revisions": 243,
   "errors": 0,
   "usedInForecast": false
  },
@@ -237,9 +237,27 @@
    "factorId": "F30",
    "observed": true,
    "stocks": 365,
-   "latestObservation": "2026-12-09",
-   "corporateActions": 850,
+   "latestObservation": "2026-12-10",
+   "corporateActions": 847,
    "recentActions": [
+    {
+     "code": "035760",
+     "title": "(주)씨제이이엔엠 자기주식 처분 결정",
+     "publishedAt": "2026-12-10T16:17:53+09:00",
+     "word": "자기주식"
+    },
+    {
+     "code": "336260",
+     "title": "두산퓨얼셀 주식회사 자기주식 처분 결정",
+     "publishedAt": "2026-12-10T15:20:21+09:00",
+     "word": "자기주식"
+    },
+    {
+     "code": "336260",
+     "title": "두산퓨얼셀 주식회사 주식 소각 결정",
+     "publishedAt": "2026-12-10T15:12:45+09:00",
+     "word": "소각"
+    },
     {
      "code": "009240",
      "title": "(주)한샘 자기주식취득 신탁계약 해지 결정",
@@ -293,24 +311,6 @@
      "title": "(주)카카오 (정정)회사합병 결정",
      "publishedAt": "2026-12-08T13:49:31+09:00",
      "word": "합병"
-    },
-    {
-     "code": "053800",
-     "title": "(주)안랩 매매거래정지 예고",
-     "publishedAt": "2026-12-07T20:00:35+09:00",
-     "word": "매매거래정지"
-    },
-    {
-     "code": "043260",
-     "title": "성호전자(주) 회사합병 결정(소규모합병)",
-     "publishedAt": "2026-12-07T17:27:41+09:00",
-     "word": "합병"
-    },
-    {
-     "code": "043260",
-     "title": "성호전자(주) 회사합병 결정(소규모합병)",
-     "publishedAt": "2026-12-07T17:27:22+09:00",
-     "word": "합병"
     }
    ],
    "label": "기업행위 공시 제목(배당락·권리락·증자·분할·병합 등)",
@@ -324,7 +324,7 @@
    "observed": true,
    "stocks": null,
    "scope": "market",
-   "latestObservation": "2026-12-09",
+   "latestObservation": "2026-12-10",
    "calendarLagDays": 6,
    "series": [
     {
@@ -338,8 +338,8 @@
     {
      "series": "FX_USDKRW",
      "label": "원/달러(네이버 표기 · 은행 고시 기준)",
-     "latestObservation": "2026-12-09",
-     "value": 1319.5,
+     "latestObservation": "2026-12-10",
+     "value": 1320,
      "unit": "KRW_per_USD",
      "sourceUrl": "https://api.stock.naver.com/marketindex/exchange/FX_USDKRW/prices?page=1&pageSize=10"
     }
@@ -368,8 +368,8 @@
     {
      "series": "NASDAQCOM",
      "label": "나스닥 종합 종가",
-     "latestObservation": "2026-12-08",
-     "value": 24026.1,
+     "latestObservation": "2026-12-09",
+     "value": 24063.38,
      "unit": "index",
      "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2026-08-12"
     },
@@ -502,8 +502,8 @@
     {
      "series": "KR10YT=RR",
      "label": "국고채 10년",
-     "latestObservation": "2026-12-08",
-     "value": 3.819,
+     "latestObservation": "2026-12-09",
+     "value": 3.751,
      "unit": "percent",
      "sourceUrl": "https://api.stock.naver.com/marketindex/bond/KR10YT=RR/prices?page=1&pageSize=10"
     }
