@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-en-check-1",
- "at": "2026-12-09T06:50:46.564Z",
+ "at": "2026-12-10T18:04:50.499Z",
  "base": "http://127.0.0.1:8826",
  "page": "http://127.0.0.1:8826/next/?lang=en",
  "lang": "en",
@@ -17,21 +17,21 @@
   "past": true,
   "rivals": true,
   "grow": true,
+  "range": true,
   "cond": true,
   "up": true,
-  "range": true,
   "time": true,
   "info": true,
   "x": true,
-  "co": true,
   "chx": true,
+  "co": true,
   "why": true,
   "gdr": true,
   "share": true,
-  "hold": true,
-  "theme": true,
   "sage": true,
-  "roman": true
+  "roman": true,
+  "theme": true,
+  "hold": true
  },
  "edge": true,
  "only": null,
@@ -40,14 +40,14 @@
  "full": false,
  "units": {
   "total": 13016,
-  "hash": "2494c604a92bd79f",
+  "hash": "62d36cbb1dc827df",
   "w": {
    "@tail": 80,
    "@newwin": 15
   }
  },
- "seconds": 227,
- "secondsSum": 2485,
+ "seconds": 236,
+ "secondsSum": 2560,
  "shards": [
   {
    "shard": "1/12",
@@ -56,10 +56,10 @@
    "routes": 1093,
    "screens": 1093,
    "mine": 1093,
-   "seconds": 199,
+   "seconds": 210,
    "secs": {
-    "open": 0.5,
-    "routes": 196
+    "open": 0.6,
+    "routes": 208.6
    }
   },
   {
@@ -69,10 +69,10 @@
    "routes": 1093,
    "screens": 1093,
    "mine": 1093,
-   "seconds": 197,
+   "seconds": 208,
    "secs": {
-    "open": 0.5,
-    "routes": 193.5
+    "open": 0.7,
+    "routes": 206.9
    }
   },
   {
@@ -82,10 +82,10 @@
    "routes": 1093,
    "screens": 1093,
    "mine": 1093,
-   "seconds": 198,
+   "seconds": 209,
    "secs": {
-    "open": 0.5,
-    "routes": 194.4
+    "open": 0.6,
+    "routes": 207.5
    }
   },
   {
@@ -95,10 +95,10 @@
    "routes": 1092,
    "screens": 1092,
    "mine": 1092,
-   "seconds": 200,
+   "seconds": 207,
    "secs": {
     "open": 0.6,
-    "routes": 196.9
+    "routes": 205.9
    }
   },
   {
@@ -108,10 +108,10 @@
    "routes": 1092,
    "screens": 1092,
    "mine": 1092,
-   "seconds": 199,
+   "seconds": 208,
    "secs": {
-    "open": 0.5,
-    "routes": 196.4
+    "open": 0.6,
+    "routes": 206.4
    }
   },
   {
@@ -121,10 +121,10 @@
    "routes": 1092,
    "screens": 1135,
    "mine": 1092,
-   "seconds": 204,
+   "seconds": 212,
    "secs": {
-    "open": 0.5,
-    "routes": 200.7
+    "open": 0.6,
+    "routes": 210.1
    }
   },
   {
@@ -134,10 +134,10 @@
    "routes": 1092,
    "screens": 1135,
    "mine": 1092,
-   "seconds": 206,
+   "seconds": 202,
    "secs": {
     "open": 0.5,
-    "routes": 203.5
+    "routes": 198.4
    }
   },
   {
@@ -147,10 +147,10 @@
    "routes": 1098,
    "screens": 1099,
    "mine": 1092,
-   "seconds": 204,
+   "seconds": 200,
    "secs": {
-    "open": 0.4,
-    "routes": 200.6
+    "open": 0.5,
+    "routes": 195.9
    }
   },
   {
@@ -160,10 +160,10 @@
    "routes": 1092,
    "screens": 1093,
    "mine": 1092,
-   "seconds": 203,
+   "seconds": 199,
    "secs": {
     "open": 0.5,
-    "routes": 200.4
+    "routes": 195.5
    }
   },
   {
@@ -173,10 +173,10 @@
    "routes": 1092,
    "screens": 1092,
    "mine": 1092,
-   "seconds": 227,
+   "seconds": 236,
    "secs": {
-    "open": 0.8,
-    "routes": 225
+    "open": 0.9,
+    "routes": 233.6
    }
   },
   {
@@ -186,11 +186,11 @@
    "routes": 1078,
    "screens": 1098,
    "mine": 1079,
-   "seconds": 224,
+   "seconds": 234,
    "secs": {
     "open": 0.7,
-    "routes": 218.1,
-    "newwin": 4.2
+    "routes": 227.4,
+    "newwin": 4.7
    }
   },
   {
@@ -200,12 +200,12 @@
    "routes": 1013,
    "screens": 1133,
    "mine": 1014,
-   "seconds": 224,
+   "seconds": 235,
    "secs": {
-    "open": 0.7,
-    "routes": 204.6,
-    "act": 7.7,
-    "edge": 9.4,
+    "open": 0.8,
+    "routes": 214.9,
+    "act": 8,
+    "edge": 9.8,
     "grammar": 0
    }
   }
