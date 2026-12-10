@@ -1,2 +1,18 @@
-느린 4G 첫 화면 — 가장 큰 칠함 708ms · 무하 큰 그림 703ms
-손자병법 두 길 검사 — 통과 1030 · 실패 0
+실패 [390] 손자병법 판 #/c/029460 쓰지 않을 말 0 — ["팔라"]
+실패 [390] ⑨ 3번째 화면 케이씨 쓰지 않을 말 0 — ["팔라"]
+실패 [360] 손자병법 판 #/c/029460 쓰지 않을 말 0 — ["팔라"]
+실패 [320] 손자병법 판 #/c/029460 쓰지 않을 말 0 — ["팔라"]
+느린 4G 첫 화면 — 가장 큰 칠함 752ms · 무하 큰 그림 746ms
+실패 ㉕ 손자병법 다른 쪽 [390] 다) 회사 쪽 #/c/029460 쓰지 않을 말 0 — ["팔라"]
+실패 ㉕ 손자병법 다른 쪽 [320] 다) 회사 쪽 #/c/029460 쓰지 않을 말 0 — ["팔라"]
+실패 ㉛ [390] 회사 쪽 #/c/029460 쓰지 않을 말 0 — ["팔라"]
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Execution context was destroyed, most likely because of a navigation
+    at /home/runner/work/atlas-11/atlas-11/scripts/atlas11/next/check_su.mjs:5177:23 {
+  name: 'Error'
+}
+
+Node.js v22.23.5
