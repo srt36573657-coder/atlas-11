@@ -50,7 +50,7 @@ test('판 까닭 한 곳 — 정한 날 · 88원 줄 · 내릴 것 같다 · 높
   assert.equal(soldWhy('d', 4), '정한 날(4일째)에 팔았어요'); assert.equal(soldWhy('c', 4), '88원 줄 밑으로 내려 팔았어요');
   assert.equal(soldWhy('v', 4), '「내릴 것 같다」를 눌러 다음 장날 팔았어요'); assert.equal(soldWhy('t', 4), '가장 높았던 값에서 내려와 팔았어요');
   assert.deepEqual(whyCount([{how: 'd'}, {how: 'c'}, {how: 'v'}, {how: 'v'}, {how: 'd'}, {how: 't'}]), {d: 2, c: 1, v: 2, t: 1, o: 0}, 't = 새 파는 법 ②(주문 1207-2144 · 오른 뒤 5프로)');
-  assert.equal(soldWhy('o', 4), '사장님이 모두 팔라고 하셨어요'); assert.deepEqual(whyCount([{how: 'o'}, {how: 'o'}, {how: 'd'}]), {d: 1, c: 0, v: 0, t: 0, o: 2}, 'o = 사장님 모두 팔기(주문 1209-1355)');
+  assert.equal(soldWhy('o', 4), '사장님 말씀으로 모두 팔았어요'); assert.deepEqual(whyCount([{how: 'o'}, {how: 'o'}, {how: 'd'}]), {d: 1, c: 0, v: 0, t: 0, o: 2}, 'o = 사장님 모두 팔기(주문 1209-1355)');
 });
 
 const sents = t => String(t ?? '').replace(/\s+/g, ' ').split(/(?<=[.?!])\s+/).map(s => s.trim()).filter(s => /[가-힣]/.test(s));
