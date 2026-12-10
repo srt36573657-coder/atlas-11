@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-why-4",
- "when": "2026-12-10T19:00:14.697Z",
+ "when": "2026-12-10T20:42:38.632Z",
  "base": "https://aaa7377.com",
  "path": "/next/?dev=1",
  "all": true,
@@ -73,12 +73,12 @@
   "leftScreens": 113
  },
  "timing": {
-  "flowMs": 1011,
+  "flowMs": 888,
   "taps": 23,
   "qTaps": 22,
   "qTapsOneTap1018": 11
  },
- "sec": 110,
+ "sec": 126,
  "counts": {
   "gdr-v2 — 공개 파일에 팔 선 없음([9] 1) · gdr.json 팔 선 맞대기 건너뜀": 1,
   "맞댄 시작 화면": 70,

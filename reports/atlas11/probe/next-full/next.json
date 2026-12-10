@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-check-1",
- "at": "2026-12-10T18:57:24.534Z",
+ "at": "2026-12-10T20:39:47.512Z",
  "base": "https://aaa7377.com",
  "asOf": "2026-12-10",
  "ready": [
@@ -23,11 +23,11 @@
  "full": true,
  "oldNameScreens": 2690,
  "oldNameAllow": [],
- "seconds": 535,
+ "seconds": 418,
  "time": {
   "old": 0,
   "new": 0,
-  "wall": 535.4,
+  "wall": 418,
   "opensOld": 0,
   "opensNew": 0,
   "oldPct": 0,
@@ -40,16 +40,14 @@
   "why": {},
   "cut": 0,
   "page": {
-   "retry": 1,
-   "waitSec": 2,
+   "retry": 0,
+   "waitSec": 0,
    "blocked": 0,
-   "why": {
-    "HTTP 403": 1
-   }
+   "why": {}
   }
  },
  "counts": {
-  "고리": 2454,
+  "고리": 2435,
   "화면": 126,
   "옛 이름 본 화면": 2692,
   "큰 글씨 화면": 42,
