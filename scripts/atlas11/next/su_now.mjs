@@ -15,6 +15,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {makeFetcher} from '../collect_context.mjs';
 import {SU_NOW_SCHEMA, NOW_IDX, NOW_URLS, kstOf, parseIndexNow, parseIndexFlows, parseStockNow, openAt} from '../../../lib/atlas11/su-now.mjs';
+import {p7Codes} from './su_pick7.mjs';
 
 const arg = (name, argv = process.argv) => { const i = argv.indexOf(name); return i < 0 ? null : argv[i + 1]; };
 async function pool(items, n, fn) { const out = new Array(items.length); let i = 0; await Promise.all(Array.from({length: Math.min(n, items.length)}, async () => { while (i < items.length) { const k = i++; out[k] = await fn(items[k], k); } })); return out; }
@@ -23,7 +24,8 @@ export async function collectNow({now = new Date().toISOString(), rootDir = proc
   const k = kstOf(now); if (!k) throw new Error('BAD_NOW');
   const {get} = fetcher ?? makeFetcher({fixtures, retries: 1});
   const board = JSON.parse(await fs.readFile(path.join(rootDir, 'public/data/atlas11/view/board.json'), 'utf8'));
-  const all = (board.companies ?? []).map(c => c.code).filter(c => /^\d{6}$/.test(c)).sort(), list = codes ? all.filter(c => codes.includes(c)) : all;
+  let p7 = null; try { p7 = JSON.parse(await fs.readFile(path.join(rootDir, 'reports/atlas11/su21/pick7.json'), 'utf8')); } catch { /* 꾀 일곱 장부가 없으면 판 회사만 */ }
+  const all = [...new Set([...(board.companies ?? []).map(c => c.code), ...p7Codes(p7)])].filter(c => /^\d{6}$/.test(c)).sort(), list = codes ? all.filter(c => codes.includes(c)) : all; // + 꾀 일곱 새 장부가 산 곳(주문 1211-0150 — 지금 값)
   const errors = [], index = {}, flows = {};
   for (const s of NOW_IDX) {
     const r = await get(NOW_URLS.index(s));

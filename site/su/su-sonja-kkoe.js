@@ -1818,10 +1818,101 @@ export function kjSec(G, nm = {}, say = {}) {
     h('section', {class: 'sj-sec sj-kj sj-kjhow', 'aria-label': KJ_T.how},
       h('details', {class: 'sj-gydd'}, h('summary', {class: 'sj-gysum', text: KJ_T.how}), ...KJ_T.steps.map(t => h('p', {class: 'sj-note', text: t}))))];
 }
+/** 꾀 일곱 새 장부(주문 1211-0150 · 사장님 2026-12-11(서울) 01:41 · 01:50 「총 2570개 종목중에 이 7가지에 꾀에 가까운 365개에 종목을 우선적으로 발굴해 단 만원 이하에 종목은 제외 …」 · 01:55 「응」
+ *  — docs/design/pick7-2026-12-11/order-0150.txt) · 꾸준 탭 맨 위 칸 · 자료 su/data/su-pick7.json(scripts/atlas11/next/su_pick7.mjs p7Ledger)
+ *  큰 한 줄(지금 할 일) → 산 돈 · 지금 값 · 번 돈 → 다섯 장날 → 꾀 일곱 줄(누르면 날마다 · 산 회사 · 11곳 가운데 남은 3곳) → 어떻게 골랐나요(2,557곳 → 1만 원 넘는 곳 → 365곳 → 11 → 3)
+ *  빨강 = 늘어남 · 파랑 = 줄어듦(▲ ▼ 글자도) · 회사 이름은 남의 이름(data-proper) · 가짜 돈 · 사고팔기를 권하지 않음 · 결측은 「아직」(0 으로 채우지 않음) */
+export const DP7 = '/su/data/su-pick7.json';
+export const P7_T = Object.freeze({h: '꾀 일곱 새 장부', none: '아직 산 것이 없어요.', allDone: '다섯 장날 모두 샀어요. 팔지 않고 들고 있어요.', cost: '산 돈', value: '지금 값', gain: '번 돈',
+  daily: '날마다', lots: '산 회사', notYet: '아직 안 샀어요', wait3: '오후 3시 바로 전 값에 사요.', kept: '남음', how: '어떻게 골랐나요', mc: '100만 번 흉내', el: '소거법 100만 번',
+  st: Object.freeze({done: '다 샀어요', picked: '골랐어요', wait: '기다려요'}),
+  e11: Object.freeze(['11곳은 여러 각도로 100만 번 흉내 내서 골랐어요.', '소거법 100만 번으로 하나씩 빼서 3곳만 남겼어요.']),
+  f: Object.freeze(['코스피와 코스닥 모든 회사예요.', '값이 1만 원 이하인 곳과 기록이 1년이 안 되는 곳을 빼요.', '꾀 일곱에 가장 가까운 곳을 추려요.', '꾀마다 11곳을 골라요. 여러 각도로 흉내 내 봐요.', '꾀마다 3곳만 남겨요. 하나씩 빼요.']),
+  f2: '1만 원 넘는 곳',
+  notes: Object.freeze(['오후 2시 값으로 고르고, 오후 3시 바로 전 값에 사요.', '하루 돈을 산 곳마다 같은 돈으로 나눠요.', '산 회사는 팔지 않고 들고 있어요.', '고르는 셈은 장날마다 한 번만 해요.', '옛날 사는 법은 멈춘 그대로예요.'])});
+const P7DAY = /^\d{4}-\d{2}-\d{2}$/;
+/** 자료 꼴 — 아직 고른 날이 없으면 none(기다리는 모습) · 틀리면 null(칸을 그리지 않음) */
+export const p7Ok = P => {
+  if (!P || P.schema !== 'su-pick7-1' || P.rule !== 'pick7-v1' || !Array.isArray(P.week) || P.week.length !== 5 || !P.week.every(d => P7DAY.test(d)) || !Array.isArray(P.kinds) || P.kinds.length !== 7 || !P.kinds.every(k => NM36[k]) || !fin(P.money) || !fin(P.perDay)) return null;
+  if (P.none) return P;
+  const okLot = x => x && P.kinds.includes(x.k) && /^\d{6}$/.test(x.c ?? '') && typeof x.name === 'string' && P.week.includes(x.d) && (x.done ? fin(x.px) && x.px > 0 && Number.isInteger(x.q) && x.q > 0 && fin(x.cost) && fin(x.now) && fin(x.value) && fin(x.gain) : x.q === 0 && x.cost === 0);
+  const okSum = v => v && Number.isInteger(v.n) && fin(v.cost) && fin(v.value) && fin(v.gain) && (v.pro === null || fin(v.pro));
+  return Array.isArray(P.sealed) && P.sealed.every(d => P.week.includes(d)) && Array.isArray(P.days) && Array.isArray(P.lots) && P.lots.every(okLot) && okSum(P.total)
+    && P.kinds.every(k => okSum(P.byKind?.[k]) && Array.isArray(P.byKind[k].line) && P.byKind[k].line.every(r => Array.isArray(r) && typeof r[0] === 'string' && fin(r[1]) && fin(r[2]) && (r[3] === null || fin(r[3])))) ? P : null;
+};
+const p7St = v => (Math.round(v) > 0 ? 'up' : Math.round(v) < 0 ? 'dn' : 'eq'), p7Ar = st => (st === 'up' ? '▲ ' : st === 'dn' ? '▼ ' : '');
+const p7Pro = v => (Math.round(Math.abs(v) * 10) / 10).toFixed(1) + '프로';
+const p7Dw = d => mday(d) + '(' + glWk(d) + ')';
+/** 「오후 3시 1분」 · 「오전 10시」 */
+const p7Hm = hm => { const hh = +hm.slice(0, 2), mm = +hm.slice(3, 5); return (hh < 12 ? '오전 ' : '오후 ') + (hh % 12 || 12) + '시' + (mm ? ' ' + mm + '분' : ''); };
+/** 번 돈 한 줄 — 「▲ 74만원 · 0.6프로」 */
+export const p7Gain = (g, pro) => { const st = p7St(g); return p7Ar(st) + won(Math.abs(g)) + (fin(pro) ? ' · ' + p7Pro(pro) : ''); };
+/** 맨 위 큰 한 줄 — 지금 할 일 */
+export function p7Big(P) {
+  if (P.none || !P.sealed.length) return p7Dw(P.next ?? P.week[0]) + ' 오후 2시 값으로 처음 골라요.';
+  const wait = P.days.find(x => x.bought < x.n);
+  if (wait) return p7Dw(wait.d) + '에 고른 ' + NF.format(wait.n) + '곳은 오후 3시 바로 전 값에 사요.';
+  return P.next ? '다음은 ' + p7Dw(P.next) + ' 오후 2시 값으로 골라요.' : P7_T.allDone;
+}
+/** 지금 값 때 — 「지금 값은 12월 11일 장 끝 값이에요.」 · 「… 오후 3시 1분 값이에요.」 */
+export const p7At = at => { const m = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})$/.exec(String(at ?? '')); return m ? '지금 값은 ' + mday(m[1]) + ' ' + (m[2] === '15:30' ? '장 끝 값' : p7Hm(m[2]) + ' 값') + '이에요.' : null; };
+/** 다섯 장날 차례 — [{d, st}] · done = 그날 고른 곳을 다 샀음 · picked = 골랐고 아직 3시 바로 전 값을 기다림 · wait = 아직 안 고름 */
+export const p7Days = P => P.week.map(d => { const x = (P.days ?? []).find(y => y.d === d); return {d, st: !x ? 'wait' : x.bought >= x.n ? 'done' : 'picked'}; });
+function p7Funnel(P) {
+  const F = P.funnel, all = fin(P.all) ? P.all : fin(F?.universe?.all) ? F.universe.all : null;
+  const n11 = F ? P.kinds.reduce((a, k) => a + (F.eleven?.[k]?.length ?? 0), 0) : 77, n3 = F ? P.kinds.reduce((a, k) => a + (F.three?.[k]?.length ?? 0), 0) : 21;
+  const rows = [[all, P7_T.f[0], []], [F ? F.universe?.in : null, P7_T.f[1], []], [F ? F.pool : P.pool, P7_T.f[2], [P7_T.mc, P7_T.el]], [n11, P7_T.f[3], [P7_T.mc]], [n3, P7_T.f[4], [P7_T.el]]];
+  const top = Math.log10(Math.max(10, all ?? 2557));
+  return h('ol', {class: 'sj-p7f'}, ...rows.map(([n, say, tags], i) => {
+    const w = fin(n) && n > 0 ? Math.max(4, Math.round(Math.log10(Math.max(1, n)) / top * 1000) / 10) : 100;
+    const bar = s('svg', {class: 'sj-p7fbar', viewBox: '0 0 100 8', preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false'});
+    bar.append(s('rect', {class: 'sj-p7fb0', x: 0, y: 0, width: 100, height: 8, rx: 4}), s('rect', {class: 'sj-p7fb1', x: 0, y: 0, width: w, height: 8, rx: 4}));
+    return h('li', {class: 'sj-p7fi', 'data-n': fin(n) ? String(n) : ''}, h('b', {class: 'sj-p7fn', text: fin(n) ? NF.format(n) + '곳' : P7_T.f2}), bar, h('p', {class: 'sj-p7ft', text: say}),
+      tags.length ? h('p', {class: 'sj-p7tags'}, ...tags.map(t => h('span', {class: 'sj-p7tag', text: t}))) : null);
+  }));
+}
+function p7Row(P, k, i) {
+  const B = P.byKind?.[k] ?? {n: 0, cost: 0, value: 0, gain: 0, pro: null, line: []}, st = B.n ? p7St(B.gain) : 'none', L = (P.lots ?? []).filter(x => x.k === k), F = P.funnel ?? null;
+  const fact = (kk, v, vst = null) => h('li', {'data-k': kk}, h('span', {class: 'sj-p7fk', text: P7_T[kk]}), h('span', {class: 'sj-p7fv', ...(vst ? {'data-st': vst} : {}), text: v}));
+  const daily = B.line.map(r => { const m = /^(\d{4}-\d{2}-\d{2})(?: (\d{2}:\d{2}))?$/.exec(r[0]), gst = p7St(r[1] - r[2]);
+    return h('li', {'data-d': r[0]}, h('span', {class: 'sj-p7dd', text: m ? mday(m[1]) + (m[2] ? ' ' + p7Hm(m[2]) : '') : r[0]}), h('span', {class: 'sj-p7dv', 'data-st': gst, text: p7Ar(gst) + (fin(r[3]) ? p7Pro(r[3]) : won(Math.abs(r[1] - r[2])))})); });
+  const lots = L.map(x => { const gst = x.done ? p7St(x.gain) : 'none';
+    return h('li', {class: 'sj-p7lot', 'data-c': x.c, 'data-d': x.d, 'data-done': x.done ? '1' : '0'}, h('b', {class: 'sj-p7co', 'data-proper': '', text: x.name}),
+      x.done ? h('p', {class: 'sj-p7lt'}, h('span', {text: mday(x.d)}), ' · ', h('span', {text: NF.format(x.q) + '주'}), ' · ', h('span', {text: '산 값 ' + won(x.px)})) : h('p', {class: 'sj-p7lt'}, h('span', {text: mday(x.d)}), ' · ', h('span', {text: P7_T.wait3})),
+      x.done ? h('p', {class: 'sj-p7lt'}, h('span', {text: '지금 ' + won(x.now)}), ' · ', h('span', {class: 'sj-p7dv', 'data-st': gst, text: p7Ar(gst) + won(Math.abs(x.gain))})) : null); });
+  const e11 = F?.eleven?.[k] ?? [], keep = new Set(F?.three?.[k] ?? []);
+  const head = tag => h(tag, {class: 'sj-p7s'}, h('span', {class: 'sj-p7no', text: String(i + 1)}),
+    h('span', {class: 'sj-p7n'}, h('b', {class: 'sj-p7nm', text: NM36[k]}), h('span', {class: 'sj-p7v', 'data-st': st, text: B.n ? p7Gain(B.gain, B.pro) : P7_T.notYet})),
+    h('span', {class: 'sj-p7c', text: NF.format(B.n) + '곳'}));
+  if (!B.n && !L.length && !e11.length) return h('li', {class: 'sj-p7li'}, h('div', {class: 'sj-p7r sj-p7r0', 'data-k': k, 'data-st': st, 'data-n': '0'}, head('div'))); // 아직 고른 날이 없음 — 누를 것 없음
+  return h('li', {class: 'sj-p7li'}, h('details', {class: 'sj-p7r', name: 'sj-p7', 'data-k': k, 'data-st': st, 'data-n': String(B.n)}, head('summary'),
+    h('div', {class: 'sj-p7d'},
+      B.n ? h('ul', {class: 'sj-p7facts'}, fact('cost', won(B.cost)), fact('value', won(B.value)), fact('gain', p7Gain(B.gain, B.pro), p7St(B.gain))) : null,
+      daily.length ? h('h3', {class: 'sj-p7h3', text: P7_T.daily}) : null, daily.length ? h('ol', {class: 'sj-p7dl'}, ...daily) : null,
+      L.length ? h('h3', {class: 'sj-p7h3', text: P7_T.lots}) : null, L.length ? h('ul', {class: 'sj-p7lots'}, ...lots) : null,
+      e11.length ? h('h3', {class: 'sj-p7h3', text: mday(F.day) + ' ' + NF.format(e11.length) + '곳 가운데 남은 ' + NF.format(keep.size) + '곳'}) : null,
+      e11.length ? h('ol', {class: 'sj-p7e'}, ...e11.map(x => h('li', {'data-c': x.c, 'data-keep': keep.has(x.c) ? '1' : '0'}, h('b', {'data-proper': '', text: x.name}), keep.has(x.c) ? h('span', {class: 'sj-p7tag', text: P7_T.kept}) : null))) : null,
+      e11.length ? h('p', {class: 'sj-note', text: P7_T.e11[0]}) : null, e11.length ? h('p', {class: 'sj-note', text: P7_T.e11[1]}) : null)));
+}
+/** 꾀 일곱 새 장부 칸 */
+export function p7Sec(P) {
+  const T = P.total ?? {n: 0, cost: 0, value: 0, gain: 0, pro: null}, at = p7At(P.at);
+  const money = T.cost > 0 ? h('ul', {class: 'sj-p7m'}, h('li', {'data-k': 'cost'}, h('span', {class: 'sj-p7mk', text: P7_T.cost}), h('b', {class: 'sj-p7mv', text: won(T.cost)})),
+    h('li', {'data-k': 'value'}, h('span', {class: 'sj-p7mk', text: P7_T.value}), h('b', {class: 'sj-p7mv', text: won(T.value)})),
+    h('li', {'data-k': 'gain'}, h('span', {class: 'sj-p7mk', text: P7_T.gain}), h('b', {class: 'sj-p7mv', 'data-st': p7St(T.gain), text: p7Gain(T.gain, T.pro)}))) : null;
+  return h('section', {class: 'sj-sec sj-p7', 'aria-label': P7_T.h, 'data-sealed': String(P.sealed?.length ?? 0)},
+    h('h2', {class: 'sj-p7h', text: P7_T.h}),
+    h('p', {class: 'sj-p7lead', text: mday(P.week[0]) + '부터 다섯 장날 동안 사요.'}), h('p', {class: 'sj-p7lead', text: '가짜 돈 ' + won(P.money) + '을 하루 ' + won(P.perDay) + '씩 써요.'}),
+    h('p', {class: 'sj-p7big', text: p7Big(P)}),
+    money ?? (P.none || !P.sealed.length ? null : h('p', {class: 'sj-p7lead', text: P7_T.none})), money && at ? h('p', {class: 'sj-p7at', text: at}) : null,
+    h('ol', {class: 'sj-p7days'}, ...p7Days(P).map(x => h('li', {'data-d': x.d, 'data-st': x.st}, h('span', {class: 'sj-p7dk', text: p7Dw(x.d)}), h('span', {class: 'sj-p7ds', text: P7_T.st[x.st]})))),
+    h('ol', {class: 'sj-p7l'}, ...P.kinds.map((k, i) => p7Row(P, k, i))),
+    h('details', {class: 'sj-gydd sj-p7how'}, h('summary', {class: 'sj-gysum', text: P7_T.how}), p7Funnel(P), ...P7_T.notes.map(t => h('p', {class: 'sj-note', text: t}))));
+}
 export async function vSteady(X) {
-  const [G0, D, T, {S}] = await Promise.all([Promise.resolve(X.get(DSJ)).catch(() => null), Promise.resolve(X.get(DST)).catch(() => null), load21(X.get), X.base()]), G = kjOk(G0);
+  const [G0, D, T, {S}, P0] = await Promise.all([Promise.resolve(X.get(DSJ)).catch(() => null), Promise.resolve(X.get(DST)).catch(() => null), load21(X.get), X.base(), Promise.resolve(X.get(DP7)).catch(() => null)]), G = kjOk(G0), P7 = p7Ok(P0);
   if (!G) return missPage(X, KJ_T.h1, KJ_T.none, true);
-  const kids = [pageHead({kick: KJ_T.kick, h1: KJ_T.h1, seal: '꾸', say: KJ_T.say}), ...kjSec(G, NM36, SAY36),
+  const kids = [pageHead({kick: KJ_T.kick, h1: KJ_T.h1, seal: '꾸', say: KJ_T.say}), ...(P7 ? [p7Sec(P7)] : []), ...kjSec(G, NM36, SAY36),
     h('p', {class: 'sj-safe sj-sec', text: '지난 기록을 센 것이에요. 앞날을 맞히지 않아요. 사고팔기를 권하지 않아요.'}), recEnd(D ?? {asOf: G.asOf}, T, S)];
   return frame({title: KJ_T.h1, page: 'steady', kids, tab: 7, next: {href: '#/l/g', label: '견줌도 볼까?'}, when: D}); // 아래 탭 일곱째 「꾸준」(주문 1209-0841 — 기록 갈래 줄 없음)
 }

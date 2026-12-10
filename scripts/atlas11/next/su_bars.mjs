@@ -16,7 +16,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {makeFetcher} from '../collect_context.mjs';
-import {BARS_SCHEMA, BARS_SRC, barUrl, openOf, pre3Of, openWins, pre3Wins, okBars} from '../../../lib/atlas11/su-bars.mjs';
+import {BARS_SCHEMA, BARS_SRC, barUrl, openOf, pre3Of, pre2Of, openWins, pre3Wins, pre2Wins, okBars} from '../../../lib/atlas11/su-bars.mjs';
+import {P7_WEEK, p7Codes} from './su_pick7.mjs';
 import {kstOf} from '../../../lib/atlas11/su-now.mjs';
 import {TIME_FROM} from './su21_settle.mjs';
 
@@ -26,22 +27,24 @@ async function pool(items, n, fn) { const out = new Array(items.length); let i =
 const readJson = async f => { try { return JSON.parse(await fs.readFile(f, 'utf8')); } catch { return null; } };
 export const barsFile = (rootDir, day) => path.join(rootDir, 'reports/atlas11/su-now/bars', day + '.json');
 
-/** 받을 날 — 오늘에서 거꾸로 back 달력 날 안의 평일 · from(12월 4일) 부터 · {day, o, t}(오늘이면 시각에 따라) */
-export function targetDays(now, {back = 9, from = TIME_FROM} = {}) {
+/** 받을 날 — 오늘에서 거꾸로 back 달력 날 안의 평일 · from(12월 4일) 부터 · {day, o, t, w}(오늘이면 시각에 따라)
+ *  w = 오후 2시 바로 전 값(꾀 일곱 새 장부의 다섯 장날만 · 오늘은 14:01 부터 — 주문 1211-0150) */
+export function targetDays(now, {back = 9, from = TIME_FROM, week = P7_WEEK} = {}) {
   const k = kstOf(now); if (!k) return [];
   const out = [], base = Date.parse(k.day + 'T00:00:00Z');
   for (let i = back; i >= 0; i--) {
     const d = new Date(base - i * 864e5), day = d.toISOString().slice(0, 10), wd = d.getUTCDay();
     if (wd === 0 || wd === 6 || day < from) continue;
     const today = day === k.day;
-    out.push({day, o: !today || k.hm >= '09:01', t: !today || k.hm >= '15:01'});
+    const w = week.includes(day) && (!today || k.hm >= '14:01');
+    out.push({day, o: !today || k.hm >= '09:01', t: !today || k.hm >= '15:01', ...(w ? {w} : {})}); // w 는 있을 때만(옛 꼴 그대로)
   }
-  return out.filter(x => x.o || x.t);
+  return out.filter(x => x.o || x.t || x.w);
 }
 
 /** 한 회사 · 한 날 · 한 값(o 시초가 · t 3시 바로 전) — 첫 창에 없으면 30분 창을 차례로(늦게 연 날 · 거래가 드문 회사) · {v: [값, 'HH:MM'] | null, fail} */
 async function one(get, code, day, part) {
-  const wins = part === 'o' ? openWins() : pre3Wins(), read = part === 'o' ? openOf : pre3Of;
+  const wins = part === 'o' ? openWins() : part === 'w' ? pre2Wins() : pre3Wins(), read = part === 'o' ? openOf : part === 'w' ? pre2Of : pre3Of;
   for (const [a, b] of wins) {
     const r = await get(barUrl(code, day, a, b));
     if (!r.ok) return {v: null, fail: true};
@@ -59,24 +62,30 @@ async function openDay(get, list, day, concurrency) {
 export async function collectBars({now = new Date().toISOString(), rootDir = process.cwd(), fixtures = null, codes = null, fetcher = null, concurrency = 8, back = 9} = {}) {
   const {get} = fetcher ?? makeFetcher({fixtures, retries: 1});
   const board = await readJson(path.join(rootDir, 'public/data/atlas11/view/board.json')), book = await readJson(path.join(rootDir, 'reports/atlas11/su21/settle.json'));
-  const all = [...new Set([...(board?.companies ?? []).map(c => c?.code), ...Object.keys(book?.px ?? {})].filter(c => CODE.test(c ?? '')))].sort();
+  const p7 = await readJson(path.join(rootDir, 'reports/atlas11/su21/pick7.json')); // 꾀 일곱 새 장부가 고른 곳(주문 1211-0150) — 3시 바로 전 값으로 삼
+  const all = [...new Set([...(board?.companies ?? []).map(c => c?.code), ...Object.keys(book?.px ?? {}), ...p7Codes(p7)].filter(c => CODE.test(c ?? '')))].sort();
   const list = codes ? all.filter(c => codes.includes(c)) : all, out = [];
+  // 오후 2시 바로 전 값 — 모든 회사(site/atlas/data/mkt.json · 2,557곳) · 꾀 일곱 장부가 아직 고르지 않은 날만
+  const mk = await readJson(path.join(rootDir, 'site/atlas/data/mkt.json'));
+  const wAll = Object.keys(mk?.companies ?? {}).filter(c => CODE.test(c)).sort(), wList = codes ? wAll.filter(c => codes.includes(c)) : wAll;
   for (const T of targetDays(now, {back})) {
     // cur 는 old 의 사본 — 같은 것을 고치면 「바뀐 것 없음」으로 보여 파일을 쓰지 않음(12월 4일 15:01 회차 3시 바로 전 값 364곳을 받고도 못 적음 · 아침에 적은 파일에 오후 값을 더할 때)
     const f = barsFile(rootDir, T.day), old = await readJson(f), cur = okBars(old) && old.day === T.day ? structuredClone(old) : {schema: BARS_SCHEMA, day: T.day, src: BARS_SRC, at: null, of: 0, o: {}, t: {}};
-    const want = ['o', 't'].filter(p => T[p]).flatMap(p => list.filter(c => !cur[p][c]).map(c => [c, p]));
+    const wNeed = T.w && !p7?.days?.[T.day]; if (wNeed && !cur.w) cur.w = {};
+    const want = [...['o', 't'].filter(p => T[p]).flatMap(p => list.filter(c => !cur[p][c]).map(c => [c, p])), ...(wNeed ? wList.filter(c => !cur.w[c]).map(c => [c, 'w']) : [])];
     if (!want.length) { out.push({day: T.day, skipped: 'FULL', o: Object.keys(cur.o).length, t: Object.keys(cur.t).length}); continue; }
     // 쉬는 날 — 앞 열두 곳의 하루 창이 모두 그날 봉 없음이면 그날은 건너뜀(받지 못한 것과 다름 · 파일을 쓰지 않음 · 늦게 연 날은 연 뒤 봉이 있어 받음)
-    if (!Object.keys(cur.o).length && !Object.keys(cur.t).length && await openDay(get, list, T.day, concurrency) === false) { out.push({day: T.day, skipped: 'CLOSED'}); continue; }
+    if (!Object.keys(cur.o).length && !Object.keys(cur.t).length && !Object.keys(cur.w ?? {}).length && await openDay(get, list, T.day, concurrency) === false) { out.push({day: T.day, skipped: 'CLOSED'}); continue; }
     const left = want;
     let fails = 0;
     const got = await pool(left, concurrency, ([c, p]) => one(get, c, T.day, p));
     got.forEach((x, i) => { const [c, p] = left[i]; if (x.fail) fails++; if (x.v && !cur[p][c]) cur[p][c] = x.v; });
-    const changed = JSON.stringify(old?.o ?? {}) !== JSON.stringify(cur.o) || JSON.stringify(old?.t ?? {}) !== JSON.stringify(cur.t);
-    const res = {day: T.day, o: Object.keys(cur.o).length, t: Object.keys(cur.t).length, of: list.length, asked: left.length, fails};
+    const changed = JSON.stringify(old?.o ?? {}) !== JSON.stringify(cur.o) || JSON.stringify(old?.t ?? {}) !== JSON.stringify(cur.t) || JSON.stringify(old?.w ?? {}) !== JSON.stringify(cur.w ?? {});
+    const res = {day: T.day, o: Object.keys(cur.o).length, t: Object.keys(cur.t).length, ...(cur.w ? {w: Object.keys(cur.w).length, wOf: wList.length} : {}), of: list.length, asked: left.length, fails};
     if (changed) {
       cur.of = Math.max(cur.of ?? 0, list.length); cur.at = now;
       cur.o = Object.fromEntries(Object.keys(cur.o).sort().map(c => [c, cur.o[c]])); cur.t = Object.fromEntries(Object.keys(cur.t).sort().map(c => [c, cur.t[c]]));
+      if (cur.w) cur.w = Object.fromEntries(Object.keys(cur.w).sort().map(c => [c, cur.w[c]]));
       await fs.mkdir(path.dirname(f), {recursive: true});
       const tmp = f + '.tmp' + process.pid; await fs.writeFile(tmp, JSON.stringify(cur) + '\n'); await fs.rename(tmp, f);
       res.file = path.relative(rootDir, f);

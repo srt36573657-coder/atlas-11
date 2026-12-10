@@ -23,6 +23,7 @@ const STOP_CK = Object.freeze([{id: '1209-1418', day: '2026-12-09', hm: '14:18'}
 import {allSell} from './su21_settle.mjs'; // 모두 팔기(주문 1208-0100 — 검사 76 이 1만 번 맞댐)
 import {gyOne} from './su_gyeon.mjs'; // 견줌 · 1등 법(주문 1208-0557 — 검사 77 이 1만 번 맞댐)
 import {steadyAll} from './su_steady.mjs'; // 꾸준(주문 1209-0841 — 검사 78 이 1000번 맞댐)
+import {checkP7} from './check_p7.mjs'; // 꾀 일곱 새 장부(주문 1211-0150 — 검사 80 · 자료 · 고른 셈 따로 다시 · 화면 · 영어판)
 import {kanOne} from './su_kan.mjs'; // 칸(주문 1208-0056 — 검사 76 이 1만 번 맞댐) // 정산 첫날(주문 1112-2042 「정산을 오늘 부터 한다 그동안에 기록은 다 지운다」)
 import * as S36C from '../../../site/su/su-sonja-36.js'; // 서른여섯 꾀 바탕 글(= su21_s36.py --defs · 시험 su-settle.test.mjs 가 맞댐) — 꾀 칸 자료가 없는 날 쪽이 쓰는 글과 맞댐(주문 1115-2328)
 import * as MEANC from '../../../site/su/su-sonja-mean.js'; // 그림 뜻 한 줄(주문 1116-1313 — 그림마다 맨 위 · 글만)
@@ -5176,6 +5177,13 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     const e = await p.evaluate(() => { const b = document.querySelector('#su main.sj-page[data-page="rec4"] > section.sj-halt'); return {lang: document.documentElement.lang, t: (b?.innerText ?? '').replace(/\s+/g, ' ').trim(), a: b?.getAttribute('aria-label') ?? ''}; });
     check(e.lang === 'en' && /^Buying and selling are stopped/.test(e.t) && !/[가-힣]/.test(e.t + e.a), W + '다) 영어판 기록 탭 첫 쪽 띠 — 한국어 0', JSON.stringify(e).slice(0, 400));
     await ctx.close(); }
+}
+{ // 80 꾀 일곱 새 장부(주문 1211-0150 · 사장님 2026-12-11(서울) 01:41 · 01:50 「총 2570개 종목중에 이 7가지에 꾀에 가까운 365개에 종목을 우선적으로 발굴해 단 만원 이하에 종목은 제외 …」 · 01:55 「응」
+  //   — docs/design/pick7-2026-12-11/order-0150.txt · 검사 몸은 scripts/atlas11/next/check_p7.mjs(혼자 돌리기도 됨)
+  //   가) 자료 su/data/su-pick7.json — 다섯 장날 · 꾀 일곱 · 6억 원 · 하루 1억 2천만 원 · 산 곳마다 같은 돈 · 주 수 · 산 값(3시 바로 전) · 꾀마다 · 모두 · 날마다 · 3곳 = 산 회사(이 검사가 따로 셈)
+  //   나) 고른 셈 따로 다시 — su/data/su-pick7-in.json 으로 꾀마다 11곳 오를 몫(열두 각도) · 소거(하나씩 여덟 곳)를 이 검사의 씨앗으로 · 오차 안 · 3곳
+  //   다) 화면 — 꾸준 탭 맨 위 칸(390 · 320 · 이 검사가 만든 글 · 빨강 파랑 · 17 · 48 · 넘침 · %) · 라) 영어판 한국어 0(회사 이름 빼고)
+  await checkP7({base, browser, check, QUIET, W: '80 '});
 }
 await browser.close();
 R.ok = R.counts.fail === 0;
