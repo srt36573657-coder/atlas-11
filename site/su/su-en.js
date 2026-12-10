@@ -431,8 +431,8 @@ const RULES = [
   [new RegExp(`^정한 날에 판 것 (${N})번 · 88% line 밑으로 판 것 (${N})번 · 「내릴 것 같다」로 판 것 (${N})번$`), (m, a, b, c) => `Sold on the set day ${a} · sold below the 88% line ${b} · sold after “Likely to fall” ${c}`],
   // 새 파는 법(주문 1207-2144) — 판 까닭에 「가장 높았던 값에서 내려와」(t) · 한 시간마다 본 값에 판 때 · 실제 보기 · 파는 줄 · 맨 아래 글
   [new RegExp(`^정한 날에 판 것은 (${N})번이에요\\. 88% line에서 판 것은 (${N})번이에요\\. 가장 높았던 값에서 내려와 판 것은 (${N})번이에요\\. (?:「내릴 것 같다」로 판 것은 (${N})번이에요\\. )?판 돈으로 다시 사지 않아요\\. 아직 정한 날이 안 온 것도 있어요\\. 그것은 지금 값으로 셌어요\\.$`), (m, a, b, t, c) => `Sold on the set day: ${a}. Sold at the 88% line: ${b}. Sold after falling from the high: ${t}. ` + (c ? `Sold after “Likely to fall”: ${c}. ` : '') + 'Sale money is not used to buy again. Some have not reached their set day yet; those are valued at the price now.'],
-  // 사장님 모두 팔기(주문 1209-1355) — 판 까닭 「사장님이 모두 팔라고 하셨어요」 · 까닭마다 판 수에 「사장님 말씀」(o)
-  [new RegExp(`^들고 있은 날 (${N})일 · 사장님이 모두 팔라고 하셨어요$`), (m, a) => `Held ${a} days · sold because the owner said to sell everything`],
+  // 사장님 모두 팔기(주문 1209-1355) — 판 까닭 「사장님 말씀으로 모두 팔았어요」(옛 「… 팔라고 하셨어요」는 화면 금지 말 「팔라」를 품어 바꿈 · 주문 1211-0150 진짜 사이트 검사) · 까닭마다 판 수에 「사장님 말씀」(o)
+  [new RegExp(`^들고 있은 날 (${N})일 · 사장님 말씀으로 모두 팔았어요$`), (m, a) => `Held ${a} days · sold all on the owner's order`],
   // 사고팔기 멈춤(주문 1209-1418) — 맨 위 띠 「언제부터」 · 팔 차례 들고 있는 수 · 살 차례 첫 줄(멈춘 때는 사는 글 없음) · 꾀 수(멈춘 때는 주 수 없음)
   [new RegExp(`^${MD} ${HM} 사장님 말씀부터예요\\.$`), (m, d, ap, h, mm) => `Since the owner's word on ${d} at ${tmEn(ap, h, mm)}`], // tmEn 이 「p.m.」로 끝남
   [new RegExp(`^(?:(.+?)에 )?가짜 돈으로 들고 있는 것은 (${N})개예요\\.$`), (m, d, a) => (d ? `On ${d}, the` : 'The') + ` paper money holds ${a}.`],

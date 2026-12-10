@@ -166,7 +166,7 @@ export function stopOf(D) {
 export const stopHold = (sd, n) => (sd ? sd + '에 ' : '') + '가짜 돈으로 들고 있는 것은 ' + NF.format(n) + '개예요.';
 
 /* ── 판 까닭(기록 줄 · 한 곳) ── */
-export const WHY_T = Object.freeze({c: '88원 줄 밑으로 내려 팔았어요', v: '「내릴 것 같다」를 눌러 다음 장날 팔았어요', t: '가장 높았던 값에서 내려와 팔았어요', o: '사장님이 모두 팔라고 하셨어요'}); // o = 사장님 모두 팔기(주문 1209-1355) // t = 새 파는 법 ②(주문 1207-2144 · 오른 뒤 5프로)도 같은 말
+export const WHY_T = Object.freeze({c: '88원 줄 밑으로 내려 팔았어요', v: '「내릴 것 같다」를 눌러 다음 장날 팔았어요', t: '가장 높았던 값에서 내려와 팔았어요', o: '사장님 말씀으로 모두 팔았어요'}); // o = 사장님 모두 팔기(주문 1209-1355) // t = 새 파는 법 ②(주문 1207-2144 · 오른 뒤 5프로)도 같은 말
 export const soldWhy = (how, n) => WHY_T[how] ?? '정한 날(' + n + '일째)에 팔았어요';
 /** 판 까닭 셈 — 정한 날 · 88원 줄 · 내릴 것 같다 */
 export const whyCount = L => ({d: L.filter(t => t.how === 'd').length, c: L.filter(t => t.how === 'c').length, v: L.filter(t => t.how === 'v').length, t: L.filter(t => t.how === 't').length, o: L.filter(t => t.how === 'o').length}); // o = 사장님 모두 팔기(주문 1209-1355) // t = 새 파는 법 ②(주문 1207-2144)

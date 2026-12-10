@@ -1420,7 +1420,7 @@ export const EX = Object.freeze({
 "정한 날 · 88원 줄 밑 · 가장 높았던 값": "Set day · Below 88% line · From the high",
 "정한 날 · 88원 줄 밑 · 가장 높았던 값 · 내릴 것 같다": "Set day · Below 88% line · From the high · Likely to fall",
 /* 사장님 모두 팔기(주문 1209-1355) — 판 까닭 · 까닭마다 판 수 이름 */
-"사장님이 모두 팔라고 하셨어요": "Sold because the owner said to sell everything", "사장님 말씀": "Owner's order",
+"사장님 말씀으로 모두 팔았어요": "Sold all on the owner's order", "사장님 말씀": "Owner's order",
 "지금 들고 있는 회사가 없어요.": "No company is held right now.", "아직 판 회사가 없어요.": "No company has been sold yet.", "사고팔기를 멈췄어요": "Buying and selling are stopped", "진짜 장부는 다시 하라고 하실 때까지 사지도 팔지도 않아요.": "The real ledger neither buys nor sells until the owner says to start again.", "견주는 장부도 새로 사지 않아요. 들고 있다고 친 것만 제 법대로 셈해요.": "The comparison ledgers buy nothing new either. Only what they already count as held is settled by their own rules.", "사고팔기를 멈춰서 사지 않아요.": "Buying and selling are stopped, so nothing is bought.", "사고팔기를 멈춰서 팔지 않아요.": "Buying and selling are stopped, so nothing is sold.", "사고팔기를 멈춰서 눌러도 사고팔지 않아요.": "Buying and selling are stopped, so pressing does not buy or sell.", "지금은 멈췄어요. 다시 하면 이렇게 사고팔아요.": "It is stopped now. When it starts again, it buys and sells like this.", // 사고팔기 멈춤(주문 1209-1418)
 "정한 날 · 88원 줄 밑 · 사장님 말씀": "Set day · Below 88% line · Owner's order", "정한 날 · 88원 줄 밑 · 가장 높았던 값 · 사장님 말씀": "Set day · Below 88% line · From the high · Owner's order",
 "정한 날 · 88원 줄 밑 · 내릴 것 같다 · 사장님 말씀": "Set day · Below 88% line · Likely to fall · Owner's order", "정한 날 · 88원 줄 밑 · 가장 높았던 값 · 내릴 것 같다 · 사장님 말씀": "Set day · Below 88% line · From the high · Likely to fall · Owner's order",
