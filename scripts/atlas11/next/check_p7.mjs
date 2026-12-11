@@ -10,7 +10,8 @@
  *       ① 오를 몫 = 열두 각도(250 · 120 · 60 장날 × 하루씩 뽑기 · 닷새 묶음 × 그대로 · 출렁임 맞춤)의 닷새 뒤 합이 0 보다 클 몫 — 닷새 묶음은 모두 셈 · 하루씩은 이 검사의 씨앗으로 흉내
  *       ② 소거 = 번마다 증거 일곱 무게(디리클레 1)로 반대가 가장 큰 곳부터 여덟 곳을 하나씩 뺌(일곱째 = 남은 곳과 같이 움직임 · 뺄 때마다 다시 셈) — 이 검사의 씨앗으로
  *       · 그 셈과 오차 안(번 수로 정한 폭) · 3곳 = 남은 번 수 큰 차례 · 이 검사의 3곳이 다르면 셋째와 넷째 사이가 오차 폭 안일 때만
- *   다) 화면 — 꾸준 탭(#/l/j) 맨 위 칸(390 · 320) · 이 검사가 따로 만든 글 · 빨강 = 늘어남 · 파랑 = 줄어듦 · 글 17 · 누르는 줄 48 · 넘침 0 · % 0 · 영어판 한국어 0(회사 이름 빼고)
+ *   다) 화면 — 꾸준 탭(#/l/j) 맨 위 칸(390 · 320) 한눈에 판(주문 1212-0402) · 이 검사가 따로 만든 글 · 큰 한 줄(한 일) · 다섯 장날 곧은 선(점 다섯 같은 높이) · 꾀마다 산 회사가 누르지 않아도 보임(회사마다 번 돈 · 산 값 → 지금)
+ *       · 꾀마다 작은 접이(날마다 · 11곳 가운데 남은 3곳) · 빨강 = 늘어남 · 파랑 = 줄어듦 · 글 17 · 누르는 줄 48 · 넘침 0 · % 0 · 영어판 한국어 0(회사 이름 빼고)
  * 지키는 것: 앞날을 맞히지 않는다 · 사고팔기를 권하지 않는다 · 가짜 돈
  */
 import {createRequire} from 'node:module';
@@ -77,22 +78,28 @@ export function p7Data(P) {
       B(CK7.kinds.reduce((a, k) => a + (F.eleven?.[k]?.length ?? 0), 0) <= F.pool, '11곳들은 365곳 안');
     }
   }
-  // 화면 글(이 검사가 만듦)
+  // 화면 글(이 검사가 만듦) — 한눈에 판(주문 1212-0402): 큰 한 줄 = 한 일 · 다섯 장날 곧은 선 · 꾀마다 산 회사가 늘 보임(회사마다 번 돈 · 산 값 → 지금) · 꾀마다 작은 접이(날마다 · 고른 11곳)
   const T = P.none ? {n: 0, cost: 0, value: 0, gain: 0, pro: null} : P.total, wait = (P.days ?? []).find(x => x.bought < x.n);
-  const big = !sealed.length ? mdwK(P.next ?? CK7.week[0]) + ' 오후 2시 값으로 처음 골라요.' : wait ? mdwK(wait.d) + '에 고른 ' + NF.format(wait.n) + '곳은 오후 3시 바로 전 값에 사요.'
-    : P.next ? '다음은 ' + mdwK(P.next) + ' 오후 2시 값으로 골라요.' : '다섯 장날 모두 샀어요. 팔지 않고 들고 있어요.';
+  const big = !sealed.length ? mdwK(P.next ?? CK7.week[0]) + ' 오후 2시 값으로 처음 골라요.' : wait ? mdwK(wait.d) + ' 고른 ' + NF.format(wait.n) + '곳을 오후 3시 바로 전 값에 사요.'
+    : !P.next ? '다섯 장날 모두 샀어요. 팔지 않고 들고 있어요.' : mdwK(sealed[sealed.length - 1]) + ' ' + NF.format(lots.filter(x => x.d === sealed[sealed.length - 1] && x.done).length) + '곳을 샀어요.';
   const atM = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})$/.exec(String(P.at ?? '')), money = T.cost > 0;
   const F = P.funnel ?? null, all = fin(P.all) ? P.all : fin(F?.universe?.all) ? F.universe.all : null;
+  const ST = {done: '다 샀어요', picked: '골랐어요', wait: '기다려요'};
   const view = {
-    lead: [mdK(CK7.week[0]) + '부터 다섯 장날 동안 사요.', '가짜 돈 ' + wonK(CK7.money) + '을 하루 ' + wonK(CK7.perDay) + '씩 써요.'], big,
+    lead: ['가짜 돈 ' + wonK(CK7.money) + '을 다섯 장날에 나눠 사요.'], big,
+    next: sealed.length && P.next && !wait ? '다음은 ' + mdwK(P.next) + ' 오후 2시에 골라요.' : null,
     money: money ? [['산 돈', wonK(T.cost), 'cost'], ['지금 값', wonK(T.value), 'value'], ['번 돈', gainK(T.gain, T.pro), 'gain', stK(T.gain)]] : null,
     none: !money && sealed.length ? '아직 산 것이 없어요.' : null,
     at: money && atM ? '지금 값은 ' + mdK(atM[1]) + ' ' + (atM[2] === '15:30' ? '장 끝 값' : hmK(atM[2]) + ' 값') + '이에요.' : null,
-    days: CK7.week.map(d => { const x = (P.days ?? []).find(y => y.d === d); return [mdwK(d), !x ? '기다려요' : x.bought >= x.n ? '다 샀어요' : '골랐어요']; }),
-    rows: CK7.kinds.map((k, i) => { const G = P.none ? {n: 0} : P.byKind[k], L = lots.filter(x => x.k === k), e11 = F?.eleven?.[k] ?? [];
-      return {k, no: String(i + 1), name: NM[k], v: G.n ? gainK(G.gain, G.pro) : '아직 안 샀어요', st: G.n ? stK(G.gain) : 'none', c: NF.format(G.n) + '곳', det: !!(G.n || L.length || e11.length),
-        facts: G.n ? [['산 돈', wonK(G.cost)], ['지금 값', wonK(G.value)], ['번 돈', gainK(G.gain, G.pro)]] : [],
-        lots: L.map(x => ({c: x.c, name: x.name, l1: x.done ? mdK(x.d) + ' · ' + NF.format(x.q) + '주 · 산 값 ' + wonK(x.px) : mdK(x.d) + ' · 오후 3시 바로 전 값에 사요.', l2: x.done ? '지금 ' + wonK(x.now) + ' · ' + (stK(x.gain) === 'up' ? '▲ ' : stK(x.gain) === 'dn' ? '▼ ' : '') + wonK(x.gain) : null})),
+    track: CK7.week.map(d => { const x = (P.days ?? []).find(y => y.d === d), st = !x ? 'wait' : x.bought >= x.n ? 'done' : 'picked'; return [String(+d.slice(8, 10)), st, mdwK(d) + ' ' + ST[st]]; }),
+    lh: lots.length ? '꾀마다 산 회사' : '꾀 일곱',
+    rows: CK7.kinds.map((k, i) => { const G = P.none ? {n: 0, line: []} : P.byKind[k], L = lots.filter(x => x.k === k), e11 = F?.eleven?.[k] ?? [], ds = [...new Set(L.map(x => x.d))].sort();
+      const line = G.line ?? [], more = line.length > 1 || e11.length > 0;
+      return {k, no: String(i + 1), name: NM[k], v: G.n ? gainK(G.gain, G.pro) : '아직 안 샀어요', st: G.n ? stK(G.gain) : 'none',
+        lots: ds.flatMap(d => L.filter(x => x.d === d).map(x => ({c: x.c, name: x.name, g: x.done ? gainK(x.gain, null) : '아직 안 샀어요', gst: x.done ? stK(x.gain) : 'none', lt: x.done ? '산 값 ' + wonK(x.px) + ' → 지금 ' + wonK(x.now) : '오후 3시 바로 전 값에 사요.'}))),
+        ldays: ds.length > 1 ? ds.map(d => mdK(d) + ' 산 것') : [],
+        more: more ? (line.length > 1 ? '날마다 · 고른 11곳 보기' : '고른 11곳 보기') : null,
+        daily: line.length > 1 ? line.map(r => { const m = /^(\d{4}-\d{2}-\d{2})(?: (\d{2}:\d{2}))?$/.exec(r[0]), g = stK(r[1] - r[2]); return [m ? mdK(m[1]) + (m[2] ? ' ' + hmK(m[2]) : '') : r[0], (g === 'up' ? '▲ ' : g === 'dn' ? '▼ ' : '') + (fin(r[3]) ? (Math.round(Math.abs(r[3]) * 10) / 10).toFixed(1) + '프로' : wonK(r[1] - r[2]))]; }) : [],
         e11: e11.map(x => [x.c, (F.three?.[k] ?? []).includes(x.c)]), e11h: e11.length ? mdK(F.day) + ' ' + NF.format(e11.length) + '곳 가운데 남은 ' + NF.format((F.three?.[k] ?? []).length) + '곳' : null}; }),
     funnel: [all, F ? F.universe?.in : null, F ? F.pool : CK7.pool, F ? CK7.kinds.reduce((a, k) => a + (F.eleven?.[k]?.length ?? 0), 0) : 77, F ? CK7.kinds.reduce((a, k) => a + (F.three?.[k]?.length ?? 0), 0) : 21].map(n => (fin(n) ? NF.format(n) + '곳' : '1만 원 넘는 곳'))};
   return {bad, view};
@@ -178,18 +185,22 @@ const lookSec = p => p.evaluate(() => {
   const fs = []; let rbBad = 0;
   if (S) { const w = document.createTreeWalker(S, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { const e = n.parentElement; if (!n.nodeValue.trim() || !e || e.closest('svg') || !vis(e)) continue; fs.push(parseFloat(getComputedStyle(e).fontSize));
     const c = getComputedStyle(e).color, st = e.closest('[data-st]')?.getAttribute('data-st') ?? ''; if ((c === 'rgb(211, 47, 47)' && st !== 'up') || (c === 'rgb(21, 101, 192)' && st !== 'dn')) rbBad++; } }
-  const rows = [...(S?.querySelectorAll(':scope ol.sj-p7l > li.sj-p7li') ?? [])].map(li => { const r = li.querySelector(':scope > .sj-p7r'), sm = r?.querySelector(':scope > .sj-p7s'), v = sm?.querySelector('.sj-p7v'), rr = sm?.getBoundingClientRect();
-    return {k: r?.dataset.k ?? '', st: r?.dataset.st ?? '', det: r?.tagName === 'DETAILS', no: t(sm?.querySelector('.sj-p7no')), name: t(sm?.querySelector('.sj-p7nm')), v: t(v), col: v ? getComputedStyle(v).color : '', c: t(sm?.querySelector('.sj-p7c')), h: rr ? Math.round(rr.height) : 0, w: rr ? Math.round(rr.width) : 0, open: !!r?.open}; });
-  return {has: !!S, order, h2: t(S?.querySelector(':scope > h2.sj-p7h')), lead: [...(S?.querySelectorAll(':scope > p.sj-p7lead') ?? [])].map(t), big: t(S?.querySelector(':scope > p.sj-p7big')),
+  const col = e => (e ? getComputedStyle(e).color : '');
+  const track = [...(S?.querySelectorAll(':scope > ol.sj-p7track > li') ?? [])].map(li => [t(li.querySelector('.sj-p7tk')), li.dataset.st ?? '', li.getAttribute('aria-label') ?? '', Math.round(li.querySelector('.sj-p7dot')?.getBoundingClientRect().top ?? -1), getComputedStyle(li.querySelector('.sj-p7tk') ?? li, '::after').content]);
+  const rows = [...(S?.querySelectorAll(':scope > ol.sj-p7l > li.sj-p7li') ?? [])].map(li => { const v = li.querySelector(':scope > .sj-p7hd .sj-p7v'), ms = li.querySelector(':scope > details.sj-p7more > summary.sj-p7ms'), mr = ms?.getBoundingClientRect();
+    return {k: li.dataset.k ?? '', st: li.dataset.st ?? '', no: t(li.querySelector(':scope > .sj-p7hd .sj-p7no')), name: t(li.querySelector(':scope > .sj-p7hd .sj-p7nm')), v: t(v), col: col(v),
+      lots: [...li.querySelectorAll(':scope > ul.sj-p7lots > li.sj-p7lot')].map(x => { const g = x.querySelector(':scope > .sj-p7l1 > .sj-p7lg'), co = x.querySelector(':scope > .sj-p7l1 > b.sj-p7co'), r = x.getBoundingClientRect();
+        return {c: x.dataset.c, name: t(co), proper: co?.hasAttribute('data-proper') === true, g: t(g), gst: g?.dataset.st ?? '', gcol: col(g), lt: t(x.querySelector(':scope > p.sj-p7lt')), seen: r.height > 0 && r.width > 0}; }),
+      ldays: [...li.querySelectorAll(':scope > ul.sj-p7lots > li.sj-p7lday')].map(t), more: ms ? t(ms) : null, moreH: mr ? Math.round(mr.height) : 0, moreW: mr ? Math.round(mr.width) : 0}; });
+  return {has: !!S, order, h2: t(S?.querySelector(':scope > h2.sj-p7h')), lead: [...(S?.querySelectorAll(':scope > p.sj-p7lead') ?? [])].map(t), big: t(S?.querySelector(':scope > p.sj-p7big')), next: t(S?.querySelector(':scope > p.sj-p7next')) || null,
     money: [...(S?.querySelectorAll(':scope > ul.sj-p7m > li') ?? [])].map(li => [t(li.querySelector('.sj-p7mk')), t(li.querySelector('.sj-p7mv')), li.dataset.k, li.querySelector('.sj-p7mv')?.dataset.st ?? '', getComputedStyle(li.querySelector('.sj-p7mv') ?? li).color]),
-    at: t(S?.querySelector(':scope > p.sj-p7at')) || null, days: [...(S?.querySelectorAll(':scope > ol.sj-p7days > li') ?? [])].map(li => [t(li.querySelector('.sj-p7dk')), t(li.querySelector('.sj-p7ds'))]), rows,
+    at: t(S?.querySelector(':scope > p.sj-p7at')) || null, track, lh: t(S?.querySelector(':scope > h3.sj-p7lh')), rows,
     funnel: [...(S?.querySelectorAll(':scope ol.sj-p7f > li .sj-p7fn') ?? [])].map(t), howH: Math.round(S?.querySelector(':scope > details.sj-p7how > summary')?.getBoundingClientRect().height ?? 0),
     fs: fs.length ? Math.min(...fs) : 0, rbBad, over: document.documentElement.scrollWidth - innerWidth, text: S?.innerText ?? '', all: t(S), junk: /\b(null|undefined|NaN)\b/.test(t(S))};
 });
-const lookRow = (p, k) => p.evaluate(k => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), d = document.querySelector('#su section.sj-p7 details.sj-p7r[data-k="' + k + '"]');
-  return {open: !!d?.open, opened: document.querySelectorAll('#su section.sj-p7 details.sj-p7r[open]').length, facts: [...(d?.querySelectorAll(':scope ul.sj-p7facts > li') ?? [])].map(li => [t(li.querySelector('.sj-p7fk')), t(li.querySelector('.sj-p7fv'))]),
-    lots: [...(d?.querySelectorAll(':scope ul.sj-p7lots > li') ?? [])].map(li => { const ps = li.querySelectorAll(':scope > p.sj-p7lt'); return {c: li.dataset.c, name: t(li.querySelector(':scope > b.sj-p7co')), proper: li.querySelector(':scope > b.sj-p7co')?.hasAttribute('data-proper') === true, l1: t(ps[0]), l2: ps[1] ? t(ps[1]) : null}; }),
-    e11h: t([...(d?.querySelectorAll(':scope h3.sj-p7h3') ?? [])].find(h => /가운데 남은/.test(h.textContent))) || null, e11: [...(d?.querySelectorAll(':scope ol.sj-p7e > li') ?? [])].map(li => [li.dataset.c, li.dataset.keep === '1', li.querySelector(':scope > b')?.hasAttribute('data-proper') === true, !!li.querySelector('.sj-p7tag')])}; }, k);
+const lookMore = (p, k) => p.evaluate(k => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), d = document.querySelector('#su section.sj-p7 details.sj-p7more[data-k="' + k + '"]');
+  return {open: !!d?.open, daily: [...(d?.querySelectorAll(':scope > ol.sj-p7dl > li') ?? [])].map(li => [t(li.querySelector('.sj-p7dd')), t(li.querySelector('.sj-p7dv'))]),
+    e11h: t([...(d?.querySelectorAll(':scope > h3.sj-p7h3') ?? [])].find(h => /가운데 남은/.test(h.textContent))) || null, e11: [...(d?.querySelectorAll(':scope > ol.sj-p7e > li') ?? [])].map(li => [li.dataset.c, li.dataset.keep === '1', li.querySelector(':scope > b')?.hasAttribute('data-proper') === true, !!li.querySelector('.sj-p7tag')])}; }, k);
 /** 다) 화면 검사 — check(ok, 이름, 까닭) 로 적음 */
 export async function checkP7({base, browser, check, QUIET = QUIET0, W = '80 '}) {
   const J = async u => { const r = await fetch(base + u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
@@ -202,37 +213,43 @@ export async function checkP7({base, browser, check, QUIET = QUIET0, W = '80 '})
     JSON.stringify({bad: R2.bad.slice(0, 4), rows: Object.fromEntries(Object.entries(R2.rows).map(([k, r]) => [k, {gap: r.gap, mine: r.mine, three: r.three}]))}).slice(0, 900));
   if (!view) return;
   const COL = {up: 'rgb(211, 47, 47)', dn: 'rgb(21, 101, 192)'};
-  const firstK = view.rows.find(r => r.det)?.k ?? null;
+  const colOk = (st, c) => (st === 'up' || st === 'dn' ? c === COL[st] : c !== COL.up && c !== COL.dn);
+  const firstK = view.rows.find(r => r.more)?.k ?? null;
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
     await p.goto(base + '/su/?v=' + Date.now() + '#/l/j', {waitUntil: 'networkidle', timeout: 30000}).catch(() => {}); await p.waitForSelector('#su main.sj-page[data-page="steady"] section.sj-p7', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(400);
     const g = await lookSec(p), why = [];
     if (!(g.has && g.order && g.h2 === '꾀 일곱 새 장부')) why.push('칸 ' + JSON.stringify([g.has, g.order, g.h2]));
-    if (!same(g.lead, view.lead) || g.big !== view.big) why.push('글 ' + JSON.stringify({lead: g.lead, big: g.big, want: [view.lead, view.big]}));
+    if (!same(g.lead, view.lead) || g.big !== view.big || (g.next ?? null) !== view.next) why.push('글 ' + JSON.stringify({lead: g.lead, big: g.big, next: g.next, want: [view.lead, view.big, view.next]}));
     const wantM = view.money ? view.money.map(([a, b, k, st]) => [a, b, k, st ?? '']) : [];
-    if (!same(g.money.map(x => x.slice(0, 4)), wantM) || (view.money && !g.money.every(x => (x[3] === 'up' || x[3] === 'dn' ? x[4] === COL[x[3]] : x[4] !== COL.up && x[4] !== COL.dn)))) why.push('돈 ' + JSON.stringify({got: g.money, want: wantM}));
+    if (!same(g.money.map(x => x.slice(0, 4)), wantM) || (view.money && !g.money.every(x => colOk(x[3], x[4])))) why.push('돈 ' + JSON.stringify({got: g.money, want: wantM}));
     if ((g.at ?? null) !== view.at) why.push('때 ' + JSON.stringify([g.at, view.at]));
     if (view.none && !g.text.includes(view.none)) why.push('아직 산 것 없음 글');
-    if (!same(g.days, view.days)) why.push('다섯 장날 ' + JSON.stringify({got: g.days, want: view.days}));
-    const rowBad = view.rows.map((w, i) => { const r = g.rows[i]; return r && r.k === w.k && r.no === w.no && r.name === w.name && r.v === w.v && r.st === w.st && r.c === w.c && r.det === w.det && (w.st === 'up' || w.st === 'dn' ? r.col === COL[w.st] : r.col !== COL.up && r.col !== COL.dn)
-      && (!w.det || (r.h >= 47.5 && r.w >= 47.5)) ? null : [i, r, {...w, lots: undefined, facts: undefined, e11: undefined}]; }).filter(Boolean);
-    if (g.rows.length !== 7 || rowBad.length) why.push('꾀 일곱 줄 ' + JSON.stringify(rowBad.slice(0, 2)));
+    // 다섯 장날 곧은 선 — 날 숫자 · 칠한 모양 · 이름표 · 점 다섯이 한 줄(같은 높이) · 「일」 붙음
+    const trOk = same(g.track.map(x => x.slice(0, 3)), view.track) && new Set(g.track.map(x => x[3])).size === 1 && g.track.every(x => x[4] === '"일"');
+    if (!trOk) why.push('다섯 장날 곧은 선 ' + JSON.stringify({got: g.track, want: view.track}));
+    if (g.lh !== view.lh) why.push('꾀마다 산 회사 머리 ' + JSON.stringify([g.lh, view.lh]));
+    // 꾀 일곱 덩이 — 누르지 않아도 회사마다 이름 · 번 돈(빨강 · 파랑) · 산 값 → 지금
+    const rowBad = view.rows.map((w, i) => { const r = g.rows[i]; if (!r) return [i, null];
+      const lotsOk = r.lots.length === w.lots.length && w.lots.every((x, j) => { const o = r.lots[j]; return o.c === x.c && o.name === x.name && o.proper && o.g === x.g && o.gst === x.gst && colOk(x.gst, o.gcol) && o.lt === x.lt && o.seen; });
+      return r.k === w.k && r.no === w.no && r.name === w.name && r.v === w.v && r.st === w.st && colOk(w.st, r.col) && lotsOk && same(r.ldays, w.ldays) && (r.more ?? null) === w.more && (!w.more || (r.moreH >= 47.5 && r.moreW >= 47.5))
+        ? null : [i, {...r, lots: r.lots.slice(0, 2)}, {...w, lots: w.lots.slice(0, 2), e11: undefined, daily: undefined}]; }).filter(Boolean);
+    if (g.rows.length !== 7 || rowBad.length) why.push('꾀 일곱 덩이 ' + JSON.stringify(rowBad.slice(0, 2)));
     if (!same(g.funnel, view.funnel) || g.howH < 47.5) why.push('고른 길 ' + JSON.stringify({got: g.funnel, want: view.funnel, h: g.howH}));
     if (g.fs < 16.95 || g.over > 0 || /%/.test(g.all) || g.junk || g.rbBad || errs.length) why.push('17 · 넘침 · % · 빈 값 · 빨강 파랑 ' + JSON.stringify({fs: g.fs, over: g.over, pct: /%/.test(g.all), junk: g.junk, rb: g.rbBad, errs: errs.slice(0, 2)}));
     const hit = [...screenHits(g.text), ...ruinHits(g.text)].map(x => x.word ?? x); if (hit.length) why.push('쓰지 않을 말 ' + JSON.stringify(hit));
-    // 누르면 자세히 — 자세한 것이 있는 첫 꾀 · 고른 길
+    // 작은 접이 — 첫 꾀의 날마다 · 고른 11곳 가운데 남은 3곳 · 고른 길
     if (firstK) {
-      await p.click('#su section.sj-p7 details.sj-p7r[data-k="' + firstK + '"] > summary').catch(() => {}); await p.waitForTimeout(300);
+      await p.click('#su section.sj-p7 details.sj-p7more[data-k="' + firstK + '"] > summary').catch(() => {}); await p.waitForTimeout(300);
       await p.click('#su section.sj-p7 details.sj-p7how > summary').catch(() => {}); await p.waitForTimeout(300);
-      const o = await lookRow(p, firstK), w = view.rows.find(r => r.k === firstK), g2 = await lookSec(p);
-      const lotsOk = o.lots.length === w.lots.length && w.lots.every((x, i) => o.lots[i].c === x.c && o.lots[i].name === x.name && o.lots[i].proper && o.lots[i].l1 === x.l1 && o.lots[i].l2 === x.l2);
+      const o = await lookMore(p, firstK), w = view.rows.find(r => r.k === firstK), g2 = await lookSec(p);
       const e11Ok = same(o.e11.map(x => [x[0], x[1]]), w.e11) && o.e11.every(x => x[2] && x[3] === x[1]) && (o.e11h ?? null) === w.e11h;
-      if (!(o.open && o.opened === 1 && same(o.facts, w.facts) && lotsOk && e11Ok)) why.push('줄 자세히 ' + JSON.stringify({o: {...o, lots: o.lots.slice(0, 2)}, want: {facts: w.facts, lots: w.lots.slice(0, 2), e11: w.e11.slice(0, 3), e11h: w.e11h}}));
+      if (!(o.open && same(o.daily, w.daily) && e11Ok)) why.push('작은 접이 ' + JSON.stringify({o: {...o, e11: o.e11.slice(0, 3)}, want: {daily: w.daily, e11: w.e11.slice(0, 3), e11h: w.e11h}}));
       if (g2.fs < 16.95 || g2.over > 0 || /%/.test(g2.all) || g2.rbBad) why.push('펼친 뒤 17 · 넘침 · % · 빨강 파랑 ' + JSON.stringify({fs: g2.fs, over: g2.over, rb: g2.rbBad}));
       const hit2 = [...screenHits(g2.text), ...ruinHits(g2.text)].map(x => x.word ?? x); if (hit2.length) why.push('펼친 뒤 쓰지 않을 말 ' + JSON.stringify(hit2));
     }
-    check(!why.length, W + width + ' 다) 꾸준 탭 맨 위 「꾀 일곱 새 장부」 — 첫 칸 · 글(이 검사가 만든 글) · 산 돈 · 지금 값 · 번 돈(빨강 늘어남 · 파랑 줄어듦) · 다섯 장날 · 꾀 일곱 줄(48) · 누르면 산 회사 · 11곳 가운데 남은 3곳 · 고른 길 · 17 · 넘침 0 · % 0',
+    check(!why.length, W + width + ' 다) 꾸준 탭 맨 위 「꾀 일곱 새 장부」 한눈에 판 — 첫 칸 · 큰 한 줄(한 일) · 다섯 장날 곧은 선 · 산 돈 · 지금 값 · 번 돈(빨강 늘어남 · 파랑 줄어듦) · 꾀마다 산 회사(누르지 않아도 · 회사마다 번 돈 · 산 값 → 지금) · 작은 접이(48 · 날마다 · 11곳 가운데 남은 3곳) · 고른 길 · 17 · 넘침 0 · % 0',
       JSON.stringify(why.slice(0, 4)).slice(0, 1200));
     await ctx.close();
   }
@@ -240,7 +257,7 @@ export async function checkP7({base, browser, check, QUIET = QUIET0, W = '80 '})
     const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx); const p = await ctx.newPage();
     await p.goto(base + '/su/?hl=en&v=' + Date.now() + '#/l/j', {waitUntil: 'networkidle', timeout: 30000}).catch(() => {}); await p.waitForSelector('#su main.sj-page[data-page="steady"] section.sj-p7', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(1500);
-    if (firstK) { await p.click('#su section.sj-p7 details.sj-p7r[data-k="' + firstK + '"] > summary').catch(() => {}); await p.waitForTimeout(300); }
+    if (firstK) { await p.click('#su section.sj-p7 details.sj-p7more[data-k="' + firstK + '"] > summary').catch(() => {}); await p.waitForTimeout(300); }
     await p.click('#su section.sj-p7 details.sj-p7how > summary').catch(() => {}); await p.waitForTimeout(1200);
     const e = await p.evaluate(() => { const S = document.querySelector('#su section.sj-p7'), out = []; if (S) { const w = document.createTreeWalker(S, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { const t = n.nodeValue.trim(); if (t && /[가-힣]/.test(t) && !n.parentElement.closest('[data-proper]')) out.push(t.slice(0, 50)); } }
       return {lang: document.documentElement.lang, has: !!S, ko: out, lab: [...(S?.querySelectorAll('[aria-label]') ?? []), ...(S ? [S] : [])].map(x => x.getAttribute('aria-label') ?? '').filter(x => /[가-힣]/.test(x)), over: document.documentElement.scrollWidth - innerWidth}; });
