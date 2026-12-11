@@ -1,21 +1,21 @@
 {
  "schema": "atlas11-next-rivals-1",
- "at": "2026-12-10T20:27:32.531Z",
+ "at": "2026-12-11T21:52:45.064Z",
  "base": "https://aaa7377.com",
- "asOf": "2026-12-10",
+ "asOf": "2026-12-11",
  "companies": 2557,
  "missing": 7,
  "all": true,
  "limit": null,
- "seconds": 185,
+ "seconds": 453,
  "time": {
-  "old": 137.6,
-  "new": 123.1,
-  "wall": 184.9,
+  "old": 362.6,
+  "new": 330.4,
+  "wall": 452.6,
   "opensOld": 5130,
   "opensNew": 5195,
-  "oldPct": 74.4,
-  "oldShare": 52.8
+  "oldPct": 80.1,
+  "oldShare": 52.3
  },
  "net": {
   "req": 5133,
@@ -33,10 +33,10 @@
  "counts": {
   "sec": {
    "pick": 0,
-   "compare": 180
+   "compare": 446
   },
   "글 마디": 51562,
-  "숫자 낱말": 51373,
+  "숫자 낱말": 51366,
   "막대 줄": 14892,
   "회사": 2557,
   "경쟁 회사": 163,
@@ -44,7 +44,7 @@
   "옛 쪽 화면 오류(참고 · 없는 번호의 회사 파일 404 등)": 7,
   "oldSnap": {
    "use": false,
-   "why": "바뀐 파일 2개(/atlas/data/core.json · /atlas/data/home.json)",
+   "why": "바뀐 파일 2563개(/atlas/data/core.json · /atlas/data/home.json · /atlas/data/surge.json)",
    "made": null,
    "inputs": 2572,
    "reads": 2564,
