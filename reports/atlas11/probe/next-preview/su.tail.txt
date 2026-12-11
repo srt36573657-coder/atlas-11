@@ -1,4 +1,2 @@
-느린 4G 첫 화면 — 가장 큰 칠함 2464ms · 무하 큰 그림 2455ms
-실패 78 390 라) 영어판 꾸준 — 한국어 0 · 탭 글이 칸 안 · 켜진 탭 보임(영어 글 1.2초 늦게) · 넘침 0 — {"lang":"en","tabOk":true,"over":0,"bad":["롯데렌탈","한일시멘트","디씨엠","디케이티","펌텍코리아","한국정보통신"],"tabs":[["Today",false,61,true,false],["Ploys",false,54,true,false],["Trades",false,67,true,true],["Pause",false,60,true,true],["Records",false,78,true,true],["Compare",false,84,true,true],["Steady",true,70,true,
-실패 78 320 라) 영어판 꾸준 — 한국어 0 · 탭 글이 칸 안 · 켜진 탭 보임(영어 글 1.2초 늦게) · 넘침 0 — {"lang":"en","tabOk":true,"over":0,"bad":["롯데렌탈","한일시멘트","디씨엠","디케이티","펌텍코리아","한국정보통신"],"tabs":[["Today",false,61,true,false],["Ploys",false,54,true,false],["Trades",false,67,true,false],["Pause",false,60,true,true],["Records",false,78,true,true],["Compare",false,84,true,true],["Steady",true,70,true
-손자병법 두 길 검사 — 통과 961 · 실패 2
+느린 4G 첫 화면 — 가장 큰 칠함 2460ms · 무하 큰 그림 2451ms
+손자병법 두 길 검사 — 통과 963 · 실패 0

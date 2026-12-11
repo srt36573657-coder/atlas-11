@@ -1,21 +1,12 @@
 {
  "schema": "su-check-1",
- "at": "2026-12-11T20:18:23.642Z",
+ "at": "2026-12-11T20:46:18.560Z",
  "base": "http://127.0.0.1:8826",
  "counts": {
-  "pass": 961,
-  "fail": 2
+  "pass": 963,
+  "fail": 0
  },
- "fails": [
-  [
-   "78 390 라) 영어판 꾸준 — 한국어 0 · 탭 글이 칸 안 · 켜진 탭 보임(영어 글 1.2초 늦게) · 넘침 0",
-   "{\"lang\":\"en\",\"tabOk\":true,\"over\":0,\"bad\":[\"롯데렌탈\",\"한일시멘트\",\"디씨엠\",\"디케이티\",\"펌텍코리아\",\"한국정보통신\"],\"tabs\":[[\"Today\",false,61,true,false],[\"Ploys\",false,54,true,false],[\"Trades\",false,67,true,true],[\"Pause\",false,60,true,true],[\"Records\",false,78,true,true],[\"Compare\",false,84,true,true],[\"Steady\",true,70,true,"
-  ],
-  [
-   "78 320 라) 영어판 꾸준 — 한국어 0 · 탭 글이 칸 안 · 켜진 탭 보임(영어 글 1.2초 늦게) · 넘침 0",
-   "{\"lang\":\"en\",\"tabOk\":true,\"over\":0,\"bad\":[\"롯데렌탈\",\"한일시멘트\",\"디씨엠\",\"디케이티\",\"펌텍코리아\",\"한국정보통신\"],\"tabs\":[[\"Today\",false,61,true,false],[\"Ploys\",false,54,true,false],[\"Trades\",false,67,true,false],[\"Pause\",false,60,true,true],[\"Records\",false,78,true,true],[\"Compare\",false,84,true,true],[\"Steady\",true,70,true"
-  ]
- ],
+ "fails": [],
  "m": {
   "data": {
    "fk": "g01",
@@ -106,9 +97,9 @@
    "주식"
   ],
   "speed": {
-   "lcp": 2464,
-   "cls": 0.339,
-   "pic": 2455
+   "lcp": 2460,
+   "cls": 0.406,
+   "pic": 2451
   },
   "white": {
    "light #/": {
@@ -1051,5 +1042,5 @@
    }
   }
  },
- "ok": false
+ "ok": true
 }
