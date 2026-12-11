@@ -1,12 +1,21 @@
 {
  "schema": "su-check-1",
- "at": "2026-12-10T19:22:32.660Z",
+ "at": "2026-12-11T20:18:23.642Z",
  "base": "http://127.0.0.1:8826",
  "counts": {
-  "pass": 963,
-  "fail": 0
+  "pass": 961,
+  "fail": 2
  },
- "fails": [],
+ "fails": [
+  [
+   "78 390 라) 영어판 꾸준 — 한국어 0 · 탭 글이 칸 안 · 켜진 탭 보임(영어 글 1.2초 늦게) · 넘침 0",
+   "{\"lang\":\"en\",\"tabOk\":true,\"over\":0,\"bad\":[\"롯데렌탈\",\"한일시멘트\",\"디씨엠\",\"디케이티\",\"펌텍코리아\",\"한국정보통신\"],\"tabs\":[[\"Today\",false,61,true,false],[\"Ploys\",false,54,true,false],[\"Trades\",false,67,true,true],[\"Pause\",false,60,true,true],[\"Records\",false,78,true,true],[\"Compare\",false,84,true,true],[\"Steady\",true,70,true,"
+  ],
+  [
+   "78 320 라) 영어판 꾸준 — 한국어 0 · 탭 글이 칸 안 · 켜진 탭 보임(영어 글 1.2초 늦게) · 넘침 0",
+   "{\"lang\":\"en\",\"tabOk\":true,\"over\":0,\"bad\":[\"롯데렌탈\",\"한일시멘트\",\"디씨엠\",\"디케이티\",\"펌텍코리아\",\"한국정보통신\"],\"tabs\":[[\"Today\",false,61,true,false],[\"Ploys\",false,54,true,false],[\"Trades\",false,67,true,false],[\"Pause\",false,60,true,true],[\"Records\",false,78,true,true],[\"Compare\",false,84,true,true],[\"Steady\",true,70,true"
+  ]
+ ],
  "m": {
   "data": {
    "fk": "g01",
@@ -14,7 +23,7 @@
    "sun": false
   },
   "home": {
-   "screens": 1.78,
+   "screens": 1.74,
    "links": 20
   },
   "t21": {
@@ -97,9 +106,9 @@
    "주식"
   ],
   "speed": {
-   "lcp": 2424,
-   "cls": 0.64,
-   "pic": 2421
+   "lcp": 2464,
+   "cls": 0.339,
+   "pic": 2455
   },
   "white": {
    "light #/": {
@@ -904,8 +913,8 @@
    ],
    "up36": [
     "g23",
-    "g36",
-    "g19"
+    "g26",
+    "g13"
    ],
    "inds": 70,
    "cos": 198,
@@ -966,7 +975,7 @@
    }
   },
   "home1955": {
-   "H": 1500,
+   "H": 1466,
    "fonts": [
     17,
     28,
@@ -977,14 +986,14 @@
     "rgb(29, 29, 31)",
     "rgb(99, 99, 102)"
    ],
-   "jstTop": 492,
-   "mindTop": 780
+   "jstTop": 481,
+   "mindTop": 769
   },
   "money62": {
-   "checks": 24314,
+   "checks": 24363,
    "bad": 0,
    "trades": 2515,
-   "days": 20,
+   "days": 21,
    "cost": 2325790990
   },
   "buy63": {
@@ -993,20 +1002,20 @@
   },
   "kan": {
    "n": 2515,
-   "af": 320,
-   "days": 20,
+   "af": 323,
+   "days": 21,
    "bad": 0,
    "tot": {
     "c": 2325790990,
-    "v": 2363000050,
+    "v": 2359680850,
     "rv": 2406998560,
     "n": 2515,
-    "nd": 1065,
+    "nd": 1092,
     "nc": 98,
-    "nt": 1257,
-    "na": 320,
+    "nt": 1282,
+    "na": 323,
     "nv": 0,
-    "nh": 95,
+    "nh": 43,
     "r": {
      "nd": 2081,
      "nc": 164,
@@ -1026,21 +1035,21 @@
   },
   "gyeon": {
    "n": 2515,
-   "days": 20,
+   "days": 21,
    "bad": 0,
    "tot": {
     "c": 2325790990,
-    "v": 2406237648,
-    "now": 2363000050,
+    "v": 2365959674,
+    "now": 2359680850,
     "n": 2515,
-    "nh": 2016,
-    "np": 773,
-    "nc": 226,
+    "nh": 1959,
+    "np": 786,
+    "nc": 283,
     "ns": 273,
     "ne": 0,
     "big": 0
    }
   }
  },
- "ok": true
+ "ok": false
 }
