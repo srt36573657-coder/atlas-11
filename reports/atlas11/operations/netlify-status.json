@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-11T02:07:34.402Z",
+  "at": "2026-12-11T02:21:38.341Z",
   "siteId": "db92732d-6f92-48e5-8b70-6b39c42dd405",
   "source": "env",
   "name": "mulgil",
@@ -9,7 +9,7 @@
     "state": "current",
     "customDomain": "aaa7377.com",
     "published": "ready",
-    "publishedAt": "2026-12-11T02:07:33.435Z",
+    "publishedAt": "2026-12-11T02:21:37.801Z",
     "ssl": true,
     "passwordSet": false,
     "hasPassword": false,
@@ -43,7 +43,7 @@
       "robots": null,
       "server": "Netlify",
       "location": null,
-      "bodyStart": "{\"schema\":\"atlas11-board-manifest-1\",\"boardId\":\"board-2026-12-10-29e78e60\",\"generatedAt\":\"2026-12-11T01:59:21.268Z\",\"prediction\":\"off\",\"orderFile\":\"config/atlas11/no-prediction.json\",\"asOf\":\"2026-12-10\",\"companies\":365,\"late\":[{\"code\":\"066790\",\"name\":\"씨씨에스\",\"date\":\"2026-10-02\"}],\"still\":[{\"code\":\"06"
+      "bodyStart": "{\"schema\":\"atlas11-board-manifest-1\",\"boardId\":\"board-2026-12-10-97590da4\",\"generatedAt\":\"2026-12-11T02:09:59.664Z\",\"prediction\":\"off\",\"orderFile\":\"config/atlas11/no-prediction.json\",\"asOf\":\"2026-12-10\",\"companies\":365,\"late\":[{\"code\":\"066790\",\"name\":\"씨씨에스\",\"date\":\"2026-10-02\"}],\"still\":[{\"code\":\"06"
     },
     {
       "url": "https://aaa7377.com/atlas/",
@@ -61,7 +61,7 @@
       "robots": null,
       "server": "Netlify",
       "location": null,
-      "bodyStart": "{\"schema\":\"atlas-new-core-1\",\"made\":\"2026-12-11T02:01:16Z\",\"asOf\":\"2026-12-11\",\"base\":\"2026-11-13\",\"days\":20,\"pickAsOf\":\"2026-12-11\",\"kPick\":20,\"sincePick\":0,\"provisional\":true,\"roll\":{\"files\":1,\"added\":109850,\"mismatch\":0,\"rebased\":40},\"sources\":{\"price\":\"네이버 증권 일봉 · 10월 14일 모음 + 날마다 이어 받음(12월 11일 "
+      "bodyStart": "{\"schema\":\"atlas-new-core-1\",\"made\":\"2026-12-11T02:12:06Z\",\"asOf\":\"2026-12-11\",\"base\":\"2026-11-13\",\"days\":20,\"pickAsOf\":\"2026-12-11\",\"kPick\":20,\"sincePick\":0,\"provisional\":true,\"roll\":{\"files\":1,\"added\":109850,\"mismatch\":0,\"rebased\":40},\"sources\":{\"price\":\"네이버 증권 일봉 · 10월 14일 모음 + 날마다 이어 받음(12월 11일 "
     },
     {
       "url": "https://aaa7377.com/atlas/data/days.json",
