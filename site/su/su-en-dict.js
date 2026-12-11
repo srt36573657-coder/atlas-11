@@ -1485,7 +1485,8 @@ export const EX = Object.freeze({
 "1등 법 — 내리면 조금씩 팔고, 오르면 40장날까지 들고 가요": "First-place rule — sells bit by bit on falls, holds rises up to 40 trading days",
 "연습 장부는 1등 법으로 팔아요. 내리면 조금씩 팔고, 오르면 40장날까지 들고 가요.": "The practice ledger sells by the first-place rule: bit by bit on falls, holding rises up to 40 trading days.",
 /* 꾀 일곱 새 장부(주문 1211-0150 · 꾸준 탭 맨 위 칸 — su-sonja-kkoe.js P7_T) */
-"꾀 일곱 새 장부": "Seven-stratagem new ledger", "아직 산 것이 없어요.": "Nothing bought yet.", "다섯 장날 모두 샀어요. 팔지 않고 들고 있어요.": "All five trading days are bought. It holds them without selling.",
+"꾀 일곱 새 장부": "Seven-stratagem new ledger", "꾀마다 산 회사": "Companies bought per stratagem", "꾀 일곱": "Seven stratagems", "다섯 장날": "Five trading days", "고른 11곳 보기": "See the 11 picked", "날마다 · 고른 11곳 보기": "Day by day · see the 11 picked",
+"아직 산 것이 없어요.": "Nothing bought yet.", "다섯 장날 모두 샀어요. 팔지 않고 들고 있어요.": "All five trading days are bought. It holds them without selling.",
 "번 돈": "Gain or loss", "아직 안 샀어요": "Not bought yet", "오후 3시 바로 전 값에 사요.": "Buys at the price just before 3 p.m.", "남음": "Kept", "어떻게 골랐나요": "How were they picked?",
 "100만 번 흉내": "1,000,000 simulations", "소거법 100만 번": "1,000,000 elimination rounds", "다 샀어요": "Bought", "골랐어요": "Picked", "기다려요": "Waiting",
 "11곳은 여러 각도로 100만 번 흉내 내서 골랐어요.": "The 11 were picked with 1,000,000 simulations from many angles.", "소거법 100만 번으로 하나씩 빼서 3곳만 남겼어요.": "1,000,000 elimination rounds removed them one by one, leaving 3.",
