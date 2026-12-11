@@ -1687,3 +1687,4 @@
 {"at":"2026-12-11T08:21:39.355Z","kst":"2026-12-11 17:21","slot":null,"result":"바꿈","served":"rolled","asOf":"2026-12-11","base":"2026-11-13","in":0,"out":0,"inspectFail":0,"surge":"carry","why":null}
 {"at":"2026-12-11T09:00:00.808Z","kst":"2026-12-11 18:00","slot":"18:00","result":"바꿈","served":"rolled","asOf":"2026-12-11","base":"2026-11-13","in":0,"out":0,"inspectFail":0,"surge":"pick","why":null}
 {"at":"2026-12-11T09:59:32.874Z","kst":"2026-12-11 18:59","slot":null,"result":"바꿈","served":"rolled","asOf":"2026-12-11","base":"2026-11-13","in":0,"out":0,"inspectFail":0,"surge":"carry","why":null}
+{"at":"2026-12-11T10:59:44.765Z","kst":"2026-12-11 19:59","slot":null,"result":"바꿈","served":"rolled","asOf":"2026-12-11","base":"2026-11-13","in":0,"out":0,"inspectFail":0,"surge":"carry","why":null}
