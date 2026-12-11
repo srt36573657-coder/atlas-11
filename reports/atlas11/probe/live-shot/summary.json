@@ -1,5 +1,5 @@
 {
- "made": "2026-11-03T15:12:45.753Z",
+ "made": "2026-12-11T21:26:54.685Z",
  "base": "https://aaa7377.com",
  "size": [
   390,
@@ -7,20 +7,20 @@
  ],
  "shots": [
   {
-   "name": "root",
-   "hash": "#/",
+   "name": "steady",
+   "hash": "/su/#/l/j",
    "size": [
     390,
     844
    ],
    "files": [
-    "reports/atlas11/probe/live-shot/root-390.png",
-    "reports/atlas11/probe/live-shot/root-390-long.png"
+    "reports/atlas11/probe/live-shot/steady-390.png",
+    "reports/atlas11/probe/live-shot/steady-390-long.png"
    ],
    "errs": [],
    "info": {
-    "hash": "#/",
-    "title": "수르",
+    "hash": "#/l/j",
+    "title": "꾸준 · 손자병법",
     "h1": "",
     "kakaoText": 0,
     "kakaoRow": 0,
@@ -29,97 +29,7 @@
     "firstDay": null,
     "graphs": 0,
     "calgo": false,
-    "height": 1985,
-    "fold": null,
-    "hero": null
-   },
-   "err": null,
-   "parts": {}
-  },
-  {
-   "name": "rootco",
-   "hash": "#/c/127120",
-   "size": [
-    390,
-    844
-   ],
-   "files": [
-    "reports/atlas11/probe/live-shot/rootco-390.png",
-    "reports/atlas11/probe/live-shot/rootco-390-long.png"
-   ],
-   "errs": [],
-   "info": {
-    "hash": "#/c/127120",
-    "title": "제이에스링크 · 수르",
-    "h1": "",
-    "kakaoText": 0,
-    "kakaoRow": 0,
-    "kakaoAll": 0,
-    "days": 0,
-    "firstDay": null,
-    "graphs": 0,
-    "calgo": false,
-    "height": 1633,
-    "fold": null,
-    "hero": null
-   },
-   "err": null,
-   "parts": {}
-  },
-  {
-   "name": "oldw",
-   "hash": "#/w/005930",
-   "size": [
-    390,
-    844
-   ],
-   "files": [
-    "reports/atlas11/probe/live-shot/oldw-390.png",
-    "reports/atlas11/probe/live-shot/oldw-390-long.png"
-   ],
-   "errs": [],
-   "info": {
-    "hash": "#/w/005930",
-    "title": "삼성전자 · 수르",
-    "h1": "삼성전자",
-    "kakaoText": 3,
-    "kakaoRow": 6,
-    "kakaoAll": 10,
-    "days": 0,
-    "firstDay": null,
-    "graphs": 0,
-    "calgo": false,
-    "height": 3363,
-    "fold": null,
-    "hero": null
-   },
-   "err": null,
-   "parts": {}
-  },
-  {
-   "name": "oldpicks",
-   "hash": "#/t/picks",
-   "size": [
-    390,
-    844
-   ],
-   "files": [
-    "reports/atlas11/probe/live-shot/oldpicks-390.png",
-    "reports/atlas11/probe/live-shot/oldpicks-390-long.png"
-   ],
-   "errs": [],
-   "info": {
-    "hash": "#/t/picks",
-    "title": "꽃이 될 듯한 회사 · 수르",
-    "h1": "꽃이 될 듯한 회사",
-    "kakaoText": 3,
-    "kakaoRow": 0,
-    "kakaoAll": 3,
-    "days": 0,
-    "firstDay": null,
-    "graphs": 0,
-    "calgo": false,
-    "height": 2333,
+    "height": 8398,
     "fold": null,
     "hero": null
    },
