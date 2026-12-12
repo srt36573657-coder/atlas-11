@@ -1,5 +1,5 @@
 {
- "made": "2026-12-12T14:02:23.221Z",
+ "made": "2026-12-12T15:52:51.047Z",
  "base": "https://aaa7377.com",
  "size": [
   390,
@@ -7,15 +7,15 @@
  ],
  "shots": [
   {
-   "name": "cheer2216-390x900",
+   "name": "cheer2216b-390x844",
    "hash": "/su/#/",
    "size": [
     390,
-    900
+    844
    ],
    "files": [
-    "reports/atlas11/probe/live-shot/cheer2216-390x900.png",
-    "reports/atlas11/probe/live-shot/cheer2216-390x900-long.png"
+    "reports/atlas11/probe/live-shot/cheer2216b-390x844.png",
+    "reports/atlas11/probe/live-shot/cheer2216b-390x844-long.png"
    ],
    "errs": [],
    "info": {
@@ -29,7 +29,7 @@
     "firstDay": null,
     "graphs": 0,
     "calgo": false,
-    "height": 1705,
+    "height": 1671,
     "fold": null,
     "hero": null
    },
