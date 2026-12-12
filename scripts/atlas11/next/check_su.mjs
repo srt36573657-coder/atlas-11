@@ -67,8 +67,8 @@ async function lineWant(code) {
  *  → {view0, src, nowT, dateT, m, moveT, yk, loT, hiT, n, now, hi, lo, drop, spans, fin, shrinkT, debt, news, warnT, sector, products} */
 const CO6 = {};
 async function co6Want(code) {
-  CO6.days ??= J('/atlas/data/days.json').catch(() => null); CO6.mf ??= J('/su/data/view/manifest.json').catch(() => null);
-  const [co, days, mf] = await Promise.all([J('/atlas/data/co/' + code + '.json').catch(() => null), CO6.days, CO6.mf]);
+  CO6.days ??= J('/atlas/data/days.json').catch(() => null); CO6.mf ??= J('/su/data/view/manifest.json').catch(() => null); CO6.mkt ??= J('/atlas/data/mkt.json').catch(() => null); // 시장 목록 분야(365곳 밖 · 회사 자료가 빈 회사 · 주문 1212-1409)
+  const [co, days, mf, mkt] = await Promise.all([J('/atlas/data/co/' + code + '.json').catch(() => null), CO6.days, CO6.mf, CO6.mkt]);
   const key = 'stocks/' + code + '.json', v0 = mf?.files && Object.hasOwn(mf.files, key) ? await J('/su/data/view/' + key).catch(() => null) : null, view = v0?.code === code ? v0 : null;
   const F = v => typeof v === 'number' && Number.isFinite(v), NFk = new Intl.NumberFormat('ko-KR'), won = v => NFk.format(Math.round(v)) + '원', DY = /^\d{4}-\d{2}-\d{2}$/;
   const md = (d, ref) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d ?? '')); return m ? (ref && String(ref).slice(0, 4) !== m[1] ? m[1] + '년 ' : '') + +m[2] + '월 ' + +m[3] + '일' : null; };
@@ -82,7 +82,7 @@ async function co6Want(code) {
     if (dated && ps.length && vp[0][0] <= cLast) { const head = ps.filter(([d]) => d < vp[0][0]); ps = [...head, ...vp]; src = head.length ? 'mix' : 'view'; } else { ps = vp; src = 'view'; } }
   const secT = x => (x ? String(x).trim().replace(/IT\s?/g, '정보 기술 ').replace(/\s+/g, ' ').trim() : null); // 「IT서비스」 → 「정보 기술 서비스」(한국어 화면 영어 글자 0)
   const n = ps.length, c = ps.map(x => x[1]), d = ps.map(x => x[0]), out = {view0: view, src, n, still: (() => { // 값이 멈춘 회사(주문 1201-2119) — 끝에서 같은 값이 20번 장날 넘게 → 그 값이 처음 나온 날
-    if (n <= 20) return null; let j = n - 1; while (j > 0 && c[j - 1] === c[n - 1]) j--; return n - 1 - j >= 20 ? {since: d[j] ?? null, sinceT: d[j] ? md(d[j], d[n - 1]) + '부터 같은 값이에요.' : null, got: DY.test(String(view?.date ?? '')) ? view.date : null, gotT: DY.test(String(view?.date ?? '')) ? md(view.date, d[n - 1]) + ' 뒤로는 값을 받지 못했어요.' : null, lastDay: d[n - 1] ?? null} : null; })(), sector: secT((typeof co?.c?.i === 'string' && co.c.i) || (typeof view?.group?.label === 'string' && view.group.label) || null), products: co?.c?.products ?? null};
+    if (n <= 20) return null; let j = n - 1; while (j > 0 && c[j - 1] === c[n - 1]) j--; return n - 1 - j >= 20 ? {since: d[j] ?? null, sinceT: d[j] ? md(d[j], d[n - 1]) + '부터 같은 값이에요.' : null, got: DY.test(String(view?.date ?? '')) ? view.date : null, gotT: DY.test(String(view?.date ?? '')) ? md(view.date, d[n - 1]) + ' 뒤로는 값을 받지 못했어요.' : null, lastDay: d[n - 1] ?? null} : null; })(), sector: secT((typeof co?.c?.i === 'string' && co.c.i) || (typeof view?.group?.label === 'string' && view.group.label) || (typeof mkt?.companies?.[code]?.i === 'string' && mkt.companies[code].i) || null), products: co?.c?.products ?? null};
   if (n >= 2) {
     const now = c[n - 1], prev = c[n - 2], day = d[n - 1], gap = src !== 'co' && view?.prevGap === true && view?.prevDate === d[n - 2], mv = now - prev, base = gap ? md(d[n - 2], day) : null;
     const old = !base && !!day && day !== new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 값 날이 오늘(한국 날)이 아니면 「그날」(주문 1202-1248 ②)

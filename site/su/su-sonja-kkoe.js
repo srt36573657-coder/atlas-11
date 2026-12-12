@@ -47,6 +47,9 @@ const viewOf = async (get, code) => { const mf = await Promise.resolve(get(VIEW_
   return mf?.files && typeof mf.files === 'object' && Object.hasOwn(mf.files, key) ? Promise.resolve(get(VIEW_DIR + key)).catch(() => null) : null; };
 /** 새 판 manifest — 바뀔 묶음(universeNext) · 지금 묶음(universeSet)의 빈자리 채우기 줄을 회사 쪽 알림이 씀(주문 1202-0214) · 같은 manifest 를 한 번만 받음(get 은 주소마다 한 번) */
 const mfOf = async get => (await Promise.resolve(get(VIEW_MF)).catch(() => null)) ?? null;
+/** 시장 회사 목록(mkt.json · 이름 n · 분야 i) — 손자병법 365곳 밖이고 회사 자료(co.c)가 빈 회사도 이름 · 분야로 쪽을 엶(주문 1212-1409 · 찾기와 같은 목록) */
+const MKT_URL = '/atlas/data/mkt.json';
+const mktRow = async (get, code) => { try { const m = await get(MKT_URL), C = m?.companies; const r = C && typeof C === 'object' && Object.hasOwn(C, code) ? C[code] : null; return r && typeof r === 'object' ? r : null; } catch { return null; } };
 
 /* ── 자료 ── */
 /** 꾀 칸 자료(su21-s36.json)가 쓸 만한가 — 이름 · 뜻 · 고르는 법 · 묶음이 서른여섯 모두 있음 */
@@ -597,14 +600,16 @@ export async function vCo36(X, code) {
   const DC = dayCounts(D, g.fallback ? null : g), pkN = DC.days.map(d => DC.cnt.get(d).get(code) ?? 0), pkBox = pkN.some(v => v > 0) ? coPickBox(DC.days, pkN) : null; // 날마다 고른 꾀 수(주문 1120-1040)
   const G = g, mine = G ? K36.filter(k => (G.lists[k] ?? []).slice(0, 7).some(c => String(c?.code) === code)) : [];
   const inList = mine.length ? (G.lists[mine[0]] ?? []).find(c => String(c?.code) === code) : null;
-  const c = co?.c ?? null, name = typeof c?.name === 'string' && c.name ? c.name : typeof inList?.name === 'string' && inList.name ? inList.name : typeof view?.name === 'string' && view.name ? view.name : null;
+  const c = co?.c ?? null, name0 = typeof c?.name === 'string' && c.name ? c.name : typeof inList?.name === 'string' && inList.name ? inList.name : typeof view?.name === 'string' && view.name ? view.name : null;
+  const sec0 = typeof c?.i === 'string' && c.i ? c.i : typeof view?.group?.label === 'string' && view.group.label ? view.group.label : null; // 회사 자료에 분야가 없으면 새 판의 쉬운 분야 이름(D04 ⑤)
+  const mrow = name0 && sec0 ? null : await mktRow(X.get, code), name = name0 ?? (typeof mrow?.n === 'string' && mrow.n ? mrow.n : null); // 365곳 밖 · 회사 자료가 빈 회사 = 시장 목록 이름(주문 1212-1409)
   if (!name) return missPage(X, '찾지 못했어요', '이 회사를 찾지 못했어요.');
-  const sector = typeof c?.i === 'string' && c.i ? c.i : typeof view?.group?.label === 'string' && view.group.label ? view.group.label : null; // 회사 자료에 분야가 없으면 새 판의 쉬운 분야 이름(D04 ⑤)
+  const sector = sec0 ?? (typeof mrow?.i === 'string' && mrow.i ? mrow.i : null);
   X.setCur?.({code, name, ind: sector});
   const RB = rankOf(T), sun = okSun(T?.sun) ? T.sun : null, sorted = [...mine].sort((a, b) => (RB[a]?.i ?? 99) - (RB[b]?.i ?? 99) || kNo(a) - kNo(b));
   const sp = G ? sp36(G, code) : null, m = monOf(sp), bd = mday(G?.asOf?.board), mk = c?.market === 'KOSDAQ' ? '코스닥(작은 회사 시장)' : c?.market === 'KOSPI' ? '코스피(큰 회사 시장)' : null;
   const kick = [mk, sector ? sectorText(sector) + ' 분야' : null].filter(Boolean).join(' · ') || '회사'; // 「IT서비스」 → 「정보 기술 서비스」(한국어 화면 영어 글자 0 · 주문 1130-1243)
-  const SR = seriesOf(co, days, view), X6 = {...coSix(co, view, SR, G?.asOf?.board), RF: refillOf(U, code)}; // 날짜는 하나로(C05 ⑥) · 바탕 날 = 값이 멈춘 회사의 「값을 받지 못한 날」 셈(주문 1201-2119) — 새 판이 새것이면 지금 값 · 어제 · 한 달은 새 판 값
+  const SR = seriesOf(co, days, view), X6 = {...coSix(co, view, SR, G?.asOf?.board, sector), RF: refillOf(U, code)}; // 날짜는 하나로(C05 ⑥) · 바탕 날 = 값이 멈춘 회사의 「값을 받지 못한 날」 셈(주문 1201-2119) — 새 판이 새것이면 지금 값 · 어제 · 한 달은 새 판 값
   const line = sp ? h('figure', {class: 'sj-coline', 'data-mon': m ?? 'na', 'aria-label': '한 달 꺾은선 · 한 달 전 ' + won(sp[0]) + ' · ' + (bd ? bd + ' ' : '') + '마지막 값 ' + won(sp[20]) + ' · ' + MONW[m]},
     ridgePic(sp, {down: m === 'dn'}), // 한 달 값 = 산등성이 먹선 · 마지막 봉우리에 작은 성(제4장 성을 살피다)
     h('figcaption', {}, h('span', {text: '한 달 전 ' + won(sp[0])}), h('span', {text: (bd ? bd + ' ' : '') + '마지막 값 ' + won(sp[20])}),
