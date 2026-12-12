@@ -1,5 +1,5 @@
 {
- "made": "2026-12-12T14:18:51.611Z",
+ "made": "2026-12-12T16:14:48.143Z",
  "base": "https://aaa7377.com",
  "path": "/next/?dev=1",
  "mode": "all",
@@ -54,15 +54,15 @@
   "기간 값 없음(옛 쪽 맞대기 건너뜀) 028080 20거래일",
   "옛 쪽 화면 오류 028080 Error: <rect> attribute height: Expected length, \"NaN\". | Error: <rect> attribute y: Expected length, \"NaN\". | Error: <rect> attribute height: Expected length, \"NaN\". | Error: <linearGradient> attribu"
  ],
- "sec": 645,
+ "sec": 932,
  "time": {
-  "old": 228.7,
-  "new": 507.4,
-  "wall": 645.2,
+  "old": 345.7,
+  "new": 553.7,
+  "wall": 932.5,
   "opensOld": 25567,
   "opensNew": 33280,
-  "oldPct": 35.4,
-  "oldShare": 31.1
+  "oldPct": 37.1,
+  "oldShare": 38.4
  },
  "net": {
   "req": 2560,

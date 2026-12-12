@@ -1,21 +1,21 @@
 {
  "schema": "atlas11-next-rivals-1",
- "at": "2026-12-12T14:28:09.505Z",
+ "at": "2026-12-12T16:13:40.247Z",
  "base": "https://aaa7377.com",
  "asOf": "2026-12-11",
  "companies": 2557,
  "missing": 7,
  "all": true,
  "limit": null,
- "seconds": 488,
+ "seconds": 279,
  "time": {
-  "old": 460.4,
-  "new": 276.4,
-  "wall": 487.6,
+  "old": 248.1,
+  "new": 189.4,
+  "wall": 279.4,
   "opensOld": 5130,
   "opensNew": 5195,
-  "oldPct": 94.4,
-  "oldShare": 62.5
+  "oldPct": 88.8,
+  "oldShare": 56.7
  },
  "net": {
   "req": 5133,
@@ -33,7 +33,7 @@
  "counts": {
   "sec": {
    "pick": 0,
-   "compare": 478
+   "compare": 270
   },
   "글 마디": 51562,
   "숫자 낱말": 51366,
