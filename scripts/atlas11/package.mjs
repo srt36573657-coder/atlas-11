@@ -34,6 +34,7 @@ export const LANGS = Object.freeze(['en', 'zh']);
 export {ABROAD} from '../../lib/atlas11/places.mjs'; // 2026-10-08 18:33(마카오 시각) 「한국 미국장만 두고 남머지 장은 삭제해」 — 미국 하나(옛 미국 · 중국 · 일본 · 베트남)
 import {ABROAD, RETIRED} from '../../lib/atlas11/places.mjs';
 import {slimDir} from './next/slim_js.mjs'; // 큐피트 쪽 js 설명 빼기(주문 1114-1306)
+import {buildSuView} from '../../lib/atlas11/su-universe.mjs'; // 손자병법 365곳 = 꾀 일곱 새 365곳(주문 1212-1409)
 
 export async function buildDist() {
   const manifest = JSON.parse(await fs.readFile(path.join(root, 'public/data/atlas11/view/manifest.json'), 'utf8'));
@@ -53,6 +54,25 @@ export async function buildDist() {
   // 고도리 첫 화면 요약 · 매매일지 한 달 가운데 값(사장님 2026-10-18 00:15 [9] 7 · [5] 9) — 굴린 dist 자료로 다시 셈 · 못 만들면 그 파일만 옛것 그대로(올리기는 멈추지 않음)
   await (await import('./next/build_data.mjs')).buildData({siteDir: dist, keepCal: /\/atlas11-site\.yml@/.test(process.env.GITHUB_WORKFLOW_REF ?? '')}); // 싹 달력 지킨 기록(2026-10-22 11:55) — 올리기 작업(atlas11-site.yml)에서만 reports/atlas11/theme-cal/kept.json 에 새 날을 더함(그 작업이 reports/ 를 저장 · 검사 · 손 묶음은 읽기만)
   await copyDir(path.join(root, 'public/data/atlas11/view'), path.join(dist, 'data/atlas11/view'));
+  // 꾀 일곱 새 장부를 먼저(주문 1212-1409 — 장날 오후 2시 고르기가 봉하면 같은 올리기부터 손자병법 365곳이 그날 것으로 바뀌게 · 예전에는 정산 뒤에 셈)
+  {
+    const keepJob = /\/atlas11-(site|daily|evening)\.yml@/.test(process.env.GITHUB_WORKFLOW_REF ?? '');
+    // 꾀 일곱 새 장부(주문 1211-0150 · 사장님 2026-12-11(서울) 01:41 · 01:50 「총 2570개 종목중에 이 7가지에 꾀에 가까운 365개에 종목을 우선적으로 발굴해 단 만원 이하에 종목은 제외 …
+    //   몬테카를로 소거법 100만번 다영한 각도」 · 01:55 「응」 — docs/design/pick7-2026-12-11/order-0150.txt)
+    //   ① 고르기(su_pick7.py) — 다섯 장날(12월 11일 ~ 17일)마다 오후 2시 값이 모이면(장날 14:01 회차부터) 그날 한 번만 셈해 장부 reports/atlas11/su21/pick7.json 에 봉함
+    //      · 올리기 작업(site · daily · evening)만 장부에 적음(--keep · 그 작업이 reports/ 를 저장소에 넣음) · 봉한 날은 다시 세지 않음 · 멈추면 장부 그대로(올리기는 멈추지 않음)
+    //   ② 산 셈(su_pick7.mjs) — 묶을 때마다 장부 + 3시 바로 전 값 + 지금 값으로 꾸준 탭 자료 su/data/su-pick7.json(가짜 돈 · 팔지 않음)
+    try { const {stdout} = await run('python3', [path.join(root, 'scripts/atlas11/next/su_pick7.py'), '--live', dist, '--repo', root, ...(keepJob ? ['--keep'] : [])], {maxBuffer: 1e7, timeout: 900000}); console.log(String(stdout).trim().split('\n').slice(-3).join(' · ').slice(0, 400)); }
+    catch (e) { console.warn('꾀 일곱 고르기 못 함 — 장부 그대로: ' + String(e.stderr || e.stdout || e.message).trim().slice(-300)); }
+    try { const {stdout} = await run('node', [path.join(root, 'scripts/atlas11/next/su_pick7.mjs'), '--repo', root, '--live', dist, '--out', path.join(dist, 'su/data/su-pick7.json')], {maxBuffer: 1e7}); console.log(String(stdout).trim().slice(0, 300)); }
+    catch (e) { console.warn('꾀 일곱 새 장부 못 함 — 꾸준 탭 새 장부 칸은 「아직」: ' + String(e.stderr || e.stdout || e.message).trim().slice(-300)); }
+  }
+  // 손자병법 365곳 = 꾀 일곱 새 365곳(주문 1212-1409 · 사장님 2026-12-12(서울) 14:09 「그걸 예전거 지우고 이번 새로운 365개로 올려」 · 14:20 「응」)
+  //   config/atlas11/su-universe.json from 부터 꾀 일곱 장부에서 오늘까지 봉한 가장 늦은 장날의 365곳으로 손자병법 판(dist/su/data/view)을 만듦(buildBoard 그대로)
+  //   켜지지 않았거나 멈추면 옛 판(dist/data/atlas11/view)을 그대로 옮김 · 아래 셈(거래량 · 수르 · 오름 날수 · 장부 · 정산)은 모두 이 판을 씀 · ATLAS 판과 /next/ 쪽은 그대로
+  const suV = await buildSuView({rootDir: root, dist});
+  const suBoard = suV.board;
+  console.log(suV.active ? `손자병법 365곳 — 꾀 일곱 ${suV.day} 장날 365곳(판 ${suV.n}곳${suV.missing.length ? ' · 값 없는 곳 ' + suV.missing.length : ''} · 판 날 ${suV.closes?.day} 값 = 정규장 종가 ${(suV.closes?.atlas ?? 0) + (suV.closes?.now ?? 0)} · 일봉 ${suV.closes?.co ?? 0} · 늦은 곳 ${suV.closes?.late ?? 0})` : `손자병법 365곳 — 옛 판 그대로(${suV.why})`);
   // 수르 21곳(사장님 2026-11-04 15:39(+04) 「2,570여 개 중 365개를 먼저 찾아낸 뒤 그 안에서 각각 7개씩 찾아내는 구조다」 · 주문 0054 [3] 9 「21곳은 장이 끝나면 날마다 다시 세라」)
   //   매일 · 저녁 · 손 올리기가 모두 이 묶음을 거치므로 올릴 때마다 굴린 dist 자료(atlas/data · next/data)와 오늘 판(public/data/atlas11/view/board.json)으로 다시 셈
   //   셈이 멈추면 저장된 판(site/su/data/su21.json)이 그대로 실림 — 올리기는 멈추지 않음 · scripts/atlas11/next/su21.py
@@ -62,7 +82,7 @@ export async function buildDist() {
   if (/\/atlas11-(site|daily|evening)\.yml@/.test(process.env.GITHUB_WORKFLOW_REF ?? '')) {
     try {
       const f = path.join(os.tmpdir(), 'su21-vol-' + process.pid + '.json');
-      const {stdout} = await run('node', [path.join(root, 'scripts/atlas11/next/su21_vol.mjs'), '--board', path.join(root, 'public/data/atlas11/view/board.json'), '--out', f, '--count', '720', '--budget-s', '150'], {maxBuffer: 1e7, timeout: 240000});
+      const {stdout} = await run('node', [path.join(root, 'scripts/atlas11/next/su21_vol.mjs'), '--board', suBoard, '--out', f, '--count', '720', '--budget-s', '150'], {maxBuffer: 1e7, timeout: 240000});
       // 주문 1130-1128(사장님 2026-11-30(서울) 11:28 「이거 평균 일수 찾아내라」 — 오름 날수 「자료 없음」 거래량 꾀 다섯) — 720날을 받아 오름 날수(su21_fall.py)에 넘기고,
       //   서른여섯 꾀 셈(su21.py)에는 옛날과 같은 마지막 70날만 넘김(그날 꾀 · 장부가 바뀌지 않게)
       volLong = f; const V = JSON.parse(await fs.readFile(f, 'utf8')), f70 = f.replace(/\.json$/, '-70.json');
@@ -72,7 +92,7 @@ export async function buildDist() {
   }
   const nowF = path.join(root, 'reports/atlas11/su-now/latest.json'); // 지금 시장(su_now.mjs · .github/workflows/atlas11-su-now.yml) — 없으면 예전 그대로
   try {
-    const {stdout} = await run('python3', [path.join(root, 'scripts/atlas11/next/su21.py'), '--live', dist, '--repo', root, '--out', path.join(dist, 'su/data/su21.json'), '--mc365', '--top3', ...(volF ? ['--vol', volF] : []), ...(fsSync.existsSync(nowF) ? ['--now', nowF] : [])], {maxBuffer: 1e7}); // --mc365 = 몬테카를로를 365곳 모두에 · --top3 = 42칸 1억 번 셈 1등 · --now = 지금 시장(주문 1118-1239 · 한국 시각 10 · 14 · 18시에 받은 지수 · 사고판 돈 · 장중 값) · 2등 · 3등(주문 1422 · 지난 판 다시 세기는 빼고)
+    const {stdout} = await run('python3', [path.join(root, 'scripts/atlas11/next/su21.py'), '--live', dist, '--repo', root, '--out', path.join(dist, 'su/data/su21.json'), '--board', suBoard, '--mc365', '--top3', ...(volF ? ['--vol', volF] : []), ...(fsSync.existsSync(nowF) ? ['--now', nowF] : [])], {maxBuffer: 1e7}); // --mc365 = 몬테카를로를 365곳 모두에 · --top3 = 42칸 1억 번 셈 1등 · --now = 지금 시장(주문 1118-1239 · 한국 시각 10 · 14 · 18시에 받은 지수 · 사고판 돈 · 장중 값) · 2등 · 3등(주문 1422 · 지난 판 다시 세기는 빼고)
     // 뒷걸음 막기 — 이번 묶음 자료(mkt 날짜)가 저장된 판보다 옛것이면(종가를 못 받아 굴리지 못한 날) 저장된 판을 그대로 둠
     //   su21-strict.json = 엄격 셈 자세히(주문 0854) — 저장된 판에 없으면 건너뜀
     const day = f => JSON.parse(fsSync.readFileSync(f, 'utf8')).asOf?.mkt ?? '';
@@ -82,7 +102,7 @@ export async function buildDist() {
   }
   catch (e) { console.warn('수르 21곳 다시 세기 못 함 — 저장된 판 그대로: ' + String(e.stderr || e.message).slice(0, 300)); }
   // 내리는 시장 오름 날수(주문 1124-0354 · 1124-0432 「장부 옆」) — 굴린 dist 자료로 다시 셈(1분 남짓) · 멈추면 저장된 판(site/su/data/su21-fall.json)이 그대로 실림 — 올리기는 멈추지 않음
-  try { const {stdout} = await run('python3', [path.join(root, 'scripts/atlas11/next/su21_fall.py'), '--live', dist, '--repo', root, '--out', path.join(dist, 'su/data/su21-fall.json'), ...(volLong ? ['--vol', volLong] : [])], {maxBuffer: 1e7, timeout: 300000}); console.log('오름 날수 — ' + String(stdout).trim().slice(0, 300)); }
+  try { const {stdout} = await run('python3', [path.join(root, 'scripts/atlas11/next/su21_fall.py'), '--live', dist, '--repo', root, '--out', path.join(dist, 'su/data/su21-fall.json'), '--board', suBoard, ...(volLong ? ['--vol', volLong] : [])], {maxBuffer: 1e7, timeout: 300000}); console.log('오름 날수 — ' + String(stdout).trim().slice(0, 300)); }
   catch (e) { await fs.copyFile(path.join(root, 'site/su/data/su21-fall.json'), path.join(dist, 'su/data/su21-fall.json')).catch(() => null); console.warn('오름 날수 다시 세기 못 함 — 저장된 판 그대로: ' + String(e.stderr || e.message).slice(0, 300)); }
   // 수르 42칸 며칠째 · 첫 발견 · 포모지수(주문 0123 · 사장님 2026-11-09 01:44 「몇일째 그 항목에 있는지 … 첫 발견」 · 02:01 「포모지수값을 첫페이지 42곳에 모두」 · 02:02 「몬트리올(몬테카를로) 방식 … 소거법 … 이유 7가지」)
   //   ① 지난 판 기록(reports/atlas11/su21/days.json)에 비어 있는 날이 있으면 같은 규칙으로 다시 셈(su21_replay · 맞댐 둘이 맞을 때만 씀)
@@ -92,7 +112,7 @@ export async function buildDist() {
     const suData = path.join(dist, 'su/data'), daysFile = path.join(root, 'reports/atlas11/su21/days.json'), dd = path.join(dist, 'atlas/data');
     const keepJob = /\/atlas11-(site|daily|evening)\.yml@/.test(process.env.GITHUB_WORKFLOW_REF ?? '');
     for (const [name, args] of [
-      ['지난 판 다시 세기', ['scripts/atlas11/next/su21_replay.mjs', '--live', dist, '--su', suData, '--days', daysFile, '--if-needed']],
+      ['지난 판 다시 세기', ['scripts/atlas11/next/su21_replay.mjs', '--live', dist, '--su', suData, '--days', daysFile, '--board', suBoard, '--if-needed']],
       ['며칠째 · 첫 발견', ['scripts/atlas11/next/su21_days.mjs', '--su', suData, '--cal', path.join(dd, 'days.json'), '--days', daysFile, ...(keepJob ? ['--keep'] : [])]],
       ['포모지수', ['scripts/atlas11/next/su21_fomo.mjs', '--su', suData, '--data', dd]]]) {
       try { const {stdout} = await run('node', [path.join(root, args[0]), ...args.slice(1)], {maxBuffer: 1e7}); console.log('수르 42칸 ' + name + ' — ' + String(stdout).trim().split('\n').slice(-2).join(' · ').slice(0, 300)); }
@@ -100,10 +120,10 @@ export async function buildDist() {
     }
     // 1 · 2 · 3등 장부(주문 0938 · 사장님 2026-11-10 09:38 「1.2.3달력 … 찾아낸 그날부터 … 추적해 그리고 10주씩 무조건 매수해 그리고 나서 수익율률을 추적」)
     //   판마다 1등 · 2등 · 3등을 그 판 날 마지막 값으로 10주씩 산 셈(가짜 돈) · 판 날마다 값 — reports/atlas11/su21/book.json(올리기 작업만 씀) · su/data/su21-book.json(화면 — 사장님 휴대폰에서만)
-    try { const {stdout} = await run('node', [path.join(root, 'scripts/atlas11/next/su21_book.mjs'), '--su', suData, '--board', path.join(dist, 'data/atlas11/view/board.json'), '--book', path.join(root, 'reports/atlas11/su21/book.json'), ...(keepJob ? ['--keep'] : [])], {maxBuffer: 1e7}); console.log('수르 ' + String(stdout).trim().slice(0, 300)); }
+    try { const {stdout} = await run('node', [path.join(root, 'scripts/atlas11/next/su21_book.mjs'), '--su', suData, '--board', suBoard, '--book', path.join(root, 'reports/atlas11/su21/book.json'), ...(keepJob ? ['--keep'] : [])], {maxBuffer: 1e7}); console.log('수르 ' + String(stdout).trim().slice(0, 300)); }
     catch (e) { console.warn('1 · 2 · 3등 장부 못 함 — 화면은 저장된 자료 그대로: ' + String(e.stderr || e.stdout || e.message).trim().slice(-300)); }
     // 조용한 힘 1 · 2 · 3등 장부(주문 1111-1334 · 사장님 2026-11-11 13:34 「… 이것을 ㅊ 적하는 별도에 달력을 만들어라」) — 넷째 창 차례 첫 셋 · 따로 된 장부 reports/atlas11/su21/qbook.json · 화면 su/data/su21-qbook.json
-    try { const {stdout} = await run('node', [path.join(root, 'scripts/atlas11/next/su21_book.mjs'), '--rank', 'quiet', '--su', suData, '--board', path.join(dist, 'data/atlas11/view/board.json'), '--book', path.join(root, 'reports/atlas11/su21/qbook.json'), ...(keepJob ? ['--keep'] : [])], {maxBuffer: 1e7}); console.log('수르 ' + String(stdout).trim().slice(0, 300)); }
+    try { const {stdout} = await run('node', [path.join(root, 'scripts/atlas11/next/su21_book.mjs'), '--rank', 'quiet', '--su', suData, '--board', suBoard, '--book', path.join(root, 'reports/atlas11/su21/qbook.json'), ...(keepJob ? ['--keep'] : [])], {maxBuffer: 1e7}); console.log('수르 ' + String(stdout).trim().slice(0, 300)); }
     catch (e) { console.warn('조용한 힘 장부 못 함 — 화면은 저장된 자료 그대로: ' + String(e.stderr || e.stdout || e.message).trim().slice(-300)); }
     // 정산 장부(주문 1112-1728 · 사장님 2026-11-12 17:28 「정산 페이지를 하나 만들어 … 일 이 삼 등 매일 사 그담에 불 장인 것도 사고 모든 여덟 개를 종류별로 업종별로 다 사는거별로 분류 별별로」)
     //   여덟 묶음(1 · 2 · 3등 · 지금 넷 · 될 듯 셋)을 고른 날 마지막 값으로 10주씩 산 셈(가짜 돈) — 목록 days.json · 달력 장부 · 조용한 힘 일곱(이 장부) · 값 = 달력 장부 · 저장된 판 · 오늘 판
@@ -113,17 +133,8 @@ export async function buildDist() {
     //   reports/atlas11/su21/view.json 에 더함(올리기 작업만 · 이 작업이 reports/ 를 저장소에 넣음) · 못 받으면 적어 둔 것 그대로 · 정산은 --view 로 읽음
     const viewF = path.join(root, 'reports/atlas11/su21/view.json');
     if (keepJob) { try { const {stdout} = await run('node', [path.join(root, 'scripts/atlas11/next/su_view_pull.mjs'), '--out', viewF], {maxBuffer: 1e6, timeout: 30000}); console.log('수르 ' + String(stdout).trim().slice(0, 200)); } catch (e) { console.warn('오후 단추 받기 못 함 — 적어 둔 것 그대로: ' + String(e.stderr || e.stdout || e.message).trim().slice(-200)); } }
-    try { const {stdout} = await run('node', [path.join(root, 'scripts/atlas11/next/su21_settle.mjs'), '--su', suData, '--board', path.join(dist, 'data/atlas11/view/board.json'), '--days', daysFile, '--book', path.join(root, 'reports/atlas11/su21/settle.json'), '--boards', path.join(root, 'reports/atlas11/su21/boards'), '--cal', path.join(dd, 'days.json'), '--view', viewF, ...(fsSync.existsSync(nowF) ? ['--now', nowF] : []), ...(keepJob ? ['--keep'] : [])], {maxBuffer: 1e7}); console.log('수르 ' + String(stdout).trim().slice(0, 300) + ' … ' + String(stdout).trim().slice(-40)); } // --cal = 며칠째(주문 1114-0151)
+    try { const {stdout} = await run('node', [path.join(root, 'scripts/atlas11/next/su21_settle.mjs'), '--su', suData, '--board', suBoard, '--days', daysFile, '--book', path.join(root, 'reports/atlas11/su21/settle.json'), '--boards', path.join(root, 'reports/atlas11/su21/boards'), '--cal', path.join(dd, 'days.json'), '--view', viewF, ...(fsSync.existsSync(nowF) ? ['--now', nowF] : []), ...(keepJob ? ['--keep'] : [])], {maxBuffer: 1e7}); console.log('수르 ' + String(stdout).trim().slice(0, 300) + ' … ' + String(stdout).trim().slice(-40)); } // --cal = 며칠째(주문 1114-0151)
     catch (e) { console.warn('정산 장부 못 함 — 정산 쪽은 「받지 못했어요」: ' + String(e.stderr || e.stdout || e.message).trim().slice(-300)); }
-    // 꾀 일곱 새 장부(주문 1211-0150 · 사장님 2026-12-11(서울) 01:41 · 01:50 「총 2570개 종목중에 이 7가지에 꾀에 가까운 365개에 종목을 우선적으로 발굴해 단 만원 이하에 종목은 제외 …
-    //   몬테카를로 소거법 100만번 다영한 각도」 · 01:55 「응」 — docs/design/pick7-2026-12-11/order-0150.txt)
-    //   ① 고르기(su_pick7.py) — 다섯 장날(12월 11일 ~ 17일)마다 오후 2시 값이 모이면(장날 14:01 회차부터) 그날 한 번만 셈해 장부 reports/atlas11/su21/pick7.json 에 봉함
-    //      · 올리기 작업(site · daily · evening)만 장부에 적음(--keep · 그 작업이 reports/ 를 저장소에 넣음) · 봉한 날은 다시 세지 않음 · 멈추면 장부 그대로(올리기는 멈추지 않음)
-    //   ② 산 셈(su_pick7.mjs) — 묶을 때마다 장부 + 3시 바로 전 값 + 지금 값으로 꾸준 탭 자료 su/data/su-pick7.json(가짜 돈 · 팔지 않음)
-    try { const {stdout} = await run('python3', [path.join(root, 'scripts/atlas11/next/su_pick7.py'), '--live', dist, '--repo', root, ...(keepJob ? ['--keep'] : [])], {maxBuffer: 1e7, timeout: 900000}); console.log(String(stdout).trim().split('\n').slice(-3).join(' · ').slice(0, 400)); }
-    catch (e) { console.warn('꾀 일곱 고르기 못 함 — 장부 그대로: ' + String(e.stderr || e.stdout || e.message).trim().slice(-300)); }
-    try { const {stdout} = await run('node', [path.join(root, 'scripts/atlas11/next/su_pick7.mjs'), '--repo', root, '--live', dist, '--out', path.join(suData, 'su-pick7.json')], {maxBuffer: 1e7}); console.log(String(stdout).trim().slice(0, 300)); }
-    catch (e) { console.warn('꾀 일곱 새 장부 못 함 — 꾸준 탭 새 장부 칸은 「아직」: ' + String(e.stderr || e.stdout || e.message).trim().slice(-300)); }
   }
   // 미국 판(2026-10-05 18:02 사장님 「이제는 미국 주식도 같은 개념으로 365개를 만들어라」) — 판 묶음이 있으면 같은 화면 코드를 /us/ 에
   //   한국 매일·저녁 실행도 이 함수로 싸서 올리므로(사이트 전체를 바꿈) 미국 판을 여기서 함께 싸야 지워지지 않는다

@@ -80,7 +80,8 @@ export function p7Ledger({book, bars = {}, closes = {}, dates = [], tick = null,
     byKind, total: sum(lots),
     funnel: last ? {day: last.day, universe: last.universe, near: last.near, pool: last.pool?.length ?? 0, cand: last.cand, runs: last.runs,
       eleven: Object.fromEntries(P7.kinds.map(k => [k, (last.eleven?.[k] ?? []).map(x => ({c: x.c, name: names[x.c] ?? x.c, up: x.up}))])),
-      three: Object.fromEntries(P7.kinds.map(k => [k, (last.three?.[k] ?? []).map(x => x.c)]))} : null};
+      three: Object.fromEntries(P7.kinds.map(k => [k, (last.three?.[k] ?? []).map(x => x.c)])),
+      poolK: Object.fromEntries(P7.kinds.map(k => [k, (last.pool ?? []).filter(x => x.k === k).map(x => x.c)]))} : null}; // 꾀마다 365곳(주문 1212-1409 — 손자병법 365곳 · 멈춤 탭 꾀 일곱 묶음 검사가 맞댐)
 }
 
 /** 아직 고른 날이 없을 때 화면 자료 */

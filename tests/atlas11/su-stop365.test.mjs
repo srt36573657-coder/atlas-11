@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {stopGroups, stopMean, STOP_T, STOP365_URL, STOP365_HASH} from '../../site/su/su-stop365-core.js';
+import {stopGroups, stopMean, STOP_T, STOP365_URL, STOP365_HASH, STOP365_P7, STOP7_T, stopMean7, stopGroups7, p7Fits} from '../../site/su/su-stop365-core.js';
+import {NAME as NM36} from '../../site/su/su-sonja-36.js';
 import {EX} from '../../site/su/su-en-dict.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -46,7 +47,7 @@ test('글 — 쉬운 말(영어 글자 · 「%」 · 앞날 말 0 · 한 문장 
   }
   for (const t of fixed.filter(t => t !== STOP_T.kick)) assert.equal(typeof EX[t], 'string', '영어판 짝 — ' + t);
   assert.ok(src('su-en.js').includes('^분야 (\\d+)개로 나눴어요\\. 분야는 가나다 차례예요\\.$'), '분야 수 글 영어판 틀');
-  assert.equal(STOP365_URL, '/data/atlas11/view/board.json'); assert.equal(STOP365_HASH, '#/q/all');
+  assert.equal(STOP365_URL, '/su/data/view/board.json'); assert.equal(STOP365_P7, '/su/data/view/p7.json'); assert.equal(STOP365_HASH, '#/q/all'); // 손자병법 판(주문 1212-1409)
 });
 
 test('길 — 아래 탭 「멈춤」 · 멈춤 갈래 「왜 사?」 · 옛 틀 탭 = #/q/all(마지막에 본 회사로 바로 가지 않음 — 그 회사는 쪽 맨 위 한 줄) · #/q/all 은 vStop365 · #/q · #/q/<번호>는 그대로', () => {
@@ -57,4 +58,26 @@ test('길 — 아래 탭 「멈춤」 · 멈춤 갈래 「왜 사?」 · 옛 틀
   assert.ok(su.includes("a == null ? await Y.vQuiz(lastCo?.code ?? null, X) : a === 'all' ? await Y.vStop365(X, lastCo) : CODE.test(a) ? await Y.vQuiz(a, X)"));
   assert.ok(why.includes('export async function vStop365(X, lc = null)') && why.includes("page: 'stop365', tab: 3") && why.includes("href: '#/q/' + r.code, 'data-code': r.code") && why.includes("h('a', {class: 'su-ask su-sfree', href: '#/q'}"));
   assert.ok(!/innerHTML|style=/.test(src('su-stop365-core.js')), '보안 규칙');
+});
+
+test('꾀 일곱 묶음(주문 1212-1409 · 「멈춤 탭 목록을 새 365곳으로 바꾸고, 꾀 일곱으로 묶어요.」) — 꾀 차례 = p7 차례 · 꾀 안 = p7 차례 · 판과 꼭 맞을 때만 · 글은 쉬운 말과 영어판 짝', () => {
+  const kinds = ['g33', 'g23', 'g25', 'g31', 'g10', 'g05', 'g11'];
+  const k = {g33: ['000001'], g23: ['000002', '000003'], g25: ['000004'], g31: ['000005'], g10: ['000006'], g05: ['000007'], g11: ['000008']};
+  const board = {asOf: '2026-12-11', groups: [], companies: Object.values(k).flat().map((c, i) => co(c, '회사' + i))};
+  const p7 = {schema: 'su-u7-1', day: '2026-12-11', kinds, k};
+  assert.ok(p7Fits(board, p7, NM36));
+  const G = stopGroups7(board, p7, NM36);
+  assert.deepEqual(G.groups.map(g => [g.label, g.rows.map(r => r.code)]), kinds.map(x => [NM36[x], k[x]]));
+  assert.equal(G.total, 8); assert.equal(G.day, '2026-12-11'); assert.equal(G.asOf, '2026-12-11');
+  assert.ok(!p7Fits(board, {...p7, k: {...k, g33: ['000001', '000002']}}, NM36), '한 회사 두 번 → 안 맞음');
+  assert.ok(!p7Fits(board, {...p7, k: {...k, g33: []}}, NM36), '판 회사가 빠짐 → 안 맞음');
+  assert.ok(!p7Fits(board, {...p7, k: {...k, g33: ['000001', '999999']}}, NM36), '판에 없는 회사 → 안 맞음');
+  assert.ok(!p7Fits(board, {...p7, kinds: kinds.slice(1)}, NM36) && !p7Fits(board, null, NM36) && !p7Fits(board, {...p7, schema: 'x'}, NM36));
+  for (const s of [STOP7_T.jump, STOP7_T.jump0, STOP7_T.order, stopMean7(7, '2026-12-11')]) {
+    assert.doesNotMatch(s, /[A-Za-z%]|전망|예측|추천|매수|매도|사세요|사라/, s);
+    for (const x of s.split(/(?<=[.?])\s+/)) { assert.ok(x.replace(/\s/g, '').length <= 35, '한 문장 35자 — ' + x); assert.ok((x.match(/\d+/g) ?? []).length <= 3, x); }
+  }
+  assert.equal(stopMean7(7, '2026-12-11'), '꾀 일곱으로 나눴어요. 12월 11일 오후 2시에 고른 곳이에요.'); assert.equal(stopMean7(6, '2026-12-14'), '꾀 6개로 나눴어요. 12월 14일 오후 2시에 고른 곳이에요.');
+  for (const s of [STOP7_T.jump, STOP7_T.jump0, STOP7_T.order]) assert.equal(typeof EX[s], 'string', '영어판 짝 — ' + s);
+  assert.ok(src('su-en.js').includes('^꾀 (일곱으로|\\\\d+개로) 나눴어요\\\\. ${MD} 오후 2(?:시|:00)에 고른 곳이에요\\\\.$'), '꾀 수 글 영어판 틀');
 });

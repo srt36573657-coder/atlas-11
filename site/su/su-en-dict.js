@@ -841,6 +841,12 @@ export const EX = Object.freeze({
 "회사 수": "Companies",
 "손자병법이 날마다 살피는 회사 모두 · 날마다 새 판": "Every company Sun Tzu watches · a new board each day",
 "분야 이름 가나다 차례 · 분야 안은 큰 회사부터(좋고 나쁨이 아님)": "Industries in Korean alphabetical order · bigger companies first within each (not good or bad)",
+/* 멈춤 탭 꾀 일곱 묶음(주문 1212-1409 · su-stop365-core.js STOP7_T · su-why.js vStop365) */
+"꾀로 바로 가기": "Jump to a stratagem", "꾀 고르기": "Pick a stratagem",
+"꾀 안은 큰 회사부터예요. 좋고 나쁨의 차례가 아니에요.": "Within a stratagem, bigger companies come first. It is not a ranking of good or bad.",
+"꾀 일곱에 가깝게 고른 365곳 · 장날 오후 2시에 새로 골라요": "The 365 companies closest to the seven stratagems · picked again at 2 p.m. on trading days",
+"꾀 일곱 새 장부 차례 · 꾀 안은 큰 회사부터(좋고 나쁨이 아님)": "In the order of the seven-stratagem ledger · bigger companies first within each (not good or bad)",
+"꾀 일곱 새 장부 차례 · 꾀 안은 큰 회사부터": "In the order of the seven-stratagem ledger · bigger companies first within each",
 "회사를 누르면 그 회사로 「왜 사?」 열한 질문에 답해요. 답은 이 휴대폰에만 남아요.": "Tap a company to answer the eleven \"Why buy?\" questions about it. Answers stay only on this phone.",
 "값이 멈춰 있어 떨어진 때를 셀 수 없어요.": "The price has stopped, so a fall cannot be counted.",
 "값이 멈춘 뒤로는 견줄 값이 없어요.": "Since the price stopped, there is nothing to compare.",
@@ -1217,7 +1223,7 @@ export const EX = Object.freeze({
 "레버리지": "Leverage",
 "오르내림을 두 배, 세 배로 키운 상품이에요.": "A product that makes the ups and downs two or three times bigger.",
 "우량주": "Blue chips",
-"업종마다 큰 회사를 골라 모은 365곳이에요. 손자병법은 그 안에서만 찾아요.": "The 365 big companies picked from each sector. Sun Tzu looks only among them.",
+"꾀 일곱에 가깝게 장날마다 고른 365곳이에요. 손자병법은 그 안에서만 찾아요.": "The 365 companies picked each trading day as closest to the seven stratagems. Sun Tzu looks only among them.", // 주문 1212-1409
 "회사를 고르는 법 하나를 꾀라고 불러요. 이름은 옛 책의 꾀 서른여섯 가지에서 왔어요.": "Each way of picking companies is called a ploy. The names come from the 36 ploys in an old book.",
 "예전에 지금 같은 시장에서 돈을 덜 잃은 꾀예요.": "Ploys that lost less money in past markets like this one.",
 "꾀가 고른 회사를 샀다고 치고 날마다 적은 기록장이에요. 진짜 돈이 아니에요.": "A ledger kept every day as if we bought the companies the ploys picked. It is not real money.",

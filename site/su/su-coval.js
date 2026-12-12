@@ -36,9 +36,9 @@ function yearBar(pos) {
 const cxHead = (t, sub = null) => h('div', {class: 'sj-cxhd'}, h('h2', {class: 'sj-cxh', text: t}), sub ? h('p', {class: 'sj-cxs', text: sub}) : null);
 
 /** 자료 묶음 → 여섯 칸이 쓰는 셈 한 벌(그리기 전에 한 번 · 검사 55 · 시험과 같은 셈) */
-export function coSix(co, view, S, board = null) { // board = 바탕 날(값이 멈춘 회사의 「값을 받지 못한 날」 셈 · 주문 1201-2119)
+export function coSix(co, view, S, board = null, sec = null) { // board = 바탕 날(값이 멈춘 회사의 「값을 받지 못한 날」 셈 · 주문 1201-2119) · sec = 시장 목록 분야(365곳 밖 · 회사 자료가 빈 회사 · 주문 1212-1409)
   const c = co?.c ?? {}, F = finRows(co?.fin), G = glanceOf(S, view);
-  const sector = sectorText(typeof c.i === 'string' && c.i ? c.i : typeof view?.group?.label === 'string' && view.group.label ? view.group.label : null); // 하는 일이 빈 회사는 쉬운 분야 이름(D04 ⑤) · 「IT」 → 「정보 기술」
+  const sector = sectorText(typeof c.i === 'string' && c.i ? c.i : typeof view?.group?.label === 'string' && view.group.label ? view.group.label : typeof sec === 'string' && sec ? sec : null); // 하는 일이 빈 회사는 쉬운 분야 이름(D04 ⑤) · 「IT」 → 「정보 기술」
   return {G, D: dropOf(S), SP: spansOf(S), F, SH: shrinkOf(F), DB: debtOf(F), NW: newsOf(view), DO: doSay(c.products, sector), products: c.products, sector, src: S.src, ref: G?.day ?? null, ST: stillOf(S, view, board)};
 }
 

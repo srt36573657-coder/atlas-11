@@ -67,9 +67,9 @@ async function lineWant(code) {
  *  → {view0, src, nowT, dateT, m, moveT, yk, loT, hiT, n, now, hi, lo, drop, spans, fin, shrinkT, debt, news, warnT, sector, products} */
 const CO6 = {};
 async function co6Want(code) {
-  CO6.days ??= J('/atlas/data/days.json').catch(() => null); CO6.mf ??= J('/data/atlas11/view/manifest.json').catch(() => null);
-  const [co, days, mf] = await Promise.all([J('/atlas/data/co/' + code + '.json').catch(() => null), CO6.days, CO6.mf]);
-  const key = 'stocks/' + code + '.json', v0 = mf?.files && Object.hasOwn(mf.files, key) ? await J('/data/atlas11/view/' + key).catch(() => null) : null, view = v0?.code === code ? v0 : null;
+  CO6.days ??= J('/atlas/data/days.json').catch(() => null); CO6.mf ??= J('/su/data/view/manifest.json').catch(() => null); CO6.mkt ??= J('/atlas/data/mkt.json').catch(() => null); // 시장 목록 분야(365곳 밖 · 회사 자료가 빈 회사 · 주문 1212-1409)
+  const [co, days, mf, mkt] = await Promise.all([J('/atlas/data/co/' + code + '.json').catch(() => null), CO6.days, CO6.mf, CO6.mkt]);
+  const key = 'stocks/' + code + '.json', v0 = mf?.files && Object.hasOwn(mf.files, key) ? await J('/su/data/view/' + key).catch(() => null) : null, view = v0?.code === code ? v0 : null;
   const F = v => typeof v === 'number' && Number.isFinite(v), NFk = new Intl.NumberFormat('ko-KR'), won = v => NFk.format(Math.round(v)) + '원', DY = /^\d{4}-\d{2}-\d{2}$/;
   const md = (d, ref) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d ?? '')); return m ? (ref && String(ref).slice(0, 4) !== m[1] ? m[1] + '년 ' : '') + +m[2] + '월 ' + +m[3] + '일' : null; };
   const p100 = r => (100 * (1 + r)).toFixed(1).replace(/\.0$/, '') + '원', eok = v => { const a = Math.abs(v); return (v < 0 ? '잃음 ' : '') + (a >= 10000 ? (a / 10000).toFixed(1).replace(/\.0$/, '') + '조 원' : NFk.format(Math.round(a)) + '억 원'); };
@@ -82,7 +82,7 @@ async function co6Want(code) {
     if (dated && ps.length && vp[0][0] <= cLast) { const head = ps.filter(([d]) => d < vp[0][0]); ps = [...head, ...vp]; src = head.length ? 'mix' : 'view'; } else { ps = vp; src = 'view'; } }
   const secT = x => (x ? String(x).trim().replace(/IT\s?/g, '정보 기술 ').replace(/\s+/g, ' ').trim() : null); // 「IT서비스」 → 「정보 기술 서비스」(한국어 화면 영어 글자 0)
   const n = ps.length, c = ps.map(x => x[1]), d = ps.map(x => x[0]), out = {view0: view, src, n, still: (() => { // 값이 멈춘 회사(주문 1201-2119) — 끝에서 같은 값이 20번 장날 넘게 → 그 값이 처음 나온 날
-    if (n <= 20) return null; let j = n - 1; while (j > 0 && c[j - 1] === c[n - 1]) j--; return n - 1 - j >= 20 ? {since: d[j] ?? null, sinceT: d[j] ? md(d[j], d[n - 1]) + '부터 같은 값이에요.' : null, got: DY.test(String(view?.date ?? '')) ? view.date : null, gotT: DY.test(String(view?.date ?? '')) ? md(view.date, d[n - 1]) + ' 뒤로는 값을 받지 못했어요.' : null, lastDay: d[n - 1] ?? null} : null; })(), sector: secT((typeof co?.c?.i === 'string' && co.c.i) || (typeof view?.group?.label === 'string' && view.group.label) || null), products: co?.c?.products ?? null};
+    if (n <= 20) return null; let j = n - 1; while (j > 0 && c[j - 1] === c[n - 1]) j--; return n - 1 - j >= 20 ? {since: d[j] ?? null, sinceT: d[j] ? md(d[j], d[n - 1]) + '부터 같은 값이에요.' : null, got: DY.test(String(view?.date ?? '')) ? view.date : null, gotT: DY.test(String(view?.date ?? '')) ? md(view.date, d[n - 1]) + ' 뒤로는 값을 받지 못했어요.' : null, lastDay: d[n - 1] ?? null} : null; })(), sector: secT((typeof co?.c?.i === 'string' && co.c.i) || (typeof view?.group?.label === 'string' && view.group.label) || (typeof mkt?.companies?.[code]?.i === 'string' && mkt.companies[code].i) || null), products: co?.c?.products ?? null};
   if (n >= 2) {
     const now = c[n - 1], prev = c[n - 2], day = d[n - 1], gap = src !== 'co' && view?.prevGap === true && view?.prevDate === d[n - 2], mv = now - prev, base = gap ? md(d[n - 2], day) : null;
     const old = !base && !!day && day !== new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 값 날이 오늘(한국 날)이 아니면 「그날」(주문 1202-1248 ②)
@@ -649,7 +649,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   //   나) #/r/t(390 · 320) — 이 검사가 자료에서 따로 셈: 맨 위 「지금까지」 · 묶음마다 여덟 줄(보이는 차례 SHOW) · 모두 = 맨 위
   //       · 주문 1113-1623(「세분화 할 필요 없이 큰값으로만」 · 「맞아」) — 업종 · 회사 표 0 · 묶음 줄은 이름 · 산 돈 · 늘었나 줄었나만(밑 작은 줄 0)
   //       · 아래 탭 정산 켜짐 · 쪽 규칙 · 「%」 · 영어 0(낱말 풀이 빼고) · 화면 오류 0 — 결과 파일에는 맞음 · 틀림 · 수만(돈 글 0)
-  const ST = await J('/su/data/su21-settle.json').catch(() => null), BDs = await J('/data/atlas11/view/board.json').catch(() => null), BKs = await J('/su/data/su21-book.json').catch(() => null);
+  const ST = await J('/su/data/su21-settle.json').catch(() => null), BDs = await J('/su/data/view/board.json').catch(() => null), BKs = await J('/su/data/su21-book.json').catch(() => null);
   // 주문 1113-2224 — 여덟 뒤에 손자병법 서른여섯 꾀(g01 ~ g36 · su21_s36.py 차례) · 여덟과 따로 셈(맨 위 「지금까지」 · 「묶음마다」 = 여덟 · 「서른여섯 꾀」 표 = 서른여섯 · 수익률 높은 차례)
   //   (주문 1113-2033 특징 열하나는 이 주문으로 뺌 — 자료 · 쪽에 t_ 묶음 0)
   const S36s = Array.from({length: 36}, (_, i) => 'g' + String(i + 1).padStart(2, '0'));
@@ -3122,7 +3122,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   const W = '55 ', SIX = ['section.sj-cofind', 'section.sj-cog', 'section.sj-cowk', 'section.sj-cofn', 'section.sj-cowr', 'section.sj-copa'], NEXT = ['section.sj-cok', 'section.sj-costop', 'section.sj-colink', 'footer.sj-end'];
   const noDo = co => !(typeof co?.c?.products === 'string' && co.c.products.trim());
   const empty = await (async () => { for (const c of ['042700', '021240', '058470', '103590']) if (noDo(await J('/atlas/data/co/' + c + '.json').catch(() => ({c: {products: 'x'}})))) return c;
-    const mf = await J('/data/atlas11/view/manifest.json').catch(() => null); for (const k of Object.keys(mf?.files ?? {}).filter(x => /^stocks\/[0-9A-Z]{6}\.json$/.test(x))) if (noDo(await J('/atlas/data/co/' + k.slice(7, 13) + '.json').catch(() => ({c: {products: 'x'}})))) return k.slice(7, 13);
+    const mf = await J('/su/data/view/manifest.json').catch(() => null); for (const k of Object.keys(mf?.files ?? {}).filter(x => /^stocks\/[0-9A-Z]{6}\.json$/.test(x))) if (noDo(await J('/atlas/data/co/' + k.slice(7, 13) + '.json').catch(() => ({c: {products: 'x'}})))) return k.slice(7, 13);
     return null; })();
   const CODES = ['005930', empty].filter(Boolean), SAM = '통신 및 방송 장비 제조(무선) 제품, 반도체 제조(메모리) 제품, 전자부품 제조(디스플레이) 제품, 영상 및 음향기기 제조(영상기기) 제품 등';
   check(CODES.length === 2, W + '하는 일 자료가 빈 회사 하나를 자료에서 고름(D04 ⑤)', String(empty));
@@ -3193,7 +3193,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   // 자) 값이 멈춘 회사(주문 1201-2119 · 사장님 2026-12-01(서울) 21:19 「응」) — 새 판 manifest late 가운데 끝에서 같은 값이 20번 장날 넘게 이어진 회사 하나(이 검사가 자료로 따로 셈)
   //    한눈에 = 값 · 「○부터 같은 값이에요.」(멈춘 날 = 자료) · (새 판 날이 열흘 넘게 앞서면) 「○ 뒤로는 값을 받지 못했어요.」 · 멈춤 칸 「값이 멈춰 있어요」 — 「마지막 값이에요」 · 「어제와 같아요」 · 1년 막대 0
   //    조심할 것 하나 = 「값이 멈춰 있어 떨어진 때를 셀 수 없어요.」(「떨어진 날이 없었어요」 0) · 지나온 길 「100원이 100원」 0 · 보통 회사(005930)에는 멈춤 칸 0
-  const MF55 = await J('/data/atlas11/view/manifest.json').catch(() => null);
+  const MF55 = await J('/su/data/view/manifest.json').catch(() => null);
   let still = null, stillW = null;
   for (const x of Array.isArray(MF55?.late) ? MF55.late : []) { const code = String(x?.code ?? ''); if (!/^[0-9A-Z]{6}$/.test(code)) continue; const w = await co6Want(code).catch(() => null); if (w?.still) { still = code; stillW = w; break; } }
   // 365곳 빈자리 채우기(주문 1202-0214) — 새 판 universeNext(바꾸기 전 · from = 바꿀 장날) · universeSet(바꾼 뒤)의 refill · held(대신할 회사가 없어 그대로 둔 회사)
@@ -3450,8 +3450,15 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   //       업종 이름 영어 글자 0 · 글 17 넘게 · 누르는 곳 48 넘게 · 가로 넘침 0(390 · 320) · 켜진 탭 「멈춤」 = #/q/all · 갈래 줄 「왜 사?」 켜짐 = #/q/all · 회사 없이 물어보기 = #/q
   //   나) 업종으로 바로 가기 — 고르면 그 업종 칸이 화면 위쪽 · 회사를 누르면 그 회사 「왜 사?」 첫 물음(머리 글에 회사 이름) · 화면 오류 0
   const W = '58 ', OTHER = '그 밖 분야';
-  const B58 = await J('/data/atlas11/view/board.json').catch(() => null), cos = new Map((Array.isArray(B58?.companies) ? B58.companies : []).filter(c => /^[0-9A-Z]{6}$/.test(String(c?.code ?? ''))).map(c => [c.code, String(c.name ?? '').trim() || c.code]));
-  const want = (() => { const by = new Map(), seen = new Set();
+  const B58 = await J('/su/data/view/board.json').catch(() => null), cos = new Map((Array.isArray(B58?.companies) ? B58.companies : []).filter(c => /^[0-9A-Z]{6}$/.test(String(c?.code ?? ''))).map(c => [c.code, String(c.name ?? '').trim() || c.code]));
+  // 새 365곳(주문 1212-1409 · 「멈춤 탭 목록을 새 365곳으로 바꾸고, 꾀 일곱으로 묶어요.」) — 꾀 묶음(/su/data/view/p7.json)이 판과 맞고 꾸준 탭 자료(su-pick7.json funnel.poolK · 같은 장날)와 꾀마다 같은 회사면
+  //   칸 = 꾀 일곱(꾸준 탭 차례 · 꾀 안은 p7 차례 = 회사 크기 큰 차례) · 아니면 옛것처럼 업종 가나다
+  const P58 = await J('/su/data/view/p7.json').catch(() => null), F58 = (await J('/su/data/su-pick7.json').catch(() => null))?.funnel ?? null;
+  const NM58 = {g33: '적 첩자 쓰기', g23: '먼 데 사귀고 가까운 데 치기', g25: '기둥 바꾸기', g31: '미인 꾀', g10: '웃음 속 칼', g05: '불난 틈 타기', g11: '대신 쓰러지기'};
+  const p7on = !!P58 && P58.schema === 'su-u7-1' && JSON.stringify(P58.kinds) === JSON.stringify(Object.keys(NM58)) && (() => { const all = P58.kinds.flatMap(k => (Array.isArray(P58.k?.[k]) ? P58.k[k] : [null])); return all.length === cos.size && new Set(all).size === all.length && all.every(c => cos.has(c)); })();
+  const p7same = p7on && F58?.day === P58.day && P58.kinds.every(k => JSON.stringify([...(F58?.poolK?.[k] ?? [])].sort()) === JSON.stringify([...P58.k[k]].sort()));
+  if (P58) check(p7on && p7same && cos.size === 365, W + '꾀 일곱 새 365곳 — 멈춤 판 회사 ' + cos.size + '곳 = 꾀 묶음 · 꾸준 탭 자료와 꾀마다 같은 회사(' + (P58?.day ?? '') + ' 장날)', JSON.stringify({p7on, p7same, n: cos.size, day: P58?.day, fday: F58?.day, kinds: P58?.kinds}).slice(0, 600));
+  const want = p7on ? P58.kinds.map(k => [NM58[k], P58.k[k]]).filter(([, r]) => r.length) : (() => { const by = new Map(), seen = new Set();
     for (const g of Array.isArray(B58?.groups) ? B58.groups : []) { const lab = String(g?.label ?? g?.industry ?? '').trim().replace(/IT\s?/g, '정보 기술 ').replace(/\s+/g, ' ').trim() || OTHER, rows = (Array.isArray(g?.codes) ? g.codes : []).filter(c => cos.has(c) && !seen.has(c)); rows.forEach(c => seen.add(c)); if (rows.length) by.set(lab, [...(by.get(lab) ?? []), ...rows]); }
     const rest = [...cos.keys()].filter(c => !seen.has(c)); if (rest.length) by.set(OTHER, [...(by.get(OTHER) ?? []), ...rest]);
     return [...by.entries()].sort((a, b) => (a[0] === OTHER) - (b[0] === OTHER) || a[0].localeCompare(b[0], 'ko')); })();
@@ -3472,7 +3479,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     const rowsOk = rows.every(r => r[0] === '#/q/' + r[2] && r[1] === cos.get(r[2]) && r[3] >= 47.5 && r[4] >= 16.95) && v.secs.every(s => s.n === s.rows.length + '곳');
     const tabOk = v.tab.length === 7 && v.tab[3]?.[0] === '멈춤' && v.tab[3]?.[1] === '#/q/all' && v.tab[3]?.[2] && v.stop.length === 2 && v.stop[0][1] === '#/q/all' && v.stop[0][2] && v.stop[1][1] === '#/m';
     check(!!B58 && cos.size > 0 && v.has && JSON.stringify(got) === wantJ && rows.length === cos.size && new Set(rows.map(r => r[2])).size === cos.size && rowsOk && tabOk && v.free === '#/q' && v.freeH >= 47.5 && v.sel && v.sel.n === want.length + 1 && v.sel.h >= 47.5 && v.sel.fs >= 16.95 && v.big === cos.size + '곳' && !v.en.length && v.wide,
-      W + width + ' 가) 멈춤 탭 #/q/all — 회사 ' + cos.size + '곳 모두 한 번씩 · 업종 ' + want.length + '칸 가나다 · 칸마다 「n곳」 · 줄 = 그 회사 「왜 사?」 · 48 · 17 넘게 · 탭 「멈춤」 · 갈래 「왜 사?」 = #/q/all · 회사 없이 물어보기 = #/q · 넘침 0',
+      W + width + ' 가) 멈춤 탭 #/q/all — 회사 ' + cos.size + '곳 모두 한 번씩 · ' + (p7on ? '꾀 ' + want.length + '칸(꾸준 탭 차례)' : '업종 ' + want.length + '칸 가나다') + ' · 칸마다 「n곳」 · 줄 = 그 회사 「왜 사?」 · 48 · 17 넘게 · 탭 「멈춤」 · 갈래 「왜 사?」 = #/q/all · 회사 없이 물어보기 = #/q · 넘침 0',
       JSON.stringify({n: rows.length, want: cos.size, secs: v.secs.length, wantSecs: want.length, firstGot: got.slice(0, 2), firstWant: want.slice(0, 2), bad: rows.filter(r => !(r[0] === '#/q/' + r[2] && r[1] === cos.get(r[2]) && r[3] >= 47.5 && r[4] >= 16.95)).slice(0, 3), tab: v.tab, stop: v.stop, free: v.free, sel: v.sel, big: v.big, en: v.en, wide: v.wide}).slice(0, 700));
     if (width === 390 && want.length > 2) { // 나) 바로 가기 · 회사 누르기
       const k = Math.min(want.length - 1, Math.floor(want.length / 2));

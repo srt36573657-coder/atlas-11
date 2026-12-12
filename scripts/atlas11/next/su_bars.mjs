@@ -19,6 +19,7 @@ import {makeFetcher} from '../collect_context.mjs';
 import {BARS_SCHEMA, BARS_SRC, barUrl, openOf, pre3Of, pre2Of, openWins, pre3Wins, pre2Wins, okBars} from '../../../lib/atlas11/su-bars.mjs';
 import {P7_WEEK, p7Codes} from './su_pick7.mjs';
 import {kstOf} from '../../../lib/atlas11/su-now.mjs';
+import {suCodes} from '../../../lib/atlas11/su-universe.mjs'; // 손자병법 365곳 = 꾀 일곱 새 365곳(주문 1212-1409)
 import {TIME_FROM} from './su21_settle.mjs';
 
 const arg = (name, argv = process.argv) => { const i = argv.indexOf(name); return i < 0 ? null : argv[i + 1]; };
@@ -63,7 +64,8 @@ export async function collectBars({now = new Date().toISOString(), rootDir = pro
   const {get} = fetcher ?? makeFetcher({fixtures, retries: 1});
   const board = await readJson(path.join(rootDir, 'public/data/atlas11/view/board.json')), book = await readJson(path.join(rootDir, 'reports/atlas11/su21/settle.json'));
   const p7 = await readJson(path.join(rootDir, 'reports/atlas11/su21/pick7.json')); // 꾀 일곱 새 장부가 고른 곳(주문 1211-0150) — 3시 바로 전 값으로 삼
-  const all = [...new Set([...(board?.companies ?? []).map(c => c?.code), ...Object.keys(book?.px ?? {}), ...p7Codes(p7)].filter(c => CODE.test(c ?? '')))].sort();
+  const su = await suCodes(rootDir, kstOf(now)?.day); // 손자병법 365곳 — 켜졌으면 꾀 일곱 새 365곳 · 아니면 옛 판 회사(주문 1212-1409)
+  const all = [...new Set([...(su.active ? su.codes : (board?.companies ?? []).map(c => c?.code)), ...Object.keys(book?.px ?? {}), ...p7Codes(p7)].filter(c => CODE.test(c ?? '')))].sort();
   const list = codes ? all.filter(c => codes.includes(c)) : all, out = [];
   // 오후 2시 바로 전 값 — 모든 회사(site/atlas/data/mkt.json · 2,557곳) · 꾀 일곱 장부가 아직 고르지 않은 날만
   const mk = await readJson(path.join(rootDir, 'site/atlas/data/mkt.json'));
