@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {suUniverseOf, suInputOf, suP7Of, buildSuView, suCodes, loadSuUniverse, SU_U_CONFIG} from '../../lib/atlas11/su-universe.mjs';
+import {suUniverseOf, suInputOf, suP7Of, buildSuView, suCodes, loadSuUniverse, officialCloses, suDayOf, SU_U_CONFIG} from '../../lib/atlas11/su-universe.mjs';
 
 const KINDS = ['g33', 'g23', 'g25', 'g31', 'g10', 'g05', 'g11'];
 const cfg = {schema: 'atlas11-su-universe-1', rule: 'p7-pool', from: '2026-12-12', book: 'reports/atlas11/su21/pick7.json'};
@@ -78,6 +78,59 @@ test('판 만들기 — 켜졌으면 새 365곳으로 buildBoard(검사 그대�
   const R3 = tinyRepo({withBook: false});
   assert.equal((await loadSuUniverse(R3.root, '2026-12-12')).active, false);
   for (const x of [R, R2, R3]) fs.rmSync(x.root, {recursive: true, force: true});
+});
+
+test('판 날 값 = 정규장 종가 — 옛 판(그날 판) → 지금 시장 받기 15:30 뒤 첫 파일 · 장 중 굴린 오늘 값은 넣지 않음 · 오늘 판 날은 정규장 종가가 98% 넘게 모여야(미리 보기 2/11 ㉓)', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'su-u7c-')), w = (f, v) => { fs.mkdirSync(path.dirname(f), {recursive: true}); fs.writeFileSync(f, JSON.stringify(v)); };
+  const nowF = (d, hm, p) => w(path.join(root, 'reports/atlas11/su-now', d, hm + '.json'), {schema: 'x', day: d, hm, prices: {day: d, board: 'x', p}});
+  nowF('2026-12-11', '1401', {'000001': 1, '000002': 2}); nowF('2026-12-11', '1601', {'000001': 101, '000002': 202, '000003': 303}); nowF('2026-12-11', '1701', {'000001': 999});
+  w(path.join(root, 'reports/atlas11/su-now/2026-12-10/1601.json'), {prices: {day: '2026-12-09', p: {'000001': 5}}}); // 날이 다른 파일은 안 씀
+  const atlas = {asOf: '2026-12-11', companies: [{code: '000002', date: '2026-12-11', close: 200}, {code: '000004', date: '2026-12-10', close: 7}]};
+  const O = officialCloses({rootDir: root, day: '2026-12-11', atlasBoard: atlas});
+  assert.deepEqual([...O].sort(), [['000001', {close: 101, src: 'now'}], ['000002', {close: 200, src: 'atlas'}], ['000003', {close: 303, src: 'now'}]], '15:30 뒤 첫 파일(16:01) · 옛 판이 먼저 · 그날 값이 아닌 옛 판 회사는 뺌');
+  assert.equal(officialCloses({rootDir: root, day: '2026-12-10', atlasBoard: atlas}).size, 0);
+  const dates = ['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14'];
+  // 장 중(오늘 14일 · 굴린 자료에 14일 장 중 값) — 판 날 = 옛 판 날 11일 · 오늘이 아니라 엄격하지 않음
+  const D1 = suDayOf({rootDir: root, dates, atlasBoard: atlas, codes: ['000001', '000002', '000003', '000005'], now: '2026-12-14T02:00:00Z'}); // 서울 11시
+  assert.equal(D1.upTo, '2026-12-11'); assert.equal(D1.strict, false); assert.equal(D1.official.size, 3);
+  // 옛 판이 오늘(14일)인데 정규장 종가가 덜 모임 → 앞 장날 11일
+  const atlas14 = {asOf: '2026-12-14', companies: [{code: '000002', date: '2026-12-14', close: 210}]};
+  const D2 = suDayOf({rootDir: root, dates, atlasBoard: atlas14, codes: ['000001', '000002', '000003'], now: '2026-12-14T07:20:00Z'}); // 서울 16:20
+  assert.equal(D2.upTo, '2026-12-11'); assert.equal(D2.strict, false); assert.equal(D2.official.get('000001').close, 101);
+  // 저녁 8시 뒤 — 일봉 종가가 더 바뀌지 않음 → 그날 · 엄격하지 않음(정규장 종가가 없는 회사는 일봉 값)
+  const D2b = suDayOf({rootDir: root, dates, atlasBoard: atlas14, codes: ['000001', '000002', '000003'], now: '2026-12-14T11:30:00Z'});
+  assert.equal(D2b.upTo, '2026-12-14'); assert.equal(D2b.strict, false);
+  // 오늘 정규장 종가가 다 모임 → 오늘 · 엄격(정규장 종가가 없는 회사는 그날 값을 뺌)
+  nowF('2026-12-14', '1601', {'000001': 111, '000003': 333});
+  const D3 = suDayOf({rootDir: root, dates, atlasBoard: atlas14, codes: ['000001', '000002', '000003'], now: '2026-12-14T07:20:00Z'});
+  assert.equal(D3.upTo, '2026-12-14'); assert.equal(D3.strict, true);
+  // 판 입력 — 판 날 뒤 값은 뺌 · 판 날 값은 정규장 종가 · 엄격하면 정규장 종가 없는 회사는 그날 값을 빼 늦은 회사 · 아니면 일봉 값
+  const U = {day: '2026-12-11', codes: ['000001', '000002', '000005'], kinds: KINDS, by: {g33: ['000001', '000002', '000005']}};
+  const co = c => ({k0: 0, close: [10, 11, 12, 13]});
+  const a = suInputOf(U, {dates, co, mkt: {}, upTo: D1.upTo, official: D1.official, strict: D1.strict});
+  assert.deepEqual(a.input.assets.map(x => x.prices.map(p => p.date.slice(8) + ':' + p.close).join(' ')), ['09:10 10:11 11:101', '09:10 10:11 11:200', '09:10 10:11 11:12']);
+  assert.equal(a.input.assets[0].prices.at(-1).closeBasis, 'su_now_after_1530'); assert.equal(a.input.assets[1].prices.at(-1).closeBasis, 'krx_closing_auction_1530_minute_bar');
+  assert.deepEqual(a.closes, {day: '2026-12-11', atlas: 1, now: 1, co: 1, late: 0}); assert.deepEqual(a.input.calendar.sessions, dates.slice(0, 3));
+  const b = suInputOf(U, {dates, co, mkt: {}, upTo: D3.upTo, official: D3.official, strict: D3.strict});
+  assert.deepEqual(b.input.assets.map(x => x.prices.at(-1).date.slice(8) + ':' + x.prices.at(-1).close), ['14:111', '14:210', '11:12'], '엄격 — 000005 는 14일 값을 빼 늦은 회사');
+  assert.deepEqual(b.closes, {day: '2026-12-14', atlas: 1, now: 1, co: 0, late: 1});
+  fs.rmSync(root, {recursive: true, force: true});
+});
+
+test('판 만들기 — 장 중(굴린 자료에 오늘 장 중 값)에도 판 날은 옛 판 날 · 그날 값은 옛 판 정규장 종가', async () => {
+  const R = tinyRepo({from: '2026-12-01'}), dd = path.join(R.dist, 'atlas/data'), w = (f, v) => fs.writeFileSync(f, JSON.stringify(v));
+  w(path.join(R.root, cfg.book), bookOf({'2026-12-01': R.codes})); // 12월 1일에 고른 365곳 · 켜는 날 12월 1일
+  const dates = [...R.dates, '2026-12-03']; w(path.join(dd, 'days.json'), {dates});
+  R.codes.forEach((c, i) => w(path.join(dd, 'co', c + '.json'), {k0: 0, close: dates.map((d, j) => 10000 + 100 * j + 37 * i), c: {name: '회사' + i}}));
+  w(path.join(R.dist, 'data/atlas11/view/board.json'), {schema: 'atlas11-board-1', boardId: 'board-old', asOf: '2026-12-02', companies: [{code: R.codes[1], date: '2026-12-02', close: 77777, kind: 'quality'}]});
+  const r = await buildSuView({rootDir: R.root, dist: R.dist, now: '2026-12-03T02:00:00Z'}); // 서울 12월 3일 11시(장 중)
+  const V = path.join(R.dist, 'su/data/view'), b = JSON.parse(fs.readFileSync(path.join(V, 'board.json'), 'utf8'));
+  assert.equal(b.asOf, '2026-12-02', '장 중 오늘 값을 판에 넣지 않음'); assert.equal(b.late.length, 0);
+  assert.equal(b.companies.find(c => c.code === R.codes[1]).close, 77777, '판 날 값 = 옛 판 정규장 종가');
+  assert.equal(b.companies.find(c => c.code === R.codes[0]).close, 10000 + 100 * 29, '옛 판에 없는 회사는 그날(지난 날) 일봉 값');
+  assert.deepEqual(r.closes, {day: '2026-12-02', atlas: 1, now: 0, co: 13, late: 0});
+  const p7 = JSON.parse(fs.readFileSync(path.join(V, 'p7.json'), 'utf8')); assert.deepEqual(p7.closes, r.closes);
+  fs.rmSync(R.root, {recursive: true, force: true});
 });
 
 test('설정 파일 — 규칙 p7-pool · 켜는 날 · 장부 길 · 사장님 말씀 원문', () => {

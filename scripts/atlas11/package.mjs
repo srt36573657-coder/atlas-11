@@ -72,7 +72,7 @@ export async function buildDist() {
   //   켜지지 않았거나 멈추면 옛 판(dist/data/atlas11/view)을 그대로 옮김 · 아래 셈(거래량 · 수르 · 오름 날수 · 장부 · 정산)은 모두 이 판을 씀 · ATLAS 판과 /next/ 쪽은 그대로
   const suV = await buildSuView({rootDir: root, dist});
   const suBoard = suV.board;
-  console.log(suV.active ? `손자병법 365곳 — 꾀 일곱 ${suV.day} 장날 365곳(판 ${suV.n}곳${suV.missing.length ? ' · 값 없는 곳 ' + suV.missing.length : ''})` : `손자병법 365곳 — 옛 판 그대로(${suV.why})`);
+  console.log(suV.active ? `손자병법 365곳 — 꾀 일곱 ${suV.day} 장날 365곳(판 ${suV.n}곳${suV.missing.length ? ' · 값 없는 곳 ' + suV.missing.length : ''} · 판 날 ${suV.closes?.day} 값 = 정규장 종가 ${(suV.closes?.atlas ?? 0) + (suV.closes?.now ?? 0)} · 일봉 ${suV.closes?.co ?? 0} · 늦은 곳 ${suV.closes?.late ?? 0})` : `손자병법 365곳 — 옛 판 그대로(${suV.why})`);
   // 수르 21곳(사장님 2026-11-04 15:39(+04) 「2,570여 개 중 365개를 먼저 찾아낸 뒤 그 안에서 각각 7개씩 찾아내는 구조다」 · 주문 0054 [3] 9 「21곳은 장이 끝나면 날마다 다시 세라」)
   //   매일 · 저녁 · 손 올리기가 모두 이 묶음을 거치므로 올릴 때마다 굴린 dist 자료(atlas/data · next/data)와 오늘 판(public/data/atlas11/view/board.json)으로 다시 셈
   //   셈이 멈추면 저장된 판(site/su/data/su21.json)이 그대로 실림 — 올리기는 멈추지 않음 · scripts/atlas11/next/su21.py
