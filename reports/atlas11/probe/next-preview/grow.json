@@ -7,7 +7,7 @@
  "all": true,
  "limit": null,
  "wide": 10,
- "at": "2026-12-12T13:46:05.391Z",
+ "at": "2026-12-12T15:09:04.138Z",
  "shard": "all/3",
  "units": {
   "total": 2569,
@@ -35,17 +35,17 @@
  "seconds": 70,
  "secondsSum": 208,
  "time": {
-  "old": 171,
-  "new": 173.9,
+  "old": 172.7,
+  "new": 172.2,
   "wall": 69.5,
   "wallSum": 208.2,
   "opensOld": 7684,
   "opensNew": 10286,
-  "oldPct": 82.1,
-  "oldShare": 49.6
+  "oldPct": 82.9,
+  "oldShare": 50.1
  },
  "net": {
-  "req": 2684,
+  "req": 5280,
   "retry": 0,
   "waitSec": 0,
   "why": {},
@@ -66,7 +66,7 @@
   "회사": 2557,
   "oldSnap": {
    "use": false,
-   "why": "기준값 파일 없음",
+   "why": "바뀐 파일 1개(/atlas/data/core.json)",
    "made": null,
    "inputs": 2596,
    "reads": 2557,
