@@ -1997,19 +1997,20 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
 { // ㊵ 주문 1125-2019(사장님 2026-11-25(서울) 20:19 「한사장 화이팅 힘내! 첫페이지에 너어라 1시간이내에 해」) — 첫 화면(「오늘」) 맨 위 응원 한 줄
   //   글 바꿈 주문 1203-0509(사장님 2026-12-03(서울) 05:09 「한사장 힘내 된다 한다 알겠지? 로 변경한다 20분 안에」) — 옛 글 「한사장 화이팅 힘내!」 0
   //   글 그대로 「한사장 힘내 된다 한다 알겠지?」 · 360 · 390 넓이 한 줄 · 320 넓이는 두 줄까지(새 글이 길어 글 17 넘게로는 한 줄에 안 들어감 · 띄어쓰기에서만 꺾임) · 하나만 · 머리 줄 바로 아래 · 지금 시장 한 줄 바로 위 · 별 모양 · 글 17 넘게 · 높이 48 넘게 · 가로 넘침 0 · 화면 오류 0 · 다른 쪽(꾀)에는 없음 · 320 · 360 · 390 넓이
-  const W = '㊵ ', WANT = '한사장 힘내 된다 한다 알겠지?';
+  //   글 바꿈 주문 1212-2216(사장님 2026-12-12(서울) 22:16 「한사장 힘내를 석렬아 좆되지마로 변경해」 · 22:19 「응」) — 옛 글 「한사장 힘내 된다 한다 알겠지?」 0 · 새 글 그대로
+  const W = '㊵ ', WANT = '석렬아 좆되지마 된다 한다 알겠지?', OLD = ['한사장 화이팅 힘내!', '한사장 힘내 된다 한다 알겠지?'];
   for (const width of [320, 360, 390]) {
     const ctx = await browser.newContext({viewport: {width, height: 780}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
     const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
     await open(p, '#/');
     await p.waitForSelector('#su main > section.sj-jh > .sj-cheer', {timeout: 20000}).catch(() => {}); // 잡스 판(주문 1128-0755) — 응원 한 줄은 첫 화면 맨 위 「오늘」 큰 제목 바로 아래
-    const g = await p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), m = document.querySelectorAll('#su main > section.sj-jh > .sj-cheer'), e = m[0], q = e?.querySelector('p.sj-cheerp'), r = e?.getBoundingClientRect(), i = e?.querySelector('i.sj-cheeri');
-      return {n: m.length, all: document.querySelectorAll('#su .sj-cheer').length, t: t(q), role: e?.getAttribute('role'), prev: !!e?.previousElementSibling?.matches('h1.sj-jht'), next: !!e?.parentElement && e.parentElement === e.parentElement.parentElement?.firstElementChild,
+    const g = await p.evaluate(O => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), m = document.querySelectorAll('#su main > section.sj-jh > .sj-cheer'), e = m[0], q = e?.querySelector('p.sj-cheerp'), r = e?.getBoundingClientRect(), i = e?.querySelector('i.sj-cheeri');
+      return {old: O.filter(o => (document.body?.textContent ?? '').includes(o)).length, n: m.length, all: document.querySelectorAll('#su .sj-cheer').length, t: t(q), role: e?.getAttribute('role'), prev: !!e?.previousElementSibling?.matches('h1.sj-jht'), next: !!e?.parentElement && e.parentElement === e.parentElement.parentElement?.firstElementChild,
         shape: !!i && i.getAttribute('aria-hidden') === 'true' && i.getBoundingClientRect().width >= 16, fs: q ? parseFloat(getComputedStyle(q).fontSize) : 0, h: r ? Math.round(r.height) : 0, inW: !!r && r.left >= -0.5 && r.right <= innerWidth + 0.5,
-        lines: q ? Math.round(q.getBoundingClientRect().height / parseFloat(getComputedStyle(q).lineHeight)) : 0, over: document.documentElement.scrollWidth - innerWidth}; });
-    check(g.n === 1 && g.all === 1 && g.t === WANT && g.role === 'note' && g.prev && g.next && g.shape && g.fs >= 16.95 && g.h >= 47.5 && g.inW && (width === 320 ? g.lines >= 1 && g.lines <= 2 : g.lines === 1) && g.over <= 0 && !errs.length,
-      W + width + ' — 「' + WANT + '」 · 하나 · 첫 화면 맨 위 「오늘」 바로 아래(잡스 판) · 별 · ' + (width === 320 ? '두 줄까지(320 넓이는 새 글이 한 줄에 안 들어감 · 주문 1203-0509)' : '한 줄') + ' · 글 17 넘게 · 높이 48 넘게 · 넘침 0 · 오류 0', JSON.stringify({...g, errs: errs.slice(0, 2)}));
+        lines: q ? Math.round(q.getBoundingClientRect().height / parseFloat(getComputedStyle(q).lineHeight)) : 0, over: document.documentElement.scrollWidth - innerWidth}; }, OLD);
+    check(g.old === 0 && g.n === 1 && g.all === 1 && g.t === WANT && g.role === 'note' && g.prev && g.next && g.shape && g.fs >= 16.95 && g.h >= 47.5 && g.inW && (width === 320 ? g.lines >= 1 && g.lines <= 2 : g.lines === 1) && g.over <= 0 && !errs.length,
+      W + width + ' — 「' + WANT + '」 · 옛 글 0 · 하나 · 첫 화면 맨 위 「오늘」 바로 아래(잡스 판) · 별 · ' + (width === 320 ? '두 줄까지(320 넓이는 새 글이 한 줄에 안 들어감 · 주문 1203-0509)' : '한 줄') + ' · 글 17 넘게 · 높이 48 넘게 · 넘침 0 · 오류 0', JSON.stringify({...g, errs: errs.slice(0, 2)}));
     if (width === 360) { await open(p, '#/k'); await p.waitForSelector('#su main.sj-page', {timeout: 15000}).catch(() => {}); const k = await p.evaluate(() => document.querySelectorAll('#su .sj-cheer').length); check(k === 0, W + '꾀 쪽에는 응원 한 줄이 없음(첫 화면 맨 위만)', String(k)); }
     await ctx.close();
   }
