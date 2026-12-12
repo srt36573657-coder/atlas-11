@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-kakao-1",
- "at": "2026-12-12T07:16:11.850Z",
+ "at": "2026-12-12T07:42:38.536Z",
  "base": "http://127.0.0.1:8826",
  "all": true,
  "limit": null,
@@ -22,7 +22,7 @@
    }
   }
  },
- "seconds": 120,
+ "seconds": 124,
  "counts": {
   "routes": 241,
   "rows": 5813,
