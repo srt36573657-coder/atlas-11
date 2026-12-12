@@ -2423,6 +2423,11 @@ html.sj-on #su main.sj-page[data-page="sonja"] > footer.sj-end > .sj-enough { di
 html.sj-on #su main.sj-page[data-page="sonja"] ~ nav.sj-dock { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
 html.sj-on #su main.sj-page[data-page="sonja"] ~ nav.sj-dock a.sj-next { min-height: 48px; padding-block: 2px; }
 html.sj-on #su main.sj-page[data-page="sonja"] > .sj-jh > .sj-cheer { min-height: 48px; padding-block: 4px; } /* 응원 칸 높이 48(검사 ㊵) */
+/* 주문 1212-2216 — 응원 글이 길어져(「석렬아 좆되지마 된다 한다 알겠지?」) 390 넓이에서 「오늘」 옆에 안 들어가 한 줄 아래로 내려가며 첫 쪽이 두 화면을 17 넘음
+   → 글 19 → 17(--j4-small · 글 17 아래 없음) · 칸 옆 틈 12 → 8 · 별 22 → 18 · 별과 글 사이 12 → 8 — 390 넓이 「오늘」 옆 남는 자리 290 안(칸 약 274) · 360 · 320 은 예전처럼 다음 줄 한 줄 */
+#su#su main.sj-page[data-page="sonja"] > .sj-jh > .sj-cheer { column-gap: 8px; padding-inline: 8px; }
+#su#su main.sj-page[data-page="sonja"] > .sj-jh > .sj-cheer > .sj-cheeri { width: 18px; height: 18px; }
+#su#su main.sj-page[data-page="sonja"] > .sj-jh > .sj-cheer > .sj-cheerp { font-size: var(--j4-small); }
 html.sj-on #su main.sj-page[data-page="sonja"] { padding-bottom: 0; }
 html.sj-on #su main.sj-page[data-page="sonja"] > footer.sj-end { padding-block: 8px; }
 html.sj-on #su main.sj-page[data-page="sonja"] ~ nav.sj-dock { padding-top: 2px; }
