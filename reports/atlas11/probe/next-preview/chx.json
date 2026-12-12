@@ -1,24 +1,24 @@
 {
  "schema": "atlas11-next-chx-1",
- "at": "2026-12-12T06:00:57.128Z",
+ "at": "2026-12-12T06:39:00.982Z",
  "base": "http://127.0.0.1:8826",
  "asOf": "2026-12-11",
  "pages": 87,
  "of": 87,
  "widthPages": 87,
  "full": true,
- "seconds": 198,
+ "seconds": 189,
  "time": {
-  "old": 162.9,
-  "new": 25.4,
-  "wall": 197.9,
+  "old": 159.6,
+  "new": 20,
+  "wall": 188.7,
   "opensOld": 698,
   "opensNew": 703,
-  "oldPct": 82.3,
-  "oldShare": 86.5
+  "oldPct": 84.6,
+  "oldShare": 88.9
  },
  "net": {
-  "req": 2,
+  "req": 17,
   "retry": 0,
   "waitSec": 0,
   "why": {},
@@ -41,7 +41,7 @@
   "맞댄 화면": 174,
   "oldSnap": {
    "use": false,
-   "why": "기준값 파일 없음",
+   "why": "바뀐 파일 3개(/atlas/data/core.json · /atlas/data/surge.json · /atlas/data/home.json)",
    "made": null,
    "inputs": 15,
    "reads": 174,
