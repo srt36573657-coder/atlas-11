@@ -460,7 +460,8 @@ const RULES = [
   [new RegExp(`^지금 값 (${W})$`), (m, w) => `Price now ${w}`], // 들고 있는 줄 · 그때 값 날
   [new RegExp(`^지금 값 · 한 주 (${W})$`), (m, w) => `Price now · ${w} per share`],
   [new RegExp(`^맨 위 ${MD}은 ${HM} 값이에요\\. 장이 끝난 뒤 마지막 값으로 바뀌어요\\.$`), (m, d, ap, h, mm) => `The top day, ${d}, uses the ${tmEn(ap, h, mm)} price. It switches to the closing price after the market closes.`],
-  [/^분야 (\d+)개로 나눴어요\. 분야는 가나다 차례예요\.$/, (m, n) => `Split into ${plural(n, 'industry', 'industries')}, in Korean alphabetical order.`], // 멈춤 탭 365곳 업종별(주문 1202-1015)
+  [/^분야 (\d+)개로 나눴어요\. 분야는 가나다 차례예요\.$/, (m, n) => `Split into ${plural(n, 'industry', 'industries')}, in Korean alphabetical order.`],
+  [new RegExp(`^꾀 (일곱으로|\\d+개로) 나눴어요\\. ${MD} 오후 2(?:시|:00)에 고른 곳이에요\\.$`), (m, n, d) => `Split into ${n === '일곱으로' ? 'the seven stratagems' : plural(n.replace(/\\D/g, ''), 'stratagem', 'stratagems')}. Picked at 2 p.m. on ${d}.`], // 멈춤 탭 꾀 일곱 묶음(주문 1212-1409 · su-stop365-core.js stopMean7) // 멈춤 탭 365곳 업종별(주문 1202-1015)
   [new RegExp(`^${MD}과 같아요\\.$`), (m, d) => `Same as ${d}.`],
   [/^(?:1년|지난 (\d+)번 장날) 동안 가장 낮을 때 (₩[\d,]+)$/, (m, n, w) => `${n ? 'Last ' + n + ' trading days' : '1 year'}: lowest ${w}`],
   [/^가장 높을 때 (₩[\d,]+)$/, (m, w) => `highest ${w}`],

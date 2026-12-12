@@ -103,13 +103,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--live', required=True); ap.add_argument('--repo', required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--sims', type=int, default=SIMS)
+    ap.add_argument('--board', default=None)   # 주문 1212-1409 — 손자병법 판(꾀 일곱 새 365곳) · 없으면 옛 판
     ap.add_argument('--vol', default=None)   # 주문 1130-1128 — 네이버 일봉 [날, 종가, 거래량](su21_vol.mjs · 올리기 작업만 · 720날) → 거래량 꾀 다섯도 셈 · 없으면 그 다섯은 「자료 없음」
     A = ap.parse_args()
     sys.path.insert(0, os.path.join(A.repo, 'scripts/atlas11/next'))
     import su21_s36 as S36, su21_sun as SUN
     J = lambda p: json.load(open(p, encoding='utf-8'))
     st = time.time()
-    b = J(os.path.join(A.repo, 'public/data/atlas11/view/board.json')); B = {c['code']: c for c in b['companies']}
+    b = J(A.board or os.path.join(A.repo, 'public/data/atlas11/view/board.json')); B = {c['code']: c for c in b['companies']} # --board = 손자병법 판(주문 1212-1409)
     DATES = J(os.path.join(A.live, 'atlas/data/days.json'))['dates']
     cond = J(os.path.join(A.live, 'atlas/data/cond.json')); cap = {c: cond['co']['cap'][k] for k, c in enumerate(cond['co']['c'])}
     CODES = sorted(B); IXN = sorted(set(B[c]['group']['label'] for c in CODES)); IXI = {nm: i for i, nm in enumerate(IXN)}

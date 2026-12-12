@@ -42,9 +42,9 @@ const SETW = ['이김', '맞섬', '공격', '혼란', '연합', '패배'], ORD4 
 const NF = new Intl.NumberFormat('ko-KR');
 const coUrl = c => '/atlas/data/co/' + c + '.json';
 /** 회사 쪽 새 판 자료(주문 1130-1243 · D04 ②) — 365곳만 있음 · 판 목록(manifest files)에 있는 회사만 받음(없는 회사에 404 를 부르지 않음) · co 값의 날짜 = days.json */
-const DAYS_URL = '/atlas/data/days.json', VIEW_MF = '/data/atlas11/view/manifest.json';
+const DAYS_URL = '/atlas/data/days.json', VIEW_DIR = '/su/data/view/', VIEW_MF = VIEW_DIR + 'manifest.json'; // 손자병법 판(꾀 일곱 새 365곳 · 주문 1212-1409)
 const viewOf = async (get, code) => { const mf = await Promise.resolve(get(VIEW_MF)).catch(() => null), key = 'stocks/' + code + '.json';
-  return mf?.files && typeof mf.files === 'object' && Object.hasOwn(mf.files, key) ? Promise.resolve(get('/data/atlas11/view/' + key)).catch(() => null) : null; };
+  return mf?.files && typeof mf.files === 'object' && Object.hasOwn(mf.files, key) ? Promise.resolve(get(VIEW_DIR + key)).catch(() => null) : null; };
 /** 새 판 manifest — 바뀔 묶음(universeNext) · 지금 묶음(universeSet)의 빈자리 채우기 줄을 회사 쪽 알림이 씀(주문 1202-0214) · 같은 manifest 를 한 번만 받음(get 은 주소마다 한 번) */
 const mfOf = async get => (await Promise.resolve(get(VIEW_MF)).catch(() => null)) ?? null;
 

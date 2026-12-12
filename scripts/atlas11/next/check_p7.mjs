@@ -76,6 +76,9 @@ export function p7Data(P) {
         B(T3.length === Math.min(CK7.three, E.length) && T3.every(c => codes.includes(c)) && same([...T3].sort(), lots.filter(x => x.d === last && x.k === k).map(x => x.c).sort()), k + ' 3곳 = 산 회사 ' + JSON.stringify(T3));
       }
       B(CK7.kinds.reduce((a, k) => a + (F.eleven?.[k]?.length ?? 0), 0) <= F.pool, '11곳들은 365곳 안');
+      // 꾀마다 365곳(주문 1212-1409) — 꾀 일곱 모두 · 번호 겹침 없음 · 합 = 365곳 수 · 11곳은 그 꾀의 365곳 안
+      const PK = F.poolK, allK = CK7.kinds.flatMap(k => (Array.isArray(PK?.[k]) ? PK[k] : []));
+      B(!!PK && CK7.kinds.every(k => Array.isArray(PK[k])) && allK.length === F.pool && new Set(allK).size === allK.length && CK7.kinds.every(k => (F.eleven?.[k] ?? []).every(x => PK[k].includes(x.c))), '꾀마다 365곳 ' + JSON.stringify(CK7.kinds.map(k => PK?.[k]?.length ?? null)));
     }
   }
   // 화면 글(이 검사가 만듦) — 한눈에 판(주문 1212-0402): 큰 한 줄 = 한 일 · 다섯 장날 곧은 선 · 꾀마다 산 회사가 늘 보임(회사마다 번 돈 · 산 값 → 지금) · 꾀마다 작은 접이(날마다 · 고른 11곳)

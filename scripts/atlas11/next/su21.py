@@ -18,10 +18,11 @@ ap.add_argument('--mc365', action='store_true') # 몬테카를로를 365곳 모�
 ap.add_argument('--top3', action='store_true') # 42칸 1등 · 2등 · 3등 — 몬테카를로 1억 번 · 소거 1억 번(올릴 때 · 주문 1422 · 지난 판 다시 세기는 빼고)
 ap.add_argument('--no-sun', action='store_true') # 주문 1114-0922 — 손자병법 형세(지난 날 꾀 다시 세기 · 20초 남짓)를 건너뜀(지난 판 다시 세기 su21_replay 만)
 ap.add_argument('--now', default=None) # 주문 1118-1239 — 지금 시장(reports/atlas11/su-now/latest.json · su_now.mjs) · 장중이면 땅을 그때 값으로 다시 가리고 첫 화면에 지수 · 사고판 돈
+ap.add_argument('--board', default=None) # 주문 1212-1409 — 손자병법 판(꾀 일곱 새 365곳 · dist/su/data/view/board.json) · 없으면 옛 판(public/data/atlas11/view/board.json)
 ap.add_argument('--vol', default=None) # 주문 1113-2033 · 1113-2224 — 네이버 일봉 [날, 종가, 거래량](su21_vol.mjs · 올리기 작업만) → 서른여섯 꾀 가운데 거래량 다섯
 A = ap.parse_args()
 J = lambda p: json.load(open(p, encoding='utf-8'))
-b = J(A.repo + '/public/data/atlas11/view/board.json')
+b = J(A.board or (A.repo + '/public/data/atlas11/view/board.json')) # --board = 손자병법 판(꾀 일곱 새 365곳 · 주문 1212-1409 · lib/atlas11/su-universe.mjs) · 없으면 옛 판
 mkt = J(A.live + '/atlas/data/mkt.json'); MK = mkt['companies']
 tco = J(A.live + '/next/data/theme-co.json')['co']
 th = J(A.live + '/next/data/theme.json')

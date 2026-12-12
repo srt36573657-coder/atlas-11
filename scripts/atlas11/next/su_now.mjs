@@ -16,6 +16,7 @@ import path from 'node:path';
 import {makeFetcher} from '../collect_context.mjs';
 import {SU_NOW_SCHEMA, NOW_IDX, NOW_URLS, kstOf, parseIndexNow, parseIndexFlows, parseStockNow, openAt} from '../../../lib/atlas11/su-now.mjs';
 import {p7Codes} from './su_pick7.mjs';
+import {suCodes} from '../../../lib/atlas11/su-universe.mjs'; // 손자병법 365곳 = 꾀 일곱 새 365곳(주문 1212-1409)
 
 const arg = (name, argv = process.argv) => { const i = argv.indexOf(name); return i < 0 ? null : argv[i + 1]; };
 async function pool(items, n, fn) { const out = new Array(items.length); let i = 0; await Promise.all(Array.from({length: Math.min(n, items.length)}, async () => { while (i < items.length) { const k = i++; out[k] = await fn(items[k], k); } })); return out; }
@@ -24,8 +25,9 @@ export async function collectNow({now = new Date().toISOString(), rootDir = proc
   const k = kstOf(now); if (!k) throw new Error('BAD_NOW');
   const {get} = fetcher ?? makeFetcher({fixtures, retries: 1});
   const board = JSON.parse(await fs.readFile(path.join(rootDir, 'public/data/atlas11/view/board.json'), 'utf8'));
+  const su = await suCodes(rootDir, k.day); // 켜졌으면 꾀 일곱 장부에서 오늘까지 봉한 가장 늦은 장날의 365곳 · 아니면 옛 판 회사(주문 1212-1409)
   let p7 = null; try { p7 = JSON.parse(await fs.readFile(path.join(rootDir, 'reports/atlas11/su21/pick7.json'), 'utf8')); } catch { /* 꾀 일곱 장부가 없으면 판 회사만 */ }
-  const all = [...new Set([...(board.companies ?? []).map(c => c.code), ...p7Codes(p7)])].filter(c => /^\d{6}$/.test(c)).sort(), list = codes ? all.filter(c => codes.includes(c)) : all; // + 꾀 일곱 새 장부가 산 곳(주문 1211-0150 — 지금 값)
+  const all = [...new Set([...su.codes, ...p7Codes(p7)])].filter(c => /^\d{6}$/.test(c)).sort(), list = codes ? all.filter(c => codes.includes(c)) : all; // + 꾀 일곱 새 장부가 산 곳(주문 1211-0150 — 지금 값)
   const errors = [], index = {}, flows = {};
   for (const s of NOW_IDX) {
     const r = await get(NOW_URLS.index(s));
@@ -39,7 +41,7 @@ export async function collectNow({now = new Date().toISOString(), rootDir = proc
   const n = Object.keys(p).length;
   if (idxToday && n < list.length * 0.8) errors.push({kind: 'prices', key: 'board', error: 'FEW_PRICES', n, of: list.length});
   return {schema: SU_NOW_SCHEMA, at: now, day: k.day, hm: k.hm, open: openAt(k, idxToday), idxToday, index, flows,
-    prices: {day: k.day, board: board.asOf ?? null, n, of: list.length, p: Object.fromEntries(Object.keys(p).sort().map(c => [c, p[c]]))},
+    prices: {day: k.day, board: board.asOf ?? null, ...(su.active ? {su: 'p7-' + su.day} : {}), n, of: list.length, p: Object.fromEntries(Object.keys(p).sort().map(c => [c, p[c]]))},
     errors, src: {index: NOW_URLS.index('{KOSPI|KOSDAQ}'), flows: NOW_URLS.flows('{KOSPI|KOSDAQ}'), stock: NOW_URLS.stock('{번호}'), unit: '사고판 돈은 억 원 · 시장 전체 · 그날 값은 잠정'}};
 }
 
