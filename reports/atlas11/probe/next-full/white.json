@@ -1,6 +1,6 @@
 {
  "schema": "golttori-check-white-1",
- "at": "2026-12-11T21:29:13.343Z",
+ "at": "2026-12-12T08:28:59.118Z",
  "base": "https://aaa7377.com",
  "mock": null,
  "counts": {
@@ -15,7 +15,7 @@
    "blocks": {
     "ess": 5843,
     "find": 776,
-    "today": 3800,
+    "today": 3812,
     "gdr": 5137,
     "all": 5573
    },
@@ -219,7 +219,7 @@
    "blocks": {
     "ess": 5720,
     "find": 776,
-    "today": 3800,
+    "today": 3812,
     "gdr": 5137,
     "all": 5573
    },
@@ -667,17 +667,14 @@
    }
   },
   "speed": {
-   "lcp": 1324,
+   "lcp": 1240,
    "inp": 32,
-   "cls": 0.016
+   "cls": 0.003
   }
  },
  "net": {
-  "retry": 3,
-  "why": {
-   "HTTP 403": 1,
-   "열기 실패": 2
-  }
+  "retry": 0,
+  "why": {}
  },
  "ok": true,
  "enforced": true
