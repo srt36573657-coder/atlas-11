@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {stopGroups, stopMean, STOP_T, STOP365_URL, STOP365_HASH, STOP365_P7, STOP7_T, stopMean7, stopGroups7, p7Fits} from '../../site/su/su-stop365-core.js';
+import {stopGroups, stopMean, STOP_T, STOP365_URL, STOP365_HASH, STOP365_P7, STOP7_T, stopMean7, stopGroups7, p7Fits, STOP5_T, BANDS, bandOf, hmKo, critDate, critFunnel, regText, monthOf, monthText, sparkPts, stopRows7, stopPass, indList, shownText} from '../../site/su/su-stop365-core.js';
 import {NAME as NM36} from '../../site/su/su-sonja-36.js';
 import {EX} from '../../site/su/su-en-dict.js';
 
@@ -80,4 +80,49 @@ test('꾀 일곱 묶음(주문 1212-1409 · 「멈춤 탭 목록을 새 365곳�
   assert.equal(stopMean7(7, '2026-12-11'), '꾀 일곱으로 나눴어요. 12월 11일 오후 2시에 고른 곳이에요.'); assert.equal(stopMean7(6, '2026-12-14'), '꾀 6개로 나눴어요. 12월 14일 오후 2시에 고른 곳이에요.');
   for (const s of [STOP7_T.jump, STOP7_T.jump0, STOP7_T.order]) assert.equal(typeof EX[s], 'string', '영어판 짝 — ' + s);
   assert.ok(src('su-en.js').includes('^꾀 (일곱으로|\\\\d+개로) 나눴어요\\\\. ${MD} 오후 2(?:시|:00)에 고른 곳이에요\\\\.$'), '꾀 수 글 영어판 틀');
+});
+
+test('멈춤 탭 다섯(주문 1213-0828 · 「어떤 기준에 올렸는지 기록 · 등록한 날짜 · 각 종목마다 꺾은선 한 달 · 필터 5개 가격대 업종 상승 하락 상승할 듯」) — 셈', () => {
+  // 고른 기준 · 등록한 날
+  const how = {day: '2026-12-11', hm: '14:00', all: 2557, priced: 2444, in: 750, n: 365};
+  assert.equal(hmKo('14:00'), '오후 2시'); assert.equal(hmKo('09:05'), '오전 9시 5분'); assert.equal(hmKo('12:00'), '오후 12시'); assert.equal(hmKo('x'), null);
+  assert.equal(critDate(how), '12월 11일 오후 2시 값으로 골라 등록했어요.');
+  assert.equal(critFunnel(how), '2,557곳 → 1만 원 넘는 곳 750곳 → 꾀 일곱에 가까운 365곳');
+  assert.equal(critDate({...how, hm: null}), null); assert.equal(critFunnel({...how, in: null}), null);
+  assert.equal(regText('2026-12-14'), '12월 14일 등록'); assert.equal(regText(null), null);
+  // 가격대 넷 — [아래, 위)
+  assert.deepEqual(BANDS.map(b => b.label), ['3만 원 아래', '3만~10만 원', '10만~30만 원', '30만 원 넘게']);
+  assert.deepEqual([12000, 29999, 30000, 99999, 100000, 299999, 300000, 1e7, 0, NaN].map(bandOf), ['b1', 'b1', 'b2', 'b2', 'b3', 'b3', 'b4', 'b4', null, null]);
+  // 한 달 꺾은선 — 처음과 끝 견줌
+  assert.deepEqual(monthOf([100, 90, 120]), {c: [100, 90, 120], d: 20, mv: 'up'}); assert.equal(monthOf([100, 110, 95]).mv, 'dn'); assert.equal(monthOf([100, 120, 100]).mv, 'eq');
+  assert.equal(monthOf([100]), null); assert.equal(monthOf([100, null]), null); assert.equal(monthOf(null), null);
+  assert.equal(monthText(11700), '한 달 +11,700원'); assert.equal(monthText(-9800), '한 달 −9,800원'); assert.equal(monthText(0), '한 달 그대로');
+  const sp = sparkPts([10, 20, 15], 120, 40, 4);
+  assert.equal(sp.pts, '4,36 60,4 116,20'); assert.deepEqual(sp.end, [116, 20]); assert.equal(sparkPts([5, 5, 5]).pts.split(' ').length, 3);
+  // 줄 자료 · 골라 보기
+  const board = {companies: [{code: '000001', close: 25000, c: [20000, 25000], sector: '정밀화학'}, {code: '000002', close: 150000, c: [160000, 150000], group: {label: 'IT서비스'}}, {code: '000003', close: 50000, c: [50000, 50000], sector: '정밀화학'}, {code: 'bad'}]};
+  const p7 = {reg: {'000001': '2026-12-11', '000002': '2026-12-14'}, eleven: ['000002']};
+  const R = stopRows7(board, p7);
+  assert.deepEqual([...R.keys()], ['000001', '000002', '000003']);
+  assert.deepEqual(R.get('000002'), {close: 150000, band: 'b3', month: {c: [160000, 150000], d: -10000, mv: 'dn'}, ind: '정보 기술 서비스', reg: '2026-12-14', p7: true});
+  assert.equal(R.get('000003').reg, null);
+  const pass = f => [...R.entries()].filter(([, r]) => stopPass(r, f)).map(([c]) => c);
+  assert.deepEqual(pass({}), ['000001', '000002', '000003']); assert.deepEqual(pass({band: 'b1'}), ['000001']); assert.deepEqual(pass({ind: '정밀화학'}), ['000001', '000003']);
+  assert.deepEqual(pass({mv: 'up'}), ['000001']); assert.deepEqual(pass({mv: 'dn'}), ['000002']); assert.deepEqual(pass({mv: 'p7'}), ['000002']); assert.deepEqual(pass({band: 'b2', mv: 'up'}), []);
+  assert.deepEqual(indList(R), ['정밀화학', '정보 기술 서비스']); assert.equal(shownText(365), '365곳이 보여요.');
+});
+
+test('멈춤 탭 다섯 — 글 쉬운 말 · 쓰지 않을 말 0 · 영어판 짝 · 화면 틀(인라인 꾸밈 0 · 빨강 = 오름 · 파랑 = 내림만)', () => {
+  const fixed = [STOP5_T.crit, STOP5_T.again, STOP5_T.flt, STOP5_T.band, STOP5_T.all, ...BANDS.map(b => b.label), STOP5_T.p7, STOP5_T.reset, STOP5_T.none, STOP5_T.mvSay, STOP5_T.p7Say, STOP5_T.key, '한 달 그대로'];
+  for (const t of [...fixed, STOP5_T.up, STOP5_T.dn, STOP5_T.ind]) {
+    assert.doesNotMatch(t, /[A-Za-z%]|전망|예측|추천|매수|매도|사세요|사라|유망|신호|기회|확률/, t);
+    for (const s of t.split(/(?<=[.?])\s+/)) { assert.ok(s.replace(/\s/g, '').length <= 35, '한 문장 35자 — ' + s); assert.ok((s.match(/\d+/g) ?? []).length <= 3, s); }
+  }
+  for (const t of fixed) assert.equal(typeof EX[t], 'string', '영어판 짝 — ' + t);
+  const en = src('su-en.js');
+  for (const k of ['값으로 골라 등록했어요', '꾀 일곱에 가까운 ([\\d,]+)곳', '곳이 보여요', '^한 달 ([+−])', ' 등록$']) assert.ok(en.includes(k), '영어판 틀 — ' + k);
+  const why = src('su-why.js'), css = src('su-sonja.css');
+  assert.doesNotMatch(why.slice(why.indexOf('export async function vStop365'), why.indexOf('/* ── 내 공책')), /style:/, '인라인 꾸밈 0');
+  assert.match(css, /\.su-spk\[data-mv="up"\] polyline \{ stroke: #D32F2F; \}/); assert.match(css, /\.su-spk\[data-mv="dn"\] polyline \{ stroke: #1565C0; \}/);
+  assert.match(css, /\.su-scomv\[data-mv="up"\] \{ color: #D32F2F; \}/); assert.match(css, /\.su-scomv\[data-mv="dn"\] \{ color: #1565C0; \}/);
 });

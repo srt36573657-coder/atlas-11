@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {suUniverseOf, suInputOf, suP7Of, buildSuView, suCodes, loadSuUniverse, officialCloses, suDayOf, SU_U_CONFIG} from '../../lib/atlas11/su-universe.mjs';
+import {suUniverseOf, suInputOf, suP7Of, buildSuView, suCodes, loadSuUniverse, officialCloses, suDayOf, suMetaOf, SU_U_CONFIG} from '../../lib/atlas11/su-universe.mjs';
 
 const KINDS = ['g33', 'g23', 'g25', 'g31', 'g10', 'g05', 'g11'];
 const cfg = {schema: 'atlas11-su-universe-1', rule: 'p7-pool', from: '2026-12-12', book: 'reports/atlas11/su21/pick7.json'};
@@ -137,4 +137,16 @@ test('설정 파일 — 규칙 p7-pool · 켜는 날 · 장부 길 · 사장님 
   const c = JSON.parse(fs.readFileSync(path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..', SU_U_CONFIG), 'utf8'));
   assert.equal(c.rule, 'p7-pool'); assert.match(c.from, /^\d{4}-\d{2}-\d{2}$/); assert.equal(c.book, 'reports/atlas11/su21/pick7.json'); assert.equal(c.order.id, '1212-1409');
   assert.ok(c.order.text[0].includes('예전거 지우고 이번 새로운 365개로 올려'));
+});
+
+test('등록한 날 · 고른 기준 · 오를 듯한 곳(주문 1213-0828) — 장부 장날 차례로 처음 든 날 · 그 장날 기준 숫자 · 꾀마다 11곳', () => {
+  const book = {days: {
+    '2026-12-11': {pool: [{c: '000001', k: 'g33'}, {c: '000002', k: 'g23'}], hm: '14:00', universe: {all: 2557, priced: 2444, in: 750}, eleven: {g33: [{c: '000001'}]}},
+    '2026-12-14': {pool: [{c: '000002', k: 'g23'}, {c: '000003', k: 'g25'}], hm: '14:00', universe: {all: 2558, priced: 2450, in: 760}, eleven: {g23: [{c: '000002'}], g25: [{c: '000003'}, {c: '999999'}]}},
+    '2026-12-15': {pool: [{c: '000004', k: 'g33'}]}}};
+  const M = suMetaOf({day: '2026-12-14', codes: ['000002', '000003']}, book);
+  assert.deepEqual(M.reg, {'000002': '2026-12-11', '000003': '2026-12-14'}, '000002 는 11일에 처음 · 15일 장부는 보지 않음');
+  assert.deepEqual(M.how, {day: '2026-12-14', hm: '14:00', all: 2558, priced: 2450, in: 760, n: 2});
+  assert.deepEqual(M.eleven, ['000002', '000003'], '365곳 밖(999999)은 뺌');
+  assert.deepEqual(suMetaOf({day: '2026-12-11', codes: []}, null), {reg: {}, how: {day: '2026-12-11', hm: null, all: null, priced: null, in: null, n: 0}, eleven: []});
 });
