@@ -1,5 +1,5 @@
 {
- "sec": 65,
+ "sec": 52,
  "quick": false,
  "accept": {
   "css": {
@@ -44,12 +44,21 @@
   "tapsAll": {
    "now": 23
   },
+  "block": {
+   "blocked": 0,
+   "held": 0,
+   "lines": 0,
+   "ok": 0,
+   "bad": [],
+   "sample": [],
+   "sec": 0
+  },
   "fontSizesPerScreenMax": 5,
   "leftEdgesPerScreenMax": 3,
   "leftScreens": 113
  },
  "timing": {
-  "flowMs": 980,
+  "flowMs": 857,
   "taps": 23,
   "qTaps": 22,
   "qTapsOneTap1018": 11

@@ -1,9 +1,9 @@
 {
  "schema": "su-check-1",
- "at": "2026-12-13T09:16:12.177Z",
+ "at": "2026-12-13T11:32:19.353Z",
  "base": "http://127.0.0.1:8826",
  "counts": {
-  "pass": 964,
+  "pass": 965,
   "fail": 0
  },
  "fails": [],
@@ -97,9 +97,9 @@
    "주식"
   ],
   "speed": {
-   "lcp": 2432,
+   "lcp": 2464,
    "cls": 0.405,
-   "pic": 2428
+   "pic": 2459
   },
   "white": {
    "light #/": {
@@ -1039,6 +1039,28 @@
     "ns": 273,
     "ne": 0,
     "big": 0
+   }
+  },
+  "block": {
+   "blocked": 0,
+   "held": 0,
+   "lines": 0,
+   "ok": 0,
+   "bad": [],
+   "sample": [],
+   "sec": 0
+  },
+  "net": {
+   "req": 98,
+   "retry": 0,
+   "waitSec": 0,
+   "why": {},
+   "cut": 0,
+   "page": {
+    "retry": 0,
+    "waitSec": 0,
+    "blocked": 0,
+    "why": {}
    }
   }
  },
