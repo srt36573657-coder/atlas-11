@@ -1,12 +1,12 @@
 {
  "schema": "atlas11-next-full-1",
- "at": "2026-12-13T10:33:47.485Z",
+ "at": "2026-12-13T12:49:39.733Z",
  "base": "https://aaa7377.com",
  "mode": "live",
  "ref": "main",
- "sha": "e247ef25b8c240c955ce73546a0079aadea0336e",
- "run": 49094977598,
- "wallSeconds": 2522,
+ "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec",
+ "run": 49107386640,
+ "wallSeconds": 2636,
  "pages": [
   {
    "name": "cal",
@@ -20,26 +20,26 @@
    "code": 0,
    "seconds": 191,
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   },
   {
    "name": "co",
    "code": 0,
-   "seconds": 1105,
+   "seconds": 823,
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   },
   {
    "name": "cond",
    "code": 0,
-   "seconds": 46,
+   "seconds": 44,
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   },
   {
    "name": "en",
    "code": 0,
-   "seconds": 1078,
+   "seconds": 1076,
    "shards": 3,
    "codes": [
     0,
@@ -47,138 +47,138 @@
     0
    ],
    "shardSeconds": [
-    1033,
-    1048,
-    1078
+    977,
+    913,
+    1076
    ],
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   },
   {
    "name": "essence",
    "code": 0,
-   "seconds": 11,
+   "seconds": 13,
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   },
   {
    "name": "gdr",
    "code": 0,
-   "seconds": 142,
+   "seconds": 130,
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   },
   {
    "name": "gift",
    "code": 0,
-   "seconds": 101,
+   "seconds": 102,
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   },
   {
    "name": "grow",
    "code": 0,
-   "seconds": 847,
+   "seconds": 478,
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   },
   {
    "name": "help",
    "code": 0,
-   "seconds": 17,
+   "seconds": 20,
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   },
   {
    "name": "hold",
    "code": 0,
-   "seconds": 98,
+   "seconds": 97,
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   },
   {
    "name": "jinhwa",
    "code": 0,
-   "seconds": 39,
+   "seconds": 33,
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   },
   {
    "name": "kakao",
    "code": 0,
-   "seconds": 146,
+   "seconds": 153,
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   },
   {
    "name": "misc",
    "code": 0,
-   "seconds": 58,
+   "seconds": 47,
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   },
   {
    "name": "next",
    "code": 0,
-   "seconds": 407,
+   "seconds": 496,
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   },
   {
    "name": "p7",
    "code": 0,
-   "seconds": 15,
+   "seconds": 17,
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   },
   {
    "name": "past",
    "code": 0,
-   "seconds": 871,
+   "seconds": 946,
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   },
   {
    "name": "range",
    "code": 0,
-   "seconds": 585,
+   "seconds": 452,
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   },
   {
    "name": "rivals",
    "code": 0,
-   "seconds": 676,
+   "seconds": 212,
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   },
   {
    "name": "roman",
    "code": 0,
-   "seconds": 238,
+   "seconds": 273,
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   },
   {
    "name": "sage",
    "code": 0,
-   "seconds": 120,
+   "seconds": 127,
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   },
   {
    "name": "share",
    "code": 0,
-   "seconds": 82,
+   "seconds": 67,
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   },
   {
    "name": "su",
-   "code": 1,
-   "seconds": 1220,
+   "code": 0,
+   "seconds": 1479,
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   },
   {
    "name": "surge",
@@ -190,9 +190,9 @@
   {
    "name": "theme",
    "code": 0,
-   "seconds": 208,
+   "seconds": 199,
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   },
   {
    "name": "today",
@@ -204,24 +204,24 @@
   {
    "name": "white",
    "code": 0,
-   "seconds": 127,
+   "seconds": 76,
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   },
   {
    "name": "why",
    "code": 0,
    "seconds": 133,
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   },
   {
    "name": "why11",
    "code": 0,
-   "seconds": 66,
+   "seconds": 70,
    "mode": "live",
-   "sha": "e247ef25b8c240c955ce73546a0079aadea0336e"
+   "sha": "c025eec58a517dcd7e9d67675e78d3ab2f6480ec"
   }
  ],
- "ok": false
+ "ok": true
 }
