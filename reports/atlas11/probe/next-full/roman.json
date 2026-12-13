@@ -1,6 +1,6 @@
 {
  "schema": "duri-check-roman-1",
- "at": "2026-12-13T12:09:03.597Z",
+ "at": "2026-12-13T16:12:33.007Z",
  "base": "https://aaa7377.com",
  "counts": {
   "pass": 721,
@@ -25,7 +25,21 @@
    11
   ],
   "links": 33,
-  "linkPages": 33
+  "linkPages": 33,
+  "block": {
+   "blocked": 0,
+   "held": 0,
+   "lines": 0,
+   "ok": 0,
+   "bad": [],
+   "sample": [],
+   "sec": 0,
+   "goto": {
+    "retry": 0,
+    "ok": 0,
+    "still": 0
+   }
+  }
  },
  "brand": "손자병법"
 }

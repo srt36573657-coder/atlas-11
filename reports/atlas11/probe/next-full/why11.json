@@ -1,6 +1,6 @@
 {
  "schema": "duri-check-why11-1",
- "at": "2026-12-13T12:11:01.788Z",
+ "at": "2026-12-13T16:15:16.462Z",
  "base": "https://aaa7377.com",
  "counts": {
   "pass": 208,
@@ -161,6 +161,20 @@
     "first": 2,
     "scene8": "8-on",
     "scene9": "9-on"
+   }
+  },
+  "block": {
+   "blocked": 0,
+   "held": 0,
+   "lines": 0,
+   "ok": 0,
+   "bad": [],
+   "sample": [],
+   "sec": 0,
+   "goto": {
+    "retry": 0,
+    "ok": 0,
+    "still": 0
    }
   }
  }

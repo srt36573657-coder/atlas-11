@@ -1,7 +1,21 @@
 {
  "ok": true,
- "at": "2026-12-13T12:12:20.686Z",
+ "at": "2026-12-13T16:16:35.319Z",
  "base": "https://aaa7377.com",
+ "block": {
+  "blocked": 0,
+  "held": 0,
+  "lines": 0,
+  "ok": 0,
+  "bad": [],
+  "sample": [],
+  "sec": 0,
+  "goto": {
+   "retry": 0,
+   "ok": 0,
+   "still": 0
+  }
+ },
  "counts": {
   "자료": 1,
   "첫 화면": 1,

@@ -1,24 +1,24 @@
 {
  "schema": "atlas11-next-chx-1",
- "at": "2026-12-13T12:27:18.653Z",
+ "at": "2026-12-13T16:33:55.400Z",
  "base": "https://aaa7377.com",
  "asOf": "2026-12-11",
  "pages": 87,
  "of": 87,
  "widthPages": 87,
  "full": true,
- "seconds": 191,
+ "seconds": 194,
  "time": {
-  "old": 159,
-  "new": 22.7,
-  "wall": 190.5,
+  "old": 160.7,
+  "new": 23.1,
+  "wall": 193.6,
   "opensOld": 698,
   "opensNew": 703,
-  "oldPct": 83.5,
-  "oldShare": 87.5
+  "oldPct": 83,
+  "oldShare": 87.4
  },
  "net": {
-  "req": 17,
+  "req": 2,
   "retry": 0,
   "waitSec": 0,
   "why": {},
@@ -28,6 +28,20 @@
    "waitSec": 0,
    "blocked": 0,
    "why": {}
+  },
+  "block": {
+   "blocked": 0,
+   "held": 0,
+   "lines": 0,
+   "ok": 0,
+   "bad": [],
+   "sample": [],
+   "sec": 0,
+   "goto": {
+    "retry": 0,
+    "ok": 0,
+    "still": 0
+   }
   }
  },
  "counts": {
@@ -41,7 +55,7 @@
   "맞댄 화면": 174,
   "oldSnap": {
    "use": false,
-   "why": "바뀐 파일 2개(/atlas/data/core.json · /atlas/data/home.json)",
+   "why": "검사 · 브라우저 · 목록이 바뀜",
    "made": null,
    "inputs": 15,
    "reads": 174,

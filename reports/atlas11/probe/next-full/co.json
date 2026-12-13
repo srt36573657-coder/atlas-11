@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-co-check-1",
- "at": "2026-12-13T12:26:01.981Z",
+ "at": "2026-12-13T16:31:07.027Z",
  "base": "https://aaa7377.com",
  "asOf": "2026-12-11",
  "companies": 2557,
@@ -31,18 +31,18 @@
    }
   }
  },
- "seconds": 823,
+ "seconds": 864,
  "time": {
-  "old": 191.3,
-  "new": 263.2,
-  "wall": 823.4,
+  "old": 230.7,
+  "new": 234.4,
+  "wall": 864,
   "opensOld": 2557,
   "opensNew": 2648,
-  "oldPct": 23.2,
-  "oldShare": 42.1
+  "oldPct": 26.7,
+  "oldShare": 49.6
  },
  "net": {
-  "req": 2509,
+  "req": 2512,
   "retry": 0,
   "waitSec": 0,
   "why": {},
@@ -52,6 +52,33 @@
    "waitSec": 0,
    "blocked": 0,
    "why": {}
+  },
+  "block": {
+   "blocked": 3,
+   "held": 3,
+   "lines": 3,
+   "ok": 3,
+   "bad": [],
+   "sample": [
+    [
+     "/atlas/data/co/100030.json",
+     "HTTP 503 → 다시 받음"
+    ],
+    [
+     "/atlas/data/comp.json",
+     "HTTP 503 → 다시 받음"
+    ],
+    [
+     "/atlas/data/names.json",
+     "HTTP 503 → 다시 받음"
+    ]
+   ],
+   "sec": 0,
+   "goto": {
+    "retry": 0,
+    "ok": 0,
+    "still": 0
+   }
   }
  },
  "counts": {

@@ -2,5 +2,19 @@
  "schema": "atlas11-check-gift-1",
  "base": "https://aaa7377.com",
  "ok": true,
+ "block": {
+  "blocked": 0,
+  "held": 0,
+  "lines": 0,
+  "ok": 0,
+  "bad": [],
+  "sample": [],
+  "sec": 0,
+  "goto": {
+   "retry": 0,
+   "ok": 0,
+   "still": 0
+  }
+ },
  "fails": []
 }
