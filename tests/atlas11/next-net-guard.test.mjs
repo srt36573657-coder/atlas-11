@@ -5,7 +5,10 @@
 //   ③ 끝 다시 받기 = 쪽 문서는 그 브라우저가 같은 길을 제대로 받았으면 그것으로 · 그 밖은 다시 받아 봄 · 못 받으면 bad · 시간 넘으면 남은 것 bad
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {blockGuard} from '../../scripts/atlas11/next/net.mjs';
+import {blockGuard, guard, guardEnd} from '../../scripts/atlas11/next/net.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 
 const LIVE = 'https://aaa7377.com', LOCAL = 'http://127.0.0.1:8826';
 const req = (method = 'GET', type = 'image') => ({method: () => method, resourceType: () => type});
@@ -99,3 +102,71 @@ test('③ 쪽 문서가 끝까지 안 열렸으면 다시 받아 봄 · 시간�
   const E = blockGuard(LIVE);
   assert.deepEqual(await E.verify(), {n: 0, lines: 0, ok: [], bad: [], sec: 0}, '맡은 것 없으면 바로 끝');
 });
+
+// ── 주문 1213-2359 — 사장님 2026-12-13(서울) 23:59 「응」 = 「다음으로 큰 시험의 다른 검사들도 막히면 다시 받게 할까요?」 ──
+test('④ holdErr — 막힌 모듈 때문에 난 pageerror 만 맡음(그 밖은 셈)', () => {
+  const G = blockGuard(LIVE), u = LIVE + '/next/p-why.js?v=9';
+  assert.equal(G.holdErr(new Error('Failed to fetch dynamically imported module: ' + u)), false, '막힘이 적히기 전');
+  G.blocked(res(u, 429, 'GET', 'script'));
+  assert.equal(G.holdErr(new Error('Failed to fetch dynamically imported module: ' + u)), true);
+  assert.equal(G.holdErr({message: 'TypeError: x is not a function'}), false, '앱 오류');
+  assert.equal(G.holdErr(new Error('Failed to fetch dynamically imported module: ' + LIVE + '/next/gone.js')), false, '막힘이 아닌 주소(404 모듈 같은 것)');
+  assert.equal(G.heldN, 1);
+});
+
+test('⑤ 쪽 열기 다시 열기 — 막힌 답이면 쉬고 다시 엶(reload) · 받아지면 그 답 · 세 번 넘게 막히면 막힌 답 그대로 · 404 · 다른 곳 · # 열기는 그대로', async () => {
+  const G = blockGuard(LIVE, {gotoWait: [1, 1, 1]});
+  const fake = (first, ...more) => { const q = {n: 0, url: null}; q.goto = async u => { q.url = u; return first === null ? null : res(u, first, 'GET', 'document'); }; q.reload = async () => { q.n++; const st = more.shift(); return st === undefined ? null : res(q.url, st, 'GET', 'document'); }; return q; };
+  const p = fake(403, 403, 200); G.page(p);
+  assert.equal((await p.goto(LIVE + '/su/?v=1#/k')).status(), 200); assert.equal(p.n, 2, '다시 열기 두 번(reload)');
+  assert.deepEqual(G.summary(null).goto, {retry: 2, ok: 1, still: 0});
+  const p2 = fake(429, 429, 429, 429); G.page(p2);
+  assert.equal((await p2.goto(LIVE + '/next/')).status(), 429, '끝까지 막히면 막힌 답 그대로(검사는 그대로 실패)'); assert.equal(p2.n, 3);
+  assert.deepEqual(G.summary(null).goto, {retry: 5, ok: 1, still: 1});
+  const p3 = fake(404); G.page(p3);
+  assert.equal((await p3.goto(LIVE + '/x')).status(), 404); assert.equal(p3.n, 0);
+  const p4 = fake(null); G.page(p4);
+  assert.equal(await p4.goto(LIVE + '/next/#/k'), null, '# 만 바뀐 열기(답 없음)'); assert.equal(p4.n, 0);
+  const p5 = fake(503); G.page(p5);
+  assert.equal((await p5.goto('https://other.example/')).status(), 503, '다른 곳은 그대로'); assert.equal(p5.n, 0);
+  const p6 = fake(403); G.page(p6);
+  assert.equal((await p6.goto(LIVE + '/su/')).status(), 403, '다시 열기가 답을 못 주면 막힌 답 그대로'); assert.equal(p6.n, 1);
+  const L = blockGuard(LOCAL, {gotoWait: [1]}), q = fake(403, 200); L.page(q);
+  assert.equal((await q.goto(LOCAL + '/su/')).status(), 403); assert.equal(q.n, 0, '시험 서버 403 은 막힘 아님');
+});
+
+test('⑥ guard — 새 칸 · 새 쪽마다 지킴이 한 번씩 붙음 · guardEnd 는 못 받은 것만 실패로', async () => {
+  const ev = [], mkPage = () => ({goto: async u => res(u, 200, 'GET', 'document')});
+  const mkCtx = () => ({on: n => ev.push(n), newPage: async () => mkPage()});
+  const browser = {newContext: async () => mkCtx(), newPage: async () => { const c = mkCtx(), q = mkPage(); q.context = () => c; return q; }};
+  const G = guard(browser, LIVE, {fetcher: async u => { if (/never/.test(u)) throw new Error('HTTP 429'); return 'ok'; }});
+  const c = await browser.newContext(); assert.equal(c._bg, true); assert.deepEqual(ev, ['response', 'requestfailed']);
+  G.ctx(c); assert.deepEqual(ev, ['response', 'requestfailed'], '두 번 붙지 않음');
+  const p = await c.newPage(); assert.equal(p._bg, true);
+  const q = await browser.newPage(); assert.equal(q._bg, true); assert.equal(q.context()._bg, true);
+  const F = [];
+  assert.equal((await guardEnd(G, (k, x) => F.push([k, x]))).held, 0); assert.equal(F.length, 0, '맡은 것 없으면 실패 없음');
+  G.take(res(LIVE + '/next/never.svg', 429)); G.take(res(LIVE + '/next/a.svg', 503));
+  const S = await guardEnd(G, (k, x) => F.push([k, x]));
+  assert.equal(F.length, 1); assert.match(F[0][0], /^서버 막힘/); assert.match(F[0][1], /맡은 2개 가운데 못 받은 1개/);
+  assert.equal(S.ok, 1); assert.equal(S.bad.length, 1);
+});
+
+test('⑦ 큰 시험 쪽 검사 모두 — 서버 막힘 지킴을 씀(화면 오류 줄 · pageerror · 400 넘는 응답 · 끝 다시 받기)', () => {
+  const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../scripts/atlas11/next');
+  const files = fs.readdirSync(DIR).filter(f => /^(check_.*|next_check|next_en_check)\.mjs$/.test(f) && !['check_changed.mjs', 'check_essence.mjs'].includes(f));
+  assert.ok(files.length >= 24, '검사 수 ' + files.length);
+  for (const f of files) {
+    const s = fs.readFileSync(path.join(DIR, f), 'utf8');
+    if (!/chromium\.(launch|connect)\(/.test(s)) continue;
+    assert.match(s, /import \{[^}]*\bguard\b[^}]*\} from '\.\/net\.mjs'/, f + ' — guard 를 들여옴');
+    assert.match(s, /(=|\?) (guard|blockOn)\((b|B|browser), (base|BASE|B)\)/, f + ' — 브라우저에 지킴을 씌움');
+    assert.ok(/guardEnd\(/.test(s) || /\.verify\(\)/.test(s), f + ' — 끝에 다시 받아 봄');
+    for (const line of s.split('\n')) {
+      if (line.includes("on('console'") && /push\(/.test(line)) assert.ok(/\.hold\(m\)/.test(line) || /!\/Failed to load resource\//.test(line), f + ' — 화면 오류 줄 셈에 hold: ' + line.trim().slice(0, 90));
+      if (line.includes("on('pageerror'")) assert.ok(/holdErr\(/.test(line), f + ' — pageerror 에 holdErr: ' + line.trim().slice(0, 90));
+      if (line.includes("on('response'") && /(_errs|badRes)\.push/.test(line)) assert.ok(/take\(r\)/.test(line), f + ' — 400 넘는 응답 셈에 take: ' + line.trim().slice(0, 90));
+    }
+  }
+});
+

@@ -16,7 +16,7 @@ import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 import {oldToNewDeep} from './rename.mjs';
 import {gloss} from '../../../site/next/glossary.js'; // 낱말표(2026-10-18 [10] 1) — 새 쪽 기간 단추 글(20거래일 → 한 달) // 이름 바꾸기(2026-10-17 아틀란스 → 보드리)
-import {fetchJSON, watch, settle, timer, netSummary, isRemote} from './net.mjs'; // 망 탈에만 다시 받기 · 다시 열기 · 옛 쪽 · 새 쪽 시간(2026-10-17 고도리 명령문 [1] 8 · 9)
+import {fetchJSON, watch, settle, timer, netSummary, isRemote, guard, guardEnd} from './net.mjs'; // 망 탈에만 다시 받기 · 다시 열기 · 옛 쪽 · 새 쪽 시간(2026-10-17 고도리 명령문 [1] 8 · 9)
 import {shardOf} from './shard/part.mjs'; // --shard k/n = 한 번 다 돌 때의 일감(회사 · 없는 번호 · 세 폭)을 n 몫으로 가른 k 번째만(깃허브 여러 대 · 합치기 shard/merge.mjs · 2026-10-18 고도리 길 1)
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
@@ -71,11 +71,12 @@ const wide = wideSet.slice(0, WIDE);
 
 /* 브라우저 — 한 번에 하나 · 다 쓰면 닫음 */
 const exe = '/opt/pw-browsers/chromium', b = await chromium.launch((await fs.stat(exe).catch(() => null)) ? {executablePath: exe} : {});
+const BG = guard(b, base); // 서버 막힘 지킴(주문 1213-2359 · net.mjs guard) — 막힌 쪽 열기는 쉬고 다시 엶 · 막힌 파일 때문에 난 오류 줄은 맡았다가 끝에 다시 받아 봄
 async function page(width, height = 844, init = null) {
   const ctx = await b.newContext({viewport: {width, height}, deviceScaleFactor: 1, hasTouch: true});
   if (init) await ctx.addInitScript(init);
   const p = await ctx.newPage(); p._errs = [];
-  p.on('pageerror', e => p._errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') p._errs.push(m.text()); });
+  p.on('pageerror', e => { if (!BG.holdErr(e)) p._errs.push(e.message); }); p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) p._errs.push(m.text()); });
   return watch(p, base); // 망 탈 셈(net.mjs)
 }
 const frames = p => p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
@@ -370,9 +371,10 @@ for (const [w, big] of SH.part('w', wide.length ? [[320, false], [360, false], [
   await p.context().close();
 }
 await b.close();
+const BLOCK = await guardEnd(BG, fail); // 서버 막힘 지킴 끝 — 맡은 것을 다시 받아 봄 · 못 받으면 실패(주문 1213-2359)
 
 const sec = Math.round((Date.now() - t0) / 1000);
-const res = {made: new Date().toISOString(), base, path: NEXT, mode: ALL ? 'all' : LIMIT ? 'limit ' + LIMIT : 'sample', companies: list.length, wide, ...SH.info(), counts, fails, warn: warn.slice(0, 50), sec, time: tm.get(), net: netSummary()};
+const res = {made: new Date().toISOString(), base, path: NEXT, mode: ALL ? 'all' : LIMIT ? 'limit ' + LIMIT : 'sample', companies: list.length, wide, ...SH.info(), counts, fails, warn: warn.slice(0, 50), sec, time: tm.get(), net: {...netSummary(), block: BLOCK}};
 console.log(JSON.stringify({time: res.time, net: res.net})); // 옛 쪽 · 새 쪽 여는 데 쓴 초 · 다시 받은 수(명령문 [1] 9)
 if (OUT) await fs.writeFile(path.resolve(ROOT, OUT), JSON.stringify(res, null, 1) + '\n');
 console.log(`4단 지나온 길 맞대기 — 회사 ${counts['회사'] || 0}곳 · 기간 화면 ${counts['화면(기간)'] || 0} · 맞댄 칸 ${counts['맞댄 칸'] || 0} · 숫자 낱말 ${counts['숫자 낱말'] || 0} · 선 누르기 ${counts['선 누르기'] || 0} · 폭 화면 ${counts['폭 화면'] || 0}(세 폭 + 아주 큰 글씨 × ${wide.length}곳) · ${sec}초`);

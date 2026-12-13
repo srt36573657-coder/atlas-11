@@ -35,6 +35,7 @@
 //   실패가 하나라도 있으면 끝 코드 1 — 단 저장소에 site/next/home.css(새 첫 화면)가 생기기 전에는 알림만(끝 코드 0 · enforced false · 스위치 한 곳 white_gate.mjs whiteOn)
 //   올리기 직전 정적 문 = white_gate.mjs(deploy_netlify.mjs 본질 문 곁) · 잣대 한 장 = docs/골똘이_화면잣대.md
 import fs from 'node:fs';
+import {guard, guardEnd} from './net.mjs'; // 서버 막힘 지킴 · 자료 다시 받기(주문 1213-2359)
 import path from 'node:path';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
@@ -159,6 +160,7 @@ function keep(m, tag) {
 
 const EXE = process.env.PW_CHROMIUM || '/opt/pw-browsers/chromium'; // 이 방은 미리 깔린 크로미움 · 깃허브 실행기(모든 쪽 검사)는 playwright 가 깐 것
 const browser = await chromium.launch({...(fs.existsSync(EXE) ? {executablePath: EXE} : {}), args: ['--disable-dev-shm-usage']});
+const NG = guard(browser, base); // (이 파일은 BG 가 바탕 빛깔이라 NG) · 서버 막힘 지킴(주문 1213-2359 · net.mjs guard) — 막힌 쪽 열기는 쉬고 다시 엶 · 막힌 파일 때문에 난 오류 줄은 맡았다가 끝에 다시 받아 봄
 const ctxOf = async (first, extra = {}) => {
   const ctx = await browser.newContext({viewport: {width: W, height: H}, deviceScaleFactor: 1, locale: 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: 'reduce', ...extra});
   await ctx.addInitScript(f => { try { if (sessionStorage.getItem('cw-seed')) return; sessionStorage.setItem('cw-seed', '1'); localStorage.clear(); if (!f) { localStorage.setItem('atlas:essence-seen', 'true'); localStorage.setItem('atlas:white-seen', 'true'); } } catch { /* 기억 못 하는 기계 */ } }, first);
@@ -170,7 +172,7 @@ const settle = async p => { await p.waitForFunction(() => !document.querySelecto
 const REMOTE_W = !MOCK && !/^https?:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?(\/|$)/i.test(String(base));
 R.net = {retry: 0, why: {}};
 const open = async (ctx, url) => {
-  const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e.message).slice(0, 120)));
+  const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => { if (!NG.holdErr(e)) errs.push(String(e.message).slice(0, 120)); });
   for (let k = 0; ; k++) {
     const rs = await p.goto(url, {waitUntil: 'load', timeout: 30000}).catch(e => { if (!REMOTE_W || k >= 3) throw e; return null; });
     const st = rs?.status() ?? 0, ours = st > 0 && st < 400 && await p.evaluate(() => !!document.querySelector('#view')).catch(() => false);
@@ -316,6 +318,7 @@ try {
   }
 } catch (e) { fail('검사 돌리기', String(e?.message ?? e).split('\n')[0].slice(0, 200)); }
 finally { await browser.close().catch(() => {}); }
+R.m.block = await guardEnd(NG, (k, x) => check(false, k, x)); // 서버 막힘 지킴 끝 — 맡은 것을 다시 받아 봄 · 못 받으면 실패(주문 1213-2359)
 R.ok = R.counts.fail === 0;
 // 켜는 스위치(2026-10-19 03시 짓기 일꾼 C · 한 곳 = white_gate.mjs whiteOn) — 저장소에 site/next/home.css(새 첫 화면)가 있을 때만 걸리면 끝 코드 1
 //   그 전에는 지금 사이트가 걸릴 수밖에 없어(38곳) 모든 쪽 검사 · 올리기 전 검사 기다리기를 막지 않게 알림만(실패 수는 그대로 찍고 결과 파일 enforced false)

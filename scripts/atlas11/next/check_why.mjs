@@ -39,7 +39,7 @@ import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 import {NEW_NAME, SAFE_LINE, TITLE_TAIL, OLD_NAME_RE} from './rename.mjs'; // 이름 = site/next/brand.js 한 곳(규칙 76) — 글자를 박지 않음
 import {screenHits, WHY_OK} from '../../../site/next/words.js'; // 쓰지 않을 말 — 화면 글 셈(「사라지다」 같은 보통 말은 빼고 봄) · WHY_OK = 「왜 사?」 칸(section.wy) 안에서만 허락한 말(사장님 2026-10-28 10:11 「어 그렇게 해」 order-1011.txt 2)
-import {fetchJSON, blockGuard} from './net.mjs'; // 회사 파일 2,557개 — 망 탈 · 실제 사이트 403(넷리파이가 잠깐 막음)은 기다렸다 다시 · 막힘이 5분 넘게 이어지면 그만(2026-10-20 실제 사이트 큰 시험 why 「못 받은 회사 파일 6개」)
+import {fetchJSON, guard} from './net.mjs'; // 회사 파일 2,557개 — 망 탈 · 실제 사이트 403(넷리파이가 잠깐 막음)은 기다렸다 다시 · 막힘이 5분 넘게 이어지면 그만(2026-10-20 실제 사이트 큰 시험 why 「못 받은 회사 파일 6개」)
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const argv = process.argv.slice(2);
 const arg = (k, d) => { const i = argv.indexOf(k); return i >= 0 && argv[i + 1] != null && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
@@ -176,7 +176,7 @@ const KEY = 'atlas:godori-why', REC_KEYS = ['answers', 'asOf', 'at', 'bigDay', '
 }
 
 /* 자료(시험 서버에서) — 고도리 칸 · 종목 셋의 그날 값 · 지수 줄 · 날짜 줄 */
-const getJ = async f => { const r = await fetch(base + f, {cache: 'no-store'}); if (!r.ok) throw Error(f + ' ' + r.status); return r.json(); };
+const getJ = f => fetchJSON(base + f, f); // 막힘(429 · 5xx · 진짜 사이트 403 · 망 끊김)이면 기다렸다 다시(주문 1213-2359) · 404 같은 보통 답은 바로 Error(주소 + 번호)
 const LIVE_SITE = !/^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(base); // 실제 사이트 — 한꺼번에 많이 받지 않음(allCo)
 const G = await getJ('/next/data/gdr.json').catch(e => { bump(NEW_NAME + ' 칸 자료 못 받음(기록 기대 = 빈 목록)'); console.error(e.message); return null; });
 const pickRec = g => (Array.isArray(g?.picks) ? g.picks.map(p => ({code: p.code, name: p.name, price: p.price, w: p.w})) : []);
@@ -286,7 +286,7 @@ async function laterWant(x, {home, medOk = true, blocked = []} = {}) {
 const exe = '/opt/pw-browsers/chromium', WS = arg('--ws', process.env.PW_WS || null); // --ws = 켜 둔 브라우저에 붙음(quick.mjs 의 브라우저 — 이 기계에서 브라우저를 하나만 켬)
 const browser = WS ? await chromium.connect(WS, {timeout: 15000}) : await chromium.launch((await fs.stat(exe).catch(() => null)) ? {executablePath: exe} : {});
 /** 서버 막힘 지킴(주문 1213-1951 · net.mjs blockGuard — 12-11 · 12-12 진짜 사이트 큰 시험 「429 makbi-hello.svg」) — 막힌 그림 · 파일의 오류 줄은 맡았다가 끝에 다시 받아 봄 · 끝까지 안 받아지면 실패 */
-const BG = blockGuard(base);
+const BG = guard(browser, base); // 새 칸 · 새 쪽마다 지킴(주문 1213-2359 — 막힌 쪽 열기는 쉬고 다시 엶)
 /** store: 'ok' · 'throw'(localStorage 자체가 막힘) · 'nowrite'(쓰기만 막힘) · gdr404 = 고도리 칸 자료 못 받음 · home = 지수 줄을 바꿔 줌 · allow = 일부러 못 받게 한 파일 · block = 404 로 막을 파일 · kakao = NX.kakao 바꿔치기('stub' 부른 수 셈 · 'off' offer 없음 · null 그대로) */
 async function newPage(width, height, {store = 'ok', gdr404 = false, home = null, allow = [], block = [], kakao = 'stub'} = {}) {
   const ctx = await browser.newContext({viewport: {width, height}, deviceScaleFactor: 1, hasTouch: true, locale: 'ko-KR', timezoneId: TZ});
@@ -299,7 +299,7 @@ async function newPage(width, height, {store = 'ok', gdr404 = false, home = null
   const p = await ctx.newPage(); p._errs = []; p._home = home ?? HOME; p._kakao = kakao; p._block = block;
   p._pend = new Map(); p.on('request', r => p._pend.set(r.url(), Date.now())); p.on('requestfinished', r => p._pend.delete(r.url())); p.on('requestfailed', r => p._pend.delete(r.url())); // 멈춘 때 안 끝난 요청(open 실패 글)
   const allowed = u => allow.some(a => String(u || '').includes(a));
-  p.on('pageerror', e => p._errs.push('pageerror ' + e.message));
+  p.on('pageerror', e => { if (!BG.holdErr(e)) p._errs.push('pageerror ' + e.message); });
   p.on('console', m => { if (m.type() !== 'error') return; const u = m.location()?.url; if (/Failed to load resource/.test(m.text()) && allowed(u)) return; if (BG.hold(m)) return; p._errs.push(m.text() + (u ? ' @ ' + u : '')); });
   p.on('response', r => { if (r.status() >= 400 && r.url().startsWith(base) && !allowed(r.url()) && !BG.take(r)) p._errs.push(r.status() + ' ' + r.url()); }); // 막힘(BG.take)은 맡아 둠 — 끝에 다시 받아 봄(못 받으면 실패)
   return p;

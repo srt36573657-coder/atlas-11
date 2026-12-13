@@ -15,6 +15,7 @@
 //      한 달 답(했어 → promise_yes · 안 했어 → promise) · 몸 = {k} 하나 · 쿠키 · 넘겨준 주소 없음 · 검사 표시 없는 자동 브라우저는 0
 //   실패가 하나라도 있으면 끝 코드 1 · 시험 서버인데 시험 길(/__dev/jinhwa-data)이 없으면 끝 코드 2(옛 판 시험 서버 — 다시 띄움) · 결과 맨 위 offDeviceButtons · publicOpens
 import fs from 'node:fs/promises';
+import {fetchJSON, guard, guardEnd} from './net.mjs'; // 서버 막힘 지킴 · 자료 다시 받기(주문 1213-2359)
 import path from 'node:path';
 import zlib from 'node:zlib';
 import {createRequire} from 'node:module';
@@ -40,7 +41,13 @@ const fail = (what, why) => { R.counts.fail++; R.fails.push(`${what} — ${why}`
 const check = (ok, what, why = '') => (ok ? pass() : fail(what, why));
 const warn = w => { R.warn.push(w); console.log('알림 ' + w); };
 const url = (hash, q = '') => base + NEXT + q + hash;
-const getJ = async (p, o = {}) => { const r = await fetch(base + p, {cache: 'no-store', ...o}); return {status: r.status, body: await r.json().catch(() => null)}; };
+const getJ = async (p, o = {}) => {
+  if (/^\/(atlas|next|su)\/data\//.test(p) && !o.method && !o.headers) { // 자료 파일 읽기만 — 막힘(429 · 5xx · 진짜 사이트 403 · 망 끊김)이면 기다렸다 다시(주문 1213-2359) · API 답 번호를 보는 부름은 그대로
+    const r = await fetchJSON(base + p, p, {as: 'response'}).catch(e => ({status: e?.http ?? 0, json: async () => null}));
+    return {status: r.status, body: await r.json().catch(() => null)};
+  }
+  const r = await fetch(base + p, {cache: 'no-store', ...o}); return {status: r.status, body: await r.json().catch(() => null)};
+};
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* ── 시험 자료(이번 검사만의 번호 · 본질 줄은 본질 파일 첫 줄) ── */
@@ -76,6 +83,7 @@ const PNG = png(72, 128, [70, 110, 160]);
 
 /* ── 브라우저 ── */
 const exe = '/opt/pw-browsers/chromium', browser = await chromium.launch((await fs.stat(exe).catch(() => null)) ? {executablePath: exe} : {});
+const BG = guard(browser, base); // 서버 막힘 지킴(주문 1213-2359 · net.mjs guard) — 막힌 쪽 열기는 쉬고 다시 엶 · 막힌 파일 때문에 난 오류 줄은 맡았다가 끝에 다시 받아 봄
 /** 새 칸 — key = 이 기기 열쇠(null 이면 없음) · test = 신호 검사 표시 · watch = 진화 칸 그려짐 · 줄 · 제목을 처음부터 셈 */
 async function ctxOf({w = 360, h = 640, key = null, test = false, recs = null} = {}) {
   const ctx = await browser.newContext({viewport: {width: w, height: h}, deviceScaleFactor: 1, serviceWorkers: 'block'});
@@ -92,7 +100,7 @@ async function ctxOf({w = 360, h = 640, key = null, test = false, recs = null} =
 async function pageOf(ctx) {
   const p = await ctx.newPage(), net = {mod: 0, api: [], tally: [], errs: []};
   p.on('request', q => { const u = q.url(); if (/\/next\/p-jinhwa\.js(\?|$)/.test(u)) net.mod++; if (/\/api\/jinhwa\//.test(u)) net.api.push(u.replace(base, '')); });
-  p.on('pageerror', e => net.errs.push('pageerror ' + String(e.message).slice(0, 160)));
+  p.on('pageerror', e => { if (!BG.holdErr(e)) net.errs.push('pageerror ' + String(e.message).slice(0, 160)); });
   p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) net.errs.push('console ' + m.text().slice(0, 160)); });
   p.net = net;
   return p;
@@ -415,7 +423,7 @@ else {
 }
 
 /* ── ④ 신호 ── */
-const hasTally = await fetch(base + '/next/tally.js', {cache: 'no-store'}).then(r => r.ok).catch(() => false);
+const hasTally = await fetchJSON(base + '/next/tally.js', '/next/tally.js', {as: 'text'}).then(() => true, () => false); // 막히면 기다렸다 다시(주문 1213-2359)
 if (!hasTally) R.beacon = '? 이 사이트에 합계 칸 신호(/next/tally.js)가 아직 없음';
 else {
   const B = {};
@@ -482,6 +490,7 @@ else {
 }
 
 await browser.close();
+R.block = await guardEnd(BG, fail); // 서버 막힘 지킴 끝 — 맡은 것을 다시 받아 봄 · 못 받으면 실패(주문 1213-2359)
 R.seconds = Math.round((Date.now() - T0) / 100) / 10;
 R.ok = R.counts.fail === 0 && keyCode === 0;
 if (OUT) { await fs.mkdir(path.dirname(path.resolve(OUT)), {recursive: true}); await fs.writeFile(OUT, JSON.stringify(R, null, 1) + '\n'); }

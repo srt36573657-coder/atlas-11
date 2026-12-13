@@ -23,7 +23,7 @@ import fss from 'node:fs';
 import {createRequire} from 'node:module';
 import {screenHits} from '../../../site/next/words.js';
 import {pp} from '../../../site/next/theme-engine.js';
-import {isRemote} from './net.mjs';
+import {isRemote, fetchJSON, guard, guardEnd} from './net.mjs';
 import * as HN from '../../../site/next/home-new.js'; // 새 첫 화면 칸(2026-10-28) — 네 자리 쉬운 이름(ZNAME) 한 곳
 import {TITLES} from '../../../site/next/home-title.js'; // 큰 제목 넷(사장님 2026-10-21 23:55 「어 섹시하게」 — 23:21 물음 「이 넷을 차례로 돌려 보일까요?」의 답)
 
@@ -36,7 +36,7 @@ const fails = [], counts = {}, t0 = Date.now();
 let sink = null; // 실제 사이트 ⑫ — 자료가 바뀐 사이에 걸린 것을 모아 두고 새 자료로 한 번 더 셈(아래 ⑫)
 const fail = (k, x) => { if (sink) { sink.push([k, x]); return; } counts.fail = (counts.fail || 0) + 1; if (fails.length < 300) fails.push([k, String(x).slice(0, 300)]); console.log('걸림 ' + k + ' — ' + String(x).slice(0, 200)); };
 const bump = (k, n = 1) => { counts[k] = (counts[k] || 0) + n; };
-const getJ = async f => { for (let i = 0; i < 4; i++) { try { const r = await fetch(base + f, {cache: 'no-store'}); if (r.ok) return await r.json(); if (r.status === 404) return null; } catch { /* 다시 */ } await new Promise(r => setTimeout(r, 800 * (i + 1))); } return null; };
+const getJ = f => fetchJSON(base + f, f).catch(() => null); // 막힘(429 · 5xx · 진짜 사이트 403 · 망 끊김)이면 기다렸다 다시(주문 1213-2359 — 전에는 네 번 · 0.8초씩) · 404 · 끝내 못 받으면 null(전과 같음)
 const enc = encodeURIComponent, num = n => Number(n).toLocaleString('ko-KR');
 const MD = d => (+d.slice(5, 7)) + '월 ' + (+d.slice(8, 10)) + '일';
 
@@ -54,10 +54,11 @@ const I1 = ind.get(TOP);
 
 const EXE = process.env.PW_CHROMIUM || '/opt/pw-browsers/chromium'; // 이 방은 미리 깔린 크로미움 · 깃허브 실행기는 playwright 가 깐 것(check_white 와 같음)
 const browser = await chromium.launch({...(fss.existsSync(EXE) ? {executablePath: EXE} : {}), args: ['--disable-dev-shm-usage']});
+const BG = guard(browser, base); // 서버 막힘 지킴(주문 1213-2359 · net.mjs guard) — 막힌 쪽 열기는 쉬고 다시 엶 · 막힌 파일 때문에 난 오류 줄은 맡았다가 끝에 다시 받아 봄
 async function open(hash, {w = 390, h = 844, routes = null} = {}) {
   const ctx = await browser.newContext({viewport: {width: w, height: h}, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
   if (routes) for (const [pat, fn] of routes) await ctx.route(pat, fn);
-  const p = await ctx.newPage(); p._errs = []; p.on('pageerror', e => p._errs.push(String(e.message).slice(0, 160)));
+  const p = await ctx.newPage(); p._errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) p._errs.push(String(e.message).slice(0, 160)); });
   await p.goto(PAGE + hash, {waitUntil: 'domcontentloaded'});
   await settle(p);
   return {p, ctx};
@@ -339,7 +340,7 @@ try {
     for (const [tag, set, expect] of [['켜짐', {S: true, B: true, W: true, M: false}, true], ['꺼짐', {S: false, B: false, W: false, M: false}, false]]) {
       const c = await browser.newContext({viewport: {width: 390, height: 844}, locale: 'ko-KR'});
       await c.addInitScript(([n, oz, s]) => { try { localStorage.setItem('dori:watch-ind', JSON.stringify([n])); localStorage.setItem('dori:watch-seen', JSON.stringify({asOf: '2000-01-01', zones: {[n]: oz}, news: []})); localStorage.setItem('dori:alert-set', JSON.stringify(s)); } catch { /* 없음 */ } }, [TOP, other, set]);
-      const p = await c.newPage(); p._errs = []; p.on('pageerror', e => p._errs.push(String(e.message)));
+      const p = await c.newPage(); p._errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) p._errs.push(String(e.message)); });
       await p.goto(PAGE + '#/', {waitUntil: 'domcontentloaded'}); await settle(p);
       await p.waitForFunction(() => document.querySelector('#view section.nh-map, #view section.th-home'), null, {timeout: 20000}).catch(() => {}); await p.waitForTimeout(400); // 2026-10-28 새 첫 화면 — 소식 칸은 늦게 붙을 수 있음(모듈을 받은 뒤)
       const n = await p.evaluate(() => { const b = document.querySelector('#view section.th-news'); return b ? {links: [...b.querySelectorAll('a.th-nl')].map(a => [a.getAttribute('href'), a.textContent]), set: b.querySelector('a.th-hi')?.getAttribute('href')} : null; });
@@ -354,7 +355,7 @@ try {
     async function openSeed(hash, seed, {w = 390, h = 844, en = false, font = 0, block = false} = {}) {
       const ctx = await browser.newContext({viewport: {width: w, height: h}, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
       await ctx.addInitScript(([sd, f, bl]) => { try { for (const [k, v] of Object.entries(sd)) localStorage.setItem(k, JSON.stringify(v)); if (f) localStorage.setItem('atlas:font', String(f)); } catch { /* 없음 */ } if (bl) { const o = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (/^(dori:|atlas:new:)/.test(String(k))) throw new DOMException('막힘', 'QuotaExceededError'); return o.call(this, k, v); }; } }, [seed, font, block]);
-      const p = await ctx.newPage(); p._errs = []; p.on('pageerror', e => p._errs.push(String(e.message).slice(0, 160)));
+      const p = await ctx.newPage(); p._errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) p._errs.push(String(e.message).slice(0, 160)); });
       await p.goto(PAGE + (en ? '?lang=en' : '') + hash, {waitUntil: 'domcontentloaded'}); await settle(p);
       if (en) { await p.waitForFunction(() => document.documentElement.lang === 'en', null, {timeout: 8000}).catch(() => {}); await p.waitForTimeout(150); }
       return {p, ctx};
@@ -627,8 +628,9 @@ try {
     bump('일곱 단');
   }
 } finally { await browser.close(); }
+const BLOCK = await guardEnd(BG, fail); // 서버 막힘 지킴 끝 — 맡은 것을 다시 받아 봄 · 못 받으면 실패(주문 1213-2359)
 
 const ok = !fails.length;
 console.log((ok ? '통과' : '걸림 ' + fails.length) + ' · ' + Object.entries(counts).map(([k, v]) => k + ' ' + v).join(' · ') + ' · ' + Math.round((Date.now() - t0) / 1000) + '초');
-if (OUT) await fs.writeFile(OUT, JSON.stringify({ok, at: new Date().toISOString(), base, counts, fails}, null, 1));
+if (OUT) await fs.writeFile(OUT, JSON.stringify({ok, at: new Date().toISOString(), base, block: BLOCK, counts, fails}, null, 1));
 process.exit(ok ? 0 : 1);

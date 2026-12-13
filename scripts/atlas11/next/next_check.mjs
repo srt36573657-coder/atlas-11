@@ -25,7 +25,7 @@ import {fileURLToPath} from 'node:url';
 import {nameScan, oldNamesIn, allowFromData, selfTest as renameSelfTest, LETTER_TITLE, TITLE_TAIL, OLD_NAME_FAIL, OLD_NAME_RE, NEW_NAME} from './rename.mjs';
 import {gloss} from '../../../site/next/glossary.js'; // 낱말표(2026-10-18 [10] 1) — 화면 글은 새 낱말(갈래 → 큰 업종 …)
 import {screenHits, SCREEN, WHY_OK} from '../../../site/next/words.js'; // 쓰지 않을 말 한 곳(명령문 [4] 4 · [7] 6 · 「사라」 · 「팔아라」 포함 · 「공매도」 · 「사라지다」 꼴은 셈 밖 — words.js screenHits)
-import {fetchJSON, watch, settle, stylesReady, timer, netSummary} from './net.mjs'; // 망 탈에만 다시 받기 · 다시 열기 · 모양 파일 기다림(2026-10-17 고도리 명령문 [1] 8 — 지금 사이트 검사 #/info 누르는 자리 23px)
+import {fetchJSON, watch, settle, stylesReady, timer, netSummary, guard as blockOn, guardEnd} from './net.mjs'; // 망 탈에만 다시 받기 · 다시 열기 · 모양 파일 기다림(2026-10-17 고도리 명령문 [1] 8 — 지금 사이트 검사 #/info 누르는 자리 23px)
 import {essenceData, essenceLines} from '../../../site/next/essence.js'; // 첫 화면 본질 세 줄(사장님 2026-10-18 16:39 [5] · 일꾼 KC) — 화면과 같은 셈으로 맞댐
 import {VIDEO} from '../../../site/next/brand.js'; // 「… 1분 보기 ›」 줄은 새 영상이 오른 뒤(ready)에만([5] 5)
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -93,10 +93,11 @@ async function guard(p, where) {
 }
 
 const exe = '/opt/pw-browsers/chromium', b = await chromium.launch((await fs.stat(exe).catch(() => null)) ? {executablePath: exe} : {}); // 이 방은 미리 깔린 크로미움 · 깃허브 실행기는 playwright 가 깐 것
+const BG = blockOn(b, base); // (이 파일은 옛 이름 지킴 guard 가 따로 있어 blockOn 으로 부름) · 서버 막힘 지킴(주문 1213-2359 · net.mjs guard) — 막힌 쪽 열기는 쉬고 다시 엶 · 막힌 파일 때문에 난 오류 줄은 맡았다가 끝에 다시 받아 봄
 async function page(width, height = 800) {
   const ctx = await b.newContext({viewport: {width, height}, deviceScaleFactor: 1, hasTouch: true});
   const p = await ctx.newPage(); p._errs = [];
-  p.on('pageerror', e => p._errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') p._errs.push(m.text()); });
+  p.on('pageerror', e => { if (!BG.holdErr(e)) p._errs.push(e.message); }); p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) p._errs.push(m.text()); });
   return watch(p, base);
 }
 /** 길 열기 — 망 탈(이 사이트 요청 끊김 · 429 · 5xx · 15초 넘게 답 없음)이 있었던 열기는 믿지 않고 새로 고쳐 다시(net.mjs settle) ·
@@ -196,7 +197,7 @@ for (const w of [320, 360, 390]) {
 {
   const ctx = await b.newContext({viewport: {width: 320, height: 700}, deviceScaleFactor: 1, hasTouch: true});
   await ctx.addInitScript(() => { try { localStorage.setItem('atlas:font', '2'); } catch { /* 없음 */ } });
-  const p = watch(await ctx.newPage(), base); p._errs = []; p.on('pageerror', e => p._errs.push(e.message));
+  const p = watch(await ctx.newPage(), base); p._errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) p._errs.push(e.message); });
   if (await first(p, base + '/next/#/') === false) fail('여는 중 남음', '큰 글씨 처음 열기');
   if (!(await p.evaluate(() => document.documentElement.classList.contains('f3')))) fail('큰 글씨 기억', 'atlas:font 2 인데 html.f3 아님');
   for (const r of ROUTES) { await go(p, r); await p.waitForTimeout(80); const sc = await scan(p); if (sc.sw > sc.vw) fail('큰 글씨 넘침', '320 아주 크게 ' + r + ' ' + sc.sw + '>' + sc.vw); bump('큰 글씨 화면'); }
@@ -355,7 +356,7 @@ for (const w of [320, 360, 390]) {
     const ctx = await b.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, hasTouch: true});
     await ctx.addInitScript(([k, r]) => { try { localStorage.setItem(k, JSON.stringify([r])); } catch { /* 기억 못 함 */ } }, [WHY_KEY, rec]);
     const z = watch(await ctx.newPage(), base); z._errs = [];
-    z.on('pageerror', e => z._errs.push(e.message)); z.on('console', m => { if (m.type() === 'error') z._errs.push(m.text()); });
+    z.on('pageerror', e => { if (!BG.holdErr(e)) z._errs.push(e.message); }); z.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) z._errs.push(m.text()); });
     if (await first(z, base + '/next/#/', () => !!document.querySelector('#view [data-w="gdr"] a[href]') && !document.querySelector('#view .boot')) === false) fail(NEW_NAME + ' 바로 가기(질문 뒤 · ' + nm + ')', '20초 안에 안 나옴');
     const zg = await z.evaluate(() => ({go: document.querySelector('#view [data-w="gdr"] a[href]')?.getAttribute('href') ?? null, box: !!document.querySelector('#view section.gdr')}));
     if (READY.has('gdr') && (zg.go !== '#/gdr' || zg.box)) fail(NEW_NAME + ' 바로 가기(질문 뒤 · ' + nm + ' — #/gdr · 첫 화면 큰 칸 0)', JSON.stringify(zg));
@@ -416,7 +417,7 @@ for (const w of [320, 360, 390]) {
   const p = await page(390, 844), atSu = u => u.pathname === '/su/' && u.hash === '#/';
   // 닿은 큐피트 첫 쪽의 현재가 묻기(/api/price)는 큐피트 검사(check_su ⑮)가 따로 봄 — 여기서는 장이 닫힌 답으로 막음(주소 열아홉을 잇달아 열면 진짜 사이트 함수가 403 으로 막아 화면 오류로 남음 · 진짜 사이트 3/11)
   await p.context().route('**/api/price*', r => r.fulfill({status: 200, contentType: 'application/json', body: JSON.stringify({schema: 'su-price-1', day: '0000-00-00', status: 'closed', items: {}})}));
-  const badRes = []; p.on('response', r => { if (r.status() >= 400) badRes.push(r.status() + ' ' + r.url().replace(base, '')); }); // 실패한 받기는 주소까지 적음(까닭 찾기)
+  const badRes = []; p.on('response', r => { if (r.status() >= 400 && !BG.take(r)) badRes.push(r.status() + ' ' + r.url().replace(base, '')); }); // 막힘(BG.take)은 맡아 둠 — 끝에 다시 받아 봄(주문 1213-2359) // 실패한 받기는 주소까지 적음(까닭 찾기)
   const drawn = q => q.waitForFunction(() => !!document.querySelector('#su') && !document.querySelector('#su .su-boot') && document.querySelectorAll('#su *').length > 20, null, {timeout: 20000}).then(() => true, () => false);
   // 열기마다 망 탈(진짜 사이트가 세게 두드린 실행기를 잠깐 막는 403 · 429 · 5xx · 끊김)이 섞이면 그 열기는 믿지 않고 기다렸다 다시 엶(net.mjs settle — 다른 쪽 열기와 같은 잣대)
   //   2026-11-16 · 17 진짜 사이트 검사에서 이 칸만 settle 밖이라 「Failed to load resource 403 · 403 /next/ · /su/」가 화면 오류로 남았음(05:54 · 10:53 · 17:55 · 19:40 · 11-17 02:45 · 03:50)
@@ -528,7 +529,7 @@ for (const w of [320, 360, 390]) {
     const ctx = await b.newContext({viewport: {width: w, height: 800}, deviceScaleFactor: 1, hasTouch: true});
     await ctx.addInitScript(([k, r]) => { try { if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify(r)); } catch { /* 기억 못 함 */ } }, [WHY_KEY, [whyRec(0), whyRec(40, codes[1] ?? '005930')]]);
     const z = watch(await ctx.newPage(), base); z._errs = [];
-    z.on('pageerror', e => z._errs.push(e.message)); z.on('console', m => { if (m.type() === 'error') z._errs.push(m.text()); });
+    z.on('pageerror', e => { if (!BG.holdErr(e)) z._errs.push(e.message); }); z.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) z._errs.push(m.text()); });
     if (await first(z, base + '/next/#/') === false) fail('여는 중 남음', w + ' 질문 뒤 처음 열기');
     for (const r of ['#/', '#/gdr', ...(GDR?.picks?.length ? ['#/gdr/' + GDR.picks[0].no] : []), '#/why', '#/me', ...(GDR?.picks?.length ? ['#/w/' + GDR.picks[0].code] : [])]) {
       await go(z, r); await z.waitForTimeout(80);
@@ -690,7 +691,8 @@ for (const G of core.groups) {
   bump('누르기');
 }
 await b.close();
-const res = {schema: 'atlas11-next-check-1', at: new Date().toISOString(), base, asOf: mkt.asOf, ready: [...READY], companies: codes.length, limit: LIMIT || null, full: !LIMIT, oldNameScreens: guarded.size, oldNameAllow: ALLOW, seconds: Math.round((Date.now() - t0) / 1000), time: tm.get(), net: netSummary(), counts, fails, ok: !fails.length};
+const BLOCK = await guardEnd(BG, fail); // 서버 막힘 지킴 끝 — 맡은 것을 다시 받아 봄 · 못 받으면 실패(주문 1213-2359)
+const res = {schema: 'atlas11-next-check-1', at: new Date().toISOString(), base, asOf: mkt.asOf, ready: [...READY], companies: codes.length, limit: LIMIT || null, full: !LIMIT, oldNameScreens: guarded.size, oldNameAllow: ALLOW, seconds: Math.round((Date.now() - t0) / 1000), time: tm.get(), net: {...netSummary(), block: BLOCK}, counts, fails, ok: !fails.length};
 await fs.mkdir(path.dirname(out), {recursive: true});
 await fs.writeFile(out, JSON.stringify(res, null, 1) + '\n');
 console.log(JSON.stringify({ok: res.ok, seconds: res.seconds, time: res.time, net: res.net, counts, fails: fails.slice(0, 12)}, null, 0));

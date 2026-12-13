@@ -10,6 +10,7 @@
 //   ③ 영어(?lang=en) — 쉬운 말 · 곧은 말 두 벌로 문 셋 · 안내 안 남은 한글 0(사람이 쓴 글 lang="ko" 빼고) · 맨 아래 「고객센터」 고리도 영어
 //   실패가 하나라도 있으면 끝 코드 1(결과 파일은 --out 을 줄 때만)
 import fs from 'node:fs/promises';
+import {guard, guardEnd} from './net.mjs'; // 서버 막힘 지킴 · 자료 다시 받기(주문 1213-2359)
 import {createRequire} from 'node:module';
 import {screenHits} from '../../../site/next/words.js';
 import {pageRules} from './page_rules.mjs';
@@ -27,6 +28,7 @@ const check = (ok, name, why = '') => { if (ok) R.counts.pass++; else { R.counts
 const URL_OF = (hash, q = '') => `${base}/next/?v=${Date.now()}${q}${hash}`;
 
 const browser = await chromium.launch(process.env.PW_EXE ? {executablePath: process.env.PW_EXE} : {});
+const BG = guard(browser, base); // 서버 막힘 지킴(주문 1213-2359 · net.mjs guard) — 막힌 쪽 열기는 쉬고 다시 엶 · 막힌 파일 때문에 난 오류 줄은 맡았다가 끝에 다시 받아 봄
 const ctxOf = async (w, {font = 0, en = false} = {}) => {
   const ctx = await browser.newContext({viewport: {width: w, height: 760}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: en ? 'en-US' : 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: 'reduce'});
   await ctx.addInitScript(([f]) => { try { if (sessionStorage.getItem('hp-seed')) return; sessionStorage.setItem('hp-seed', '1'); localStorage.setItem('atlas:essence-seen', 'true'); localStorage.setItem('atlas:white-seen', 'true'); if (f) localStorage.setItem('atlas:font', String(f)); } catch { /* 기억 못 함 */ } }, [font]);
@@ -46,7 +48,7 @@ const measure = p => p.evaluate(() => {
   }
   return out;
 });
-const errsOf = p => { const e = []; p.on('pageerror', x => e.push(String(x.message).slice(0, 160))); return e; };
+const errsOf = p => { const e = []; p.on('pageerror', x => { if (!BG.holdErr(x)) e.push(String(x.message).slice(0, 160)); }); return e; }; // 막힌 모듈 때문에 난 오류는 맡아 둠(BG.holdErr · 주문 1213-2359)
 
 try {
   // ① 세 폭 + 아주 크게
@@ -194,6 +196,7 @@ try {
   }
 } catch (e) { check(false, '검사 돌리기', String(e?.message ?? e).split('\n')[0].slice(0, 200)); }
 finally { await browser.close().catch(() => {}); }
+R.m.block = await guardEnd(BG, (k, x) => check(false, k, x)); // 서버 막힘 지킴 끝 — 맡은 것을 다시 받아 봄 · 못 받으면 실패(주문 1213-2359)
 R.ok = R.counts.fail === 0;
 console.log(`고객센터 검사 — 통과 ${R.counts.pass} · 실패 ${R.counts.fail}`);
 if (OUT) await fs.writeFile(OUT, JSON.stringify(R, null, 1) + '\n');

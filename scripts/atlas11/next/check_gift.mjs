@@ -7,6 +7,7 @@
 //            총정리(2026-10-22 D6 · D7) — 상품권 방 약속 칸 바로 밑 「지금 할 일 · 친구 3명에게 소개해요 ↓」(48px · 320 × 568 첫 화면 안 · 누르면 「친구에게 보내기」에 초점) · 다 본 뒤 「영상을 끝까지 봤어요 · 상품권 받기 ↓」
 //   node scripts/atlas11/next/check_gift.mjs [--base http://127.0.0.1:8826] [--path /next/] [--pw /tmp/pw/] [--out 결과.json]  (scripts/atlas11/invite_dev.mjs --dir site 가 떠 있어야 함 · 깃허브 전체 검사도 이 꼴로 부름)
 import {createRequire} from 'node:module';
+import {guard, guardEnd} from './net.mjs'; // 서버 막힘 지킴(주문 1213-2359)
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 && process.argv[i + 1] != null && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : d; };
 const require = createRequire(String(arg('--pw', process.env.PW_DIR || '/opt/node-tools/')).replace(/\/?$/, '/')); // 깃허브 전체 검사는 PW_DIR · PW_EXE(다른 검사와 같은 길)
@@ -18,6 +19,7 @@ const PHONE_SEEN = t => /01[016789]-?\d{3,4}-?\d{4}/.test(String(t ?? '').replac
 const fails = [], fail = (m, x = '') => { fails.push(m + (x ? ' — ' + x : '')); console.log('✗ ' + m, x); }, ok = m => console.log('✓ ' + m);
 const EXE = process.env.PW_EXE || (process.env.PW_DIR ? null : '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell');
 const browser = await chromium.launch({...(EXE ? {executablePath: EXE} : {}), args: ['--autoplay-policy=user-gesture-required']});
+const BG = guard(browser, B); // 서버 막힘 지킴(주문 1213-2359 · net.mjs guard) — 막힌 쪽 열기는 쉬고 다시 엶 · 막힌 파일 때문에 난 오류 줄은 맡았다가 끝에 다시 받아 봄
 
 /* 두 곳 — 같은 셈(/next/gift-rule.js) · 같은 이 기기 표시(atlas:gift:seen) · 다른 그림(앱 칸 · 소개 쪽 칸) */
 const P = {
@@ -34,7 +36,7 @@ const look = (p, q) => p.evaluate(q => {
 }, q);
 const openAt = async (ctx, url, w = 390, h = 844) => {
   const p = await ctx.newPage(); await p.setViewportSize({width: w, height: h});
-  const errs = []; p.on('pageerror', e => errs.push(String(e))); p.errs = errs;
+  const errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e)); }); p.errs = errs;
   await p.goto(B + url, {waitUntil: 'networkidle'}); await p.waitForTimeout(900); return p;
 };
 
@@ -137,7 +139,8 @@ for (const [k, q] of Object.entries(P)) {
   await ctx.close();
 }
 await browser.close();
+const BLOCK = await guardEnd(BG, fail); // 서버 막힘 지킴 끝 — 맡은 것을 다시 받아 봄 · 못 받으면 실패(주문 1213-2359)
 const OUT = arg('--out', null);
-if (OUT) { const fs = await import('node:fs/promises'); await fs.writeFile(OUT, JSON.stringify({schema: 'atlas11-check-gift-1', base: B, ok: !fails.length, fails}, null, 1)); } // 전체 검사가 쪽마다 남기는 결과(다른 검사와 같은 --out)
+if (OUT) { const fs = await import('node:fs/promises'); await fs.writeFile(OUT, JSON.stringify({schema: 'atlas11-check-gift-1', base: B, ok: !fails.length, block: BLOCK, fails}, null, 1)); } // 전체 검사가 쪽마다 남기는 결과(다른 검사와 같은 --out)
 console.log(fails.length ? `실패 ${fails.length}` : '상품권 영상 검사 실패 0');
 process.exit(fails.length ? 1 : 0);
