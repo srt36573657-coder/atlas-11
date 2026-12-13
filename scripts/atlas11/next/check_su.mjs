@@ -3488,17 +3488,20 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
       const mvOf = c => (Array.isArray(c) && c.length >= 2 && c.every(x => Number.isFinite(x) && x > 0) ? c[c.length - 1] - c[0] : null), H58 = P58.how ?? {};
       const crit = /^\d{4}-\d{2}-\d{2}$/.test(H58.day ?? '') && /^\d{2}:\d{2}$/.test(H58.hm ?? '') && [H58.all, H58.in, H58.n].every(x => Number.isInteger(x) && x > 0)
         ? ['고른 기준 · 등록한 날', `${mdK(H58.day)} ${hmK(H58.hm)} 값으로 골라 등록했어요.`, `${nk(H58.all)}곳 → 1만 원 넘는 곳 ${nk(H58.in)}곳 → 꾀 일곱에 가까운 ${nk(H58.n)}곳`, '장날 오후 2시에 다시 고르면, 그날로 바꿔 적어요.'] : null;
-      const rowW = code => { const c = CO.get(code), d = mvOf(c?.c), r = P58.reg?.[code];
-        return [c?.close > 0 ? nk(c.close) + '원' : '', d == null ? null : d ? `한 달 ${d > 0 ? '+' : '−'}${nk(Math.abs(d))}원` : '한 달 그대로', d == null ? '' : d > 0 ? 'up' : d < 0 ? 'dn' : 'eq', d == null ? 0 : c.c.length, /^\d{4}-\d{2}-\d{2}$/.test(r ?? '') ? mdK(r) + ' 등록' : null, secT(c?.sector ?? c?.group?.label ?? null)]; };
+      const dvOf = c => (Array.isArray(c) && c.length >= 2 && c.slice(-2).every(x => Number.isFinite(x) && x > 0) ? c[c.length - 1] - c[c.length - 2] : null); // 어제보다(주문 1213-1807) — 판 c 끝 둘
+      const rowW = code => { const c = CO.get(code), d = mvOf(c?.c), r = P58.reg?.[code], e = dvOf(c?.c);
+        return [c?.close > 0 ? nk(c.close) + '원' : '', d == null ? null : d ? `한 달 ${d > 0 ? '+' : '−'}${nk(Math.abs(d))}원` : '한 달 그대로', d == null ? '' : d > 0 ? 'up' : d < 0 ? 'dn' : 'eq', d == null ? 0 : c.c.length, /^\d{4}-\d{2}-\d{2}$/.test(r ?? '') ? mdK(r) + ' 등록' : null, secT(c?.sector ?? c?.group?.label ?? null),
+          e == null ? null : e ? `어제보다 ${e > 0 ? '+' : '−'}${nk(Math.abs(e))}원` : '어제와 같아요', e == null ? '' : e > 0 ? 'up' : e < 0 ? 'dn' : 'eq']; };
       const g7 = await p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), m = document.querySelector('#su main.sj-page[data-page="stop365"]'), cr = m?.querySelector('section.su-scrit'), f = m?.querySelector('section.su-sflt');
         const ctl = [...(f?.querySelectorAll('select.su-sfsel, button.su-sfb') ?? [])].map(e => [e.tagName, e.className, Math.round(e.getBoundingClientRect().height), parseFloat(getComputedStyle(e).fontSize), t(e.closest('label')?.querySelector('.su-sflk') ?? e)]);
         return {crit: cr ? [t(cr.querySelector('h2')), ...[...cr.querySelectorAll(':scope > p')].map(t)] : null, flt: t(f?.querySelector('h2')), ctl, shown: t(f?.querySelector('.su-sfn')), opts: [...(f?.querySelector('select.su-sfind')?.options ?? [])].map(o => o.value),
           rows: [...(m?.querySelectorAll('a.su-sco7') ?? [])].map(a => { const sv = a.querySelector('svg.su-spk'), pl = sv?.querySelector('polyline');
-            return [a.getAttribute('data-code'), t(a.querySelector('.su-scopx')), a.querySelector('.su-scomv') ? t(a.querySelector('.su-scomv')) : null, sv?.getAttribute('data-mv') ?? '', pl ? (pl.getAttribute('points') ?? '').trim().split(/\s+/).length : 0, a.querySelector('.su-scord') ? t(a.querySelector('.su-scord')) : null, a.querySelector('.su-scorg [data-proper]') ? t(a.querySelector('.su-scorg [data-proper]')) : null, sv ? Math.round(sv.getBoundingClientRect().width) : 0]; })}; });
-      const badRow = g7.rows.filter(r => { const w = rowW(r[0]); return !(r[1] === w[0] && r[2] === w[1] && r[3] === w[2] && r[4] === w[3] && r[5] === w[4] && r[6] === w[5] && (!w[3] || r[7] >= 100)); });
+            return [a.getAttribute('data-code'), t(a.querySelector('.su-scopx')), a.querySelector('.su-scomv') ? t(a.querySelector('.su-scomv')) : null, sv?.getAttribute('data-mv') ?? '', pl ? (pl.getAttribute('points') ?? '').trim().split(/\s+/).length : 0, a.querySelector('.su-scord') ? t(a.querySelector('.su-scord')) : null, a.querySelector('.su-scorg [data-proper]') ? t(a.querySelector('.su-scorg [data-proper]')) : null, sv ? Math.round(sv.getBoundingClientRect().width) : 0, a.querySelector('.su-scodv') ? t(a.querySelector('.su-scodv')) : null, a.querySelector('.su-scodv')?.getAttribute('data-mv') ?? '', a.querySelector('.su-scodv') ? getComputedStyle(a.querySelector('.su-scodv')).display : '']; }),
+          by: [...(f?.querySelectorAll('button.su-sfm') ?? [])].map(e => [t(e), e.getAttribute('aria-pressed'), Math.round(e.getBoundingClientRect().height), parseFloat(getComputedStyle(e).fontSize)]), say: t(f?.querySelector('.su-sfsaym'))}; });
+      const badRow = g7.rows.filter(r => { const w = rowW(r[0]); return !(r[1] === w[0] && r[2] === w[1] && r[3] === w[2] && r[4] === w[3] && r[5] === w[4] && r[6] === w[5] && (!w[3] || r[7] >= 100) && r[8] === w[6] && r[9] === w[7] && (r[8] == null || r[10] === 'none')); }); // 어제보다 글은 처음(한 달)엔 숨김
       check(!!crit && JSON.stringify(g7.crit) === JSON.stringify(crit), W + width + ' 다) 고른 기준 · 등록한 날 칸 = p7 그 장날 · 시각 · 모든 회사 · 1만 원 넘는 곳 · 365곳(따로 셈)', JSON.stringify({got: g7.crit, want: crit}).slice(0, 600));
       check(g7.rows.length === cos.size && !badRow.length && g7.rows.filter(r => r[4]).length >= cos.size * 0.9,
-        W + width + ' 라) 회사마다 값 · 한 달 꺾은선(판 스물하나 · 점 수 · 오름 빨강 · 내림 파랑) · 「한 달 ±원」 · 분야 · 처음 365곳에 든 날 「○월 ○일 등록」 — 모두 판 · p7 과 같음',
+        W + width + ' 라) 회사마다 값 · 한 달 꺾은선(판 스물하나 · 점 수 · 오름 빨강 · 내림 파랑) · 「한 달 ±원」 · 「어제보다 ±원」(처음엔 숨김) · 분야 · 처음 365곳에 든 날 「○월 ○일 등록」 — 모두 판 · p7 과 같음',
         JSON.stringify({n: g7.rows.length, bad: badRow.length, first: badRow.slice(0, 2).map(r => [r, rowW(r[0])]), spk: g7.rows.filter(r => r[4]).length}).slice(0, 700));
       const ctlOk = g7.ctl.length === 5 && g7.ctl.filter(c => c[0] === 'SELECT').length === 2 && g7.ctl.every(c => c[2] >= 47.5 && c[3] >= 16.95) && JSON.stringify(g7.ctl.map(c => c[4])) === JSON.stringify(['가격대', '업종', '오른 곳', '내린 곳', '오를 듯한 곳']);
       if (width === 390) { // 마) 골라 보기 다섯 — 하나씩 켜고 보이는 회사 = 따로 셈
@@ -3515,7 +3518,22 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
             return {shown: t(document.querySelector('#su .su-sfn')), vis: secs.flatMap(s => s.vis), secOk: secs.every(s => (s.vis.length ? !s.hid && s.n === s.vis.length + '곳' : s.hid)), pressed: [...document.querySelectorAll('#su button.su-sfb')].map(b => b.getAttribute('aria-pressed')), none: !document.querySelector('#su .su-sfnone')?.hidden}; });
           res.push([k, wantC.length, g.vis.length, JSON.stringify([...g.vis].sort()) === JSON.stringify([...wantC].sort()) && g.shown === g.vis.length + '곳이 보여요.' && g.secOk && g.none === !wantC.length && (['up', 'dn', 'p7'].includes(k) ? g.pressed.filter(x => x === 'true').length === 1 : g.pressed.every(x => x === 'false'))]);
         }
+        // 견주는 때 둘(주문 1213-1807) — 어제보다로 바꾸면 오른 곳 · 내린 곳 = 판 c 끝 둘 따로 셈 · 줄 글 = 어제보다 · 설명 줄 바뀜 · 모두 보기 = 한 달로 되돌림
+        const byOk0 = JSON.stringify(g7.by.map(b => [b[0], b[1]])) === JSON.stringify([['한 달', 'true'], ['어제보다', 'false']]) && g7.by.every(b => b[2] >= 47.5 && b[3] >= 16.95) && g7.say === '오른 곳과 내린 곳은 한 달 꺾은선의 처음과 끝을 견줘요.';
+        const resD = [];
+        for (const [k, wantC] of [['up', all.filter(c => dvOf(CO.get(c)?.c) > 0)], ['dn', all.filter(c => dvOf(CO.get(c)?.c) < 0)]]) {
+          await p.evaluate(() => document.querySelector('#su button.su-sfr:not([hidden])')?.click()); await p.waitForTimeout(100);
+          await p.click('#su button.su-sfm[data-by="d"]').catch(() => {}); await p.click(`#su button.su-sfb[data-f="${k}"]`).catch(() => {}); await p.waitForTimeout(200);
+          const g = await p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), lis = [...document.querySelectorAll('#su ul.su-sindl > li')].filter(li => !li.hidden), a0 = lis[0]?.querySelector('a.su-sco7');
+            return {vis: lis.map(li => li.querySelector('a.su-sco')?.getAttribute('data-code')), shown: t(document.querySelector('#su .su-sfn')), say: t(document.querySelector('#su .su-sfsaym')), by: [...document.querySelectorAll('#su button.su-sfm')].map(b => b.getAttribute('aria-pressed')).join(','),
+              lists: [...document.querySelectorAll('#su ul.su-sindl')].every(u => u.getAttribute('data-by') === 'd'), dShow: a0 ? getComputedStyle(a0.querySelector('.su-scodv') ?? a0).display !== 'none' && getComputedStyle(a0.querySelector('.su-scomv') ?? a0).display === 'none' : false}; });
+          resD.push([k, wantC.length, g.vis.length, JSON.stringify([...g.vis].sort()) === JSON.stringify([...wantC].sort()) && g.shown === g.vis.length + '곳이 보여요.' && g.say === '오른 곳과 내린 곳은 어제 값과 견줘요.' && g.by === 'false,true' && g.lists && (!wantC.length || g.dShow)]);
+        }
         await p.evaluate(() => document.querySelector('#su button.su-sfr:not([hidden])')?.click()); await p.waitForTimeout(150);
+        const backBy = await p.evaluate(() => [[...document.querySelectorAll('#su button.su-sfm')].map(b => b.getAttribute('aria-pressed')).join(','), [...document.querySelectorAll('#su ul.su-sindl')].every(u => u.getAttribute('data-by') === 'm')]);
+        check(byOk0 && resD.every(r => r[3]) && resD.every(r => r[1] > 0) && backBy[0] === 'true,false' && backBy[1],
+          W + '390 바) 견주는 때 둘(한 달 · 어제보다 · 48 · 17 넘게) — 어제보다로 바꾸면 오른 곳 · 내린 곳 = 판 끝 둘 따로 셈 · 줄 글 「어제보다 ±원」 · 설명 줄 바뀜 · 모두 보기 = 한 달',
+          JSON.stringify({by: g7.by, say: g7.say, resD, backBy}).slice(0, 700));
         const back = await p.evaluate(() => [...document.querySelectorAll('#su ul.su-sindl > li')].filter(li => !li.hidden).length);
         check(ctlOk && res.every(r => r[3]) && back === cos.size && cases.every(c => c[2].length > 0),
           W + '390 마) 골라 보기 다섯(가격대 · 업종 · 오른 곳 · 내린 곳 · 오를 듯한 곳) — 48 · 17 넘게 · 켜면 보이는 회사 = 판 · p7 따로 셈 · 칸마다 「n곳」 · 빈 칸 숨김 · 「n곳이 보여요」 · 모두 보기 = 365곳',
