@@ -1,5 +1,5 @@
 {
- "made": "2026-12-13T01:06:38.186Z",
+ "made": "2026-12-13T09:53:22.851Z",
  "base": "https://aaa7377.com",
  "size": [
   390,
@@ -7,15 +7,15 @@
  ],
  "shots": [
   {
-   "name": "stop5-390x1500",
+   "name": "stopday-390x1500",
    "hash": "/su/#/q/all",
    "size": [
     390,
     1500
    ],
    "files": [
-    "reports/atlas11/probe/live-shot/stop5-390x1500.png",
-    "reports/atlas11/probe/live-shot/stop5-390x1500-long.png"
+    "reports/atlas11/probe/live-shot/stopday-390x1500.png",
+    "reports/atlas11/probe/live-shot/stopday-390x1500-long.png"
    ],
    "errs": [],
    "info": {
@@ -29,7 +29,7 @@
     "firstDay": null,
     "graphs": 0,
     "calgo": false,
-    "height": 49943,
+    "height": 50034,
     "fold": null,
     "hero": null
    },
