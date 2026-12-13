@@ -88,8 +88,9 @@ const LOADFAIL = /^Failed to load resource: (?:the server responded with a statu
  * @param {string} base 검사하는 사이트(https://aaa7377.com · http://127.0.0.1:8826)
  * @param {{remote?: boolean, fetcher?: (url: string) => Promise<unknown>}} [o] remote = 403 을 막힘으로 볼까(기본: 진짜 사이트만) · fetcher = 끝에 다시 받기(시험용 · 기본 fetchJSON)
  */
-export function blockGuard(base, {remote = isRemote(base), fetcher = null} = {}) {
+export function blockGuard(base, {remote = isRemote(base), fetcher = null, gotoWait = [3000, 6000, 12000]} = {}) {
   const origin = new URL(base).origin;
+  const go = {retry: 0, ok: 0, still: 0}; // 쪽 열기(goto)가 막혀 다시 연 수 · 다시 열어 받은 수 · 끝까지 막힌 수(주문 1213-2359)
   const stBlock = s => s === 429 || s === 502 || s === 503 || s === 504 || (s === 403 && remote);
   const keyOf = u => { try { const x = new URL(String(u)); return x.origin === origin ? x.origin + x.pathname + x.search : null; } catch { return null; } }; // # 뺌
   const pathOf = k => k.replace(/\?.*$/, '');
@@ -121,7 +122,38 @@ export function blockGuard(base, {remote = isRemote(base), fetcher = null} = {})
       return true;
     },
     /** 브라우저 칸(context) 하나를 봄 — newContext 마다 한 번 */
-    ctx(c) { c.on('response', r => { G.blocked(r); }); c.on('requestfailed', q => { G.cut(q); }); return c; },
+    ctx(c) {
+      if (c._bg) return c; c._bg = true;
+      c.on('response', r => { G.blocked(r); }); c.on('requestfailed', q => { G.cut(q); });
+      const np = c.newPage.bind(c); c.newPage = async (...a) => G.page(await np(...a)); // 새 쪽마다 막힌 쪽 열기 다시 열기(page)
+      return c;
+    },
+    /**
+     * 쪽 하나 — 쪽 열기(goto)가 막힌 답(이 사이트 · GET · 막힘 번호 · 넷리파이 확인 쪽 403 같은 것)을 받으면 3 · 6 · 12초 쉬고 그 쪽을 다시 엶(reload · 세 번까지)
+     *   (주문 1213-2359 — su 는 open() 이 3초 뒤 다시 열어 늘 제대로 떴음 · 그 길을 모든 검사의 쪽 열기에) · 그래도 막히면 막힌 답을 그대로 돌려줌(검사는 그대로 실패)
+     *   막힌 그 열기의 「Failed to load resource」 줄은 hold 가 맡고 끝에 「다시 열어 받음」으로 셈 · 404 같은 보통 답 · 망 끊김(던짐)은 손대지 않음(settle 이 다룸)
+     */
+    page(p) {
+      if (p._bg) return p; p._bg = true;
+      const g0 = p.goto.bind(p);
+      p.goto = async (url, o) => {
+        let r = await g0(url, o);
+        for (let i = 0; r && G.docBlocked(r) && i < gotoWait.length; i++) {
+          go.retry++;
+          await sleep(jitter(gotoWait[i]));
+          // 다시 열기 = reload — 같은 주소(# 까지 같음)로 goto 하면 크로미움은 # 만 바뀐 열기로 보고 문서를 다시 받지 않음(이 상자 진짜 브라우저 시험 · 답 null)
+          const r2 = await p.reload({...(o?.waitUntil ? {waitUntil: o.waitUntil} : {}), ...(o?.timeout != null ? {timeout: o.timeout} : {})}).catch(() => null);
+          if (!r2) break; // 다시 열기 오류 · 답 없음 — 막힌 답을 그대로 돌려줌(settle · 검사가 다룸)
+          r = r2;
+          if (!G.docBlocked(r)) go.ok++;
+        }
+        if (r && G.docBlocked(r)) go.still++;
+        return r;
+      };
+      return p;
+    },
+    /** 쪽 열기 답이 막힌 답인가 */
+    docBlocked(r) { try { return !!keyOf(r.url()) && stBlock(r.status()) && r.request().method() === 'GET'; } catch { return false; } },
     /** 화면 오류 줄 하나 — 위 막힘으로 생긴 「Failed to load resource」 한 줄이면 맡고 true(부른 쪽은 세지 않음) · 아니면 false(지금처럼 셈) */
     hold(m) {
       if (m?.type?.() !== 'error') return false;
@@ -131,6 +163,16 @@ export function blockGuard(base, {remote = isRemote(base), fetcher = null} = {})
       const h = held.get(k) ?? {why, n: 0, where: '', doc: docBad.has(k)}; h.n++;
       if (!h.where) { try { h.where = String(m.page?.()?.url?.() ?? '').slice(0, 120); } catch { /* 닫힌 쪽 */ } }
       held.set(k, h);
+      return true;
+    },
+    /**
+     * 화면 오류(pageerror) 하나 — 막힌 모듈 파일 때문에 「Failed to fetch dynamically imported module: 주소」가 난 것이면 맡고 true(주문 1213-2359 — 12-06 진짜 사이트 큰 시험 grow 「429」 + 이 줄 셋)
+     *   주소가 막힘으로 적힌 것일 때만 · 그 밖(404 모듈 · 앱 오류)은 false(지금처럼 셈) · 끝에 그 주소를 다시 받아 봄
+     */
+    holdErr(e) {
+      const x = /Failed to fetch dynamically imported module: (\S+)/.exec(String(e?.message ?? e ?? '')); if (!x) return false;
+      const k = keyOf(x[1]); if (!k || !bad.has(k)) return false;
+      const h = held.get(k) ?? {why: bad.get(k), n: 0, where: '', doc: docBad.has(k)}; h.n++; held.set(k, h);
       return true;
     },
     /** 맡은 수(지금까지) */
@@ -151,9 +193,26 @@ export function blockGuard(base, {remote = isRemote(base), fetcher = null} = {})
       return {n: held.size, lines: [...held.values()].reduce((a, h) => a + h.n, 0), ok, bad: no, sec: Math.round((Date.now() - t0) / 1000)};
     },
     /** 결과 파일 몫 — 막힌 응답 수 · 맡은 주소 수 · 다시 받은 수 · 못 받은 것(앞 다섯) */
-    summary(V) { return {blocked: bad.size, held: V?.n ?? held.size, lines: V?.lines ?? null, ok: V?.ok?.length ?? null, bad: V?.bad?.slice(0, 5) ?? null, sample: V?.ok?.slice(0, 5) ?? null, sec: V?.sec ?? null}; },
+    summary(V) { return {blocked: bad.size, held: V?.n ?? held.size, lines: V?.lines ?? null, ok: V?.ok?.length ?? null, bad: V?.bad?.slice(0, 5) ?? null, sample: V?.ok?.slice(0, 5) ?? null, sec: V?.sec ?? null, goto: {...go}}; },
   };
   return G;
+}
+/**
+ * 브라우저 하나에 서버 막힘 지킴을 씌움(주문 1213-2359 — 큰 시험 모든 쪽 검사) — 새 칸(newContext · newPage)마다 G.ctx · 새 쪽마다 G.page
+ *   부른 쪽이 할 일: 화면 오류 줄 셈에 G.hold(m) · 화면 오류(pageerror)에 G.holdErr(e) · 400 넘는 응답을 오류로 세면 G.take(r) · 끝에 G.verify() 뒤 못 받은 것이 있으면 실패
+ * @returns {ReturnType<typeof blockGuard>}
+ */
+export function guard(browser, base, o) {
+  const G = blockGuard(base, o);
+  const nc = browser.newContext.bind(browser); browser.newContext = async (...a) => G.ctx(await nc(...a));
+  if (typeof browser.newPage === 'function') { const bp = browser.newPage.bind(browser); browser.newPage = async (...a) => { const p = await bp(...a); G.ctx(p.context()); return G.page(p); }; }
+  return G;
+}
+/** 끝 — 맡은 것을 다시 받아 보고 못 받은 것이 있으면 fail(이름, 까닭) 한 번 · 결과 파일 몫(net.block)을 돌려줌(주문 1213-2359) */
+export async function guardEnd(G, fail, label = '서버 막힘 — 막혀서 맡아 둔 파일을 끝에 다시 받아 봄(주문 1213-2359)') {
+  const V = await G.verify();
+  if (V.bad.length) fail(label, `맡은 ${V.n}개 가운데 못 받은 ${V.bad.length}개 — ` + V.bad.slice(0, 3).map(x => x.join(' ')).join(' / '));
+  return G.summary(V);
 }
 
 /**

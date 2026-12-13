@@ -20,7 +20,7 @@ import path from 'node:path';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 import {oldToNewDeep, TITLE_TAIL} from './rename.mjs'; // 이름 바꾸기(2026-10-17 아틀란스 → 보드리)
-import {fetchJSON, watch, settle, timer, netSummary} from './net.mjs'; // 망 탈에만 다시 받기 · 다시 열기 · 옛 쪽 · 새 쪽 시간(2026-10-17 고도리 명령문 [1] 8 · 9 — 지금 사이트 검사 「자료 · fetch failed」)
+import {fetchJSON, watch, settle, timer, netSummary, guard, guardEnd} from './net.mjs'; // 망 탈에만 다시 받기 · 다시 열기 · 옛 쪽 · 새 쪽 시간(2026-10-17 고도리 명령문 [1] 8 · 9 — 지금 사이트 검사 「자료 · fetch failed」)
 import {shardOf} from './shard/part.mjs'; // --shard k/n = 한 번 다 돌 때의 일감(회사 · 없는 주소 · 빈 날 길 · 세 폭)을 n 몫으로 가른 k 번째만(깃허브 여러 대 · 합치기 shard/merge.mjs · 2026-10-18 고도리 길 1)
 import {pageRules, cssRules} from './page_rules.mjs'; // 모양 규칙(음수 여백 · 겹침 · 글씨 6가지 · 왼쪽 줄 3줄 · css 글 규칙 — 채널 검사와 같이 씀 · 2026-10-18 명령문 [7] 6 · [10] 5 ~ 8)
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -151,10 +151,11 @@ const wideSet = [...new Set([...missingCodes, ...[...edge.entries()].filter(([, 
 
 /* 브라우저 하나 · 칸 둘(옛 · 새) */
 const exe = '/opt/pw-browsers/chromium', b = await chromium.launch((await fs.stat(exe).catch(() => null)) ? {executablePath: exe} : {});
+const BG = guard(b, base); // 서버 막힘 지킴(주문 1213-2359 · net.mjs guard) — 막힌 쪽 열기는 쉬고 다시 엶 · 막힌 파일 때문에 난 오류 줄은 맡았다가 끝에 다시 받아 봄
 async function tab(width, height = 640) {
   const ctx = await b.newContext({viewport: {width, height}, deviceScaleFactor: 1, hasTouch: true, reducedMotion: 'reduce'});
   const p = await ctx.newPage(); p._errs = [];
-  p.on('pageerror', e => p._errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') p._errs.push(m.text()); });
+  p.on('pageerror', e => { if (!BG.holdErr(e)) p._errs.push(e.message); }); p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) p._errs.push(m.text()); });
   return p;
 }
 const oldUrl = c => base + '/atlas/#/c/' + c + '/range', newUrl = c => base + '/next/?dev=1#/w/' + c + '/range';
@@ -458,8 +459,9 @@ for (const w of SH.part('w', [320, 360, 390].filter(w => w !== 360 || SHOTS), 4 
   await p.context().close();
 }
 await b.close();
+const BLOCK = await guardEnd(BG, fail); // 서버 막힘 지킴 끝 — 맡은 것을 다시 받아 봄 · 못 받으면 실패(주문 1213-2359)
 const res = {schema: 'atlas11-next-range-check-1', at: new Date().toISOString(), base, asOf: mkt.asOf, rangeAsOf: range.asOf, companies: codes.length, checked: list.length, missing: missingCodes, full: ALL, wide: wideSet.length, ...SH.info(),
-  edges: Object.fromEntries([...edge.entries()].filter(([c]) => list.includes(c)).map(([c, w]) => [c, w])), seconds: Math.round((Date.now() - t0) / 1000), time: tm.get(), net: netSummary(), counts, fails, ok: !fails.length};
+  edges: Object.fromEntries([...edge.entries()].filter(([c]) => list.includes(c)).map(([c, w]) => [c, w])), seconds: Math.round((Date.now() - t0) / 1000), time: tm.get(), net: {...netSummary(), block: BLOCK}, counts, fails, ok: !fails.length};
 if (OUT) { await fs.mkdir(path.dirname(path.resolve(OUT)), {recursive: true}); await fs.writeFile(path.resolve(OUT), JSON.stringify(res, null, 1) + '\n'); }
 console.log(JSON.stringify({ok: res.ok, seconds: res.seconds, checked: res.checked, wide: res.wide, time: res.time, net: res.net, counts, fails: fails.slice(0, 15)}, null, 0));
 process.exit(res.ok ? 0 : 1);

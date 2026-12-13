@@ -39,7 +39,7 @@ import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 import {BRAND} from '../../../site/next/brand.js'; // 이름 한 곳(규칙 76) — 옛 영어 이름(was)이 화면에 남았는지 봄
-import {fetchJSON, watch, settle as reopen, netSummary} from './net.mjs'; // 망 탈에만 다시 받기 · 화면 다시 열기(2026-10-17 고도리 명령문 [1] 8 — 지금 사이트 검사 en3 · en4 「자료를 못 받음」)
+import {fetchJSON, watch, settle as reopen, netSummary, guard, guardEnd} from './net.mjs'; // 망 탈에만 다시 받기 · 화면 다시 열기(2026-10-17 고도리 명령문 [1] 8 — 지금 사이트 검사 en3 · en4 「자료를 못 받음」)
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const ARGV = process.argv.slice(2);
 const arg = (k, d) => { const i = ARGV.indexOf(k); return i >= 0 && ARGV[i + 1] != null && !ARGV[i + 1].startsWith('--') ? ARGV[i + 1] : d; };
@@ -175,11 +175,12 @@ const require = createRequire(arg('--pw', '/opt/node-tools/'));
 const {chromium} = require('playwright');
 const exe = '/opt/pw-browsers/chromium';
 const b = mine.length ? await chromium.launch((await fs.stat(exe).catch(() => null)) ? {executablePath: exe} : {}) : null;
+const BG = b ? guard(b, base) : null; // 서버 막힘 지킴(주문 1213-2359 · net.mjs guard) — 막힌 쪽 열기는 쉬고 다시 엶 · 막힌 파일 때문에 난 오류 줄은 맡았다가 끝에 다시 받아 봄
 async function newPage(block = []) {
   const ctx = await b.newContext({viewport: {width: MAIN_W, height: H}, deviceScaleFactor: 1, hasTouch: true});
   const p = await ctx.newPage(); p._errs = [];
-  p.on('pageerror', e => p._errs.push('pageerror ' + e.message));
-  p.on('console', m => { if (m.type() === 'error') p._errs.push(m.text() + (m.location()?.url ? ' @' + m.location().url : '')); });
+  p.on('pageerror', e => { if (!BG?.holdErr(e)) p._errs.push('pageerror ' + e.message); });
+  p.on('console', m => { if (m.type() === 'error' && !BG?.hold(m)) p._errs.push(m.text() + (m.location()?.url ? ' @' + m.location().url : '')); });
   watch(p, base); // 망 탈(끊김 · 429 · 5xx · 답 없음)을 셈 — 일부러 못 받게 한 파일(404)은 셈 밖
   for (const f of block) await p.route(f.startsWith('/') ? '**' + f : '**/atlas/data/' + f, r => r.fulfill({status: 404, body: 'blocked'})); // '/' 로 시작하면 그 길 그대로(고도리 칸 자료 /next/data/gdr.json)
   if (APP_FILE) await p.route('**/next/app.js', r => r.fulfill({path: APP_FILE, contentType: 'text/javascript; charset=utf-8'})); // 시험: 고칠 안(app.js 사본)을 미리 돌려 봄
@@ -615,6 +616,7 @@ if (NEWWIN_MINE && EDGE && on('edge')) {
   mark('newwin', tS);
 }
 await b?.close();
+const BLOCK = BG ? await guardEnd(BG, (k, x) => fail('서버 막힘', x, k)) : null; // 서버 막힘 지킴 끝 — 맡은 것을 다시 받아 봄 · 못 받으면 실패(주문 1213-2359)
 
 /* ── 결과 ── */
 let avMiss = 0;
@@ -625,7 +627,7 @@ const fullRun = !ONLY && !MODS_ONLY && ALL && MODULES && EDGE && DEV && !APP_FIL
 const own = list.filter(f => !isMod(f)), modF = list.filter(isMod);
 const res = {schema: 'atlas11-next-en-check-1', at: new Date().toISOString(), base, page: PAGE, lang: 'en', widths: WIDTHS, routes: RUN.length, companies: WATCH.length, allCompanies: ALL, modules: MODULES,
   modFiles: modHave, edge: EDGE, only: ONLY, appFile: APP_FILE, shard: SHARD?.s ?? null, ...(SHARD ? {fullIfMerged: fullRun} : {}), full,
-  units: {total: units.length, mine: mine.length, hash: UHASH, w: UNIT_W}, seconds: Math.round((Date.now() - t0) / 1000), secs, net: netSummary(), counts, missing: miss.size - avMiss, avatarLetters: avMiss, kinds, fails: list.length,
+  units: {total: units.length, mine: mine.length, hash: UHASH, w: UNIT_W}, seconds: Math.round((Date.now() - t0) / 1000), secs, net: {...netSummary(), block: BLOCK}, counts, missing: miss.size - avMiss, avatarLetters: avMiss, kinds, fails: list.length,
   own: {fails: own.length, missing: own.filter(f => f.kind === '사전에 없는 틀').length, leftover: own.filter(f => f.kind.startsWith('한글 남음')).length},
   mod: {fails: modF.length, missing: modF.filter(f => f.kind === '사전에 없는 틀').length, leftover: modF.filter(f => f.kind.startsWith('한글 남음')).length},
   missingList: [...miss].filter(([key]) => !avChars.has(key)).map(([key, m]) => ({key, ex: m.ex, at: m.at})),

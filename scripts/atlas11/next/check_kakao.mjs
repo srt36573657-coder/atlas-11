@@ -19,6 +19,7 @@
         줄 고리 → 그 종목 길로 감(그리는 중 누름은 끝으로 감는 화면이 있어 한 번 더 누름)
    끝 코드: 0 = 실패 0 · 1 = 실패 있음 · 2 = 검사를 못 함(브라우저 · 서버 · 자료) */
 import fs from 'node:fs/promises';
+import {fetchJSON, guard, guardEnd} from './net.mjs'; // 서버 막힘 지킴 · 자료 다시 받기(주문 1213-2359)
 import path from 'node:path';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
@@ -55,7 +56,7 @@ let chromium;
 try { ({chromium} = createRequire(PW.endsWith('/') ? PW : PW + '/')('playwright')); } catch (e) { console.error('playwright 를 못 받음 —', PW, e.message); process.exit(2); }
 
 /* 자료 — 길 목록을 만듦(업종 · 큰 업종 · 회사 · 밖 칸) */
-const getJ = async u => { try { const r = await fetch(BASE + u, {cache: 'no-store'}); return r.ok ? await r.json() : null; } catch { return null; } };
+const getJ = u => fetchJSON(BASE + u, u).catch(() => null); // 막힘(429 · 5xx · 진짜 사이트 403 · 망 끊김)이면 기다렸다 다시(주문 1213-2359) · 못 받으면 null(전과 같음)
 const [core, mkt, names] = await Promise.all(['core', 'mkt', 'names'].map(n => getJ('/atlas/data/' + n + '.json')));
 if (!core?.industries || !mkt?.companies) { console.error('자료(core · mkt)를 못 받음 —', BASE); process.exit(2); }
 const CO = mkt.companies, codes = Object.keys(CO);
@@ -151,6 +152,7 @@ function scan({skip, nolink}) {
 }
 
 const browser = await chromium.launch((await fs.stat('/opt/pw-browsers/chromium').catch(() => null)) ? {executablePath: '/opt/pw-browsers/chromium'} : {}).catch(e => { console.error('브라우저를 못 띄움 —', e.message); process.exit(2); });
+const BG = guard(browser, BASE); // 서버 막힘 지킴(주문 1213-2359 · net.mjs guard) — 막힌 쪽 열기는 쉬고 다시 엶 · 막힌 파일 때문에 난 오류 줄은 맡았다가 끝에 다시 받아 봄
 const ctx = await browser.newContext({viewport: {width: WIDTHS[0], height: 640}, deviceScaleFactor: 1, reducedMotion: 'reduce'});
 await ctx.addInitScript(sd => { try { if (window.top !== window) return; if (sessionStorage.getItem('kk-seeded')) return; sessionStorage.setItem('kk-seeded', '1'); for (const [k, v] of Object.entries(sd)) localStorage.setItem(k, v); } catch { /* 기억 못 하는 쪽 */ } }, SEED);
 if (process.env.KK_SLOW_TEST) { let slow = false; await ctx.route('**/next/p-share.js*', async r => { if (!slow) { slow = true; await new Promise(res => setTimeout(res, 10000)); } return r.continue().catch(() => {}); }); } // 검사 자체 시험 — 글상자 모듈 첫 받기를 10초 늦춤(실제 사이트에서 8초 넘어 열리는 글상자 흉내 · 다시 누름 길)
@@ -159,7 +161,7 @@ const st = {n: 0, last: Date.now()}, errs = [];
 p.on('request', () => { st.n++; st.last = Date.now(); });
 const done = () => { st.n = Math.max(0, st.n - 1); st.last = Date.now(); };
 p.on('requestfinished', done); p.on('requestfailed', done);
-p.on('pageerror', e => errs.push(String(e.message).slice(0, 200)));
+p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e.message).slice(0, 200)); });
 const netQuiet = (quiet = 150, cap = 2500) => new Promise(res => { const t0 = Date.now(); const tick = () => { const now = Date.now(); if (st.n === 0 && now - st.last >= quiet) return res(true); if (now - t0 >= cap) return res(false); setTimeout(tick, 20); }; tick(); });
 const frames = () => p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
 /** 길 열기 — 앱 안이면 주소 # 만 바꿈(빠름) · 다 그릴 때까지(「여는 중」 없음 · 새 칸 · 바쁨 표시 없음 · 망 조용) */
@@ -285,9 +287,10 @@ for (const route of mine) {
   console.log(`${list.at(-1).fail ? '실패' : '통과'} ${route} · 줄 ${first?.nrows ?? 0} · 단추 ${first?.btns ?? 0} · 종목 고리 ${first?.links ?? 0}${clicked ? ' · 누름 ' + clicked : ''}`);
 }
 await browser.close().catch(() => {});
+const BLOCK = await guardEnd(BG, (k, x) => fail('(끝)', '-', k, x)); // 서버 막힘 지킴 끝 — 맡은 것을 다시 받아 봄 · 못 받으면 실패(주문 1213-2359)
 
 const res = {schema: 'atlas11-next-kakao-1', at: new Date().toISOString(), base: BASE, all: ALL, limit: LIMIT || null, widths: WIDTHS, click: CLICK, ...SH.info(),
-  seconds: Math.round((Date.now() - T0) / 1000),
+  seconds: Math.round((Date.now() - T0) / 1000), block: BLOCK,
   counts: {routes: mine.length, rows: nRows, btns: nBtns, links: nLinks, clicks, fail: fails.length, places, skipped, list, again},
   fails: fails.slice(0, 500), warn: [...new Set(warn)].slice(0, 50), ok: fails.length === 0};
 if (OUT) { await fs.mkdir(path.dirname(path.resolve(ROOT, OUT)), {recursive: true}); await fs.writeFile(path.resolve(ROOT, OUT), JSON.stringify(res, null, 1) + '\n'); }

@@ -23,7 +23,7 @@ const STOP_CK = Object.freeze([{id: '1209-1418', day: '2026-12-09', hm: '14:18'}
 import {allSell} from './su21_settle.mjs'; // 모두 팔기(주문 1208-0100 — 검사 76 이 1만 번 맞댐)
 import {gyOne} from './su_gyeon.mjs'; // 견줌 · 1등 법(주문 1208-0557 — 검사 77 이 1만 번 맞댐)
 import {steadyAll} from './su_steady.mjs'; // 꾸준(주문 1209-0841 — 검사 78 이 1000번 맞댐)
-import {fetchJSON, netSummary, blockGuard} from './net.mjs'; // 서버 막힘 지킴(주문 1213-1951 — 자료는 막히면 기다렸다 다시 · 막힌 파일의 화면 오류 줄은 맡았다가 끝에 다시 받아 봄)
+import {fetchJSON, netSummary, guard} from './net.mjs'; // 서버 막힘 지킴(주문 1213-1951 — 자료는 막히면 기다렸다 다시 · 막힌 파일의 화면 오류 줄은 맡았다가 끝에 다시 받아 봄)
 import {checkP7} from './check_p7.mjs'; // 꾀 일곱 새 장부(주문 1211-0150 — 검사 80 · 자료 · 고른 셈 따로 다시 · 화면 · 영어판)
 import {kanOne} from './su_kan.mjs'; // 칸(주문 1208-0056 — 검사 76 이 1만 번 맞댐) // 정산 첫날(주문 1112-2042 「정산을 오늘 부터 한다 그동안에 기록은 다 지운다」)
 import * as S36C from '../../../site/su/su-sonja-36.js'; // 서른여섯 꾀 바탕 글(= su21_s36.py --defs · 시험 su-settle.test.mjs 가 맞댐) — 꾀 칸 자료가 없는 날 쪽이 쓰는 글과 맞댐(주문 1115-2328)
@@ -141,8 +141,7 @@ R.m.data = {fk: FK, fc: FC?.name ?? null, sun: sun0};
 
 const browser = await chromium.launch(process.env.PW_EXE ? {executablePath: process.env.PW_EXE} : {});
 /** 서버 막힘 지킴(주문 1213-1951 · net.mjs blockGuard) — 브라우저 칸마다 막힌 응답을 적음 · 화면 오류 줄 가운데 막힘으로 생긴 「Failed to load resource」 한 줄은 맡아 둠(BG.hold) → 끝에 다시 받아 봄 */
-const BG = blockGuard(base);
-{ const nc = browser.newContext.bind(browser); browser.newContext = async (...a) => BG.ctx(await nc(...a)); }
+const BG = guard(browser, base); // 새 칸 · 새 쪽마다 지킴(주문 1213-2359 — 막힌 쪽 열기는 쉬고 다시 엶 · net.mjs guard)
 const URL_OF = hash => `${base}/su/?v=${Date.now()}${hash}`;
 const more = p => p.evaluate(() => { for (const d of document.querySelectorAll('#su main > details.su-more, #su main > details.sj-more')) d.open = true; }); // 손자병법 첫 쪽(주문 1115-1706)의 「자세히」도 // 신문 짜임 「자세히」 서랍을 엶 — 그 안 목록 · 단추를 누르는 길(주문 1023 [2] 3 · 4 — 기능은 서랍 안에 그대로)
 /** 쪽 열기 — 받은 문서에 #su 가 없으면(진짜 사이트가 다른 쪽 · 오류 쪽을 줌) 그 모습을 R.m.reopen 에 남기고 3초 뒤 두 번까지 다시 엶
@@ -188,7 +187,7 @@ for (const width of [390, 360, 320]) {
   const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
   await QUIET(ctx); // 판 값과 맞대는 검사(장 중에도 같은 답)
   const p = await ctx.newPage(), errs = [];
-  p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+  p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
   p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
   const W = '[' + width + '] ';
   // 처음 쪽
@@ -737,7 +736,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
     const p = await ctx.newPage(), errs = [];
-    p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     const W = '㉓ 정산 [' + width + '] ';
     await open(p, '#/r/t');
@@ -894,7 +893,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
     const p = await ctx.newPage(), errs = [];
-    p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     const W = '㉔ 꾀 탭 [' + width + '] '; // 주문 1129-1955(사장님 2026-11-29(서울) 19:55 승인 — 첫 쪽 「서른여섯 꾀」를 꾀 탭으로) — 형세 · 꾀 칸은 꾀 탭(#/k) 차례 몸 바로 아래 · 「여러 꾀가 고른 회사」 바로 위
     await open(p, '#/'); // 첫 쪽에는 그 칸 0 · 옛 칸 0(병법 서른여섯만 — 주문 1115-1843)
@@ -1091,7 +1090,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
     const p = await ctx.newPage(), errs = [];
-    p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     const bad4 = []; p.on('response', r => { const st = r.status(); if (st >= 400) bad4.push(st + ' ' + r.url().slice(0, 160)); }); // 막힌 응답 주소(주문 1119-1319 — 「Failed to load resource: 403」 까닭 찾기 · 걸림 판정은 그대로)
     const W = '㉕ 손자병법 다른 쪽 [' + width + '] ';
@@ -1202,7 +1201,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: rm});
     await QUIET(ctx);
     const p = await ctx.newPage(), errs = [];
-    p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     const W = '㉖ 먹그림 움직임 [' + (rm === 'reduce' ? '움직임 줄임' : '보통') + '] ';
     for (const hh of ['#/', '#/k', '#/k/' + (ORD36[0] ?? 'g01'), '#/r/t']) {
       await open(p, hh);
@@ -1231,7 +1230,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: 'reduce'});
     await QUIET(ctx);
     const p = await ctx.newPage(), errs = [];
-    p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     const W = '㉗ 그림 뜻 [' + width + '] ';
     for (const hh of ['#/', '#/k', '#/k/' + (ORD36[0] ?? 'g01'), ...(FC ? ['#/c/' + FC.code] : []), '#/r/t', '#/q', '#/j']) {
       await open(p, hh);
@@ -1277,7 +1276,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: 'reduce'});
     await QUIET(ctx);
     const p = await ctx.newPage(), errs = [];
-    p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     const W = '㉘ 큰 갈래 · 세 거름 [' + width + '] ';
     await open(p, '#/k'); // 주문 1129-1955 — 서른여섯 꾀 칸은 꾀 탭으로
@@ -1339,7 +1338,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     await QUIET(ctx);
     await ctx.addInitScript(b => { try { localStorage.setItem('su-big-text', b ? '1' : '0'); } catch { /* 저장소 없음 */ } }, big);
     const p = await ctx.newPage(), errs = [];
-    p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     const W = '㉙ 글 무너짐 [' + width + (big ? ' · 큰 글씨' : '') + '] ';
     for (const hh of PAGES29) {
       await open(p, hh);
@@ -1357,7 +1356,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   //       줄마다 꺾은선 · 「꾀 ○가지가 골랐어요」 · 손실 먼저(가장 낮을 때 → 지금) · 「추천」 「%」 0 · 앞날 아님 한 줄
   const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
   await QUIET(ctx);
-  const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+  const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
   const W = '㉚ [390] ';
   await open(p, '#/');
   const sw30 = stanceWant(T0?.sun ?? null), st30 = sw30 && !sw30.none ? [['def', sw30.ks[0]], ['mid', sw30.ks[1]], ['att', sw30.ks[2]]].filter(([, k]) => !!k) : []; // 첫 쪽 세 태세 칸은 지움(주문 1126-1748) — 같은 셈을 검사가 따로 함
@@ -1408,7 +1407,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   //   다) 더 알아보기 — 옛 단계 고리(3 ~ 5단 = /next/?su=back#/w/<번호>(/past · rivals) · 6 · 7 grow · range 는 남의 짐작이라 지움) · 바깥 증권사 글(새 창) · 뉴스 · 회사 알림 바깥 고리는 지나온 길 칸 · 증권사 앞날 값 · 사고팔기 의견은 화면 글 0
   const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
   await QUIET(ctx);
-  const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+  const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
   const W = '㉛ [390] ', CD = /^[0-9A-Z]{6}$/, nm = t => String(t ?? '').normalize('NFC').toLowerCase().replace(/[\s·.\-()]/g, '');
   const MK = await J('/atlas/data/mkt.json').catch(() => null), CO = MK?.companies && typeof MK.companies === 'object' ? Object.entries(MK.companies).filter(([c, o]) => CD.test(c) && typeof o?.n === 'string' && o.n) : [];
   const pick = CO.find(([c, o]) => c === (FC?.code ?? '005930')) ?? CO.find(([, o]) => !CO.some(([, x]) => x !== o && nm(x.n).startsWith(nm(o.n)) && nm(x.n) !== nm(o.n))) ?? CO[0] ?? null; // 이름이 다른 이름의 앞머리가 아닌 회사(이름 그대로 쓰면 맨 위가 하나로 정해짐)
@@ -1475,7 +1474,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   }
   const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
   await QUIET(ctx);
-  const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+  const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
   const DL = await J('/su/data/su21-settle.json').catch(() => null), KK = /^g(0[1-9]|[12]\d|3[0-6])$/, q = Number.isFinite(DL?.qty) ? DL.qty : 10;
   const rows = Array.isArray(DL?.buys) && Array.isArray(DL?.kinds) ? DL.buys.filter(b => Array.isArray(b) && KK.test(String(DL.kinds[b[1]] ?? '')) && typeof b[3] === 'number' && Number.isFinite(b[3]) && b[3] > 0).map(([d, ki, c, buy]) => {
     const okN = Array.isArray(DL.now?.[c]) && typeof DL.now[c][0] === 'number' && Number.isFinite(DL.now[c][0]), nw = okN ? DL.now[c][0] : buy, nd = okN ? DL.now[c][1] : d;
@@ -1604,7 +1603,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     await QUIET(ctx);
     await ctx.addInitScript(b => { try { localStorage.setItem('su-big-text', b ? '1' : '0'); } catch { /* 저장소 없음 */ } }, big);
     const p = await ctx.newPage(), errs = [];
-    p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     const W = '㉝ [' + width + (big ? ' · 큰 글씨' : '') + '] ';
     await open(p, '#/');
     await p.waitForFunction(() => !document.querySelector('#su main.sj-page > section.sj-s36.sj-wait'), null, {timeout: 15000}).catch(() => {});
@@ -1660,7 +1659,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   const W = '㉞ ', FD = await J('/su/data/su21-fall.json').catch(() => null);
   const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
   await QUIET(ctx);
-  const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+  const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
   const rows = Array.isArray(FD?.rows) ? FD.rows : [], st = FD?.steps ?? {}, rd = FD?.rand ?? {}, CO = ['long', 'like', 'short', 'few', 'none'];
   const clsW = r => (!r.rose ? 'none' : r.rose < FD.minRose ? 'few' : r.beat >= 0.95 ? 'long' : r.beat <= 0.05 ? 'short' : 'like');
   const sureW = r => (r.cls === 'long' && r.beatEp >= 0.95) || (r.cls === 'short' && r.beatEp <= 0.05);
@@ -1724,7 +1723,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   const W = '㉟ ';
   const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
   await QUIET(ctx);
-  const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+  const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
   await p.goto(base + '/su/?sjopen=2#/', {waitUntil: 'domcontentloaded'}).catch(() => {});
   await p.waitForFunction(() => document.documentElement.classList.contains('sj-opening') && document.getAnimations().some(a => /sjOpenIn/.test(a.animationName) && (a.currentTime ?? 0) > 250), null, {timeout: 10000}).catch(() => {});
   const o1 = await p.evaluate(() => { const d = document.documentElement, A = getComputedStyle(d, '::after'), B = getComputedStyle(d, '::before');
@@ -1752,7 +1751,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   const W = '㊱ ', REC = '한눈에 두 장부 기록장 돈 셈 따져 보기 일지 산 회사 판 회사 파는 줄 칸', RECN = ['한눈에', '두 장부', '기록장', '돈 셈', '따져 보기', '일지', '산 회사', '판 회사', '파는 줄', '칸'], RECH = ['#/l/a', '#/l/w', '#/l', '#/r/t', '#/l/d', '#/j', '#/l/b', '#/l/s', '#/l/c', '#/l/k']; // 견줌은 아래 탭 여섯째로 옮김(주문 1208-1303) // 칸(주문 1208-0056 — 맨 끝 갈래) // 갈래 여덟(주문 1205-2005 두 장부 — 한눈에 다음) // 갈래 일곱(주문 1125-1144 산 회사 · 판 회사 · 1125-2101 한눈에 맨 앞)
   const ctx = await browser.newContext({viewport: {width: 320, height: 640}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
   await QUIET(ctx);
-  const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+  const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
   const look = () => p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), tb = [...document.querySelectorAll('#su .sj-tabs a.sj-tab')], nav = document.querySelector('#su nav.sj-rec'), rb = [...(nav?.querySelectorAll('a.sj-recb') ?? [])];
     const box = e => { const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height), Math.round(r.left), Math.round(r.right)]; };
     return {tabs: tb.map(a => t(a.querySelector('span'))).join(' '), tabOn: t(document.querySelector('#su .sj-tabs a.sj-tab[aria-current="page"] span')), tabBox: tb.map(box), hid: tb.filter(a => getComputedStyle(a).display === 'none').length,
@@ -1794,7 +1793,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
-    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     await open(p, '#/r/t');
     await p.waitForSelector('#su section.sj-sv', {timeout: 20000}).catch(() => {});
     const g = await p.evaluate(async () => {
@@ -1924,7 +1923,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   for (const [hash, mode] of [['#/l/s', 's'], ['#/l/b', 'b']]) for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
-    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     await open(p, hash);
     await p.waitForSelector('#su section.sj-tr', {timeout: 20000}).catch(() => {});
@@ -1984,7 +1983,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   for (const [when, st, t, sub] of CASES) {
     const ctx = await browser.newContext({viewport: {width: 360, height: 780}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
-    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     await p.clock.setFixedTime(new Date(when));
     await open(p, '#/');
     await p.waitForSelector('#su main > div.sj-mkt', {timeout: 20000}).catch(() => {}); // 주문 1129-1955 — 지금 시장 한 줄은 main 바로 아래 · 사기 전에 멈춤 바로 다음(옛: 잡스 판 주문 1128-0755 「오늘의 땅」 안)
@@ -2006,7 +2005,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   for (const width of [320, 360, 390]) {
     const ctx = await browser.newContext({viewport: {width, height: 780}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
-    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     await open(p, '#/');
     await p.waitForSelector('#su main > section.sj-jh > .sj-cheer', {timeout: 20000}).catch(() => {}); // 잡스 판(주문 1128-0755) — 응원 한 줄은 첫 화면 맨 위 「오늘」 큰 제목 바로 아래
     const g = await p.evaluate(O => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), m = document.querySelectorAll('#su main > section.sj-jh > .sj-cheer'), e = m[0], q = e?.querySelector('p.sj-cheerp'), r = e?.getBoundingClientRect(), i = e?.querySelector('i.sj-cheeri');
@@ -2029,7 +2028,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
-    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     await open(p, '#/l/a');
     await p.waitForSelector('#su section.sj-pf', {timeout: 20000}).catch(() => {});
@@ -2272,7 +2271,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
-    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     await open(p, '#/');
     await p.waitForSelector('#su main > section.sj-jkk', {timeout: 20000}).catch(() => {}); // 잡스 판(주문 1128-0755) — 넘기는 장 셋(옛 한 장)은 「오늘의 꾀」 · 「오늘의 땅」 두 칸과 「오늘 더 보기」 안 「오늘의 한 줄」로
@@ -2308,7 +2307,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
-    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     await open(p, '#/');
     const openMore = () => p.evaluate(() => { const d = document.querySelector('#su main > details.sj-jmore'); if (d) d.open = true; }).catch(() => {}); // 잡스 판(주문 1128-0755) — 인사 · 오늘의 기업 · 투자 점검은 「오늘 더 보기」 안(지우지 않고 한 번 더 누르면)
@@ -2376,7 +2375,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
-    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     const look = () => p.evaluate(() => { const txt = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), S = document.querySelector('#su section.sj-wk'), main = document.querySelector('#su main');
       const rows = [...(S?.querySelectorAll('ol.sj-wkl a.sj-wkrow') ?? [])].map(a => [a.getAttribute('href'), txt(a.querySelector('.sj-wkm')), a.querySelector('.sj-wkg')?.dataset.st ?? '', txt(a.querySelector('.sj-wkg > b')), txt(a.querySelector('.sj-wkg > .sj-wkgm')), txt(a.querySelector('.sj-wkt > b'))]);
@@ -2434,7 +2433,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
-    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     const look = sel => p.evaluate(sel => { const ol = document.querySelector('#su ' + sel); if (!ol) return null;
       const lis = [...ol.children], b = ol.id ? document.querySelector('#su button.sj-f7b[aria-controls="' + ol.id + '"]') : null, r = b?.getBoundingClientRect();
@@ -2471,7 +2470,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
-    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     const seen = {}; let ok = true, why = '';
     const sumOf = sel => p.evaluate(sel => { const d = document.querySelector('#su ' + sel), sm = d?.querySelector(':scope > summary'), r = sm?.getBoundingClientRect();
@@ -2524,7 +2523,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
-    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     await open(p, '#/l/a'); await p.waitForTimeout(400);
     const a = await p.evaluate(() => [...document.querySelectorAll('#su section.sj-pf li.sj-glkl')].map(li => { const x = li.querySelector(':scope > a.sj-glka'), r = x?.getBoundingClientRect(), rl = li.getBoundingClientRect();
@@ -2569,7 +2568,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
-    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     const seen = {}; let ok = !!PX && Array.isArray(PX.d) && PX.d.length > 1, why = ok ? '' : 'no px';
     for (const hh of ['#/l/k/' + kPick, '#/l/b', '#/l/s']) {
@@ -2601,7 +2600,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
-    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     await open(p, '#/'); await p.waitForTimeout(300);
     const h0 = await tabsOf(p); // 첫 쪽(index.html 머리 줄)에도 탭
@@ -2657,7 +2656,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
-    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     await open(p, '#/');
     await p.waitForFunction(() => { const s = document.querySelector('#su main > details.sj-jmore > section.sj-j3'); return !!s && !s.hasAttribute('data-wait'); }, null, {timeout: 20000}).catch(() => {}); // 주문 1129-1955 — 덜 잃은 꾀 셋은 「오늘 더 보기」 안
     const a = await p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), fs = e => (e ? parseFloat(getComputedStyle(e).fontSize) : 0), inW = e => { const r = e?.getBoundingClientRect(); return !!r && r.width > 0 && r.left >= -0.5 && r.right <= innerWidth + 0.5; };
@@ -2791,7 +2790,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
-    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     await open(p, '#/');
     await p.waitForTimeout(1200);
     const home = await p.evaluate(() => ({tt: document.querySelectorAll('#su main.sj-page[data-page="sonja"] .sj-jtt, #su main.sj-page[data-page="sonja"] .sj-deal').length}));
@@ -2872,7 +2871,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   const W = '52 ', F4 = [17, 19, 22, 28];
   const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
   await QUIET(ctx);
-  const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+  const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
   await open(p, '#/'); await p.waitForFunction(() => !document.querySelector('#su main.sj-page[data-wait]'), null, {timeout: 15000}).catch(() => {}); await p.waitForTimeout(600); // 꾀 자료로 채운 뒤에 잼
   const v = await p.evaluate(async () => {
     await (document.fonts?.ready ?? Promise.resolve()); scrollTo(0, 0);
@@ -2918,7 +2917,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   const W = '53 ';
   const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
   await QUIET(ctx);
-  const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+  const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
   for (const hash of ['#/', '#/k', '#/l/a']) {
     await open(p, hash); await p.waitForTimeout(400);
     const v = await p.evaluate(() => {
@@ -2966,7 +2965,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
-    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     await open(p, '#/');
     await p.waitForFunction(() => { const s = document.querySelector('#su main > section.sj-jkk > .sj-jco'); return !!document.querySelector('#su main > section.sj-jkk') && (!s || !s.hasAttribute('data-wait')); }, null, {timeout: 20000}).catch(() => {});
@@ -3060,7 +3059,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
     if (big) await ctx.addInitScript(() => { try { localStorage.setItem('su-big-text', '1'); } catch { /* 저장소 없음 */ } });
-    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     const tag = W + width + (big ? ' 큰 글씨' : '') + ' ';
     await open(p, '#/m'); await p.waitForSelector('#su main.sj-page[data-page="mind"]', {timeout: 15000}).catch(() => {});
     const v = await look56(p), lg = await p.evaluate(() => document.documentElement.classList.contains('su-lg'));
@@ -3108,7 +3107,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   { // 사) 영어판 #/m — 한국어 글 0(속담 · 손자병법 말 · 낱말 뜻까지 · data-proper 남의 이름은 빼고) · 쪽 이름 영어 · 넘침 0
     const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
-    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     await p.goto(base + '/su/?hl=en&v=' + Date.now() + '#/m', {waitUntil: 'networkidle'}).catch(() => {}); await p.waitForSelector('#su main.sj-page[data-page="mind"]', {timeout: 15000}).catch(() => {}); await p.waitForTimeout(1200);
     await p.fill('#su main input.sj-mwi', 'kospi').catch(() => {}); await p.waitForTimeout(600); // 영어판은 단추에 보이는 영어 글로도 찾음(「kospi」 → 코스피 뜻)
     const e = await p.evaluate(() => { const H = /[가-힣]/, out = []; const w = document.createTreeWalker(document.getElementById('su'), NodeFilter.SHOW_TEXT); let n;
@@ -3135,7 +3134,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   for (const [width, big] of [[390, false], [320, false], [320, true]]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: 'reduce'});
     await QUIET(ctx); await ctx.addInitScript(b => { try { localStorage.setItem('su-big-text', b ? '1' : '0'); localStorage.removeItem('su-lang'); } catch { /* 저장소 없음 */ } }, big);
-    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200))); p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); }); p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     const WW = W + '[' + width + (big ? ' · 큰 글씨' : '') + '] ';
     for (const code of CODES) {
       await open(p, '#/c/' + code); await p.waitForFunction(() => !!document.querySelector('#su main.sj-page[data-page="co"] > section.sj-cog'), null, {timeout: 15000}).catch(() => {}); await p.waitForTimeout(300);
@@ -3210,7 +3209,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   if (!still) for (const r of RF55) { const w = await co6Want(r.out.code).catch(() => null); if (w?.still) { still = r.out.code; stillW = w; break; } }
   if (still) {
     const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: 'reduce'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     const look = async code => { await open(p, '#/c/' + code); await p.waitForFunction(() => !!document.querySelector('#su main.sj-page[data-page="co"] > section.sj-cog'), null, {timeout: 15000}).catch(() => {}); await p.waitForTimeout(300);
       return p.evaluate(() => { const m = document.querySelector('#su main.sj-page[data-page="co"]'), t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), cog = m?.querySelector(':scope > section.sj-cog'), st = cog?.querySelector(':scope > .sj-cgst');
         return {st: st ? t(st.querySelector('.sj-cgstk')) + '|' + t(st.querySelector('.sj-cgstt')) : '', since: st?.getAttribute('data-since') ?? null, sinceT: t(cog?.querySelector('.sj-cgd[data-still="since"]')), gotT: t(cog?.querySelector('.sj-cgd[data-still="got"]')), bar: !!cog?.querySelector('.sj-cgy'), move: !!cog?.querySelector('.sj-cgm'),
@@ -3253,7 +3252,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   } else check(true, W + '자) 값이 멈춘 회사 — 새 판 late 에 없어 건너뜀(주문 1201-2119)', '');
   if (RF55.length || HD55.length) { // 365곳 빈자리 칸(주문 1202-0214 · 사장님 2026-12-02 02:14 「… 토론해 그런 다음 최고에 선택을 해서 만들어내」 · 심판 결정 F′) — 뺄(뺀) 회사 · 들어올(들어온) 회사 · 그대로 둔 회사 · 보통 회사 칸 0
     const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: 'reduce'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     const rf = async code => { await open(p, '#/c/' + code); await p.waitForFunction(() => !!document.querySelector('#su main.sj-page[data-page="co"] > section.sj-cog'), null, {timeout: 15000}).catch(() => {}); await p.waitForTimeout(300);
       return p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), b = document.querySelector('#su main.sj-page[data-page="co"] > section.sj-cog > .sj-cgrf'), r = b?.getBoundingClientRect();
         return b ? {side: b.getAttribute('data-refill'), when: b.getAttribute('data-when'), k: t(b.querySelector('.sj-cgrfk')), lines: [...b.querySelectorAll('.sj-cgrft')].map(t), name: t(b.querySelector('[data-proper]')), w: r ? Math.round(r.right) : null, fs: parseFloat(getComputedStyle(b.querySelector('.sj-cgrft')).fontSize)} : null; }); };
@@ -3347,7 +3346,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: 'reduce'});
     await QUIET(ctx);
     await ctx.addInitScript(b => { try { localStorage.setItem('su-big-text', b ? '1' : '0'); } catch { /* 저장소 없음 */ } }, big);
-    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     const Wd = W + width + (big ? ' 큰 글씨' : '') + ' ', main = width === 390 && !big;
     // 가) 「왜 사?」 결과 — 답은 첫째씩 · 7번만 「안 정함」(쉬어 가는 답 → 「팔 곳 다시 정해 보기」)
     await open(p, '#/q/' + QC57); await p.waitForSelector('#su .su-a', {timeout: 15000}).catch(() => {});
@@ -3469,7 +3468,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     return [...by.entries()].sort((a, b) => (a[0] === OTHER) - (b[0] === OTHER) || a[0].localeCompare(b[0], 'ko')); })();
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: 'reduce'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     await open(p, '#/q/all'); await p.waitForSelector('#su main.sj-page[data-page="stop365"] section.su-sind a.su-sco', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(300);
     const v = await p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), m = document.querySelector('#su main.sj-page[data-page="stop365"]');
       const secs = [...(m?.querySelectorAll('section.su-sind') ?? [])].map(s => ({lab: t(s.querySelector('h2.su-sindh > b')), n: t(s.querySelector('h2.su-sindh > .su-sindn')), id: s.id,
@@ -3578,7 +3577,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
       bigFs: parseFloat(getComputedStyle(s.querySelector('.sj-whenb > b') ?? s).fontSize), fs: fs.length ? Math.min(...fs) : 0, top: Math.round(r.top + scrollY), bottom: Math.round(r.bottom + scrollY), vh: innerHeight, wide: r.width >= inner * 0.95 - 1, red, over: document.documentElement.scrollWidth - innerWidth}; });
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     const bad = [], seen = [];
     for (const [hash, page] of ON) {
       await open(p, hash); await p.waitForSelector('#su main.sj-page[data-page="' + page + '"] > section.sj-when', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(200);
@@ -3706,7 +3705,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
       big: t(document.querySelector('#su .sj-pftot .sj-pfval')), money: [...document.querySelectorAll('#su section.sj-ph dl.sj-money dd')].map(t), over: document.documentElement.scrollWidth - innerWidth}; });
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     const bad = [];
     for (const [hash, page, cur] of [['#/l/a', 'glance', 'sell'], ['#/l', 'ledger', 'buy']]) {
       await open(p, hash); await p.waitForSelector('#su main.sj-page[data-page="' + page + '"] section.sj-t2', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(200);
@@ -3760,7 +3759,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   const oldOf = p => p.evaluate(() => { const m = document.querySelector('#su main.sj-page'); return {page: m?.dataset.page ?? null, old: (m?.textContent ?? '').split('쓴 돈').length - 1}; });
   for (const en of [false, true]) { // 나) 꾀 사고판 회사 서른여섯 쪽
     const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     const n0 = N62, b0 = bad62.length, L = en ? 'en ' : 'ko ';
     for (const k of (TK62?.k ?? [])) {
       await goto62(p, en, '#/l/k/' + k); await p.waitForSelector('#su main.sj-page[data-page="ktr"] section.sj-ktl', {timeout: 20000}).catch(() => {});
@@ -3785,7 +3784,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   }
   for (const en of [false, true]) { // 다) 한눈에
     const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     const n0 = N62, b0 = bad62.length, L = en ? '다)en ' : '다)ko ', w = en ? wonE : wonM;
     await goto62(p, en, '#/l/a'); await p.waitForSelector('#su main.sj-page[data-page="glance"] dl.sj-glsum', {timeout: 20000}).catch(() => {});
     await p.locator('#su button.sj-gldmore:not(.sj-gldxm)').first().click({timeout: 3000}).catch(() => {}); await p.waitForTimeout(200);
@@ -3864,7 +3863,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
       say: t(document.querySelector('#su section.sj-ph p.sj-do')), step: t(document.querySelector('#su li.sj-svst[data-step="1"] > span'))}; });
   for (const en of [false, true]) for (const width of en ? [390] : [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     const go = async hash => { await p.goto(base + '/su/?v=' + Date.now() + (en ? '&hl=en' : '') + hash, {waitUntil: 'networkidle', timeout: 30000}).catch(() => {});
       await p.waitForFunction(() => !document.querySelector('#su .su-boot') && !document.querySelector('#su main.sj-page[data-wait]'), null, {timeout: 20000}).catch(() => {}); await p.waitForTimeout(en ? 600 : 150); };
     await go('#/k'); const a = await four(p); await go('#/k/g01'); const b = await four(p); await go('#/r/t'); const c = await four(p);
@@ -3885,7 +3884,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     const day = ps.find(x => /^(조사 날짜|Survey date)/.test(x)) ?? null, i = ps.indexOf(day); return {page: document.querySelector('#su main.sj-page')?.dataset.page ?? null, day, now: i >= 0 ? ps[i + 1] ?? null : null, lang: document.documentElement.lang}; });
   for (const en of [false, true]) for (const width of en ? [390] : [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     const got = [];
     for (const [hash, page] of [['#/l/a', 'glance'], ['#/l', 'ledger'], ['#/r/t', 'settle']]) {
       await p.goto(base + '/su/?v=' + Date.now() + (en ? '&hl=en' : '') + hash, {waitUntil: 'networkidle', timeout: 30000}).catch(() => {});
@@ -3912,7 +3911,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     return {page: m?.dataset.page ?? null, lang: document.documentElement.lang, say: t(m?.querySelector('section.sj-ph p.sj-do')), notes: [...(m?.querySelectorAll('section.sj-ph p.sj-note') ?? [])].map(t)}; });
   for (const [mode, D] of [['지금 판', D65], ['못 센 판', fake65]]) for (const en of [false, true]) {
     const n = missOf65(D), ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     if (mode === '못 센 판' && D) await p.route('**/su/data/su21-settle.json*', r => r.fulfill({status: 200, contentType: 'application/json', body: JSON.stringify(D)}));
     const got = {};
     for (const [hash, page] of [['#/l', 'ledger'], ['#/r/t', 'settle']]) {
@@ -3955,7 +3954,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   const KO = {name: '손자병법', say: '비번을 넣어 주세요.', lab: '비번', btn: '열기', note: '한 번 넣으면 이 휴대폰은 다시 묻지 않아요.', bad: '비번이 달라요. 다시 넣어 주세요.'};
   for (const [width, en] of [[390, false], [320, false], [390, true]]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     const U = hash => base + '/su/?sjgate=1' + (en ? '&hl=en' : '') + '&v=' + Date.now() + hash, tag = W + width + (en ? ' 영어판' : '') + ' ';
     await p.goto(U('#/'), {waitUntil: 'networkidle', timeout: 30000}).catch(() => {});
     await p.waitForSelector('#sj-gate input', {timeout: 15000}).catch(() => {});
@@ -4037,7 +4036,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   const okBars = (rows, w) => { const B = rows.flatMap(r => r.bars), E = bars67(w); return B.length === 4 && E.every(([k, r, o, x, ww], i) => { const b = B[i]; return b && b.r === r && b.o === o && (k === 'eq' ? b.w === 0 : b.k === k && b.fill === FILL67[k]) && Math.abs(b.x - x) <= 0.6 && Math.abs(b.w - Math.max(0, ww)) <= 0.6; }); };
   for (const [width, en] of [[390, false], [320, false], [390, true]]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     const tag = W + width + (en ? ' 영어판' : '') + ' ';
     await p.goto(base + '/su/?v=' + Date.now() + (en ? '&hl=en' : '') + '#/l/a', {waitUntil: 'networkidle', timeout: 30000}).catch(() => {});
     await p.waitForSelector('#su section.sj-glday ol.sj-gldl > li.sj-gldr', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(en ? 900 : 250);
@@ -4097,7 +4096,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   }
   { // 다) 움직임 줄이기 — 애니메이션 0 · 기다림 꾸밈 0 · 막대는 처음부터 제 넓이 · 눌러도 그대로
     const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: 'reduce'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     await p.goto(base + '/su/?v=' + Date.now() + '#/l/a', {waitUntil: 'networkidle', timeout: 30000}).catch(() => {});
     await p.waitForSelector('#su section.sj-glday button.sj-gldfig', {timeout: 20000}).catch(() => {});
     const r = await p.evaluate(async () => { const b = document.querySelector('#su section.sj-glday button.sj-gldfig'); if (!b) return null; const wait0 = b.classList.contains('sj-gf-wait');
@@ -4122,7 +4121,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   const wonE68 = v => '₩' + Math.round(Math.abs(v)).toLocaleString('en-US');
   for (const [width, en] of [[390, false], [320, false], [390, true]]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     const tag = W + width + (en ? ' 영어판' : '') + ' ';
     await p.goto(base + '/su/?v=' + Date.now() + (en ? '&hl=en' : '') + '#/l/a', {waitUntil: 'networkidle', timeout: 30000}).catch(() => {});
     await p.waitForSelector('#su section.sj-pftr div.sj-glpk', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(en ? 900 : 200);
@@ -4198,7 +4197,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
       fs: fs.length ? Math.min(...fs) : 0, red, inW: !!r && r.left >= -0.5 && r.right <= innerWidth + 0.5, text: s?.innerText ?? '', over: document.documentElement.scrollWidth - innerWidth}; });
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     await open(p, '#/r/t'); await p.waitForSelector('#su main.sj-page[data-page="settle"] section.sj-sh2', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(200);
     const g = await look69(p);
     check(okX69 && g.n === 1 && g.aria === '연습 장부' && g.prev && g.dn === String(sum69.n) && g.head === '연습 장부 · 1등 법으로 팔기' && JSON.stringify(g.rows) === JSON.stringify(rowsW69) && g.say === sayW69
@@ -4302,7 +4301,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
       fs: vis.length ? Math.min(...vis.map(e => parseFloat(getComputedStyle(e).fontSize))) : 0, taps, reds, blues, text: M?.innerText ?? '', over: document.documentElement.scrollWidth - innerWidth}; });
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     await open(p, '#/l/w'); await p.waitForSelector('#su main.sj-page[data-page="two"] section.sj-tw', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(600);
     const g = await look70(p), w0 = want70[want70.length - 1] ?? null;
     const topW = w0 ? [mdM(w0.d) + '(' + WK70(w0.d) + ')까지 셌어요', cnt70(w0.n, w0.c), 'real:' + movedM(w0.real - w0.c), 'shadow:' + movedM(w0.shadow - w0.c), gap70(w0.real - w0.shadow)] : ['', '', 'real:', 'shadow:', '12월 7일부터 날마다 한 줄씩 적어요. 아직 적은 날이 없어요.'];
@@ -4330,7 +4329,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   const goVb = async p => { await open(p, '#/l/w'); await p.waitForFunction(() => document.querySelector('#su section.sj-vb')?.dataset.state !== 'load', null, {timeout: 15000}).catch(() => {}); await p.waitForTimeout(300); };
   if (dev70 && PIN70 && KEY70) {
     const errs = [], seen = {}, api0 = await J('/api/su-view').catch(() => null), ch0 = ['up', 'flat', 'down'].includes(api0?.days?.['2026-12-07']?.v) ? api0.days['2026-12-07'].v : null, tgt = ch0 === 'down' ? 'flat' : 'down'; // 시험 서버 저장소에 그날 것이 있어도 맞게(누를 단추 = 지금과 다른 것)
-    const perr = p => p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200))), openK = p => p.evaluate(() => { const d = document.querySelector('#su details.sj-vbkd'); if (d) d.open = true; });
+    const perr = p => p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); }), openK = p => p.evaluate(() => { const d = document.querySelector('#su details.sj-vbkd'); if (d) d.open = true; });
     { const ctx = await ctxOf(), p = await ctx.newPage(); perr(p);
       await goVb(p); seen.nokey = await vbLook(p); await openK(p);
       await p.fill('#su input.sj-vbk', '1357').catch(() => {}); await p.click('#su button.sj-vbkb').catch(() => {}); await p.waitForTimeout(500); seen.bad = await vbLook(p); // 틀린 비번 → 칸 비움
@@ -4383,9 +4382,9 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     const pinL = (() => { for (let n = 0; n < 1e4; n++) { const t = String(n).padStart(4, '0'); if (sha70('sha256').update(VIEW_PIN_SALT + t).digest('hex') === VIEW_PIN_SHA256) return t; } return null; })(); // 서버 지문에 맞는 네 자리(어디에도 · 결과 글에도 남기지 않음)
     const me = async q => { try { return (await fetch(base + '/api/su-view/me', {cache: 'no-store', headers: q ? {'x-atlas-pin': q} : {}})).status; } catch { return 0; } };
     const meS = [pinL ? await me(pinL) : 0, await me(pinL ? String((+pinL + 5000) % 10000).padStart(4, '0') : '0000'), await me(null)]; // 맞는 비번 · 틀린 비번 · 없음
-    const errs = [], ctx = await ctxOf(), p = await ctx.newPage(); p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    const errs = [], ctx = await ctxOf(), p = await ctx.newPage(); p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     await goVb(p); const s = await vbLook(p), api = await J('/api/su-view').catch(() => null); await ctx.close();
-    let sp = null; if (pinL) { const c2 = await ctxOf({pin: pinL}), p2 = await c2.newPage(); p2.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200))); await goVb(p2); sp = await vbLook(p2); await c2.close(); } // 비번이 든 휴대폰(읽기만)
+    let sp = null; if (pinL) { const c2 = await ctxOf({pin: pinL}), p2 = await c2.newPage(); p2.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); }); await goVb(p2); sp = await vbLook(p2); await c2.close(); } // 비번이 든 휴대폰(읽기만)
     const wd = api && DAY70.test(api.today ?? '') ? new Date(api.today + 'T00:00:00Z').getUTCDay() : -1, wantSt = !api || api.schema !== 'su-view-1' ? 'fail' : wd === 0 || wd === 6 ? 'off' : api.open ? 'open' : api.hm < (api.window?.open ?? '14:00') ? 'wait' : 'done';
     const okP = !!sp && sp.state === wantSt && sp.owner === '1' && !sp.key && (sp.state === 'open' ? B3(sp) : !sp.btns.length && sp.now === HAVE70);
     check(s.state === wantSt && s.owner === '0' && !s.btns.length && s.key && s.keyH >= 47.5 && KIN70(s) && meS[0] === 200 && meS[1] === 403 && meS[2] === 403 && okP && !errs.length,
@@ -4399,7 +4398,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
       ['two', '두 장부를 견줘요', ['진짜 장부와 연습 장부를 날마다 견줘요.', '연습 장부는 1등 법으로 팔아요. 내리면 조금씩 팔고, 오르면 40장날까지 들고 가요.', '모두 진짜 돈이 아니에요.']]];
     for (const width of [390, 320]) {
       const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-      await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+      await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
       await open(p, '#/l/a'); await p.waitForSelector('#su section.sj-kid', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(300);
       const k = await p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), M = document.querySelector('#su main.sj-page[data-page="glance"]'), s = M?.querySelector(':scope > section.sj-kid');
         const first = M ? [...M.children].find(e => !e.matches('section.sj-halt, section.sj-when')) === s : false, /* 사고팔기 멈춤 띠(주문 1209-1418)는 뺌 */ a = s?.querySelector(':scope > a.sj-go');
@@ -4487,7 +4486,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     ['shadow', st71(w0.v2 - w0.c2), '연습 장부 · 보통 사기', '꾀마다 10주씩 사요.', '가장 높았던 값에서 100원당 5원 내려오면 팔아요.', cnt71(w0.n2, w0.c2), movedM(w0.v2 - w0.c2)], gap71(w0)] : null;
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     await open(p, '#/l/w'); await p.waitForSelector('#su main.sj-page[data-page="two"] section.sj-if', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(500);
     const g = await p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), M = document.querySelector('#su main.sj-page[data-page="two"]'), s = M?.querySelector(':scope > section.sj-if');
       const prev = s?.previousElementSibling, vis = e => !!e && e.getBoundingClientRect().height > 0;
@@ -4576,7 +4575,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   const topW72 = dW72.length ? ['파는 줄 여섯', best72, '지난 기록을 센 것이에요. 앞날을 맞히지 않아요.', '12월 4일 장이 끝난 때부터 셌어요.', mdM(dW72[A72]) + '(' + WK72(dW72[A72]) + ')까지 셌어요', F72 ? '100원에 산 것이 줄 밑으로 끝나면 다음 장날 아침 9시에 팔았어요. ' + mdM(F72) + '부터는 한 시간마다 보다가 줄에 닿으면 바로 팔아요.' : '100원에 산 것이 줄 밑으로 끝나면 다음 장날 아침 9시에 팔아요.'] : null; // 새 파는 법(주문 1207-2144)
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     await open(p, '#/l/c'); await p.waitForSelector('#su main.sj-page[data-page="cut6"] section.sj-c6', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(500);
     const g = await p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), s = document.querySelector('#su main.sj-page[data-page="cut6"] section.sj-c6'), vis = e => !!e && e.getBoundingClientRect().height > 0;
       const shown = s ? [...s.querySelectorAll('p, li, b, span, summary')].filter(e => vis(e) && [...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim())) : [];
@@ -4592,7 +4591,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   }
   { // 다) 영어판
     const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     await p.goto(base + '/su/?hl=en&v=' + Date.now() + '#/l/c', {waitUntil: 'networkidle'}).catch(() => {}); await p.waitForSelector('#su main.sj-page[data-page="cut6"] section.sj-c6', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(1200);
     const e = await p.evaluate(() => { const H = /[가-힣]/, out = []; const w = document.createTreeWalker(document.getElementById('su'), NodeFilter.SHOW_TEXT); let n;
       while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (t && H.test(t) && !n.parentElement.closest('script, style, [data-proper]')) out.push(t.slice(0, 40)); }
@@ -4667,7 +4666,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     go: ['#/r/t', '#/l/b', '#/l/s', '#/l/c'], more: [['기록장', '#/l'], ['두 장부', '#/l/w'], ['따져 보기', '#/l/d'], ['일지', '#/j'], ['한눈에', '#/l/a']]};
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     await open(p, '#/l/q'); await p.waitForSelector('#su main.sj-page[data-page="rec4"] section.sj-q4c', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(500);
     const g = await p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), m = document.querySelector('#su main.sj-page[data-page="rec4"]'), C = q => m?.querySelector('section.sj-q4c[data-q="' + q + '"]'), vis = e => !!e && e.getBoundingClientRect().height > 0;
       const shown = m ? [...m.querySelectorAll('p, li, b, span, a, h2')].filter(e => vis(e) && !e.closest('[aria-hidden="true"]') && [...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim())) : [];
@@ -4694,7 +4693,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   }
   { // 다) 영어판
     const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     await p.goto(base + '/su/?hl=en&v=' + Date.now() + '#/l/q', {waitUntil: 'networkidle'}).catch(() => {}); await p.waitForSelector('#su main.sj-page[data-page="rec4"] section.sj-q4c', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(1200);
     const e = await p.evaluate(() => { const H = /[가-힣]/, out = []; const w = document.createTreeWalker(document.getElementById('su'), NodeFilter.SHOW_TEXT); let n;
       while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (t && H.test(t) && !n.parentElement.closest('script, style, [data-proper]')) out.push(t.slice(0, 40)); }
@@ -4726,7 +4725,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   const okWN = !!WN && WN.rule === 's36-v3' && WN.saved === '2026-12-07' && WN.mc?.runs * WN.mc?.paths === 2000 && WN.cut?.length === 10 && WN.angles?.length === 7 && K74.every(k => eqW(k) && eqN(k)) && L74?.total === 2000000 && (!use74 || G74.wayNow?.rule === 's36-v3'); // 쪽이 꾀 칸 자료(su21-s36.json)를 쓰면 지금 방식이 따로 고른 곳(wayNow · s36-v3)이 꼭 있어야 함 · 미리 보기는 numpy 가 없어 꾀 칸 자료를 만들지 않음(올리기는 만듦) — 그때는 쪽이 견줌 줄을 빼고 이 검사도 뺌
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     await open(p, '#/k');
     await p.waitForSelector('#su main.sj-page[data-page="kkoes"] > section.sj-kway', {timeout: 20000}).catch(() => {});
     const sm = await p.$('#su section.sj-kway details.sj-kwmore > summary'); if (sm) { await sm.click().catch(() => {}); await p.waitForTimeout(250); }
@@ -4749,7 +4748,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   }
   { // 나) 영어판
     const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     await p.goto(base + '/su/?hl=en&v=' + Date.now() + '#/k', {waitUntil: 'networkidle'}).catch(() => {}); await p.waitForSelector('#su section.sj-kway', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(600);
     const e = await p.evaluate(() => { const H = /[가-힣]/, out = []; const s = document.querySelector('#su section.sj-kway'); if (!s) return {has: false, left: []};
       const w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (t && H.test(t) && !n.parentElement.closest('script, style, [data-proper], [aria-hidden="true"]')) out.push(t.slice(0, 40)); }
@@ -4786,7 +4785,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   const vsAll = V75 && V75.all.n > 0 ? {h: mdM(vKs[0]) + '부터 ' + mdM(V75.at) + '까지 모두', v: [[vsSt(V75.all.new), vsT('new', V75.all.new, true)], [vsSt(V75.all.now), vsT('now', V75.all.now, true)]]} : null;
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     await open(p, '#/k');
     await p.waitForSelector('#su main.sj-page[data-page="kkoes"] > section.sj-kway', {timeout: 20000}).catch(() => {});
     await p.evaluate(() => { for (const d of document.querySelectorAll('#su section.sj-kway div.sj-kwdays details')) d.open = true; });
@@ -4811,7 +4810,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   }
   { // 나) 영어판
     const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     await p.goto(base + '/su/?hl=en&v=' + Date.now() + '#/k', {waitUntil: 'networkidle'}).catch(() => {}); await p.waitForSelector('#su section.sj-kway div.sj-kwdays', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(600);
     await p.evaluate(() => { for (const d of document.querySelectorAll('#su section.sj-kway div.sj-kwdays details')) d.open = true; }); await p.waitForTimeout(300);
     const e = await p.evaluate(() => { const H = /[가-힣]/, out = []; const b = document.querySelector('#su section.sj-kway div.sj-kwdays'); if (!b) return {has: false, left: []};
@@ -4923,7 +4922,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   const w100M = (v, c) => '100원이 ' + (100 * (1 + (v / c - 1))).toFixed(1).replace(/\.0$/, '') + '원', wk = d => '일월화수목금토'[new Date(d + 'T00:00:00Z').getUTCDay()], dayM = d => +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일(' + wk(d) + ')';
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     await open(p, '#/l/k'); await p.waitForSelector('#su main.sj-page[data-page="kan"] section.sj-kan', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(400);
     const g = await p.evaluate(() => { const t = e => [...(e?.childNodes ?? [])].filter(n => !(n.nodeType === 1 && n.getAttribute('aria-hidden') === 'true')).map(n => n.textContent).join(' ').replace(/\s+/g, ' ').trim(), M = document.querySelector('#su main.sj-page[data-page="kan"]'), col = e => (e ? getComputedStyle(e).color : '');
       const shown = [...(M?.querySelectorAll('p, b, span, h1, h2, li') ?? [])].filter(e => e.getClientRects().length && t(e) && !e.closest('[aria-hidden="true"]'));
@@ -4951,7 +4950,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   }
   { // 라) 영어판
     const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     await p.goto(base + '/su/?hl=en&v=' + Date.now() + '#/l/k', {waitUntil: 'networkidle'}).catch(() => {}); await p.waitForSelector('#su main.sj-page[data-page="kan"] section.sj-kan', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(1200);
     const e = await p.evaluate(() => { const H = /[가-힣]/, out = []; const w = document.createTreeWalker(document.getElementById('su'), NodeFilter.SHOW_TEXT); let n;
       while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (t && H.test(t) && !n.parentElement.closest('script, style, [data-proper]')) out.push(t.slice(0, 40)); }
@@ -5056,7 +5055,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
       fs: fs2.length ? Math.min(...fs2) : 0, text: M?.innerText ?? '', over: document.documentElement.scrollWidth - innerWidth}; }); // 아래 탭 여섯째 「견줌」(주문 1208-1303 — 기록 갈래 줄 없음)
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     await open(p, '#/l/g'); await p.waitForSelector('#su main.sj-page[data-page="gyeon"] .sj-gylead', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(200);
     const g = await look(p), L = ser.days.length - 1, last = L >= 0 ? ser.days[L] : null;
     const cardsW = [['one', '1등 법', '100원이 ' + aT + '원', dT > 0, aT > 100 ? 'up' : aT < 100 ? 'dn' : 'eq'], ['now', '지금 법', '100원이 ' + bT + '원', dT < 0, bT > 100 ? 'up' : bT < 100 ? 'dn' : 'eq']];
@@ -5169,7 +5168,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
       return {open: !!d?.open, facts: [...(d?.querySelectorAll(':scope > div.sj-kjd > ul.sj-kjfacts > li') ?? [])].map(t), say: t(d?.querySelector(':scope > div.sj-kjd > p.sj-twd > span')), big: d?.querySelector('svg.sj-kjbig polyline')?.dataset.st ?? '', ax: [...(d?.querySelectorAll(':scope > div.sj-kjd > p.sj-gyax > span') ?? [])].map(t), opened: document.querySelectorAll('#su details.sj-kjr[open]').length}; }, id); };
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     await open(p, '#/l/j'); await p.waitForSelector('#su main.sj-page[data-page="steady"] ol.sj-kjl', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(400);
     const g = await look(p), a = T?.rows?.[0], b = T?.rows?.[35];
     const tabOk = g.rec === 0 && g.tabs.length === 7 && g.tabs.map(x => x[0]).join(' ') === '오늘 꾀 사고팔 멈춤 기록 견줌 꾸준' && g.tabs[6][1] === '#/l/j' && g.tabs[6][2] && g.tabs[6][7] && g.tabs.filter(x => x[2]).length === 1 && g.tabs.every(x => x[3] >= 47.5 && x[4] >= 47.5 && x[5] >= 16.95 && x[6]);
@@ -5226,7 +5225,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   const PAGES79 = [['#/l/q', 'rec4'], ['#/l/a', 'glance'], ['#/l/w', 'two'], ['#/l', 'ledger'], ['#/r/t', 'settle'], ['#/l/b', 'held'], ['#/l/s', 'sold'], ['#/l/c', 'cut6'], ['#/l/k', 'kan'], ['#/l/g', 'gyeon'], ['#/d', 'deal'], ['#/l/j', 'steady']];
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     const got = [], bad = [];
     for (const [hash, page] of width === 390 ? PAGES79 : PAGES79.filter(([, pg]) => ['rec4', 'deal', 'gyeon', 'steady'].includes(pg))) {
       await open(p, hash); await p.waitForSelector('#su main.sj-page[data-page="' + page + '"]', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(500);
@@ -5254,7 +5253,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   //   가) 자료 su/data/su-pick7.json — 다섯 장날 · 꾀 일곱 · 6억 원 · 하루 1억 2천만 원 · 산 곳마다 같은 돈 · 주 수 · 산 값(3시 바로 전) · 꾀마다 · 모두 · 날마다 · 3곳 = 산 회사(이 검사가 따로 셈)
   //   나) 고른 셈 따로 다시 — su/data/su-pick7-in.json 으로 꾀마다 11곳 오를 몫(열두 각도) · 소거(하나씩 여덟 곳)를 이 검사의 씨앗으로 · 오차 안 · 3곳
   //   다) 화면 — 꾸준 탭 맨 위 칸(390 · 320 · 이 검사가 만든 글 · 빨강 파랑 · 17 · 48 · 넘침 · %) · 라) 영어판 한국어 0(회사 이름 빼고)
-  await checkP7({base, browser, check, QUIET, W: '80 '});
+  await checkP7({base, browser, check, QUIET, W: '80 ', BG}); // BG = 서버 막힘 지킴(같은 것 · 주문 1213-2359)
 }
 await browser.close();
 { // 서버 막힘 지킴 끝(주문 1213-1951) — 맡아 둔 막힌 파일(쪽 열기 · 그림 · 자료)을 다시 받아 봄 · 다시 받아지면 사이트 잘못이 아님(결과 파일 m.block 에 수만) · 끝까지 안 받아지면 실패

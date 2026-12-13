@@ -31,6 +31,7 @@
 //   --only co,fb,nd,en,ent,land,off,on(= card,offer,ret,enk),kk,env — 보고 싶은 묶음만(기본 모두 · 검사 자체 시험은 알맞은 묶음만 돎) · --w 360 = 한 폭만(고치는 동안 — 마지막엔 두 폭 모두)
 //   실패가 하나라도 있으면 끝 코드 1(결과 파일은 --out 을 줄 때만)
 import fs from 'node:fs/promises';
+import {fetchJSON, guard, guardEnd} from './net.mjs'; // 서버 막힘 지킴 · 자료 다시 받기(주문 1213-2359)
 import path from 'node:path';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
@@ -176,7 +177,7 @@ const md = d => `${+d.slice(5, 7)}월 ${+d.slice(8, 10)}일`;
 const noGainPayload = (d, tag) => { const t = (d?.title ?? '') + '\n' + (d?.text ?? ''); if (/\d\s*(%|％|퍼센트|프로)/.test(t) || W.gainHits(t).length) fail('보낸 글에 수익 숫자', `${tag} 「${t.slice(0, 80)}」`); bump('보낸 글 수익 숫자 0'); };
 
 /* 자료 — 회사 하나(고도리 칸 첫 곳 · 없으면 삼성전자) · 그 회사 값 · 날짜 */
-const getJ = async f => { const r = await fetch(base + f, {cache: 'no-store'}); if (!r.ok) throw Error(f + ' ' + r.status); return r.json(); };
+const getJ = f => fetchJSON(base + f, f); // 막힘(429 · 5xx · 진짜 사이트 403 · 망 끊김)이면 기다렸다 다시(주문 1213-2359) · 404 같은 보통 답은 바로 Error(주소 + 번호)
 const G = await getJ('/next/data/gdr.json').catch(() => null);
 const CODE = [G?.picks?.[0]?.code, '005930'].find(c => /^[0-9A-Z]{6}$/.test(c ?? ''));
 const CO = await getJ('/atlas/data/co/' + CODE + '.json').catch(e => { fail('자료', e.message); return null; });
@@ -188,6 +189,7 @@ if (!(SENT_PRICE > 0)) { console.error('보낸 날 값을 자료에서 못 셈',
 
 /* 브라우저 — 한 번에 하나 · 길마다 새 칸 */
 const exe = '/opt/pw-browsers/chromium', browser = await chromium.launch((await fs.stat(exe).catch(() => null)) ? {executablePath: exe} : {});
+const BG = guard(browser, base); // 서버 막힘 지킴(주문 1213-2359 · net.mjs guard) — 막힌 쪽 열기는 쉬고 다시 엶 · 막힌 파일 때문에 난 오류 줄은 맡았다가 끝에 다시 받아 봄
 /** mode: 'share'(가짜 공유 창) · 'copy'(공유 창 없음 · 복사 됨) · 'show'(둘 다 막힘) · letter = 편지 서버 가짜(회원 · 봉인 · 초대장 · 사장님) */
 /** kakao: 'none'(그대로 — 앱이 NX.kakao 를 붙였으면 있고 아니면 없음) · 'off'(카카오 코드를 불러 둠 · 스위치는 저장소 그대로 = 꺼짐) · 'on'(가입 · 공유 둘 다 켬 — 가짜 서버 + 가짜 카카오 도구 · 시험 표시를 심음) ·
  *  'share'(공유 스위치만 켬 — 가짜 카카오 도구 · 가입 서버 없음 = 카카오 길 요청이 하나라도 나가면 걸림 · 사장님 2026-10-18 16:39 [7] 1 스위치 둘)
@@ -246,9 +248,9 @@ async function newPage(width, height, {mode = 'share', letter = false, noDialog 
   p._ownerMe = letter === true; // 편지 쪽 사장님 열쇠 기기 — letter.js 가 카카오가 켜졌나 /api/kakao/me 를 한 번 물음(꺼짐이면 404 한 줄) · 다른 사람 기기(letter: 'plain')는 0
   p._kkExt = [];
   p.on('request', r => { const url = r.url(); if (/^https?:/.test(url)) p._reqs++; if (KK_RE.test(url)) { const u = new URL(url); if (u.origin !== base) p._kkExt.push(url); else p._kk.push(r.method() + ' ' + u.pathname + u.search); } });
-  p.on('pageerror', e => p._errs.push('pageerror ' + e.message));
-  p.on('console', m => { if (m.type() === 'error') p._errs.push(m.text() + (m.location()?.url ? ' @ ' + m.location().url : '')); });
-  p.on('response', r => { if (r.status() >= 400 && r.url().startsWith(base)) p._errs.push(r.status() + ' ' + r.url()); });
+  p.on('pageerror', e => { if (!BG.holdErr(e)) p._errs.push('pageerror ' + e.message); });
+  p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) p._errs.push(m.text() + (m.location()?.url ? ' @ ' + m.location().url : '')); });
+  p.on('response', r => { if (r.status() >= 400 && r.url().startsWith(base) && !BG.take(r)) p._errs.push(r.status() + ' ' + r.url()); }); // 막힘(BG.take)은 맡아 둠 — 끝에 다시 받아 봄
   return p;
 }
 const errsOf = (p, tag) => {
@@ -791,7 +793,7 @@ async function checkCard(p, n, {msg, kind = 's', ref = null}, tag) {
   if (c.content?.description !== wantDesc) fail('카드 글 = 보낸 사람 글 + (선물 한 줄) + 보낸 날 값', `${tag} 「${c.content?.description}」 ≠ 「${wantDesc}」`);
   if (/[%％]|퍼센트|프로|1등|1위|급등/.test(blob.replace(/%2F|%3F|%23|%3D|%26|%[0-9A-F]{2}/g, '')) || W.gainHits(c.content?.title + '\n' + c.content?.description).length) fail('카드에 수익 숫자 · 퍼센트 · 1등 · 급등', `${tag} 「${c.content?.description}」`);
   if (!String(c.content?.imageUrl ?? '').startsWith(base + '/')) fail('카드 그림 주소(우리 사이트 것)', `${tag} 「${c.content?.imageUrl}」`);
-  else { const r = await fetch(c.content.imageUrl).catch(() => null); if (!r?.ok) fail('카드 그림 파일을 못 받음', `${tag} ${c.content.imageUrl}`); }
+  else { const r = await fetchJSON(c.content.imageUrl, c.content.imageUrl, {as: 'response'}).then(async x => { await x.arrayBuffer().catch(() => null); return x; }).catch(() => null); if (!r?.ok) fail('카드 그림 파일을 못 받음', `${tag} ${c.content.imageUrl}`); } // 막히면 기다렸다 다시(주문 1213-2359)
   const bs = c.buttons ?? []; // 가입이 켜진 판(SIGNUP_ON)의 카드 단추는 「카톡 켜짐 · 카드」 장면(kakaoCard)이 따로 맞댐
   if (bs.length !== 2) fail('카드 단추는 정확히 둘', `${tag} ${bs.length}개`);
   if (JSON.stringify(bs.map(b => b.title)) !== JSON.stringify([BTN_START, BTN_SEE])) fail('카드 단추 이름 · 차례(원문 [2] 2)', `${tag} ${JSON.stringify(bs.map(b => b.title))}`);
@@ -1279,8 +1281,9 @@ for (const [w, h] of SIZES) {
 }
 counts['글씨 크기 가짓수(쪽 전체 · 질문 칸 포함 · 알림용)'] = JSON.stringify(Object.fromEntries(FS_SEEN));
 await browser.close();
+const BLOCK = await guardEnd(BG, fail); // 서버 막힘 지킴 끝 — 맡은 것을 다시 받아 봄 · 못 받으면 실패(주문 1213-2359)
 const secs = Math.round((Date.now() - t0) / 1000);
-const out = {schema: 'godori-check-share-1', at: new Date().toISOString(), base, path: NEXT, all: ALL, code: CODE, secs, counts, fails, ok: !fails.length,
+const out = {schema: 'godori-check-share-1', at: new Date().toISOString(), base, path: NEXT, all: ALL, code: CODE, secs, block: BLOCK, counts, fails, ok: !fails.length,
   kk: KK_OUT, envs: ENV_OUT, envNote: '네 곳은 브라우저 흉내 + 가짜 카카오 도구(sendDefault 가 불렸는지만 앎) — 진짜 폰 · 진짜 카카오는 잴 수 없어 real = 「?」',
   entries: ['회사 보내기', '회사 ' + ASK_BTN, '시황 보내기', '소개 쪽 친구에게 보내기', '편지 봉인 소식', '편지 초대장', '편지 사장님 새 초대장'], name: NEW_NAME};
 if (OUT) { await fs.mkdir(path.dirname(path.resolve(OUT)), {recursive: true}); await fs.writeFile(OUT, JSON.stringify(out, null, 1)); }

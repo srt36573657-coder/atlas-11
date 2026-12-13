@@ -15,7 +15,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createRequire} from 'node:module';
 import {oldToNewDeep} from './rename.mjs'; // 이름 바꾸기(2026-10-17 아틀란스 → 보드리)
-import {fetchJSON, watch, settle, timer, netSummary, isRemote} from './net.mjs'; // 망 탈에만 다시 받기 · 다시 열기 · 옛 쪽 · 새 쪽 시간(2026-10-17 고도리 명령문 [1] 8 · 9)
+import {fetchJSON, watch, settle, timer, netSummary, isRemote, guard, guardEnd} from './net.mjs'; // 망 탈에만 다시 받기 · 다시 열기 · 옛 쪽 · 새 쪽 시간(2026-10-17 고도리 명령문 [1] 8 · 9)
 import {oldSnap, fileSha} from './oldsnap.mjs'; // 옛 쪽 기준값(--old-snap 파일 · --old-refresh) — 옛 화면이 쓴 파일이 하나도 안 바뀌면 옛 쪽을 열지 않고 찍어 둔 값과 맞댐(명령문 [1] 9 · 옛 쪽 때 86%)
 import {fileURLToPath} from 'node:url';
 import {pageRules, cssRules} from './page_rules.mjs'; // 모양 규칙(음수 여백 · 겹침 · 글씨 6가지 · 왼쪽 줄 3줄 · css 글 규칙 — 범위 검사와 같이 씀 · 2026-10-18 명령문 [7] 6 · [10] 5 ~ 8)
@@ -62,10 +62,11 @@ const WLIST = WLIMIT ? [...LIST.filter(p => p.kind === 'g').slice(0, 2), ...LIST
 const oldHash = p => '#/' + p.kind + '/' + encodeURIComponent(p.id), newHash = p => '#/ch/' + p.kind + '/' + encodeURIComponent(p.id);
 
 const exe = '/opt/pw-browsers/chromium', B = await chromium.launch((await fs.stat(exe).catch(() => null)) ? {executablePath: exe} : {});
+const BG = guard(B, base); // 서버 막힘 지킴(주문 1213-2359 · net.mjs guard) — 막힌 쪽 열기는 쉬고 다시 엶 · 막힌 파일 때문에 난 오류 줄은 맡았다가 끝에 다시 받아 봄
 async function open(url, width, height = 844, pre = null) {
   const ctx = await B.newContext({viewport: {width, height}, deviceScaleFactor: 1, hasTouch: true});
   const p = await ctx.newPage(); p._errs = []; if (pre) pre(p); // pre = 처음 열기 전에 붙일 것(기준값이 옛 화면 파일을 적음)
-  p.on('pageerror', e => p._errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') p._errs.push(m.text()); });
+  p.on('pageerror', e => { if (!BG.holdErr(e)) p._errs.push(e.message); }); p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) p._errs.push(m.text()); });
   watch(p, base); // 망 탈 셈(net.mjs)
   await settle(p, async () => { await p.goto(url); return true; }, {what: url.replace(base, ''), fail}); return p;
 }
@@ -236,7 +237,7 @@ for (const [w, font] of [[320, 0], [360, 0], [390, 0], [320, 2]]) { // 끝 = 320
   const ctx = await B.newContext({viewport: {width: w, height: 640}, deviceScaleFactor: 1, hasTouch: true});
   await ctx.addInitScript(k => { try { localStorage.setItem('atlas:font', String(k)); } catch { /* 기억 못 함 */ } }, font);
   const p = watch(await ctx.newPage(), base); p._errs = [];
-  p.on('pageerror', e => p._errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') p._errs.push(m.text()); });
+  p.on('pageerror', e => { if (!BG.holdErr(e)) p._errs.push(e.message); }); p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) p._errs.push(m.text()); });
   await settle(p, async () => { await p.goto(base + '/next/?dev=1#/find'); return true; }, {what: w + ' 찾기 화면', fail});
   await p.waitForFunction(() => !document.querySelector('#view .boot'), null, {timeout: 20000}).catch(() => fail('새 화면', w + ' 첫 화면 안 열림'));
   for (const pg of font ? WLIST.slice(0, 4) : WLIST) {
@@ -286,7 +287,8 @@ for (const [w, font] of [[320, 0], [360, 0], [390, 0], [320, 2]]) { // 끝 = 320
   await p.context().close();
 }
 await B.close();
-const res = {schema: 'atlas11-next-chx-1', at: new Date().toISOString(), base, asOf: mkt.asOf, pages: LIST.length, of: PAGES.length, widthPages: WLIST.length, full: !LIMIT && !WLIMIT && !SKIP, seconds: Math.round((Date.now() - t0) / 1000), time: tm.get(), net: netSummary(), counts, fails, ok: !fails.length};
+const BLOCK = await guardEnd(BG, fail); // 서버 막힘 지킴 끝 — 맡은 것을 다시 받아 봄 · 못 받으면 실패(주문 1213-2359)
+const res = {schema: 'atlas11-next-chx-1', at: new Date().toISOString(), base, asOf: mkt.asOf, pages: LIST.length, of: PAGES.length, widthPages: WLIST.length, full: !LIMIT && !WLIMIT && !SKIP, seconds: Math.round((Date.now() - t0) / 1000), time: tm.get(), net: {...netSummary(), block: BLOCK}, counts, fails, ok: !fails.length};
 if (OUT) { await fs.mkdir(path.dirname(path.resolve(OUT)), {recursive: true}); await fs.writeFile(path.resolve(OUT), JSON.stringify(res, null, 1) + '\n'); }
 console.log(JSON.stringify({ok: res.ok, pages: res.pages + '/' + res.of, widthPages: res.widthPages, seconds: res.seconds, time: res.time, net: res.net, counts, fails: fails.slice(0, 15)}, null, 0));
 process.exit(res.ok ? 0 : 1);

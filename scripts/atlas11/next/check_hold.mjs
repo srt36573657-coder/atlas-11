@@ -19,6 +19,7 @@
 //   --only 11,12,13,14,15 = 새 칸만(고치는 동안 빨리) · 옛 ① ~ ⑧ 은 --only 1 · 빼면 모두
 //   실패가 하나라도 있으면 끝 코드 1(결과 파일은 --out 을 줄 때만)
 import fs from 'node:fs/promises';
+import {fetchJSON, guard, guardEnd} from './net.mjs'; // 서버 막힘 지킴 · 자료 다시 받기(주문 1213-2359)
 import path from 'node:path';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
@@ -71,7 +72,7 @@ const qtyTxt = q => (Number.isInteger(q) ? comma(q) : String(q)) + '주';
 const sellOf = b => Math.floor(b * 9 / 10), halfOf = b => Math.floor(b * 12 / 10); // 옛 기본 약속(산 값 × 0.9 · × 1.2 · 원 아래 버림) — 2026-10-18 총괄 결정으로 화면에서 뺌: 이제 화면에 나오면 안 되는 값을 알아보는 데에만 씀(⑮ · noSystemSell)
 
 /* 자료(시험 서버) */
-const getJ = async f => { const r = await fetch(base + f, {cache: 'no-store'}); if (!r.ok) throw Error(f + ' ' + r.status); return r.json(); };
+const getJ = f => fetchJSON(base + f, f); // 막힘(429 · 5xx · 진짜 사이트 403 · 망 끊김)이면 기다렸다 다시(주문 1213-2359) · 404 같은 보통 답은 바로 Error(주소 + 번호)
 const [MKT, NAMES] = await Promise.all(['/atlas/data/mkt.json', '/atlas/data/names.json'].map(f => getJ(f).catch(e => { fail('자료', e.message); return null; })));
 if (!MKT?.companies || !Array.isArray(NAMES?.rows)) { console.log(JSON.stringify({counts, fails}, null, 1)); process.exit(1); }
 /* 옛 v1 자료 시험(2026-10-18 총괄: 첫 올림은 옛 v1 gates.json · gdr.json 을 싣고 v2 는 두 번째 올림 — #/me 가 둘 다 읽혀야 함) — 서버 파일은 안 건드리고 이 파일 글을 화면에 내줌
@@ -175,6 +176,7 @@ function badgeOf(c, s) {
 
 /* 브라우저 — 한 번에 하나 · 판마다 새 칸 */
 const exe = '/opt/pw-browsers/chromium', browser = await chromium.launch((await fs.stat(exe).catch(() => null)) ? {executablePath: exe} : {});
+const BG = guard(browser, base); // 서버 막힘 지킴(주문 1213-2359 · net.mjs guard) — 막힌 쪽 열기는 쉬고 다시 엶 · 막힌 파일 때문에 난 오류 줄은 맡았다가 끝에 다시 받아 봄
 async function newPage(width, height, {holds = null, recs = null, store = 'ok', routes = [], allow = []} = {}) {
   const ctx = await browser.newContext({viewport: {width, height}, deviceScaleFactor: 1, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
   if (store === 'throw') await ctx.addInitScript(() => { Object.defineProperty(window, 'localStorage', {configurable: true, get() { throw new DOMException('막힘', 'SecurityError'); }}); });
@@ -184,9 +186,9 @@ async function newPage(width, height, {holds = null, recs = null, store = 'ok', 
   for (const [pat, fn] of routes) await ctx.route(pat, fn);
   const p = await ctx.newPage(); p._errs = [];
   const allowed = u => allow.some(a => String(u || '').includes(a));
-  p.on('pageerror', e => p._errs.push('pageerror ' + e.message));
-  p.on('console', m => { if (m.type() !== 'error') return; const u = m.location()?.url; if (/Failed to load resource/.test(m.text()) && allowed(u)) return; p._errs.push(m.text() + (u ? ' @ ' + u : '')); });
-  p.on('response', r => { if (r.status() >= 400 && r.url().startsWith(base) && !allowed(r.url())) p._errs.push(r.status() + ' ' + r.url()); });
+  p.on('pageerror', e => { if (!BG.holdErr(e)) p._errs.push('pageerror ' + e.message); });
+  p.on('console', m => { if (m.type() !== 'error') return; const u = m.location()?.url; if (/Failed to load resource/.test(m.text()) && allowed(u)) return; if (BG.hold(m)) return; p._errs.push(m.text() + (u ? ' @ ' + u : '')); });
+  p.on('response', r => { if (r.status() >= 400 && r.url().startsWith(base) && !allowed(r.url()) && !BG.take(r)) p._errs.push(r.status() + ' ' + r.url()); }); // 막힘(BG.take)은 맡아 둠 — 끝에 다시 받아 봄
   return p;
 }
 const errsOf = (p, tag) => { if (p._errs.length) { fail('화면 오류', tag + ' · ' + p._errs.slice(0, 3).join(' | ')); p._errs.length = 0; } };
@@ -717,9 +719,9 @@ async function newPage2(width, height, {seed = {}, kk = null, routes = [], allow
   for (const [pat, fn] of routes) await ctx.route(pat, fn);
   const p = await ctx.newPage(); p._errs = [];
   const allowed = u => allow.some(a => String(u || '').includes(a));
-  p.on('pageerror', e => p._errs.push('pageerror ' + e.message));
-  p.on('console', m => { if (m.type() !== 'error') return; const u = m.location()?.url; if (/Failed to load resource/.test(m.text()) && allowed(u)) return; p._errs.push(m.text() + (u ? ' @ ' + u : '')); });
-  p.on('response', r => { if (r.status() >= 400 && r.url().startsWith(base) && !allowed(r.url())) p._errs.push(r.status() + ' ' + r.url()); });
+  p.on('pageerror', e => { if (!BG.holdErr(e)) p._errs.push('pageerror ' + e.message); });
+  p.on('console', m => { if (m.type() !== 'error') return; const u = m.location()?.url; if (/Failed to load resource/.test(m.text()) && allowed(u)) return; if (BG.hold(m)) return; p._errs.push(m.text() + (u ? ' @ ' + u : '')); });
+  p.on('response', r => { if (r.status() >= 400 && r.url().startsWith(base) && !allowed(r.url()) && !BG.take(r)) p._errs.push(r.status() + ' ' + r.url()); }); // 막힘(BG.take)은 맡아 둠 — 끝에 다시 받아 봄
   return p;
 }
 async function openHash(p, hash, sel) {
@@ -1193,8 +1195,9 @@ if (RUN(15)) {
 }
 
 await browser.close();
+const BLOCK = await guardEnd(BG, fail); // 서버 막힘 지킴 끝 — 맡은 것을 다시 받아 봄 · 못 받으면 실패(주문 1213-2359)
 const sec = Math.round((Date.now() - t0) / 1000);
-const res = {schema: 'atlas11-next-hold-1', when: new Date().toISOString(), base, path: NEXT, all: ALL, mutated: !!MUT_JS, gatesSrc, gatesAsOf: GATE.asOf ?? null, scenes: SC.map(s => s.key), empty360: EMPTY, fold360: COUNTS_FOLD, css: COUNTS_CSS, words: COUNTS_WORDS, measure: COUNTS_MEASURE, only: ONLY, sec, counts, fails, ok: !fails.length};
+const res = {schema: 'atlas11-next-hold-1', when: new Date().toISOString(), base, path: NEXT, all: ALL, mutated: !!MUT_JS, gatesSrc, gatesAsOf: GATE.asOf ?? null, scenes: SC.map(s => s.key), empty360: EMPTY, fold360: COUNTS_FOLD, css: COUNTS_CSS, words: COUNTS_WORDS, measure: COUNTS_MEASURE, only: ONLY, sec, block: BLOCK, counts, fails, ok: !fails.length};
 if (OUT) { await fs.mkdir(path.dirname(path.resolve(OUT)), {recursive: true}); await fs.writeFile(path.resolve(OUT), JSON.stringify(res, null, 1) + '\n'); }
 console.log(JSON.stringify({sec, gatesSrc, scenes: res.scenes.length, empty360: EMPTY, fold360: COUNTS_FOLD, css: COUNTS_CSS, words: COUNTS_WORDS, measure: COUNTS_MEASURE, counts}, null, 1));
 if (fails.length) { console.log('실패 ' + (counts.fail || 0) + '건:'); for (const [k, x] of fails.slice(0, 60)) console.log(' -', k, '·', x); process.exit(1); }

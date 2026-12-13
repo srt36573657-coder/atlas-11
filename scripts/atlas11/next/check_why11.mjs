@@ -18,6 +18,7 @@
 //      · 켜짐 밝게 · 꺼짐 · 모름 흐리게 · 뜻 동그라미 24px(뜻 줄과 같은 크기) 오른쪽 아래 · 누르는 자리 48 넘게 · 고른 불빛 테는 얼굴에
 //   실패가 하나라도 있으면 끝 코드 1(결과 파일은 --out 을 줄 때만)
 import fs from 'node:fs/promises';
+import {fetchJSON, guard, guardEnd} from './net.mjs'; // 서버 막힘 지킴 · 자료 다시 받기(주문 1213-2359)
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
@@ -37,7 +38,7 @@ const HAN = /[가-힣ㄱ-ㅎㅏ-ㅣ]/;
 const GROUP_KO = ['돈', '회사', '상황', '정치'], GROUP_EN = ['Money', 'Firms', 'Market', 'Politics'];
 const DEF = {h1: ['요즘 돈은', '여기로 몰렸어요'], keys: ['돈이 몰린 곳', '돈이 빠진 곳']};
 const FORE = /오를 것|내릴 것|오를 거|내릴 거|사세요|파세요|추천|매수하|매도하|예측|will rise|will fall|\bbuy now\b|\bsell now\b/i;
-const getJ = async u => { const r = await fetch(base + u + '?v=' + Date.now()); if (!r.ok) throw Error(`${u} ${r.status}`); return r.json(); };
+const getJ = u => fetchJSON(base + u + '?v=' + Date.now(), u); // 막힘(429 · 5xx · 진짜 사이트 403 · 망 끊김)이면 기다렸다 다시(주문 1213-2359) · 404 같은 보통 답은 바로 Error(주소 + 번호)
 
 /* ── ① 자료 ── */
 let W = null, TH = null;
@@ -82,12 +83,13 @@ if (W && TH) {
 /* ── 브라우저 ── */
 const {chromium} = require('playwright');
 const browser = await chromium.launch(process.env.PW_EXE ? {executablePath: process.env.PW_EXE} : {});
+const BG = guard(browser, base); // 서버 막힘 지킴(주문 1213-2359 · net.mjs guard) — 막힌 쪽 열기는 쉬고 다시 엶 · 막힌 파일 때문에 난 오류 줄은 맡았다가 끝에 다시 받아 봄
 const ctxOf = async (w, {h = 844, font = 0, en = false} = {}) => {
   const ctx = await browser.newContext({viewport: {width: w, height: h}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: en ? 'en-US' : 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: 'reduce'});
   await ctx.addInitScript(([f]) => { try { localStorage.setItem('atlas:essence-seen', 'true'); localStorage.setItem('atlas:white-seen', 'true'); if (f) localStorage.setItem('atlas:font', String(f)); } catch { /* 기억 못 함 */ } }, [font]);
   return ctx;
 };
-const errsOf = p => { const e = []; p.on('pageerror', x => e.push(String(x.message).slice(0, 160))); return e; };
+const errsOf = p => { const e = []; p.on('pageerror', x => { if (!BG.holdErr(x)) e.push(String(x.message).slice(0, 160)); }); return e; }; // 막힌 모듈 때문에 난 오류는 맡아 둠(BG.holdErr · 주문 1213-2359)
 const URL_OF = (q = '') => `${base}/next/?v=${Date.now()}${q}#/`;
 const ready = p => p.waitForFunction(() => !document.querySelector('#view .boot') && !!document.querySelector('#view section.nh-hero li.y11-i'), null, {timeout: 25000}).then(() => true, () => false);
 const fileOf = body => r => r.fulfill({status: 200, contentType: 'application/json; charset=utf-8', body: JSON.stringify(body)});
@@ -384,6 +386,7 @@ try {
   }
 } catch (e) { check(false, '검사 멈춤', e.stack || e.message); }
 await browser.close();
+R.m.block = await guardEnd(BG, (k, x) => check(false, k, x)); // 서버 막힘 지킴 끝 — 맡은 것을 다시 받아 봄 · 못 받으면 실패(주문 1213-2359)
 if (OUT) await fs.writeFile(OUT, JSON.stringify(R, null, 1));
 console.log(`까닭 열한 가지 검사 — 통과 ${R.counts.pass} · 실패 ${R.counts.fail}`);
 process.exit(R.counts.fail ? 1 : 0);

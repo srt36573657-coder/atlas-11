@@ -46,6 +46,7 @@
 //      · 다른 업종 칸 = 처음 모습(기억은 하나 · 그 칸에서 멈추면 옮겨 감 · 앞 칸을 끝까지 들어도 다른 칸 기억은 그대로) · 망가진 기억 넷 = 처음 모습 · 영어 글 · 320 아주 크게 화면 안 · 소리 없는 휴대폰 = 단추 없음
 //   실패가 하나라도 있으면 끝 코드 1(결과 파일은 --out 을 줄 때만)
 import fs from 'node:fs/promises';
+import {guard, guardEnd} from './net.mjs'; // 서버 막힘 지킴 · 자료 다시 받기(주문 1213-2359)
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
@@ -163,12 +164,13 @@ const LIST = JSON.parse(await fs.readFile(path.join(ROOT, 'docs/design/roman72-2
 /* ── 브라우저 ── */
 const {chromium} = require('playwright');
 const browser = await chromium.launch(process.env.PW_EXE ? {executablePath: process.env.PW_EXE} : {});
+const BG = guard(browser, base); // 서버 막힘 지킴(주문 1213-2359 · net.mjs guard) — 막힌 쪽 열기는 쉬고 다시 엶 · 막힌 파일 때문에 난 오류 줄은 맡았다가 끝에 다시 받아 봄
 const ctxOf = async (w, {font = 0, en = false} = {}) => {
   const ctx = await browser.newContext({viewport: {width: w, height: 800}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: en ? 'en-US' : 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: 'reduce'});
   await ctx.addInitScript(([f]) => { try { localStorage.setItem('atlas:essence-seen', 'true'); localStorage.setItem('atlas:white-seen', 'true'); if (f) localStorage.setItem('atlas:font', String(f)); } catch { /* 기억 못 함 */ } }, [font]);
   return ctx;
 };
-const errsOf = p => { const e = []; p.on('pageerror', x => e.push(String(x.message).slice(0, 160))); return e; };
+const errsOf = p => { const e = []; p.on('pageerror', x => { if (!BG.holdErr(x)) e.push(String(x.message).slice(0, 160)); }); return e; }; // 막힌 모듈 때문에 난 오류는 맡아 둠(BG.holdErr · 주문 1213-2359)
 const ready = p => p.waitForFunction(() => !document.querySelector('#view .boot') && !!document.querySelector('#view .rm, #view .empty'), null, {timeout: 20000}).then(() => true, () => false);
 const go = async (p, hash) => { await p.evaluate(h => { location.hash = h; }, hash); return ready(p); };
 /** 화면 재기(화면 안에서 돎 — 바깥 이름을 쓰지 않음) — 넘침 · 작은 글 · 작은 누름 · 칸 밖 · 글씨체 · 대비 · 남은 한글(check_sage 와 같은 셈 · 라틴 이름 lang="la" 은 쓰지 않을 말 셈 밖) */
@@ -916,6 +918,7 @@ try {
   }
 } catch (e) { check(false, '검사 멈춤', e.stack || e.message); }
 await browser.close();
+R.m.block = await guardEnd(BG, (k, x) => check(false, k, x)); // 서버 막힘 지킴 끝 — 맡은 것을 다시 받아 봄 · 못 받으면 실패(주문 1213-2359)
 R.brand = BRAND.ko;
 if (OUT) await fs.writeFile(OUT, JSON.stringify(R, null, 1));
 console.log(`로마 신 72 검사 — 통과 ${R.counts.pass} · 실패 ${R.counts.fail}`);

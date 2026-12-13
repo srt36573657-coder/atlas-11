@@ -14,7 +14,7 @@ import path from 'node:path';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 import {oldToNew, oldToNewDeep} from './rename.mjs'; // 이름 바꾸기(2026-10-17 아틀란스 → 보드리)
-import {fetchJSON, timer, netSummary} from './net.mjs'; // 망 탈에만 다시 받기 · 옛 쪽 · 새 쪽 시간(2026-10-17 고도리 명령문 [1] 8 · 9)
+import {fetchJSON, timer, netSummary, guard, guardEnd} from './net.mjs'; // 망 탈에만 다시 받기 · 옛 쪽 · 새 쪽 시간(2026-10-17 고도리 명령문 [1] 8 · 9)
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const require = createRequire(arg('--pw', '/opt/node-tools/'));
@@ -61,11 +61,12 @@ const L = n => n.toLocaleString('ko-KR');
 
 /* 브라우저 — 하나만(기계가 작음) · 옛 쪽 · 새 쪽은 따로 칸(기억이 섞이지 않게) */
 const exe = '/opt/pw-browsers/chromium', B = await chromium.launch((await fs.stat(exe).catch(() => null)) ? {executablePath: exe} : {});
+const BG = guard(B, base); // 서버 막힘 지킴(주문 1213-2359 · net.mjs guard) — 막힌 쪽 열기는 쉬고 다시 엶 · 막힌 파일 때문에 난 오류 줄은 맡았다가 끝에 다시 받아 봄
 async function mkPage(width, height = 800, setup = null) {
   const ctx = await B.newContext({viewport: {width, height}, deviceScaleFactor: 1, hasTouch: true});
   if (setup) await setup(ctx);
   const p = await ctx.newPage(); p._errs = [];
-  p.on('pageerror', e => p._errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') p._errs.push(m.text()); });
+  p.on('pageerror', e => { if (!BG.holdErr(e)) p._errs.push(e.message); }); p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) p._errs.push(m.text()); });
   return p;
 }
 const OLDU = hh => base + '/atlas/' + hh, NEWU = hh => base + '/next/?dev=1' + hh;
@@ -343,7 +344,8 @@ for (const w of PARTS.has('widths') ? [320, 360, 390] : []) {
 }
 
 await B.close();
-const res = {schema: 'atlas11-next-cond-1', at: new Date().toISOString(), base, asOf: cond.asOf, combos: PARTS.has('combos') ? LIST.length : 0, from: FROM, parts: [...PARTS], full: !LIMIT && !FROM && ALLPARTS, seconds: Math.round((Date.now() - t0) / 1000), time: tm.get(), net: netSummary(), counts, fails, ok: !fails.length};
+const BLOCK = await guardEnd(BG, fail); // 서버 막힘 지킴 끝 — 맡은 것을 다시 받아 봄 · 못 받으면 실패(주문 1213-2359)
+const res = {schema: 'atlas11-next-cond-1', at: new Date().toISOString(), base, asOf: cond.asOf, combos: PARTS.has('combos') ? LIST.length : 0, from: FROM, parts: [...PARTS], full: !LIMIT && !FROM && ALLPARTS, seconds: Math.round((Date.now() - t0) / 1000), time: tm.get(), net: {...netSummary(), block: BLOCK}, counts, fails, ok: !fails.length};
 if (outArg) { const out = path.resolve(ROOT, outArg); await fs.mkdir(path.dirname(out), {recursive: true}); await fs.writeFile(out, JSON.stringify(res, null, 1) + '\n'); }
 console.log(JSON.stringify({ok: res.ok, seconds: res.seconds, combos: res.combos, time: res.time, net: res.net, counts, fails: fails.slice(0, 15)}, null, 0));
 process.exit(res.ok ? 0 : 1);

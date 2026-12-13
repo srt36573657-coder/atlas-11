@@ -18,7 +18,7 @@ import {fileURLToPath} from 'node:url';
 import {oldToNew, SAFE_LINE} from './rename.mjs'; // 이름 바꾸기(2026-10-17 아틀란스 → 보드리)
 import {fourDeep} from '../../../site/next/essence.js';
 const n111 = x => typeof x === 'string' ? x.split('각각 1,000만 번 점검').join('각각 111 번 점검') : Array.isArray(x) ? x.map(n111) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, n111(v)])) : x; // 「하루 4번」 글 → 참인 말(사장님 2026-10-18 16:39 [5] 4 · 일꾼 KC — 새 쪽은 요약의 fourADay 일 때만 「하루 4번」 · 옛 쪽 글을 같은 표로 맞춰 맞댐)
-import {fetchJSON, stylesReady, timer, netSummary} from './net.mjs'; // 망 탈에만 다시 받기 · 모양 파일 기다림 · 옛 쪽 · 새 쪽 시간(2026-10-17 고도리 명령문 [1] 8 · 9)
+import {fetchJSON, stylesReady, timer, netSummary, guard, guardEnd} from './net.mjs'; // 망 탈에만 다시 받기 · 모양 파일 기다림 · 옛 쪽 · 새 쪽 시간(2026-10-17 고도리 명령문 [1] 8 · 9)
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const argv = process.argv.slice(2);
 const arg = (k, d) => { const i = argv.indexOf(k); return i >= 0 && argv[i + 1] != null && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
@@ -92,13 +92,14 @@ function compare(tag, O0, N) {
 
 /* 브라우저 — 한 번에 하나(기계가 작음) */
 const exe = '/opt/pw-browsers/chromium', browser = await chromium.launch((await fs.stat(exe).catch(() => null)) ? {executablePath: exe} : {});
+const BG = guard(browser, base); // 서버 막힘 지킴(주문 1213-2359 · net.mjs guard) — 막힌 쪽 열기는 쉬고 다시 엶 · 막힌 파일 때문에 난 오류 줄은 맡았다가 끝에 다시 받아 봄
 async function newPage(width, routes = {}, {font = 0} = {}) {
   const ctx = await browser.newContext({viewport: {width, height: 800}, deviceScaleFactor: 1, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
   if (font) await ctx.addInitScript(k => { try { localStorage.setItem('atlas:font', String(k)); } catch { /* 기억 못 함 */ } }, font); // 글씨 크기(app.js atlas:font · 2 = 아주 크게 = #view zoom)
   for (const [file, how] of Object.entries(routes)) await ctx.route('**' + file, r => (how === 404 ? r.fulfill({status: 404, contentType: 'text/plain', body: 'no'}) : r.fulfill({status: 200, contentType: 'application/json', body: JSON.stringify(how)})));
   const p = await ctx.newPage(); p._errs = [];
-  p.on('pageerror', e => p._errs.push('pageerror ' + e.message));
-  p.on('console', m => { if (m.type() === 'error') p._errs.push(m.text()); });
+  p.on('pageerror', e => { if (!BG.holdErr(e)) p._errs.push('pageerror ' + e.message); });
+  p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) p._errs.push(m.text()); });
   return p;
 }
 const closePage = p => p.context().close();
@@ -313,7 +314,8 @@ for (const [w, font] of [[320, 0], [360, 0], [390, 0], [320, 2]]) {
 }
 
 await browser.close();
-const res = {when: new Date().toISOString(), base, sec: Math.round((Date.now() - t0) / 1000), xCodes: xCodes.length, all: ALL, time: tm.get(), net: netSummary(), counts, fails};
+const BLOCK = await guardEnd(BG, fail); // 서버 막힘 지킴 끝 — 맡은 것을 다시 받아 봄 · 못 받으면 실패(주문 1213-2359)
+const res = {when: new Date().toISOString(), base, sec: Math.round((Date.now() - t0) / 1000), xCodes: xCodes.length, all: ALL, time: tm.get(), net: {...netSummary(), block: BLOCK}, counts, fails};
 if (OUT) { await fs.mkdir(path.dirname(path.resolve(OUT)), {recursive: true}); await fs.writeFile(path.resolve(OUT), JSON.stringify(res, null, 1)); }
 console.log(JSON.stringify({sec: res.sec, xCodes: res.xCodes, time: res.time, net: res.net, counts}, null, 1));
 if (fails.length) { console.log('실패 ' + (counts.fail || 0) + '건:'); for (const [k, x] of fails.slice(0, 60)) console.log(' -', k, '·', x); process.exit(1); }

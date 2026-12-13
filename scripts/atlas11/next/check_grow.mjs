@@ -16,7 +16,7 @@ import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 import {oldToNewDeep} from './rename.mjs'; // 이름 바꾸기(2026-10-17 아틀란스 → 보드리)
 import {gloss} from '../../../site/next/glossary.js'; // 낱말표(2026-10-18 [10] 1) — 화면은 우리 이야기 글도 낱말표로 그림(갈래가 넓은 쪽 → 범위가 넓은 쪽) · 자료 글도 같은 표로 맞댐
-import {fetchJSON, watch, settle, timer, netSummary, isRemote} from './net.mjs'; // 망 탈에만 다시 받기 · 다시 열기 · 옛 쪽 · 새 쪽 시간(2026-10-17 고도리 명령문 [1] 8 · 9)
+import {fetchJSON, watch, settle, timer, netSummary, isRemote, guard, guardEnd} from './net.mjs'; // 망 탈에만 다시 받기 · 다시 열기 · 옛 쪽 · 새 쪽 시간(2026-10-17 고도리 명령문 [1] 8 · 9)
 import {oldSnap, fileSha} from './oldsnap.mjs'; // 옛 쪽 기준값(--old-snap · --old-refresh — 옛 화면이 쓴 파일이 하나도 안 바뀌면 옛 쪽을 열지 않음 · 명령문 [1] 9 · 옛 쪽 때 90%)
 import {shardOf} from './shard/part.mjs'; // --shard k/n = 한 번 다 돌 때의 일감(회사 · 세 폭 · 둘레)을 n 몫으로 가른 k 번째만(깃허브 여러 대 · 합치기 shard/merge.mjs · 2026-10-18 고도리 길 1)
 import {createHash} from 'node:crypto';
@@ -65,7 +65,8 @@ const SH = shardOf(), own = SH.part('c', list); // 몫(--shard k/n · 없으면 
 
 /* 브라우저 */
 const exe = '/opt/pw-browsers/chromium', b = await chromium.launch((await fs.stat(exe).catch(() => null)) ? {executablePath: exe} : {});
-async function mkPage(ctx) { const p = await ctx.newPage(); p._errs = []; p.on('pageerror', e => p._errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') p._errs.push(m.text()); }); return p; }
+const BG = guard(b, base); // 서버 막힘 지킴(주문 1213-2359 · net.mjs guard) — 막힌 쪽 열기는 쉬고 다시 엶 · 막힌 파일 때문에 난 오류 줄은 맡았다가 끝에 다시 받아 봄
+async function mkPage(ctx) { const p = await ctx.newPage(); p._errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) p._errs.push(e.message); }); p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) p._errs.push(m.text()); }); return p; }
 const ctxOf = (width, height = 844) => b.newContext({viewport: {width, height}, deviceScaleFactor: 1, hasTouch: true});
 const raf2 = p => p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
 //   망 탈(이 사이트 요청 끊김 · 429 · 5xx · 15초 넘게 답 없음)이 있었던 열기는 믿지 않고 새로 고쳐 다시(net.mjs settle) — 망 탈 없이 못 그리면 앞과 같음 · 여는 데 쓴 때를 쪽마다 셈(tm)
@@ -345,8 +346,9 @@ if (WIDE) {
   }
 }
 await b.close();
+const BLOCK = await guardEnd(BG, fail); // 서버 막힘 지킴 끝 — 맡은 것을 다시 받아 봄 · 못 받으면 실패(주문 1213-2359)
 const res = {schema: 'atlas11-next-grow-check-1', at: new Date().toISOString(), base, asOf: mkt.asOf, companies: list.length, of: Object.keys(CO).length, all: ALL, limit: LIMIT || null, wide: WIDE, ...SH.info(),
-  seconds: Math.round((Date.now() - t0) / 1000), time: tm.get(), net: netSummary(), counts, fails, ok: !fails.length};
+  seconds: Math.round((Date.now() - t0) / 1000), time: tm.get(), net: {...netSummary(), block: BLOCK}, counts, fails, ok: !fails.length};
 if (OUT) { await fs.mkdir(path.dirname(path.resolve(OUT)), {recursive: true}); await fs.writeFile(path.resolve(OUT), JSON.stringify(res, null, 1) + '\n'); }
 console.log(JSON.stringify({ok: res.ok, companies: res.companies, seconds: res.seconds, time: res.time, net: res.net, counts, fails: fails.slice(0, 15)}, null, 0));
 process.exit(res.ok ? 0 : 1);

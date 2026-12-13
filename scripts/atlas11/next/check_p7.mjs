@@ -18,7 +18,7 @@ import {createRequire} from 'node:module';
 import path from 'node:path';
 import {NAME as NM} from '../../../site/su/su-sonja-36.js';
 import {screenHits, ruinHits} from '../../../site/next/words.js';
-import {fetchJSON} from './net.mjs'; // 자료 받기 — 막힘이면 기다렸다 다시(주문 1213-1951)
+import {fetchJSON, guard, guardEnd} from './net.mjs'; // 자료 받기 — 막힘이면 기다렸다 다시(주문 1213-1951) · 서버 막힘 지킴(주문 1213-2359)
 
 export const CK7 = Object.freeze({week: Object.freeze(['2026-12-11', '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17']), kinds: Object.freeze(['g33', 'g23', 'g25', 'g31', 'g10', 'g05', 'g11']),
   money: 600_000_000, perDay: 120_000_000, pool: 365, eleven: 11, three: 3, evid: Object.freeze(['prob', 'down', 'wild', 'hot', 'small', 'far', 'same']), wins: Object.freeze([250, 120, 60]), horizon: 5});
@@ -206,7 +206,7 @@ const lookMore = (p, k) => p.evaluate(k => { const t = e => (e?.textContent ?? '
   return {open: !!d?.open, daily: [...(d?.querySelectorAll(':scope > ol.sj-p7dl > li') ?? [])].map(li => [t(li.querySelector('.sj-p7dd')), t(li.querySelector('.sj-p7dv'))]),
     e11h: t([...(d?.querySelectorAll(':scope > h3.sj-p7h3') ?? [])].find(h => /가운데 남은/.test(h.textContent))) || null, e11: [...(d?.querySelectorAll(':scope > ol.sj-p7e > li') ?? [])].map(li => [li.dataset.c, li.dataset.keep === '1', li.querySelector(':scope > b')?.hasAttribute('data-proper') === true, !!li.querySelector('.sj-p7tag')])}; }, k);
 /** 다) 화면 검사 — check(ok, 이름, 까닭) 로 적음 */
-export async function checkP7({base, browser, check, QUIET = QUIET0, W = '80 '}) {
+export async function checkP7({base, browser, check, QUIET = QUIET0, W = '80 ', BG = null}) { // BG = 서버 막힘 지킴(net.mjs guard · 주문 1213-2359 — 부른 쪽 것을 같이 씀)
   const J = u => fetchJSON(base + u, u); // 막힘(429 · 5xx · 진짜 사이트 403 · 망 끊김)이면 기다렸다 다시(주문 1213-1951) · 404 같은 보통 답은 바로 Error(주소 + 번호)
   const P = await J('/su/data/su-pick7.json').catch(() => null), IN = await J('/su/data/su-pick7-in.json').catch(() => null);
   const {bad, view} = p7Data(P);
@@ -221,7 +221,7 @@ export async function checkP7({base, browser, check, QUIET = QUIET0, W = '80 '})
   const firstK = view.rows.find(r => r.more)?.k ?? null;
   for (const width of [390, 320]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
-    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
+    await QUIET(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG?.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
     await p.goto(base + '/su/?v=' + Date.now() + '#/l/j', {waitUntil: 'networkidle', timeout: 30000}).catch(() => {}); await p.waitForSelector('#su main.sj-page[data-page="steady"] section.sj-p7', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(400);
     const g = await lookSec(p), why = [];
     if (!(g.has && g.order && g.h2 === '꾀 일곱 새 장부')) why.push('칸 ' + JSON.stringify([g.has, g.order, g.h2]));
@@ -278,6 +278,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url
   const base = String(arg('--base', 'http://127.0.0.1:8826')).replace(/\/$/, ''), R = {pass: 0, fail: 0};
   const check = (ok, name, why = '') => { if (ok) R.pass++; else { R.fail++; console.log('실패', name, why ? '— ' + String(why).slice(0, 600) : ''); } };
   const browser = await chromium.launch(process.env.PW_EXE ? {executablePath: process.env.PW_EXE} : {});
-  await checkP7({base, browser, check}); await browser.close();
+  const BG = guard(browser, base); // 서버 막힘 지킴(주문 1213-2359)
+  await checkP7({base, browser, check, BG}); await browser.close();
+  await guardEnd(BG, (k, x) => check(false, k, x)); // 끝 — 맡은 것을 다시 받아 봄 · 못 받으면 실패
   console.log(`꾀 일곱 새 장부 검사 — 통과 ${R.pass} · 실패 ${R.fail}`); process.exit(R.fail ? 1 : 0);
 }

@@ -15,7 +15,7 @@ import path from 'node:path';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 import {oldToNewDeep} from './rename.mjs'; // 이름 바꾸기(2026-10-17 아틀란스 → 보드리)
-import {fetchJSON, pool, isRemote, watch, settle, timer, netSummary} from './net.mjs'; // 망 탈에만 다시 받기 · 다시 열기 · 옛 쪽 · 새 쪽 시간(2026-10-17 고도리 명령문 [1] 8 · 9)
+import {fetchJSON, pool, isRemote, watch, settle, timer, netSummary, guard, guardEnd} from './net.mjs'; // 망 탈에만 다시 받기 · 다시 열기 · 옛 쪽 · 새 쪽 시간(2026-10-17 고도리 명령문 [1] 8 · 9)
 import {oldSnap, fileSha} from './oldsnap.mjs'; // 옛 쪽 기준값(--old-snap · --old-refresh — 옛 화면이 쓴 파일이 하나도 안 바뀌면 옛 쪽을 열지 않음 · 명령문 [1] 9 · 옛 쪽 때 79%)
 import {createHash} from 'node:crypto';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -83,10 +83,11 @@ if (has('--dry')) { console.log(JSON.stringify({companies: list.length, missing:
 
 /* 화면 */
 const exe = '/opt/pw-browsers/chromium', b = await chromium.launch((await fs.stat(exe).catch(() => null)) ? {executablePath: exe} : {});
+const BG = guard(b, base); // 서버 막힘 지킴(주문 1213-2359 · net.mjs guard) — 막힌 쪽 열기는 쉬고 다시 엶 · 막힌 파일 때문에 난 오류 줄은 맡았다가 끝에 다시 받아 봄
 async function page(width, height = 844) {
   const ctx = await b.newContext({viewport: {width, height}, deviceScaleFactor: 1, hasTouch: true});
   const p = await ctx.newPage(); p._errs = [];
-  p.on('pageerror', e => p._errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') p._errs.push(m.text()); });
+  p.on('pageerror', e => { if (!BG.holdErr(e)) p._errs.push(e.message); }); p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) p._errs.push(m.text()); });
   return p;
 }
 /** 길 열기 — 앞 화면 글이 남아 있으면 「다 그림」으로 잘못 읽으므로 먼저 비우고 주소를 바꿈 */
@@ -274,7 +275,7 @@ if (NW > 0) {
     ['바탕 자료 못 받음', 'core.json', pkc, x => x.q.some(t => t.startsWith('? 자료를 받지 못했어요'))]];
   for (const [what, file, code, ok] of cases) {
     const ctx = await b.newContext({viewport: {width: 360, height: 640}, deviceScaleFactor: 1}), p = await ctx.newPage(), errs = [];
-    p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push(m.text()); });
+    p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(e.message); }); p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push(m.text()); });
     await ctx.route(u => u.pathname === '/atlas/data/' + file, r => r.abort());
     const done = await tm.new(async () => { await p.goto(base + '/next/?dev=1#/w/' + code + '/rivals'); return p.waitForFunction(() => document.querySelector('#view')?.childElementCount && !document.querySelector('#view .boot'), null, {timeout: 20000}).then(() => true).catch(() => false); });
     const x = done ? await p.evaluate(() => ({h1: document.querySelector('#view h1')?.textContent ?? null, q: [...document.querySelectorAll('#view .empty, #view .privals-q')].map(e => e.textContent), peers: document.querySelectorAll('#view .privals-peers li').length,
@@ -287,7 +288,8 @@ if (NW > 0) {
   }
 }
 await b.close();
-const res = {schema: 'atlas11-next-rivals-1', at: new Date().toISOString(), base, asOf: mkt.asOf, companies: list.length, missing: MISSING.length, all: ALL, limit: LIMIT || null, seconds: Math.round((Date.now() - t0) / 1000), time: tm.get(), net: netSummary(), counts, fails, ok: !fails.length};
+const BLOCK = await guardEnd(BG, fail); // 서버 막힘 지킴 끝 — 맡은 것을 다시 받아 봄 · 못 받으면 실패(주문 1213-2359)
+const res = {schema: 'atlas11-next-rivals-1', at: new Date().toISOString(), base, asOf: mkt.asOf, companies: list.length, missing: MISSING.length, all: ALL, limit: LIMIT || null, seconds: Math.round((Date.now() - t0) / 1000), time: tm.get(), net: {...netSummary(), block: BLOCK}, counts, fails, ok: !fails.length};
 if (OUT) { await fs.mkdir(path.dirname(path.resolve(OUT)), {recursive: true}); await fs.writeFile(path.resolve(OUT), JSON.stringify(res, null, 1) + '\n'); }
 console.log(JSON.stringify({ok: res.ok, seconds: res.seconds, companies: res.companies, missing: res.missing, time: res.time, net: res.net, counts, fails: fails.slice(0, 15)}, null, 0));
 process.exit(res.ok ? 0 : 1);

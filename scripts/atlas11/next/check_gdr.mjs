@@ -36,7 +36,7 @@ import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {mkV2 as mkV2f} from './fixtures/gdr-v2-sample.mjs';
 import {NEW_NAME, jsStrings} from './rename.mjs'; // 이름 = site/next/brand.js 한 곳(규칙 76) — 글자를 박지 않음
-import {isRemote} from './net.mjs';
+import {isRemote, fetchJSON, guard, guardEnd} from './net.mjs';
 import {screenHits} from '../../../site/next/words.js'; // 쓰지 않을 말 한 곳(명령문 [4] 4 · 일꾼 C) — 「사라져」 같은 보통 말은 빼고 셈
 import {josa} from '../../../site/next/brand.js'; // 이름 + 토씨(2026-10-22 총정리 B22 잠금 칸 밖 한 줄 「… 돌이가 나눠 담아 보는 칸이에요」)
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -101,7 +101,7 @@ function expToday(recs) {
 const SRC_JS = await fs.readFile(path.join(ROOT, 'site/next/p-gdr.js'), 'utf8').catch(() => ''), SRC_CSS = await fs.readFile(path.join(ROOT, 'site/next/p-gdr.css'), 'utf8').catch(() => '');
 
 /* 자료(시험 서버에서) — gdr.json 은 --data 로 고른 판(live 면 서버의 지금 파일 · 아니면 이 판을 쪽마다 길 바꿔 끼움) */
-const getJ = async f => { const r = await fetch(base + f, {cache: 'no-store'}); if (!r.ok) throw Error(f + ' ' + r.status); return r.json(); };
+const getJ = f => fetchJSON(base + f, f); // 막힘(429 · 5xx · 진짜 사이트 403 · 망 끊김)이면 기다렸다 다시(주문 1213-2359) · 404 같은 보통 답은 바로 Error(주소 + 번호)
 const V1S = JSON.parse(await fs.readFile(path.join(ROOT, 'scripts/atlas11/next/fixtures/gdr-v1-sample.json'), 'utf8')); // v1 표본(2026-10-13 · 3곳 · 결정표대로) — 저장소 HEAD 의 gdr.json 에서 옮김
 const mkV2 = (n = 3) => mkV2f(V1S, n); // 새 자료꼴 표본(fixtures/gdr-v2-sample.mjs)
 const loadG = async () => DATA_ARG === 'live' ? getJ('/next/data/gdr.json') : DATA_ARG === 'v1sample' ? clone(V1S) : DATA_ARG === 'v2sample' ? mkV2(3) : JSON.parse(await fs.readFile(path.resolve(DATA_ARG), 'utf8'));
@@ -296,6 +296,7 @@ const PE = perfExp(G, HOME, COS); // 자료 그대로의 기대 성적
 
 /* 브라우저 — 한 번에 하나 · 판마다 새 칸(기억이 따로) */
 const exe = '/opt/pw-browsers/chromium', browser = await chromium.launch((await fs.stat(exe).catch(() => null)) ? {executablePath: exe} : {});
+const BG = guard(browser, base); // 서버 막힘 지킴(주문 1213-2359 · net.mjs guard) — 막힌 쪽 열기는 쉬고 다시 엶 · 막힌 파일 때문에 난 오류 줄은 맡았다가 끝에 다시 받아 봄
 /** gdr = 바꿔 줄 gdr.json(404 = 못 받게) · store: 'ok' · 'throw'(localStorage 막힘) · why = 미리 심을 매매일지 기록(배열 · 기본 = 어제 끝낸 기록 하나 · [] = 기록 없음) ·
     money = 미리 심을 atlas:godori-money(없으면 안 심음) · routes = 더 바꿔 줄 길 · allow = 일부러 못 받게 한 파일(그 404 는 오류로 안 셈) */
 async function newPage(width, height, {gdr: gdr0 = undefined, store = 'ok', why = [DONE()], money = MONEY, routes = [], allow = []} = {}) {
@@ -321,9 +322,9 @@ async function newPage(width, height, {gdr: gdr0 = undefined, store = 'ok', why 
   for (const [pat, fn] of routes) await ctx.route(pat, fn);
   const p = await ctx.newPage(); p._errs = []; p._reqs = []; p._st = []; p._money = money; p._why = why ? JSON.stringify(why) : null; p._store = store; p._v2 = backOn(gdr ?? G);
   const allowed = u => allow.some(a => String(u || '').includes(a));
-  p.on('pageerror', e => p._errs.push('pageerror ' + e.message));
-  p.on('console', m => { if (m.type() !== 'error') return; const u = m.location()?.url; if (/Failed to load resource/.test(m.text()) && allowed(u)) return; p._errs.push(m.text() + (u ? ' @ ' + u : '')); });
-  p.on('response', r => { if (r.status() >= 400 && r.url().startsWith(base) && !allowed(r.url())) p._errs.push(r.status() + ' ' + r.url()); });
+  p.on('pageerror', e => { if (!BG.holdErr(e)) p._errs.push('pageerror ' + e.message); });
+  p.on('console', m => { if (m.type() !== 'error') return; const u = m.location()?.url; if (/Failed to load resource/.test(m.text()) && allowed(u)) return; if (BG.hold(m)) return; p._errs.push(m.text() + (u ? ' @ ' + u : '')); });
+  p.on('response', r => { if (r.status() >= 400 && r.url().startsWith(base) && !allowed(r.url()) && !BG.take(r)) p._errs.push(r.status() + ' ' + r.url()); }); // 막힘(BG.take)은 맡아 둠 — 끝에 다시 받아 봄
   p.on('request', r => { let b = null; try { b = r.postData(); } catch { /* 본문 없음 */ } p._reqs.push({u: r.url(), m: r.method(), b, h: r.headers()}); });
   p.on('websocket', ws => ws.on('framesent', f => p._reqs.push({u: ws.url(), m: 'WS', b: String(f.payload), h: {}})));
   return p;
@@ -1088,8 +1089,9 @@ if (want('perf') && G.picks.length) {
 }
 
 await browser.close();
+const BLOCK = await guardEnd(BG, fail); // 서버 막힘 지킴 끝 — 맡은 것을 다시 받아 봄 · 못 받으면 실패(주문 1213-2359)
 const sec = Math.round((Date.now() - t0) / 1000);
-const res = {schema: 'atlas11-next-gdr-2', when: new Date().toISOString(), base, path: NEXT, all: ALL, only: ONLY ? [...ONLY] : null, version: G.version ?? null, asOf: G.asOf ?? null, picks: G.picks.length, sec, counts, fails, ok: !fails.length};
+const res = {schema: 'atlas11-next-gdr-2', when: new Date().toISOString(), base, path: NEXT, all: ALL, only: ONLY ? [...ONLY] : null, version: G.version ?? null, asOf: G.asOf ?? null, picks: G.picks.length, sec, block: BLOCK, counts, fails, ok: !fails.length};
 if (OUT) { await fs.mkdir(path.dirname(path.resolve(OUT)), {recursive: true}); await fs.writeFile(path.resolve(OUT), JSON.stringify(res, null, 1) + '\n'); }
 console.log(JSON.stringify({sec, picks: res.picks, version: res.version, counts}, null, 1));
 if (fails.length) { console.log('실패 ' + (counts.fail || 0) + '건:'); for (const [k, x] of fails.slice(0, 80)) console.log(' -', k, '·', x); process.exit(1); }
