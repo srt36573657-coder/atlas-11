@@ -36,7 +36,9 @@ export function stopGroups7(board, p7, names) {
 export const STOP5_T = Object.freeze({crit: '고른 기준 · 등록한 날', again: '장날 오후 2시에 다시 고르면, 그날로 바꿔 적어요.', flt: '골라 보기 다섯',
   band: '가격대', ind: '업종', all: '전체', up: '오른 곳', dn: '내린 곳', p7: '오를 듯한 곳', reset: '모두 보기', none: '맞는 회사가 없어요.',
   mvSay: '오른 곳과 내린 곳은 한 달 꺾은선의 처음과 끝을 견줘요.', p7Say: '오를 듯한 곳은 꾀마다 지난 기록 흉내에서 오른 몫이 큰 곳이에요. 앞날을 맞히지 않아요.',
-  key: '꺾은선은 한 달 값이에요. 빨강은 오름, 파랑은 내림이에요.'});
+  key: '꺾은선은 한 달 값이에요. 빨강은 오름, 파랑은 내림이에요.',
+  // 견주는 때 둘(주문 1213-1807 · 사장님 2026-12-13(서울) 18:07 「응」 = 「다음으로 오른 곳과 내린 곳을 어제보다로도 고를 수 있게 할까요?」) — 한 달(처음) · 어제보다
+  basis: '견주는 때', bm: '한 달', bd: '어제보다', dSay: '오른 곳과 내린 곳은 어제 값과 견줘요.'});
 /** 가격대 넷(1만 원 이하는 365곳에 없음) — [아래, 위) */
 export const BANDS = Object.freeze([{k: 'b1', label: '3만 원 아래', lo: 0, hi: 30000}, {k: 'b2', label: '3만~10만 원', lo: 30000, hi: 100000}, {k: 'b3', label: '10만~30만 원', lo: 100000, hi: 300000}, {k: 'b4', label: '30만 원 넘게', lo: 300000, hi: Infinity}]);
 export const bandOf = v => (Number.isFinite(v) && v > 0 ? BANDS.find(b => v >= b.lo && v < b.hi)?.k ?? null : null);
@@ -50,6 +52,9 @@ export const regText = d => (DAY10.test(d ?? '') ? `${md(d)} 등록` : null);
 /** 한 달 꺾은선 — 판 c(스물하나 · 모두 값) → {c, d, mv: up|dn|eq} · 모자라면 null */
 export const monthOf = c => (Array.isArray(c) && c.length >= 2 && c.every(v => Number.isFinite(v) && v > 0) ? (d => ({c, d, mv: d > 0 ? 'up' : d < 0 ? 'dn' : 'eq'}))(c[c.length - 1] - c[0]) : null);
 export const monthText = d => (Number.isFinite(d) ? (d ? `한 달 ${d > 0 ? '+' : '−'}${nk(Math.abs(d))}원` : '한 달 그대로') : null);
+/** 어제보다 — 판 c 끝 둘(그날 · 바로 앞 장날) → {d, mv} · 모자라면 null(주문 1213-1807) */
+export const dayOf = c => (Array.isArray(c) && c.length >= 2 && c.slice(-2).every(v => Number.isFinite(v) && v > 0) ? (d => ({d, mv: d > 0 ? 'up' : d < 0 ? 'dn' : 'eq'}))(c[c.length - 1] - c[c.length - 2]) : null);
+export const dayText = d => (Number.isFinite(d) ? (d ? `어제보다 ${d > 0 ? '+' : '−'}${nk(Math.abs(d))}원` : '어제와 같아요') : null);
 /** 꺾은선 점(가로 W · 세로 H · 틈 p) — 'x,y x,y …' · 마지막 점 [x, y] */
 export function sparkPts(c, W = 120, H = 40, p = 4) {
   const lo = Math.min(...c), hi = Math.max(...c), r = hi - lo || 1, n = c.length - 1;
@@ -62,12 +67,12 @@ export function stopRows7(board, p7) {
   for (const c of Array.isArray(board?.companies) ? board.companies : []) {
     if (!CODE6.test(c?.code ?? '')) continue;
     const close = Number.isFinite(c.close) && c.close > 0 ? c.close : null;
-    out.set(c.code, {close, band: bandOf(close), month: monthOf(c.c), ind: sectorText(c.sector ?? c.group?.label ?? null), reg: DAY10.test(reg[c.code] ?? '') ? reg[c.code] : null, p7: el.has(c.code)});
+    out.set(c.code, {close, band: bandOf(close), month: monthOf(c.c), day: dayOf(c.c), ind: sectorText(c.sector ?? c.group?.label ?? null), reg: DAY10.test(reg[c.code] ?? '') ? reg[c.code] : null, p7: el.has(c.code)});
   }
   return out;
 }
-/** 골라 보기 — f = {band, ind, mv: '' | 'up' | 'dn' | 'p7'} */
-export const stopPass = (r, f) => !!r && (!f?.band || r.band === f.band) && (!f?.ind || r.ind === f.ind) && (!f?.mv || (f.mv === 'p7' ? r.p7 : r.month?.mv === f.mv));
+/** 골라 보기 — f = {band, ind, mv: '' | 'up' | 'dn' | 'p7', by: 'm'(한 달 · 처음) | 'd'(어제보다)} */
+export const stopPass = (r, f) => !!r && (!f?.band || r.band === f.band) && (!f?.ind || r.ind === f.ind) && (!f?.mv || (f.mv === 'p7' ? r.p7 : (f.by === 'd' ? r.day : r.month)?.mv === f.mv));
 /** 업종 고르기 칸 — 365곳에 있는 분야 이름 가나다 */
 export const indList = rows => [...new Set([...rows.values()].map(r => r.ind).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko'));
 export const shownText = n => `${n}곳이 보여요.`;

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {stopGroups, stopMean, STOP_T, STOP365_URL, STOP365_HASH, STOP365_P7, STOP7_T, stopMean7, stopGroups7, p7Fits, STOP5_T, BANDS, bandOf, hmKo, critDate, critFunnel, regText, monthOf, monthText, sparkPts, stopRows7, stopPass, indList, shownText} from '../../site/su/su-stop365-core.js';
+import {stopGroups, stopMean, STOP_T, STOP365_URL, STOP365_HASH, STOP365_P7, STOP7_T, stopMean7, stopGroups7, p7Fits, STOP5_T, BANDS, bandOf, hmKo, critDate, critFunnel, regText, monthOf, monthText, dayOf, dayText, sparkPts, stopRows7, stopPass, indList, shownText} from '../../site/su/su-stop365-core.js';
 import {NAME as NM36} from '../../site/su/su-sonja-36.js';
 import {EX} from '../../site/su/su-en-dict.js';
 
@@ -104,7 +104,7 @@ test('멈춤 탭 다섯(주문 1213-0828 · 「어떤 기준에 올렸는지 기
   const p7 = {reg: {'000001': '2026-12-11', '000002': '2026-12-14'}, eleven: ['000002']};
   const R = stopRows7(board, p7);
   assert.deepEqual([...R.keys()], ['000001', '000002', '000003']);
-  assert.deepEqual(R.get('000002'), {close: 150000, band: 'b3', month: {c: [160000, 150000], d: -10000, mv: 'dn'}, ind: '정보 기술 서비스', reg: '2026-12-14', p7: true});
+  assert.deepEqual(R.get('000002'), {close: 150000, band: 'b3', month: {c: [160000, 150000], d: -10000, mv: 'dn'}, day: {d: -10000, mv: 'dn'}, ind: '정보 기술 서비스', reg: '2026-12-14', p7: true}); // day = 어제보다(주문 1213-1807)
   assert.equal(R.get('000003').reg, null);
   const pass = f => [...R.entries()].filter(([, r]) => stopPass(r, f)).map(([c]) => c);
   assert.deepEqual(pass({}), ['000001', '000002', '000003']); assert.deepEqual(pass({band: 'b1'}), ['000001']); assert.deepEqual(pass({ind: '정밀화학'}), ['000001', '000003']);
@@ -125,4 +125,25 @@ test('멈춤 탭 다섯 — 글 쉬운 말 · 쓰지 않을 말 0 · 영어판 �
   assert.doesNotMatch(why.slice(why.indexOf('export async function vStop365'), why.indexOf('/* ── 내 공책')), /style:/, '인라인 꾸밈 0');
   assert.match(css, /\.su-spk\[data-mv="up"\] polyline \{ stroke: #D32F2F; \}/); assert.match(css, /\.su-spk\[data-mv="dn"\] polyline \{ stroke: #1565C0; \}/);
   assert.match(css, /\.su-scomv\[data-mv="up"\] \{ color: #D32F2F; \}/); assert.match(css, /\.su-scomv\[data-mv="dn"\] \{ color: #1565C0; \}/);
+});
+
+test('견주는 때 둘(주문 1213-1807 · 「오른 곳과 내린 곳을 어제보다로도」) — 어제보다 셈 · 골라 보기 · 글', () => {
+  assert.deepEqual(dayOf([100, 90, 95]), {d: 5, mv: 'up'}); assert.deepEqual(dayOf([100, 120, 110]), {d: -10, mv: 'dn'}); assert.equal(dayOf([100, 100]).mv, 'eq');
+  assert.equal(dayOf([100]), null); assert.equal(dayOf([100, null, 5]), null); assert.equal(dayOf(null), null);
+  assert.equal(dayText(1200), '어제보다 +1,200원'); assert.equal(dayText(-300), '어제보다 −300원'); assert.equal(dayText(0), '어제와 같아요');
+  // 한 달은 내렸는데 어제보다 오른 회사 — 견주는 때마다 다른 칸에
+  const board = {companies: [{code: '000001', close: 95, c: [100, 90, 95]}, {code: '000002', close: 110, c: [100, 120, 110]}, {code: '000003', close: 100, c: [100, 100]}]};
+  const R = stopRows7(board, {});
+  assert.deepEqual(R.get('000001').day, {d: 5, mv: 'up'}); assert.equal(R.get('000001').month.mv, 'dn');
+  const pass = f => [...R.entries()].filter(([, r]) => stopPass(r, f)).map(([c]) => c);
+  assert.deepEqual(pass({mv: 'up'}), ['000002']); assert.deepEqual(pass({mv: 'up', by: 'm'}), ['000002']); assert.deepEqual(pass({mv: 'up', by: 'd'}), ['000001']);
+  assert.deepEqual(pass({mv: 'dn', by: 'd'}), ['000002']); assert.deepEqual(pass({mv: 'dn', by: 'm'}), ['000001']); assert.deepEqual(pass({by: 'd'}), ['000001', '000002', '000003']);
+  for (const t of [STOP5_T.basis, STOP5_T.bm, STOP5_T.bd, STOP5_T.dSay, '어제와 같아요']) {
+    assert.doesNotMatch(t, /[A-Za-z%]|전망|예측|추천|매수|매도|사세요|사라|유망|신호|기회|확률/, t);
+    assert.ok(t.replace(/\s/g, '').length <= 35, t); assert.equal(typeof EX[t], 'string', '영어판 짝 — ' + t);
+  }
+  assert.ok(src('su-en.js').includes('^어제보다 ([+−])'), '영어판 틀 — 어제보다 ±원');
+  const css = src('su-sonja.css');
+  assert.match(css, /ul\.su-sindl7\[data-by="m"\] \.su-scodv \{ display: none; \}/); assert.match(css, /ul\.su-sindl7\[data-by="d"\] \.su-scomv \{ display: none; \}/);
+  assert.match(css, /\.su-scodv\[data-mv="up"\] \{ color: #D32F2F; \}/); assert.match(css, /\.su-scodv\[data-mv="dn"\] \{ color: #1565C0; \}/);
 });

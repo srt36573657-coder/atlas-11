@@ -465,6 +465,7 @@ const RULES = [
   [/^(\d+)곳이 보여요\.$/, (m, n) => `Showing ${plural(n, 'company', 'companies')}.`],
   [/^한 달 ([+−])(₩[\d,]+|[\d,]+원)$/, (m, sg, w) => `Month ${sg}${w.endsWith('원') ? '₩' + w.slice(0, -1) : w}`],
   [new RegExp(`^${MD} 등록$`), (m, d) => `Added ${d}`],
+  [/^어제보다 ([+−])(₩[\d,]+|[\d,]+원)$/, (m, sg, w) => `Since yesterday ${sg}${w.endsWith('원') ? '₩' + w.slice(0, -1) : w}`], // 어제보다(주문 1213-1807)
   [/^분야 (\d+)개로 나눴어요\. 분야는 가나다 차례예요\.$/, (m, n) => `Split into ${plural(n, 'industry', 'industries')}, in Korean alphabetical order.`],
   [new RegExp(`^꾀 (일곱으로|\\d+개로) 나눴어요\\. ${MD} 오후 2(?:시|:00)에 고른 곳이에요\\.$`), (m, n, d) => `Split into ${n === '일곱으로' ? 'the seven stratagems' : plural(n.replace(/\\D/g, ''), 'stratagem', 'stratagems')}. Picked at 2 p.m. on ${d}.`], // 멈춤 탭 꾀 일곱 묶음(주문 1212-1409 · su-stop365-core.js stopMean7) // 멈춤 탭 365곳 업종별(주문 1202-1015)
   [new RegExp(`^${MD}과 같아요\\.$`), (m, d) => `Same as ${d}.`],
