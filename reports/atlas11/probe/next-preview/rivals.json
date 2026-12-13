@@ -1,24 +1,24 @@
 {
  "schema": "atlas11-next-rivals-1",
- "at": "2026-12-12T15:15:06.788Z",
+ "at": "2026-12-13T00:29:03.461Z",
  "base": "http://127.0.0.1:8826",
  "asOf": "2026-12-11",
  "companies": 2557,
  "missing": 7,
  "all": true,
  "limit": null,
- "seconds": 76,
+ "seconds": 89,
  "time": {
-  "old": 57.2,
-  "new": 58,
-  "wall": 76.3,
+  "old": 67.2,
+  "new": 69.9,
+  "wall": 88.7,
   "opensOld": 5130,
   "opensNew": 5195,
-  "oldPct": 75,
-  "oldShare": 49.6
+  "oldPct": 75.8,
+  "oldShare": 49
  },
  "net": {
-  "req": 5133,
+  "req": 2561,
   "retry": 0,
   "waitSec": 0,
   "why": {},
@@ -33,7 +33,7 @@
  "counts": {
   "sec": {
    "pick": 0,
-   "compare": 72
+   "compare": 84
   },
   "글 마디": 51562,
   "숫자 낱말": 51366,
@@ -44,7 +44,7 @@
   "옛 쪽 화면 오류(참고 · 없는 번호의 회사 파일 404 등)": 7,
   "oldSnap": {
    "use": false,
-   "why": "바뀐 파일 2개(/atlas/data/core.json · /atlas/data/home.json)",
+   "why": "기준값 파일 없음",
    "made": null,
    "inputs": 2572,
    "reads": 2564,
