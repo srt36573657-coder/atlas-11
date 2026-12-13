@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-hold-1",
- "when": "2026-12-13T11:34:31.015Z",
+ "when": "2026-12-13T15:35:21.524Z",
  "base": "http://127.0.0.1:8826",
  "path": "/next/?dev=1",
  "all": true,
@@ -150,7 +150,21 @@
   }
  ],
  "only": [],
- "sec": 77,
+ "sec": 78,
+ "block": {
+  "blocked": 0,
+  "held": 0,
+  "lines": 0,
+  "ok": 0,
+  "bad": [],
+  "sample": [],
+  "sec": 0,
+  "goto": {
+   "retry": 0,
+   "ok": 0,
+   "still": 0
+  }
+ },
  "counts": {
   "꾸민 보유": 14,
   "맨 위 결 한 줄": 2,

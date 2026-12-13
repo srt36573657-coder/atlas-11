@@ -1,6 +1,6 @@
 {
  "schema": "golttori-check-help-1",
- "at": "2026-12-13T11:34:26.663Z",
+ "at": "2026-12-13T15:35:12.008Z",
  "base": "http://127.0.0.1:8826",
  "counts": {
   "pass": 122,
@@ -8,7 +8,21 @@
  },
  "fails": [],
  "m": {
-  "en": []
+  "en": [],
+  "block": {
+   "blocked": 0,
+   "held": 0,
+   "lines": 0,
+   "ok": 0,
+   "bad": [],
+   "sample": [],
+   "sec": 0,
+   "goto": {
+    "retry": 0,
+    "ok": 0,
+    "still": 0
+   }
+  }
  },
  "ok": true
 }
