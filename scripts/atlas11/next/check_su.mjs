@@ -23,6 +23,7 @@ const STOP_CK = Object.freeze([{id: '1209-1418', day: '2026-12-09', hm: '14:18'}
 import {allSell} from './su21_settle.mjs'; // 모두 팔기(주문 1208-0100 — 검사 76 이 1만 번 맞댐)
 import {gyOne} from './su_gyeon.mjs'; // 견줌 · 1등 법(주문 1208-0557 — 검사 77 이 1만 번 맞댐)
 import {steadyAll} from './su_steady.mjs'; // 꾸준(주문 1209-0841 — 검사 78 이 1000번 맞댐)
+import {fetchJSON, netSummary, blockGuard} from './net.mjs'; // 서버 막힘 지킴(주문 1213-1951 — 자료는 막히면 기다렸다 다시 · 막힌 파일의 화면 오류 줄은 맡았다가 끝에 다시 받아 봄)
 import {checkP7} from './check_p7.mjs'; // 꾀 일곱 새 장부(주문 1211-0150 — 검사 80 · 자료 · 고른 셈 따로 다시 · 화면 · 영어판)
 import {kanOne} from './su_kan.mjs'; // 칸(주문 1208-0056 — 검사 76 이 1만 번 맞댐) // 정산 첫날(주문 1112-2042 「정산을 오늘 부터 한다 그동안에 기록은 다 지운다」)
 import * as S36C from '../../../site/su/su-sonja-36.js'; // 서른여섯 꾀 바탕 글(= su21_s36.py --defs · 시험 su-settle.test.mjs 가 맞댐) — 꾀 칸 자료가 없는 날 쪽이 쓰는 글과 맞댐(주문 1115-2328)
@@ -43,7 +44,7 @@ const LINK_OK = /^(https:\/\/finance\.naver\.com\/item\/(news|coinfo)\.naver\?co
 const whyM = (how, n) => ({c: '88원 줄 밑으로 내려 팔았어요', v: '「내릴 것 같다」를 눌러 다음 장날 팔았어요', t: '가장 높았던 값에서 내려와 팔았어요', o: '사장님 말씀으로 모두 팔았어요'})[how] ?? '정한 날(' + n + '일째)에 팔았어요'; // o = 사장님 모두 팔기(주문 1209-1355)
 const whyN = L => ({d: L.filter(t => t.how === 'd').length, c: L.filter(t => t.how === 'c').length, v: L.filter(t => t.how === 'v').length, t: L.filter(t => t.how === 't').length, o: L.filter(t => t.how === 'o').length}); // o = 사장님 모두 팔기(주문 1209-1355) // t = 새 파는 법 ②(주문 1207-2144 · 오른 뒤 5프로)
 /** 자료에서 따로 셈(화면 코드 site/su/su-data.js 를 쓰지 않음) */
-const J = async u => { const r = await fetch(base + u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
+const J = u => fetchJSON(base + u, u); // 막힘(429 · 5xx · 진짜 사이트 403 · 망 끊김)이면 기다렸다 다시(주문 1213-1951 — 12-13 ㉕ 다) 회사 파일 403) · 404 같은 보통 답은 지금처럼 바로 Error(주소 + 번호)
 // 장 중 값을 받지 않게(자료와 맞대는 검사 — 판 값 그대로 · 404 대신 「값 없음」 답이라 화면 오류 글이 생기지 않음) — 주문 0806
 const QUIET = ctx => ctx.route('**/api/price*', r => r.fulfill({status: 200, contentType: 'application/json', body: JSON.stringify({schema: 'su-price-1', day: '0000-00-00', status: 'closed', items: {}})}));
 /** 「%」 대신 쓰는 말(주문 1114-1306 · 화면 코드 su-data.js won100 · more100 을 쓰지 않고 따로 셈) — 31.93 → 「100원이 131.9원」 · 8.87 → 「100원에 8.9원 더」 */
@@ -139,6 +140,9 @@ const GONE = ['#/b', '#/m/fall', '#/n', '#/s', '#/f', '#/r', '#/r/m', '#/r/w', '
 R.m.data = {fk: FK, fc: FC?.name ?? null, sun: sun0};
 
 const browser = await chromium.launch(process.env.PW_EXE ? {executablePath: process.env.PW_EXE} : {});
+/** 서버 막힘 지킴(주문 1213-1951 · net.mjs blockGuard) — 브라우저 칸마다 막힌 응답을 적음 · 화면 오류 줄 가운데 막힘으로 생긴 「Failed to load resource」 한 줄은 맡아 둠(BG.hold) → 끝에 다시 받아 봄 */
+const BG = blockGuard(base);
+{ const nc = browser.newContext.bind(browser); browser.newContext = async (...a) => BG.ctx(await nc(...a)); }
 const URL_OF = hash => `${base}/su/?v=${Date.now()}${hash}`;
 const more = p => p.evaluate(() => { for (const d of document.querySelectorAll('#su main > details.su-more, #su main > details.sj-more')) d.open = true; }); // 손자병법 첫 쪽(주문 1115-1706)의 「자세히」도 // 신문 짜임 「자세히」 서랍을 엶 — 그 안 목록 · 단추를 누르는 길(주문 1023 [2] 3 · 4 — 기능은 서랍 안에 그대로)
 /** 쪽 열기 — 받은 문서에 #su 가 없으면(진짜 사이트가 다른 쪽 · 오류 쪽을 줌) 그 모습을 R.m.reopen 에 남기고 3초 뒤 두 번까지 다시 엶
@@ -185,7 +189,7 @@ for (const width of [390, 360, 320]) {
   await QUIET(ctx); // 판 값과 맞대는 검사(장 중에도 같은 답)
   const p = await ctx.newPage(), errs = [];
   p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
-  p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); });
+  p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
   const W = '[' + width + '] ';
   // 처음 쪽
   await open(p, '#/');
@@ -734,7 +738,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     await QUIET(ctx);
     const p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
-    p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); });
+    p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     const W = '㉓ 정산 [' + width + '] ';
     await open(p, '#/r/t');
     pageRules(await measure(p), W);
@@ -891,7 +895,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     await QUIET(ctx);
     const p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
-    p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); });
+    p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     const W = '㉔ 꾀 탭 [' + width + '] '; // 주문 1129-1955(사장님 2026-11-29(서울) 19:55 승인 — 첫 쪽 「서른여섯 꾀」를 꾀 탭으로) — 형세 · 꾀 칸은 꾀 탭(#/k) 차례 몸 바로 아래 · 「여러 꾀가 고른 회사」 바로 위
     await open(p, '#/'); // 첫 쪽에는 그 칸 0 · 옛 칸 0(병법 서른여섯만 — 주문 1115-1843)
     const g1 = await p.evaluate(() => { const txt = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), main = document.querySelector('#su main.sj-page');
@@ -1088,7 +1092,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     await QUIET(ctx);
     const p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
-    p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); });
+    p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     const bad4 = []; p.on('response', r => { const st = r.status(); if (st >= 400) bad4.push(st + ' ' + r.url().slice(0, 160)); }); // 막힌 응답 주소(주문 1119-1319 — 「Failed to load resource: 403」 까닭 찾기 · 걸림 판정은 그대로)
     const W = '㉕ 손자병법 다른 쪽 [' + width + '] ';
     const txtJS = 'const txt = e => (e?.textContent ?? \'\').replace(/\\s+/g, \' \').trim();';
@@ -1274,7 +1278,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     await QUIET(ctx);
     const p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
-    p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); });
+    p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     const W = '㉘ 큰 갈래 · 세 거름 [' + width + '] ';
     await open(p, '#/k'); // 주문 1129-1955 — 서른여섯 꾀 칸은 꾀 탭으로
     if (same) await p.waitForFunction(() => document.querySelector('#su main.sj-page > section.sj-s36:not(.sj-wait)'), null, {timeout: 15000}).catch(() => {});
@@ -1737,7 +1741,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     return {txt: (a?.textContent ?? '').trim(), alt: i?.getAttribute('alt'), src: i?.getAttribute('src') ?? '', w: r ? Math.round(r.width) : 0, h: r ? Math.round(r.height) : 0, done: !!i?.complete && (i?.naturalWidth ?? 0) > 0, ah: ra ? Math.round(ra.height) : 0, wide: document.documentElement.scrollWidth <= innerWidth + 1, open: document.documentElement.classList.contains('sj-opening')}; });
   check(!o3 && !br.open && br.txt === '손자병법' && br.alt === '' && br.src === '/su/su-icon.svg' && br.w >= 27 && br.h >= 27 && br.done && br.ah >= 47.5 && br.wide, W + '나) 맨 위 이름 옆 앱 얼굴(그림만 · 이름 글 그대로 · 누르는 자리 48) · 같은 창 다음 쪽은 열림 쪽 없음 · 자동 검사 브라우저는 열림 쪽 없음', JSON.stringify({o3, br}));
   const man = await J('/su/su.webmanifest').catch(() => null), links = await p.evaluate(() => ({m: document.querySelector('link[rel="manifest"]')?.getAttribute('href') ?? '', t: document.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href') ?? '', i: document.querySelector('link[rel="icon"]')?.getAttribute('href') ?? ''}));
-  const pics = await Promise.all(['/su/su-icon.svg', '/su/su-icon-180.png', '/su/su-icon-192.png', '/su/su-icon-512.png', '/su/su-icon-512m.png'].map(u => fetch(base + u).then(r => r.ok && /^image\//.test(r.headers.get('content-type') ?? '')).catch(() => false)));
+  const pics = await Promise.all(['/su/su-icon.svg', '/su/su-icon-180.png', '/su/su-icon-192.png', '/su/su-icon-512.png', '/su/su-icon-512m.png'].map(u => fetchJSON(base + u, u, {as: 'response'}).then(async r => { const ok = /^image\//.test(r.headers.get('content-type') ?? ''); await r.arrayBuffer().catch(() => null); return ok; }).catch(() => false)));
   check(!!man && man.name === '손자병법' && man.short_name === '손자병법' && man.start_url === '/su/' && man.display === 'standalone' && man.background_color === '#20323A' && (man.icons ?? []).length >= 4 && links.m === '/su/su.webmanifest' && links.t === '/su/su-icon-180.png' && links.i === '/su/su-icon.svg' && pics.every(Boolean),
     W + '다) 홈 화면 앱 — 설명 파일(이름 · 주소창 없이 · 먹 바탕) · 앱 얼굴 그림 다섯(둥근 네모 · 휴대폰 · 설명 파일)', JSON.stringify({man: man ? {name: man.name, start: man.start_url, display: man.display, bg: man.background_color, n: (man.icons ?? []).length} : null, links, pics}));
   check(!errs.length, W + '화면 오류 0', errs.slice(0, 3).join(' / '));
@@ -1921,7 +1925,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
     const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
-    p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); });
+    p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     await open(p, hash);
     await p.waitForSelector('#su section.sj-tr', {timeout: 20000}).catch(() => {});
     const look = () => p.evaluate(async md => {
@@ -2026,7 +2030,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
     const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
-    p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); });
+    p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     await open(p, '#/l/a');
     await p.waitForSelector('#su section.sj-pf', {timeout: 20000}).catch(() => {});
     const g = await p.evaluate(async () => {
@@ -2269,7 +2273,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
     const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
-    p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); });
+    p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     await open(p, '#/');
     await p.waitForSelector('#su main > section.sj-jkk', {timeout: 20000}).catch(() => {}); // 잡스 판(주문 1128-0755) — 넘기는 장 셋(옛 한 장)은 「오늘의 꾀」 · 「오늘의 땅」 두 칸과 「오늘 더 보기」 안 「오늘의 한 줄」로
     await p.waitForFunction(() => { const s = document.querySelector('#su main > section.sj-jkk > .sj-jco'); return !s || !s.hasAttribute('data-wait'); }, null, {timeout: 15000}).catch(() => {}); // 주문 1130-1243 — 그림 카드 안 꾀가 고른 회사(꾀 칸 자료를 받은 뒤 채움)
@@ -2305,7 +2309,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
     const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
-    p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); });
+    p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     await open(p, '#/');
     const openMore = () => p.evaluate(() => { const d = document.querySelector('#su main > details.sj-jmore'); if (d) d.open = true; }).catch(() => {}); // 잡스 판(주문 1128-0755) — 인사 · 오늘의 기업 · 투자 점검은 「오늘 더 보기」 안(지우지 않고 한 번 더 누르면)
     await p.waitForFunction(() => { const s = document.querySelector('#su main > details.sj-jmore > section.sj-coday'); return !!s && !s.hasAttribute('data-wait'); }, null, {timeout: 20000}).catch(() => {});
@@ -2373,7 +2377,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
     const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
-    p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); });
+    p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     const look = () => p.evaluate(() => { const txt = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), S = document.querySelector('#su section.sj-wk'), main = document.querySelector('#su main');
       const rows = [...(S?.querySelectorAll('ol.sj-wkl a.sj-wkrow') ?? [])].map(a => [a.getAttribute('href'), txt(a.querySelector('.sj-wkm')), a.querySelector('.sj-wkg')?.dataset.st ?? '', txt(a.querySelector('.sj-wkg > b')), txt(a.querySelector('.sj-wkg > .sj-wkgm')), txt(a.querySelector('.sj-wkt > b'))]);
       const path = [...(S?.querySelectorAll('ol.sj-wkp > li') ?? [])].map(li => [li.className, !!li.querySelector('a'), txt(li)]);
@@ -2431,7 +2435,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
     const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
-    p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); });
+    p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     const look = sel => p.evaluate(sel => { const ol = document.querySelector('#su ' + sel); if (!ol) return null;
       const lis = [...ol.children], b = ol.id ? document.querySelector('#su button.sj-f7b[aria-controls="' + ol.id + '"]') : null, r = b?.getBoundingClientRect();
       return {id: ol.id, n: lis.length, li: lis.every(e => e.tagName === 'LI'), vis: lis.filter(e => e.getBoundingClientRect().height > 0).length, fold: ol.getAttribute('data-fold'), open: ol.hasAttribute('data-open'),
@@ -2468,7 +2472,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
     const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
-    p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); });
+    p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     const seen = {}; let ok = true, why = '';
     const sumOf = sel => p.evaluate(sel => { const d = document.querySelector('#su ' + sel), sm = d?.querySelector(':scope > summary'), r = sm?.getBoundingClientRect();
       return d ? {open: d.open, t: (sm?.querySelector('.sj-s1')?.textContent ?? '').trim(), h: Math.round(r?.height ?? 0), fs: parseFloat(getComputedStyle(sm.querySelector('.sj-s1')).fontSize), wide: document.documentElement.scrollWidth <= innerWidth + 1} : null; }, sel);
@@ -2521,7 +2525,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
     const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
-    p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); });
+    p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     await open(p, '#/l/a'); await p.waitForTimeout(400);
     const a = await p.evaluate(() => [...document.querySelectorAll('#su section.sj-pf li.sj-glkl')].map(li => { const x = li.querySelector(':scope > a.sj-glka'), r = x?.getBoundingClientRect(), rl = li.getBoundingClientRect();
       return {k: li.dataset.k, name: (li.querySelector(':scope > b')?.textContent ?? '').trim(), href: x?.getAttribute('href') ?? null, lab: x?.getAttribute('aria-label') ?? '', h: r ? Math.round(r.height) : 0, cover: !!r && r.top <= rl.top + 1 && r.bottom >= rl.bottom - 1}; }));
@@ -2566,7 +2570,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
     const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
-    p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); });
+    p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     const seen = {}; let ok = !!PX && Array.isArray(PX.d) && PX.d.length > 1, why = ok ? '' : 'no px';
     for (const hh of ['#/l/k/' + kPick, '#/l/b', '#/l/s']) {
       await open(p, hh); await p.waitForTimeout(400);
@@ -2598,7 +2602,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
     const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
-    p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); });
+    p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     await open(p, '#/'); await p.waitForTimeout(300);
     const h0 = await tabsOf(p); // 첫 쪽(index.html 머리 줄)에도 탭
     await p.goto(base + '/su/?lang=en#/', {waitUntil: 'networkidle'}).catch(() => {}); await p.waitForTimeout(500); // 옛 수르 길 ?lang= 은 그대로 옛 쪽 · 손자병법 말은 그대로(새는 것 0)
@@ -2675,7 +2679,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     check(a.id === JID && a.idPrev && a.idFs >= 16.95 && a.idIn && a.over <= 0, W + width + ' 가) 첫 화면 본질 한 줄 「' + JID + '」 — 「오늘」 · 응원 바로 아래 · 17 넘게 · 넘침 0', JSON.stringify({id: a.id, idPrev: a.idPrev, idFs: a.idFs, idIn: a.idIn, over: a.over}));
     check(a.st2, W + width + ' 다) 사기 전에 멈춤 = 첫 쪽 셋째 칸(「오늘」 → 그림 카드 바로 아래 · 주문 1130-1243 사장님 13:23 「어 맞아」 — 옛 1129-1955 「사기 전에 멈춤을 첫 화면 맨 위로」를 바꿈 · 윗변이 첫 화면 안인지는 52 가 잼)', JSON.stringify({st2: a.st2}));
     check(!a.junk.length, W + width + ' 가) 첫 화면 글에 「null」 · 「undefined」 · 「NaN」 0(틀림 285 — 형세 차례 판에서 덜 잃은 꾀 칸에 「null」이 보였음)', JSON.stringify(a.junk.slice(0, 4)));
-    const J50 = u => fetch(base + u).then(r => (r.ok ? r.json() : null)).catch(() => null), [G50, T50] = await Promise.all([J50('/su/data/su21-s36.json'), J50('/su/data/su21.json')]);
+    const J50 = u => J(u).catch(() => null), [G50, T50] = await Promise.all([J50('/su/data/su21-s36.json'), J50('/su/data/su21.json')]);
     const sunOn = T50?.sun?.rule === 'sun-v1' && Array.isArray(T50.sun.rank) && T50.sun.rank.length > 0, trOn = Array.isArray(G50?.kinds) && Array.isArray(G50?.tr?.days) && G50.tr.days.length >= 1; // 미리 보기 시험 서버에는 꾀 칸 자료(su21-s36.json)가 없을 때가 있음 — 그때는 「억지로 채우지 않았어요」가 맞음
     check(a.rows >= 1 ? (a.sp === a.rows ? a.spOk && /파란 점/.test(a.key) : a.sp === 0 && a.sunRows === a.rows && a.tenOk && /파란 칸/.test(a.key)) : !sunOn && !trOn && /억지로 채우지 않았어요/.test(a.w),
       W + width + ' 나) 덜 잃은 꾀 셋 — 줄마다 바닥 먼저 꺾은선(먹 선 · 처음 100원 점선 · 가장 낮을 때만 파란 점 · 그림 이름) · 형세 차례면 「잃은 날」 글과 열 칸(잃은 몫만 파랑) · 읽는 법 한 줄 · 자료가 없으면 억지로 채우지 않음', JSON.stringify({rows: a.rows, sp: a.sp, spOk: a.spOk, sun: a.sunRows, ten: a.tenOk, key: a.key, w: a.w, sunOn, trOn}));
@@ -2719,7 +2723,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   //   사) 주문 1129-0724(사장님 2026-11-29(서울) 07:24 「왜 매도 하는지 그 이유를 기재해」) — 목록 위 「파는 날은 이렇게 정했어요」 한 칸(셈 쪽 #/l/d 고리 48 넘게) · 꾀 묶음마다 「왜 팔아요?」 두 문장
   //       = 산 날 · 다음 장날이 며칠째 · 그 날수가 나온 까닭(정산 자료 sell.base · rand · basis) — 따로 만든 글과 같음 · 글의 날수가 굳힌 분석(저장소 site/su/data/su21-fall.json fall36-v1 = 정한 날이 나온 그때 판)과 맞음
   //         (own = 그 꾀 가운데 날이 정한 날 안 · vol 거래량 꾀 · few 오른 날 서른 번 아래 = 아무렇게나 고른 회사 가운데 날 · 사이트 분석 쪽은 올릴 때마다 다시 세어 다를 수 있음을 글로 알림) · 88원 「이하」
-  const W = '51 ', J51 = u => fetch(base + u).then(r => (r.ok ? r.json() : null)).catch(() => null), [G51, S51] = await Promise.all([J51('/su/data/su21-s36.json'), J51('/su/data/su21-settle.json')]);
+  const W = '51 ', J51 = u => J(u).catch(() => null), [G51, S51] = await Promise.all([J51('/su/data/su21-s36.json'), J51('/su/data/su21-settle.json')]);
   const nowOf = (g, k) => { const T = g?.tr, j = Number(String(k).slice(1)) - 1; if (!T || !Array.isArray(T.days) || !Array.isArray(T.w) || T.days.length !== T.w.length || !(j >= 0 && j < 36)) return null; const P = T.w.map(r => (Array.isArray(r) && typeof r[j] === 'number' && Number.isFinite(r[j]) && r[j] > 0 ? r[j] / 1e4 : null)).filter(v => v != null); return P.length >= 2 ? P.at(-1) : null; };
   const KN51 = /^g(0[1-9]|[12]\d|3[0-6])$/;
   const HALT51 = S51?.stop?.rule === 'stop-v1' && JSON.stringify((Array.isArray(S51.stop.ev) ? S51.stop.ev : []).map(e => [e?.id, e?.day, e?.hm])) === JSON.stringify(STOP_CK.map(e => [e.id, e.day, e.hm])); // 사고팔기 멈춤(주문 1209-1418) — 예비 후보 칸 없음 · 팔 차례 = 들고 있는 수와 멈춤 한 줄(자료가 맞는지는 검사 79)
@@ -2963,7 +2967,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
     await QUIET(ctx);
     const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200)));
-    p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); });
+    p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     await open(p, '#/');
     await p.waitForFunction(() => { const s = document.querySelector('#su main > section.sj-jkk > .sj-jco'); return !!document.querySelector('#su main > section.sj-jkk') && (!s || !s.hasAttribute('data-wait')); }, null, {timeout: 20000}).catch(() => {});
     const g = await p.evaluate(() => {
@@ -3017,12 +3021,12 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   const W = '56 ', ORDER56 = ['sj-ph', 'sj-mtoday', 'sj-mrule', 'sj-mword', 'sj-mbasic', 'sj-mnot', 'sj-end'];
   const NOT4_56 = ['사고팔기를 권하지 않아요.', '앞날을 맞히지 않아요.', '날마다 오라고 주는 상이 없어요.', '「왜 사?」 답과 사고판 기록은 이 휴대폰에만 남아요.']; // 첫 쪽 ㊿ 과 같은 넷
   const BIG56 = ['많이 알수록 덜 무서워요', '오래 둘 돈이면 기다릴 수 있어요', '여러 회사에 나눠 넣으면 덜 위험해요']; // 초보 상식 셋 큰 한 줄(「왜 사?」 2 · 9 · 11번 물음의 풀이 글 · 주문 1130-1243 알려 주는 말)
-  const WHYJS56 = await fetch(base + '/su/su-why.js').then(r => (r.ok ? r.text() : '')).catch(() => ''); // 「왜 사?」 글(사이트가 지금 보내는 파일 그대로 — 상식 문장마다 이 안에 있어야 함 · 새 주장 0)
+  const WHYJS56 = await fetchJSON(base + '/su/su-why.js', '/su/su-why.js', {as: 'text'}).catch(() => ''); // 「왜 사?」 글(사이트가 지금 보내는 파일 그대로 — 상식 문장마다 이 안에 있어야 함 · 새 주장 0)
   const sents56 = (...xs) => xs.flatMap(x => String(x ?? '').split(/(?<=[.?!])\s+/)).map(x => x.trim()).filter(Boolean);
   const OLD56 = ['꽃', '싹', '대장', '급등', '포모지수', '몬테카를로', '소거'];
   const [MC56, WD56] = await Promise.all([import('../../../site/su/su-mind-core.js'), import('../../../site/su/su-word.js')]); // 속담 · 쉬운 말 사전(글만 든 파일)
   const GL56 = new Map(WD56.GLOSS), EZ56 = new Map(WD56.EASY);
-  const T56 = await fetch(base + '/su/data/su21.json').then(r => (r.ok ? r.json() : null)).catch(() => null), day56 = typeof T56?.asOf?.board === 'string' ? T56.asOf.board : null;
+  const T56 = await J('/su/data/su21.json').catch(() => null), day56 = typeof T56?.asOf?.board === 'string' ? T56.asOf.board : null;
   const n56 = (() => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(day56 ?? '')); return m ? Math.round((Date.UTC(+m[1], +m[2] - 1, +m[3]) - Date.UTC(+m[1], 0, 1)) / 864e5) + 1 : null; })(); // 한 해 몇째 날(화면 코드 dayNo 를 쓰지 않고 따로 셈)
   const kind56 = ['rule', 'word', 'basic'][(n56 ?? 0) % 3], q56 = Math.floor((n56 ?? 0) / 3);
   const look56 = p => p.evaluate(async () => {
@@ -3131,7 +3135,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   for (const [width, big] of [[390, false], [320, false], [320, true]]) {
     const ctx = await browser.newContext({viewport: {width, height: 844}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul', reducedMotion: 'reduce'});
     await QUIET(ctx); await ctx.addInitScript(b => { try { localStorage.setItem('su-big-text', b ? '1' : '0'); localStorage.removeItem('su-lang'); } catch { /* 저장소 없음 */ } }, big);
-    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200))); p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); });
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e?.message ?? e).slice(0, 200))); p.on('console', m => { if (m.type() === 'error' && !BG.hold(m)) errs.push(m.text().slice(0, 200)); });
     const WW = W + '[' + width + (big ? ' · 큰 글씨' : '') + '] ';
     for (const code of CODES) {
       await open(p, '#/c/' + code); await p.waitForFunction(() => !!document.querySelector('#su main.sj-page[data-page="co"] > section.sj-cog'), null, {timeout: 15000}).catch(() => {}); await p.waitForTimeout(300);
@@ -3934,7 +3938,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   //   나) 틀린 비번 → 「비번이 달라요」 · 그대로 잠김 · 다) 맞는 비번 → 첫 쪽이 보임 · 이 휴대폰에 기억 · 다시 열면 안 물음 · 라) 다른 쪽 주소(#/k)도 잠김 · 마) ?sjgate 없는 검사 브라우저는 안 잠김
   //   비번은 이 검사에도 적지 않음 — su-gate.js 의 지문(SHA-256)에 맞는 수를 네 자리부터 찾아 씀(가벼운 잠금 · 사장님께 알림) · 찾은 수는 어디에도 남기지 않음
   const W = '66 ', {createHash} = await import('node:crypto');
-  const GS = await fetch(base + '/su/su-gate.js?v=' + Date.now()).then(r => (r.ok ? r.text() : '')).catch(() => '');
+  const GS = await fetchJSON(base + '/su/su-gate.js?v=' + Date.now(), '/su/su-gate.js', {as: 'text'}).catch(() => '');
   const SALT = (/SALT = '([^']+)'/.exec(GS) ?? [])[1] ?? null, HASH = (/HASH = '([0-9a-f]{64})'/.exec(GS) ?? [])[1] ?? null, MARK = HASH ? HASH.slice(0, 12) : null;
   let PIN = null;
   if (SALT && HASH) for (let len = 4; len <= 6 && PIN === null; len++) for (let n = 0; n < 10 ** len; n++) { const t = String(n).padStart(len, '0'); if (createHash('sha256').update(SALT + t).digest('hex') === HASH) { PIN = t; break; } }
@@ -5253,6 +5257,11 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   await checkP7({base, browser, check, QUIET, W: '80 '});
 }
 await browser.close();
+{ // 서버 막힘 지킴 끝(주문 1213-1951) — 맡아 둔 막힌 파일(쪽 열기 · 그림 · 자료)을 다시 받아 봄 · 다시 받아지면 사이트 잘못이 아님(결과 파일 m.block 에 수만) · 끝까지 안 받아지면 실패
+  const V = await BG.verify();
+  R.m.block = BG.summary(V); R.m.net = netSummary();
+  check(!V.bad.length, '서버 막힘 — 막혀서 맡아 둔 파일을 끝에 다시 받아 봄(주문 1213-1951 · 막힘 = 진짜 사이트 403 · 429 · 502 · 503 · 504 · 망 끊김)', `맡은 ${V.n}개 가운데 못 받은 ${V.bad.length}개 — ` + V.bad.slice(0, 3).map(x => x.join(' ')).join(' / '));
+}
 R.ok = R.counts.fail === 0;
 console.log(`손자병법 두 길 검사 — 통과 ${R.counts.pass} · 실패 ${R.counts.fail}`);
 if (OUT) await fs.writeFile(OUT, JSON.stringify(R, null, 1));

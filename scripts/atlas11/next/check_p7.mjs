@@ -18,6 +18,7 @@ import {createRequire} from 'node:module';
 import path from 'node:path';
 import {NAME as NM} from '../../../site/su/su-sonja-36.js';
 import {screenHits, ruinHits} from '../../../site/next/words.js';
+import {fetchJSON} from './net.mjs'; // 자료 받기 — 막힘이면 기다렸다 다시(주문 1213-1951)
 
 export const CK7 = Object.freeze({week: Object.freeze(['2026-12-11', '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17']), kinds: Object.freeze(['g33', 'g23', 'g25', 'g31', 'g10', 'g05', 'g11']),
   money: 600_000_000, perDay: 120_000_000, pool: 365, eleven: 11, three: 3, evid: Object.freeze(['prob', 'down', 'wild', 'hot', 'small', 'far', 'same']), wins: Object.freeze([250, 120, 60]), horizon: 5});
@@ -206,7 +207,7 @@ const lookMore = (p, k) => p.evaluate(k => { const t = e => (e?.textContent ?? '
     e11h: t([...(d?.querySelectorAll(':scope > h3.sj-p7h3') ?? [])].find(h => /가운데 남은/.test(h.textContent))) || null, e11: [...(d?.querySelectorAll(':scope > ol.sj-p7e > li') ?? [])].map(li => [li.dataset.c, li.dataset.keep === '1', li.querySelector(':scope > b')?.hasAttribute('data-proper') === true, !!li.querySelector('.sj-p7tag')])}; }, k);
 /** 다) 화면 검사 — check(ok, 이름, 까닭) 로 적음 */
 export async function checkP7({base, browser, check, QUIET = QUIET0, W = '80 '}) {
-  const J = async u => { const r = await fetch(base + u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
+  const J = u => fetchJSON(base + u, u); // 막힘(429 · 5xx · 진짜 사이트 403 · 망 끊김)이면 기다렸다 다시(주문 1213-1951) · 404 같은 보통 답은 바로 Error(주소 + 번호)
   const P = await J('/su/data/su-pick7.json').catch(() => null), IN = await J('/su/data/su-pick7-in.json').catch(() => null);
   const {bad, view} = p7Data(P);
   check(!bad.length, W + '가) 자료 — 다섯 장날 · 꾀 일곱 · 6억 원 · 하루 1억 2천만 원 · 산 곳마다 같은 돈 · 주 수 · 산 값(3시 바로 전) · 꾀마다 · 모두 · 날마다 · 같은 회사 둘 0 · 3곳 = 산 회사(이 검사가 따로 셈) · 고른 날 ' + (P?.sealed?.length ?? '?'),

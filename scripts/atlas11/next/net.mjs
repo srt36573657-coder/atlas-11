@@ -69,6 +69,93 @@ export async function pool(items, n, fn) {
   return out;
 }
 
+/* ── 서버 막힘 지킴 ─────────────────────────────────────────────────────────────
+ * 주문 1213-1951 — 사장님 2026-12-13(서울) 19:51 「응」 = 「다음으로 큰 시험이 서버 막힘에 걸리지 않게, 막히면 다시 받아 보게 할까요?」
+ *   까닭(진짜 사이트 큰 시험 40번 가운데): su 「[390] 화면 오류 0 — Failed to load resource … 403」 여섯 번(12-07 두 번 · 12-09 · 12-12 · 12-13 두 번)
+ *     = 쪽 열기 한 번이 넷리파이 확인 쪽(「We are verifying your connection」 · 403)에 걸렸다가 3초 뒤 다시 열어 제대로 뜸 — 걸린 것은 막힌 그 한 번의 오류 줄뿐
+ *     · why 「429 makbi-hello.svg」 두 번(12-11 · 12-12) · su ㉕ 다) 검사 자신이 받는 회사 파일 403(12-13 — 같은 판 55 는 같은 파일로 통과)
+ *   그래서 이 사이트 · GET · 막힘(403 은 진짜 사이트만 · 429 · 502 · 503 · 504 · 망 끊김)으로 생긴 「Failed to load resource」 줄 하나는 바로 세지 않고 맡아 둠(hold)
+ *   → 검사 끝(verify)에 맡은 주소마다 다시 받아 봄(쪽 문서는 그 브라우저가 같은 길을 제대로 받았으면 그것으로) · 다시 받아지면 사이트 잘못이 아님(맡은 수만 결과 파일에)
+ *   · 끝까지 안 받아지면 그 주소로 실패(부른 쪽이 적음 — 조용히 넘기지 않음)
+ *   맡지 않는 것(지금처럼 바로 셈): 404 · 500 · 다른 곳 · GET 아닌 요청 · 검사가 일부러 막은 요청(abort = net::ERR_FAILED) · 앱이 스스로 낸 오류(pageerror · console.error 글)
+ *   · 응답보다 먼저 온 오류 줄(막힘인지 모름 — 셈)
+ */
+/** 망 끊김(크로미움 requestfailed 글) — 이것만 막힘으로 맡음 */
+const NETCUT = /^net::ERR_(CONNECTION_RESET|CONNECTION_CLOSED|CONNECTION_TIMED_OUT|TIMED_OUT|EMPTY_RESPONSE|HTTP2_PROTOCOL_ERROR|HTTP2_PING_FAILED|NETWORK_CHANGED|SSL_PROTOCOL_ERROR)$/;
+/** 크로미움 화면 오류 줄 「Failed to load resource: …」 — 번호(403 …) 또는 망 끊김 글 */
+const LOADFAIL = /^Failed to load resource: (?:the server responded with a status of (\d{3})\b|(net::ERR_[A-Z0-9_]+))/;
+/**
+ * @param {string} base 검사하는 사이트(https://aaa7377.com · http://127.0.0.1:8826)
+ * @param {{remote?: boolean, fetcher?: (url: string) => Promise<unknown>}} [o] remote = 403 을 막힘으로 볼까(기본: 진짜 사이트만) · fetcher = 끝에 다시 받기(시험용 · 기본 fetchJSON)
+ */
+export function blockGuard(base, {remote = isRemote(base), fetcher = null} = {}) {
+  const origin = new URL(base).origin;
+  const stBlock = s => s === 429 || s === 502 || s === 503 || s === 504 || (s === 403 && remote);
+  const keyOf = u => { try { const x = new URL(String(u)); return x.origin === origin ? x.origin + x.pathname + x.search : null; } catch { return null; } }; // # 뺌
+  const pathOf = k => k.replace(/\?.*$/, '');
+  const bad = new Map(), docOk = new Set(), held = new Map(); // 막힌 주소 → 까닭 · 제대로 받은 쪽 문서 길 · 맡은 주소 → {why, n, where, doc}
+  const docBad = new Set(); // 막힌 쪽 문서 주소(쪽 열기)
+  const G = {
+    remote,
+    /** 응답 하나 — 막힘(이 사이트 · GET · 막힘 번호)이면 적고 true · 쪽 문서를 제대로 받았으면 그 길을 적음 */
+    blocked(r) {
+      const k = keyOf(r.url()); if (!k) return false;
+      const s = r.status(), q = r.request(), doc = q.resourceType() === 'document';
+      if (s < 400) { if (doc) docOk.add(pathOf(k)); return false; }
+      if (!stBlock(s) || q.method() !== 'GET') return false;
+      bad.set(k, 'HTTP ' + s); if (doc) docBad.add(k);
+      return true;
+    },
+    /** 끊김 하나 — 이 사이트 · GET · 망 끊김이면 적고 true */
+    cut(q) {
+      const k = keyOf(q.url()), t = String(q.failure()?.errorText ?? '').trim();
+      if (!k || q.method() !== 'GET' || !NETCUT.test(t)) return false;
+      bad.set(k, t); if (q.resourceType() === 'document') docBad.add(k);
+      return true;
+    },
+    /** 막힌 응답 자체를 오류로 세던 검사(why — 400 넘는 응답을 화면 오류로 셈)용 — 막힘이면 맡고 true(끝에 다시 받아 봄 · 오류 줄이 오지 않아도) · 아니면 false(지금처럼 셈) */
+    take(r) {
+      if (!G.blocked(r)) return false;
+      const k = keyOf(r.url());
+      if (!held.has(k)) held.set(k, {why: bad.get(k), n: 0, where: '', doc: docBad.has(k)});
+      return true;
+    },
+    /** 브라우저 칸(context) 하나를 봄 — newContext 마다 한 번 */
+    ctx(c) { c.on('response', r => { G.blocked(r); }); c.on('requestfailed', q => { G.cut(q); }); return c; },
+    /** 화면 오류 줄 하나 — 위 막힘으로 생긴 「Failed to load resource」 한 줄이면 맡고 true(부른 쪽은 세지 않음) · 아니면 false(지금처럼 셈) */
+    hold(m) {
+      if (m?.type?.() !== 'error') return false;
+      const x = LOADFAIL.exec(String(m.text?.() ?? '')); if (!x) return false;
+      const k = keyOf(m.location?.()?.url ?? ''); if (!k) return false;
+      const why = bad.get(k); if (!why || why !== (x[1] ? 'HTTP ' + x[1] : x[2])) return false;
+      const h = held.get(k) ?? {why, n: 0, where: '', doc: docBad.has(k)}; h.n++;
+      if (!h.where) { try { h.where = String(m.page?.()?.url?.() ?? '').slice(0, 120); } catch { /* 닫힌 쪽 */ } }
+      held.set(k, h);
+      return true;
+    },
+    /** 맡은 수(지금까지) */
+    get heldN() { return held.size; },
+    /**
+     * 끝 — 맡은 주소마다 다시 받아 봄 · 쪽 문서는 그 브라우저가 같은 길(? 뺌)을 제대로 받았으면 그것으로 · 모두 total 안(넘으면 남은 것은 실패로)
+     * @returns {Promise<{n: number, lines: number, ok: string[][], bad: string[][], sec: number}>}
+     */
+    async verify({tries = remote ? 6 : 3, budget = remote ? 90000 : 15000, total = remote ? 240000 : 60000, n = 2} = {}) {
+      const t0 = Date.now(), ok = [], no = [];
+      const get = fetcher ?? (u => fetchJSON(u, u, {as: 'text', tries, budget}));
+      await pool([...held.keys()], n, async k => {
+        const h = held.get(k), short = k.slice(origin.length);
+        if (h.doc && docOk.has(pathOf(k))) { ok.push([short, h.why + ' → 다시 열어 받음']); return; }
+        if (Date.now() - t0 > total) { no.push([short, h.why + ' → 시간이 모자라 다시 받아 보지 못함']); return; }
+        try { await get(k); ok.push([short, h.why + ' → 다시 받음']); } catch (e) { no.push([short, h.why + ' → ' + String(e?.message ?? e).replace(origin, '').slice(0, 140)]); }
+      });
+      return {n: held.size, lines: [...held.values()].reduce((a, h) => a + h.n, 0), ok, bad: no, sec: Math.round((Date.now() - t0) / 1000)};
+    },
+    /** 결과 파일 몫 — 막힌 응답 수 · 맡은 주소 수 · 다시 받은 수 · 못 받은 것(앞 다섯) */
+    summary(V) { return {blocked: bad.size, held: V?.n ?? held.size, lines: V?.lines ?? null, ok: V?.ok?.length ?? null, bad: V?.bad?.slice(0, 5) ?? null, sample: V?.ok?.slice(0, 5) ?? null, sec: V?.sec ?? null}; },
+  };
+  return G;
+}
+
 /**
  * 화면 망 지킴 — 이 사이트로 가는 요청 가운데 망 탈(끊김 · 시간 넘음 · 429 · 5xx)을 셈 · 오래 걸려 있는 요청(멈춤)을 앎
  * 셈 밖: 다른 곳 요청 · 404 같은 보통 답 · 길을 바꿔 그만둔 요청(ERR_ABORTED) · 검사가 일부러 막은 요청(p.route · 이 칸에서는 쓰지 않음)
