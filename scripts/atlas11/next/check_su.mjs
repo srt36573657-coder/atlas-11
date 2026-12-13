@@ -3469,7 +3469,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     await open(p, '#/q/all'); await p.waitForSelector('#su main.sj-page[data-page="stop365"] section.su-sind a.su-sco', {timeout: 20000}).catch(() => {}); await p.waitForTimeout(300);
     const v = await p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), m = document.querySelector('#su main.sj-page[data-page="stop365"]');
       const secs = [...(m?.querySelectorAll('section.su-sind') ?? [])].map(s => ({lab: t(s.querySelector('h2.su-sindh > b')), n: t(s.querySelector('h2.su-sindh > .su-sindn')), id: s.id,
-        rows: [...s.querySelectorAll('ul.su-sindl > li > a.su-sco')].map(a => [a.getAttribute('href') ?? '', t(a), a.getAttribute('data-code') ?? '', Math.round(a.getBoundingClientRect().height), parseFloat(getComputedStyle(a.querySelector('b') ?? a).fontSize)])}));
+        rows: [...s.querySelectorAll('ul.su-sindl > li > a.su-sco')].map(a => [a.getAttribute('href') ?? '', t(a.querySelector('.su-sconm') ?? a), a.getAttribute('data-code') ?? '', Math.round(a.getBoundingClientRect().height), parseFloat(getComputedStyle(a.querySelector('b') ?? a).fontSize)])}));
       const sb = [...document.querySelectorAll('#su > nav.sj-stopnav a.sj-stopb')], tb = [...document.querySelectorAll('#su .sj-tabs a.sj-tab')], sel = m?.querySelector('select.su-sjump');
       return {has: !!m, h1: t(document.querySelector('#su h1')), secs, wide: document.documentElement.scrollWidth <= innerWidth + 1,
         stop: sb.map(a => [t(a), a.getAttribute('href'), a.getAttribute('aria-current') === 'page']), tab: tb.map(a => [t(a.querySelector('span')), a.getAttribute('href'), a.getAttribute('aria-current') === 'page']),
@@ -3482,6 +3482,46 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     check(!!B58 && cos.size > 0 && v.has && JSON.stringify(got) === wantJ && rows.length === cos.size && new Set(rows.map(r => r[2])).size === cos.size && rowsOk && tabOk && v.free === '#/q' && v.freeH >= 47.5 && v.sel && v.sel.n === want.length + 1 && v.sel.h >= 47.5 && v.sel.fs >= 16.95 && v.big === cos.size + '곳' && !v.en.length && v.wide,
       W + width + ' 가) 멈춤 탭 #/q/all — 회사 ' + cos.size + '곳 모두 한 번씩 · ' + (p7on ? '꾀 ' + want.length + '칸(꾸준 탭 차례)' : '업종 ' + want.length + '칸 가나다') + ' · 칸마다 「n곳」 · 줄 = 그 회사 「왜 사?」 · 48 · 17 넘게 · 탭 「멈춤」 · 갈래 「왜 사?」 = #/q/all · 회사 없이 물어보기 = #/q · 넘침 0',
       JSON.stringify({n: rows.length, want: cos.size, secs: v.secs.length, wantSecs: want.length, firstGot: got.slice(0, 2), firstWant: want.slice(0, 2), bad: rows.filter(r => !(r[0] === '#/q/' + r[2] && r[1] === cos.get(r[2]) && r[3] >= 47.5 && r[4] >= 16.95)).slice(0, 3), tab: v.tab, stop: v.stop, free: v.free, sel: v.sel, big: v.big, en: v.en, wide: v.wide}).slice(0, 700));
+    if (p7on) { // 다) · 라) · 마) 멈춤 탭 다섯(주문 1213-0828 · 사장님 2026-12-13(서울) 08:28 · 09:12 「응」 — 고른 기준 · 등록한 날 · 회사마다 한 달 꺾은선 · 골라 보기 다섯) — 이 검사가 판 · p7 로 따로 셈
+      const CO = new Map(B58.companies.map(c => [c.code, c])), secT = x => (typeof x === 'string' && x.trim() ? x.trim().replace(/IT\s?/g, '정보 기술 ').replace(/\s+/g, ' ').trim() : null);
+      const mdK = d => `${+d.slice(5, 7)}월 ${+d.slice(8, 10)}일`, hmK = hm => { const H = +hm.slice(0, 2), M = +hm.slice(3, 5); return `${H < 12 ? '오전' : '오후'} ${H % 12 || 12}시${M ? ' ' + M + '분' : ''}`; }, nk = v => v.toLocaleString('ko-KR');
+      const mvOf = c => (Array.isArray(c) && c.length >= 2 && c.every(x => Number.isFinite(x) && x > 0) ? c[c.length - 1] - c[0] : null), H58 = P58.how ?? {};
+      const crit = /^\d{4}-\d{2}-\d{2}$/.test(H58.day ?? '') && /^\d{2}:\d{2}$/.test(H58.hm ?? '') && [H58.all, H58.in, H58.n].every(x => Number.isInteger(x) && x > 0)
+        ? ['고른 기준 · 등록한 날', `${mdK(H58.day)} ${hmK(H58.hm)} 값으로 골라 등록했어요.`, `${nk(H58.all)}곳 → 1만 원 넘는 곳 ${nk(H58.in)}곳 → 꾀 일곱에 가까운 ${nk(H58.n)}곳`, '장날 오후 2시에 다시 고르면, 그날로 바꿔 적어요.'] : null;
+      const rowW = code => { const c = CO.get(code), d = mvOf(c?.c), r = P58.reg?.[code];
+        return [c?.close > 0 ? nk(c.close) + '원' : '', d == null ? null : d ? `한 달 ${d > 0 ? '+' : '−'}${nk(Math.abs(d))}원` : '한 달 그대로', d == null ? '' : d > 0 ? 'up' : d < 0 ? 'dn' : 'eq', d == null ? 0 : c.c.length, /^\d{4}-\d{2}-\d{2}$/.test(r ?? '') ? mdK(r) + ' 등록' : null, secT(c?.sector ?? c?.group?.label ?? null)]; };
+      const g7 = await p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim(), m = document.querySelector('#su main.sj-page[data-page="stop365"]'), cr = m?.querySelector('section.su-scrit'), f = m?.querySelector('section.su-sflt');
+        const ctl = [...(f?.querySelectorAll('select.su-sfsel, button.su-sfb') ?? [])].map(e => [e.tagName, e.className, Math.round(e.getBoundingClientRect().height), parseFloat(getComputedStyle(e).fontSize), t(e.closest('label')?.querySelector('.su-sflk') ?? e)]);
+        return {crit: cr ? [t(cr.querySelector('h2')), ...[...cr.querySelectorAll(':scope > p')].map(t)] : null, flt: t(f?.querySelector('h2')), ctl, shown: t(f?.querySelector('.su-sfn')), opts: [...(f?.querySelector('select.su-sfind')?.options ?? [])].map(o => o.value),
+          rows: [...(m?.querySelectorAll('a.su-sco7') ?? [])].map(a => { const sv = a.querySelector('svg.su-spk'), pl = sv?.querySelector('polyline');
+            return [a.getAttribute('data-code'), t(a.querySelector('.su-scopx')), a.querySelector('.su-scomv') ? t(a.querySelector('.su-scomv')) : null, sv?.getAttribute('data-mv') ?? '', pl ? (pl.getAttribute('points') ?? '').trim().split(/\s+/).length : 0, a.querySelector('.su-scord') ? t(a.querySelector('.su-scord')) : null, a.querySelector('.su-scorg [data-proper]') ? t(a.querySelector('.su-scorg [data-proper]')) : null, sv ? Math.round(sv.getBoundingClientRect().width) : 0]; })}; });
+      const badRow = g7.rows.filter(r => { const w = rowW(r[0]); return !(r[1] === w[0] && r[2] === w[1] && r[3] === w[2] && r[4] === w[3] && r[5] === w[4] && r[6] === w[5] && (!w[3] || r[7] >= 100)); });
+      check(!!crit && JSON.stringify(g7.crit) === JSON.stringify(crit), W + width + ' 다) 고른 기준 · 등록한 날 칸 = p7 그 장날 · 시각 · 모든 회사 · 1만 원 넘는 곳 · 365곳(따로 셈)', JSON.stringify({got: g7.crit, want: crit}).slice(0, 600));
+      check(g7.rows.length === cos.size && !badRow.length && g7.rows.filter(r => r[4]).length >= cos.size * 0.9,
+        W + width + ' 라) 회사마다 값 · 한 달 꺾은선(판 스물하나 · 점 수 · 오름 빨강 · 내림 파랑) · 「한 달 ±원」 · 분야 · 처음 365곳에 든 날 「○월 ○일 등록」 — 모두 판 · p7 과 같음',
+        JSON.stringify({n: g7.rows.length, bad: badRow.length, first: badRow.slice(0, 2).map(r => [r, rowW(r[0])]), spk: g7.rows.filter(r => r[4]).length}).slice(0, 700));
+      const ctlOk = g7.ctl.length === 5 && g7.ctl.filter(c => c[0] === 'SELECT').length === 2 && g7.ctl.every(c => c[2] >= 47.5 && c[3] >= 16.95) && JSON.stringify(g7.ctl.map(c => c[4])) === JSON.stringify(['가격대', '업종', '오른 곳', '내린 곳', '오를 듯한 곳']);
+      if (width === 390) { // 마) 골라 보기 다섯 — 하나씩 켜고 보이는 회사 = 따로 셈
+        const all = [...cos.keys()], ind1 = g7.opts.find(v => v) ?? '', el = new Set(Array.isArray(P58.eleven) ? P58.eleven : []);
+        const cases = [['band', 'b2', all.filter(c => CO.get(c)?.close >= 30000 && CO.get(c)?.close < 100000)], ['ind', ind1, all.filter(c => secT(CO.get(c)?.sector ?? CO.get(c)?.group?.label ?? null) === ind1)],
+          ['up', null, all.filter(c => mvOf(CO.get(c)?.c) > 0)], ['dn', null, all.filter(c => mvOf(CO.get(c)?.c) < 0)], ['p7', null, all.filter(c => el.has(c))]];
+        const res = [];
+        for (const [k, v, wantC] of cases) {
+          await p.evaluate(() => document.querySelector('#su button.su-sfr:not([hidden])')?.click()); await p.waitForTimeout(100);
+          if (k === 'band') await p.selectOption('#su select.su-sfband', v).catch(() => {}); else if (k === 'ind') await p.selectOption('#su select.su-sfind', v).catch(() => {}); else await p.click(`#su button.su-sfb[data-f="${k}"]`).catch(() => {});
+          await p.waitForTimeout(200);
+          const g = await p.evaluate(() => { const t = e => (e?.textContent ?? '').replace(/\s+/g, ' ').trim();
+            const secs = [...document.querySelectorAll('#su section.su-sind')].map(s => ({hid: s.hidden, n: t(s.querySelector('.su-sindn')), vis: [...s.querySelectorAll('ul.su-sindl > li')].filter(li => !li.hidden).map(li => li.querySelector('a.su-sco')?.getAttribute('data-code'))}));
+            return {shown: t(document.querySelector('#su .su-sfn')), vis: secs.flatMap(s => s.vis), secOk: secs.every(s => (s.vis.length ? !s.hid && s.n === s.vis.length + '곳' : s.hid)), pressed: [...document.querySelectorAll('#su button.su-sfb')].map(b => b.getAttribute('aria-pressed')), none: !document.querySelector('#su .su-sfnone')?.hidden}; });
+          res.push([k, wantC.length, g.vis.length, JSON.stringify([...g.vis].sort()) === JSON.stringify([...wantC].sort()) && g.shown === g.vis.length + '곳이 보여요.' && g.secOk && g.none === !wantC.length && (['up', 'dn', 'p7'].includes(k) ? g.pressed.filter(x => x === 'true').length === 1 : g.pressed.every(x => x === 'false'))]);
+        }
+        await p.evaluate(() => document.querySelector('#su button.su-sfr:not([hidden])')?.click()); await p.waitForTimeout(150);
+        const back = await p.evaluate(() => [...document.querySelectorAll('#su ul.su-sindl > li')].filter(li => !li.hidden).length);
+        check(ctlOk && res.every(r => r[3]) && back === cos.size && cases.every(c => c[2].length > 0),
+          W + '390 마) 골라 보기 다섯(가격대 · 업종 · 오른 곳 · 내린 곳 · 오를 듯한 곳) — 48 · 17 넘게 · 켜면 보이는 회사 = 판 · p7 따로 셈 · 칸마다 「n곳」 · 빈 칸 숨김 · 「n곳이 보여요」 · 모두 보기 = 365곳',
+          JSON.stringify({ctl: g7.ctl, res, back, ind1}).slice(0, 700));
+      } else check(ctlOk, W + width + ' 마) 골라 보기 다섯 — 고르기 칸 둘 · 누름 단추 셋 · 48 · 17 넘게', JSON.stringify(g7.ctl).slice(0, 400));
+    }
     if (width === 390 && want.length > 2) { // 나) 바로 가기 · 회사 누르기
       const k = Math.min(want.length - 1, Math.floor(want.length / 2));
       await p.selectOption('#su select.su-sjump', String(k)).catch(() => {}); await p.waitForTimeout(500);

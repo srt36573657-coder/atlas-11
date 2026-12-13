@@ -10,7 +10,7 @@ import {REASON_MAX, readBuys, noteOf, saveNote, setAct, moveNote, hasNote, worth
 import {seriesOf, stillOf, stillSay, STILL_HEAD, STILL_DO} from '/su/su-coval-core.js'; // 값이 멈춘 회사(주문 1201-2313 — 회사 쪽과 같은 셈 · 같은 글)
 import {tally} from '/next/tally.js'; // 합계 칸 신호(① 멈춤 · 약속) — 예전 앱 「왜 사?」와 같은 한 곳
 import {readStops, saveStop, stopDays} from '/su/su-stops.js'; // 「오늘은 안 사요」 멈춘 날(주문 1128-1038 · 이 휴대폰에만 · 신호 안 보냄 · 이어진 날은 세지 않음)
-import {STOP365_URL, STOP365_P7, STOP_T, STOP7_T, stopMean, stopMean7, stopGroups, stopGroups7, p7Fits} from '/su/su-stop365-core.js'; // 멈춤 탭 365곳 업종별(주문 1202-1015) · 꾀 일곱 새 365곳(주문 1212-1409)
+import {STOP365_URL, STOP365_P7, STOP_T, STOP7_T, stopMean, stopMean7, stopGroups, stopGroups7, p7Fits, STOP5_T, BANDS, critDate, critFunnel, regText, monthText, sparkPts, stopRows7, stopPass, indList, shownText} from '/su/su-stop365-core.js'; // 멈춤 탭 365곳 업종별(주문 1202-1015) · 꾀 일곱 새 365곳(주문 1212-1409) · 기준 · 등록한 날 · 한 달 꺾은선 · 골라 보기 다섯(주문 1213-0828)
 import {NAME as NM36} from '/su/su-sonja-36.js'; // 꾀 이름(멈춤 탭 꾀 일곱 묶음 제목 · 꾸준 탭과 같은 이름)
 
 const D = {H: '/atlas/data/home.json', co: c => '/atlas/data/co/' + c + '.json'};
@@ -176,11 +176,41 @@ export async function vStop365(X, lc = null) {
     sel.addEventListener('change', () => { const sec = document.getElementById('su-sind-' + sel.value); if (sec) sec.scrollIntoView({block: 'start'}); sel.value = ''; });
     jump = h('label', {class: 'su-sjumpl'}, h('span', {class: 'su-sjumpk', text: T.jump}), sel);
   }
+  // 꾀 일곱이면 줄마다 값 · 한 달 꺾은선 · 분야 · 등록한 날(주문 1213-0828) · 아니면 옛것처럼 이름만
+  const R7 = P7 ? stopRows7(board, P7) : null;
+  const row7 = r => { const x = R7.get(r.code), m = x?.month, sp = m ? sparkPts(m.c) : null, rg = regText(x?.reg);
+    return h('a', {class: 'su-sco su-sco7', href: '#/q/' + r.code, 'data-code': r.code, 'data-band': x?.band ?? '', 'data-ind': x?.ind ?? '', 'data-mv': m?.mv ?? '', 'data-p7': x?.p7 ? '1' : '0'},
+      h('span', {class: 'su-sco1'}, h('b', {class: 'su-sconm', 'data-proper': '', text: r.name}), x?.close ? h('b', {class: 'su-scopx', text: x.close.toLocaleString('ko-KR') + '원'}) : null),
+      h('span', {class: 'su-sco2'}, sp ? s('svg', {class: 'su-spk', viewBox: '0 0 120 40', 'data-mv': m.mv, 'aria-hidden': 'true', focusable: 'false'}, s('polyline', {points: sp.pts}), s('circle', {cx: String(sp.end[0]), cy: String(sp.end[1]), r: '3.5'})) : null,
+        h('span', {class: 'su-scom'}, m ? h('span', {class: 'su-scomv', 'data-mv': m.mv, text: monthText(m.d)}) : null,
+          h('span', {class: 'su-scorg'}, x?.ind ? h('span', {'data-proper': '', text: x.ind}) : null, x?.ind && rg ? h('span', {text: ' · '}) : null, rg ? h('span', {class: 'su-scord', text: rg}) : null)))); };
   const secs = G.groups.map((g, i) => h('section', {class: 'su-sind', id: 'su-sind-' + i, 'data-ind': g.label, 'aria-label': g.label},
     h('h2', {class: 'su-sindh'}, h('b', {'data-proper': '', text: g.label}), h('span', {class: 'su-sindn', text: g.rows.length + '곳'})),
-    h('ul', {class: 'su-sindl'}, ...g.rows.map(r => h('li', {}, h('a', {class: 'su-sco', href: '#/q/' + r.code, 'data-code': r.code}, h('b', {'data-proper': '', text: r.name})))))));
+    h('ul', {class: R7 ? 'su-sindl su-sindl7' : 'su-sindl'}, ...g.rows.map(r => h('li', {}, R7 ? row7(r) : h('a', {class: 'su-sco', href: '#/q/' + r.code, 'data-code': r.code}, h('b', {'data-proper': '', text: r.name})))))));
+  // 고른 기준 · 등록한 날 칸 · 골라 보기 다섯(주문 1213-0828)
+  const how = P7?.how ?? null, cd = critDate(how), cf = critFunnel(how);
+  const crit = P7 && cd && cf ? h('section', {class: 'su-scrit', 'aria-label': STOP5_T.crit}, h('h2', {class: 'su-scrith', text: STOP5_T.crit}), h('p', {class: 'su-scritd', text: cd}), h('p', {class: 'su-scritf', text: cf}), h('p', {class: 'su-scrita', text: STOP5_T.again})) : null;
+  let flt = null;
+  if (R7) {
+    const F = {band: '', ind: '', mv: ''}, sel = (cls, label, opts) => { const e = h('select', {class: 'su-sfsel ' + cls, 'aria-label': label}, h('option', {value: '', text: STOP5_T.all}), ...opts); return [h('label', {class: 'su-sfl'}, h('span', {class: 'su-sflk', text: label}), e), e]; };
+    const [bl, bs] = sel('su-sfband', STOP5_T.band, BANDS.map(b => h('option', {value: b.k, text: b.label}))), [il, is] = sel('su-sfind', STOP5_T.ind, indList(R7).map(x => h('option', {value: x, 'data-proper': '', text: x})));
+    const btn = (k, label) => h('button', {class: 'su-sfb', type: 'button', 'data-f': k, 'aria-pressed': 'false', text: label});
+    const bts = [btn('up', STOP5_T.up), btn('dn', STOP5_T.dn), btn('p7', STOP5_T.p7)];
+    const n0 = h('p', {class: 'su-sfn', role: 'status', text: shownText(G.total)}), none = h('p', {class: 'su-note su-sfnone', hidden: true, text: STOP5_T.none});
+    const reset = h('button', {class: 'su-sfr', type: 'button', hidden: true, text: STOP5_T.reset});
+    const apply = () => { let all = 0;
+      for (const sec of secs) { let k = 0; for (const li of sec.querySelectorAll('ul.su-sindl > li')) { const a = li.querySelector('a.su-sco'), ok = stopPass(R7.get(a?.getAttribute('data-code')), F); li.hidden = !ok; if (ok) k++; }
+        sec.hidden = !k; const nn = sec.querySelector('.su-sindn'); if (nn) nn.textContent = k + '곳'; all += k; }
+      n0.textContent = shownText(all); none.hidden = !!all; reset.hidden = !F.band && !F.ind && !F.mv;
+      for (const b of bts) b.setAttribute('aria-pressed', String(F.mv === b.getAttribute('data-f'))); };
+    bs.addEventListener('change', () => { F.band = bs.value; apply(); }); is.addEventListener('change', () => { F.ind = is.value; apply(); });
+    for (const b of bts) b.addEventListener('click', () => { const k = b.getAttribute('data-f'); F.mv = F.mv === k ? '' : k; apply(); });
+    reset.addEventListener('click', () => { F.band = ''; F.ind = ''; F.mv = ''; bs.value = ''; is.value = ''; apply(); });
+    flt = h('section', {class: 'su-sflt', 'aria-label': STOP5_T.flt}, h('h2', {class: 'su-sflth', text: STOP5_T.flt}), h('div', {class: 'su-sfrow'}, bl, il), h('div', {class: 'su-sfrow su-sfrow3'}, ...bts),
+      h('p', {class: 'su-note su-sfsay', text: STOP5_T.mvSay}), h('p', {class: 'su-note su-sfsay', text: STOP5_T.p7Say}), h('div', {class: 'su-sfbar'}, n0, reset), none);
+  }
   return {title: T.title, page: 'stop365', tab: 3, step: 4, kick: T.kick, h1: T.h1, big, seal: '멈춤', say: T.say, act: [last, free],
-    body: G.total ? [jump, ...secs, h('p', {class: 'su-note su-sorder', text: T.order})] : [h('p', {class: 'su-note', text: T.none}), retryBtn()],
+    body: G.total ? [crit, flt, jump, ...secs, R7 ? h('p', {class: 'su-note su-skey', text: STOP5_T.key}) : null, h('p', {class: 'su-note su-sorder', text: T.order})] : [h('p', {class: 'su-note', text: T.none}), retryBtn()],
     pro: P7 ? [{k: '회사 수', v: G.total ? G.total + '곳' : NEED, how: '꾀 일곱에 가깝게 고른 365곳 · 장날 오후 2시에 새로 골라요'}, {k: '꾀', v: n ? n + '개' : NEED, how: '꾀 일곱 새 장부 차례 · 꾀 안은 큰 회사부터(좋고 나쁨이 아님)'}]
       : [{k: '회사 수', v: G.total ? G.total + '곳' : NEED, how: '손자병법이 날마다 살피는 회사 모두 · 날마다 새 판'}, {k: '분야', v: n ? n + '개' : NEED, how: '분야 이름 가나다 차례 · 분야 안은 큰 회사부터(좋고 나쁨이 아님)'}],
     next: {href: '#/j', label: '내 기록은 몇 번?', step: 5}, asOf: G.asOf ?? asOf, S, note: '회사를 누르면 그 회사로 「왜 사?」 열한 질문에 답해요. 답은 이 휴대폰에만 남아요.'};

@@ -460,6 +460,11 @@ const RULES = [
   [new RegExp(`^지금 값 (${W})$`), (m, w) => `Price now ${w}`], // 들고 있는 줄 · 그때 값 날
   [new RegExp(`^지금 값 · 한 주 (${W})$`), (m, w) => `Price now · ${w} per share`],
   [new RegExp(`^맨 위 ${MD}은 ${HM} 값이에요\\. 장이 끝난 뒤 마지막 값으로 바뀌어요\\.$`), (m, d, ap, h, mm) => `The top day, ${d}, uses the ${tmEn(ap, h, mm)} price. It switches to the closing price after the market closes.`],
+  [new RegExp(`^${MD} ${HM} 값으로 골라 등록했어요\\.$`), (m, d, ap, h, mm) => `Picked and added with the ${tmEn(ap, h, mm)} price on ${d}.`], // 멈춤 탭 고른 기준 · 등록한 날(주문 1213-0828)
+  [/^([\d,]+)곳 → (?:1만 원|₩10,000) 넘는 곳 ([\d,]+)곳 → 꾀 일곱에 가까운 ([\d,]+)곳$/, (m, a, b, c) => `${a} companies → ${b} over ₩10,000 → ${c} near the seven stratagems`],
+  [/^(\d+)곳이 보여요\.$/, (m, n) => `Showing ${plural(n, 'company', 'companies')}.`],
+  [/^한 달 ([+−])(₩[\d,]+|[\d,]+원)$/, (m, sg, w) => `Month ${sg}${w.endsWith('원') ? '₩' + w.slice(0, -1) : w}`],
+  [new RegExp(`^${MD} 등록$`), (m, d) => `Added ${d}`],
   [/^분야 (\d+)개로 나눴어요\. 분야는 가나다 차례예요\.$/, (m, n) => `Split into ${plural(n, 'industry', 'industries')}, in Korean alphabetical order.`],
   [new RegExp(`^꾀 (일곱으로|\\d+개로) 나눴어요\\. ${MD} 오후 2(?:시|:00)에 고른 곳이에요\\.$`), (m, n, d) => `Split into ${n === '일곱으로' ? 'the seven stratagems' : plural(n.replace(/\\D/g, ''), 'stratagem', 'stratagems')}. Picked at 2 p.m. on ${d}.`], // 멈춤 탭 꾀 일곱 묶음(주문 1212-1409 · su-stop365-core.js stopMean7) // 멈춤 탭 365곳 업종별(주문 1202-1015)
   [new RegExp(`^${MD}과 같아요\\.$`), (m, d) => `Same as ${d}.`],

@@ -28,6 +28,49 @@ export function stopGroups7(board, p7, names) {
   const groups = p7.kinds.map(k => ({kind: k, label: names[k], rows: p7.k[k].map(row)})).filter(g => g.rows.length);
   return {asOf: typeof board?.asOf === 'string' ? board.asOf : null, day: p7.day, total: groups.reduce((s, g) => s + g.rows.length, 0), groups};
 }
+/* 멈춤 탭 다섯(주문 1213-0828 · 사장님 2026-12-13(서울) 08:28 「멈춤에 … 어떤 기준에 올렸는지 기록 하고 등록한 날짜를 기록하고 각 종목마다 꺾은선 그래프 한달 짜리 올리고
+     그리고 필터를 5개 만들어 가격대 업종 그리고 상승 한것 하락한것 상승할듯한 거」 · 09:12 「응」 — 여쭌 그림 「바꿀 모습」 그대로)
+   맨 위 「고른 기준 · 등록한 날」(p7.json how) · 회사마다 한 달 꺾은선(판 c 스물하나 · 처음과 끝 견줌 · 빨강 오름 · 파랑 내림) · 처음 365곳에 든 날(p7.json reg)
+   골라 보기 다섯 = 가격대 · 업종(고르기 칸 둘) · 오른 곳 · 내린 곳 · 오를 듯한 곳(누름 단추 셋 · 하나만 · 다시 누르면 꺼짐)
+   오른 곳 · 내린 곳 = 한 달 꺾은선의 처음과 끝 · 오를 듯한 곳 = p7.json eleven(꾀마다 지난 기록 흉내에서 오른 몫이 큰 11곳 — 앞날을 맞히지 않음) */
+export const STOP5_T = Object.freeze({crit: '고른 기준 · 등록한 날', again: '장날 오후 2시에 다시 고르면, 그날로 바꿔 적어요.', flt: '골라 보기 다섯',
+  band: '가격대', ind: '업종', all: '전체', up: '오른 곳', dn: '내린 곳', p7: '오를 듯한 곳', reset: '모두 보기', none: '맞는 회사가 없어요.',
+  mvSay: '오른 곳과 내린 곳은 한 달 꺾은선의 처음과 끝을 견줘요.', p7Say: '오를 듯한 곳은 꾀마다 지난 기록 흉내에서 오른 몫이 큰 곳이에요. 앞날을 맞히지 않아요.',
+  key: '꺾은선은 한 달 값이에요. 빨강은 오름, 파랑은 내림이에요.'});
+/** 가격대 넷(1만 원 이하는 365곳에 없음) — [아래, 위) */
+export const BANDS = Object.freeze([{k: 'b1', label: '3만 원 아래', lo: 0, hi: 30000}, {k: 'b2', label: '3만~10만 원', lo: 30000, hi: 100000}, {k: 'b3', label: '10만~30만 원', lo: 100000, hi: 300000}, {k: 'b4', label: '30만 원 넘게', lo: 300000, hi: Infinity}]);
+export const bandOf = v => (Number.isFinite(v) && v > 0 ? BANDS.find(b => v >= b.lo && v < b.hi)?.k ?? null : null);
+const DAY10 = /^\d{4}-\d{2}-\d{2}$/, md = d => `${+d.slice(5, 7)}월 ${+d.slice(8, 10)}일`, nk = v => v.toLocaleString('ko-KR');
+/** 「오후 2시」 · 「오후 2시 5분」 */
+export const hmKo = hm => { if (!/^\d{2}:\d{2}$/.test(hm ?? '')) return null; const H = +hm.slice(0, 2), M = +hm.slice(3, 5); return `${H < 12 ? '오전' : '오후'} ${H % 12 || 12}시${M ? ' ' + M + '분' : ''}`; };
+/** 고른 기준 두 줄 — how 가 모자라면 null */
+export const critDate = how => (DAY10.test(how?.day ?? '') && hmKo(how?.hm) ? `${md(how.day)} ${hmKo(how.hm)} 값으로 골라 등록했어요.` : null);
+export const critFunnel = how => ([how?.all, how?.in, how?.n].every(v => Number.isInteger(v) && v > 0) ? `${nk(how.all)}곳 → 1만 원 넘는 곳 ${nk(how.in)}곳 → 꾀 일곱에 가까운 ${nk(how.n)}곳` : null);
+export const regText = d => (DAY10.test(d ?? '') ? `${md(d)} 등록` : null);
+/** 한 달 꺾은선 — 판 c(스물하나 · 모두 값) → {c, d, mv: up|dn|eq} · 모자라면 null */
+export const monthOf = c => (Array.isArray(c) && c.length >= 2 && c.every(v => Number.isFinite(v) && v > 0) ? (d => ({c, d, mv: d > 0 ? 'up' : d < 0 ? 'dn' : 'eq'}))(c[c.length - 1] - c[0]) : null);
+export const monthText = d => (Number.isFinite(d) ? (d ? `한 달 ${d > 0 ? '+' : '−'}${nk(Math.abs(d))}원` : '한 달 그대로') : null);
+/** 꺾은선 점(가로 W · 세로 H · 틈 p) — 'x,y x,y …' · 마지막 점 [x, y] */
+export function sparkPts(c, W = 120, H = 40, p = 4) {
+  const lo = Math.min(...c), hi = Math.max(...c), r = hi - lo || 1, n = c.length - 1;
+  const pts = c.map((v, i) => [+(p + (i / n) * (W - 2 * p)).toFixed(1), +(H - p - ((v - lo) / r) * (H - 2 * p)).toFixed(1)]);
+  return {pts: pts.map(q => q.join(',')).join(' '), end: pts[pts.length - 1]};
+}
+/** 줄 자료 — 판 회사 · p7(reg · eleven) → Map(번호 → {close, band, month, ind, reg, p7}) · ind = 회사 쪽과 같은 분야 이름 */
+export function stopRows7(board, p7) {
+  const el = new Set(Array.isArray(p7?.eleven) ? p7.eleven : []), reg = p7?.reg && typeof p7.reg === 'object' ? p7.reg : {}, out = new Map();
+  for (const c of Array.isArray(board?.companies) ? board.companies : []) {
+    if (!CODE6.test(c?.code ?? '')) continue;
+    const close = Number.isFinite(c.close) && c.close > 0 ? c.close : null;
+    out.set(c.code, {close, band: bandOf(close), month: monthOf(c.c), ind: sectorText(c.sector ?? c.group?.label ?? null), reg: DAY10.test(reg[c.code] ?? '') ? reg[c.code] : null, p7: el.has(c.code)});
+  }
+  return out;
+}
+/** 골라 보기 — f = {band, ind, mv: '' | 'up' | 'dn' | 'p7'} */
+export const stopPass = (r, f) => !!r && (!f?.band || r.band === f.band) && (!f?.ind || r.ind === f.ind) && (!f?.mv || (f.mv === 'p7' ? r.p7 : r.month?.mv === f.mv));
+/** 업종 고르기 칸 — 365곳에 있는 분야 이름 가나다 */
+export const indList = rows => [...new Set([...rows.values()].map(r => r.ind).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko'));
+export const shownText = n => `${n}곳이 보여요.`;
 export const STOP365_HASH = '#/q/all';
 export const STOP_T = Object.freeze({
   title: '멈춤 · 회사 고르기', kick: '사기 전에 · 멈춤', h1: '어느 회사를 사려고 하나요?',

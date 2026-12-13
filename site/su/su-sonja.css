@@ -2598,6 +2598,42 @@ html.sj-on #su main.sj-page[data-page="kkoes"] > section.sj-sun .sj-says > .sj-d
 #su .su-sindl > li { min-width: 0; }
 #su .su-sco { display: flex; align-items: center; min-height: 52px; padding: 8px 12px; border-radius: 12px; background: #E6F1EE; color: #20323A; text-decoration: none; }
 #su .su-sco > b { min-width: 0; font-size: var(--j4-small); font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+/* 멈춤 탭 다섯(주문 1213-0828) — 고른 기준 · 등록한 날 칸 · 골라 보기 다섯 · 줄(값 · 한 달 꺾은선 · 분야 · 등록한 날) · 빨강 = 오름 · 파랑 = 내림만 */
+#su .su-scrit { margin: 4px 0 14px; padding: 12px 14px; border: 2px solid #E7C66A; border-radius: 16px; background: #FFF8E1; }
+#su .su-scrith { margin: 0 0 6px; font-size: var(--j4-body); font-weight: 800; color: var(--j4-ink); }
+#su .su-scrit > p { margin: 4px 0 0; font-size: var(--j4-small); line-height: 1.45; color: #20323A; }
+#su .su-scrit > p.su-scritf { font-weight: 800; }
+#su .su-sflt { margin: 0 0 14px; padding: 12px; border: 2px solid #C9DCD6; border-radius: 16px; background: #FFFFFF; }
+#su .su-sflth { margin: 0 0 8px; font-size: var(--j4-body); font-weight: 800; color: var(--j4-ink); }
+#su .su-sfrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+#su .su-sfrow3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#su .su-sfl { display: grid; gap: 4px; min-width: 0; }
+#su .su-sflk { font-size: var(--j4-small); font-weight: 700; color: #20323A; }
+#su .su-sfsel { width: 100%; min-width: 0; min-height: 52px; padding: 8px 10px; border: 2px solid #9DB8B1; border-radius: 12px; background: #FFFFFF; color: var(--j4-ink); font-size: var(--j4-small); }
+#su .su-sfb { min-width: 0; min-height: 52px; padding: 6px 6px; border: 2px solid #9DB8B1; border-radius: 999px; background: #FFFFFF; color: var(--j4-ink); font-size: var(--j4-small); font-weight: 800; line-height: 1.2; }
+#su .su-sfb[aria-pressed="true"] { border-color: #20323A; background: #20323A; color: #FFFFFF; }
+#su .su-sflt .su-sfsay { margin: 4px 0 0; }
+#su .su-sfbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+#su .su-sfn { margin: 0; font-size: var(--j4-small); font-weight: 800; color: #20323A; }
+#su .su-sfr { min-height: 48px; padding: 6px 14px; border: 2px solid #20323A; border-radius: 999px; background: #FFFFFF; color: #20323A; font-size: var(--j4-small); font-weight: 800; }
+#su .su-sindl.su-sindl7 { grid-template-columns: minmax(0, 1fr); }
+#su .su-sco.su-sco7 { display: grid; gap: 6px; padding: 10px 12px; }
+#su .su-sco1 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; min-width: 0; }
+#su .su-sconm { min-width: 0; font-size: var(--j4-body); font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+#su .su-scopx { flex: none; font-size: var(--j4-body); font-weight: 800; }
+#su .su-sco2 { display: flex; align-items: center; gap: 12px; min-width: 0; }
+#su .su-spk { flex: none; width: 120px; height: 40px; }
+#su .su-spk polyline { fill: none; stroke: #5B6B73; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+#su .su-spk circle { fill: #5B6B73; }
+#su .su-spk[data-mv="up"] polyline { stroke: #D32F2F; }
+#su .su-spk[data-mv="up"] circle { fill: #D32F2F; }
+#su .su-spk[data-mv="dn"] polyline { stroke: #1565C0; }
+#su .su-spk[data-mv="dn"] circle { fill: #1565C0; }
+#su .su-scom { display: grid; gap: 2px; min-width: 0; }
+#su .su-scomv { font-size: var(--j4-small); font-weight: 800; color: #20323A; }
+#su .su-scomv[data-mv="up"] { color: #D32F2F; }
+#su .su-scomv[data-mv="dn"] { color: #1565C0; }
+#su .su-scorg { font-size: var(--j4-small); color: #3D525A; overflow-wrap: anywhere; }
 #su .su-sorder { margin-top: 16px; }
 /* 맨 위 「몇 시 값」 띠(주문 1202-1241 · 사장님 2026-12-02(서울) 12:41 「응」 — 물음 「정산 쪽 맨 위에 몇 시 값인지 크게 보여 드릴까요?」의 답)
    기록 탭에서 정산 「지금」 값을 쓰는 쪽(한눈에 · 기록장 · 돈 셈 · 산 회사 · 7단 · 꾀 사고판 회사)의 main 첫 칸 · 쪽 폭 가득(main 이 흐름 줄이어도) · 작은 머리(시계 + 「지금 값 · ○월 ○일」) · 큰 시각 · 한 줄 풀이 · 빨강 없음 · 글 17 넘게 */
