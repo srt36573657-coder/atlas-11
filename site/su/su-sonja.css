@@ -3092,3 +3092,6 @@ html.sj-on #su .sj-p7fb0 { fill: #DCE6E2; } html.sj-on #su .sj-p7fb1 { fill: #20
 html.sj-on #su .sj-p7ft { margin: 0; color: #1D1D1F; font-size: 1.0625rem; font-weight: 700; line-height: 1.5; }
 html.sj-on #su .sj-p7tags { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 @media (max-width: 370px) { html.sj-on #su section.sj-p7 { padding: 14px 10px 12px; } html.sj-on #su ul.sj-p7m { padding: 4px 10px; } html.sj-on #su li.sj-p7lot { padding: 8px; } }
+/* 꾀 일곱 새 장부 둘째 판(주문 1214-1655) — 이번 주 장날 곧은 선의 쉬는 날(장이 안 여는 날 · 첫 장날 앞 날) */
+html.sj-on #su ol.sj-p7track > li[data-st="off"] > .sj-p7dot { border-style: dashed; border-color: #B9CBC4; }
+html.sj-on #su ol.sj-p7track > li[data-st="off"] > .sj-p7tk { color: #636366; }

@@ -6,7 +6,9 @@
  *       다섯 장날 · 꾀 일곱 · 6억 원 · 하루 1억 2천만 원 · 산 곳마다 같은 돈(하루 돈 ÷ 산 곳 수 · 원 아래 버림) · 주 수 = 나눈 돈 ÷ 산 값(소수 버림)
  *       · 산 값 = 3시 바로 전(14:59 봉까지) 또는 장 끝 값(15:30) · 산 돈 · 지금 값 · 번 돈 · 프로 · 꾀마다 · 모두 · 날마다 · 하루 돈 · 모든 돈 넘지 않음
  *       · 하루 안에 같은 회사 둘 0 · 11곳 오를 몫 큰 차례 · 3곳은 11곳 안 · 산 회사 = 그날 3곳
- *   나) 고른 셈 따로 다시 — su/data/su-pick7-in.json(꾀마다 11곳의 지난 장날 로그 오름 · 같이 움직임 · 증거 여섯 · 그 셈의 오를 몫 · 남은 번 수)
+ *   둘째 판(주문 1214-1655 · 12월 15일부터): 장날마다 매주(이번 주 월 ~ 금 · 다음 고를 날 · 쉬는 날 = 장 달력 · 이 검사가 따로 셈) · 하루 1억 2천만 원 · 모든 돈 끝 없음
+ *       · 꾀마다 후보 40곳까지(가까운 차례) · 증거 서른여섯(여섯 갈래 × 여섯) · 회사마다 500만 번 흉내
+ *   나) 고른 셈 따로 다시 — su/data/su-pick7-in.json(꾀마다 후보(첫 판 11곳 · 둘째 판 40곳까지)의 지난 장날 로그 오름 · 같이 움직임 · 증거 · 그 셈의 오를 몫 · 남은 번 수)
  *       ① 오를 몫 = 열두 각도(250 · 120 · 60 장날 × 하루씩 뽑기 · 닷새 묶음 × 그대로 · 출렁임 맞춤)의 닷새 뒤 합이 0 보다 클 몫 — 닷새 묶음은 모두 셈 · 하루씩은 이 검사의 씨앗으로 흉내
  *       ② 소거 = 번마다 증거 일곱 무게(디리클레 1)로 반대가 가장 큰 곳부터 여덟 곳을 하나씩 뺌(일곱째 = 남은 곳과 같이 움직임 · 뺄 때마다 다시 셈) — 이 검사의 씨앗으로
  *       · 그 셈과 오차 안(번 수로 정한 폭) · 3곳 = 남은 번 수 큰 차례 · 이 검사의 3곳이 다르면 셋째와 넷째 사이가 오차 폭 안일 때만
@@ -15,13 +17,25 @@
  * 지키는 것: 앞날을 맞히지 않는다 · 사고팔기를 권하지 않는다 · 가짜 돈
  */
 import {createRequire} from 'node:module';
+import fs from 'node:fs';
 import path from 'node:path';
 import {NAME as NM} from '../../../site/su/su-sonja-36.js';
 import {screenHits, ruinHits} from '../../../site/next/words.js';
 import {fetchJSON, guard, guardEnd} from './net.mjs'; // 자료 받기 — 막힘이면 기다렸다 다시(주문 1213-1951) · 서버 막힘 지킴(주문 1213-2359)
 
 export const CK7 = Object.freeze({week: Object.freeze(['2026-12-11', '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17']), kinds: Object.freeze(['g33', 'g23', 'g25', 'g31', 'g10', 'g05', 'g11']),
-  money: 600_000_000, perDay: 120_000_000, pool: 365, eleven: 11, three: 3, evid: Object.freeze(['prob', 'down', 'wild', 'hot', 'small', 'far', 'same']), wins: Object.freeze([250, 120, 60]), horizon: 5});
+  money: 600_000_000, perDay: 120_000_000, pool: 365, eleven: 11, three: 3, evid: Object.freeze(['prob', 'down', 'wild', 'hot', 'small', 'far', 'same']), wins: Object.freeze([250, 120, 60]), horizon: 5,
+  // 둘째 판(주문 1214-1655 · 사장님 2026-12-14(서울) 16:55 · 17:00 「응 맞아」) — 12월 15일부터 · 평일 장날마다 매주 · 1만 원 넘는 곳마다 500만 번 흉내 · 서른여섯 가지(여섯 갈래 × 여섯) · 꾀마다 후보 40곳 → 3곳
+  from: '2026-12-11', rule1: 'pick7-v1', rule2: 'pick7-v2', v2From: '2026-12-15', forty: 40, runsMc: 5_000_000,
+  lens: Object.freeze(['prob', 'room', 'down', 'split', 'base', 'ind', 'r20', 'r60', 'r120', 'ma20', 'ma120', 'today', 'hot', 'jump', 'high', 'streak', 'dn', 'skew',
+    'wild', 'surge', 'limit', 'splitf', 'halt', 'tail', 'gap', 'short', 'small', 'late', 'cheap', 'flat', 'far', 'lagind', 'lagmk', 'beta', 'worst', 'same'])});
+/** 장 달력의 쉬는 날(저장소 public/data/rolling-calendar.json — 이 검사가 따로 읽음 · 없으면 빈 것) */
+const HOL = (() => { try { const c = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), '../../../public/data/rolling-calendar.json'), 'utf8')); return c?.holidays && typeof c.holidays === 'object' ? c.holidays : {}; } catch { return {}; } })();
+const wdOf = d => new Date(d + 'T00:00:00Z').getUTCDay(), addD = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+/** 고를 날(평일 · 12월 11일부터 · 쉬는 날 뺌) · 그 주 월 ~ 금 · 다음 고를 날 — 이 검사의 셈 */
+export const ckDay = (d, hol = HOL) => /^\d{4}-\d{2}-\d{2}$/.test(d ?? '') && d >= CK7.from && wdOf(d) >= 1 && wdOf(d) <= 5 && !hol?.[d];
+export const ckWeek = d => { const m = addD(d, -((wdOf(d) + 6) % 7)); return [0, 1, 2, 3, 4].map(i => addD(m, i)); };
+export const ckNext = (sealed, today, hol = HOL) => { let d = today < CK7.from ? CK7.from : today; for (let i = 0; i < 20; i++, d = addD(d, 1)) if (ckDay(d, hol) && !sealed.includes(d)) return d; return null; };
 const fin = v => typeof v === 'number' && Number.isFinite(v), same = (a, b) => JSON.stringify(a) === JSON.stringify(b), DAY = /^\d{4}-\d{2}-\d{2}$/;
 const NF = new Intl.NumberFormat('ko-KR');
 /** 이 검사의 돈 글(화면 코드를 쓰지 않음) — 「1억 2,000만원」 · 「95만 7,870원」 · 「0원」 */
@@ -35,12 +49,14 @@ const proK = (v, c) => (c > 0 ? Math.round((v - c) / c * 1000) / 10 : null);
 /** 가) 자료 따로 셈 — {bad: [까닭], view: 화면에 나올 글(이 검사가 만든 것)} */
 export function p7Data(P) {
   const bad = [], B = (ok, why) => { if (!ok) bad.push(why); return ok; };
-  if (!B(!!P && P.schema === 'su-pick7-1' && P.rule === 'pick7-v1' && same(P.week, CK7.week) && same(P.kinds, CK7.kinds) && P.money === CK7.money && P.perDay === CK7.perDay, '꼴 ' + JSON.stringify({schema: P?.schema, rule: P?.rule, week: P?.week, kinds: P?.kinds, money: P?.money, perDay: P?.perDay}).slice(0, 200))) return {bad, view: null};
-  const sealed = P.none ? [] : P.sealed;
-  if (P.none) B(Array.isArray(P.sealed) && !P.sealed.length && P.next === CK7.week[0], '아직 — 고른 날 0 · 다음 = 첫 장날');
+  if (!B(!!P && P.schema === 'su-pick7-1' && [CK7.rule1, CK7.rule2].includes(P.rule) && P.weekly === true && P.money === null && same(P.kinds, CK7.kinds) && P.perDay === CK7.perDay && Array.isArray(P.week) && P.week.length === 5,
+    '꼴 ' + JSON.stringify({schema: P?.schema, rule: P?.rule, weekly: P?.weekly, week: P?.week, kinds: P?.kinds, money: P?.money, perDay: P?.perDay}).slice(0, 200))) return {bad, view: null};
+  const sealed = P.none ? [] : P.sealed, today = typeof P.made === 'string' ? new Date(Date.parse(P.made) + 9 * 36e5).toISOString().slice(0, 10) : CK7.from;
+  const wantNext = P.none ? CK7.from : ckNext(sealed ?? [], today), wantWeek = ckWeek(wantNext ?? sealed?.[sealed.length - 1] ?? CK7.from);
+  B(P.next === wantNext && same(P.week, wantWeek) && same(P.off ?? [], wantWeek.filter(d => !ckDay(d))), '다음 고를 날 · 이번 주 ' + JSON.stringify({next: P.next, wantNext, week: P.week, wantWeek, off: P.off}));
+  if (P.none) B(Array.isArray(P.sealed) && !P.sealed.length, '아직 — 고른 날 0');
   else {
-    B(Array.isArray(sealed) && sealed.every(d => CK7.week.includes(d)) && same(sealed, [...new Set(sealed)].sort()), '고른 날 ' + JSON.stringify(sealed));
-    B(P.next === (CK7.week.find(d => !sealed.includes(d)) ?? null), '다음 장날 ' + P.next);
+    B(Array.isArray(sealed) && sealed.every(d => ckDay(d, {})) && same(sealed, [...new Set(sealed)].sort()), '고른 날 ' + JSON.stringify(sealed));
     B(Array.isArray(P.days) && same(P.days.map(x => x.d), sealed), '날 목록');
     B(Array.isArray(P.lots), '산 셈 목록');
   }
@@ -67,45 +83,46 @@ export function p7Data(P) {
       B(Array.isArray(line) && line.every(r => Array.isArray(r) && /^\d{4}-\d{2}-\d{2}( \d{2}:\d{2})?$/.test(r[0]) && r[2] > 0 && fin(r[1]) && r[3] === proK(r[1], r[2])) && same(line.map(r => r[0]), [...line.map(r => r[0])].sort()) && new Set(line.map(r => r[0])).size === line.length
         && (!line.length || !/ /.test(line[line.length - 1][0]) || (line[line.length - 1][1] === W.value && line[line.length - 1][2] === W.cost)) && (W.n > 0 || !line.length), k + ' 날마다 ' + JSON.stringify(line).slice(0, 200));
     }
-    const TT = sumK(lots); B(same(P.total, TT) && TT.cost <= CK7.money, '모두 합 ' + JSON.stringify({got: P.total, want: TT}));
+    const TT = sumK(lots); B(same(P.total, TT) && TT.cost <= CK7.perDay * sealed.length, '모두 합 ' + JSON.stringify({got: P.total, want: TT}));
     const ats = lots.filter(x => x.done && x.at).map(x => x.at).sort(); B(P.at === (ats.length ? ats[ats.length - 1] : null), '지금 값 때 ' + P.at);
-    const F = P.funnel, last = sealed[sealed.length - 1];
-    if (B(!!F && F.day === last && fin(F.universe?.all) && fin(F.universe?.in) && F.universe.in <= F.universe.all && Number.isInteger(F.pool) && F.pool <= CK7.pool, '고른 길 ' + JSON.stringify(F?.universe ?? null))) {
+    const F = P.funnel, last = sealed[sealed.length - 1], v2 = last >= CK7.v2From;
+    if (B(!!F && F.day === last && F.rule === (v2 ? CK7.rule2 : CK7.rule1) && P.rule === F.rule && fin(F.universe?.all) && fin(F.universe?.in) && F.universe.in <= F.universe.all && Number.isInteger(F.pool) && F.pool <= CK7.pool, '고른 길 ' + JSON.stringify({rule: F?.rule, u: F?.universe ?? null}))) {
       for (const k of CK7.kinds) {
-        const E = F.eleven?.[k] ?? [], T3 = F.three?.[k] ?? [], codes = E.map(x => x.c), ups = E.map(x => x.up);
-        B(E.length <= CK7.eleven && new Set(codes).size === codes.length && ups.every(fin) && same(ups, [...ups].sort((a, b) => b - a)), k + ' 11곳 ' + JSON.stringify(E).slice(0, 160));
+        const E = F.cands?.[k] ?? [], T3 = F.three?.[k] ?? [], codes = E.map(x => x.c), ups = E.map(x => x.up), nears = E.map(x => x.near);
+        B(new Set(codes).size === codes.length && ups.every(fin) && (v2 ? E.length <= CK7.forty && nears.every(fin) && same(nears, [...nears].sort((a, b) => b - a)) : E.length <= CK7.eleven && same(ups, [...ups].sort((a, b) => b - a))),
+          k + (v2 ? ' 후보 40곳(가까운 차례)' : ' 11곳') + ' ' + JSON.stringify(E).slice(0, 160));
         B(T3.length === Math.min(CK7.three, E.length) && T3.every(c => codes.includes(c)) && same([...T3].sort(), lots.filter(x => x.d === last && x.k === k).map(x => x.c).sort()), k + ' 3곳 = 산 회사 ' + JSON.stringify(T3));
       }
-      B(CK7.kinds.reduce((a, k) => a + (F.eleven?.[k]?.length ?? 0), 0) <= F.pool, '11곳들은 365곳 안');
+      B(CK7.kinds.reduce((a, k) => a + (F.cands?.[k]?.length ?? 0), 0) <= F.pool, '후보들은 365곳 안');
       // 꾀마다 365곳(주문 1212-1409) — 꾀 일곱 모두 · 번호 겹침 없음 · 합 = 365곳 수 · 11곳은 그 꾀의 365곳 안
       const PK = F.poolK, allK = CK7.kinds.flatMap(k => (Array.isArray(PK?.[k]) ? PK[k] : []));
-      B(!!PK && CK7.kinds.every(k => Array.isArray(PK[k])) && allK.length === F.pool && new Set(allK).size === allK.length && CK7.kinds.every(k => (F.eleven?.[k] ?? []).every(x => PK[k].includes(x.c))), '꾀마다 365곳 ' + JSON.stringify(CK7.kinds.map(k => PK?.[k]?.length ?? null)));
+      B(!!PK && CK7.kinds.every(k => Array.isArray(PK[k])) && allK.length === F.pool && new Set(allK).size === allK.length && CK7.kinds.every(k => (F.cands?.[k] ?? []).every(x => PK[k].includes(x.c))), '꾀마다 365곳 ' + JSON.stringify(CK7.kinds.map(k => PK?.[k]?.length ?? null)));
     }
   }
   // 화면 글(이 검사가 만듦) — 한눈에 판(주문 1212-0402): 큰 한 줄 = 한 일 · 다섯 장날 곧은 선 · 꾀마다 산 회사가 늘 보임(회사마다 번 돈 · 산 값 → 지금) · 꾀마다 작은 접이(날마다 · 고른 11곳)
   const T = P.none ? {n: 0, cost: 0, value: 0, gain: 0, pro: null} : P.total, wait = (P.days ?? []).find(x => x.bought < x.n);
-  const big = !sealed.length ? mdwK(P.next ?? CK7.week[0]) + ' 오후 2시 값으로 처음 골라요.' : wait ? mdwK(wait.d) + ' 고른 ' + NF.format(wait.n) + '곳을 오후 3시 바로 전 값에 사요.'
+  const big = !sealed.length ? mdwK(P.next ?? CK7.from) + ' 오후 2시 값으로 처음 골라요.' : wait ? mdwK(wait.d) + ' 고른 ' + NF.format(wait.n) + '곳을 오후 3시 바로 전 값에 사요.'
     : !P.next ? '다섯 장날 모두 샀어요. 팔지 않고 들고 있어요.' : mdwK(sealed[sealed.length - 1]) + ' ' + NF.format(lots.filter(x => x.d === sealed[sealed.length - 1] && x.done).length) + '곳을 샀어요.';
   const atM = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})$/.exec(String(P.at ?? '')), money = T.cost > 0;
   const F = P.funnel ?? null, all = fin(P.all) ? P.all : fin(F?.universe?.all) ? F.universe.all : null;
-  const ST = {done: '다 샀어요', picked: '골랐어요', wait: '기다려요'};
+  const ST = {done: '다 샀어요', picked: '골랐어요', wait: '기다려요', off: '쉬는 날'}, V2 = F?.rule === CK7.rule2;
   const view = {
-    lead: ['가짜 돈 ' + wonK(CK7.money) + '을 다섯 장날에 나눠 사요.'], big,
+    lead: ['장날마다 가짜 돈 ' + wonK(CK7.perDay) + '으로 꾀마다 3곳을 사요.'], big,
     next: sealed.length && P.next && !wait ? '다음은 ' + mdwK(P.next) + ' 오후 2시에 골라요.' : null,
     money: money ? [['산 돈', wonK(T.cost), 'cost'], ['지금 값', wonK(T.value), 'value'], ['번 돈', gainK(T.gain, T.pro), 'gain', stK(T.gain)]] : null,
     none: !money && sealed.length ? '아직 산 것이 없어요.' : null,
     at: money && atM ? '지금 값은 ' + mdK(atM[1]) + ' ' + (atM[2] === '15:30' ? '장 끝 값' : hmK(atM[2]) + ' 값') + '이에요.' : null,
-    track: CK7.week.map(d => { const x = (P.days ?? []).find(y => y.d === d), st = !x ? 'wait' : x.bought >= x.n ? 'done' : 'picked'; return [String(+d.slice(8, 10)), st, mdwK(d) + ' ' + ST[st]]; }),
+    track: wantWeek.map(d => { const x = (P.days ?? []).find(y => y.d === d), st = x ? (x.bought >= x.n ? 'done' : 'picked') : !ckDay(d) ? 'off' : 'wait'; return [String(+d.slice(8, 10)), st, mdwK(d) + ' ' + ST[st]]; }),
     lh: lots.length ? '꾀마다 산 회사' : '꾀 일곱',
-    rows: CK7.kinds.map((k, i) => { const G = P.none ? {n: 0, line: []} : P.byKind[k], L = lots.filter(x => x.k === k), e11 = F?.eleven?.[k] ?? [], ds = [...new Set(L.map(x => x.d))].sort();
+    rows: CK7.kinds.map((k, i) => { const G = P.none ? {n: 0, line: []} : P.byKind[k], L = lots.filter(x => x.k === k), e11 = F?.cands?.[k] ?? [], ds = [...new Set(L.map(x => x.d))].sort();
       const line = G.line ?? [], more = line.length > 1 || e11.length > 0;
       return {k, no: String(i + 1), name: NM[k], v: G.n ? gainK(G.gain, G.pro) : '아직 안 샀어요', st: G.n ? stK(G.gain) : 'none',
         lots: ds.flatMap(d => L.filter(x => x.d === d).map(x => ({c: x.c, name: x.name, g: x.done ? gainK(x.gain, null) : '아직 안 샀어요', gst: x.done ? stK(x.gain) : 'none', lt: x.done ? '산 값 ' + wonK(x.px) + ' → 지금 ' + wonK(x.now) : '오후 3시 바로 전 값에 사요.'}))),
         ldays: ds.length > 1 ? ds.map(d => mdK(d) + ' 산 것') : [],
-        more: more ? (line.length > 1 ? '날마다 · 고른 11곳 보기' : '고른 11곳 보기') : null,
+        more: more ? (line.length > 1 ? (V2 ? '날마다 · 후보 보기' : '날마다 · 고른 11곳 보기') : (V2 ? '후보 보기' : '고른 11곳 보기')) : null,
         daily: line.length > 1 ? line.map(r => { const m = /^(\d{4}-\d{2}-\d{2})(?: (\d{2}:\d{2}))?$/.exec(r[0]), g = stK(r[1] - r[2]); return [m ? mdK(m[1]) + (m[2] ? ' ' + hmK(m[2]) : '') : r[0], (g === 'up' ? '▲ ' : g === 'dn' ? '▼ ' : '') + (fin(r[3]) ? (Math.round(Math.abs(r[3]) * 10) / 10).toFixed(1) + '프로' : wonK(r[1] - r[2]))]; }) : [],
         e11: e11.map(x => [x.c, (F.three?.[k] ?? []).includes(x.c)]), e11h: e11.length ? mdK(F.day) + ' ' + NF.format(e11.length) + '곳 가운데 남은 ' + NF.format((F.three?.[k] ?? []).length) + '곳' : null}; }),
-    funnel: [all, F ? F.universe?.in : null, F ? F.pool : CK7.pool, F ? CK7.kinds.reduce((a, k) => a + (F.eleven?.[k]?.length ?? 0), 0) : 77, F ? CK7.kinds.reduce((a, k) => a + (F.three?.[k]?.length ?? 0), 0) : 21].map(n => (fin(n) ? NF.format(n) + '곳' : '1만 원 넘는 곳'))};
+    funnel: [all, F ? F.universe?.in : null, F ? F.pool : CK7.pool, F ? CK7.kinds.reduce((a, k) => a + (F.cands?.[k]?.length ?? 0), 0) : (P.rule === CK7.rule2 ? 280 : 77), F ? CK7.kinds.reduce((a, k) => a + (F.three?.[k]?.length ?? 0), 0) : 21].map(n => (fin(n) ? NF.format(n) + '곳' : '1만 원 넘는 곳'))};
   return {bad, view};
 }
 
@@ -128,47 +145,54 @@ export function upOf(lr, runs, rnd) {
   }
   return acc / na;
 }
-/** ② 소거(한 꾀) — ev = 증거 여섯 × n · cabs = n × n(대각 0) → 남은 몫(n) */
+/** ② 소거(한 꾀) — ev = 증거(일곱 또는 서른여섯에서 「같이 움직임」 뺀 것) × n · cabs = n × n(대각 0) → 남은 몫(n)
+ *  「남은 곳과 같이 움직임」 = 남은 곳끼리 같이 움직인 합(뺄 때마다 뺀 곳 몫을 덜어 다시 셈) · 남은 곳 안 차례(0 ~ 1) — 후보 40곳도 빠르게(차례는 거의 그대로라 끼워 넣기 정렬) */
 export function keepOf(ev, cabs, runs, rnd) {
   const n = ev[0].length, keep = new Array(n).fill(0), E = ev.length;
+  const col0 = Array.from({length: n}, (_, j) => { let s = 0; for (let i = 0; i < n; i++) s += cabs[i][j]; return s; });
+  const sm = new Array(n), rk = new Array(n), base = new Array(n), g = new Array(E + 1), W = new Array(E + 1);
   for (let r = 0; r < runs; r++) {
-    const g = Array.from({length: E + 1}, () => -Math.log(1 - rnd())), sg = g.reduce((a, b) => a + b, 0), W = g.map(x => x / sg);
-    const base = Array.from({length: n}, (_, j) => { let s = 0; for (let x = 0; x < E; x++) s += W[x] * ev[x][j]; return s; });
-    const alive = new Array(n).fill(true); let na = n;
+    let sg = 0; for (let x = 0; x <= E; x++) { g[x] = -Math.log(1 - rnd()); sg += g[x]; } for (let x = 0; x <= E; x++) W[x] = g[x] / sg;
+    for (let j = 0; j < n; j++) { let s = 0; for (let x = 0; x < E; x++) s += W[x] * ev[x][j]; base[j] = s; sm[j] = col0[j]; }
+    const less = (a, b) => sm[a] < sm[b] || (sm[a] === sm[b] && a < b);
+    const ord = [...Array(n).keys()];
+    const isort = () => { for (let p = 1; p < ord.length; p++) { const v = ord[p]; let q = p - 1; while (q >= 0 && less(v, ord[q])) { ord[q + 1] = ord[q]; q--; } ord[q + 1] = v; } };
+    isort();
     for (let step = 0; step < n - CK7.three; step++) {
-      const cnt = Math.max(na - 1, 1), sm = new Array(n);
-      for (let j = 0; j < n; j++) { let s = 0; for (let i = 0; i < n; i++) if (alive[i]) s += cabs[i][j]; sm[j] = alive[j] ? s / cnt : -Infinity; }
-      const ord = [...Array(n).keys()].sort((a, b) => (sm[a] < sm[b] ? -1 : sm[a] > sm[b] ? 1 : a - b)), rk = new Array(n); ord.forEach((j, p) => { rk[j] = p; });
+      const na = ord.length, den = Math.max(na - 1, 1);
+      for (let p = 0; p < na; p++) rk[ord[p]] = p;
       let worst = -1, ws = -Infinity;
-      for (let j = 0; j < n; j++) { if (!alive[j]) continue; const sc = base[j] + W[E] * ((rk[j] - (n - na)) / Math.max(na - 1, 1)) + j * 1e-12; if (sc > ws) { ws = sc; worst = j; } }
-      alive[worst] = false; na--;
+      for (let p = 0; p < na; p++) { const j = ord[p], sc = base[j] + W[E] * (rk[j] / den) + j * 1e-12; if (sc > ws || (sc === ws && j < worst)) { ws = sc; worst = j; } }
+      ord.splice(rk[worst], 1);
+      for (const j of ord) sm[j] -= cabs[worst][j];
+      isort();
     }
-    for (let j = 0; j < n; j++) if (alive[j]) keep[j]++;
+    for (const j of ord) keep[j]++;
   }
   return keep.map(x => x / runs);
 }
 /** 나) 그 셈과 맞댐 — {bad, rows: {k: {up: [[그 셈, 이 검사]…], keep: […], three, mine}}} */
-export function p7Redo(P, IN, {upRuns = 30000, elRuns = 40000} = {}) {
+export function p7Redo(P, IN, {upRuns = 30000, elRuns = 40000, mc = CK7.runsMc} = {}) { // mc = 둘째 판 회사마다 흉내 번 수(시험만 작게)
   const bad = [], rows = {}, B = (ok, why) => { if (!ok) bad.push(why); return ok; };
   const sealed = P?.none ? [] : (P?.sealed ?? []);
   if (!sealed.length) { B(IN == null, '고른 날이 없는데 검사 바탕이 있음'); return {bad, rows}; }
-  const F = P.funnel, last = sealed[sealed.length - 1];
-  if (!B(!!IN && IN.schema === 'su-pick7-chk-1' && IN.rule === 'pick7-v1' && IN.day === last && same(IN.evid, CK7.evid) && same(IN.wins, CK7.wins) && IN.horizon === CK7.horizon && IN.k && typeof IN.k === 'object',
-    '검사 바탕 꼴 ' + JSON.stringify({schema: IN?.schema, day: IN?.day, last}))) return {bad, rows};
+  const F = P.funnel, last = sealed[sealed.length - 1], v2 = last >= CK7.v2From, EV = v2 ? CK7.lens : CK7.evid, nEl = elRuns; // 둘째 판 = 서른여섯 가지 · 꾀마다 후보 40곳까지
+  if (!B(!!IN && IN.schema === 'su-pick7-chk-1' && IN.rule === (v2 ? CK7.rule2 : CK7.rule1) && IN.day === last && same(IN.evid, EV) && same(IN.wins, CK7.wins) && IN.horizon === CK7.horizon && IN.k && typeof IN.k === 'object',
+    '검사 바탕 꼴 ' + JSON.stringify({schema: IN?.schema, rule: IN?.rule, day: IN?.day, last}))) return {bad, rows};
   for (const k of CK7.kinds) {
-    const E = F?.eleven?.[k] ?? [], T3 = F?.three?.[k] ?? [], C = IN.k[k];
-    if (E.length <= CK7.three) { B(C == null && same(T3, E.map(x => x.c)), k + ' 11곳이 셋 이하 — 모두 3곳'); continue; }
+    const E = F?.cands?.[k] ?? [], T3 = F?.three?.[k] ?? [], C = IN.k[k];
+    if (E.length <= CK7.three) { B(C == null && same(T3, E.map(x => x.c)), k + ' 후보가 셋 이하 — 모두 남음'); continue; }
     const n = E.length;
     if (!B(!!C && same(C.c, E.map(x => x.c)) && same(C.up, E.map(x => x.up)) && Array.isArray(C.lr) && C.lr.length === n && C.lr.every(r => Array.isArray(r) && r.length >= 60 && r.length <= 250 && r.every(v => v === null || fin(v)))
       && Array.isArray(C.cabs) && C.cabs.length === n && C.cabs.every((r, i) => r.length === n && r[i] === 0 && r.every((v, j) => fin(v) && v >= 0 && v <= 1 && Math.abs(v - C.cabs[j][i]) < 1e-9))
-      && Array.isArray(C.ev) && C.ev.length === CK7.evid.length - 1 && C.ev.every(r => r.length === n && r.every(v => fin(v) && v >= 0 && v <= 1))
+      && Array.isArray(C.ev) && C.ev.length === EV.length - 1 && C.ev.every(r => r.length === n && r.every(v => fin(v) && v >= 0 && v <= 1)) && (!v2 || C.mc === mc)
       && Number.isInteger(C.nb) && C.nb > 0 && Array.isArray(C.keep) && C.keep.length === n && C.keep.every(v => Number.isInteger(v) && v >= 0 && v <= C.nb), k + ' 검사 바탕 ' + JSON.stringify({c: C?.c?.length, nb: C?.nb}))) continue;
     // 그 셈의 3곳 = 남은 번 수 큰 차례(같으면 오를 몫 · 번호)
     const pr = C.keep.map(v => v / C.nb), o = [...Array(n).keys()].sort((a, b) => C.keep[b] - C.keep[a] || C.up[b] - C.up[a] || (C.c[a] < C.c[b] ? -1 : 1));
     B(same(o.slice(0, CK7.three).map(i => C.c[i]), T3), k + ' 3곳 = 남은 번 수 큰 차례 ' + JSON.stringify({T3, want: o.slice(0, 3).map(i => C.c[i])}));
     const rnd = rng32(seedOf('check-p7|' + IN.day + '|' + k));
-    const ups = C.lr.map(r => upOf(r, upRuns, rnd)), tolU = 5 * Math.sqrt(0.25 / C.nb + 0.25 / (24 * upRuns)) + 0.002;
-    const keep = keepOf(C.ev, C.cabs, elRuns, rnd), tolK = 5 * Math.sqrt(0.25 / C.nb + 0.25 / elRuns) + 0.002;
+    const ups = C.lr.map(r => upOf(r, upRuns, rnd)), tolU = 5 * Math.sqrt(0.25 / (v2 ? C.mc : C.nb) + 0.25 / (24 * upRuns)) + 0.002;
+    const keep = keepOf(C.ev, C.cabs, nEl, rnd), tolK = 5 * Math.sqrt(0.25 / C.nb + 0.25 / nEl) + 0.002;
     const badU = ups.map((u, i) => [C.c[i], C.up[i], Math.round(u * 1e4) / 1e4]).filter(([, a, b]) => Math.abs(a - b) > tolU);
     const badK = keep.map((u, i) => [C.c[i], Math.round(pr[i] * 1e4) / 1e4, Math.round(u * 1e4) / 1e4]).filter(([, a, b]) => Math.abs(a - b) > tolK);
     B(!badU.length, k + ' 오를 몫 따로 셈 오차 ' + tolU.toFixed(4) + ' 넘음 ' + JSON.stringify(badU).slice(0, 200));
@@ -210,10 +234,10 @@ export async function checkP7({base, browser, check, QUIET = QUIET0, W = '80 ', 
   const J = u => fetchJSON(base + u, u); // 막힘(429 · 5xx · 진짜 사이트 403 · 망 끊김)이면 기다렸다 다시(주문 1213-1951) · 404 같은 보통 답은 바로 Error(주소 + 번호)
   const P = await J('/su/data/su-pick7.json').catch(() => null), IN = await J('/su/data/su-pick7-in.json').catch(() => null);
   const {bad, view} = p7Data(P);
-  check(!bad.length, W + '가) 자료 — 다섯 장날 · 꾀 일곱 · 6억 원 · 하루 1억 2천만 원 · 산 곳마다 같은 돈 · 주 수 · 산 값(3시 바로 전) · 꾀마다 · 모두 · 날마다 · 같은 회사 둘 0 · 3곳 = 산 회사(이 검사가 따로 셈) · 고른 날 ' + (P?.sealed?.length ?? '?'),
+  check(!bad.length, W + '가) 자료 — 장날마다 매주(이번 주 · 다음 고를 날 · 쉬는 날) · 꾀 일곱 · 하루 1억 2천만 원 · 산 곳마다 같은 돈 · 주 수 · 산 값(3시 바로 전) · 꾀마다 · 모두 · 날마다 · 같은 회사 둘 0 · 3곳 = 산 회사(이 검사가 따로 셈) · 고른 날 ' + (P?.sealed?.length ?? '?'),
     JSON.stringify({bad: bad.slice(0, 4), sealed: P?.sealed ?? null}).slice(0, 900));
   const t0 = Date.now(), R2 = view ? p7Redo(P, IN) : {bad: ['자료 꼴'], rows: {}};
-  check(!R2.bad.length, W + '나) 고른 셈 따로 다시 — 꾀마다 11곳 오를 몫(열두 각도 · 닷새 뒤) · 소거(하나씩 여덟 곳 · 증거 일곱) 이 검사의 씨앗으로 · 오차 안 · 3곳(' + (Date.now() - t0) + 'ms)',
+  check(!R2.bad.length, W + '나) 고른 셈 따로 다시 — 꾀마다 후보(첫 판 11곳 · 둘째 판 40곳까지) 오를 몫(열두 각도 · 닷새 뒤) · 소거(하나씩 빼 3곳 · 증거 일곱 · 둘째 판 서른여섯) 이 검사의 씨앗으로 · 오차 안 · 3곳(' + (Date.now() - t0) + 'ms)',
     JSON.stringify({bad: R2.bad.slice(0, 4), rows: Object.fromEntries(Object.entries(R2.rows).map(([k, r]) => [k, {gap: r.gap, mine: r.mine, three: r.three}]))}).slice(0, 900));
   if (!view) return;
   const COL = {up: 'rgb(211, 47, 47)', dn: 'rgb(21, 101, 192)'};
@@ -253,7 +277,7 @@ export async function checkP7({base, browser, check, QUIET = QUIET0, W = '80 ', 
       if (g2.fs < 16.95 || g2.over > 0 || /%/.test(g2.all) || g2.rbBad) why.push('펼친 뒤 17 · 넘침 · % · 빨강 파랑 ' + JSON.stringify({fs: g2.fs, over: g2.over, rb: g2.rbBad}));
       const hit2 = [...screenHits(g2.text), ...ruinHits(g2.text)].map(x => x.word ?? x); if (hit2.length) why.push('펼친 뒤 쓰지 않을 말 ' + JSON.stringify(hit2));
     }
-    check(!why.length, W + width + ' 다) 꾸준 탭 맨 위 「꾀 일곱 새 장부」 한눈에 판 — 첫 칸 · 큰 한 줄(한 일) · 다섯 장날 곧은 선 · 산 돈 · 지금 값 · 번 돈(빨강 늘어남 · 파랑 줄어듦) · 꾀마다 산 회사(누르지 않아도 · 회사마다 번 돈 · 산 값 → 지금) · 작은 접이(48 · 날마다 · 11곳 가운데 남은 3곳) · 고른 길 · 17 · 넘침 0 · % 0',
+    check(!why.length, W + width + ' 다) 꾸준 탭 맨 위 「꾀 일곱 새 장부」 한눈에 판 — 첫 칸 · 큰 한 줄(한 일) · 이번 주 장날 곧은 선 · 산 돈 · 지금 값 · 번 돈(빨강 늘어남 · 파랑 줄어듦) · 꾀마다 산 회사(누르지 않아도 · 회사마다 번 돈 · 산 값 → 지금) · 작은 접이(48 · 날마다 · 후보 가운데 남은 3곳) · 고른 길 · 17 · 넘침 0 · % 0',
       JSON.stringify(why.slice(0, 4)).slice(0, 1200));
     await ctx.close();
   }
