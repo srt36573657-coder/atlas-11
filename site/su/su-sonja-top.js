@@ -8,6 +8,7 @@
 import {h, s} from '/su/su-fig.js';
 import {NAME, josa} from '/next/brand.js';
 import {MEAN_TAG, PM} from '/su/su-sonja-mean.js';
+import {UPD_API, UPD_ME, UPD_DATA, UPD_PIN_LS, UPD_OWNER_LS, UPD_PIN_RE, UPD_LOOK_MS, UPD_T, updState} from '/su/su-update-core.js'; // 업데이트 단추(주문 1214-1007)
 
 export const ART = '/su/su-sonja-hero.svg';
 /** 그림 뜻 한 줄(주문 1116-1313 — 그림마다 맨 위 · 작은 이름표 「그림 뜻」 + 큰 쉬운 글) · 그림 안 맨 위면 tag = 'figcaption' */
@@ -71,12 +72,67 @@ export function topBar(o = {}) { // o.lang === false = 「왜 사?」 질문 쪽
 /** 맨 위 도구 줄 — 「글씨 크게」 · 「읽어 주기」(주문 1130-0209 · 사장님 2026-11-30(서울) 02:09 「어」 — 「⋯」 안에 숨어 있던 두 단추를 맨 위로 · 잡스 판 서른여섯 18번 숨은 단추)
  *  머리 줄 바로 아래 한 줄(머리 줄은 한 줄 그대로 · 검사 ㉜ 72 안) · 모든 쪽 같은 판 · 본문 밖(첫 쪽 본문 누르는 곳 열 개 안 그대로 · 주문 1129-2304)
  *  「왜 사?」 물음 쪽은 첫 화면에 답이 다 보여야 해서 뺌(주문 1120-0001 · su-sonja-why.js) · 먼저 칠하는 판(index.html)도 같은 꼴 */
-export const TOOLS_LABEL = '보기 도구 — 글씨 크게 · 읽어 주기';
+export const TOOLS_LABEL = '보기 도구 — 글씨 크게 · 읽어 주기 · 업데이트';
 export function toolBar() {
   const big = bigText(h('button', {class: 'sj-tb sj-bigtext', type: 'button', 'aria-label': '글씨 크게', text: '글씨 크게'}));
   const say = h('button', {class: 'sj-tb sj-saytop', type: 'button', 'aria-label': '읽어 주기', text: '읽어 주기'});
   say.addEventListener('click', () => (document.querySelector('#su .sj-dock .sj-listen') ?? sayBtn()).click()); // 쪽 끝 이야기 막대의 듣기를 대신 누름(주문 1119-2026) · 막대가 없는 쪽은 같은 읽기를 바로
-  return h('div', {class: 'sj-tbar', role: 'group', 'aria-label': TOOLS_LABEL}, big, say);
+  return h('div', {class: 'sj-tbar', role: 'group', 'aria-label': TOOLS_LABEL}, big, say, ...updBar());
+}
+/** 이 쪽(문서)을 연 때 — 「다 됐어요」 뒤에 「새로 열면 새 값이 보여요」를 붙일지 */
+const PAGE_AT = Date.now();
+/** 업데이트 단추(주문 1214-1007 · 사장님 2026-12-14(서울) 10:07 · 10:18 「응」) — 도구 줄 셋째 단추 · 비번 칸 · 모습 줄(셈은 su-update-core.js)
+ *  · 누르면: 비번(오늘 단추와 같은 PIN_LS)이 든 휴대폰이면 바로 /api/su-view/update 에 누른 때를 적음 · 없으면 비번 칸(숫자 네 자리 · /api/su-view/me 로 맞대 봄 · 맞으면 이 휴대폰에 남김)
+ *  · 모습 줄(하는 중 · 다 됐어요와 때 · 한 번 더)은 비번이 든 휴대폰에서만 — 다른 사람 화면은 단추만(첫 쪽 길이 그대로) · 하는 중이면 1분마다 다시 봄
+ *  · 깃허브 열쇠는 사이트에 없음 — 깃허브 작업이 5분마다 읽어 지금 시장 받기 → 올리기(scripts/atlas11/next/su_update.mjs) */
+function updBar() {
+  const upd = h('button', {class: 'sj-tb sj-upd', type: 'button', 'aria-label': UPD_T.aria, text: UPD_T.btn});
+  const say = h('p', {class: 'sj-updst', 'aria-live': 'polite', hidden: true});
+  const inp = h('input', {class: 'sj-updk', type: 'password', inputmode: 'numeric', pattern: '[0-9]*', maxlength: '4', autocomplete: 'off', enterkeyhint: 'done', 'aria-label': UPD_T.keyIn, placeholder: UPD_T.keyIn}); // 숫자 자판 · 네 자리까지
+  const go = h('button', {class: 'sj-updkb', type: 'button', text: UPD_T.keyGo});
+  const box = h('div', {class: 'sj-updkr', hidden: true}, inp, go);
+  let mem = null, timer = 0;
+  const pin = () => { if (mem) return mem; try { const p = localStorage.getItem(UPD_PIN_LS); return UPD_PIN_RE.test(p ?? '') ? p : null; } catch { return null; } };
+  const key = () => { try { return localStorage.getItem(UPD_OWNER_LS) || null; } catch { return null; } };
+  const forget = () => { mem = null; try { localStorage.removeItem(UPD_PIN_LS); } catch { /* 저장소 없음 */ } };
+  const tell = t => { say.textContent = t ?? ''; say.hidden = !t; };
+  const heads = () => { const p = pin(), k = key(); return {...(p ? {'x-atlas-pin': p} : {}), ...(k ? {'x-atlas-owner': k} : {})}; };
+  const look = async () => { // 누른 때(서버) · 실린 것(화면 자료) → 모습
+    clearTimeout(timer);
+    let asked = null, dep = null;
+    try { const r = await fetch(UPD_API, {cache: 'no-store'}); if (r.ok) asked = (await r.json())?.asked ?? null; } catch { /* 못 읽으면 보일 것 없음 */ }
+    try { const r = await fetch(UPD_DATA + '?t=' + Date.now(), {cache: 'no-store'}); if (r.ok) dep = await r.json(); } catch { /* 실린 것 없음 */ }
+    const v = updState(asked, dep, Date.now(), PAGE_AT);
+    upd.dataset.st = v.state; tell(v.text);
+    if (v.state === 'run' && upd.isConnected !== false) timer = setTimeout(look, UPD_LOOK_MS);
+  };
+  const send = async () => {
+    upd.disabled = true;
+    try {
+      const r = await fetch(UPD_API, {method: 'POST', cache: 'no-store', headers: heads()});
+      if (r.status === 200) { const j = await r.json(); upd.dataset.st = 'run'; tell(j?.again ? UPD_T.again : UPD_T.sent); clearTimeout(timer); timer = setTimeout(look, UPD_LOOK_MS); }
+      else if (r.status === 403) { forget(); box.hidden = false; tell(UPD_T.keyBad); }
+      else tell(UPD_T.fail);
+    } catch { tell(UPD_T.fail); }
+    upd.disabled = false;
+  };
+  upd.addEventListener('click', () => { if (pin() || key()) send(); else { box.hidden = false; tell(UPD_T.keySay); inp.focus(); } });
+  inp.addEventListener('input', () => { const v = inp.value.replace(/\D/g, '').slice(0, 4); if (v !== inp.value) inp.value = v; }); // 숫자만 · 네 자리까지
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go.click(); } }); // 자판의 「완료」로도 넣음
+  go.addEventListener('click', async () => {
+    const k = inp.value.replace(/\D/g, '');
+    if (!UPD_PIN_RE.test(k)) { tell(UPD_T.keySay); return; }
+    go.disabled = true;
+    try {
+      const r = await fetch(UPD_ME, {cache: 'no-store', headers: {'x-atlas-pin': k}});
+      if (r.status === 200) { mem = k; try { localStorage.setItem(UPD_PIN_LS, k); } catch { /* 저장소 없음 — 이 쪽을 여는 동안만 */ } inp.value = ''; box.hidden = true; go.disabled = false; await send(); return; }
+      if (r.status === 403) inp.value = ''; // 틀리면 칸을 비움(오늘 단추 비번 칸과 같음)
+      tell(r.status === 403 ? UPD_T.keyBad : UPD_T.keyNo);
+    } catch { tell(UPD_T.keyNo); }
+    go.disabled = false;
+  });
+  if (pin() || key()) look(); // 비번이 든 휴대폰만 모습을 봄
+  return [upd, box, say];
 }
 /** 말 고르기 탭(주문 1127-2320 · 사장님 23:20 「영어 번역판으로도 상단에 탭을 만들어서」) — 고른 말은 이 휴대폰에 기억 · 누르면 다시 그림 */
 const langNow = () => { try { const q = new URLSearchParams(location.search).get('hl'); if (q === 'en' || q === 'ko') return q; } catch { /* 주소 */ } try { if (localStorage.getItem('su-lang') === 'en') return 'en'; } catch { /* 저장소 없음 */ } return 'ko'; };

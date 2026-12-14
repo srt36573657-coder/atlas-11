@@ -2448,6 +2448,15 @@ html.sj-on #su > .sj-top:has(+ .sj-tbar) { border-bottom: 0; }
 html.sj-on #su > .sj-tbar > .sj-tb { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 48px; padding: 0 16px; border: 1.5px solid #D1D1D6; border-radius: 999px; background: #F2F2F7; color: var(--j4-ink, #1D1D1F); font: inherit; font-size: var(--j4-small, 1.0625rem); font-weight: 600; line-height: 1.2; cursor: pointer; }
 html.sj-on #su > .sj-tbar > .sj-tb[aria-pressed="true"] { background: #FFFFFF; border-color: var(--j4-ink, #1D1D1F); box-shadow: inset 0 0 0 1px var(--j4-ink, #1D1D1F); }
 html.sj-on #su > .sj-tbar > .sj-tb:focus-visible { outline: 3px solid var(--j4-dn, #1565C0); outline-offset: 2px; }
+/* 업데이트 단추(주문 1214-1007) — 도구 줄 셋째 단추 · 비번 칸 · 모습 줄(비번이 든 휴대폰만 · 줄을 바꿔 아래 한 줄) · 세 단추는 390 · 360 · 320 에서도 한 줄(좁으면 안 여백을 줄임) */
+html.sj-on #su > .sj-tbar > .sj-updkr { display: flex; flex-basis: 100%; gap: 8px; align-items: center; }
+html.sj-on #su > .sj-tbar > .sj-updkr[hidden], html.sj-on #su > .sj-tbar > .sj-updst[hidden] { display: none; }
+html.sj-on #su > .sj-tbar > .sj-updkr > .sj-updk { box-sizing: border-box; min-height: 48px; width: 8.5em; max-width: 50%; padding: 0 14px; border: 1.5px solid #D1D1D6; border-radius: 12px; background: #FFFFFF; color: var(--j4-ink, #1D1D1F); font: inherit; font-size: var(--j4-small, 1.0625rem); }
+html.sj-on #su > .sj-tbar > .sj-updkr > .sj-updkb { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 48px; padding: 0 16px; border: 1.5px solid #D1D1D6; border-radius: 999px; background: #F2F2F7; color: var(--j4-ink, #1D1D1F); font: inherit; font-size: var(--j4-small, 1.0625rem); font-weight: 600; line-height: 1.2; cursor: pointer; }
+html.sj-on #su > .sj-tbar > .sj-updst { flex-basis: 100%; margin: 0; font-size: var(--j4-small, 1.0625rem); line-height: 1.45; color: #636366; }
+html.sj-on #su > .sj-tbar > .sj-upd[disabled], html.sj-on #su > .sj-tbar > .sj-updkr > .sj-updkb[disabled] { opacity: .6; cursor: default; }
+@media (max-width: 380px) { html.sj-on #su > .sj-tbar > .sj-tb { padding: 0 12px; } }
+@media (max-width: 345px) { html.sj-on #su > .sj-tbar { gap: 6px; } html.sj-on #su > .sj-tbar > .sj-tb { padding: 0 9px; } }
 
 /* ── 주문 1129-1955 꾀 탭 — 형세 · 서른여섯 꾀 ── */
 /* ── 꾀 탭(#/k) — 첫 쪽에서 옮겨 온 형세 칸(주문 1129-1955) ──

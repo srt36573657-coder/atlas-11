@@ -1,0 +1,74 @@
+name: atlas11-su-update
+run-name: 업데이트 단추 살피기 · ${{ github.event_name == 'schedule' && '예약' || github.actor }}
+# 주문 1214-1007 · 사장님 2026-12-14(서울) 10:07 「업데이트 버튼을 맨 상단에 제가 만들어 줘. 그러면 그 그 업데이트 버튼을면 손자병법에서 업데이트 해야 되는 게 다 업데이트 될 수 있도록 해.」
+#   · 10:18 「응」 — docs/design/update-2026-12-14/order-1007.txt
+# 하는 일: 5분마다 사이트의 열쇠 없는 읽기(GET https://aaa7377.com/api/su-view/update)로 「업데이트」 단추를 새로 눌렀나 봄(scripts/atlas11/next/su_update.mjs)
+#   → 새로 눌렀으면 맡은 표시를 저장소에 넣고(reports/atlas11/su-update/last.json)
+#   → 장날 한국 08:55 ~ 16:10 = 「지금 시장 받기」(atlas11-su-now · ask = 누른 때 — 값을 적을 때 「다 받음」도 적고 곧이어 aaa7377.com 올리기를 누름)
+#   → 그 밖 = 받을 값이 없어 「aaa7377.com 올리기」(atlas11-site)만
+#   깃허브 열쇠는 사이트에 없음(사장님 말씀 「깃허브 열쇠는 사이트에 두지 마라」) — 사이트는 누른 때만 적고 이 작업이 읽어 감
+#   공개 저장소라 5분마다 돌아도 돈이 들지 않음 · 정각은 붐벼서 2분부터 5분마다
+# 시험: 손으로 누를 때 test_ask 에 누른 때(ISO · 예 2026-12-14T03:00:00.000Z)를 넣으면 사이트 대신 그 때로 한 번 돎
+on:
+  schedule:
+    - cron: '2-59/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      test_ask:
+        description: '시험용 — 누른 때(ISO). 비우면 사이트에서 읽음'
+        required: false
+        default: ''
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: atlas11-su-update
+  cancel-in-progress: false
+jobs:
+  look:
+    name: 업데이트 단추 살피기
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: Asia/Seoul
+    steps:
+      - name: 저장소 받기
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 노드 준비
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 단추를 새로 눌렀나 보기 · 맡기
+        id: look
+        env:
+          TEST_ASK: ${{ inputs.test_ask }}
+        run: node scripts/atlas11/next/su_update.mjs --site https://aaa7377.com --gh-out "$GITHUB_OUTPUT"
+      - name: 맡은 표시 넣기
+        if: steps.look.outputs.act == 'now' || steps.look.outputs.act == 'site'
+        shell: bash
+        env:
+          ASK: ${{ steps.look.outputs.ask }}
+        run: |
+          git config user.name atlas11-bot
+          git config user.email atlas11-bot@users.noreply.github.com
+          git add reports/atlas11/su-update/
+          if git diff --cached --quiet; then echo "넣을 것 없음"; exit 0; fi
+          git commit -q -m "atlas11 업데이트 단추 맡음 $ASK [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -q && git push -q; then exit 0; fi
+            sleep $((i * 5))
+          done
+          echo "::error::맡은 표시 넣기 실패"; exit 1
+      - name: 지금 시장 받기 누르기(장날 08:55 ~ 16:10)
+        if: steps.look.outputs.act == 'now'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASK: ${{ steps.look.outputs.ask }}
+        run: gh workflow run atlas11-su-now.yml --ref main -f ask="$ASK"
+      - name: aaa7377.com 올리기 누르기(장이 아닐 때)
+        if: steps.look.outputs.act == 'site'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run atlas11-site.yml --ref main -f reason="업데이트 단추 $(date +%H:%M)"

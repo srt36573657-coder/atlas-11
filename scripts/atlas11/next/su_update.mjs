@@ -1,0 +1,112 @@
+#!/usr/bin/env node
+/**
+ * 업데이트 단추 — 깃허브 쪽 셈 한 곳(주문 1214-1007 · 사장님 2026-12-14(서울) 10:07 「업데이트 버튼을 맨 상단에 제가 만들어 줘. 그러면 그 그 업데이트 버튼을면 손자병법에서 업데이트 해야 되는 게
+ *   다 업데이트 될 수 있도록 해.」 · 10:18 「응」 — docs/design/update-2026-12-14/order-1007.txt)
+ *   ① 사이트 맨 위 도구 줄 「업데이트」(사장님 비번) → 넷리파이 저장소에 「누른 때」(asked)만 적음(lib/atlas11/su-view.mjs · 깃허브 열쇠는 사이트에 없음)
+ *   ② 깃허브 작업 atlas11-su-update(5분마다)가 열쇠 없는 읽기(GET /api/su-view/update)로 보고(이 파일 살피기) 새로 누른 것이면 맡음(claim)
+ *      → 장날 08:55 ~ 16:10 이면 「지금 시장 받기」(atlas11-su-now · ask) · 그 밖이면 받을 값이 없어 「aaa7377.com 올리기」만
+ *   ③ 지금 시장 받기가 값을 적을 때 「다 받음」(--done · asked)을 같이 적음 → 곧이어 그 작업이 누르는 올리기(package.mjs → suUpdateBuild)가
+ *      화면 자료 su/data/update.json 에 {asked, built} — 화면(site/su/su-update-core.js)이 「다 됐어요」와 때를 보임
+ * 쓰는 것: reports/atlas11/su-update/last.json — {schema, claimed, claimedAt, tries, how, asked, doneAt}(살피기 · 지금 시장 받기만 씀)
+ *         reports/atlas11/su-update/built.json — {schema, asked, built}(올리기만 씀 — 「다 받음」이 처음 실린 때 · 쓰는 이가 달라 커밋이 부딪히지 않음)
+ *   node scripts/atlas11/next/su_update.mjs --site https://aaa7377.com [--gh-out FILE] [--root DIR] [--now ISO]   살피기 · 맡기(시험용 누른 때는 환경 TEST_ASK)
+ *   node scripts/atlas11/next/su_update.mjs --done <누른 때 ISO> [--root DIR] [--now ISO]                        다 받음(지금 시장 받기)
+ * 시험 tests/atlas11/su-update.test.mjs · 지키는 것: 비밀 값 없음(읽기는 열쇠 없는 GET) · 앞날을 맞히지 않음 · 사고팔기를 권하지 않음
+ */
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {fetchJSON} from './net.mjs';
+
+export const SCHEMA = 'su-update-1';
+export const FILE = 'reports/atlas11/su-update/last.json';
+export const FILE_BUILT = 'reports/atlas11/su-update/built.json';
+/** 맡은 뒤 30분이 지나도 「다 받음」이 없으면 같은 길로 한 번 더(지금 시장 받기가 같은 차례의 다른 일에 밀려 지워진 때 — 차례에 기다리는 일은 하나뿐) · 모두 두 번까지 */
+export const RETRY_MS = 30 * 60e3;
+export const TRIES = 2;
+/** 지금 시장 받기를 누르는 때 — 장날(월 ~ 금) 한국 08:55 ~ 16:10 · 그 밖에는 화면만 다시 올림 */
+export const MARKET = Object.freeze({from: '08:55', to: '16:10'});
+const ISO_Z = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/;
+export const isAsk = x => typeof x === 'string' && ISO_Z.test(x) && Number.isFinite(Date.parse(x));
+const KST = 9 * 3600e3;
+/** 한국 때 — {wd: 0(일) ~ 6(토), hm: 'HH:MM', day} */
+export function seoul(ms) {
+  const d = new Date(ms + KST);
+  return {wd: d.getUTCDay(), hm: String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0'), day: d.toISOString().slice(0, 10)};
+}
+export const marketTime = ms => { const t = seoul(ms); return t.wd >= 1 && t.wd <= 5 && t.hm >= MARKET.from && t.hm <= MARKET.to; };
+/** 적어 둔 것 다듬기(깨진 칸은 null) */
+export function cleanLast(x) {
+  const o = x && typeof x === 'object' ? x : {};
+  return {schema: SCHEMA, claimed: isAsk(o.claimed) ? o.claimed : null, claimedAt: isAsk(o.claimedAt) ? o.claimedAt : null, tries: Number.isInteger(o.tries) && o.tries > 0 ? o.tries : 0,
+    how: o.how === 'now' || o.how === 'site' ? o.how : null, asked: isAsk(o.asked) ? o.asked : null, doneAt: isAsk(o.doneAt) ? o.doneAt : null};
+}
+export const cleanBuilt = x => ({schema: SCHEMA, asked: isAsk(x?.asked) ? x.asked : null, built: isAsk(x?.built) ? x.built : null});
+const msOf = x => (x ? Date.parse(x) : -Infinity);
+/**
+ * 살피기 — 누른 때(ask) · 적어 둔 것(last) · 지금(now · ms) → {act: 'none' | 'now' | 'site', why, last(새로 적을 것)}
+ *   · 누른 것 없음 · 「다 받음」이 더 새것이면 none
+ *   · 이미 맡음(claimed ≥ ask): 맡은 뒤 30분 넘게 「다 받음」이 없고 두 번 안이면 같은 길로 한 번 더 · 아니면 none(하는 중)
+ *   · 새로 누름 → 맡음(장날 08:55 ~ 16:10 = now · 그 밖 = site — site 는 받을 값이 없어 맡을 때 「다 받음」도 같이 적음)
+ */
+export function decide(ask, last0, now) {
+  const last = cleanLast(last0), iso = new Date(now).toISOString();
+  if (!isAsk(ask)) return {act: 'none', why: '누른 것 없음', last};
+  if (msOf(last.asked) >= msOf(ask)) return {act: 'none', why: '다 받음', last};
+  const siteDone = how => (how === 'site' ? {asked: ask, doneAt: iso} : {});
+  if (msOf(last.claimed) >= msOf(ask)) {
+    if (now - msOf(last.claimedAt) > RETRY_MS && last.tries < TRIES && last.how) return {act: last.how, why: '한 번 더(맡은 뒤 30분 넘게 다 받음 없음)', last: {...last, claimedAt: iso, tries: last.tries + 1, ...siteDone(last.how)}};
+    return {act: 'none', why: '맡아서 하는 중', last};
+  }
+  const how = marketTime(now) ? 'now' : 'site';
+  return {act: how, why: '새로 누름', last: {...last, claimed: ask, claimedAt: iso, tries: 1, how, ...siteDone(how)}};
+}
+/** 다 받음(지금 시장 받기가 값을 적을 때) — 더 옛 누름이면 그대로 */
+export function done(last0, ask, now) {
+  const last = cleanLast(last0);
+  if (!isAsk(ask) || msOf(last.asked) >= msOf(ask)) return last;
+  return {...last, asked: ask, doneAt: new Date(now).toISOString()};
+}
+/** 올릴 때 — 화면 자료 {schema, asked, built} · 「다 받음」이 처음 실린 때(built)를 적어 둠(같은 「다 받음」이면 다음 올리기부터 그대로) */
+export function build(last0, built0, now) {
+  const last = cleanLast(last0), b0 = cleanBuilt(built0);
+  const b = last.asked && b0.asked !== last.asked ? {schema: SCHEMA, asked: last.asked, built: new Date(now).toISOString()} : b0;
+  return {built: b, view: {schema: SCHEMA, asked: last.asked, built: last.asked && b.asked === last.asked ? b.built : null}};
+}
+const readJ = async f => { try { return JSON.parse(await fs.readFile(f, 'utf8')); } catch { return null; } };
+const writeJ = async (f, o) => { await fs.mkdir(path.dirname(f), {recursive: true}); await fs.writeFile(f, JSON.stringify(o, null, 1) + '\n'); };
+export const readLast = async root => cleanLast(await readJ(path.join(root, FILE)));
+export const writeLast = (root, last) => writeJ(path.join(root, FILE), cleanLast(last));
+export const readBuilt = async root => cleanBuilt(await readJ(path.join(root, FILE_BUILT)));
+/** package.mjs 가 부름 — dist/su/data/update.json 을 씀 · 「다 받음」이 처음 실리면 built.json 을 적음(올리기 작업이 reports/ 를 넣음) */
+export async function suUpdateBuild({rootDir, dist, now = Date.now()}) {
+  const b0 = await readBuilt(rootDir), {built, view} = build(await readLast(rootDir), b0, now);
+  if (built.asked !== b0.asked || built.built !== b0.built) await writeJ(path.join(rootDir, FILE_BUILT), built);
+  await fs.mkdir(path.join(dist, 'su/data'), {recursive: true});
+  await fs.writeFile(path.join(dist, 'su/data/update.json'), JSON.stringify(view) + '\n');
+  return view;
+}
+
+const arg = (name, argv = process.argv) => { const i = argv.indexOf(name); return i < 0 ? null : argv[i + 1]; };
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const root = arg('--root') ?? process.cwd(), nowArg = arg('--now'), now = nowArg ? Date.parse(nowArg) : Date.now();
+  if (!Number.isFinite(now)) { console.error('--now 가 때가 아님'); process.exit(2); }
+  if (arg('--done') != null) { // 지금 시장 받기 — 「다 받음」
+    const ask = arg('--done'); if (!isAsk(ask)) { console.error('--done 누른 때가 ISO 가 아님'); process.exit(2); }
+    const last = done(await readLast(root), ask, now); await writeLast(root, last);
+    console.log(`업데이트 단추 — 다 받음 ${last.asked}`);
+    process.exit(0);
+  }
+  const test = process.env.TEST_ASK || '', site = (arg('--site') ?? 'https://aaa7377.com').replace(/\/$/, '');
+  let ask = null, src = '사이트';
+  if (test) { if (!isAsk(test)) { console.error('TEST_ASK 가 ISO 가 아님'); process.exit(2); } ask = test; src = '시험'; }
+  else {
+    try { const j = await fetchJSON(site + '/api/su-view/update', '/api/su-view/update', {tries: 4, budget: 60000}); ask = isAsk(j?.asked) ? j.asked : null; }
+    catch (e) { console.log(`::warning::업데이트 단추 — 사이트를 읽지 못함(다음 5분에 다시) · ${String(e?.message ?? e).slice(0, 120)}`); ask = null; src = '사이트(못 읽음)'; }
+  }
+  const r = decide(ask, await readLast(root), now);
+  if (r.act !== 'none') await writeLast(root, r.last);
+  console.log(`업데이트 단추 — ${src} 누른 때 ${ask ?? '없음'} · ${r.why} · ${r.act}`);
+  const gh = arg('--gh-out');
+  if (gh) await fs.appendFile(gh, `act=${r.act}\nask=${r.act === 'none' ? '' : ask}\n`);
+}

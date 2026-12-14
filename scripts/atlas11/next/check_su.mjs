@@ -2911,7 +2911,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
     W + '꾀 탭 — 형세 칸이 차례 몸 바로 아래 · ' + (ok52 ? '꾀 칸(꾀 셋 · 「서른여섯 꾀 모두 보기」) → 「여러 꾀가 고른 회사」' : '꾀 칸 자료가 없는 날은 꾀 칸 0 · 형세 → 「여러 꾀가 고른 회사」') + ' · 꾀 서른여섯 줄 그대로 · 오류 0(첫 쪽에서 옮김 · 지우지 않음 · 주문 1129-1955)', JSON.stringify({...k, ok52, errs: errs.slice(0, 2)}).slice(0, 500));
   await ctx.close();
 }
-{ // 53 주문 1130-0209(사장님 2026-11-30(서울) 02:09 「어」 — 「⋯」 안에 숨어 있던 「글씨 크게」 · 「읽어 주기」를 맨 위로 · 잡스 판 서른여섯 18번)
+{ // 53 주문 1130-0209(사장님 2026-11-30(서울) 02:09 「어」 — 「⋯」 안에 숨어 있던 「글씨 크게」 · 「읽어 주기」를 맨 위로 · 잡스 판 서른여섯 18번) · 셋째 「업데이트」(주문 1214-1007 · 81 이 따로 잼)
   //   첫 쪽 · 꾀 탭 · 기록: 머리 줄 바로 아래 도구 줄(div.sj-tbar) — 단추 둘(글씨 크게 · 읽어 주기 · 48 넘게 · 17) · 머리 줄은 한 줄 그대로(72 안) · 「⋯」 안에는 찾기 · 천사만
   //   「글씨 크게」를 누르면 한 단 크게(html.su-lg · 눌림 표시) · 다시 누르면 그대로 · 「왜 사?」 물음 쪽은 첫 화면에 답이 다 보여야 해서 도구 줄 없음(주문 1120-0001)
   const W = '53 ';
@@ -2927,8 +2927,8 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
         menu: [...document.querySelectorAll('#su > header.sj-top details.sj-menu .sj-tools > *')].map(e => (e.textContent ?? '').replace(/\s+/g, '').trim()), menuOld: document.querySelectorAll('#su > header.sj-top details.sj-menu .sj-bigtext, #su > header.sj-top details.sj-menu .sj-saytop').length,
         over: document.documentElement.scrollWidth - innerWidth};
     });
-    check(v.bar && v.after && v.n === 1 && v.bs.length === 2 && v.bs[0].t === '글씨 크게' && v.bs[1].t === '읽어 주기' && v.bs.every(b => b.w >= 47.5 && b.h >= 47.5 && b.fs >= 16.95) && v.topH <= 72 && v.menuOld === 0 && JSON.stringify(v.menu) === JSON.stringify(['찾기', '천사↗']) && v.over <= 0,
-      W + hash + ' 머리 줄 바로 아래 도구 줄 — 「글씨 크게」 · 「읽어 주기」(48 넘게 · 17) · 머리 줄 한 줄(72 안) · 「⋯」 안은 찾기 · 천사만(주문 1130-0209)', JSON.stringify(v).slice(0, 400));
+    check(v.bar && v.after && v.n === 1 && v.bs.length === 3 && v.bs[0].t === '글씨 크게' && v.bs[1].t === '읽어 주기' && v.bs[2].t === '업데이트' && v.bs.every(b => b.w >= 47.5 && b.h >= 47.5 && b.fs >= 16.95) && v.topH <= 72 && v.menuOld === 0 && JSON.stringify(v.menu) === JSON.stringify(['찾기', '천사↗']) && v.over <= 0,
+      W + hash + ' 머리 줄 바로 아래 도구 줄 — 「글씨 크게」 · 「읽어 주기」 · 「업데이트」(주문 1214-1007 · 48 넘게 · 17) · 머리 줄 한 줄(72 안) · 「⋯」 안은 찾기 · 천사만(주문 1130-0209)', JSON.stringify(v).slice(0, 400));
   }
   await open(p, '#/'); await p.waitForTimeout(400);
   const lg0 = await p.evaluate(() => document.documentElement.classList.contains('su-lg'));
@@ -5254,6 +5254,58 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   //   나) 고른 셈 따로 다시 — su/data/su-pick7-in.json 으로 꾀마다 11곳 오를 몫(열두 각도) · 소거(하나씩 여덟 곳)를 이 검사의 씨앗으로 · 오차 안 · 3곳
   //   다) 화면 — 꾸준 탭 맨 위 칸(390 · 320 · 이 검사가 만든 글 · 빨강 파랑 · 17 · 48 · 넘침 · %) · 라) 영어판 한국어 0(회사 이름 빼고)
   await checkP7({base, browser, check, QUIET, W: '80 ', BG}); // BG = 서버 막힘 지킴(같은 것 · 주문 1213-2359)
+}
+{ // 81 업데이트 단추(주문 1214-1007 · 사장님 2026-12-14(서울) 10:07 「업데이트 버튼을 맨 상단에 제가 만들어 줘. 그러면 그 그 업데이트 버튼을면 손자병법에서 업데이트 해야 되는 게 다 업데이트 될 수 있도록 해.」 · 10:18 「응」)
+  //   — docs/design/update-2026-12-14/order-1007.txt · 화면 셈 site/su/su-update-core.js · 서버 lib/atlas11/su-view.mjs /api/su-view/update · 깃허브 쪽 scripts/atlas11/next/su_update.mjs
+  //   가) 390 · 360 · 320: 도구 줄 셋째 단추 「업데이트」 · 세 단추 한 줄(같은 높이) · 48 · 17 · 넘침 0 · 비번 칸 · 모습 줄은 숨김(비번 없는 휴대폰 — 첫 쪽 길이 그대로)
+  //   나) 비번 없이 누르면 비번 칸(숫자 자판 · 네 자리 · 48) · 「숫자 네 자리 비번을 넣어 주세요.」 · 누른 때 읽기(GET /api/su-view/update · 누구나 · 누른 때만)
+  //   다) 시험 서버만(진짜 사이트에서는 누르지 않음): 틀린 비번 → 「비번이 달라요.」 · 시험 비번 → 누른 때 적힘 · 「업데이트를 시작했어요.」 · 이 휴대폰에 비번 · 실린 것이 같은 누른 때면 「다 됐어요 · 때」
+  //   라) 영어판 단추 「Update」 · 한국어 0
+  const W = '81 ', LOCAL = /^http:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/.test(base), TPIN = process.env.ATLAS_DEV_VIEW_PIN || (LOCAL ? '2468' : null);
+  const SAY = {key: '숫자 네 자리 비번을 넣어 주세요.', bad: '비번이 달라요. 다시 넣어 주세요.', sent: '업데이트를 시작했어요. 이십 분쯤 걸려요.', again: '조금 전에 눌렀어요. 이십 분쯤 걸려요.'};
+  for (const [w, hh] of [[390, 844], [360, 740], [320, 640]]) {
+    const ctx = await browser.newContext({viewport: {width: w, height: hh}, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul'});
+    await QUIET(ctx);
+    const p = await ctx.newPage(), errs = []; p.on('pageerror', e => { if (!BG.holdErr(e)) errs.push(String(e?.message ?? e).slice(0, 200)); });
+    await open(p, '#/'); await p.waitForSelector('#su > div.sj-tbar > button.sj-upd', {timeout: 15000}).catch(() => {});
+    const v = await p.evaluate(() => {
+      const bar = document.querySelector('#su > div.sj-tbar'), bs = bar ? [...bar.querySelectorAll(':scope > button.sj-tb')] : [], u = bar?.querySelector(':scope > button.sj-upd');
+      const box = e => { if (!e) return null; const r = e.getBoundingClientRect(), st = getComputedStyle(e); return {t: (e.textContent ?? '').trim(), top: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), fs: parseFloat(st.fontSize), shown: st.display !== 'none' && r.height > 0}; };
+      return {n: bs.length, idx: u ? bs.indexOf(u) : -1, bs: bs.map(box), kbox: box(bar?.querySelector(':scope > .sj-updkr')), say: box(bar?.querySelector(':scope > .sj-updst')), aria: u?.getAttribute('aria-label') ?? '', over: document.documentElement.scrollWidth - innerWidth};
+    });
+    check(v.n === 3 && v.idx === 2 && v.bs[2].t === '업데이트' && v.aria === '업데이트 — 손자병법 값과 화면을 새로' && v.bs.every(b => b.h >= 47.5 && b.w >= 47.5 && b.fs >= 16.95 && b.top === v.bs[0].top) && v.kbox && !v.kbox.shown && v.say && !v.say.shown && v.over <= 0,
+      W + `가) ${w} 도구 줄 셋째 단추 「업데이트」 — 세 단추 한 줄 · 48 · 17 · 넘침 0 · 비번 칸 · 모습 줄 숨김(비번 없는 휴대폰)`, JSON.stringify(v).slice(0, 400));
+    if (w === 390) {
+      await p.click('#su > div.sj-tbar > button.sj-upd');
+      const k = await p.evaluate(() => { const bar = document.querySelector('#su > div.sj-tbar'), b = bar?.querySelector(':scope > .sj-updkr'), i = b?.querySelector('input.sj-updk'), g = b?.querySelector('button.sj-updkb'), s = bar?.querySelector(':scope > .sj-updst');
+        const hh = e => Math.round(e?.getBoundingClientRect().height ?? 0); return {shown: !!b && getComputedStyle(b).display !== 'none', type: i?.type, mode: i?.getAttribute('inputmode'), max: i?.getAttribute('maxlength'), ih: hh(i), gh: hh(g), g: (g?.textContent ?? '').trim(), say: s && !s.hidden ? (s.textContent ?? '').trim() : null, fs: i ? parseFloat(getComputedStyle(i).fontSize) : 0}; });
+      const g0 = await fetch(base + '/api/su-view/update', {cache: 'no-store'}).then(async r => ({st: r.status, j: await r.json().catch(() => null)})).catch(() => ({st: 0, j: null}));
+      check(k.shown && k.type === 'password' && k.mode === 'numeric' && k.max === '4' && k.ih >= 47.5 && k.gh >= 47.5 && k.fs >= 16.95 && k.g === '비번 넣기' && k.say === SAY.key && g0.st === 200 && g0.j && JSON.stringify(Object.keys(g0.j).sort()) === JSON.stringify(['asked', 'now', 'schema']) && (g0.j.asked === null || typeof g0.j.asked === 'string'),
+        W + '나) 비번 없이 누르면 비번 칸(숫자 자판 · 네 자리 · 48 · 17) · 「숫자 네 자리 비번을 넣어 주세요.」 · 누른 때 읽기는 누구나(누른 때만)', JSON.stringify({k, g0}).slice(0, 400));
+      if (TPIN) { // 다) 시험 서버만 — 진짜 사이트에서는 누르지 않음(진짜 비번은 이 검사에 없음)
+        await p.fill('#su > div.sj-tbar input.sj-updk', '1111'); await p.click('#su > div.sj-tbar button.sj-updkb'); await p.waitForTimeout(500);
+        const bad = await p.evaluate(() => ({say: (document.querySelector('#su > div.sj-tbar > .sj-updst')?.textContent ?? '').trim(), val: document.querySelector('#su > div.sj-tbar input.sj-updk')?.value, ls: (() => { try { return localStorage.getItem('atlas11:su:pin'); } catch { return 'x'; } })()}));
+        const t0 = Date.now();
+        await p.fill('#su > div.sj-tbar input.sj-updk', TPIN); await p.click('#su > div.sj-tbar button.sj-updkb'); await p.waitForTimeout(800);
+        const ok = await p.evaluate(() => { const bar = document.querySelector('#su > div.sj-tbar'); return {say: (bar?.querySelector(':scope > .sj-updst')?.textContent ?? '').trim(), st: bar?.querySelector(':scope > button.sj-upd')?.dataset.st ?? '', box: getComputedStyle(bar.querySelector(':scope > .sj-updkr')).display, ls: (() => { try { return !!localStorage.getItem('atlas11:su:pin'); } catch { return false; } })()}; });
+        const g1 = await fetch(base + '/api/su-view/update', {cache: 'no-store'}).then(r => r.json()).catch(() => null), asked = g1?.asked ?? null, am = asked ? Date.parse(asked) : NaN;
+        check(bad.say === SAY.bad && bad.val === '' && !bad.ls && (ok.say === SAY.sent || ok.say === SAY.again) && ok.st === 'run' && ok.box === 'none' && ok.ls && Number.isFinite(am) && am >= t0 - 4 * 60e3 && am <= Date.now() + 1000,
+          W + '다) 시험 서버 — 틀린 비번은 「비번이 달라요.」(칸 비움 · 남기지 않음) · 시험 비번은 누른 때가 적히고 「업데이트를 시작했어요.」 · 이 휴대폰에 비번', JSON.stringify({bad, ok, asked}).slice(0, 400));
+        // 실린 것이 같은 누른 때면 「다 됐어요 · 때」 — 화면 자료를 시험으로 바꿔 넣고 쪽을 다시 엶(비번이 든 휴대폰은 열 때 모습을 봄)
+        const built = new Date(Date.now() - 60e3).toISOString(), kh = new Date(Date.parse(built) + 9 * 3600e3), hm = (kh.getUTCHours() < 12 ? '오전 ' : '오후 ') + (kh.getUTCHours() % 12 || 12) + '시' + (kh.getUTCMinutes() ? ' ' + kh.getUTCMinutes() + '분' : '');
+        await p.route('**/su/data/update.json*', r => r.fulfill({status: 200, contentType: 'application/json', body: JSON.stringify({schema: 'su-update-1', asked, built})}));
+        await open(p, '#/'); await p.waitForFunction(() => { const s = document.querySelector('#su > div.sj-tbar > .sj-updst'); return !!s && !s.hidden; }, null, {timeout: 15000}).catch(() => {});
+        const dn = await p.evaluate(() => { const bar = document.querySelector('#su > div.sj-tbar'); return {say: (bar?.querySelector(':scope > .sj-updst')?.textContent ?? '').trim(), st: bar?.querySelector(':scope > button.sj-upd')?.dataset.st ?? ''}; });
+        check(dn.st === 'done' && dn.say === '다 됐어요 · ' + hm + '.', W + '다) 실린 것이 같은 누른 때면 「다 됐어요 · ' + hm + '.」(이 쪽은 실린 뒤에 엶)', JSON.stringify(dn));
+        await p.unroute('**/su/data/update.json*');
+      }
+      await p.goto(base + '/su/?hl=en&v=' + Date.now() + '#/', {waitUntil: 'networkidle', timeout: 30000}).catch(() => {}); await p.waitForSelector('#su > div.sj-tbar > button.sj-upd', {timeout: 15000}).catch(() => {}); await p.waitForTimeout(400);
+      const e = await p.evaluate(() => { const u = document.querySelector('#su > div.sj-tbar > button.sj-upd'); return {lang: document.documentElement.lang, t: (u?.textContent ?? '').trim(), a: u?.getAttribute('aria-label') ?? ''}; });
+      check(e.t === 'Update' && /^Update/.test(e.a) && !/[가-힣]/.test(e.t + e.a), W + '라) 영어판 단추 「Update」 · 한국어 0', JSON.stringify(e));
+    }
+    check(!errs.length, W + `${w} 쪽 오류 0`, errs.join(' | ').slice(0, 300));
+    await ctx.close();
+  }
 }
 await browser.close();
 { // 서버 막힘 지킴 끝(주문 1213-1951) — 맡아 둔 막힌 파일(쪽 열기 · 그림 · 자료)을 다시 받아 봄 · 다시 받아지면 사이트 잘못이 아님(결과 파일 m.block 에 수만) · 끝까지 안 받아지면 실패
