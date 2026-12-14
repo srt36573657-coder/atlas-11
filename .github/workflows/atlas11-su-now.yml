@@ -80,3 +80,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run atlas11-site.yml --ref main -f reason="지금 시장 $(date +%H:%M)"
+      # 업데이트 단추 지킴이(주문 1214-1007 · atlas11-su-update.yml) — 돌거나 기다리는 지킴이가 없으면 켬(깃허브 자체 예약이 늦어 끊긴 사슬을 장날 한 시간마다 다시 잇기) · 못 해도 이 작업은 그대로
+      - name: 업데이트 단추 지킴이 살피기(없으면 켬)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh run list --workflow atlas11-su-update.yml --limit 20 --json status -q '[.[] | select(.status != "completed")] | length' || echo 1)
+          if [ "${n:-1}" = "0" ]; then gh workflow run atlas11-su-update.yml --ref main && echo "지킴이 켬"; else echo "지킴이 있음 $n"; fi

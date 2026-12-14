@@ -3,13 +3,15 @@
  * 업데이트 단추 — 깃허브 쪽 셈 한 곳(주문 1214-1007 · 사장님 2026-12-14(서울) 10:07 「업데이트 버튼을 맨 상단에 제가 만들어 줘. 그러면 그 그 업데이트 버튼을면 손자병법에서 업데이트 해야 되는 게
  *   다 업데이트 될 수 있도록 해.」 · 10:18 「응」 — docs/design/update-2026-12-14/order-1007.txt)
  *   ① 사이트 맨 위 도구 줄 「업데이트」(사장님 비번) → 넷리파이 저장소에 「누른 때」(asked)만 적음(lib/atlas11/su-view.mjs · 깃허브 열쇠는 사이트에 없음)
- *   ② 깃허브 작업 atlas11-su-update(5분마다)가 열쇠 없는 읽기(GET /api/su-view/update)로 보고(이 파일 살피기) 새로 누른 것이면 맡음(claim)
+ *   ② 깃허브 작업 atlas11-su-update(지킴이 — 한 번에 5시간 40분 동안 1분마다 · 끝나면 스스로 다음 지킴이를 누름)가 열쇠 없는 읽기(GET /api/su-view/update)로 보고 새로 누른 것이면 맡음(claim)
+ *      (깃허브 자체 예약은 이 저장소에서 몇 시간씩 늦거나 안 돎 — 2026-12-14 5분마다 예약을 넣고 한 시간 넘게 0번 · atlas11-daily 16:01 예약이 다음 날 09:12 에 돎 · 예약은 끊긴 지킴이를 다시 켜는 데만)
  *      → 장날 08:55 ~ 16:10 이면 「지금 시장 받기」(atlas11-su-now · ask) · 그 밖이면 받을 값이 없어 「aaa7377.com 올리기」만
  *   ③ 지금 시장 받기가 값을 적을 때 「다 받음」(--done · asked)을 같이 적음 → 곧이어 그 작업이 누르는 올리기(package.mjs → suUpdateBuild)가
  *      화면 자료 su/data/update.json 에 {asked, built} — 화면(site/su/su-update-core.js)이 「다 됐어요」와 때를 보임
  * 쓰는 것: reports/atlas11/su-update/last.json — {schema, claimed, claimedAt, tries, how, asked, doneAt}(살피기 · 지금 시장 받기만 씀)
  *         reports/atlas11/su-update/built.json — {schema, asked, built}(올리기만 씀 — 「다 받음」이 처음 실린 때 · 쓰는 이가 달라 커밋이 부딪히지 않음)
- *   node scripts/atlas11/next/su_update.mjs --site https://aaa7377.com [--gh-out FILE] [--root DIR] [--now ISO]   살피기 · 맡기(시험용 누른 때는 환경 TEST_ASK)
+ *   node scripts/atlas11/next/su_update.mjs --site https://aaa7377.com --watch <분> [--every <초>]   지킴이(1분마다 살피기 · 맡으면 넣고 누름 · 시험용 누른 때는 환경 TEST_ASK — 한 번만)
+ *   node scripts/atlas11/next/su_update.mjs --site https://aaa7377.com [--gh-out FILE] [--root DIR] [--now ISO]   한 번 살피기 · 맡기(넣기 · 누르기 없음)
  *   node scripts/atlas11/next/su_update.mjs --done <누른 때 ISO> [--root DIR] [--now ISO]                        다 받음(지금 시장 받기)
  * 시험 tests/atlas11/su-update.test.mjs · 지키는 것: 비밀 값 없음(읽기는 열쇠 없는 GET) · 앞날을 맞히지 않음 · 사고팔기를 권하지 않음
  */
@@ -87,6 +89,49 @@ export async function suUpdateBuild({rootDir, dist, now = Date.now()}) {
   return view;
 }
 
+/* ── 지킴이(주문 1214-1007 — 깃허브 자체 예약이 이 저장소에서 몇 시간씩 늦어 5분마다 예약으로는 「이십 분쯤」을 못 지킴) ── */
+const execOut = async (cmd, args) => { const {execFile} = await import('node:child_process'); return new Promise((ok, no) => execFile(cmd, args, {maxBuffer: 1e7}, (e, out, err) => (e ? no(Object.assign(e, {err: String(err ?? '')})) : ok(String(out ?? ''))))); };
+/** 저장소 넣기 — 맡은 표시만(reports/atlas11/su-update/) · 앞선 기록이 먼저 들어갔으면 받아 붙이고 다시(다섯 번) */
+export async function gitPush(root, msg, run = execOut) {
+  const g = a => run('git', ['-C', root, ...a]);
+  await g(['add', 'reports/atlas11/su-update/']);
+  try { await g(['diff', '--cached', '--quiet']); return 'same'; } catch { /* 넣을 것 있음 */ }
+  await g(['commit', '-q', '-m', msg]);
+  for (let i = 1; i <= 5; i++) {
+    try { await g(['pull', '--rebase', '-q']); await g(['push', '-q']); return 'pushed'; }
+    catch { try { await g(['rebase', '--abort']); } catch { /* 없음 */ } await sleepMs(i * 5000); }
+  }
+  throw new Error('맡은 표시 넣기 실패');
+}
+const sleepMs = ms => new Promise(r => setTimeout(r, ms));
+/** 누르기 — 장날 = 지금 시장 받기(ask) · 그 밖 = aaa7377.com 올리기 */
+export const ghArgs = (act, ask, ms) => (act === 'now' ? ['workflow', 'run', 'atlas11-su-now.yml', '--ref', 'main', '-f', 'ask=' + ask]
+  : ['workflow', 'run', 'atlas11-site.yml', '--ref', 'main', '-f', 'reason=업데이트 단추 ' + seoul(ms).hm]);
+/** 누른 때 읽기(열쇠 없음) — 못 읽으면 null */
+export async function readAsk(site, get = fetchJSON) {
+  try { const j = await get(site + '/api/su-view/update', '/api/su-view/update', {tries: 3, budget: 30000}); return {ask: isAsk(j?.asked) ? j.asked : null, ok: true}; }
+  catch (e) { return {ask: null, ok: false, why: String(e?.message ?? e).slice(0, 120)}; }
+}
+/**
+ * 한 번 — 누른 때를 보고(ask) · 새것이면 저장소를 새로 받아(다른 작업이 넣은 「다 받음」까지) 다시 살핀 뒤 맡음을 넣고 누름
+ * @returns {Promise<{act, ask, why}>}
+ */
+export async function runOnce({root, ask, now = Date.now(), run = execOut, log = console.log}) {
+  let r = decide(ask, await readLast(root), now);
+  if (r.act === 'none') return {act: 'none', ask, why: r.why};
+  try { await run('git', ['-C', root, 'pull', '--rebase', '-q']); } catch { /* 받기 못 함 — 가진 것으로 */ }
+  r = decide(ask, await readLast(root), now);
+  if (r.act === 'none') return {act: 'none', ask, why: r.why};
+  await writeLast(root, r.last);
+  try { await gitPush(root, `atlas11 업데이트 단추 맡음 ${ask} [skip ci]`, run); }
+  catch (e) { try { await run('git', ['-C', root, 'reset', '-q', '--hard', '@{u}']); } catch { /* 없음 */ } throw e; } // 못 넣으면 받은 그대로 되돌려 다음 1분에 처음부터
+  for (let i = 1; ; i++) { // 누르기 — 세 번까지(못 하면 30분 뒤 한 번 더 길이 받쳐 줌)
+    try { await run('gh', ghArgs(r.act, ask, now)); break; } catch (e) { if (i >= 3) throw e; await sleepMs(i * 5000); }
+  }
+  log(`업데이트 단추 — 누른 때 ${ask} · ${r.why} · ${r.act === 'now' ? '지금 시장 받기를 누름' : 'aaa7377.com 올리기를 누름'}`);
+  return {act: r.act, ask, why: r.why};
+}
+
 const arg = (name, argv = process.argv) => { const i = argv.indexOf(name); return i < 0 ? null : argv[i + 1]; };
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = arg('--root') ?? process.cwd(), nowArg = arg('--now'), now = nowArg ? Date.parse(nowArg) : Date.now();
@@ -98,12 +143,25 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     process.exit(0);
   }
   const test = process.env.TEST_ASK || '', site = (arg('--site') ?? 'https://aaa7377.com').replace(/\/$/, '');
-  let ask = null, src = '사이트';
-  if (test) { if (!isAsk(test)) { console.error('TEST_ASK 가 ISO 가 아님'); process.exit(2); } ask = test; src = '시험'; }
-  else {
-    try { const j = await fetchJSON(site + '/api/su-view/update', '/api/su-view/update', {tries: 4, budget: 60000}); ask = isAsk(j?.asked) ? j.asked : null; }
-    catch (e) { console.log(`::warning::업데이트 단추 — 사이트를 읽지 못함(다음 5분에 다시) · ${String(e?.message ?? e).slice(0, 120)}`); ask = null; src = '사이트(못 읽음)'; }
+  if (test && !isAsk(test)) { console.error('TEST_ASK 가 ISO 가 아님'); process.exit(2); }
+  if (arg('--watch') != null) { // 지킴이 — 정한 분 동안 1분마다(시험 누른 때가 있으면 한 번만)
+    const end = Date.now() + Math.max(1, Number(arg('--watch')) || 340) * 60e3, every = Math.max(10, Number(arg('--every')) || 60) * 1000;
+    let n = 0, acts = 0, miss = 0;
+    for (;;) {
+      n++;
+      const a = test ? {ask: test, ok: true} : await readAsk(site);
+      if (!a.ok && ++miss % 10 === 1) console.log(`::warning::업데이트 단추 — 사이트를 읽지 못함(다음 1분에 다시) · ${a.why}`);
+      try { const r = await runOnce({root, ask: a.ask, now: Date.now()}); if (r.act !== 'none') acts++; }
+      catch (e) { console.log(`::warning::업데이트 단추 — 맡기 · 누르기 못 함(다음에 다시) · ${String(e?.message ?? e).slice(0, 160)}`); }
+      if (test || Date.now() + every >= end) break;
+      await sleepMs(every);
+    }
+    console.log(`업데이트 단추 지킴이 — ${n}번 살핌 · 누른 것 ${acts}번 · 못 읽음 ${miss}번`);
+    process.exit(0);
   }
+  let ask = null, src = '사이트';
+  if (test) { ask = test; src = '시험'; }
+  else { const a = await readAsk(site); ask = a.ask; if (!a.ok) { console.log(`::warning::업데이트 단추 — 사이트를 읽지 못함 · ${a.why}`); src = '사이트(못 읽음)'; } }
   const r = decide(ask, await readLast(root), now);
   if (r.act !== 'none') await writeLast(root, r.last);
   console.log(`업데이트 단추 — ${src} 누른 때 ${ask ?? '없음'} · ${r.why} · ${r.act}`);
