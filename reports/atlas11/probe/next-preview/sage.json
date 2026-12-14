@@ -1,0 +1,34 @@
+{
+ "schema": "duri-check-sage-1",
+ "at": "2026-12-14T16:21:22.134Z",
+ "base": "http://127.0.0.1:8826",
+ "counts": {
+  "pass": 1584,
+  "fail": 0
+ },
+ "fails": [],
+ "m": {
+  "people": 39,
+  "steps": [
+   10,
+   10,
+   10,
+   9
+  ],
+  "block": {
+   "blocked": 0,
+   "held": 0,
+   "lines": 0,
+   "ok": 0,
+   "bad": [],
+   "sample": [],
+   "sec": 0,
+   "goto": {
+    "retry": 0,
+    "ok": 0,
+    "still": 0
+   }
+  }
+ },
+ "brand": "손자병법"
+}

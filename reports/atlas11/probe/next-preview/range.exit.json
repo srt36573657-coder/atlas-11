@@ -1,1 +1,1 @@
-{"name":"range","code":1,"seconds":0,"shards":3,"codes":[99,99,99],"shardSeconds":[0,0,0]}
+{"name":"range","code":0,"seconds":82,"shards":3,"codes":[0,0,0],"shardSeconds":[80,82,82],"mode":"local","sha":"fee91522096c692fef842d2cfb1a55aba2b803c3","data":"live 2026-12-14","build":41}
