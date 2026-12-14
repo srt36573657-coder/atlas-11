@@ -1,19 +1,19 @@
 {
   "schema": "atlas11-site-deploy-1",
-  "at": "2026-12-14T17:08:17.886Z",
-  "state": "failed",
+  "at": "2026-12-14T18:05:57.010Z",
+  "state": "ready",
   "siteSource": "env",
   "siteCreated": false,
   "siteId": "db92732d-6f92-48e5-8b70-6b39c42dd405",
-  "url": null,
-  "deployUrl": null,
-  "deployId": null,
+  "url": "https://aaa7377.com",
+  "deployUrl": "https://6b20301cb797df37e56faf0c--mulgil.netlify.app",
+  "deployId": "6b20301cb797df37e56faf0c",
   "noindex": false,
   "files": 4145,
-  "exitCode": 1,
-  "error": "npm error code ETARGET\nnpm error notarget No matching version found for @typescript-eslint/tsconfig-utils@8.76.0.\nnpm error notarget In most cases you or one of your dependencies are requesting\nnpm error notarget a package version that doesn't exist.\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-14T17_08_32_926Z-debug-0.log\n",
+  "exitCode": 0,
+  "error": null,
   "functions": {
-    "state": "failed",
+    "state": "deployed",
     "names": [
       "auto",
       "gift",
@@ -74,6 +74,6 @@
       "urlpattern-polyfill",
       "when-exit"
     ],
-    "error": "npm error code ETARGET\nnpm error notarget No matching version found for @typescript-eslint/tsconfig-utils@8.76.0.\nnpm error notarget In most cases you or one of your dependencies are requesting\nnpm error notarget a package version that doesn't exist.\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-14T17_08_19_681Z-debug-0.log\n"
+    "error": null
   }
 }
