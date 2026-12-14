@@ -1,5 +1,5 @@
 {
- "made": "2026-12-14T04:51:54.499Z",
+ "made": "2026-12-14T06:48:51.587Z",
  "base": "https://aaa7377.com",
  "size": [
   390,
@@ -7,20 +7,20 @@
  ],
  "shots": [
   {
-   "name": "upd",
-   "hash": "/su/#/",
+   "name": "stop1214-390x1200",
+   "hash": "/su/#/q/all",
    "size": [
     390,
-    844
+    1200
    ],
    "files": [
-    "reports/atlas11/probe/live-shot/upd-390.png",
-    "reports/atlas11/probe/live-shot/upd-390-long.png"
+    "reports/atlas11/probe/live-shot/stop1214-390x1200.png",
+    "reports/atlas11/probe/live-shot/stop1214-390x1200-long.png"
    ],
    "errs": [],
    "info": {
-    "hash": "#/",
-    "title": "오늘 · 손자병법",
+    "hash": "#/q/all",
+    "title": "멈춤 · 회사 고르기 · 손자병법",
     "h1": "",
     "kakaoText": 0,
     "kakaoRow": 0,
@@ -29,7 +29,7 @@
     "firstDay": null,
     "graphs": 0,
     "calgo": false,
-    "height": 1671,
+    "height": 50578,
     "fold": null,
     "hero": null
    },
