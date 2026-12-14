@@ -124,3 +124,21 @@ test('쓰는 법 — 파일을 받아 JSON 한 줄', () => {
   assert.equal(cli('--day', '2026-12-01').state, 'wait'); assert.equal(cli('--day', '2026-12-01', '--final').state, 'miss');
   fs.rmSync(dir, {recursive: true, force: true});
 });
+
+test('사고팔기 멈춤 뒤(주문 1209-1418 · 주문 1214-2209 바로잡음) — 「사요」 대신 「사지 않아요 · 고른 회사만」 · 제목 「꾀가 고른 회사」 · 상태 이름 그대로 · 멈춤 앞 날은 그대로', () => {
+  const D = '2026-12-15', CAL2 = {coverageStart: '2026-11-01', coverageEnd: '2026-12-31', sessions: [D, '2026-12-08']};
+  const g = {}; ['g01', 'g02', 'g03'].forEach(k => { g[k] = [A, C]; }); g.g04 = [A];
+  const B = {s36: {}, noon: {[D]: {hm: '14:01', at: null, g}}, co: {[A]: ['가회사', null], [C]: ['다회사', null]}};
+  const r = buildKakao({B, day: D, cal: CAL2});
+  assert.equal(r.state, 'buy'); assert.equal(r.halt, true); assert.equal(r.n, 2); assert.equal(r.lots, 7);
+  const t = r.messages.join('\n');
+  assert.match(t, /^📋 손자병법 오늘 꾀가 고른 회사 · 12\/15 화/); assert.match(t, /사고팔기를 멈춰서 진짜 장부는 사지 않아요\. 고른 회사만 알려 드려요\./); assert.ok(!/[^짜] 장부는 사지/.test(t), '멈춘 것은 진짜 장부 — 꾀 일곱 새 장부는 따로 삼'); assert.match(t, /고른 꾀를 모두 세면 7번이에요\./);
+  assert.ok(!/사요\./.test(t.replace('권하지 않아요', '')), '「사요」 없음'); assert.ok(r.messages.every(m => m.length <= MAX)); assert.deepEqual(screenHits(t), []);
+  const m = buildKakao({B: {...B, noon: {}}, day: D, cal: CAL2, final: true});
+  assert.equal(m.state, 'miss'); assert.match(m.messages[0], /고른 회사를 못 셌어요\.$/);
+  const n = buildKakao({B: {...B, noon: {[D]: {hm: '14:01', g: {g01: [A]}}}}, day: D, cal: CAL2});
+  assert.equal(n.state, 'none'); assert.match(n.messages.join('\n'), /사고팔기를 멈춰서 진짜 장부는 사지 않아요\./); assert.ok(!/그래서 오늘은 사지 않아요/.test(n.messages.join('\n')));
+  const before = buildKakao({B: {...B, noon: {'2026-12-08': B.noon[D]}}, day: '2026-12-08', cal: CAL2});
+  assert.equal(before.halt, false); assert.match(before.messages.join('\n'), /오늘 오후 3시 바로 전 값으로, 고른 꾀마다 10주씩 사요\./, '멈춤 앞 날은 그대로');
+  assert.equal(buildKakao({B, day: D, cal: CAL2, stop: []}).halt, false, '멈춤이 없으면 그대로');
+});
