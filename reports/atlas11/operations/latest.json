@@ -1,15 +1,15 @@
 {
   "schema": "atlas11-operation-3",
-  "at": "2026-12-14T12:13:37Z",
+  "at": "2026-12-14T14:16:42Z",
   "dayKST": "2026-12-14",
   "status": "partial",
   "exitCode": 2,
   "steps": [
     {
       "step": "1_calendar",
-      "startedAt": "2026-12-14T12:13:38.288Z",
+      "startedAt": "2026-12-14T14:16:42.922Z",
       "status": "ok",
-      "durationMs": 27,
+      "durationMs": 458,
       "session": true,
       "afterClose": true,
       "day": "2026-12-14",
@@ -17,19 +17,19 @@
     },
     {
       "step": "2_collect",
-      "startedAt": "2026-12-14T12:13:38.315Z",
+      "startedAt": "2026-12-14T14:16:43.380Z",
       "status": "ok",
-      "durationMs": 4698,
+      "durationMs": 5677,
       "attempted": true,
       "observations": 0,
       "errors": 11,
-      "recordId": "collection-f54c2d15dfdff8a7"
+      "recordId": "collection-8d5776c44eafd78e"
     },
     {
       "step": "3_validate_store",
-      "startedAt": "2026-12-14T12:13:43.013Z",
+      "startedAt": "2026-12-14T14:16:49.057Z",
       "status": "ok",
-      "durationMs": 4591,
+      "durationMs": 4851,
       "changed": false,
       "confirmedToday": 363,
       "actualAsOf": "2026-10-01",
@@ -37,15 +37,15 @@
     },
     {
       "step": "5_record_view",
-      "startedAt": "2026-12-14T12:13:47.607Z",
+      "startedAt": "2026-12-14T14:16:53.911Z",
       "view": {
-        "boardId": "board-2026-12-14-4ca92063",
+        "boardId": "board-2026-12-14-37ff9fd1",
         "asOf": "2026-12-14",
         "companies": 365,
         "files": 368,
         "dir": "public/data/atlas11/view",
         "universeNext": null,
-        "bytes": 2984491,
+        "bytes": 2984592,
         "similar": [
           "한국정보통신",
           "에스피지",
@@ -78,7 +78,7 @@
         }
       },
       "status": "ok",
-      "durationMs": 1394
+      "durationMs": 1572
     }
   ],
   "runtime": {
@@ -87,10 +87,10 @@
     "event": "workflow_dispatch",
     "workflow": "atlas11-daily",
     "repository": "srt36573657-coder/atlas-11",
-    "runId": "49282714052",
+    "runId": "49305748441",
     "runAttempt": "1",
-    "runUrl": "https://github.com/srt36573657-coder/atlas-11/actions/runs/49282714052",
-    "commit": "ad35fd5343a4669f2d137dbe3656824b6f9ce9ea",
+    "runUrl": "https://github.com/srt36573657-coder/atlas-11/actions/runs/49305748441",
+    "commit": "0ab6871ae0052fdc21ae3875062cca262a7d426e",
     "serverInstalled": true,
     "scheduledRun": false
   },
@@ -194,12 +194,12 @@
       "finalizedToday": 0,
       "crossChecked": 3,
       "requests": 14,
-      "durationMs": 4684,
+      "durationMs": 5657,
       "corporateActionAdjusted": []
     },
-    "durationMs": 4684
+    "durationMs": 5659
   },
-  "collectionRecordId": "collection-f54c2d15dfdff8a7",
+  "collectionRecordId": "collection-8d5776c44eafd78e",
   "inputChanged": false,
   "actualAsOf": "2026-10-01",
   "freshStocks": 0,
@@ -576,5 +576,5 @@
   ],
   "expectedStocks": 365,
   "incompleteReason": "오늘(2026-12-14) 확정 종가 363/365 · 다음 시도에서 다시 받음",
-  "finishedAt": "2026-12-14T12:13:49.001Z"
+  "finishedAt": "2026-12-14T14:16:55.483Z"
 }
