@@ -1,17 +1,17 @@
 {
  "schema": "atlas11-next-full-1",
- "at": "2026-12-14T16:14:26.928Z",
+ "at": "2026-12-14T16:18:06.098Z",
  "base": "http://127.0.0.1:8826",
  "mode": "local",
  "ref": "fill1214",
- "sha": "4b50cb1d4cf609b3f04af9683f0f53cfcb0e5fbd",
- "run": 49331432926,
- "wallSeconds": 174,
+ "sha": "dea4637350b219a450de8b236686bd4e1f6cf89f",
+ "run": 49332158278,
+ "wallSeconds": 193,
  "data": {
   "from": "live",
   "asOf": "2026-12-14",
   "built": "2026-12-14T16:07:57.248Z",
-  "seconds": 45
+  "seconds": 42
  },
  "pages": [
   {
@@ -148,9 +148,12 @@
   },
   {
    "name": "p7",
-   "code": 99,
-   "seconds": 0,
-   "why": "결과 없음 — 작업이 끝나지 못함"
+   "code": 0,
+   "seconds": 13,
+   "mode": "local",
+   "sha": "dea4637350b219a450de8b236686bd4e1f6cf89f",
+   "build": 39,
+   "data": "live 2026-12-14"
   },
   {
    "name": "past",
