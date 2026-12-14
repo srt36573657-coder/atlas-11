@@ -48,9 +48,13 @@ jobs:
       #   ③ 장이 늦게 닫는 날(close 가 15:30 보다 늦음 · 수능 날 16:30): 15:50 부터 「닫는 때 + 31분」 전에 누르면 그때까지(17:01) — 그날도 마지막 값이 장이 끝난 뒤 값
       #   목록을 못 읽으면 ② · ③ 은 하지 않고 ① 만
       - name: 받는 때 맞추기(정각 1분 · 장이 늦게 여는 날 · 늦게 닫는 날)
-        run: node scripts/atlas11/next/su_now_wait.mjs
+        run: |
+          echo "SU_START=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
+          node scripts/atlas11/next/su_now_wait.mjs
       - name: 지금 시장 받기(지수 · 사고판 돈 · 판 회사 그때 값)
-        run: node scripts/atlas11/next/su_now.mjs
+        run: |
+          echo "SU_FETCHED=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
+          node scripts/atlas11/next/su_now.mjs
       # 사고팔기 때 값(주문 1204-0557 · 사장님 2026-12-04(서울) 05:57 「그러면 이제부터 마수 매도를 가장 유릴한 시간에 몯 하게 시스템을 수정하라 그리고 매수 매도 시간을 기록 하라」 · 06:02 「응」
       #   — docs/design/time-2026-12-04/order-0557.txt · scripts/atlas11/next/su_bars.mjs · 시험 tests/atlas11/su-time.test.mjs)
       #   판 회사 · 장부 회사마다 네이버 분봉(한국거래소만)에서 9시 시초가(09:01 회차부터) · 3시 바로 전 값(15:01 회차부터 · 14:59 봉까지)을 받아 reports/atlas11/su-now/bars/<날>.json
@@ -77,6 +81,44 @@ jobs:
           done
           echo "::error::넣기 실패"; exit 1
       - name: aaa7377.com 올리기 누르기(첫 화면 지금 시장 · 지금 땅 · 지금 볼 꾀)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run atlas11-site.yml --ref main -f reason="지금 시장 $(date +%H:%M)"
+      # 업데이트 단추 뒤 회차 맡기(주문 1214-1007 · 틀림 장부 327) — 예약 작업 「손자병법 지금 시장 받기」는 회차 5분 앞(:56)에 「30분 안에 시작한 실행」을 그 회차로 치고 누르지 않음
+      #   → 단추로 누른 이 실행이 회차 전에 받고 끝나면 그 회차가 빠짐(2026-12-14 14:01 회차가 빠져 오후 2시 값 · 오후 2시 꾀가 제때 안 적힘)
+      #   → 이 실행이 다음 회차 예약 누름 45분 앞 ~ 2분 뒤에 시작했고 바로 받은 때가 회차 받는 때 전이면, 회차 받는 때(정각 1분 · 늦게 여는 날 · 늦게 닫는 날은 받기 기다림과 같은 셈)까지
+      #     기다렸다가 예약 회차와 똑같이 받고 · 넣고 · 올리기를 누름 — 그사이 이 실행이 돌고 있으니 예약 작업은 이 실행을 기다림(회차가 꼭 한 번 · 제때)
+      #   · 뒤에 기다리는 실행(예약 작업이 누른 회차 · 또 누른 단추)이 있으면 그 실행이 맡음 · 앞 단계가 실패해도 회차는 맡음(!cancelled)
+      - name: 업데이트 단추 뒤 회차 맡기(예약 회차를 가로채지 않게)
+        id: round
+        if: ${{ !cancelled() && inputs.ask != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/atlas11/next/su_update.mjs --round "$SU_START" --fetched "$SU_FETCHED" --gh-out "$GITHUB_OUTPUT"
+      - name: 회차 받기(업데이트 단추 뒤)
+        if: ${{ !cancelled() && steps.round.outputs.need == '1' }}
+        run: node scripts/atlas11/next/su_now.mjs
+      - name: 회차 사고팔기 때 값 받기(업데이트 단추 뒤)
+        if: ${{ !cancelled() && steps.round.outputs.need == '1' }}
+        continue-on-error: true
+        timeout-minutes: 20
+        run: node scripts/atlas11/next/su_bars.mjs
+      - name: 회차 넣기(업데이트 단추 뒤)
+        if: ${{ !cancelled() && steps.round.outputs.need == '1' }}
+        shell: bash
+        run: |
+          git config user.name atlas11-bot
+          git config user.email atlas11-bot@users.noreply.github.com
+          git add reports/atlas11/su-now/
+          if git diff --cached --quiet; then echo "적을 것 없음"; exit 0; fi
+          git commit -q -m "atlas11 지금 시장 $(date +%Y-%m-%d) $(date +%H:%M) [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -q && git push -q; then exit 0; fi
+            sleep $((i * 7))
+          done
+          echo "::error::넣기 실패"; exit 1
+      - name: 회차 올리기 누르기(업데이트 단추 뒤)
+        if: ${{ !cancelled() && steps.round.outputs.need == '1' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run atlas11-site.yml --ref main -f reason="지금 시장 $(date +%H:%M)"
