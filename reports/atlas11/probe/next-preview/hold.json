@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-hold-1",
- "when": "2026-12-14T02:25:40.148Z",
+ "when": "2026-12-14T04:01:50.860Z",
  "base": "http://127.0.0.1:8826",
  "path": "/next/?dev=1",
  "all": true,
@@ -150,7 +150,7 @@
   }
  ],
  "only": [],
- "sec": 88,
+ "sec": 78,
  "block": {
   "blocked": 0,
   "held": 0,
