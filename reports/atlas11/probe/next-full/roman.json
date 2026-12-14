@@ -1,12 +1,17 @@
 {
  "schema": "duri-check-roman-1",
- "at": "2026-12-14T05:11:11.300Z",
+ "at": "2026-12-14T08:05:49.696Z",
  "base": "https://aaa7377.com",
  "counts": {
-  "pass": 721,
-  "fail": 0
+  "pass": 95,
+  "fail": 1
  },
- "fails": [],
+ "fails": [
+  [
+   "검사 멈춤",
+   "page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://aaa7377.com/next/?v=1797235566416#/roman\", waiting until \"load\"\n\n    at p.goto (/home/runner/work/atlas-11/atlas-11/scripts/atlas11/next/net.mjs:140:23)\n    at /home/runner/work/atlas-11/atlas-11/scripts/atlas11/next/check_rom"
+  ]
+ ],
  "m": {
   "rooms": 33,
   "art": {
@@ -25,7 +30,6 @@
    11
   ],
   "links": 33,
-  "linkPages": 33,
   "block": {
    "blocked": 0,
    "held": 0,

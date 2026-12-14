@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-co-check-1",
- "at": "2026-12-14T05:32:49.410Z",
+ "at": "2026-12-14T08:23:47.276Z",
  "base": "https://aaa7377.com",
  "asOf": "2026-12-14",
  "companies": 2557,
@@ -11,7 +11,7 @@
  "units": {
   "total": 2566,
   "mine": 2566,
-  "hash": "b391451f46b87524",
+  "hash": "7f377896178ee509",
   "kinds": {
    "c": {
     "total": 2557,
@@ -31,15 +31,15 @@
    }
   }
  },
- "seconds": 1087,
+ "seconds": 892,
  "time": {
-  "old": 386.6,
-  "new": 383,
-  "wall": 1086.8,
+  "old": 214.1,
+  "new": 277.7,
+  "wall": 892,
   "opensOld": 2557,
   "opensNew": 2648,
-  "oldPct": 35.6,
-  "oldShare": 50.2
+  "oldPct": 24,
+  "oldShare": 43.5
  },
  "net": {
   "req": 2512,
@@ -48,10 +48,12 @@
   "why": {},
   "cut": 0,
   "page": {
-   "retry": 0,
-   "waitSec": 0,
+   "retry": 1,
+   "waitSec": 2,
    "blocked": 0,
-   "why": {}
+   "why": {
+    "열기 끊김": 1
+   }
   },
   "block": {
    "blocked": 3,
@@ -65,11 +67,11 @@
      "HTTP 503 → 다시 받음"
     ],
     [
-     "/atlas/data/comp.json",
+     "/atlas/data/names.json",
      "HTTP 503 → 다시 받음"
     ],
     [
-     "/atlas/data/names.json",
+     "/atlas/data/comp.json",
      "HTTP 503 → 다시 받음"
     ]
    ],
