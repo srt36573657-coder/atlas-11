@@ -41,6 +41,8 @@ const buyEn = (h, n, pk, q, f, pf, pt, pn, af, ap, kf, kp) => `Looking at the ${
   + (af ? ` The price just before 3 PM is used from ${af}; ${ap ? 'through ' + ap : 'before that'}, it bought at that day's closing price.` : '')
   + (kf ? ` Picking at 2 PM starts ${kf}; ${kp ? 'through ' + kp : 'before that'}, it picked at 1 PM.` : '') + ' Before that, it bought every company the stratagems picked after the market closed, also at that day\'s closing price.'; // 주문 1205-0808
 const RULES = [
+  // 업데이트 단추 「다 됐어요 · 오전 10시 32분.」(주문 1214-1007 · su-update-core.js doneSay) — 뒤에 「새로 열면 새 값이 보여요.」가 붙을 수 있음
+  [/^다 됐어요 · (오전|오후) (\d{1,2})시(?: (\d{1,2})분)?\.( 새로 열면 새 값이 보여요\.)?$/, (m, ap, h, mm, fresh) => `Done · ${tmEn(ap, h, mm ? mm.padStart(2, '0') : '')}` + (fresh ? ' Reopen to see the new values.' : '')],
   // 기록 창 물음 넷(주문 1206-2154)
   [new RegExp(`^${MD}부터 ${MD}까지 장날 (${N})일을 셌어요\\.$`), (m, a, b, n) => `Counted ${n} trading days from ${a} to ${b}.`],
   [new RegExp(`^${MD}보다 (${W}) (늘었어요|줄었어요)$`), (m, d, v, w) => (w === '늘었어요' ? '+' : '−') + v + ' vs ' + d],

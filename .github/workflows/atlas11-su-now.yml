@@ -1,5 +1,5 @@
 name: atlas11-su-now
-run-name: 지금 시장 받기 · ${{ github.event_name == 'schedule' && '예약' || github.actor }}
+run-name: 지금 시장 받기 · ${{ inputs.ask != '' && '업데이트 단추' || (github.event_name == 'schedule' && '예약' || github.actor) }}
 # 주문 1118-1239 · 사장님 2026-11-18(마카오) 12:39 「코스닥 지수 · 코스피 지수 · 외국인 수급 … 첫 화면에 보이게 … 하루에 세 번 … 아침 10시 · 오후 두시 · 장이 끝나고 6시 …
 #   그때 상황에 맞게끔 우리 손자병법이 어떤 지략으로 이 시장을 상대해야 되는 것인가 … 반응형」 · 12:48 「응」 — docs/design/su-now-2026-11-18/order-1239.txt
 # 한국 시각 09:01 · 10:01 · 11:01 · 12:01 · 13:01 · 14:01 · 15:01 · 16:01(평일 · 한 시간마다 · 하루 여덟 번 · 16:01 은 장이 끝난 뒤 값 — 주문 1130-0907 · 사장님 2026-11-30(서울) 09:07 「업데이트 9시 부터 1시간 간격으로 8번 하라 아주 정밀하게 하라 그리고 시스템에 세팅 하라」 · docs/design/su-now-2026-11-30/order-0907.txt
@@ -12,7 +12,13 @@ run-name: 지금 시장 받기 · ${{ github.event_name == 'schedule' && '예약
 #   주문 1119-0218 · 사장님 2026-11-19(마카오) 02:18 「응」(물음 「늦게 도는 깃허브 자체 예약은 지울까요?」의 답) — cron 이 제때 돌지 않고 몇 시간 늦은
 #   한국 02:56 에 돌아(run 44364116077) 같은 값을 한 번 더 받고 올리기를 한 번 더 누름 · docs/design/su-now-2026-11-18/order-0218.txt · 틀림 장부 239
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      # 업데이트 단추(주문 1214-1007 · atlas11-su-update.yml 이 누를 때만 넣음) — 누른 때(ISO) · 값을 적을 때 「다 받음」도 같이 적음(reports/atlas11/su-update/last.json) · 비우면 예약 회차 그대로
+      ask:
+        description: '업데이트 단추로 누른 때(ISO) — 비우면 예약 회차'
+        required: false
+        default: ''
 permissions:
   contents: write
   actions: write
@@ -55,9 +61,13 @@ jobs:
         run: node scripts/atlas11/next/su_bars.mjs
       - name: 적은 것 넣기
         shell: bash
+        env:
+          ASK: ${{ inputs.ask }}
         run: |
           git config user.name atlas11-bot
           git config user.email atlas11-bot@users.noreply.github.com
+          # 업데이트 단추(주문 1214-1007) — 누른 때가 있으면 「다 받음」을 같은 커밋에(곧이어 누르는 올리기가 화면 자료 su/data/update.json 에 실음)
+          if [ -n "$ASK" ]; then node scripts/atlas11/next/su_update.mjs --done "$ASK" && git add reports/atlas11/su-update/; fi
           git add reports/atlas11/su-now/
           if git diff --cached --quiet; then echo "적을 것 없음"; exit 0; fi
           git commit -q -m "atlas11 지금 시장 $(date +%Y-%m-%d) $(date +%H:%M) [skip ci]"
