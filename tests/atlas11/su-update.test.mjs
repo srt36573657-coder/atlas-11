@@ -12,7 +12,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {handleSuView, VIEW_PIN_SALT, VIEW_PIN_SHA256, UPDATE_SCHEMA, UPDATE_AGAIN_MS, cleanAsk} from '../../lib/atlas11/su-view.mjs';
 import {memoryStore} from '../../lib/atlas11/letter.mjs';
-import {decide, done, build, marketTime, seoul, cleanLast, suUpdateBuild, readLast, readBuilt, writeLast, RETRY_MS, TRIES, FILE, FILE_BUILT, SCHEMA} from '../../scripts/atlas11/next/su_update.mjs';
+import {decide, done, build, marketTime, seoul, cleanLast, suUpdateBuild, readLast, readBuilt, writeLast, RETRY_MS, TRIES, FILE, FILE_BUILT, SCHEMA, runOnce, ghArgs, readAsk, gitPush} from '../../scripts/atlas11/next/su_update.mjs';
 import {UPD_API, UPD_ME, UPD_DATA, UPD_PIN_LS, UPD_OWNER_LS, UPD_PIN_RE, UPD_RUN_MS, UPD_SHOW_MS, UPD_T, updState, hmKo, doneSay} from '../../site/su/su-update-core.js';
 import {PIN_LS, OWNER_LS, PIN_RE, VIEW_API} from '../../site/su/su-view-core.js';
 import {EX} from '../../site/su/su-en-dict.js';
@@ -88,16 +88,47 @@ test('② 실린 때 — 「다 받음」이 처음 실린 올리기만 built �
   const pk = src('scripts/atlas11/package.mjs'); assert.match(pk, /suUpdateBuild\(\{rootDir: root, dist\}\)/, 'package.mjs 가 올릴 때마다 씀');
 });
 
-test('② 작업 파일 — 5분마다(정각 피함) · 열쇠 없는 읽기 · 장날 = 지금 시장 받기(ask) · 아니면 올리기 · 지금 시장 받기는 ask 가 있으면 「다 받음」 · 매일 · 저녁 파일은 그대로', () => {
+test('② 작업 파일 — 지킴이(5시간 40분 · 1분마다 · 끝나면 다음 지킴이) · 예약은 한 시간마다 다시 켜기만 · 장날 = 지금 시장 받기(ask) · 아니면 올리기 · 지금 시장 받기는 ask 가 있으면 「다 받음」 · 지킴이가 없으면 켬 · 매일 · 저녁 파일은 그대로', () => {
   const w = src('.github/workflows/atlas11-su-update.yml');
-  assert.match(w, /cron: '2-59\/5 \* \* \* \*'/); assert.match(w, /concurrency:\n {2}group: atlas11-su-update\n {2}cancel-in-progress: false/);
-  assert.match(w, /su_update\.mjs --site https:\/\/aaa7377\.com --gh-out "\$GITHUB_OUTPUT"/); assert.match(w, /TEST_ASK: \$\{\{ inputs\.test_ask \}\}/);
-  assert.match(w, /gh workflow run atlas11-su-now\.yml --ref main -f ask="\$ASK"/); assert.match(w, /gh workflow run atlas11-site\.yml --ref main -f reason="업데이트 단추/);
-  assert.ok(!/secrets\./.test(w), '비밀 값 0(사이트 읽기는 열쇠 없음)'); assert.ok(!/\$\{\{ inputs\.test_ask \}\}"?\s*$/m.test(w.split('TEST_ASK:')[0]), '시험 때는 환경으로만(셸에 바로 넣지 않음)');
+  assert.match(w, /cron: '17 \* \* \* \*'/); assert.match(w, /concurrency:\n {2}group: atlas11-su-update\n {2}cancel-in-progress: false/);
+  assert.match(w, /timeout-minutes: 355/); assert.match(w, /su_update\.mjs --site https:\/\/aaa7377\.com --watch 340 --every 60/); assert.match(w, /TEST_ASK: \$\{\{ inputs\.test_ask \}\}/);
+  assert.match(w, /if: \$\{\{ !cancelled\(\) && inputs\.test_ask == '' \}\}/); assert.match(w, /run: for i in 1 2 3; do gh workflow run atlas11-su-update\.yml --ref main && exit 0; sleep \$\(\(i \* 10\)\); done; exit 1\n/);
+  assert.ok(!/secrets\./.test(w), '비밀 값 0(사이트 읽기는 열쇠 없음)');
   const n = src('.github/workflows/atlas11-su-now.yml');
   assert.match(n, /inputs:\n {6}# 업데이트 단추[^\n]*\n {6}ask:\n/); assert.match(n, /if \[ -n "\$ASK" \]; then node scripts\/atlas11\/next\/su_update\.mjs --done "\$ASK" && git add reports\/atlas11\/su-update\/; fi/);
   assert.match(n, /ASK: \$\{\{ inputs\.ask \}\}/); assert.match(n, /gh workflow run atlas11-site\.yml --ref main -f reason="지금 시장/);
+  assert.match(n, /- name: 업데이트 단추 지킴이 살피기\(없으면 켬\)\n {8}continue-on-error: true/); assert.match(n, /gh run list --workflow atlas11-su-update\.yml/);
   for (const f of ['atlas11-daily.yml', 'atlas11-evening.yml']) assert.ok(!/su-update|su_update/.test(src('.github/workflows/' + f)), f + ' 그대로(규칙 7)');
+});
+
+test('② 한 번 살피기(runOnce) — 새로 누름이면 저장소를 새로 받아 다시 보고 · 맡음을 넣고 · 누름 · 다른 작업이 「다 받음」을 넣었으면 누르지 않음', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'su-update-run-')), calls = [], logs = [];
+  const run = async (cmd, args) => { calls.push([cmd, ...args].join(' ')); if (cmd === 'git' && args.includes('diff')) throw new Error('있음'); return ''; };
+  let r = await runOnce({root: dir, ask: null, now: Date.parse(T0), run, log: x => logs.push(x)}); assert.equal(r.act, 'none'); assert.equal(calls.length, 0, '누른 것 없음 — 아무것도 안 함');
+  r = await runOnce({root: dir, ask: T0, now: Date.parse(T0) + 60e3, run, log: x => logs.push(x)});
+  assert.equal(r.act, 'now'); assert.equal((await readLast(dir)).claimed, T0);
+  assert.deepEqual(calls.map(c => c.replace(dir, 'R')), ['git -C R pull --rebase -q', 'git -C R add reports/atlas11/su-update/', 'git -C R diff --cached --quiet', 'git -C R commit -q -m atlas11 업데이트 단추 맡음 ' + T0 + ' [skip ci]', 'git -C R pull --rebase -q', 'git -C R push -q', 'gh workflow run atlas11-su-now.yml --ref main -f ask=' + T0]);
+  calls.length = 0; r = await runOnce({root: dir, ask: T0, now: Date.parse(T0) + 120e3, run}); assert.equal(r.act, 'none'); assert.equal(calls.length, 0, '맡아서 하는 중 — 아무것도 안 함');
+  // 30분 뒤 — 받아 보니 지금 시장 받기가 「다 받음」을 넣었음 → 누르지 않음
+  const T2 = '2026-12-14T03:00:00.000Z', dir2 = fs.mkdtempSync(path.join(os.tmpdir(), 'su-update-run2-'));
+  await writeLast(dir2, decide(T2, null, Date.parse(T2)).last); calls.length = 0;
+  const run2 = async (cmd, args) => { calls.push(cmd + ' ' + args.slice(2).join(' ')); if (args.includes('pull')) await writeLast(dir2, done(await readLast(dir2), T2, Date.parse(T2) + 5 * 60e3)); return ''; };
+  r = await runOnce({root: dir2, ask: T2, now: Date.parse(T2) + RETRY_MS + 60e3, run: run2}); assert.equal(r.act, 'none'); assert.equal(r.why, '다 받음'); assert.deepEqual(calls, ['git pull --rebase -q'], '받아 보고 그침');
+  assert.deepEqual(ghArgs('site', T0, Date.parse('2026-12-14T14:05:00.000Z')), ['workflow', 'run', 'atlas11-site.yml', '--ref', 'main', '-f', 'reason=업데이트 단추 23:05']);
+  assert.deepEqual(await readAsk('https://x.test', async () => ({asked: T0})), {ask: T0, ok: true}); assert.deepEqual(await readAsk('https://x.test', async () => ({asked: 'nope'})), {ask: null, ok: true});
+  assert.equal((await readAsk('https://x.test', async () => { throw new Error('/api/su-view/update 403'); })).ok, false);
+  const pushes = []; assert.equal(await gitPush('R', 'm', async (c, a) => { pushes.push(a.slice(2).join(' ')); return ''; }), 'same', '넣을 것 없으면 커밋 없음'); assert.deepEqual(pushes, ['add reports/atlas11/su-update/', 'diff --cached --quiet']);
+  // 못 넣으면(늘 부딪힘) 받은 그대로 되돌리고 그침 — 누르지 않음 · 다음 1분에 처음부터
+  const dir3 = fs.mkdtempSync(path.join(os.tmpdir(), 'su-update-run3-')), c3 = [];
+  const run3 = async (cmd, args) => { c3.push(cmd + ' ' + args.slice(2).join(' ')); if (args.includes('diff') || args.includes('push')) throw new Error('부딪힘'); return ''; };
+  const realTimeout = globalThis.setTimeout; globalThis.setTimeout = (f) => realTimeout(f, 0);
+  try { await assert.rejects(runOnce({root: dir3, ask: T0, now: Date.parse(T0) + 60e3, run: run3, log: () => {}}), /맡은 표시 넣기 실패/); } finally { globalThis.setTimeout = realTimeout; }
+  assert.equal(c3.filter(c => c.startsWith('git push')).length, 5, '다섯 번 해 봄'); assert.equal(c3.at(-1), 'git reset -q --hard @{u}'); assert.ok(!c3.some(c => c.startsWith('gh ')), '못 넣으면 누르지 않음');
+  // 누르기가 한 번 안 되면 다시 — 두 번째에 됨
+  const dir4 = fs.mkdtempSync(path.join(os.tmpdir(), 'su-update-run4-')); let gh = 0;
+  globalThis.setTimeout = (f) => realTimeout(f, 0);
+  try { const r4 = await runOnce({root: dir4, ask: T0, now: Date.parse(T0) + 60e3, run: async (cmd, args) => { if (args.includes('diff')) throw new Error('있음'); if (cmd === 'gh' && ++gh === 1) throw new Error('잠깐 안 됨'); return ''; }, log: () => {}}); assert.equal(r4.act, 'now'); assert.equal(gh, 2); }
+  finally { globalThis.setTimeout = realTimeout; }
 });
 
 test('③ 화면 셈 — 모습 넷(없음 · 하는 중 · 한 번 더 · 다 됐어요) · 한국 때 · 오늘 단추와 같은 비번 자리 · 글 30자 안 · 「%」 0', () => {
