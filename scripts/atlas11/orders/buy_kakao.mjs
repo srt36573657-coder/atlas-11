@@ -14,7 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {BUY5_FROM, BUY5_NEED, BUY3_FROM, needOf, pick5, S36, TIME_FROM, PICK_FROM} from '../next/su21_settle.mjs';
+import {BUY5_FROM, BUY5_NEED, BUY3_FROM, needOf, pick5, S36, TIME_FROM, PICK_FROM, STOP, stopAt, BUY_HM, CLOSE_HM} from '../next/su21_settle.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 export const MAX = 200, LINK = 'aaa7377.com/su/#/d';
@@ -64,14 +64,17 @@ export function pack(lines, max = MAX) {
   return out;
 }
 
-/** 카톡 글 묶음 — {ok, day, hm, state, n, lots, kn, messages} */
-export function buildKakao({B, day, cal = null, ops = null, sample = false, final = false, need = needOf(day), from = BUY5_FROM}) { // 꾀 수 = 그날 법(12월 1일부터 셋 · 주문 1130-1529)
-  const nw = NUMW[need] ?? need, head = `📋 손자병법 오늘 살 회사${sample ? ' [보기]' : ''} · ${mdw(day)}`, tail = ['가짜 돈 장부예요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.', '자세히 · ' + LINK];
+/** 카톡 글 묶음 — {ok, day, hm, state, n, lots, kn, messages, halt}
+ *  halt = 사고팔기 멈춤(주문 1209-1418 · 사장님 2026-12-09(서울) 14:18 「매수 매도 다 중단해」 · su21_settle.mjs STOP) 뒤 — 장부가 사지 않으므로 「사요」 대신 「사지 않아요 · 고른 회사만」
+ *    (주문 1214-2209 · 12-15 00:52 「더 현명하게 해」 — 멈춘 뒤에도 카톡이 「10주씩 사요」라고 한 것을 바로잡음 · 상태 이름은 그대로 · 예약 작업이 그대로 보냄) */
+export function buildKakao({B, day, cal = null, ops = null, sample = false, final = false, need = needOf(day), from = BUY5_FROM, stop = STOP.ev}) { // 꾀 수 = 그날 법(12월 1일부터 셋 · 주문 1130-1529)
+  const halt = stopAt(stop, day, day >= TIME_FROM ? BUY_HM : CLOSE_HM);
+  const nw = NUMW[need] ?? need, head = `📋 손자병법 오늘 ${halt ? '꾀가 고른' : '살'} 회사${sample ? ' [보기]' : ''} · ${mdw(day)}`, tail = ['가짜 돈 장부예요. 앞날을 맞히지 않고, 사고팔기를 권하지 않아요.', '자세히 · ' + LINK];
   if (isSession(day, {cal, ops}) === false) return {ok: true, day, hm: null, state: 'holiday', n: 0, lots: 0, kn: 0, messages: []};
   const r = B?.noon?.[day], L = buyList(B, r, need);
   if (!L) {
     if (!final) return {ok: true, day, hm: null, state: 'wait', n: 0, lots: 0, kn: 0, messages: [], why: '오늘 ' + pickSay(day) + ' 꾀가 아직 장부에 없음'};
-    return {ok: true, day, hm: null, state: 'miss', n: 0, lots: 0, kn: 0, messages: [head + '\n오늘 ' + pickSay(day) + ' 꾀가 아직 장부에 오지 않아서 살 회사를 못 셌어요.']};
+    return {ok: true, day, hm: null, state: 'miss', n: 0, lots: 0, kn: 0, halt, messages: [head + '\n오늘 ' + pickSay(day) + ' 꾀가 아직 장부에 오지 않아서 ' + (halt ? '고른' : '살') + ' 회사를 못 셌어요.']};
   }
   const lines = [head];
   if (day < from) lines.push(`${mdw(from).split(' ')[0]}부터 이렇게 사요.`);
@@ -79,13 +82,13 @@ export function buildKakao({B, day, cal = null, ops = null, sample = false, fina
   if (day === TIME_FROM) lines.push('오늘부터 오후 3시 바로 전 값으로 사요. 전에는 종가로 샀어요.'); // 바뀐 첫날 한 줄(주문 1204-0557)
   if (day === PICK_FROM) lines.push('오늘부터 오후 2시 값으로 골라요. 전에는 오후 1시에 골랐어요.'); // 바뀐 첫날 한 줄(주문 1205-0808)
   if (!L.rows.length) {
-    lines.push(`${hmSay(r.hm)} 값으로 꾀 ${nw} 이상이 함께 고른 회사가 없어요. 그래서 오늘은 사지 않아요.`, `거래량을 보는 꾀 다섯은 빼고, 꾀 ${L.kn}가지가 골랐어요.`);
-    return {ok: true, day, hm: r.hm, state: 'none', n: 0, lots: 0, kn: L.kn, messages: pack([...lines, '', ...tail])};
+    lines.push(`${hmSay(r.hm)} 값으로 꾀 ${nw} 이상이 함께 고른 회사가 없어요.${halt ? '' : ' 그래서 오늘은 사지 않아요.'}`, ...(halt ? ['사고팔기를 멈춰서 장부는 사지 않아요.'] : []), `거래량을 보는 꾀 다섯은 빼고, 꾀 ${L.kn}가지가 골랐어요.`);
+    return {ok: true, day, hm: r.hm, state: 'none', n: 0, lots: 0, kn: L.kn, halt, messages: pack([...lines, '', ...tail])};
   }
-  lines.push(`${hmSay(r.hm)} 값으로 꾀 ${nw} 이상이 함께 고른 회사 ${L.rows.length}곳이에요.`, day >= TIME_FROM ? '오늘 오후 3시 바로 전 값으로, 고른 꾀마다 10주씩 사요.' : '오늘 종가로, 고른 꾀마다 10주씩 사요.', ''); // 주문 1204-0557
+  lines.push(`${hmSay(r.hm)} 값으로 꾀 ${nw} 이상이 함께 고른 회사 ${L.rows.length}곳이에요.`, halt ? '사고팔기를 멈춰서 장부는 사지 않아요. 고른 회사만 알려 드려요.' : day >= TIME_FROM ? '오늘 오후 3시 바로 전 값으로, 고른 꾀마다 10주씩 사요.' : '오늘 종가로, 고른 꾀마다 10주씩 사요.', ''); // 주문 1204-0557
   L.rows.forEach((x, i) => lines.push(`${i + 1}. ${x.name} · 꾀 ${x.n}`));
-  lines.push('', `모두 ${L.lots}번 사요.`, `거래량을 보는 꾀 다섯은 빼고, 꾀 ${L.kn}가지가 골랐어요.`);
-  return {ok: true, day, hm: r.hm, state: 'buy', n: L.rows.length, lots: L.lots, kn: L.kn, messages: pack([...lines, ...tail])};
+  lines.push('', halt ? `고른 꾀를 모두 세면 ${L.lots}번이에요.` : `모두 ${L.lots}번 사요.`, `거래량을 보는 꾀 다섯은 빼고, 꾀 ${L.kn}가지가 골랐어요.`);
+  return {ok: true, day, hm: r.hm, state: 'buy', n: L.rows.length, lots: L.lots, kn: L.kn, halt, messages: pack([...lines, ...tail])};
 }
 
 function main() {
