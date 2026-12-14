@@ -12,7 +12,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {handleSuView, VIEW_PIN_SALT, VIEW_PIN_SHA256, UPDATE_SCHEMA, UPDATE_AGAIN_MS, cleanAsk} from '../../lib/atlas11/su-view.mjs';
 import {memoryStore} from '../../lib/atlas11/letter.mjs';
-import {decide, done, build, marketTime, seoul, cleanLast, suUpdateBuild, readLast, readBuilt, writeLast, RETRY_MS, TRIES, FILE, FILE_BUILT, SCHEMA, runOnce, ghArgs, readAsk, gitPush} from '../../scripts/atlas11/next/su_update.mjs';
+import {decide, done, build, marketTime, seoul, cleanLast, suUpdateBuild, readLast, readBuilt, writeLast, RETRY_MS, TRIES, FILE, FILE_BUILT, SCHEMA, runOnce, ghArgs, readAsk, gitPush, roundPlan, laterRun, ROUND_BEFORE, ROUND_AFTER, KICK_MS} from '../../scripts/atlas11/next/su_update.mjs';
 import {UPD_API, UPD_ME, UPD_DATA, UPD_PIN_LS, UPD_OWNER_LS, UPD_PIN_RE, UPD_RUN_MS, UPD_SHOW_MS, UPD_T, updState, hmKo, doneSay} from '../../site/su/su-update-core.js';
 import {PIN_LS, OWNER_LS, PIN_RE, VIEW_API} from '../../site/su/su-view-core.js';
 import {EX} from '../../site/su/su-en-dict.js';
@@ -129,6 +129,45 @@ test('② 한 번 살피기(runOnce) — 새로 누름이면 저장소를 새로
   globalThis.setTimeout = (f) => realTimeout(f, 0);
   try { const r4 = await runOnce({root: dir4, ask: T0, now: Date.parse(T0) + 60e3, run: async (cmd, args) => { if (args.includes('diff')) throw new Error('있음'); if (cmd === 'gh' && ++gh === 1) throw new Error('잠깐 안 됨'); return ''; }, log: () => {}}); assert.equal(r4.act, 'now'); assert.equal(gh, 2); }
   finally { globalThis.setTimeout = realTimeout; }
+});
+
+test('② 예약 회차 가로채지 않기(틀림 장부 327) — 단추 실행이 회차 예약 누름(:56) 45분 앞 ~ 2분 뒤에 시작해 회차 전에 받았으면 회차 받는 때까지 기다렸다가 한 번 더 받음', async () => {
+  const K = s => Date.parse(s + '+09:00'), hm = ms => new Date(ms + 9 * 36e5).toISOString().slice(11, 19);
+  assert.equal(KICK_MS, 5 * 60e3); assert.equal(ROUND_BEFORE, 45 * 60e3); assert.equal(ROUND_AFTER, 2 * 60e3);
+  // 12-14 그 일 — 13:52:33 시작 · 13:54 받음 → 14:01 회차를 맡아야 했음
+  let p = roundPlan({start: K('2026-12-14T13:52:33'), fetched: K('2026-12-14T13:54:00')}); assert.equal(p.need, true); assert.equal(p.slot, '14:01'); assert.equal(hm(p.target), '14:01:02');
+  for (const [st, fe, need, slot] of [
+    ['2026-12-14T13:10:59', '2026-12-14T13:11:30', false, null],   // 45분 넘게 앞 — 예약 작업이 30분 넘은 실행이라 스스로 누름
+    ['2026-12-14T13:11:00', '2026-12-14T13:11:30', true, '14:01'],  // 45분 앞 — 맡음(넉넉히)
+    ['2026-12-14T13:57:59', '2026-12-14T13:58:30', true, '14:01'],  // 예약 누름 뒤 2분 안
+    ['2026-12-14T13:57:30', '2026-12-14T14:01:02', false, '14:01'], // 받기 기다림이 정각 1분에 받음 — 바로 받은 것이 회차
+    ['2026-12-14T13:58:00', '2026-12-14T14:01:02', false, null],    // 예약 누름 2분 뒤부터 — 받기 기다림이 맞춤
+    ['2026-12-14T08:55:30', '2026-12-14T09:01:02', false, '09:01'],
+    ['2026-12-14T12:30:00', '2026-12-14T12:31:00', true, '13:01'],
+    ['2026-12-14T15:40:00', '2026-12-14T15:41:00', true, '16:01'],  // 마지막 회차(장이 끝난 뒤 값)
+    ['2026-12-14T16:05:00', '2026-12-14T16:06:00', false, null],    // 오늘 회차 끝
+    ['2026-12-12T13:50:00', '2026-12-12T13:51:00', false, null],    // 토요일
+  ]) { p = roundPlan({start: K(st), fetched: K(fe)}); assert.equal(p.need, need, st + ' ' + p.why); assert.equal(p.slot, slot, st); }
+  assert.equal(roundPlan({start: NaN}).need, false);
+  // 늦게 여는 날(10:00 엶) · 늦게 닫는 날(16:30 닫음) — 받기 기다림과 같은 셈(아침 회차 11:01 · 마지막 회차 17:01)
+  const cal = {days: [{day: '2026-12-15', open: '10:00', close: '16:30', why: '시험 날'}]};
+  p = roundPlan({start: K('2026-12-15T09:30:00'), fetched: K('2026-12-15T09:31:00'), cal}); assert.equal(p.need, true); assert.equal(p.slot, '10:01'); assert.equal(hm(p.target), '11:01:02');
+  p = roundPlan({start: K('2026-12-15T15:40:00'), fetched: K('2026-12-15T15:41:00'), cal}); assert.equal(p.need, true); assert.equal(hm(p.target), '17:01:02');
+  p = roundPlan({start: K('2026-12-15T09:30:00'), fetched: K('2026-12-15T11:01:02'), cal}); assert.equal(p.need, false, '받기 기다림이 11:01 에 받음');
+  // 뒤에 기다리는 실행 — 자기 · 끝난 것 · 도는 것은 빼고 기다리는 것만
+  const ls = JSON.stringify([{databaseId: 9, status: 'pending'}, {databaseId: 7, status: 'in_progress'}, {databaseId: 5, status: 'completed'}]);
+  assert.equal(await laterRun(async () => ls, '7'), '9'); assert.equal(await laterRun(async () => JSON.stringify([{databaseId: 7, status: 'in_progress'}]), '7'), null);
+  assert.equal(await laterRun(async () => { throw new Error('gh 없음'); }, '7'), null);
+  // 작업 파일 — 시작 · 받은 때를 적고 · 단추 실행만 회차 맡기 · 앞 단계가 실패해도(!cancelled) · 맡으면 받고 넣고 올리기
+  const n = src('.github/workflows/atlas11-su-now.yml');
+  assert.match(n, /echo "SU_START=\$\(date -u \+%Y-%m-%dT%H:%M:%SZ\)" >> "\$GITHUB_ENV"\n {10}node scripts\/atlas11\/next\/su_now_wait\.mjs/);
+  assert.match(n, /echo "SU_FETCHED=\$\(date -u \+%Y-%m-%dT%H:%M:%SZ\)" >> "\$GITHUB_ENV"\n {10}node scripts\/atlas11\/next\/su_now\.mjs/);
+  assert.match(n, /id: round\n {8}if: \$\{\{ !cancelled\(\) && inputs\.ask != '' \}\}/); assert.match(n, /su_update\.mjs --round "\$SU_START" --fetched "\$SU_FETCHED" --gh-out "\$GITHUB_OUTPUT"/);
+  const steps = n.split('\n      - name: ').slice(1).map(b => b.split('\n')[0]);
+  const r = steps.indexOf('업데이트 단추 뒤 회차 맡기(예약 회차를 가로채지 않게)');
+  assert.ok(r > steps.indexOf('aaa7377.com 올리기 누르기(첫 화면 지금 시장 · 지금 땅 · 지금 볼 꾀)'), '바로 받기 · 넣기 · 올리기 뒤');
+  assert.deepEqual(steps.slice(r + 1, r + 5), ['회차 받기(업데이트 단추 뒤)', '회차 사고팔기 때 값 받기(업데이트 단추 뒤)', '회차 넣기(업데이트 단추 뒤)', '회차 올리기 누르기(업데이트 단추 뒤)']);
+  assert.equal((n.match(/if: \$\{\{ !cancelled\(\) && steps\.round\.outputs\.need == '1' \}\}/g) ?? []).length, 4);
 });
 
 test('③ 화면 셈 — 모습 넷(없음 · 하는 중 · 한 번 더 · 다 됐어요) · 한국 때 · 오늘 단추와 같은 비번 자리 · 글 30자 안 · 「%」 0', () => {

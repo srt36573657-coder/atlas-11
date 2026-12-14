@@ -10,6 +10,7 @@
  *      화면 자료 su/data/update.json 에 {asked, built} — 화면(site/su/su-update-core.js)이 「다 됐어요」와 때를 보임
  * 쓰는 것: reports/atlas11/su-update/last.json — {schema, claimed, claimedAt, tries, how, asked, doneAt}(살피기 · 지금 시장 받기만 씀)
  *         reports/atlas11/su-update/built.json — {schema, asked, built}(올리기만 씀 — 「다 받음」이 처음 실린 때 · 쓰는 이가 달라 커밋이 부딪히지 않음)
+ *   node scripts/atlas11/next/su_update.mjs --round <시작 ISO> --fetched <받은 ISO> [--gh-out <파일>]   단추 실행이 예약 회차를 가로채면 회차 받는 때까지 기다림(need=1)
  *   node scripts/atlas11/next/su_update.mjs --site https://aaa7377.com --watch <분> [--every <초>]   지킴이(1분마다 살피기 · 맡으면 넣고 누름 · 시험용 누른 때는 환경 TEST_ASK — 한 번만)
  *   node scripts/atlas11/next/su_update.mjs --site https://aaa7377.com [--gh-out FILE] [--root DIR] [--now ISO]   한 번 살피기 · 맡기(넣기 · 누르기 없음)
  *   node scripts/atlas11/next/su_update.mjs --done <누른 때 ISO> [--root DIR] [--now ISO]                        다 받음(지금 시장 받기)
@@ -19,6 +20,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {fetchJSON} from './net.mjs';
+import {SLOTS, waitPlan, kstParts, MARGIN_S, LATE_FILE} from './su_now_wait.mjs';
 
 export const SCHEMA = 'su-update-1';
 export const FILE = 'reports/atlas11/su-update/last.json';
@@ -132,6 +134,41 @@ export async function runOnce({root, ask, now = Date.now(), run = execOut, log =
   return {act: r.act, ask, why: r.why};
 }
 
+/* ── 예약 회차 가로채지 않기(12-14 틀림 장부 327 — 단추 시험 실행(13:52 시작 · 13:54 받음)을 예약 작업 「손자병법 지금 시장 받기」(13:56)가
+ *    「30분 안에 시작한 실행」이라 14:01 회차로 치고 누르지 않아 그 회차가 빠짐 → 오후 2시 값 · 오후 2시 꾀가 그 회차에 안 적힘) ──
+ *  예약 작업은 받는 때(정각 1분) 5분 앞(:56)에 깨어나 ① 도는 · 기다리는 실행이 있으면 그 실행을 기다려 회차로 침 ② 가장 새 실행이 30분 안에 시작했으면 회차로 침 ③ 아니면 누름
+ *  → 단추로 누른 실행이 다음 회차 예약 누름 45분 앞 ~ 2분 뒤에 시작했고 바로 받은 때가 회차 받는 때 전이면,
+ *    그 회차 받는 때(정각 1분 · 늦게 여는 날 · 늦게 닫는 날은 받기 기다림과 같은 셈)까지 기다렸다가 예약 회차와 똑같이 한 번 더 받음
+ *    — 그사이 이 실행이 돌고 있으니 예약 작업은 ① 로 이 실행을 기다림(회차가 꼭 한 번 · 제때) */
+export const KICK_MS = 5 * 60e3, ROUND_BEFORE = 45 * 60e3, ROUND_AFTER = 2 * 60e3;
+const hm2s = s => { const [h, m] = s.split(':').map(Number); return (h * 60 + m) * 60; };
+/**
+ * @param {{start: number, fetched?: number|null, cal?: object|null}} a — start = 이 실행이 시작한 때(ms) · fetched = 바로 받은 때(ms)
+ * @returns {{need: boolean, slot: string|null, target: number|null, why: string}} target = 회차로 받을 때(ms · 받는 때 + 2초)
+ */
+export function roundPlan({start, fetched = null, cal = null}) {
+  const none = why => ({need: false, slot: null, target: null, why});
+  if (!Number.isFinite(start)) return none('시작한 때 없음');
+  const k = kstParts(start); if (k.wd < 1 || k.wd > 5) return none('장날 아님(주말)');
+  const day0 = start - Math.round(k.sec * 1000); // 그날 한국 0시
+  for (const s of SLOTS) {
+    const kick = day0 + hm2s(s) * 1000 - KICK_MS;
+    if (start < kick - ROUND_BEFORE || start >= kick + ROUND_AFTER) continue;
+    const p = waitPlan(kick, cal), target = day0 + hm2s(p.target ?? s) * 1000 + MARGIN_S * 1000;
+    if (Number.isFinite(fetched) && fetched >= target - MARGIN_S * 1000) return {need: false, slot: s, target, why: '바로 받은 것이 ' + s + ' 회차(받는 때 뒤에 받음)'};
+    return {need: true, slot: s, target, why: s + ' 회차 예약 누름 ' + Math.max(0, Math.round((kick - start) / 60e3)) + '분 앞에 시작 — 회차 받는 때 ' + (p.target ?? s) + ' 까지 기다렸다가 한 번 더 받음'};
+  }
+  return none('가로채는 회차 없음');
+}
+/** 뒤에 기다리는 「지금 시장 받기」 실행(예약 작업이 누른 회차 · 또 누른 단추) — 있으면 그 실행이 회차를 맡음(그 실행은 받기 기다림이 정각 1분에 맞춤) */
+export async function laterRun(run = execOut, me = process.env.GITHUB_RUN_ID ?? '') {
+  try {
+    const L = JSON.parse(await run('gh', ['run', 'list', '--workflow', 'atlas11-su-now.yml', '--limit', '8', '--json', 'databaseId,status']) || '[]');
+    const x = (Array.isArray(L) ? L : []).find(r => String(r?.databaseId) !== String(me) && r?.status !== 'completed' && r?.status !== 'in_progress');
+    return x ? String(x.databaseId) : null;
+  } catch { return null; }
+}
+
 const arg = (name, argv = process.argv) => { const i = argv.indexOf(name); return i < 0 ? null : argv[i + 1]; };
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = arg('--root') ?? process.cwd(), nowArg = arg('--now'), now = nowArg ? Date.parse(nowArg) : Date.now();
@@ -140,6 +177,16 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const ask = arg('--done'); if (!isAsk(ask)) { console.error('--done 누른 때가 ISO 가 아님'); process.exit(2); }
     const last = done(await readLast(root), ask, now); await writeLast(root, last);
     console.log(`업데이트 단추 — 다 받음 ${last.asked}`);
+    process.exit(0);
+  }
+  if (arg('--round') != null) { // 지금 시장 받기(단추 실행) — 예약 회차를 가로채면 회차 받는 때까지 기다림(뒤 단계가 받고 넣고 올리기를 누름)
+    const start = Date.parse(arg('--round')), f = Date.parse(arg('--fetched') ?? '');
+    let cal = null; try { cal = JSON.parse(await fs.readFile(path.join(root, LATE_FILE), 'utf8')); } catch { /* 목록 없음 — 정각 1분만 */ }
+    let p = roundPlan({start, fetched: Number.isFinite(f) ? f : null, cal});
+    if (p.need) { const later = await laterRun(); if (later) p = {...p, need: false, why: '뒤에 기다리는 실행 ' + later + ' 이 ' + p.slot + ' 회차를 맡음'}; }
+    console.log(`업데이트 단추 뒤 회차 — ${p.why}`);
+    const out = arg('--gh-out'); if (out) await fs.appendFile(out, `need=${p.need ? 1 : 0}\nslot=${p.slot ?? ''}\n`);
+    if (p.need) { const w = p.target - Date.now(); if (w > 0) await sleepMs(w); console.log(`${p.slot} 회차 받는 때 — 이제 받음`); }
     process.exit(0);
   }
   const test = process.env.TEST_ASK || '', site = (arg('--site') ?? 'https://aaa7377.com').replace(/\/$/, '');

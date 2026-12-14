@@ -28,6 +28,12 @@
    · 새로 누름 → 맡은 표시 reports/atlas11/su-update/last.json(claimed) 넣음
    · 장날 한국 08:55 ~ 16:10 → 「지금 시장 받기」(atlas11-su-now · ask) — 값을 적을 때 「다 받음」(asked)을 같은 커밋에 · 곧이어 그 작업이 「aaa7377.com 올리기」를 누름
    · 그 밖(밤 · 주말) → 받을 값이 없어 「다 받음」을 맡을 때 같이 적고 「aaa7377.com 올리기」만
+   · 예약 회차 가로채지 않기(12-14 틀림 장부 327) — 예약 작업 「손자병법 지금 시장 받기」는 회차 5분 앞(:56)에 「30분 안에 시작한 실행」을 그 회차로 치고 누르지 않음
+     → 12-14 시험 누름(13:50 · 실행 13:52 시작 · 13:54 받음)을 14:01 회차로 쳐서 14:01 회차가 빠짐(오후 2시 값 · 오후 2시 꾀 · 꾀 일곱 새 장부 둘째 날 봉하기가 제때 안 됨 · 14:27 카톡 「못 셌어요」)
+     → 그날은 14:53 에 지금 시장 받기를 한 번 눌러 오후 2시대 값(14:54)으로 다시 고르게 하고 14:55 에 15:01 회차를 누름
+     → 고침: 단추 실행이 다음 회차 예약 누름 45분 앞 ~ 2분 뒤에 시작했고 바로 받은 때가 회차 받는 때 전이면, 회차 받는 때(정각 1분 · 늦게 여는 날 · 늦게 닫는 날은 받기 기다림과 같은 셈)까지
+       기다렸다가 예약 회차와 똑같이 받고 넣고 올리기를 누름(su_update.mjs --round · atlas11-su-now.yml 「업데이트 단추 뒤 회차 맡기」) — 그사이 이 실행이 도니 예약 작업은 이 실행을 기다림
+       · 뒤에 기다리는 실행(예약 작업이 누른 회차 · 또 누른 단추)이 있으면 그 실행이 맡음 · 앞 단계가 실패해도 회차는 맡음
    · 맡은 뒤 30분이 지나도 「다 받음」이 없으면 같은 길로 한 번 더(두 번까지 — 같은 차례 다른 일에 밀려 지워진 때)
 3) 올리기(package.mjs → suUpdateBuild) — 화면 자료 su/data/update.json {asked, built} · 「다 받음」이 처음 실린 때를 reports/atlas11/su-update/built.json 에(올리기만 씀 · 커밋이 부딪히지 않게 맡음과 따로)
 4) 화면 — 비번이 든 휴대폰은 열 때와 하는 중 1분마다 두 가지(누른 때 · 실린 것)를 봄
@@ -38,4 +44,4 @@
 - 서버 lib/atlas11/su-view.mjs(/api/su-view/update GET · POST) · 함수 파일 functions/atlas11/suview.mjs 그대로(같은 길 /api/su-view/*)
 - 깃허브 쪽 scripts/atlas11/next/su_update.mjs(새) · .github/workflows/atlas11-su-update.yml(새) · .github/workflows/atlas11-su-now.yml(ask · 다 받음) · scripts/atlas11/package.mjs(update.json)
 - 화면 site/su/su-update-core.js(새 · 모습 · 글) · site/su/su-sonja-top.js(도구 줄 셋째 단추 · 비번 칸 · 모습 줄) · site/su/index.html(먼저 칠하는 도구 줄) · site/su/su-sonja.css · 영어판 su-en-dict.js · su-en.js
-- 시험 tests/atlas11/su-update.test.mjs(아홉 — 지킴이 한 번 살피기 · 누르기 · 넣기 포함) · 검사 check_su 53(도구 줄 셋) · 81(새 — 390 · 360 · 320 한 줄 · 비번 칸 · 시험 서버만 누름 · 다 됐어요 · 영어판)
+- 시험 tests/atlas11/su-update.test.mjs(열 — 지킴이 한 번 살피기 · 누르기 · 넣기 · 예약 회차 가로채지 않기 포함) · 검사 check_su 53(도구 줄 셋) · 81(새 — 390 · 360 · 320 한 줄 · 비번 칸 · 시험 서버만 누름 · 다 됐어요 · 영어판)
