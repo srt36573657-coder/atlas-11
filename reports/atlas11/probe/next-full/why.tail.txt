@@ -1,5 +1,5 @@
 {
- "sec": 87,
+ "sec": 109,
  "quick": false,
  "accept": {
   "css": {
@@ -63,7 +63,7 @@
   "leftScreens": 113
  },
  "timing": {
-  "flowMs": 959,
+  "flowMs": 1034,
   "taps": 23,
   "qTaps": 22,
   "qTapsOneTap1018": 11

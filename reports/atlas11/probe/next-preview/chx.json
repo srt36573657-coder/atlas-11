@@ -1,21 +1,21 @@
 {
  "schema": "atlas11-next-chx-1",
- "at": "2026-12-14T06:40:51.375Z",
+ "at": "2026-12-14T08:41:05.533Z",
  "base": "http://127.0.0.1:8826",
  "asOf": "2026-12-14",
  "pages": 87,
  "of": 87,
  "widthPages": 87,
  "full": true,
- "seconds": 210,
+ "seconds": 191,
  "time": {
-  "old": 165.9,
-  "new": 30.3,
-  "wall": 209.5,
+  "old": 160.7,
+  "new": 22.3,
+  "wall": 191.2,
   "opensOld": 698,
   "opensNew": 703,
-  "oldPct": 79.2,
-  "oldShare": 84.5
+  "oldPct": 84.1,
+  "oldShare": 87.8
  },
  "net": {
   "req": 2,
@@ -55,7 +55,7 @@
   "맞댄 화면": 174,
   "oldSnap": {
    "use": false,
-   "why": "검사 · 브라우저 · 목록이 바뀜",
+   "why": "기준값 파일 없음",
    "made": null,
    "inputs": 15,
    "reads": 174,
