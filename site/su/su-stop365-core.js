@@ -47,7 +47,7 @@ const DAY10 = /^\d{4}-\d{2}-\d{2}$/, md = d => `${+d.slice(5, 7)}월 ${+d.slice(
 export const hmKo = hm => { if (!/^\d{2}:\d{2}$/.test(hm ?? '')) return null; const H = +hm.slice(0, 2), M = +hm.slice(3, 5); return `${H < 12 ? '오전' : '오후'} ${H % 12 || 12}시${M ? ' ' + M + '분' : ''}`; };
 /** 고른 기준 두 줄 — how 가 모자라면 null */
 export const critDate = how => (DAY10.test(how?.day ?? '') && hmKo(how?.hm) ? `${md(how.day)} ${hmKo(how.hm)} 값으로 골라 등록했어요.` : null);
-export const critFunnel = how => ([how?.all, how?.in, how?.n].every(v => Number.isInteger(v) && v > 0) ? `${nk(how.all)}곳 → 1만 원 넘는 곳 ${nk(how.in)}곳 → 꾀 일곱에 가까운 ${nk(how.n)}곳` : null);
+export const critFunnel = how => ([how?.all, how?.in, how?.n].every(v => Number.isInteger(v) && v > 0) ? `${nk(how.all)}곳 → 1만 원 넘는 곳 ${nk(how.in)}곳 → ${how.rule === 'pick7-v2' ? '오를 가능성이 큰' : '꾀 일곱에 가까운'} ${nk(how.n)}곳` : null); // 둘째 판(주문 1214-1655) = 회사마다 500만 번 흉내 · 서른여섯 가지
 export const regText = d => (DAY10.test(d ?? '') ? `${md(d)} 등록` : null);
 /** 한 달 꺾은선 — 판 c(스물하나 · 모두 값) → {c, d, mv: up|dn|eq} · 모자라면 null */
 export const monthOf = c => (Array.isArray(c) && c.length >= 2 && c.every(v => Number.isFinite(v) && v > 0) ? (d => ({c, d, mv: d > 0 ? 'up' : d < 0 ? 'dn' : 'eq'}))(c[c.length - 1] - c[0]) : null);

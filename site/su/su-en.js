@@ -464,6 +464,7 @@ const RULES = [
   [new RegExp(`^맨 위 ${MD}은 ${HM} 값이에요\\. 장이 끝난 뒤 마지막 값으로 바뀌어요\\.$`), (m, d, ap, h, mm) => `The top day, ${d}, uses the ${tmEn(ap, h, mm)} price. It switches to the closing price after the market closes.`],
   [new RegExp(`^${MD} ${HM} 값으로 골라 등록했어요\\.$`), (m, d, ap, h, mm) => `Picked and added with the ${tmEn(ap, h, mm)} price on ${d}.`], // 멈춤 탭 고른 기준 · 등록한 날(주문 1213-0828)
   [/^([\d,]+)곳 → (?:1만 원|₩10,000) 넘는 곳 ([\d,]+)곳 → 꾀 일곱에 가까운 ([\d,]+)곳$/, (m, a, b, c) => `${a} companies → ${b} over ₩10,000 → ${c} near the seven stratagems`],
+  [/^([\d,]+)곳 → (?:1만 원|₩10,000) 넘는 곳 ([\d,]+)곳 → 오를 가능성이 큰 ([\d,]+)곳$/, (m, a, b, c) => `${a} companies → ${b} over ₩10,000 → ${c} most likely to rise`], // 둘째 판(주문 1214-1655)
   [/^(\d+)곳이 보여요\.$/, (m, n) => `Showing ${plural(n, 'company', 'companies')}.`],
   [/^한 달 ([+−])(₩[\d,]+|[\d,]+원)$/, (m, sg, w) => `Month ${sg}${w.endsWith('원') ? '₩' + w.slice(0, -1) : w}`],
   [new RegExp(`^${MD} 등록$`), (m, d) => `Added ${d}`],
@@ -515,11 +516,12 @@ const RULES = [
   [new RegExp(`^${MD}부터 ${MD}까지$`), (m, d1, d2) => `${d1} to ${d2}`],
   // 꾀 일곱 새 장부(주문 1211-0150 · 한눈에 판 주문 1212-0402 — su-sonja-kkoe.js p7Sec · 날 · 돈 · 때는 normNum 이 바꾼 꼴)
   [new RegExp(`^가짜 돈 (${W})을 다섯 장날에 나눠 사요\\.$`), (m, a) => `Buys with ${a} of paper money, split over five trading days.`],
+  [new RegExp(`^장날마다 가짜 돈 (${W})으로 꾀마다 3곳을 사요\\.$`), (m, a) => `Each trading day, buys 3 per stratagem with ${a} of paper money.`], // 둘째 판(주문 1214-1655 · 매주 이어 감)
   [new RegExp(`^${MD} \\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\) 오후 2(?:시|:00) 값으로 처음 골라요\\.$`), (m, d, w) => `First pick on ${d} (${w}) with the 2 p.m. prices.`],
   [new RegExp(`^${MD} \\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\) 고른 (${N})곳을 ${HM} 바로 전 값에 사요\\.$`), (m, d, w, n, ap, h, mm) => `The ${plural(n, 'company', 'companies')} picked on ${d} (${w}) ${n === '1' ? 'is' : 'are'} bought at the price just before ${tmEn(ap, h, mm)}`],
   [new RegExp(`^${MD} \\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\) (${N})곳을 샀어요\\.$`), (m, d, w, n) => `Bought ${plural(n, 'company', 'companies')} on ${d} (${w}).`],
   [new RegExp(`^다음은 ${MD} \\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\) ${HM}에 골라요\\.$`), (m, d, w, ap, h, mm) => `Next pick: ${d} (${w}) at ${tmEn(ap, h, mm)}`],
-  [new RegExp(`^${MD} \\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\) (다 샀어요|골랐어요|기다려요)$`), (m, d, w, s) => `${d} (${w}): ${({'다 샀어요': 'bought', 골랐어요: 'picked', 기다려요: 'waiting'})[s]}`],
+  [new RegExp(`^${MD} \\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\) (다 샀어요|골랐어요|기다려요|쉬는 날)$`), (m, d, w, s) => `${d} (${w}): ${({'다 샀어요': 'bought', 골랐어요: 'picked', 기다려요: 'waiting', '쉬는 날': 'market closed'})[s]}`],
   [new RegExp(`^${MD} 산 것$`), (m, d) => `Bought on ${d}`],
   [new RegExp(`^산 값 (${W})$`), (m, a) => `Bought at ${a}`], [new RegExp(`^→ 지금 (${W})$`), (m, b) => `→ now ${b}`],
   [new RegExp(`^지금 값은 ${MD} 장 끝 값이에요\\.$`), (m, d) => `The value now uses the closing price on ${d}.`],

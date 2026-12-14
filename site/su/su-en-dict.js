@@ -1532,6 +1532,14 @@ export const EX = Object.freeze({
 "꾀마다 3곳만 남겨요. 하나씩 빼요.": "Keeps only 3 per stratagem, removing one at a time.", "1만 원 넘는 곳": "Over ₩10,000",
 "오후 2시 값으로 고르고, 오후 3시 바로 전 값에 사요.": "Picks with the 2 p.m. prices and buys at the price just before 3 p.m.", "하루 돈을 산 곳마다 같은 돈으로 나눠요.": "Each day's money is split evenly across the companies bought.",
 "산 회사는 팔지 않고 들고 있어요.": "Bought companies are held, not sold.", "고르는 셈은 장날마다 한 번만 해요.": "The picking count runs once per trading day.", "옛날 사는 법은 멈춘 그대로예요.": "The old buying rule stays stopped.",
+/* 꾀 일곱 둘째 판(주문 1214-1655 · 12월 15일부터 — su-sonja-kkoe.js P7_T.v2) */
+"이번 주 장날": "Trading days this week", "쉬는 날": "Market closed", "회사마다 500만 번 흉내": "5,000,000 simulations per company", "서른여섯 가지 따지기": "Checked 36 ways",
+"후보 보기": "See the candidates", "날마다 · 후보 보기": "Day by day · see the candidates",
+"후보는 꾀마다 40곳까지예요. 오를 가능성이 큰 365곳에서 그 꾀에 가까운 차례로 골라요.": "Up to 40 candidates per stratagem, taken from the 365 most likely to rise in order of closeness to that stratagem.",
+"서른여섯 가지로 따져서, 소거법 100만 번으로 하나씩 빼고 3곳만 남겼어요.": "Checked 36 ways, then 1,000,000 elimination rounds removed them one by one, leaving 3.",
+"회사마다 500만 번 흉내 내고 서른여섯 가지로 따져서, 오를 가능성이 큰 곳을 추려요.": "Simulates each company 5,000,000 times and checks 36 ways to narrow to the ones most likely to rise.",
+"꾀마다 가까운 곳을 40곳까지 골라요.": "Picks up to 40 close ones per stratagem.", "평일 장날마다 매주 이어서 골라요.": "Picks on every weekday trading day, week after week.",
+"12월 14일까지는 꾀 일곱에 가까운 365곳에서 꾀마다 11곳을 골랐어요.": "Through Dec 14, 11 per stratagem were picked from the 365 closest to the seven stratagems.",
 });
 export const NAMES_KO = Object.freeze({
 "몰래 바다 건너기": "Cross the Sea in Secret",

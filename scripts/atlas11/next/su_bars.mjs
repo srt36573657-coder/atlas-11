@@ -17,7 +17,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {makeFetcher} from '../collect_context.mjs';
 import {BARS_SCHEMA, BARS_SRC, barUrl, openOf, pre3Of, pre2Of, openWins, pre3Wins, pre2Wins, okBars} from '../../../lib/atlas11/su-bars.mjs';
-import {P7_WEEK, p7Codes} from './su_pick7.mjs';
+import {p7Day, p7Codes} from './su_pick7.mjs';
 import {kstOf} from '../../../lib/atlas11/su-now.mjs';
 import {suCodes} from '../../../lib/atlas11/su-universe.mjs'; // 손자병법 365곳 = 꾀 일곱 새 365곳(주문 1212-1409)
 import {TIME_FROM} from './su21_settle.mjs';
@@ -29,15 +29,15 @@ const readJson = async f => { try { return JSON.parse(await fs.readFile(f, 'utf8
 export const barsFile = (rootDir, day) => path.join(rootDir, 'reports/atlas11/su-now/bars', day + '.json');
 
 /** 받을 날 — 오늘에서 거꾸로 back 달력 날 안의 평일 · from(12월 4일) 부터 · {day, o, t, w}(오늘이면 시각에 따라)
- *  w = 오후 2시 바로 전 값(꾀 일곱 새 장부의 다섯 장날만 · 오늘은 14:01 부터 — 주문 1211-0150) */
-export function targetDays(now, {back = 9, from = TIME_FROM, week = P7_WEEK} = {}) {
+ *  w = 오후 2시 바로 전 값(꾀 일곱 새 장부 — 12월 11일부터 평일 장날마다 · 오늘은 14:01 부터 — 주문 1211-0150 · 1214-1655 매주 이어 감) */
+export function targetDays(now, {back = 9, from = TIME_FROM} = {}) {
   const k = kstOf(now); if (!k) return [];
   const out = [], base = Date.parse(k.day + 'T00:00:00Z');
   for (let i = back; i >= 0; i--) {
     const d = new Date(base - i * 864e5), day = d.toISOString().slice(0, 10), wd = d.getUTCDay();
     if (wd === 0 || wd === 6 || day < from) continue;
     const today = day === k.day;
-    const w = week.includes(day) && (!today || k.hm >= '14:01');
+    const w = p7Day(day) && (!today || k.hm >= '14:01');
     out.push({day, o: !today || k.hm >= '09:01', t: !today || k.hm >= '15:01', ...(w ? {w} : {})}); // w 는 있을 때만(옛 꼴 그대로)
   }
   return out.filter(x => x.o || x.t || x.w);

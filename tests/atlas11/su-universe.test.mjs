@@ -146,7 +146,12 @@ test('등록한 날 · 고른 기준 · 오를 듯한 곳(주문 1213-0828) — 
     '2026-12-15': {pool: [{c: '000004', k: 'g33'}]}}};
   const M = suMetaOf({day: '2026-12-14', codes: ['000002', '000003']}, book);
   assert.deepEqual(M.reg, {'000002': '2026-12-11', '000003': '2026-12-14'}, '000002 는 11일에 처음 · 15일 장부는 보지 않음');
-  assert.deepEqual(M.how, {day: '2026-12-14', hm: '14:00', all: 2558, priced: 2450, in: 760, n: 2});
+  assert.deepEqual(M.how, {day: '2026-12-14', hm: '14:00', all: 2558, priced: 2450, in: 760, n: 2, rule: null});
   assert.deepEqual(M.eleven, ['000002', '000003'], '365곳 밖(999999)은 뺌');
-  assert.deepEqual(suMetaOf({day: '2026-12-11', codes: []}, null), {reg: {}, how: {day: '2026-12-11', hm: null, all: null, priced: null, in: null, n: 0}, eleven: []});
+  assert.deepEqual(suMetaOf({day: '2026-12-11', codes: []}, null), {reg: {}, how: {day: '2026-12-11', hm: null, all: null, priced: null, in: null, n: 0, rule: null}, eleven: []});
+  // 둘째 판(주문 1214-1655) — 그 장날 판 이름 · 오를 듯한 곳 = 꾀마다 후보(cands · 40곳까지)
+  book.days['2026-12-15'] = {rule: 'pick7-v2', pool: [{c: '000004', k: 'g33'}, {c: '000005', k: 'g10'}], hm: '14:00', universe: {all: 2560, priced: 2451, in: 1210}, cands: {g33: [{c: '000004'}], g10: [{c: '000005'}, {c: '888888'}]}, eleven: {g33: [{c: '000005'}]}};
+  const M2 = suMetaOf({day: '2026-12-15', codes: ['000004', '000005']}, book);
+  assert.deepEqual([M2.how.rule, M2.eleven, M2.reg], ['pick7-v2', ['000004', '000005'], {'000004': '2026-12-15', '000005': '2026-12-15'}]);
+  assert.equal(suUniverseOf({from: '2026-12-11', rule: 'p7-pool'}, {...book, kinds: ['g33', 'g10']}, '2026-12-15').pick, 'pick7-v2');
 });

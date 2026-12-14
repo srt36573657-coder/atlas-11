@@ -64,6 +64,7 @@ export async function buildDist() {
     // 꾀 일곱 새 장부(주문 1211-0150 · 사장님 2026-12-11(서울) 01:41 · 01:50 「총 2570개 종목중에 이 7가지에 꾀에 가까운 365개에 종목을 우선적으로 발굴해 단 만원 이하에 종목은 제외 …
     //   몬테카를로 소거법 100만번 다영한 각도」 · 01:55 「응」 — docs/design/pick7-2026-12-11/order-0150.txt)
     //   ① 고르기(su_pick7.py) — 다섯 장날(12월 11일 ~ 17일)마다 오후 2시 값이 모이면(장날 14:01 회차부터) 그날 한 번만 셈해 장부 reports/atlas11/su21/pick7.json 에 봉함
+    //      · 둘째 판(주문 1214-1655 · 12월 15일부터) 평일 장날마다 매주 — 회사마다 500만 번 흉내 · 서른여섯 가지 · 꾀마다 후보 40곳 → 3곳(이 상자 2분 남짓 · 아래 15분 안)
     //      · 올리기 작업(site · daily · evening)만 장부에 적음(--keep · 그 작업이 reports/ 를 저장소에 넣음) · 봉한 날은 다시 세지 않음 · 멈추면 장부 그대로(올리기는 멈추지 않음)
     //   ② 산 셈(su_pick7.mjs) — 묶을 때마다 장부 + 3시 바로 전 값 + 지금 값으로 꾸준 탭 자료 su/data/su-pick7.json(가짜 돈 · 팔지 않음)
     try { const {stdout} = await run('python3', [path.join(root, 'scripts/atlas11/next/su_pick7.py'), '--live', dist, '--repo', root, ...(keepJob ? ['--keep'] : [])], {maxBuffer: 1e7, timeout: 900000}); console.log(String(stdout).trim().split('\n').slice(-3).join(' · ').slice(0, 400)); }

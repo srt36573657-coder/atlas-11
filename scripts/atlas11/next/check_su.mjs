@@ -3490,7 +3490,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
       const mdK = d => `${+d.slice(5, 7)}월 ${+d.slice(8, 10)}일`, hmK = hm => { const H = +hm.slice(0, 2), M = +hm.slice(3, 5); return `${H < 12 ? '오전' : '오후'} ${H % 12 || 12}시${M ? ' ' + M + '분' : ''}`; }, nk = v => v.toLocaleString('ko-KR');
       const mvOf = c => (Array.isArray(c) && c.length >= 2 && c.every(x => Number.isFinite(x) && x > 0) ? c[c.length - 1] - c[0] : null), H58 = P58.how ?? {};
       const crit = /^\d{4}-\d{2}-\d{2}$/.test(H58.day ?? '') && /^\d{2}:\d{2}$/.test(H58.hm ?? '') && [H58.all, H58.in, H58.n].every(x => Number.isInteger(x) && x > 0)
-        ? ['고른 기준 · 등록한 날', `${mdK(H58.day)} ${hmK(H58.hm)} 값으로 골라 등록했어요.`, `${nk(H58.all)}곳 → 1만 원 넘는 곳 ${nk(H58.in)}곳 → 꾀 일곱에 가까운 ${nk(H58.n)}곳`, '장날 오후 2시에 다시 고르면, 그날로 바꿔 적어요.'] : null;
+        ? ['고른 기준 · 등록한 날', `${mdK(H58.day)} ${hmK(H58.hm)} 값으로 골라 등록했어요.`, `${nk(H58.all)}곳 → 1만 원 넘는 곳 ${nk(H58.in)}곳 → ${H58.rule === 'pick7-v2' ? '오를 가능성이 큰' : '꾀 일곱에 가까운'} ${nk(H58.n)}곳`, '장날 오후 2시에 다시 고르면, 그날로 바꿔 적어요.'] : null;
       const dvOf = c => (Array.isArray(c) && c.length >= 2 && c.slice(-2).every(x => Number.isFinite(x) && x > 0) ? c[c.length - 1] - c[c.length - 2] : null); // 어제보다(주문 1213-1807) — 판 c 끝 둘
       const rowW = code => { const c = CO.get(code), d = mvOf(c?.c), r = P58.reg?.[code], e = dvOf(c?.c);
         return [c?.close > 0 ? nk(c.close) + '원' : '', d == null ? null : d ? `한 달 ${d > 0 ? '+' : '−'}${nk(Math.abs(d))}원` : '한 달 그대로', d == null ? '' : d > 0 ? 'up' : d < 0 ? 'dn' : 'eq', d == null ? 0 : c.c.length, /^\d{4}-\d{2}-\d{2}$/.test(r ?? '') ? mdK(r) + ' 등록' : null, secT(c?.sector ?? c?.group?.label ?? null),
@@ -5252,6 +5252,7 @@ const liveM = S => (S?.live && DAYm.test(S.live.day ?? '') && hmM(S.live.hm) ? S
   //   — docs/design/pick7-2026-12-11/order-0150.txt · 검사 몸은 scripts/atlas11/next/check_p7.mjs(혼자 돌리기도 됨)
   //   가) 자료 su/data/su-pick7.json — 다섯 장날 · 꾀 일곱 · 6억 원 · 하루 1억 2천만 원 · 산 곳마다 같은 돈 · 주 수 · 산 값(3시 바로 전) · 꾀마다 · 모두 · 날마다 · 3곳 = 산 회사(이 검사가 따로 셈)
   //   나) 고른 셈 따로 다시 — su/data/su-pick7-in.json 으로 꾀마다 11곳 오를 몫(열두 각도) · 소거(하나씩 여덟 곳)를 이 검사의 씨앗으로 · 오차 안 · 3곳
+  //   둘째 판(주문 1214-1655 · 12월 15일부터) — 장날마다 매주 · 하루 1억 2천만 원 · 회사마다 500만 번 · 서른여섯 가지 · 꾀마다 후보 40곳 → 3곳(같은 검사 몸이 판마다 셈)
   //   다) 화면 — 꾸준 탭 맨 위 칸(390 · 320 · 이 검사가 만든 글 · 빨강 파랑 · 17 · 48 · 넘침 · %) · 라) 영어판 한국어 0(회사 이름 빼고)
   await checkP7({base, browser, check, QUIET, W: '80 ', BG}); // BG = 서버 막힘 지킴(같은 것 · 주문 1213-2359)
 }
