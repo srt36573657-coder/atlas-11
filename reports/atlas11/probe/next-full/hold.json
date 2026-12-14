@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-hold-1",
- "when": "2026-12-14T11:36:29.893Z",
+ "when": "2026-12-14T17:39:42.867Z",
  "base": "https://aaa7377.com",
  "path": "/next/?dev=1",
  "all": true,
@@ -150,7 +150,7 @@
   }
  ],
  "only": [],
- "sec": 80,
+ "sec": 90,
  "block": {
   "blocked": 0,
   "held": 0,

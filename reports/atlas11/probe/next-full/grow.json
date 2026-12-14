@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-grow-check-1",
- "at": "2026-12-14T10:32:48.223Z",
+ "at": "2026-12-14T17:27:47.329Z",
  "base": "https://aaa7377.com",
  "asOf": "2026-12-14",
  "companies": 2557,
@@ -32,15 +32,15 @@
    }
   }
  },
- "seconds": 831,
+ "seconds": 585,
  "time": {
-  "old": 500.3,
-  "new": 390.1,
-  "wall": 831.4,
-  "opensOld": 7684,
+  "old": 363.5,
+  "new": 276.6,
+  "wall": 585.4,
+  "opensOld": 7682,
   "opensNew": 10286,
-  "oldPct": 60.2,
-  "oldShare": 56.2
+  "oldPct": 62.1,
+  "oldShare": 56.8
  },
  "net": {
   "req": 5130,
@@ -71,15 +71,14 @@
  },
  "counts": {
   "새 화면 옛 고리 0": 1,
-  "맞댄 글 낱낱": 45948,
-  "맞댄 숫자 낱말": 90312,
+  "맞댄 글 낱낱": 43387,
+  "맞댄 숫자 낱말": 80068,
   "이야기 있는 회사": 61,
   "손가락 이름표": 8477,
   "회사": 2557,
-  "옛 쪽 다시 열림": 1,
   "oldSnap": {
    "use": false,
-   "why": "바뀐 파일 2277개(/atlas/data/core.json · /atlas/data/comp.json · /atlas/data/surge.json)",
+   "why": "바뀐 파일 1821개(/atlas/data/core.json · /atlas/data/lines.json · /atlas/data/comp.json)",
    "made": null,
    "inputs": 2570,
    "reads": 2557,

@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-kakao-1",
- "at": "2026-12-14T11:15:00.023Z",
+ "at": "2026-12-14T17:15:13.030Z",
  "base": "https://aaa7377.com",
  "all": true,
  "limit": null,
@@ -14,7 +14,7 @@
  "units": {
   "total": 241,
   "mine": 241,
-  "hash": "500ce1c98e69ce3f",
+  "hash": "6c11ba7f811dd74a",
   "kinds": {
    "r": {
     "total": 241,
@@ -22,7 +22,7 @@
    }
   }
  },
- "seconds": 151,
+ "seconds": 155,
  "block": {
   "blocked": 0,
   "held": 0,
@@ -632,18 +632,18 @@
     "fail": 0
    },
    {
-    "route": "#/ch/i/%EC%A0%84%EB%A0%A5%EA%B8%B0%EA%B8%B0",
-    "rows": 26,
-    "btns": 26,
-    "links": 28,
-    "clicked": "chx.row",
-    "fail": 0
-   },
-   {
     "route": "#/ch/i/%EC%A0%84%EC%84%A0%C2%B7%EC%A0%84%EA%B8%B0%EC%9E%A5%EB%B9%84",
     "rows": 36,
     "btns": 36,
     "links": 36,
+    "clicked": "chx.row",
+    "fail": 0
+   },
+   {
+    "route": "#/ch/i/%EC%A0%84%EB%A0%A5%EA%B8%B0%EA%B8%B0",
+    "rows": 26,
+    "btns": 26,
+    "links": 28,
     "clicked": "chx.row",
     "fail": 0
    },
@@ -1320,7 +1320,7 @@
     "fail": 0
    },
    {
-    "route": "#/w/267260",
+    "route": "#/w/006340",
     "rows": 6,
     "btns": 6,
     "links": 11,
@@ -1328,7 +1328,7 @@
     "fail": 0
    },
    {
-    "route": "#/w/006340",
+    "route": "#/w/267260",
     "rows": 6,
     "btns": 6,
     "links": 11,
