@@ -1,8 +1,8 @@
 {
  "schema": "atlas11-next-co-check-1",
- "at": "2026-12-13T16:31:07.027Z",
+ "at": "2026-12-14T04:07:42.070Z",
  "base": "https://aaa7377.com",
- "asOf": "2026-12-11",
+ "asOf": "2026-12-14",
  "companies": 2557,
  "all": true,
  "limit": null,
@@ -11,7 +11,7 @@
  "units": {
   "total": 2566,
   "mine": 2566,
-  "hash": "dc45fd1d71ed08e5",
+  "hash": "cd18c4fe35aad1a2",
   "kinds": {
    "c": {
     "total": 2557,
@@ -31,15 +31,15 @@
    }
   }
  },
- "seconds": 864,
+ "seconds": 700,
  "time": {
-  "old": 230.7,
-  "new": 234.4,
-  "wall": 864,
+  "old": 170.8,
+  "new": 235.5,
+  "wall": 699.6,
   "opensOld": 2557,
   "opensNew": 2648,
-  "oldPct": 26.7,
-  "oldShare": 49.6
+  "oldPct": 24.4,
+  "oldShare": 42
  },
  "net": {
   "req": 2512,
@@ -83,8 +83,8 @@
  },
  "counts": {
   "줄": 109443,
-  "숫자 낱말": 168373,
-  "따로 셈": 38691,
+  "숫자 낱말": 178558,
+  "따로 셈": 41248,
   "머리 셈": 43469,
   "고리": 2557,
   "회사": 2557,
