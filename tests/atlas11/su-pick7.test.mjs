@@ -168,3 +168,42 @@ print(json.dumps({'up': [float(x) for x in up], 'keep': [float(x) / 120000 for x
   assert.ok(Math.abs(keep.reduce((a, b) => a + b, 0) - 3) < 1e-9, '번마다 3곳 남음');
   assert.ok(upOf(Array(250).fill(0.01), 100, g) === 1 && upOf(Array(250).fill(-0.01), 100, g) === 0 && upOf(Array(250).fill(0), 100, g) === 0, '모두 오름 · 모두 내림 · 제자리');
 });
+
+test('낮 꾀 값 채우기(틀림 장부 328) — 봉한 날 판이 새 365곳으로 바뀌어 지금 시장 값이 80% 를 못 채우면 그날 오후 2시 바로 전 값(분봉 w)으로 채움 · 채워도 모자라면 못 셈 · 넉넉하면 지금 시장 값 그대로', () => {
+  const S = fs.readFileSync(path.join(root, 'scripts/atlas11/next/su21.py'), 'utf8');
+  assert.match(S, /try: NNCOL = _noon_col\(\) if NOWJ and isinstance\(NOWJ\.get\('hm'\), str\) and _nlo <= NOWJ\['hm'\] <= _nhi else None\n/);
+  assert.match(S, /\nif NNCOL is not None:\n {4}try:\n {8}_ncol = _np\.where\(_np\.isfinite\(NNCOL\), NNCOL, PM\[:, CTX\.T\]\)/);
+  assert.ok(!/\nif NCOL is not None and isinstance\(NOWJ\.get\('hm'\)/.test(S), '옛 조건(지금 시장 값 80% 만) 없음');
+  const fn = S.match(/\ndef _noon_col\(\):\n(?: {4}.*\n)+/)?.[0]; assert.ok(fn, '_noon_col 있음');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'su-noon-')), bars = path.join(dir, 'reports/atlas11/su-now/bars');
+  fs.mkdirSync(bars, {recursive: true});
+  const harness = `
+import sys, json, types
+import numpy as _np
+J = lambda p: json.load(open(p, encoding='utf-8'))
+A = types.SimpleNamespace(repo=sys.argv[1])
+CODES = ['%06d' % i for i in range(1, 11)]; DATES = ['2026-12-11']; CTX = types.SimpleNamespace(T=0); PM = _np.ones((10, 1))
+exec(sys.stdin.read())
+out = {}
+def run(case, ncol, p, w):
+    global NCOL, NOWJ
+    NCOL = ncol
+    NOWJ = {'schema': 'atlas11-su-now-1', 'day': '2026-12-14', 'hm': '14:01', 'idxToday': True, 'prices': {'day': '2026-12-14', 'p': p}}
+    json.dump({'w': w}, open(sys.argv[1] + '/reports/atlas11/su-now/bars/2026-12-14.json', 'w'))
+    c = _noon_col(); out[case] = None if c is None else [None if not _np.isfinite(x) else float(x) for x in c]
+p7 = {c: 100 + i for i, c in enumerate(CODES[:7])}
+run('fill', None, p7, {CODES[7]: [55, '13:59'], CODES[8]: [66, '13:58'], CODES[0]: [1, '13:59']})
+run('edge', None, p7, {CODES[7]: [55, '13:59']})
+run('short', None, p7, {})
+run('keep', _np.full(10, 9.0), p7, {})
+run('bad', None, p7, {CODES[7]: ['x', '13:59'], CODES[8]: [0, '13:59']})
+print(json.dumps(out))
+`;
+  const r = spawnSync('python3', ['-c', harness, dir], {encoding: 'utf8', input: fn});
+  if (r.status !== 0 && /No module named 'numpy'/.test(r.stderr)) return; // 넘파이 없는 곳은 건너뜀(올리기 · 검사 상자는 있음)
+  assert.equal(r.status, 0, r.stderr);
+  const o = JSON.parse(r.stdout);
+  assert.deepEqual(o.fill, [100, 101, 102, 103, 104, 105, 106, 55, 66, null], '지금 시장 값 일곱 그대로(분봉 값이 있어도) · 없는 둘은 분봉 w · 아홉 / 열 = 90%');
+  assert.deepEqual(o.edge, [100, 101, 102, 103, 104, 105, 106, 55, null, null], '여덟 / 열 = 80% 는 셈'); assert.equal(o.short, null, '일곱 / 열(70%)이면 못 셈 — 앞과 같음'); assert.deepEqual(o.keep, Array(10).fill(9), '지금 시장 값이 넉넉하면(NCOL) 그대로');
+  assert.equal(o.bad, null, '분봉 값이 수가 아니거나 0 이면 안 씀');
+});

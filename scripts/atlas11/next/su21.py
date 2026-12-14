@@ -520,9 +520,25 @@ out['now'] = _now_out()
 PICK_FROM = '2026-12-07'
 NOON = None
 _nlo, _nhi = ('14:00', '14:59') if str((NOWJ or {}).get('day') or '') >= PICK_FROM else ('13:00', '13:59')
-if NCOL is not None and isinstance(NOWJ.get('hm'), str) and _nlo <= NOWJ['hm'] <= _nhi:
+# 낮 꾀 값 채우기(2026-12-14 틀림 장부 328 · 주문 1212-1409 뒤 — 꾀 일곱 장부가 그날 365곳을 봉한 올리기에서 손자병법 판이 새 365곳으로 바뀌는데
+#   지금 시장 값(su_now)은 바뀌기 전 365곳 것이라 새 365곳의 80% 를 못 채워(12-14 276 / 365) 오후 2시 꾀를 못 셈 → 그날 산 셈 · 카톡 「못 셌어요」)
+#   → 낮 꾀 칸만: 지금 시장 값이 없는 회사는 그날 오후 2시 바로 전 값(분봉 13:59 봉까지 · reports/atlas11/su-now/bars/<날>.json w · 꾀 일곱이 봉할 때 쓴 값)으로 채움
+#   · 채워도 80% 가 안 되면 앞과 같이 못 셈 · 「지금 땅」(sun)은 그대로(지금 시장 값만) · 앞날을 맞히지 않음(오후 2시 전 값만)
+def _noon_col():
+    if NCOL is not None: return NCOL
+    if not NOWJ or NOWJ.get('schema') != 'atlas11-su-now-1' or PM is None or not DATES or not (0 <= CTX.T < len(DATES)): return None
+    d, pr = NOWJ.get('day'), NOWJ.get('prices') or {}
+    if not isinstance(d, str) or d <= DATES[CTX.T] or pr.get('day') != d or not NOWJ.get('idxToday'): return None
+    try: w = (J(A.repo + '/reports/atlas11/su-now/bars/' + d + '.json') or {}).get('w') or {}
+    except Exception: w = {}
+    pp, ok = pr.get('p') or {}, lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0
+    col = _np.array([float(pp[c]) if ok(pp.get(c)) else (float(w[c][0]) if isinstance(w.get(c), list) and w[c] and ok(w[c][0]) else _np.nan) for c in CODES])
+    return col if _np.isfinite(col).sum() >= 0.8 * len(CODES) else None
+try: NNCOL = _noon_col() if NOWJ and isinstance(NOWJ.get('hm'), str) and _nlo <= NOWJ['hm'] <= _nhi else None
+except Exception as e: print('낮 꾀 값 채우기 실패:', repr(e)[:200], file=sys.stderr); NNCOL = None
+if NNCOL is not None:
     try:
-        _ncol = _np.where(_np.isfinite(NCOL), NCOL, PM[:, CTX.T])
+        _ncol = _np.where(_np.isfinite(NNCOL), NNCOL, PM[:, CTX.T])
         _nmat, _ndates = _np.hstack([PM[:, :CTX.T + 1], _ncol[:, None]]), DATES[:CTX.T + 1] + [NOWJ['day']]
         _nr = S36.lists36(CODES, IXc, _nmat, CTX.T + 1, capv, vol=None, dates=_ndates, late=late)
         NOON = {'day': NOWJ['day'], 'hm': NOWJ['hm'], 'at': NOWJ.get('at'), 'rule': S36.RULE_ID, 'lists': {k: [str(c) for c in (L or [])] for k, L in _nr['lists'].items()}}
