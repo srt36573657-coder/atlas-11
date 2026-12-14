@@ -1,11 +1,11 @@
 {
  "schema": "atlas11-context-latest-1",
  "day": "2026-12-14",
- "fetchedAt": "2026-12-14T10:13:34Z",
- "file": "reports/atlas11/context/2026-12-14/2026-12-14T10-13-34Z.json",
+ "fetchedAt": "2026-12-14T10:29:11Z",
+ "file": "reports/atlas11/context/2026-12-14/2026-12-14T10-29-11Z.json",
  "summary": {
   "day": "2026-12-14",
-  "fetchedAt": "2026-12-14T10:13:34Z",
+  "fetchedAt": "2026-12-14T10:29:11Z",
   "index": {
    "KOSPI": {
     "date": "2026-12-14",
@@ -32,11 +32,11 @@
   "news": {
    "stocks": 365,
    "raw": 7224,
-   "distinct": 7166,
-   "republished": 58,
+   "distinct": 7173,
+   "republished": 51,
    "sameArticle": 0,
    "stocksWithTodayNews": 213,
-   "todayDistinct": 1499
+   "todayDistinct": 1428
   },
   "disclosures": {
    "stocks": 365,
@@ -60,8 +60,8 @@
     "factorId": "F06",
     "latest": {
      "date": "2026-12-14",
-     "value": 1327.3,
-     "changePct": -0.02
+     "value": 1327.8,
+     "changePct": 0.02
     },
     "rows": 10
    },
@@ -151,9 +151,9 @@
     "label": "국고채 3년",
     "factorId": "F03",
     "latest": {
-     "date": "2026-12-11",
+     "date": "2026-12-14",
      "value": 3.557,
-     "changePct": -1.9
+     "changePct": 0
     },
     "rows": 10
    },
@@ -162,9 +162,9 @@
     "label": "국고채 10년",
     "factorId": "F03",
     "latest": {
-     "date": "2026-12-11",
-     "value": 3.645,
-     "changePct": -2.02
+     "date": "2026-12-14",
+     "value": 3.654,
+     "changePct": 0.25
     },
     "rows": 10
    },
@@ -339,7 +339,7 @@
      "series": "FX_USDKRW",
      "label": "원/달러(네이버 표기 · 은행 고시 기준)",
      "latestObservation": "2026-12-14",
-     "value": 1327.3,
+     "value": 1327.8,
      "unit": "KRW_per_USD",
      "sourceUrl": "https://api.stock.naver.com/marketindex/exchange/FX_USDKRW/prices?page=1&pageSize=10"
     }
@@ -488,13 +488,13 @@
    "observed": true,
    "stocks": null,
    "scope": "market",
-   "latestObservation": "2026-12-11",
-   "calendarLagDays": 3,
+   "latestObservation": "2026-12-14",
+   "calendarLagDays": 0,
    "series": [
     {
      "series": "KR3YT=RR",
      "label": "국고채 3년",
-     "latestObservation": "2026-12-11",
+     "latestObservation": "2026-12-14",
      "value": 3.557,
      "unit": "percent",
      "sourceUrl": "https://api.stock.naver.com/marketindex/bond/KR3YT=RR/prices?page=1&pageSize=10"
@@ -502,8 +502,8 @@
     {
      "series": "KR10YT=RR",
      "label": "국고채 10년",
-     "latestObservation": "2026-12-11",
-     "value": 3.645,
+     "latestObservation": "2026-12-14",
+     "value": 3.654,
      "unit": "percent",
      "sourceUrl": "https://api.stock.naver.com/marketindex/bond/KR10YT=RR/prices?page=1&pageSize=10"
     }
