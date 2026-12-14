@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-hold-1",
- "when": "2026-12-14T08:31:18.849Z",
+ "when": "2026-12-14T10:39:12.459Z",
  "base": "https://aaa7377.com",
  "path": "/next/?dev=1",
  "all": true,
@@ -142,7 +142,7 @@
    },
    "ex": {
     "16": "h1.h 「관심」",
-    "34": "b.big 「+1.6%」",
+    "34": "b.big 「+1.5%」",
     "72": "b. 「반도체 큰 업종, 한 」"
    },
    "spacingOff": 0,
@@ -150,7 +150,7 @@
   }
  ],
  "only": [],
- "sec": 82,
+ "sec": 96,
  "block": {
   "blocked": 0,
   "held": 0,

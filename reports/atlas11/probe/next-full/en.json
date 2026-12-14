@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-en-check-1",
- "at": "2026-12-14T08:43:56.656Z",
+ "at": "2026-12-14T10:55:12.090Z",
  "base": "https://aaa7377.com",
  "page": "https://aaa7377.com/next/?lang=en",
  "lang": "en",
@@ -14,24 +14,24 @@
  "allCompanies": true,
  "modules": true,
  "modFiles": {
-  "grow": true,
   "range": true,
   "rivals": true,
-  "cond": true,
-  "chx": true,
   "past": true,
-  "gdr": true,
-  "co": true,
-  "why": true,
-  "theme": true,
   "hold": true,
-  "share": true,
-  "up": true,
   "info": true,
-  "x": true,
-  "roman": true,
+  "co": true,
+  "sage": true,
+  "gdr": true,
+  "why": true,
   "time": true,
-  "sage": true
+  "theme": true,
+  "cond": true,
+  "share": true,
+  "x": true,
+  "up": true,
+  "grow": true,
+  "roman": true,
+  "chx": true
  },
  "edge": true,
  "only": null,
@@ -40,14 +40,14 @@
  "full": false,
  "units": {
   "total": 13016,
-  "hash": "f53fe9097255a3fe",
+  "hash": "cee3da7a75612b73",
   "w": {
    "@tail": 80,
    "@newwin": 15
   }
  },
- "seconds": 1035,
- "secondsSum": 2916,
+ "seconds": 1107,
+ "secondsSum": 3123,
  "shards": [
   {
    "shard": "1/3",
@@ -56,10 +56,10 @@
    "routes": 4370,
    "screens": 4413,
    "mine": 4370,
-   "seconds": 955,
+   "seconds": 963,
    "secs": {
-    "open": 0.4,
-    "routes": 950.9
+    "open": 0.6,
+    "routes": 959.4
    }
   },
   {
@@ -69,11 +69,11 @@
    "routes": 4360,
    "screens": 4424,
    "mine": 4355,
-   "seconds": 1035,
+   "seconds": 1053,
    "secs": {
-    "open": 2.8,
-    "routes": 1025.8,
-    "newwin": 4.4
+    "open": 0.6,
+    "routes": 1044.6,
+    "newwin": 4.8
    }
   },
   {
@@ -83,12 +83,12 @@
    "routes": 4290,
    "screens": 4411,
    "mine": 4291,
-   "seconds": 926,
+   "seconds": 1107,
    "secs": {
-    "open": 0.6,
-    "routes": 909.8,
-    "act": 6,
-    "edge": 6.5,
+    "open": 0.7,
+    "routes": 1071.1,
+    "act": 6.3,
+    "edge": 6.7,
     "grammar": 0
    }
   }
@@ -131,7 +131,7 @@
  "all": [],
  "truncated": false,
  "problems": [
-  "몫마다 일감 목록이 다름(도는 사이 자료가 바뀜?) f53fe9097255a3fe·13016 | 50d5c1a5497d2682·13016"
+  "몫마다 일감 목록이 다름(도는 사이 자료가 바뀜?) cee3da7a75612b73·13016 | 45d01c7b6eb083b2·13016"
  ],
  "ok": false
 }

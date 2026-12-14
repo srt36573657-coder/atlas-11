@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-grow-check-1",
- "at": "2026-12-14T08:24:05.763Z",
+ "at": "2026-12-14T10:32:48.223Z",
  "base": "https://aaa7377.com",
  "asOf": "2026-12-14",
  "companies": 2557,
@@ -32,14 +32,14 @@
    }
   }
  },
- "seconds": 843,
+ "seconds": 831,
  "time": {
-  "old": 514.8,
-  "new": 401.8,
-  "wall": 842.8,
+  "old": 500.3,
+  "new": 390.1,
+  "wall": 831.4,
   "opensOld": 7684,
   "opensNew": 10286,
-  "oldPct": 61.1,
+  "oldPct": 60.2,
   "oldShare": 56.2
  },
  "net": {
@@ -79,11 +79,11 @@
   "옛 쪽 다시 열림": 1,
   "oldSnap": {
    "use": false,
-   "why": "바뀐 파일 2248개(/atlas/data/core.json · /atlas/data/comp.json · /atlas/data/lines.json)",
+   "why": "바뀐 파일 2277개(/atlas/data/core.json · /atlas/data/comp.json · /atlas/data/surge.json)",
    "made": null,
-   "inputs": 2569,
+   "inputs": 2570,
    "reads": 2557,
-   "note": "옛 화면 파일 몸을 다 못 읽어 기준값을 쓰지 않음"
+   "note": "기준값 새로 씀(파일 2570개 · 값 2557개)"
   },
   "아주 크게": 9,
   "세 폭 화면": 30,
