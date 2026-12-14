@@ -1,11 +1,11 @@
 {
  "schema": "atlas11-context-latest-1",
  "day": "2026-12-14",
- "fetchedAt": "2026-12-14T07:31:00Z",
- "file": "reports/atlas11/context/2026-12-14/2026-12-14T07-31-00Z.json",
+ "fetchedAt": "2026-12-14T08:16:07Z",
+ "file": "reports/atlas11/context/2026-12-14/2026-12-14T08-16-07Z.json",
  "summary": {
   "day": "2026-12-14",
-  "fetchedAt": "2026-12-14T07:31:00Z",
+  "fetchedAt": "2026-12-14T08:16:07Z",
   "index": {
    "KOSPI": {
     "date": "2026-12-14",
@@ -32,16 +32,16 @@
   "news": {
    "stocks": 365,
    "raw": 7223,
-   "distinct": 7171,
-   "republished": 52,
+   "distinct": 7170,
+   "republished": 53,
    "sameArticle": 0,
-   "stocksWithTodayNews": 207,
-   "todayDistinct": 1301
+   "stocksWithTodayNews": 208,
+   "todayDistinct": 1401
   },
   "disclosures": {
    "stocks": 365,
    "items": 7300,
-   "corporateActions": 848
+   "corporateActions": 850
   },
   "macro": [
    {
@@ -60,8 +60,8 @@
     "factorId": "F06",
     "latest": {
      "date": "2026-12-14",
-     "value": 1321.6,
-     "changePct": -0.44
+     "value": 1323.5,
+     "changePct": -0.3
     },
     "rows": 10
    },
@@ -189,7 +189,7 @@
     "rows": 17
    }
   ],
-  "revisions": 228,
+  "revisions": 0,
   "errors": 0,
   "usedInForecast": false
  },
@@ -238,8 +238,20 @@
    "observed": true,
    "stocks": 365,
    "latestObservation": "2026-12-14",
-   "corporateActions": 848,
+   "corporateActions": 850,
    "recentActions": [
+    {
+     "code": "006400",
+     "title": "삼성SDI(주) 변경상장(주식소각)",
+     "publishedAt": "2026-12-14T16:47:14+09:00",
+     "word": "소각"
+    },
+    {
+     "code": "030000",
+     "title": "(주)제일기획 변경상장(주식소각)",
+     "publishedAt": "2026-12-14T16:38:53+09:00",
+     "word": "소각"
+    },
     {
      "code": "268280",
      "title": "미원스페셜티케미칼(주) 주식 소각 결정",
@@ -299,18 +311,6 @@
      "title": "SK(주) 자기주식 처분 결정",
      "publishedAt": "2026-12-11T13:22:06+09:00",
      "word": "자기주식"
-    },
-    {
-     "code": "042700",
-     "title": "한미반도체(주) 자기주식취득 신탁계약 체결 결정",
-     "publishedAt": "2026-12-11T10:59:43+09:00",
-     "word": "자기주식"
-    },
-    {
-     "code": "053800",
-     "title": "(주)안랩 매매거래정지 예고",
-     "publishedAt": "2026-12-10T20:00:31+09:00",
-     "word": "매매거래정지"
     }
    ],
    "label": "기업행위 공시 제목(배당락·권리락·증자·분할·병합 등)",
@@ -339,7 +339,7 @@
      "series": "FX_USDKRW",
      "label": "원/달러(네이버 표기 · 은행 고시 기준)",
      "latestObservation": "2026-12-14",
-     "value": 1321.6,
+     "value": 1323.5,
      "unit": "KRW_per_USD",
      "sourceUrl": "https://api.stock.naver.com/marketindex/exchange/FX_USDKRW/prices?page=1&pageSize=10"
     }
