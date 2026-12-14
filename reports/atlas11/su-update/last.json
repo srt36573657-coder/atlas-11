@@ -1,0 +1,9 @@
+{
+ "schema": "su-update-1",
+ "claimed": "2026-12-14T02:57:33.000Z",
+ "claimedAt": "2026-12-14T02:58:48.571Z",
+ "tries": 1,
+ "how": "now",
+ "asked": null,
+ "doneAt": null
+}
