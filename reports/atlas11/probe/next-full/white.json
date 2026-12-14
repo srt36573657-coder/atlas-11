@@ -1,6 +1,6 @@
 {
  "schema": "golttori-check-white-1",
- "at": "2026-12-14T03:55:12.248Z",
+ "at": "2026-12-14T05:12:56.546Z",
  "base": "https://aaa7377.com",
  "mock": null,
  "counts": {
@@ -11,9 +11,213 @@
  "m": {
   "first": {
    "bodyLum": 1,
-   "chars": 134,
+   "chars": 132,
    "blocks": {
-    "ess": 5797,
+    "ess": 5593,
+    "find": 776,
+    "today": 3646,
+    "gdr": 4912,
+    "all": 5324
+   },
+   "tabsTop": 776,
+   "lowContrast": [],
+   "uiContrast": [],
+   "tiny": [],
+   "small": [],
+   "ruin": [],
+   "says": [
+    "지금 업종 77개는 어디쯤 있나요?"
+   ],
+   "numQ": [],
+   "tabs": [
+    "꽃 될 회사",
+    "지난 기록",
+    "왜 사?",
+    "손자병법"
+   ],
+   "jh": true,
+   "whyTab": true,
+   "ess": [
+    true,
+    true,
+    true
+   ],
+   "themeChars": 0,
+   "top": [
+    [
+     19,
+     "- p.nh-no",
+     "앞날을 맞히거나 사고팔기를 권하지 않습니다."
+    ],
+    [
+     9,
+     "- span",
+     "외국인과 기관이 샀고,"
+    ],
+    [
+     9,
+     "- span",
+     "좋은 소식이 있었어요."
+    ],
+    [
+     8,
+     "- b",
+     "온코닉테라퓨틱스"
+    ],
+    [
+     7,
+     "- span.nh-acc",
+     "여기로 몰렸어요"
+    ],
+    [
+     7,
+     "- b",
+     "삼성에스디에스"
+    ],
+    [
+     7,
+     "- span.nh-fn",
+     "IT 시스템 통합"
+    ],
+    [
+     6,
+     "- b.nh-twk",
+     "돈이 몰린 종목"
+    ],
+    [
+     6,
+     "- span",
+     "열한 가지 보기"
+    ],
+    [
+     5,
+     "- b.nh-twk",
+     "꽃이 될 종목"
+    ],
+    [
+     5,
+     "- b",
+     "RFHIC"
+    ],
+    [
+     5,
+     "- span",
+     "돈이 몰린 곳"
+    ],
+    [
+     5,
+     "- span.nh-fn",
+     "소프트웨어"
+    ],
+    [
+     4,
+     "- span",
+     "요즘 돈은"
+    ],
+    [
+     4,
+     "- span.nh-twc",
+     "가까운 곳"
+    ],
+    [
+     4,
+     "- b",
+     "대한항공"
+    ],
+    [
+     3,
+     "- span",
+     "돈 흐름"
+    ],
+    [
+     3,
+     "- b",
+     "메지온"
+    ],
+    [
+     2,
+     "- span",
+     "천사"
+    ],
+    [
+     2,
+     "- span.nh-twc",
+     "한 달"
+    ],
+    [
+     2,
+     "- b",
+     "안랩"
+    ],
+    [
+     2,
+     "- i",
+     "회사"
+    ],
+    [
+     2,
+     "- i",
+     "상황"
+    ],
+    [
+     2,
+     "- i",
+     "정치"
+    ],
+    [
+     1,
+     "- b.num",
+     "16% 더"
+    ],
+    [
+     1,
+     "- b.y11-q",
+     "왜?"
+    ],
+    [
+     1,
+     "- i",
+     "돈"
+    ],
+    [
+     1,
+     "- b.num",
+     "11% 더"
+    ]
+   ],
+   "thumbTop": 711,
+   "hero": {
+    "bottom": 1431,
+    "h1Bottom": 196,
+    "no": true,
+    "noBottom": 251,
+    "why1Bottom": 621
+   },
+   "map": {
+    "svg": true,
+    "rows": 4,
+    "ask": true
+   },
+   "theme": null,
+   "bodyHex": "#FFFFFF",
+   "inkHex": "#1D1D1F",
+   "findInput": true,
+   "riseShown": [],
+   "grid": [],
+   "news": {
+    "up": true,
+    "dn": true,
+    "facts": 2,
+    "why": 2
+   },
+   "monthLine": false,
+   "errs": []
+  },
+  "back": {
+   "bodyLum": 1,
+   "chars": 132,
+   "blocks": {
+    "ess": 5674,
     "find": 776,
     "today": 3754,
     "gdr": 5091,
@@ -97,11 +301,6 @@
     [
      5,
      "- b",
-     "카카오페이"
-    ],
-    [
-     5,
-     "- b",
      "RFHIC"
     ],
     [
@@ -135,208 +334,9 @@
      "돈 흐름"
     ],
     [
-     2,
-     "- span",
-     "천사"
-    ],
-    [
-     2,
-     "- span.nh-twc",
-     "한 달"
-    ],
-    [
-     2,
-     "- b",
-     "안랩"
-    ],
-    [
-     2,
-     "- i",
-     "회사"
-    ],
-    [
-     2,
-     "- i",
-     "상황"
-    ],
-    [
-     2,
-     "- i",
-     "정치"
-    ],
-    [
-     1,
-     "- b.num",
-     "16% 더"
-    ],
-    [
-     1,
-     "- b.y11-q",
-     "왜?"
-    ],
-    [
-     1,
-     "- i",
-     "돈"
-    ],
-    [
-     1,
-     "- b.num",
-     "11% 더"
-    ]
-   ],
-   "thumbTop": 711,
-   "hero": {
-    "bottom": 1431,
-    "h1Bottom": 196,
-    "no": true,
-    "noBottom": 251,
-    "why1Bottom": 621
-   },
-   "map": {
-    "svg": true,
-    "rows": 4,
-    "ask": true
-   },
-   "theme": null,
-   "bodyHex": "#FFFFFF",
-   "inkHex": "#1D1D1F",
-   "findInput": true,
-   "riseShown": [],
-   "grid": [],
-   "news": {
-    "up": true,
-    "dn": true,
-    "facts": 2,
-    "why": 2
-   },
-   "monthLine": false,
-   "errs": []
-  },
-  "back": {
-   "bodyLum": 1,
-   "chars": 134,
-   "blocks": {
-    "ess": 5674,
-    "find": 776,
-    "today": 3766,
-    "gdr": 5091,
-    "all": 5527
-   },
-   "tabsTop": 776,
-   "lowContrast": [],
-   "uiContrast": [],
-   "tiny": [],
-   "small": [],
-   "ruin": [],
-   "says": [
-    "지금 업종 77개는 어디쯤 있나요?"
-   ],
-   "numQ": [],
-   "tabs": [
-    "꽃 될 회사",
-    "지난 기록",
-    "왜 사?",
-    "손자병법"
-   ],
-   "jh": true,
-   "whyTab": true,
-   "ess": [
-    true,
-    true,
-    true
-   ],
-   "themeChars": 0,
-   "top": [
-    [
-     19,
-     "- p.nh-no",
-     "앞날을 맞히거나 사고팔기를 권하지 않습니다."
-    ],
-    [
-     9,
-     "- span",
-     "외국인과 기관이 샀고,"
-    ],
-    [
-     9,
-     "- span",
-     "좋은 소식이 있었어요."
-    ],
-    [
-     8,
-     "- b",
-     "온코닉테라퓨틱스"
-    ],
-    [
-     7,
-     "- span.nh-acc",
-     "여기로 몰렸어요"
-    ],
-    [
-     7,
-     "- b",
-     "삼성에스디에스"
-    ],
-    [
-     7,
-     "- span.nh-fn",
-     "IT 시스템 통합"
-    ],
-    [
-     6,
-     "- b.nh-twk",
-     "돈이 몰린 종목"
-    ],
-    [
-     6,
-     "- span",
-     "열한 가지 보기"
-    ],
-    [
-     5,
-     "- b.nh-twk",
-     "꽃이 될 종목"
-    ],
-    [
-     5,
-     "- b",
-     "카카오페이"
-    ],
-    [
-     5,
-     "- b",
-     "RFHIC"
-    ],
-    [
-     5,
-     "- span",
-     "돈이 몰린 곳"
-    ],
-    [
-     5,
-     "- span.nh-fn",
-     "소프트웨어"
-    ],
-    [
-     4,
-     "- span",
-     "요즘 돈은"
-    ],
-    [
-     4,
-     "- span.nh-twc",
-     "가까운 곳"
-    ],
-    [
-     4,
-     "- b",
-     "대한항공"
-    ],
-    [
      3,
-     "- span",
-     "돈 흐름"
+     "- b",
+     "메지온"
     ],
     [
      2,
@@ -667,12 +667,12 @@
    }
   },
   "speed": {
-   "lcp": 1240,
-   "inp": 32,
+   "lcp": 1236,
+   "inp": 80,
    "cls": 0.003
   },
   "block": {
-   "blocked": 1,
+   "blocked": 0,
    "held": 0,
    "lines": 0,
    "ok": 0,
@@ -680,8 +680,8 @@
    "sample": [],
    "sec": 0,
    "goto": {
-    "retry": 1,
-    "ok": 1,
+    "retry": 0,
+    "ok": 0,
     "still": 0
    }
   }

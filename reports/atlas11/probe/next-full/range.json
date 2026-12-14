@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-range-check-1",
- "at": "2026-12-14T04:20:32.708Z",
+ "at": "2026-12-14T05:37:03.327Z",
  "base": "https://aaa7377.com",
  "asOf": "2026-12-14",
  "rangeAsOf": "2026-12-14",
@@ -67,31 +67,27 @@
   "045390": "회사 글에 쓰지 않을 말",
   "080160": "회사 글에 쓰지 않을 말"
  },
- "seconds": 606,
+ "seconds": 582,
  "time": {
-  "old": 308.2,
-  "new": 291.6,
-  "wall": 606.2,
+  "old": 310.4,
+  "new": 266,
+  "wall": 582.3,
   "opensOld": 5130,
   "opensNew": 10405,
-  "oldPct": 50.8,
-  "oldShare": 51.4
+  "oldPct": 53.3,
+  "oldShare": 53.9
  },
  "net": {
-  "req": 11,
-  "retry": 1,
-  "waitSec": 1,
-  "why": {
-   "ECONNRESET": 1
-  },
+  "req": 10,
+  "retry": 0,
+  "waitSec": 0,
+  "why": {},
   "cut": 0,
   "page": {
-   "retry": 1,
-   "waitSec": 2,
+   "retry": 0,
+   "waitSec": 0,
    "blocked": 0,
-   "why": {
-    "답 없는 요청": 1
-   }
+   "why": {}
   },
   "block": {
    "blocked": 0,
@@ -110,9 +106,9 @@
  },
  "counts": {
   "글 마디": 84387,
-  "숫자 낱말": 198132,
+  "숫자 낱말": 198128,
   "10번 중 줄": 25230,
-  "고리": 38427,
+  "고리": 38428,
   "고른 곳 밖": 2501,
   "고른 곳": 56,
   "없는 주소": 2,
