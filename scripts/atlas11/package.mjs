@@ -71,6 +71,13 @@ export async function buildDist() {
     catch (e) { console.warn('꾀 일곱 고르기 못 함 — 장부 그대로: ' + String(e.stderr || e.stdout || e.message).trim().slice(-300)); }
     try { const {stdout} = await run('node', [path.join(root, 'scripts/atlas11/next/su_pick7.mjs'), '--repo', root, '--live', dist, '--out', path.join(dist, 'su/data/su-pick7.json')], {maxBuffer: 1e7}); console.log(String(stdout).trim().slice(0, 300)); }
     catch (e) { console.warn('꾀 일곱 새 장부 못 함 — 꾸준 탭 새 장부 칸은 「아직」: ' + String(e.stderr || e.stdout || e.message).trim().slice(-300)); }
+    // 웃음 탭(주문 1216-0036 · 사장님 2026-12-16(서울) 00:36 「탭을 한나더 만들어 웃음 이라고 그래서 매일 그 웃음꾀 에서 3개졸목 찾아서 매일 1억 2펀씩 매수해 5일동안」 — docs/design/smile-2026-12-16/order-0036.txt)
+    //   ① 고르기(su_smile.py) — 장날 닷새(12월 16 · 17 · 18 · 21 · 22일)마다 오후 2시 값이 모이면 꾀 일곱 새 장부와 같은 바탕으로 웃음 속 칼 앞 3곳을 봉함(reports/atlas11/su21/smile.json · 올리기 작업만 --keep)
+    //   ② 산 셈(su_smile.mjs) — 하루 1억 2천만 원 · 3시 바로 전 값 · 팔지 않음 → 웃음 탭 자료 su/data/su-smile.json(+ 검사용 su-smile-in.json) · 멈추면 장부 그대로(올리기는 멈추지 않음)
+    try { const {stdout} = await run('python3', [path.join(root, 'scripts/atlas11/next/su_smile.py'), '--live', dist, '--repo', root, ...(keepJob ? ['--keep'] : [])], {maxBuffer: 1e7, timeout: 300000}); console.log(String(stdout).trim().split('\n').slice(-2).join(' · ').slice(0, 400)); }
+    catch (e) { console.warn('웃음 고르기 못 함 — 장부 그대로: ' + String(e.stderr || e.stdout || e.message).trim().slice(-300)); }
+    try { const {stdout} = await run('node', [path.join(root, 'scripts/atlas11/next/su_smile.mjs'), '--repo', root, '--live', dist, '--out', path.join(dist, 'su/data/su-smile.json')], {maxBuffer: 1e7}); console.log(String(stdout).trim().slice(0, 300)); }
+    catch (e) { console.warn('웃음 장부 못 함 — 웃음 탭은 「아직」: ' + String(e.stderr || e.stdout || e.message).trim().slice(-300)); }
   }
   // 손자병법 365곳 = 꾀 일곱 새 365곳(주문 1212-1409 · 사장님 2026-12-12(서울) 14:09 「그걸 예전거 지우고 이번 새로운 365개로 올려」 · 14:20 「응」)
   //   config/atlas11/su-universe.json from 부터 꾀 일곱 장부에서 오늘까지 봉한 가장 늦은 장날의 365곳으로 손자병법 판(dist/su/data/view)을 만듦(buildBoard 그대로)

@@ -517,12 +517,15 @@ const RULES = [
   // 꾀 일곱 새 장부(주문 1211-0150 · 한눈에 판 주문 1212-0402 — su-sonja-kkoe.js p7Sec · 날 · 돈 · 때는 normNum 이 바꾼 꼴)
   [new RegExp(`^가짜 돈 (${W})을 다섯 장날에 나눠 사요\\.$`), (m, a) => `Buys with ${a} of paper money, split over five trading days.`],
   [new RegExp(`^장날마다 가짜 돈 (${W})으로 꾀마다 3곳을 사요\\.$`), (m, a) => `Each trading day, buys 3 per stratagem with ${a} of paper money.`], // 둘째 판(주문 1214-1655 · 매주 이어 감)
+  [new RegExp(`^장날마다 가짜 돈 (${W})으로 3곳을 사요\\.$`), (m, a) => `Each trading day, buys 3 with ${a} of paper money.`], // 웃음 탭(주문 1216-0036)
   [new RegExp(`^${MD} \\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\) 오후 2(?:시|:00) 값으로 처음 골라요\\.$`), (m, d, w) => `First pick on ${d} (${w}) with the 2 p.m. prices.`],
   [new RegExp(`^${MD} \\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\) 고른 (${N})곳을 ${HM} 바로 전 값에 사요\\.$`), (m, d, w, n, ap, h, mm) => `The ${plural(n, 'company', 'companies')} picked on ${d} (${w}) ${n === '1' ? 'is' : 'are'} bought at the price just before ${tmEn(ap, h, mm)}`],
   [new RegExp(`^${MD} \\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\) (${N})곳을 샀어요\\.$`), (m, d, w, n) => `Bought ${plural(n, 'company', 'companies')} on ${d} (${w}).`],
+  [new RegExp(`^${MD} \\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\) 고른 곳이 없어서 사지 않았어요\\.$`), (m, d, w) => `Nothing was picked on ${d} (${w}), so nothing was bought.`], // 웃음 탭 — 고른 곳이 없던 날(주문 1216-0036)
   [new RegExp(`^다음은 ${MD} \\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\) ${HM}에 골라요\\.$`), (m, d, w, ap, h, mm) => `Next pick: ${d} (${w}) at ${tmEn(ap, h, mm)}`],
   [new RegExp(`^${MD} \\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\) (다 샀어요|골랐어요|기다려요|쉬는 날)$`), (m, d, w, s) => `${d} (${w}): ${({'다 샀어요': 'bought', 골랐어요: 'picked', 기다려요: 'waiting', '쉬는 날': 'market closed'})[s]}`],
   [new RegExp(`^${MD} 산 것$`), (m, d) => `Bought on ${d}`],
+  [new RegExp(`^${MD} 고른 것$`), (m, d) => `Picked on ${d}`], // 웃음 탭 — 3시를 기다리는 날(주문 1216-0036)
   [new RegExp(`^산 값 (${W})$`), (m, a) => `Bought at ${a}`], [new RegExp(`^→ 지금 (${W})$`), (m, b) => `→ now ${b}`],
   [new RegExp(`^지금 값은 ${MD} 장 끝 값이에요\\.$`), (m, d) => `The value now uses the closing price on ${d}.`],
   [new RegExp(`^지금 값은 ${MD} ${HM} 값이에요\\.$`), (m, d, ap, h, mm) => `The value now uses the ${tmEn(ap, h, mm)} price on ${d}.`],

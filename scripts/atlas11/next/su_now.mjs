@@ -16,6 +16,7 @@ import path from 'node:path';
 import {makeFetcher} from '../collect_context.mjs';
 import {SU_NOW_SCHEMA, NOW_IDX, NOW_URLS, kstOf, parseIndexNow, parseIndexFlows, parseStockNow, openAt} from '../../../lib/atlas11/su-now.mjs';
 import {p7Codes} from './su_pick7.mjs';
+import {smCodes} from './su_smile.mjs'; // 웃음 탭 장부가 산 곳(주문 1216-0036 — 지금 값)
 import {suCodes} from '../../../lib/atlas11/su-universe.mjs'; // 손자병법 365곳 = 꾀 일곱 새 365곳(주문 1212-1409)
 
 const arg = (name, argv = process.argv) => { const i = argv.indexOf(name); return i < 0 ? null : argv[i + 1]; };
@@ -27,7 +28,8 @@ export async function collectNow({now = new Date().toISOString(), rootDir = proc
   const board = JSON.parse(await fs.readFile(path.join(rootDir, 'public/data/atlas11/view/board.json'), 'utf8'));
   const su = await suCodes(rootDir, k.day); // 켜졌으면 꾀 일곱 장부에서 오늘까지 봉한 가장 늦은 장날의 365곳 · 아니면 옛 판 회사(주문 1212-1409)
   let p7 = null; try { p7 = JSON.parse(await fs.readFile(path.join(rootDir, 'reports/atlas11/su21/pick7.json'), 'utf8')); } catch { /* 꾀 일곱 장부가 없으면 판 회사만 */ }
-  const all = [...new Set([...su.codes, ...p7Codes(p7)])].filter(c => /^\d{6}$/.test(c)).sort(), list = codes ? all.filter(c => codes.includes(c)) : all; // + 꾀 일곱 새 장부가 산 곳(주문 1211-0150 — 지금 값)
+  let sm = null; try { sm = JSON.parse(await fs.readFile(path.join(rootDir, 'reports/atlas11/su21/smile.json'), 'utf8')); } catch { /* 웃음 장부가 없으면 빼고 */ }
+  const all = [...new Set([...su.codes, ...p7Codes(p7), ...smCodes(sm)])].filter(c => /^\d{6}$/.test(c)).sort(), list = codes ? all.filter(c => codes.includes(c)) : all; // + 꾀 일곱 새 장부가 산 곳(주문 1211-0150 — 지금 값)
   const errors = [], index = {}, flows = {};
   for (const s of NOW_IDX) {
     const r = await get(NOW_URLS.index(s));
