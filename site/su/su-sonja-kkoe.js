@@ -1841,7 +1841,7 @@ export const P7_T = Object.freeze({h: '꾀 일곱 새 장부', none: '아직 산
   // 둘째 판(주문 1214-1655 · 사장님 2026-12-14(서울) 16:55 · 17:00 「응 맞아」 — 12월 15일부터 · 매주 평일 장날마다 이어 감)
   v2: Object.freeze({track: '이번 주 장날', off: '쉬는 날', mc: '회사마다 500만 번 흉내', lens: '서른여섯 가지 따지기', el: '소거법 100만 번', more1: '후보 보기', more2: '날마다 · 후보 보기',
     e: Object.freeze(['후보는 꾀마다 40곳까지예요. 오를 가능성이 큰 365곳에서 그 꾀에 가까운 차례로 골라요.', '서른여섯 가지로 따져서, 소거법 100만 번으로 하나씩 빼고 3곳만 남겼어요.']),
-    f: Object.freeze(['코스피와 코스닥 모든 회사예요.', '값이 1만 원 이하인 곳과 기록이 1년이 안 되는 곳을 빼요.', '회사마다 500만 번 흉내 내고 서른여섯 가지로 따져서, 오를 가능성이 큰 곳을 추려요.', '꾀마다 가까운 곳을 40곳까지 골라요.', '꾀마다 3곳만 남겨요. 하나씩 빼요.']),
+    f: Object.freeze(['코스피와 코스닥 모든 회사예요.', '오후 2시 값이 없거나 1만 원 이하인 곳, 기록이 1년이 안 되는 곳을 빼요.', '회사마다 500만 번 흉내 내고 서른여섯 가지로 따져서, 오를 가능성이 큰 곳을 추려요.', '꾀마다 가까운 곳을 40곳까지 골라요.', '꾀마다 3곳만 남겨요. 하나씩 빼요.']),
     notes: Object.freeze(['오후 2시 값으로 고르고, 오후 3시 바로 전 값에 사요.', '하루 돈을 산 곳마다 같은 돈으로 나눠요.', '산 회사는 팔지 않고 들고 있어요.', '평일 장날마다 매주 이어서 골라요.', '12월 14일까지는 꾀 일곱에 가까운 365곳에서 꾀마다 11곳을 골랐어요.'])})});
 const P7_V2 = 'pick7-v2', p7v2 = P => P?.rule === P7_V2;
 /** 맨 위 한 줄 — 첫 판은 다섯 장날 6억 원 · 둘째 판은 장날마다 하루 돈 */
@@ -1879,7 +1879,8 @@ export const p7At = at => { const m = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})$/.exec
 /** 다섯 장날 차례 — [{d, st}] · done = 그날 고른 곳을 다 샀음 · picked = 골랐고 아직 3시 바로 전 값을 기다림 · wait = 아직 안 고름 */
 export const p7Days = P => P.week.map(d => { const x = (P.days ?? []).find(y => y.d === d); return {d, st: x ? (x.bought >= x.n ? 'done' : 'picked') : (P.off ?? []).includes(d) ? 'off' : 'wait'}; });
 function p7Funnel(P) {
-  const F = P.funnel, all = fin(P.all) ? P.all : fin(F?.universe?.all) ? F.universe.all : null;
+  // 첫 줄 = 그날 고르기가 실제로 센 모든 회사(funnel.universe.all) — 없을 때만 화면 자료 all(주문 1214-1655 · 12-15 스스로 확인: 숫자만 된 번호만 세어 2,529 로 적고 실제 2,557 에서 골랐음 · 틀림 장부 330)
+  const F = P.funnel, all = fin(F?.universe?.all) ? F.universe.all : fin(P.all) ? P.all : null;
   const v2 = p7v2(F ?? P), V = P7_T.v2, n11 = F ? P.kinds.reduce((a, k) => a + (F.cands?.[k]?.length ?? 0), 0) : v2 ? 280 : 77, n3 = F ? P.kinds.reduce((a, k) => a + (F.three?.[k]?.length ?? 0), 0) : 21;
   const rows = v2 ? [[all, V.f[0], []], [F ? F.universe?.in : null, V.f[1], []], [F ? F.pool : P.pool, V.f[2], [V.mc, V.lens, V.el]], [n11, V.f[3], []], [n3, V.f[4], [V.lens, V.el]]]
     : [[all, P7_T.f[0], []], [F ? F.universe?.in : null, P7_T.f[1], []], [F ? F.pool : P.pool, P7_T.f[2], [P7_T.mc, P7_T.el]], [n11, P7_T.f[3], [P7_T.mc]], [n3, P7_T.f[4], [P7_T.el]]];

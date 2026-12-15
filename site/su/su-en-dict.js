@@ -1527,7 +1527,7 @@ export const EX = Object.freeze({
 "번 돈": "Gain or loss", "아직 안 샀어요": "Not bought yet", "오후 3시 바로 전 값에 사요.": "Buys at the price just before 3 p.m.", "남음": "Kept", "어떻게 골랐나요": "How were they picked?",
 "100만 번 흉내": "1,000,000 simulations", "소거법 100만 번": "1,000,000 elimination rounds", "다 샀어요": "Bought", "골랐어요": "Picked", "기다려요": "Waiting",
 "11곳은 여러 각도로 100만 번 흉내 내서 골랐어요.": "The 11 were picked with 1,000,000 simulations from many angles.", "소거법 100만 번으로 하나씩 빼서 3곳만 남겼어요.": "1,000,000 elimination rounds removed them one by one, leaving 3.",
-"코스피와 코스닥 모든 회사예요.": "All KOSPI and KOSDAQ companies.", "값이 1만 원 이하인 곳과 기록이 1년이 안 되는 곳을 빼요.": "Drops those priced ₩10,000 or less and those with under a year of records.",
+"코스피와 코스닥 모든 회사예요.": "All KOSPI and KOSDAQ companies.", "값이 1만 원 이하인 곳과 기록이 1년이 안 되는 곳을 빼요.": "Drops those priced ₩10,000 or less and those with under a year of records.", "오후 2시 값이 없거나 1만 원 이하인 곳, 기록이 1년이 안 되는 곳을 빼요.": "Drops those with no 2 PM price, those priced ₩10,000 or less, and those with under a year of records.",
 "꾀 일곱에 가장 가까운 곳을 추려요.": "Narrows to the ones closest to the seven stratagems.", "꾀마다 11곳을 골라요. 여러 각도로 흉내 내 봐요.": "Picks 11 per stratagem, simulating from many angles.",
 "꾀마다 3곳만 남겨요. 하나씩 빼요.": "Keeps only 3 per stratagem, removing one at a time.", "1만 원 넘는 곳": "Over ₩10,000",
 "오후 2시 값으로 고르고, 오후 3시 바로 전 값에 사요.": "Picks with the 2 p.m. prices and buys at the price just before 3 p.m.", "하루 돈을 산 곳마다 같은 돈으로 나눠요.": "Each day's money is split evenly across the companies bought.",

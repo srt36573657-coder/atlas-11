@@ -276,6 +276,8 @@ test('둘째 판 고르기 → 장부 → 화면 자료 → 따로 다시 세는
   const P3 = structuredClone(P); const e = P3.funnel.cands[k3].map(x => x.c).find(c => !P3.funnel.three[k3].includes(c)); P3.funnel.three[k3][2] = e;
   assert.ok(p7Redo(P3, IN, {upRuns: 2000, elRuns: 2000, mc: 2000}).bad.length && p7Data(P3).bad.length);
   const P4 = structuredClone(P); P4.funnel.cands[k3].reverse(); assert.ok(p7Data(P4).bad.some(x => /가까운 차례/.test(x)));
+  // 고른 길 첫 줄 = 그날 고르기가 실제로 센 모든 회사(funnel.universe.all) — 화면 자료 all(숫자만 된 번호만 셈)이 달라도 그 수(틀림 장부 330)
+  const P6 = structuredClone(P); P6.all = P6.funnel.universe.all - 28; assert.equal(p7Data(P6).view.funnel[0], new Intl.NumberFormat('ko-KR').format(P.funnel.universe.all) + '곳');
   // 첫 판 날만 있으면 판 이름 첫 판 · 이번 주는 다음 고를 날의 주
   const P5 = p7Ledger({book: {...book, days: {'2026-12-11': v1}}, bars: {}, closes: {}, dates: [], now: '2026-12-11T07:00:00Z'});
   assert.deepEqual([P5.rule, P5.next, P5.week[0], P5.nCand, P5.runs], ['pick7-v1', '2026-12-14', '2026-12-14', 11, 1_000_000]);
