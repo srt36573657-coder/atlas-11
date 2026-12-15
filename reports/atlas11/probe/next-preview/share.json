@@ -1,11 +1,11 @@
 {
  "schema": "godori-check-share-1",
- "at": "2026-12-15T07:33:14.365Z",
+ "at": "2026-12-15T16:11:01.235Z",
  "base": "http://127.0.0.1:8826",
  "path": "/next/?dev=1",
  "all": true,
  "code": "005930",
- "secs": 117,
+ "secs": 120,
  "block": {
   "blocked": 0,
   "held": 0,
@@ -57,7 +57,7 @@
   "taps": 2,
   "picker": true,
   "after": {
-   "y": 2657,
+   "y": 2601,
    "top": 550,
    "sameSpot": true,
    "fireworks": 0
@@ -79,8 +79,8 @@
   "pick": {
    "code": "100120",
    "noC": true,
-   "box": "뷰웍스 · 12월 15일 값 28,100원을 같이 보내요.",
-   "now": "28,100원"
+   "box": "뷰웍스 · 12월 15일 값 28,150원을 같이 보내요.",
+   "now": "28,150원"
   }
  },
  "envs": [
