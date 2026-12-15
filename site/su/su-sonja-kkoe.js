@@ -1951,7 +1951,7 @@ export async function vSteady(X) {
  *  빨강 = 늘어남 · 파랑 = 줄어듦 · 회사 이름은 남의 이름(data-proper) · 가짜 돈 · 사고팔기를 권하지 않음 · 결측은 「아직」 */
 export const DSM = '/su/data/su-smile.json';
 export const SM_T = Object.freeze({h1: '웃음', kick: '웃음 속 칼 장부', say: '웃음 속 칼이 날마다 고른 3곳을 사요.', h: '웃음 속 칼 장부',
-  means: '웃음 속 칼은 한 달 동안 오르다가 지난 닷새 동안 내린 회사를 골라요.', track: '장날 닷새', lotsH: '산 회사', more: '후보 보기', allDone: '닷새 모두 샀어요. 팔지 않고 들고 있어요.',
+  means: '웃음 속 칼은 한 달 동안 오르다가 지난 닷새 동안 내린 회사를 골라요.', track: '장날 닷새', lotsH: '산 회사', pickH: '고른 회사', more: '후보 보기', allDone: '닷새 모두 샀어요. 팔지 않고 들고 있어요.',
   miss: '웃음 장부를 아직 못 받았어요.', e: '후보는 웃음 속 칼이 고른 7곳까지예요. 꾀 점수가 큰 앞 3곳을 사요.', yet: '아직', zero: '고른 곳이 없어서 사지 않았어요.',
   f: Object.freeze(['코스피와 코스닥 모든 회사예요.', '오후 2시 값이 없거나 1만 원 이하인 곳, 기록이 1년이 안 되는 곳을 빼요.', '웃음 속 칼 뜻에 맞고 거름을 모두 지난 곳이에요.', '꾀 점수가 큰 차례로 7곳까지 골라요.', '앞 3곳을 사요.']),
   notes: Object.freeze(['오후 2시 값으로 고르고, 오후 3시 바로 전 값에 사요.', '하루 돈을 산 곳마다 같은 돈으로 나눠요.', '산 회사는 팔지 않고 들고 있어요.', '12월 16일부터 장날 닷새 동안 사요.', '2025년 1월부터 지난 기록으로 셌을 때, 장이 오를 때도 내릴 때도 번 꾀예요.'])});
@@ -1995,8 +1995,8 @@ export function smSec(P) {
     h('li', {'data-k': 'gain'}, h('span', {class: 'sj-p7mk', text: P7_T.gain}), h('b', {class: 'sj-p7mv', 'data-st': p7St(T.gain), text: p7Gain(T.gain, T.pro)}))) : null;
   const track = h('ol', {class: 'sj-p7track', 'aria-label': SM_T.track}, ...smDays(P).map(x => h('li', {'data-d': x.d, 'data-st': x.st, 'aria-label': p7Dw(x.d) + ' ' + P7_T.st[x.st]},
     h('span', {class: 'sj-p7dot', 'aria-hidden': 'true'}), h('span', {class: 'sj-p7tk', 'aria-hidden': 'true', text: String(+x.d.slice(8, 10))}))));
-  const ds = [...new Set(L.map(x => x.d))].sort().reverse(); // 가장 늦게 산 날이 맨 위
-  const lots = ds.flatMap(d => [h('li', {class: 'sj-p7lday', 'data-d': d, text: mday(d) + ' 산 것'}), ...L.filter(x => x.d === d).map(p7Lot)]);
+  const ds = [...new Set(L.map(x => x.d))].sort().reverse(); // 가장 늦게 산 날이 맨 위 · 아직 3시를 기다리는 날은 「고른 것」
+  const lots = ds.flatMap(d => [h('li', {class: 'sj-p7lday', 'data-d': d, text: mday(d) + (L.filter(x => x.d === d).every(x => x.done) ? ' 산 것' : ' 고른 것')}), ...L.filter(x => x.d === d).map(p7Lot)]);
   const cands = F?.cands ?? [], keep = new Set(F?.three ?? []);
   return h('section', {class: 'sj-sec sj-p7 sj-sm', 'aria-label': SM_T.h, 'data-sealed': String(P.sealed?.length ?? 0)},
     h('h2', {class: 'sj-p7h', text: SM_T.h}),
@@ -2004,7 +2004,7 @@ export function smSec(P) {
     h('p', {class: 'sj-p7big', text: smBig(P)}),
     track, nx ? h('p', {class: 'sj-p7next', text: nx}) : null,
     money ?? (P.none || !P.sealed.length ? null : h('p', {class: 'sj-p7lead', text: P7_T.none})), money && at ? h('p', {class: 'sj-p7at', text: at}) : null,
-    lots.length ? h('h3', {class: 'sj-p7h3 sj-p7lh', text: SM_T.lotsH}) : null, lots.length ? h('ul', {class: 'sj-p7lots sj-smlots'}, ...lots) : null,
+    lots.length ? h('h3', {class: 'sj-p7h3 sj-p7lh', text: L.some(x => x.done) ? SM_T.lotsH : SM_T.pickH}) : null, lots.length ? h('ul', {class: 'sj-p7lots sj-smlots'}, ...lots) : null,
     cands.length ? h('details', {class: 'sj-gydd sj-smmore'}, h('summary', {class: 'sj-gysum', text: SM_T.more}), // 「어떻게 골랐나요」와 같은 접이 꼴(칸 끝 화살표)
       h('h3', {class: 'sj-p7h3', text: mday(F.day) + ' ' + NF.format(cands.length) + '곳 가운데 남은 ' + NF.format(keep.size) + '곳'}),
       h('ol', {class: 'sj-p7e'}, ...cands.map(x => h('li', {'data-c': x.c, 'data-keep': keep.has(x.c) ? '1' : '0'}, h('b', {'data-proper': '', text: x.name}), keep.has(x.c) ? h('span', {class: 'sj-p7tag', text: P7_T.kept}) : null))),

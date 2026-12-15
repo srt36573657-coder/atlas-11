@@ -525,6 +525,7 @@ const RULES = [
   [new RegExp(`^다음은 ${MD} \\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\) ${HM}에 골라요\\.$`), (m, d, w, ap, h, mm) => `Next pick: ${d} (${w}) at ${tmEn(ap, h, mm)}`],
   [new RegExp(`^${MD} \\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\) (다 샀어요|골랐어요|기다려요|쉬는 날)$`), (m, d, w, s) => `${d} (${w}): ${({'다 샀어요': 'bought', 골랐어요: 'picked', 기다려요: 'waiting', '쉬는 날': 'market closed'})[s]}`],
   [new RegExp(`^${MD} 산 것$`), (m, d) => `Bought on ${d}`],
+  [new RegExp(`^${MD} 고른 것$`), (m, d) => `Picked on ${d}`], // 웃음 탭 — 3시를 기다리는 날(주문 1216-0036)
   [new RegExp(`^산 값 (${W})$`), (m, a) => `Bought at ${a}`], [new RegExp(`^→ 지금 (${W})$`), (m, b) => `→ now ${b}`],
   [new RegExp(`^지금 값은 ${MD} 장 끝 값이에요\\.$`), (m, d) => `The value now uses the closing price on ${d}.`],
   [new RegExp(`^지금 값은 ${MD} ${HM} 값이에요\\.$`), (m, d, ap, h, mm) => `The value now uses the ${tmEn(ap, h, mm)} price on ${d}.`],

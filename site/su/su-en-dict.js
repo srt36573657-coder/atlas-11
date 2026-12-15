@@ -1548,7 +1548,7 @@ export const EX = Object.freeze({
 "후보는 웃음 속 칼이 고른 7곳까지예요. 꾀 점수가 큰 앞 3곳을 사요.": "Up to 7 candidates picked by Hide a Dagger Behind a Smile; the top 3 by stratagem score are bought.",
 "웃음 속 칼 뜻에 맞고 거름을 모두 지난 곳이에요.": "Those that fit Hide a Dagger Behind a Smile and pass every filter.", "꾀 점수가 큰 차례로 7곳까지 골라요.": "Picks up to 7 in order of stratagem score.", "앞 3곳을 사요.": "Buys the top 3.",
 "12월 16일부터 장날 닷새 동안 사요.": "Buys for five trading days from Dec 16.", "2025년 1월부터 지난 기록으로 셌을 때, 장이 오를 때도 내릴 때도 번 꾀예요.": "Counted on past records since Jan 2025, it gained both when the market rose and when it fell.",
-"꾸준도 볼까?": "See Steady too?", "아직": "Not yet",
+"꾸준도 볼까?": "See Steady too?", "아직": "Not yet", "고른 회사": "Picked stocks",
 });
 export const NAMES_KO = Object.freeze({
 "몰래 바다 건너기": "Cross the Sea in Secret",
