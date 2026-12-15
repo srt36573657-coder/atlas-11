@@ -1,6 +1,6 @@
 {
  "schema": "golttori-check-white-1",
- "at": "2026-12-15T16:08:37.075Z",
+ "at": "2026-12-15T16:35:22.361Z",
  "base": "http://127.0.0.1:8826",
  "mock": null,
  "counts": {
@@ -13,7 +13,7 @@
    "bodyLum": 1,
    "chars": 124,
    "blocks": {
-    "ess": 5617,
+    "ess": 5592,
     "find": 776,
     "today": 3670,
     "gdr": 4936,
@@ -667,8 +667,8 @@
    }
   },
   "speed": {
-   "lcp": 2132,
-   "inp": 64,
+   "lcp": 2144,
+   "inp": 72,
    "cls": 0.006
   },
   "block": {

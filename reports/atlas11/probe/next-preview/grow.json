@@ -7,7 +7,7 @@
  "all": true,
  "limit": null,
  "wide": 10,
- "at": "2026-12-15T16:31:23.736Z",
+ "at": "2026-12-15T16:57:50.688Z",
  "shard": "all/3",
  "units": {
   "total": 2569,
@@ -32,20 +32,20 @@
    }
   }
  },
- "seconds": 60,
- "secondsSum": 180,
+ "seconds": 77,
+ "secondsSum": 230,
  "time": {
-  "old": 152.4,
-  "new": 155.5,
-  "wall": 60,
-  "wallSum": 179.6,
+  "old": 185.5,
+  "new": 186.3,
+  "wall": 76.9,
+  "wallSum": 230.1,
   "opensOld": 7684,
   "opensNew": 10286,
-  "oldPct": 84.9,
-  "oldShare": 49.5
+  "oldPct": 80.6,
+  "oldShare": 49.9
  },
  "net": {
-  "req": 2684,
+  "req": 5280,
   "retry": 0,
   "waitSec": 0,
   "why": {},
@@ -80,7 +80,7 @@
   "회사": 2557,
   "oldSnap": {
    "use": false,
-   "why": "기준값 파일 없음",
+   "why": "바뀐 파일 1개(/atlas/data/core.json)",
    "made": null,
    "inputs": 2596,
    "reads": 2557,
@@ -96,7 +96,7 @@
    "shard": "1/3",
    "ok": true,
    "fails": 0,
-   "seconds": 60,
+   "seconds": 76,
    "mine": 857,
    "kinds": {
     "c": 853,
@@ -109,7 +109,7 @@
    "shard": "2/3",
    "ok": true,
    "fails": 0,
-   "seconds": 60,
+   "seconds": 77,
    "mine": 856,
    "kinds": {
     "c": 852,
@@ -122,7 +122,7 @@
    "shard": "3/3",
    "ok": true,
    "fails": 0,
-   "seconds": 60,
+   "seconds": 77,
    "mine": 856,
    "kinds": {
     "c": 852,
