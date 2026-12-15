@@ -1,5 +1,5 @@
 {
- "made": "2026-12-14T06:58:33.713Z",
+ "made": "2026-12-15T06:49:15.217Z",
  "base": "https://aaa7377.com",
  "size": [
   390,
@@ -7,15 +7,15 @@
  ],
  "shots": [
   {
-   "name": "steadytall-390x2400",
+   "name": "p7day-390x2400",
    "hash": "/su/#/l/j",
    "size": [
     390,
     2400
    ],
    "files": [
-    "reports/atlas11/probe/live-shot/steadytall-390x2400.png",
-    "reports/atlas11/probe/live-shot/steadytall-390x2400-long.png"
+    "reports/atlas11/probe/live-shot/p7day-390x2400.png",
+    "reports/atlas11/probe/live-shot/p7day-390x2400-long.png"
    ],
    "errs": [],
    "info": {
@@ -29,7 +29,7 @@
     "firstDay": null,
     "graphs": 0,
     "calgo": false,
-    "height": 10448,
+    "height": 12333,
     "fold": null,
     "hero": null
    },
