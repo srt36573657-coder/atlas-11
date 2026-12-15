@@ -1944,6 +1944,80 @@ export async function vSteady(X) {
     h('p', {class: 'sj-safe sj-sec', text: '지난 기록을 센 것이에요. 앞날을 맞히지 않아요. 사고팔기를 권하지 않아요.'}), recEnd(D ?? {asOf: G.asOf}, T, S)];
   return frame({title: KJ_T.h1, page: 'steady', kids, tab: 7, next: {href: '#/l/g', label: '견줌도 볼까?'}, when: D}); // 아래 탭 일곱째 「꾸준」(주문 1209-0841 — 기록 갈래 줄 없음)
 }
+/** 웃음 탭(주문 1216-0036 · 사장님 2026-12-16(서울) 00:36 「탭을 한나더 만들어 웃음 이라고 그래서 매일 그 웃음꾀 에서 3개졸목 찾아서 매일 1억 2펀씩 매수해 5일동안」
+ *  — 앞 주문 1215-1135 분석에서 오를 때도 내릴 때도 번 꾀 = 웃음 속 칼 · docs/design/smile-2026-12-16/order-0036.txt) · 아래 탭 여덟째 #/l/u
+ *  자료 su/data/su-smile.json(scripts/atlas11/next/su_smile.mjs smLedger · 고르기 su_smile.py) — 장날 닷새(12월 16 · 17 · 18 · 21 · 22일) 오후 2시 값으로 웃음 속 칼 앞 3곳
+ *  → 그날 3시 바로 전 값에 하루 1억 2천만 원을 3곳에 같은 돈으로 · 팔지 않음 · 꾸준 탭 「꾀 일곱 새 장부」와 같은 꼴(큰 한 줄 → 닷새 곧은 선 → 산 돈 · 지금 값 · 번 돈 → 산 회사 → 후보 보기 → 어떻게 골랐나요)
+ *  빨강 = 늘어남 · 파랑 = 줄어듦 · 회사 이름은 남의 이름(data-proper) · 가짜 돈 · 사고팔기를 권하지 않음 · 결측은 「아직」 */
+export const DSM = '/su/data/su-smile.json';
+export const SM_T = Object.freeze({h1: '웃음', kick: '웃음 속 칼 장부', say: '웃음 속 칼이 날마다 고른 3곳을 사요.', h: '웃음 속 칼 장부',
+  means: '웃음 속 칼은 한 달 동안 오르다가 지난 닷새 동안 내린 회사를 골라요.', track: '장날 닷새', lotsH: '산 회사', more: '후보 보기', allDone: '닷새 모두 샀어요. 팔지 않고 들고 있어요.',
+  miss: '웃음 장부를 아직 못 받았어요.', e: '후보는 웃음 속 칼이 고른 7곳까지예요. 꾀 점수가 큰 앞 3곳을 사요.', yet: '아직', zero: '고른 곳이 없어서 사지 않았어요.',
+  f: Object.freeze(['코스피와 코스닥 모든 회사예요.', '오후 2시 값이 없거나 1만 원 이하인 곳, 기록이 1년이 안 되는 곳을 빼요.', '웃음 속 칼 뜻에 맞고 거름을 모두 지난 곳이에요.', '꾀 점수가 큰 차례로 7곳까지 골라요.', '앞 3곳을 사요.']),
+  notes: Object.freeze(['오후 2시 값으로 고르고, 오후 3시 바로 전 값에 사요.', '하루 돈을 산 곳마다 같은 돈으로 나눠요.', '산 회사는 팔지 않고 들고 있어요.', '12월 16일부터 장날 닷새 동안 사요.', '2025년 1월부터 지난 기록으로 셌을 때, 장이 오를 때도 내릴 때도 번 꾀예요.'])});
+/** 자료 꼴 — 아직 고른 날이 없으면 none · 틀리면 null(쪽에 「못 받았어요」) */
+export const smOk = P => {
+  if (!P || P.schema !== 'su-smile-1' || P.rule !== 'smile-v1' || P.kind !== 'g10' || !Array.isArray(P.week) || P.week.length !== 5 || !P.week.every(d => P7DAY.test(d)) || !fin(P.perDay) || P.three !== 3) return null;
+  if (P.none) return Array.isArray(P.sealed) ? P : null;
+  const okLot = x => x && /^\d{6}$/.test(x.c ?? '') && typeof x.name === 'string' && P7DAY.test(x.d ?? '') && (x.done ? fin(x.px) && x.px > 0 && Number.isInteger(x.q) && x.q > 0 && fin(x.cost) && fin(x.now) && fin(x.value) && fin(x.gain) : x.q === 0 && x.cost === 0);
+  const T = P.total;
+  return Array.isArray(P.sealed) && P.sealed.every(d => P.week.includes(d)) && Array.isArray(P.days) && Array.isArray(P.lots) && P.lots.every(okLot)
+    && T && Number.isInteger(T.n) && fin(T.cost) && fin(T.value) && fin(T.gain) && (T.pro === null || fin(T.pro)) ? P : null;
+};
+/** 큰 한 줄 — 꾀 일곱 새 장부와 같은 말(그날 한 일 · 3시를 기다리면 그 일 · 닷새를 다 샀으면 그 말) */
+export function smBig(P) {
+  if (P.none || !P.sealed.length) return p7Dw(P.next ?? P.week[0]) + ' 오후 2시 값으로 처음 골라요.';
+  const wait = P.days.find(x => x.bought < x.n);
+  if (wait) return p7Dw(wait.d) + ' 고른 ' + NF.format(wait.n) + '곳을 오후 3시 바로 전 값에 사요.';
+  if (!P.next) return SM_T.allDone;
+  const last = P.days[P.days.length - 1];
+  if (!last.n) return p7Dw(last.d) + ' ' + SM_T.zero; // 웃음 속 칼이 고른 곳이 없던 날(모자라면 모자란 대로 · 채우지 않음)
+  return p7Dw(last.d) + ' ' + NF.format(last.bought) + '곳을 샀어요.';
+}
+export const smNext = P => (!P.none && P.sealed.length && P.next && !P.days.find(x => x.bought < x.n) ? '다음은 ' + p7Dw(P.next) + ' 오후 2시에 골라요.' : null);
+export const smDays = P => P.week.map(d => { const x = (P.days ?? []).find(y => y.d === d); return {d, st: x ? (x.bought >= x.n ? 'done' : 'picked') : 'wait'}; });
+function smFunnel(P) {
+  const F = P.funnel, U = F?.universe ?? {}, Z = F?.funnel ?? {};
+  const rows = [[U.all, SM_T.f[0]], [U.in, SM_T.f[1]], [Z.all, SM_T.f[2]], [F?.cands?.length, SM_T.f[3]], [F?.three?.length, SM_T.f[4]]];
+  const top = Math.log10(Math.max(10, fin(U.all) ? U.all : 2557));
+  return h('ol', {class: 'sj-p7f sj-smf'}, ...rows.map(([n, say]) => {
+    const w = fin(n) && n > 0 ? Math.max(4, Math.round(Math.log10(Math.max(1, n)) / top * 1000) / 10) : 0; // 아직 모르는 수는 막대 0(꽉 찬 막대로 보이지 않게)
+    const bar = s('svg', {class: 'sj-p7fbar', viewBox: '0 0 100 8', preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false'});
+    bar.append(s('rect', {class: 'sj-p7fb0', x: 0, y: 0, width: 100, height: 8, rx: 4}), s('rect', {class: 'sj-p7fb1', x: 0, y: 0, width: w, height: 8, rx: 4}));
+    return h('li', {class: 'sj-p7fi', 'data-n': fin(n) ? String(n) : ''}, h('b', {class: 'sj-p7fn', text: fin(n) ? NF.format(n) + '곳' : SM_T.yet}), bar, h('p', {class: 'sj-p7ft', text: say}));
+  }));
+}
+/** 웃음 속 칼 장부 칸 — 한눈에 판 */
+export function smSec(P) {
+  const T = P.total ?? {n: 0, cost: 0, value: 0, gain: 0, pro: null}, at = p7At(P.at), nx = smNext(P), L = P.lots ?? [], F = P.funnel ?? null;
+  const money = T.cost > 0 ? h('ul', {class: 'sj-p7m'}, h('li', {'data-k': 'cost'}, h('span', {class: 'sj-p7mk', text: P7_T.cost}), h('b', {class: 'sj-p7mv', text: won(T.cost)})),
+    h('li', {'data-k': 'value'}, h('span', {class: 'sj-p7mk', text: P7_T.value}), h('b', {class: 'sj-p7mv', text: won(T.value)})),
+    h('li', {'data-k': 'gain'}, h('span', {class: 'sj-p7mk', text: P7_T.gain}), h('b', {class: 'sj-p7mv', 'data-st': p7St(T.gain), text: p7Gain(T.gain, T.pro)}))) : null;
+  const track = h('ol', {class: 'sj-p7track', 'aria-label': SM_T.track}, ...smDays(P).map(x => h('li', {'data-d': x.d, 'data-st': x.st, 'aria-label': p7Dw(x.d) + ' ' + P7_T.st[x.st]},
+    h('span', {class: 'sj-p7dot', 'aria-hidden': 'true'}), h('span', {class: 'sj-p7tk', 'aria-hidden': 'true', text: String(+x.d.slice(8, 10))}))));
+  const ds = [...new Set(L.map(x => x.d))].sort().reverse(); // 가장 늦게 산 날이 맨 위
+  const lots = ds.flatMap(d => [h('li', {class: 'sj-p7lday', 'data-d': d, text: mday(d) + ' 산 것'}), ...L.filter(x => x.d === d).map(p7Lot)]);
+  const cands = F?.cands ?? [], keep = new Set(F?.three ?? []);
+  return h('section', {class: 'sj-sec sj-p7 sj-sm', 'aria-label': SM_T.h, 'data-sealed': String(P.sealed?.length ?? 0)},
+    h('h2', {class: 'sj-p7h', text: SM_T.h}),
+    h('p', {class: 'sj-p7lead', text: '장날마다 가짜 돈 ' + won(P.perDay) + '으로 3곳을 사요.'}),
+    h('p', {class: 'sj-p7big', text: smBig(P)}),
+    track, nx ? h('p', {class: 'sj-p7next', text: nx}) : null,
+    money ?? (P.none || !P.sealed.length ? null : h('p', {class: 'sj-p7lead', text: P7_T.none})), money && at ? h('p', {class: 'sj-p7at', text: at}) : null,
+    lots.length ? h('h3', {class: 'sj-p7h3 sj-p7lh', text: SM_T.lotsH}) : null, lots.length ? h('ul', {class: 'sj-p7lots sj-smlots'}, ...lots) : null,
+    cands.length ? h('details', {class: 'sj-gydd sj-smmore'}, h('summary', {class: 'sj-gysum', text: SM_T.more}), // 「어떻게 골랐나요」와 같은 접이 꼴(칸 끝 화살표)
+      h('h3', {class: 'sj-p7h3', text: mday(F.day) + ' ' + NF.format(cands.length) + '곳 가운데 남은 ' + NF.format(keep.size) + '곳'}),
+      h('ol', {class: 'sj-p7e'}, ...cands.map(x => h('li', {'data-c': x.c, 'data-keep': keep.has(x.c) ? '1' : '0'}, h('b', {'data-proper': '', text: x.name}), keep.has(x.c) ? h('span', {class: 'sj-p7tag', text: P7_T.kept}) : null))),
+      h('p', {class: 'sj-note', text: SM_T.e})) : null,
+    h('details', {class: 'sj-gydd sj-p7how sj-smhow'}, h('summary', {class: 'sj-gysum', text: P7_T.how}), smFunnel(P), ...SM_T.notes.map(t => h('p', {class: 'sj-note', text: t}))));
+}
+export async function vSmile(X) {
+  const [P0, D] = await Promise.all([Promise.resolve(X.get(DSM)).catch(() => null), Promise.resolve(X.get(DST)).catch(() => null)]), P = smOk(P0);
+  if (!P) return missPage(X, SM_T.h1, SM_T.miss, true);
+  const kids = [pageHead({kick: SM_T.kick, h1: SM_T.h1, seal: '웃', say: SM_T.say}), h('p', {class: 'sj-sec sj-smmean', text: SM_T.means}), smSec(P),
+    h('p', {class: 'sj-safe sj-sec', text: '지난 기록을 센 것이에요. 앞날을 맞히지 않아요. 사고팔기를 권하지 않아요.'})];
+  return frame({title: SM_T.h1, page: 'smile', kids, tab: 8, next: {href: '#/l/j', label: '꾸준도 볼까?'}, when: D}); // 아래 탭 여덟째 「웃음」(주문 1216-0036)
+}
 /** 기록 창 「물음 넷」(주문 1206-2154 · 사장님 2026-12-06(서울) 21:54 「응」 — 물음 「다음으로 이 판대로 기록 창을 만들까요?」의 답 · 고른 판 docs/design/rec-2026-12-06/order-2055.txt)
  *  아래 탭 「기록」(#/l/q) 첫 쪽 — 카드 다섯: ① 얼마 벌었나요?(큰 돈 · 앞 장날보다 · 판 것에서 · 들고 있는 것에서) ② 무엇을 샀나요? ③ 무엇을 팔았나요?(그날 판 것 · 가장 많이 번 것 · 가장 많이 잃은 것)
  *  ④ 파는 줄마다 어땠나요?(「3.5프로 내리면」 ~ 「13.5프로 내리면」 일곱 줄 · 정산 자료 sell.c7 · 12프로 = 지금 장부) ⑤ 다른 기록 · 돈은 만 원 아래를 버림(「7,556만원」) · 빨강 = 늘어남 · 파랑 = 줄어듦 · 맨 위 갈래 줄 없음 */

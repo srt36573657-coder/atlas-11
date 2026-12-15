@@ -1495,6 +1495,7 @@ export const EX = Object.freeze({
 "빨강은 100원보다 오른 꾀, 파랑은 내린 꾀예요.": "Red rose above ₩100. Blue fell below it.", "그날 장 끝 값이 들어오면 새로 세어요.": "It is recounted when each day's closing prices come in.",
 "검사가 따로 처음부터 다시 세요.": "A separate check recounts it from scratch.",
 "탭 — 오늘 · 꾀 · 사고팔 · 멈춤 · 기록 · 견줌 · 꾸준": "Tabs — Today · Ploys · Trades · Pause · Records · Compare · Steady", /* 탭 일곱(주문 1209-0841) */
+"탭 — 오늘 · 꾀 · 사고팔 · 멈춤 · 기록 · 견줌 · 꾸준 · 웃음": "Tabs — Today · Ploys · Trades · Pause · Records · Compare · Steady · Smile", /* 탭 여덟(주문 1216-0036) */
 /* 견줌(주문 1208-0557 · 기록 탭 맨 끝 갈래 #/l/g) — 지금 법과 1등 법을 같은 산 셈으로 나란히 · 연습 장부 = 1등 법 */
 "견줌": "Compare", "겨": "VS", "가짜 돈 기록장 · 견줌": "Play-money ledger · Compare", "칸도 볼까?": "See the replay too?",
 "같은 날 산 것을 두 법으로 팔았다면 누가 더 버는지 나란히 봐요. 사고팔기를 권하지 않아요.": "Side by side: if the same buys were sold under two rules, which earns more. This is not advice to buy or sell.",
@@ -1540,6 +1541,14 @@ export const EX = Object.freeze({
 "회사마다 500만 번 흉내 내고 서른여섯 가지로 따져서, 오를 가능성이 큰 곳을 추려요.": "Simulates each company 5,000,000 times and checks 36 ways to narrow to the ones most likely to rise.",
 "꾀마다 가까운 곳을 40곳까지 골라요.": "Picks up to 40 close ones per stratagem.", "평일 장날마다 매주 이어서 골라요.": "Picks on every weekday trading day, week after week.",
 "12월 14일까지는 꾀 일곱에 가까운 365곳에서 꾀마다 11곳을 골랐어요.": "Through Dec 14, 11 per stratagem were picked from the 365 closest to the seven stratagems.",
+/* 웃음 탭(주문 1216-0036 · 아래 탭 여덟째 #/l/u — su-sonja-kkoe.js SM_T) */
+"웃음": "Smile", "웃": "SM", "웃음 속 칼 장부": "Dagger-behind-a-smile ledger", "웃음 속 칼이 날마다 고른 3곳을 사요.": "Buys the 3 that Hide a Dagger Behind a Smile picks each day.",
+"웃음 속 칼은 한 달 동안 오르다가 지난 닷새 동안 내린 회사를 골라요.": "Hide a Dagger Behind a Smile picks companies that rose over a month but fell over the last five days.",
+"장날 닷새": "Five trading days", "닷새 모두 샀어요. 팔지 않고 들고 있어요.": "All five days are bought. It holds them without selling.", "웃음 장부를 아직 못 받았어요.": "The Smile ledger has not arrived yet.",
+"후보는 웃음 속 칼이 고른 7곳까지예요. 꾀 점수가 큰 앞 3곳을 사요.": "Up to 7 candidates picked by Hide a Dagger Behind a Smile; the top 3 by stratagem score are bought.",
+"웃음 속 칼 뜻에 맞고 거름을 모두 지난 곳이에요.": "Those that fit Hide a Dagger Behind a Smile and pass every filter.", "꾀 점수가 큰 차례로 7곳까지 골라요.": "Picks up to 7 in order of stratagem score.", "앞 3곳을 사요.": "Buys the top 3.",
+"12월 16일부터 장날 닷새 동안 사요.": "Buys for five trading days from Dec 16.", "2025년 1월부터 지난 기록으로 셌을 때, 장이 오를 때도 내릴 때도 번 꾀예요.": "Counted on past records since Jan 2025, it gained both when the market rose and when it fell.",
+"꾸준도 볼까?": "See Steady too?", "아직": "Not yet",
 });
 export const NAMES_KO = Object.freeze({
 "몰래 바다 건너기": "Cross the Sea in Secret",
