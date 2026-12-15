@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-check-1",
- "at": "2026-12-15T07:05:31.430Z",
+ "at": "2026-12-15T07:34:23.617Z",
  "base": "http://127.0.0.1:8826",
  "asOf": "2026-12-15",
  "ready": [
@@ -23,11 +23,11 @@
  "full": true,
  "oldNameScreens": 2690,
  "oldNameAllow": [],
- "seconds": 131,
+ "seconds": 169,
  "time": {
   "old": 0,
   "new": 0,
-  "wall": 131.4,
+  "wall": 168.8,
   "opensOld": 0,
   "opensNew": 0,
   "oldPct": 0,
@@ -61,7 +61,7 @@
   }
  },
  "counts": {
-  "고리": 2469,
+  "고리": 2462,
   "화면": 126,
   "옛 이름 본 화면": 2692,
   "큰 글씨 화면": 42,

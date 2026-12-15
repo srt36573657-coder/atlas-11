@@ -1,21 +1,12 @@
 {
  "schema": "su-check-1",
- "at": "2026-12-15T07:04:05.011Z",
+ "at": "2026-12-15T07:32:41.874Z",
  "base": "http://127.0.0.1:8826",
  "counts": {
-  "pass": 973,
-  "fail": 2
+  "pass": 975,
+  "fail": 0
  },
- "fails": [
-  [
-   "78 390 라) 영어판 꾸준 — 한국어 0 · 탭 글이 칸 안 · 켜진 탭 보임(영어 글 1.2초 늦게) · 넘침 0",
-   "{\"lang\":\"en\",\"tabOk\":true,\"over\":0,\"bad\":[\"비티아이\"],\"tabs\":[[\"Today\",false,61,true,false],[\"Ploys\",false,54,true,false],[\"Trades\",false,67,true,true],[\"Pause\",false,60,true,true],[\"Records\",false,78,true,true],[\"Compare\",false,84,true,true],[\"Steady\",true,70,true,true]],\"t\":\"Price now · Dec 15 3:01 p."
-  ],
-  [
-   "78 320 라) 영어판 꾸준 — 한국어 0 · 탭 글이 칸 안 · 켜진 탭 보임(영어 글 1.2초 늦게) · 넘침 0",
-   "{\"lang\":\"en\",\"tabOk\":true,\"over\":0,\"bad\":[\"비티아이\"],\"tabs\":[[\"Today\",false,61,true,false],[\"Ploys\",false,54,true,false],[\"Trades\",false,67,true,false],[\"Pause\",false,60,true,true],[\"Records\",false,78,true,true],[\"Compare\",false,84,true,true],[\"Steady\",true,70,true,true]],\"t\":\"Price now · Dec 15 3:01 p"
-  ]
- ],
+ "fails": [],
  "m": {
   "data": {
    "fk": "g01",
@@ -23,7 +14,7 @@
    "sun": false
   },
   "home": {
-   "screens": 1.77,
+   "screens": 1.74,
    "links": 21
   },
   "t21": {
@@ -106,9 +97,9 @@
    "주식"
   ],
   "speed": {
-   "lcp": 2460,
+   "lcp": 2452,
    "cls": 0.435,
-   "pic": 2452
+   "pic": 2446
   },
   "white": {
    "light #/": {
@@ -975,7 +966,7 @@
    }
   },
   "home1955": {
-   "H": 1490,
+   "H": 1466,
    "fonts": [
     17,
     28,
@@ -1078,5 +1069,5 @@
    }
   }
  },
- "ok": false
+ "ok": true
 }

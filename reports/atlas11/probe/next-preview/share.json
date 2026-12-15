@@ -1,11 +1,11 @@
 {
  "schema": "godori-check-share-1",
- "at": "2026-12-15T07:04:54.790Z",
+ "at": "2026-12-15T07:33:14.365Z",
  "base": "http://127.0.0.1:8826",
  "path": "/next/?dev=1",
  "all": true,
  "code": "005930",
- "secs": 111,
+ "secs": 117,
  "block": {
   "blocked": 0,
   "held": 0,
