@@ -1,0 +1,69 @@
+Independent recount of allw/census.json and allw/mc.json  (run 2026-12-15)
+Code: recount.py + extra.py in this folder. No import of su21_sun / su21_s36 / census.py / mc.py; inputs read-only.
+Monte Carlo: own code, numpy SFC64 generator, seed 90210 (+101 rise, +202 fall), 1,000,000 runs. Second full run with seed 777 = recount_seed2.json (noise check).
+
+VERDICT: no discrepancy. Every label, count and average reproduces; Monte Carlo shares agree within random noise.
+
+1. Market-state labels: 470/470 pick days match, 0 mismatches. Counts fall 158, rise 155, calm 82, narrow 65, shake 10.
+   Closest calls: shake ratio never within 0.0123 of 1.5; no day has an up-share exactly 0.4/0.5/0.6.
+   Two days (2025-01-02, 2025-10-30) have a median 20-day change of exactly 0; both are "narrow" and the label does not depend on it (up-share 0.49).
+2. Method 5-day returns: 16107 (day, method) pairs; presence mismatches 0; max abs diff 0.0e+00; above 1e-9: 0. No pick had a missing 5-day price; all pick codes are in the 793.
+3. rr (all 793 codes): all 470 days checked (more than the 30 asked), 363724 finite values; null pattern mismatches 0; max abs diff 5.00e-07 (= the 6-decimal rounding in census.json); values beyond rounding: 0.
+4. rise: 155 days (mc.json 155, same day list: True); n mismatches 0 of 36; mean max abs diff 4.97e-07 (rounding); market mean 0.6766% vs mc 0.6766%.
+4. fall: 158 days (mc.json 158, same day list: True); n mismatches 0 of 36; mean max abs diff 4.76e-07 (rounding); market mean 0.2502% vs mc 0.2502%.
+5. rise Monte Carlo: bootstrap share gap max 0.168 pp; random-7 share gap max 0.068 pp; mc.json randMean vs exact expected value max 2.8e-06.
+5. fall Monte Carlo: bootstrap share gap max 0.148 pp; random-7 share gap max 0.135 pp; mc.json randMean vs exact expected value max 6.6e-06.
+   Noise check: my two runs (seed 90210 vs 777) differ by up to 0.18 pp (bootstrap) and 0.10 pp (random-7) -- the same size as the gaps to mc.json.
+   The largest random-7 gap (g18 fall, -0.135 pp, n=92) falls to -0.04 pp with seed 777. Cause of all gaps: simulation noise only.
+6. Bootstrap share > 95% in BOTH rise and fall: g10 (mc.json gives the same list: g10).
+   g10 rise: n=155, mean +1.611% -> 100 won becomes 101.61 won per 5-day hold; bootstrap 99.73% (mc 99.74%); beats random-7 in 99.99% of runs.
+   g10 fall: n=158, mean +1.282% -> 100 won becomes 101.28 won per 5-day hold; bootstrap 95.63% (mc 95.69%); beats random-7 in 99.99% of runs.
+   g10 mean > 0 in both lands: YES. Its fall bootstrap is only 0.6 pp above the 95% line (95.63 / 95.63 / 95.69 in three runs -- stable, but thin).
+   Methods with mean > 0 in both lands (no significance test): g01, g02, g03, g05, g08, g09, g10, g12, g14, g15, g16, g18, g20, g22, g25, g32, g34, g36.
+
+CAVEAT (design, not arithmetic): the 793 stocks were chosen by their LAST close (2026-12-14) >= 10,000 won, i.e. with hindsight.
+   Average 5-day return, this universe: rise +0.68%, fall +0.25%. Same-day universe (all 2557 raw files with close >= 10,000 on the pick day): rise +0.18%, fall -0.19%.
+   So every 5-day average is lifted by about 0.44-0.50 pp; in falling markets the plain pool turns from negative to positive. "Mean > 0" / the bootstrap test absorbs this lift;
+   the random-7 test uses the same pool, so "beats random" is the fairer reading. Only 2.5% of g10 fall picks were under 10,000 won on the pick day, so the lift comes mainly from
+   stocks that later fell under 10,000 being left out of the pool. The raw files may also lack delisted stocks.
+
+Per method (mine / mc.json). n, mean %, bootstrap share %, random-7 below share %:
+     | RISE                                           | FALL                                          
+g01  | 155 +1.549   98.79/ 98.79   99.97/ 99.97       | 131 +0.671   80.97/ 81.04   89.68/ 89.70      
+g02  | 151 +0.490   74.23/ 74.35   26.79/ 26.72       | 156 +0.188   51.09/ 51.11   41.58/ 41.61      
+g03  | 155 +2.863   99.95/ 99.95  100.00/100.00       | 152 +0.324   69.06/ 69.16   73.67/ 73.73      
+g04  | 155 +0.358   69.27/ 69.21    8.57/  8.55       | 157 -0.983    4.01/  3.99    0.00/  0.00      
+g05  | 155 +2.054   99.24/ 99.25  100.00/100.00       | 157 +0.157   51.61/ 51.59   33.70/ 33.65      
+g06  | 155 +1.516   99.61/ 99.60   99.95/ 99.96       | 154 -0.267   31.91/ 31.82    9.53/  9.51      
+g07  | 155 +0.805   90.14/ 90.10   69.68/ 69.66       | 147 -0.823    7.33/  7.34    0.00/  0.00      
+g08  | 152 +0.601   92.40/ 92.38   42.78/ 42.77       | 158 +0.277   68.87/ 68.96   53.92/ 54.05      
+g09  | 155 +0.243   69.28/ 69.33    3.10/  3.08       | 158 +0.315   79.20/ 79.30   59.57/ 59.69      
+g10  | 155 +1.611   99.73/ 99.74   99.99/ 99.99       | 158 +1.282   95.63/ 95.69   99.99/ 99.99      
+g11  | 155 +1.063   96.46/ 96.50   94.10/ 94.10       | 152 -0.433   21.42/ 21.43    1.10/  1.10      
+g12  | 155 +1.600   97.82/ 97.83   99.99/ 99.99       | 156 +0.744   79.89/ 79.99   96.61/ 96.65      
+g13  | 152 +0.905   85.64/ 85.66   85.68/ 85.71       | 158 -0.118   38.51/ 38.53    7.54/  7.53      
+g14  | 155 +0.071   53.64/ 53.80    0.45/  0.43       | 158 +0.919   85.29/ 85.32   99.35/ 99.35      
+g15  | 155 +2.165   99.16/ 99.16  100.00/100.00       | 157 +0.285   60.02/ 60.06   71.00/ 71.11      
+g16  | 155 +1.128   97.82/ 97.80   96.58/ 96.58       | 158 +0.062   44.71/ 44.74   23.30/ 23.21      
+g17  | 153 +1.613   97.91/ 97.92   99.99/ 99.99       | 132 -0.070   45.70/ 45.61    6.28/  6.25      
+g18  | 155 +1.257   98.16/ 98.15   99.01/ 99.01       |  92 +0.326   59.65/ 59.62   27.20/ 27.33      
+g19  | 152 +0.750   90.53/ 90.50   66.86/ 66.81       | 158 -0.298   39.55/ 39.53    1.59/  1.59      
+g20  | 155 +1.740   99.02/ 99.01  100.00/100.00       | 158 +0.136   50.20/ 50.31   32.85/ 32.81      
+g21  | 154 +2.189   99.61/ 99.61  100.00/100.00       | 146 -0.818   19.05/ 19.11    0.71/  0.73      
+g22  | 155 +0.439   88.99/ 88.99   15.36/ 15.30       | 155 +0.084   57.47/ 57.32   37.86/ 37.83      
+g23  | 155 +1.453   99.02/ 99.02   99.90/ 99.90       | 158 -0.294   37.50/ 37.62    1.65/  1.65      
+g24  | 131 -0.158   42.86/ 42.99    0.03/  0.03       | 129 -1.088   10.35/ 10.32    0.48/  0.48      
+g25  | 155 +0.585   79.44/ 79.50   34.38/ 34.35       | 158 +0.315   61.97/ 61.92   59.57/ 59.69      
+g26  | 146 +0.052   49.97/ 50.01    0.24/  0.24       | 158 -1.135    9.98/  9.96    0.00/  0.00      
+g27  | 155 -0.169   32.09/ 32.09    0.01/  0.01       | 158 -0.368   25.45/ 25.39    0.76/  0.75      
+g28  | 155 +2.153   99.20/ 99.21  100.00/100.00       | 157 -0.447   30.92/ 30.88    0.80/  0.79      
+g29  | 114 +1.209   96.84/ 96.82   98.95/ 98.95       | 107 -2.073    0.86/  0.86    0.00/  0.00      
+g30  | 155 +0.525   80.16/ 80.03   25.64/ 25.59       | 158 -0.806   22.79/ 22.88    0.00/  0.00      
+g31  | 155 +1.652   97.58/ 97.61   99.99/ 99.99       | 155 -0.847   18.07/ 18.12    0.01/  0.01      
+g32  | 152 +0.724   96.60/ 96.59   62.86/ 62.85       | 152 +0.345   72.16/ 72.11   78.40/ 78.45      
+g33  |  21 -0.726   23.96/ 24.01   30.89/ 30.85       |  44 +0.842   76.52/ 76.62   77.90/ 77.94      
+g34  | 155 +0.691   89.19/ 89.18   51.75/ 51.72       | 157 +0.382   57.12/ 57.20   72.37/ 72.46      
+g35  | 155 +1.773   98.98/ 98.99  100.00/100.00       | 153 -0.882   14.09/ 14.14    0.00/  0.00      
+g36  | 155 +0.464   78.34/ 78.33   18.08/ 18.03       | 158 +0.706   59.33/ 59.27   95.60/ 95.64      
+
+Files: recount.json (all numbers), recount_seed2.json (second Monte Carlo), recount.py, extra.py, recount_report.txt.
