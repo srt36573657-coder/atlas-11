@@ -1,0 +1,117 @@
+{
+  "schema": "atlas11-operation-3",
+  "at": "2026-12-15T03:27:57Z",
+  "dayKST": "2026-12-15",
+  "status": "complete",
+  "exitCode": 0,
+  "steps": [
+    {
+      "step": "1_calendar",
+      "startedAt": "2026-12-15T03:27:58.395Z",
+      "status": "ok",
+      "durationMs": 34,
+      "session": true,
+      "afterClose": false,
+      "day": "2026-12-15",
+      "cutoff": "2026-12-14"
+    },
+    {
+      "step": "2_collect",
+      "startedAt": "2026-12-15T03:27:58.429Z",
+      "status": "ok",
+      "durationMs": 0,
+      "skipped": true,
+      "reason": "정규장 마감(15:30) 전 · 장중값은 받지 않음"
+    },
+    {
+      "step": "3_validate_store",
+      "startedAt": "2026-12-15T03:27:58.429Z",
+      "status": "ok",
+      "durationMs": 0,
+      "skipped": true
+    },
+    {
+      "step": "5_record_view",
+      "startedAt": "2026-12-15T03:27:58.546Z",
+      "view": {
+        "boardId": "board-2026-12-14-cb4d21e6",
+        "asOf": "2026-12-14",
+        "companies": 365,
+        "files": 368,
+        "dir": "public/data/atlas11/view",
+        "universeNext": null,
+        "bytes": 2985209,
+        "similar": [
+          "한국정보통신",
+          "에스피지",
+          "현대오토에버",
+          "쎄트렉아이",
+          "제주항공",
+          "케이씨",
+          "케이씨텍"
+        ],
+        "moves": "2026-12-11 → 2026-12-14",
+        "evening": null,
+        "lead6": {
+          "groups": 15,
+          "companies": 73,
+          "both": 40,
+          "index": "코스피 2026-12-14 -43.7%"
+        },
+        "market": {
+          "file": "public/data/atlas11/market/KOSPI.json",
+          "added": [],
+          "mismatch": []
+        },
+        "changelog": {
+          "file": "reports/atlas11/changelog/data-kr/kr-20261215T122757.json",
+          "wrote": true,
+          "title": "수급 · 기사 · 공시를 새로 모음"
+        },
+        "issue": {
+          "wrote": false,
+          "reason": "2026-12-14 이슈가 이미 있음"
+        }
+      },
+      "status": "ok",
+      "durationMs": 2228
+    }
+  ],
+  "runtime": {
+    "host": "github-actions",
+    "runner": "Linux ubuntu26",
+    "event": "schedule",
+    "workflow": "atlas11-daily",
+    "repository": "srt36573657-coder/atlas-11",
+    "runId": "49453374304",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/srt36573657-coder/atlas-11/actions/runs/49453374304",
+    "commit": "ee402509e64d4e6beaf1470a69dbb4da49d74d9a",
+    "serverInstalled": true,
+    "scheduledRun": true
+  },
+  "serverInstalled": true,
+  "scheduledRunInstalled": true,
+  "prediction": "off",
+  "warnings": [],
+  "universeId": "u2-n365-v2-2026-12-02",
+  "day": "2026-12-15",
+  "session": true,
+  "afterClose": false,
+  "calendarGate": {
+    "day": "2026-12-15",
+    "status": "before_regular_close",
+    "regularClose": "15:30",
+    "mayCollectFinalClose": false,
+    "providerFinalRequired": true,
+    "targetDeadline": "16:00",
+    "beforeTargetDeadline": true
+  },
+  "cutoff": "2026-12-14",
+  "deadlineKST": "16:00",
+  "previousActualAsOf": "2026-10-01",
+  "skippedReason": "정규장 마감(15:30) 전 · 장중값은 받지 않음",
+  "inputSnapshotSHA256": "59e72a5047e66440b876611fb90fc775bd8be5b6aec47ca942a6f25637e3a09a",
+  "expectedStocks": 365,
+  "finishedAt": "2026-12-15T03:28:00.774Z"
+}
