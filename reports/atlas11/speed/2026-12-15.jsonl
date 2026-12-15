@@ -1,0 +1,2 @@
+{"job":"check_changed","start":"2026-12-15T06:50:56.632Z","end":"2026-12-15T06:55:21.806Z","seconds":265.2,"files":4,"checks":[{"k":"su-tests","ok":true,"sec":3.2},{"k":"check_su","ok":false,"sec":261.9}],"fails":1}
+{"job":"check_changed","start":"2026-12-15T06:55:24.111Z","end":"2026-12-15T06:59:36.062Z","seconds":252,"files":5,"checks":[{"k":"su-tests","ok":true,"sec":1.1},{"k":"check_su","ok":false,"sec":250.8}],"fails":1}
