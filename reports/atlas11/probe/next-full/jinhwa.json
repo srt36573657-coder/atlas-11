@@ -1,6 +1,6 @@
 {
  "schema": "kkolttori-check-jinhwa-1",
- "at": "2026-12-15T08:08:56.506Z",
+ "at": "2026-12-15T18:13:01.357Z",
  "base": "https://aaa7377.com",
  "mode": "live",
  "all": true,
@@ -155,6 +155,6 @@
    "still": 0
   }
  },
- "seconds": 34.9,
+ "seconds": 36.4,
  "ok": true
 }
