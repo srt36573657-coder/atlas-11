@@ -1,15 +1,15 @@
 {
   "schema": "atlas11-operation-3",
-  "at": "2026-12-15T07:33:16Z",
+  "at": "2026-12-15T08:11:59Z",
   "dayKST": "2026-12-15",
   "status": "partial",
   "exitCode": 2,
   "steps": [
     {
       "step": "1_calendar",
-      "startedAt": "2026-12-15T07:33:17.070Z",
+      "startedAt": "2026-12-15T08:12:00.507Z",
       "status": "ok",
-      "durationMs": 14,
+      "durationMs": 36,
       "session": true,
       "afterClose": true,
       "day": "2026-12-15",
@@ -17,35 +17,35 @@
     },
     {
       "step": "2_collect",
-      "startedAt": "2026-12-15T07:33:17.085Z",
+      "startedAt": "2026-12-15T08:12:00.543Z",
       "status": "ok",
-      "durationMs": 252243,
+      "durationMs": 5509,
       "attempted": true,
-      "observations": 363,
+      "observations": 0,
       "errors": 11,
-      "recordId": "collection-97d9843b42ef16a6"
+      "recordId": "collection-dacacb1bd62caaf7"
     },
     {
       "step": "3_validate_store",
-      "startedAt": "2026-12-15T07:37:29.328Z",
+      "startedAt": "2026-12-15T08:12:06.052Z",
       "status": "ok",
-      "durationMs": 7461,
-      "changed": true,
+      "durationMs": 7343,
+      "changed": false,
       "confirmedToday": 363,
       "actualAsOf": "2026-10-01",
       "inputSnapshotSHA256": "c8735e3b5e02655386c3ebd9e7c0390d394fdb2905e18e6c521114ff93ade014"
     },
     {
       "step": "5_record_view",
-      "startedAt": "2026-12-15T07:37:36.790Z",
+      "startedAt": "2026-12-15T08:12:13.399Z",
       "view": {
-        "boardId": "board-2026-12-15-aaee6cfc",
+        "boardId": "board-2026-12-15-0aca95a4",
         "asOf": "2026-12-15",
         "companies": 365,
         "files": 368,
         "dir": "public/data/atlas11/view",
         "universeNext": null,
-        "bytes": 3000445,
+        "bytes": 3004748,
         "similar": [
           "현대오토에버",
           "한국정보통신",
@@ -65,24 +65,20 @@
         },
         "market": {
           "file": "public/data/atlas11/market/KOSPI.json",
-          "added": [
-            "2026-12-15"
-          ],
+          "added": [],
           "mismatch": []
         },
         "changelog": {
-          "file": "reports/atlas11/changelog/data-kr/kr-20261215T163316.json",
-          "wrote": true,
-          "title": "12월 15일(화) 종가로 판을 새로 만듦"
+          "wrote": false,
+          "reason": "앞 기록과 같음(종가 · 회사 · 모은 자료 · 들고 남)"
         },
         "issue": {
-          "file": "reports/atlas11/changelog/data-kr/issue-kr-20261215T163316.json",
-          "wrote": true,
-          "title": "12월 15일(화) 한국 장 이슈"
+          "wrote": false,
+          "reason": "2026-12-15 이슈가 이미 있음"
         }
       },
       "status": "ok",
-      "durationMs": 1793
+      "durationMs": 2297
     }
   ],
   "runtime": {
@@ -91,10 +87,10 @@
     "event": "workflow_dispatch",
     "workflow": "atlas11-daily",
     "repository": "srt36573657-coder/atlas-11",
-    "runId": "49488123734",
+    "runId": "49494119304",
     "runAttempt": "1",
-    "runUrl": "https://github.com/srt36573657-coder/atlas-11/actions/runs/49488123734",
-    "commit": "816ab797936761416ada558523832e4b0c7660e1",
+    "runUrl": "https://github.com/srt36573657-coder/atlas-11/actions/runs/49494119304",
+    "commit": "eab12b48c34c7e040f4e4300dcdad197d826f51e",
     "serverInstalled": true,
     "scheduledRun": false
   },
@@ -121,7 +117,7 @@
   "collection": {
     "attempted": true,
     "provider": "naver_minute_1530_closing_auction",
-    "observations": 363,
+    "observations": 0,
     "errors": [
       {
         "code": "DAY_MISSING",
@@ -195,18 +191,18 @@
       "stocks": 365,
       "succeeded": 365,
       "failed": 0,
-      "finalizedToday": 363,
-      "crossChecked": 364,
-      "requests": 738,
-      "durationMs": 252218,
+      "finalizedToday": 0,
+      "crossChecked": 3,
+      "requests": 14,
+      "durationMs": 5491,
       "corporateActionAdjusted": []
     },
-    "durationMs": 252218
+    "durationMs": 5492
   },
-  "collectionRecordId": "collection-97d9843b42ef16a6",
-  "inputChanged": true,
+  "collectionRecordId": "collection-dacacb1bd62caaf7",
+  "inputChanged": false,
   "actualAsOf": "2026-10-01",
-  "freshStocks": 363,
+  "freshStocks": 0,
   "confirmedTodayStocks": 363,
   "confirmedTodayCodes": [
     "000080",
@@ -580,5 +576,5 @@
   ],
   "expectedStocks": 365,
   "incompleteReason": "오늘(2026-12-15) 확정 종가 363/365 · 다음 시도에서 다시 받음",
-  "finishedAt": "2026-12-15T07:37:38.583Z"
+  "finishedAt": "2026-12-15T08:12:15.696Z"
 }
