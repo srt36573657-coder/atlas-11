@@ -104,7 +104,7 @@ export function p7Data(P) {
   const big = !sealed.length ? mdwK(P.next ?? CK7.from) + ' 오후 2시 값으로 처음 골라요.' : wait ? mdwK(wait.d) + ' 고른 ' + NF.format(wait.n) + '곳을 오후 3시 바로 전 값에 사요.'
     : !P.next ? '다섯 장날 모두 샀어요. 팔지 않고 들고 있어요.' : mdwK(sealed[sealed.length - 1]) + ' ' + NF.format(lots.filter(x => x.d === sealed[sealed.length - 1] && x.done).length) + '곳을 샀어요.';
   const atM = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})$/.exec(String(P.at ?? '')), money = T.cost > 0;
-  const F = P.funnel ?? null, all = fin(P.all) ? P.all : fin(F?.universe?.all) ? F.universe.all : null;
+  const F = P.funnel ?? null, all = fin(F?.universe?.all) ? F.universe.all : fin(P.all) ? P.all : null; // 화면 p7Funnel 과 같은 차례 — 그날 고르기가 센 모든 회사 먼저(틀림 장부 330)
   const ST = {done: '다 샀어요', picked: '골랐어요', wait: '기다려요', off: '쉬는 날'}, V2 = F?.rule === CK7.rule2;
   const view = {
     lead: ['장날마다 가짜 돈 ' + wonK(CK7.perDay) + '으로 꾀마다 3곳을 사요.'], big,
