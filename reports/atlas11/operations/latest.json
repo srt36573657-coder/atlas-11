@@ -1,15 +1,15 @@
 {
   "schema": "atlas11-operation-3",
-  "at": "2026-12-15T03:47:11Z",
+  "at": "2026-12-15T04:04:41Z",
   "dayKST": "2026-12-15",
   "status": "complete",
   "exitCode": 0,
   "steps": [
     {
       "step": "1_calendar",
-      "startedAt": "2026-12-15T03:47:12.140Z",
+      "startedAt": "2026-12-15T04:04:41.704Z",
       "status": "ok",
-      "durationMs": 27,
+      "durationMs": 28,
       "session": true,
       "afterClose": false,
       "day": "2026-12-15",
@@ -17,7 +17,7 @@
     },
     {
       "step": "2_collect",
-      "startedAt": "2026-12-15T03:47:12.167Z",
+      "startedAt": "2026-12-15T04:04:41.732Z",
       "status": "ok",
       "durationMs": 0,
       "skipped": true,
@@ -25,22 +25,22 @@
     },
     {
       "step": "3_validate_store",
-      "startedAt": "2026-12-15T03:47:12.167Z",
+      "startedAt": "2026-12-15T04:04:41.732Z",
       "status": "ok",
       "durationMs": 0,
       "skipped": true
     },
     {
       "step": "5_record_view",
-      "startedAt": "2026-12-15T03:47:12.234Z",
+      "startedAt": "2026-12-15T04:04:41.847Z",
       "view": {
-        "boardId": "board-2026-12-14-debbeb50",
+        "boardId": "board-2026-12-14-c403cd87",
         "asOf": "2026-12-14",
         "companies": 365,
         "files": 368,
         "dir": "public/data/atlas11/view",
         "universeNext": null,
-        "bytes": 2986118,
+        "bytes": 2986382,
         "similar": [
           "한국정보통신",
           "에스피지",
@@ -73,7 +73,7 @@
         }
       },
       "status": "ok",
-      "durationMs": 1305
+      "durationMs": 1565
     }
   ],
   "runtime": {
@@ -82,10 +82,10 @@
     "event": "schedule",
     "workflow": "atlas11-daily",
     "repository": "srt36573657-coder/atlas-11",
-    "runId": "49455323515",
+    "runId": "49459350099",
     "runAttempt": "1",
-    "runUrl": "https://github.com/srt36573657-coder/atlas-11/actions/runs/49455323515",
-    "commit": "fe11bdb2b01b6abd31196642948f0bd794fde13d",
+    "runUrl": "https://github.com/srt36573657-coder/atlas-11/actions/runs/49459350099",
+    "commit": "ff08cea6ff2ae4899d77980d0fa34fa9a23c1e4e",
     "serverInstalled": true,
     "scheduledRun": true
   },
@@ -112,5 +112,5 @@
   "skippedReason": "정규장 마감(15:30) 전 · 장중값은 받지 않음",
   "inputSnapshotSHA256": "59e72a5047e66440b876611fb90fc775bd8be5b6aec47ca942a6f25637e3a09a",
   "expectedStocks": 365,
-  "finishedAt": "2026-12-15T03:47:13.540Z"
+  "finishedAt": "2026-12-15T04:04:43.412Z"
 }
