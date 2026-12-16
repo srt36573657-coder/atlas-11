@@ -1,11 +1,11 @@
 {
  "schema": "atlas11-context-latest-1",
  "day": "2026-12-16",
- "fetchedAt": "2026-12-16T08:15:48Z",
- "file": "reports/atlas11/context/2026-12-16/2026-12-16T08-15-48Z.json",
+ "fetchedAt": "2026-12-16T10:15:46Z",
+ "file": "reports/atlas11/context/2026-12-16/2026-12-16T10-15-46Z.json",
  "summary": {
   "day": "2026-12-16",
-  "fetchedAt": "2026-12-16T08:15:48Z",
+  "fetchedAt": "2026-12-16T10:15:46Z",
   "index": {
    "KOSPI": {
     "date": "2026-12-16",
@@ -32,16 +32,16 @@
   "news": {
    "stocks": 365,
    "raw": 7224,
-   "distinct": 7172,
-   "republished": 52,
+   "distinct": 7173,
+   "republished": 51,
    "sameArticle": 0,
-   "stocksWithTodayNews": 206,
-   "todayDistinct": 1405
+   "stocksWithTodayNews": 213,
+   "todayDistinct": 1469
   },
   "disclosures": {
    "stocks": 365,
    "items": 7300,
-   "corporateActions": 826
+   "corporateActions": 829
   },
   "macro": [
    {
@@ -60,8 +60,8 @@
     "factorId": "F06",
     "latest": {
      "date": "2026-12-16",
-     "value": 1352.3,
-     "changePct": 0.84
+     "value": 1356.9,
+     "changePct": 1.19
     },
     "rows": 10
    },
@@ -238,8 +238,38 @@
    "observed": true,
    "stocks": 365,
    "latestObservation": "2026-12-16",
-   "corporateActions": 826,
+   "corporateActions": 829,
    "recentActions": [
+    {
+     "code": "140860",
+     "title": "(주)파크시스템스 자기주식취득 신탁계약 체결 결정",
+     "publishedAt": "2026-12-16T17:48:38+09:00",
+     "word": "자기주식"
+    },
+    {
+     "code": "140410",
+     "title": "(주)메지온 자기 전환사채 매도 결정(제5회차)",
+     "publishedAt": "2026-12-16T17:25:36+09:00",
+     "word": "전환사채"
+    },
+    {
+     "code": "079160",
+     "title": "씨제이씨지브이(주) 유상증자결정(종속회사의 주요경영사항)",
+     "publishedAt": "2026-12-16T17:20:09+09:00",
+     "word": "유상증자"
+    },
+    {
+     "code": "122450",
+     "title": "(주)케이엑스이노베이션 (정정)회사합병 결정(소규모합병)",
+     "publishedAt": "2026-12-16T17:17:37+09:00",
+     "word": "합병"
+    },
+    {
+     "code": "140410",
+     "title": "(주)메지온 자기 전환사채 매도 결정(제4회차)",
+     "publishedAt": "2026-12-16T17:15:56+09:00",
+     "word": "전환사채"
+    },
     {
      "code": "002380",
      "title": "(주)케이씨씨 변경상장(주식소각)",
@@ -281,36 +311,6 @@
      "title": "(주)KB금융지주 자기주식취득 신탁계약 해지 결정",
      "publishedAt": "2026-12-16T15:44:49+09:00",
      "word": "자기주식"
-    },
-    {
-     "code": "011560",
-     "title": "(주)세보엠이씨 주식소각 결정",
-     "publishedAt": "2026-12-16T15:07:12+09:00",
-     "word": "소각"
-    },
-    {
-     "code": "066970",
-     "title": "(주)엘앤에프 유상증자 또는 주식관련사채 등의 발행결과(자율공시)",
-     "publishedAt": "2026-12-16T09:59:13+09:00",
-     "word": "유상증자"
-    },
-    {
-     "code": "030200",
-     "title": "(주)케이티 자기주식 취득 결정",
-     "publishedAt": "2026-12-15T17:54:31+09:00",
-     "word": "자기주식"
-    },
-    {
-     "code": "034730",
-     "title": "SK(주) (정정)주식 소각 결정",
-     "publishedAt": "2026-12-15T17:45:39+09:00",
-     "word": "소각"
-    },
-    {
-     "code": "226950",
-     "title": "올릭스 주식회사 유상증자결정(제3자배정-전환우선주)",
-     "publishedAt": "2026-12-15T17:23:53+09:00",
-     "word": "유상증자"
     }
    ],
    "label": "기업행위 공시 제목(배당락·권리락·증자·분할·병합 등)",
@@ -339,7 +339,7 @@
      "series": "FX_USDKRW",
      "label": "원/달러(네이버 표기 · 은행 고시 기준)",
      "latestObservation": "2026-12-16",
-     "value": 1352.3,
+     "value": 1356.9,
      "unit": "KRW_per_USD",
      "sourceUrl": "https://api.stock.naver.com/marketindex/exchange/FX_USDKRW/prices?page=1&pageSize=10"
     }
