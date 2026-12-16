@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-15T23:06:21.543Z",
+  "at": "2026-12-16T00:07:54.815Z",
   "siteId": "db92732d-6f92-48e5-8b70-6b39c42dd405",
   "source": "env",
   "name": "mulgil",
@@ -9,7 +9,7 @@
     "state": "current",
     "customDomain": "aaa7377.com",
     "published": "ready",
-    "publishedAt": "2026-12-15T23:06:20.371Z",
+    "publishedAt": "2026-12-16T00:07:53.995Z",
     "ssl": true,
     "passwordSet": false,
     "hasPassword": false,
@@ -43,7 +43,7 @@
       "robots": null,
       "server": "Netlify",
       "location": null,
-      "bodyStart": "{\"schema\":\"atlas11-board-manifest-1\",\"boardId\":\"board-2026-12-15-4930caaa\",\"generatedAt\":\"2026-12-15T22:55:19.859Z\",\"prediction\":\"off\",\"orderFile\":\"config/atlas11/no-prediction.json\",\"asOf\":\"2026-12-15\",\"companies\":365,\"late\":[{\"code\":\"020560\",\"name\":\"아시아나항공\",\"date\":\"2026-12-11\"},{\"code\":\"066790\",\"n"
+      "bodyStart": "{\"schema\":\"atlas11-board-manifest-1\",\"boardId\":\"board-2026-12-15-203ee7ad\",\"generatedAt\":\"2026-12-15T23:59:29.984Z\",\"prediction\":\"off\",\"orderFile\":\"config/atlas11/no-prediction.json\",\"asOf\":\"2026-12-15\",\"companies\":365,\"late\":[{\"code\":\"020560\",\"name\":\"아시아나항공\",\"date\":\"2026-12-11\"},{\"code\":\"066790\",\"n"
     },
     {
       "url": "https://aaa7377.com/atlas/",
