@@ -1,15 +1,15 @@
 {
   "schema": "atlas11-operation-3",
-  "at": "2026-12-16T18:12:15Z",
+  "at": "2026-12-16T18:28:23Z",
   "dayKST": "2026-12-17",
   "status": "complete",
   "exitCode": 0,
   "steps": [
     {
       "step": "1_calendar",
-      "startedAt": "2026-12-16T18:12:16.239Z",
+      "startedAt": "2026-12-16T18:28:24.363Z",
       "status": "ok",
-      "durationMs": 24,
+      "durationMs": 18,
       "session": true,
       "afterClose": false,
       "day": "2026-12-17",
@@ -17,30 +17,30 @@
     },
     {
       "step": "2_collect",
-      "startedAt": "2026-12-16T18:12:16.263Z",
+      "startedAt": "2026-12-16T18:28:24.381Z",
       "status": "ok",
-      "durationMs": 0,
+      "durationMs": 1,
       "skipped": true,
       "reason": "정규장 마감(15:30) 전 · 장중값은 받지 않음"
     },
     {
       "step": "3_validate_store",
-      "startedAt": "2026-12-16T18:12:16.263Z",
+      "startedAt": "2026-12-16T18:28:24.382Z",
       "status": "ok",
-      "durationMs": 1,
+      "durationMs": 0,
       "skipped": true
     },
     {
       "step": "5_record_view",
-      "startedAt": "2026-12-16T18:12:16.356Z",
+      "startedAt": "2026-12-16T18:28:24.490Z",
       "view": {
-        "boardId": "board-2026-12-16-ab11281d",
+        "boardId": "board-2026-12-16-d2cde4f3",
         "asOf": "2026-12-16",
         "companies": 365,
         "files": 368,
         "dir": "public/data/atlas11/view",
         "universeNext": null,
-        "bytes": 3036845,
+        "bytes": 3036781,
         "similar": [
           "엘티씨",
           "제주항공",
@@ -73,7 +73,7 @@
         }
       },
       "status": "ok",
-      "durationMs": 1768
+      "durationMs": 2170
     }
   ],
   "runtime": {
@@ -82,10 +82,10 @@
     "event": "schedule",
     "workflow": "atlas11-daily",
     "repository": "srt36573657-coder/atlas-11",
-    "runId": "49864836292",
+    "runId": "49869943293",
     "runAttempt": "1",
-    "runUrl": "https://github.com/srt36573657-coder/atlas-11/actions/runs/49864836292",
-    "commit": "d9508dacc31d552ffa3aef53969cae2fcf7b1839",
+    "runUrl": "https://github.com/srt36573657-coder/atlas-11/actions/runs/49869943293",
+    "commit": "e5e3896e57a39e6c8a711346678957124ee294d8",
     "serverInstalled": true,
     "scheduledRun": true
   },
@@ -112,5 +112,5 @@
   "skippedReason": "정규장 마감(15:30) 전 · 장중값은 받지 않음",
   "inputSnapshotSHA256": "dfbfb92cfe580efd001543a7fb248249609d7e730fcc2e53c1b918b2b192afda",
   "expectedStocks": 365,
-  "finishedAt": "2026-12-16T18:12:18.124Z"
+  "finishedAt": "2026-12-16T18:28:26.660Z"
 }
