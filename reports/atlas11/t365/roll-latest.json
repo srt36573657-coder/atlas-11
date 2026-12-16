@@ -1,20 +1,20 @@
 {
  "schema": "atlas-t365-update-1",
- "at": "2026-12-16T19:59:49.196Z",
- "kst": "2026-12-17 04:59",
+ "at": "2026-12-16T21:00:19.490Z",
+ "kst": "2026-12-17 06:00",
  "slot": null,
- "reason": "05:00 회차",
+ "reason": "06:00 회차",
  "ci": true,
  "version": "ml-v1",
  "result": "그대로",
  "served": "rolled",
  "why": "새 값 없음 — 앞 회차와 같은 값으로 다시 만듦",
  "fetch": {
-  "file": "../../../../../tmp/atlas-roll-CXBb7L/closes/20261216T195949Z.json.gz",
+  "file": "../../../../../tmp/atlas-roll-fFYV5s/closes/20261216T210019Z.json.gz",
   "ok": 2557,
   "failed": 0,
   "last": "20261216",
-  "sec": 80,
+  "sec": 95,
   "firstErrors": []
  },
  "asOf": "2026-12-16",
@@ -129,7 +129,7 @@
   "nEach": 111,
   "fail": 0,
   "ok": true,
-  "ms": 603,
+  "ms": 536,
   "lenses": [
    {
     "key": "apple",
@@ -167,7 +167,7 @@
  },
  "home": {
   "ok": true,
-  "kst": "2026-12-17 05:03",
+  "kst": "2026-12-17 06:03",
   "live": false,
   "idx": true,
   "flows": true,
@@ -202,17 +202,17 @@
   {
    "name": "일봉 받기",
    "code": 0,
-   "sec": 80.6
+   "sec": 94.7
   },
   {
    "name": "후보 표",
    "code": 0,
-   "sec": 3.7
+   "sec": 3.3
   },
   {
    "name": "바탕 회사 고르기(멍거 · 린치 조건)",
    "code": 0,
-   "sec": 5.3
+   "sec": 4.6
   },
   {
    "name": "업종 정리",
@@ -222,32 +222,32 @@
   {
    "name": "고르기 따로 세기",
    "code": 0,
-   "sec": 2
+   "sec": 1.9
   },
   {
    "name": "사이트 자료",
    "code": 0,
-   "sec": 12.2
+   "sec": 10.6
   },
   {
    "name": "사이트 자료 따로 세기",
    "code": 0,
-   "sec": 4
+   "sec": 3.7
   },
   {
    "name": "7단 범위 셈",
    "code": 0,
-   "sec": 55.8
+   "sec": 56.3
   },
   {
    "name": "7단 범위 따로 세기",
    "code": 0,
-   "sec": 32.8
+   "sec": 30.7
   },
   {
    "name": "첫 화면 원문 받기",
    "code": 0,
-   "sec": 2.7
+   "sec": 2.9
   },
   {
    "name": "첫 화면 자료",
@@ -257,7 +257,7 @@
   {
    "name": "달력 셈",
    "code": 1,
-   "sec": 6.1
+   "sec": 5.5
   },
   {
    "name": "조건 찾기 셈",
@@ -267,12 +267,12 @@
   {
    "name": "조건 찾기 따로 세기",
    "code": 0,
-   "sec": 0.3
+   "sec": 0.2
   },
   {
    "name": "네 눈 점검",
    "code": 0,
-   "sec": 0.7
+   "sec": 0.6
   }
  ],
  "cond": {
