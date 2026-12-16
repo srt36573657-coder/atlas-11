@@ -1,11 +1,11 @@
 {
  "schema": "atlas11-context-latest-1",
  "day": "2026-12-16",
- "fetchedAt": "2026-12-16T07:28:26Z",
- "file": "reports/atlas11/context/2026-12-16/2026-12-16T07-28-26Z.json",
+ "fetchedAt": "2026-12-16T08:15:48Z",
+ "file": "reports/atlas11/context/2026-12-16/2026-12-16T08-15-48Z.json",
  "summary": {
   "day": "2026-12-16",
-  "fetchedAt": "2026-12-16T07:28:26Z",
+  "fetchedAt": "2026-12-16T08:15:48Z",
   "index": {
    "KOSPI": {
     "date": "2026-12-16",
@@ -32,16 +32,16 @@
   "news": {
    "stocks": 365,
    "raw": 7224,
-   "distinct": 7171,
-   "republished": 53,
+   "distinct": 7172,
+   "republished": 52,
    "sameArticle": 0,
-   "stocksWithTodayNews": 204,
-   "todayDistinct": 1370
+   "stocksWithTodayNews": 206,
+   "todayDistinct": 1405
   },
   "disclosures": {
    "stocks": 365,
    "items": 7300,
-   "corporateActions": 827
+   "corporateActions": 826
   },
   "macro": [
    {
@@ -60,8 +60,8 @@
     "factorId": "F06",
     "latest": {
      "date": "2026-12-16",
-     "value": 1349.6,
-     "changePct": 0.64
+     "value": 1352.3,
+     "changePct": 0.84
     },
     "rows": 10
    },
@@ -238,8 +238,26 @@
    "observed": true,
    "stocks": 365,
    "latestObservation": "2026-12-16",
-   "corporateActions": 827,
+   "corporateActions": 826,
    "recentActions": [
+    {
+     "code": "002380",
+     "title": "(주)케이씨씨 변경상장(주식소각)",
+     "publishedAt": "2026-12-16T17:03:39+09:00",
+     "word": "소각"
+    },
+    {
+     "code": "066570",
+     "title": "LG전자(주) 변경상장(주식소각)",
+     "publishedAt": "2026-12-16T16:44:39+09:00",
+     "word": "소각"
+    },
+    {
+     "code": "105560",
+     "title": "(주)KB금융지주 (정정)주식 소각 결정",
+     "publishedAt": "2026-12-16T16:40:45+09:00",
+     "word": "소각"
+    },
     {
      "code": "441270",
      "title": "(주)파인엠텍 자기 전환사채 만기전 취득 결정(제9회차)",
@@ -293,24 +311,6 @@
      "title": "올릭스 주식회사 유상증자결정(제3자배정-전환우선주)",
      "publishedAt": "2026-12-15T17:23:53+09:00",
      "word": "유상증자"
-    },
-    {
-     "code": "226950",
-     "title": "올릭스 주식회사 유상증자결정(제3자배정)",
-     "publishedAt": "2026-12-15T17:23:42+09:00",
-     "word": "유상증자"
-    },
-    {
-     "code": "034730",
-     "title": "SK(주) 자기주식 처분 결정",
-     "publishedAt": "2026-12-15T17:21:45+09:00",
-     "word": "자기주식"
-    },
-    {
-     "code": "265520",
-     "title": "에이피시스템(주) 전환사채권발행결정(제3회차)",
-     "publishedAt": "2026-12-15T17:12:30+09:00",
-     "word": "전환사채"
     }
    ],
    "label": "기업행위 공시 제목(배당락·권리락·증자·분할·병합 등)",
@@ -339,7 +339,7 @@
      "series": "FX_USDKRW",
      "label": "원/달러(네이버 표기 · 은행 고시 기준)",
      "latestObservation": "2026-12-16",
-     "value": 1349.6,
+     "value": 1352.3,
      "unit": "KRW_per_USD",
      "sourceUrl": "https://api.stock.naver.com/marketindex/exchange/FX_USDKRW/prices?page=1&pageSize=10"
     }
