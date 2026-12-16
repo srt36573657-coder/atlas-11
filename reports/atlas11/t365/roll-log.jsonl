@@ -1840,3 +1840,4 @@
 {"at":"2026-12-15T22:55:26.515Z","kst":"2026-12-16 07:55","slot":null,"result":"그대로","served":"rolled","asOf":"2026-12-15","base":"2026-11-17","in":0,"out":0,"inspectFail":0,"surge":"carry","why":"새 값 없음 — 앞 회차와 같은 값으로 다시 만듦"}
 {"at":"2026-12-15T23:59:36.124Z","kst":"2026-12-16 08:59","slot":null,"result":"실패","served":"live","asOf":null,"base":null,"in":null,"out":null,"inspectFail":0,"surge":null,"why":"사이트 자료 멈춤: site_build: 365곳 마지막 종가 날 2026-12-15 이 고르는 날 2026-12-16 과 다름 — 지금 사이트 자료 그대로 다시 올림"}
 {"at":"2026-12-16T00:10:47.368Z","kst":"2026-12-16 09:10","slot":null,"result":"바꿈","served":"rolled","asOf":"2026-12-16","base":"2026-11-18","in":0,"out":0,"inspectFail":0,"surge":"carry","why":null}
+{"at":"2026-12-16T00:54:19.932Z","kst":"2026-12-16 09:54","slot":null,"result":"바꿈","served":"rolled","asOf":"2026-12-16","base":"2026-11-18","in":0,"out":0,"inspectFail":0,"surge":"carry","why":null}
