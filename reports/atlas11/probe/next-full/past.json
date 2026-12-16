@@ -1,5 +1,5 @@
 {
- "made": "2026-12-15T18:32:08.442Z",
+ "made": "2026-12-16T06:44:03.004Z",
  "base": "https://aaa7377.com",
  "path": "/next/?dev=1",
  "mode": "all",
@@ -38,7 +38,7 @@
  },
  "counts": {
   "맞댄 칸": 191700,
-  "숫자 낱말": 422624,
+  "숫자 낱말": 430557,
   "맨 위 결 한 줄": 7668,
   "선 누르기": 7668,
   "화면(기간)": 7671,
@@ -56,15 +56,15 @@
   "기간 값 없음(옛 쪽 맞대기 건너뜀) 097780 20거래일",
   "옛 쪽 화면 오류 097780 Error: <rect> attribute height: Expected length, \"NaN\". | Error: <rect> attribute y: Expected length, \"NaN\". | Error: <rect> attribute height: Expected length, \"NaN\". | Error: <linearGradient> attribu"
  ],
- "sec": 874,
+ "sec": 646,
  "time": {
-  "old": 400.3,
-  "new": 613.4,
-  "wall": 873.6,
+  "old": 262.9,
+  "new": 465.4,
+  "wall": 645.6,
   "opensOld": 25565,
   "opensNew": 33279,
-  "oldPct": 45.8,
-  "oldShare": 39.5
+  "oldPct": 40.7,
+  "oldShare": 36.1
  },
  "net": {
   "req": 2560,
