@@ -1,23 +1,23 @@
 {
  "schema": "atlas11-context-latest-1",
  "day": "2026-12-16",
- "fetchedAt": "2026-12-16T03:09:03Z",
- "file": "reports/atlas11/context/2026-12-16/2026-12-16T03-09-03Z.json",
+ "fetchedAt": "2026-12-16T07:28:26Z",
+ "file": "reports/atlas11/context/2026-12-16/2026-12-16T07-28-26Z.json",
  "summary": {
   "day": "2026-12-16",
-  "fetchedAt": "2026-12-16T03:09:03Z",
+  "fetchedAt": "2026-12-16T07:28:26Z",
   "index": {
    "KOSPI": {
-    "date": "2026-12-15",
-    "close": 5010.04,
-    "changePct": -2.36,
-    "status": "earlier_day"
+    "date": "2026-12-16",
+    "close": 5039.69,
+    "changePct": 0.59,
+    "status": "same_day"
    },
    "KOSDAQ": {
-    "date": "2026-12-15",
-    "close": 740.52,
-    "changePct": 0.86,
-    "status": "earlier_day"
+    "date": "2026-12-16",
+    "close": 732.52,
+    "changePct": -1.08,
+    "status": "same_day"
    }
   },
   "flows": {
@@ -32,16 +32,16 @@
   "news": {
    "stocks": 365,
    "raw": 7224,
-   "distinct": 7170,
-   "republished": 54,
+   "distinct": 7171,
+   "republished": 53,
    "sameArticle": 0,
-   "stocksWithTodayNews": 182,
-   "todayDistinct": 1068
+   "stocksWithTodayNews": 204,
+   "todayDistinct": 1370
   },
   "disclosures": {
    "stocks": 365,
    "items": 7300,
-   "corporateActions": 831
+   "corporateActions": 827
   },
   "macro": [
    {
@@ -60,8 +60,8 @@
     "factorId": "F06",
     "latest": {
      "date": "2026-12-16",
-     "value": 1351.8,
-     "changePct": 0.81
+     "value": 1349.6,
+     "changePct": 0.64
     },
     "rows": 10
    },
@@ -80,8 +80,8 @@
     "label": "나스닥 종합 종가",
     "factorId": "F09",
     "latest": {
-     "date": "2026-12-14",
-     "value": 23308.75
+     "date": "2026-12-15",
+     "value": 23106.43
     },
     "rows": 60
    },
@@ -238,8 +238,38 @@
    "observed": true,
    "stocks": 365,
    "latestObservation": "2026-12-16",
-   "corporateActions": 831,
+   "corporateActions": 827,
    "recentActions": [
+    {
+     "code": "441270",
+     "title": "(주)파인엠텍 자기 전환사채 만기전 취득 결정(제9회차)",
+     "publishedAt": "2026-12-16T16:07:43+09:00",
+     "word": "전환사채"
+    },
+    {
+     "code": "000120",
+     "title": "씨제이대한통운(주) 중간(분기)배당락 기준가격 안내",
+     "publishedAt": "2026-12-16T16:06:37+09:00",
+     "word": "배당락"
+    },
+    {
+     "code": "014620",
+     "title": "(주)성광벤드 변경상장(주식소각)",
+     "publishedAt": "2026-12-16T16:04:34+09:00",
+     "word": "소각"
+    },
+    {
+     "code": "105560",
+     "title": "(주)KB금융지주 자기주식취득 신탁계약 해지 결정",
+     "publishedAt": "2026-12-16T15:44:49+09:00",
+     "word": "자기주식"
+    },
+    {
+     "code": "011560",
+     "title": "(주)세보엠이씨 주식소각 결정",
+     "publishedAt": "2026-12-16T15:07:12+09:00",
+     "word": "소각"
+    },
     {
      "code": "066970",
      "title": "(주)엘앤에프 유상증자 또는 주식관련사채 등의 발행결과(자율공시)",
@@ -281,36 +311,6 @@
      "title": "에이피시스템(주) 전환사채권발행결정(제3회차)",
      "publishedAt": "2026-12-15T17:12:30+09:00",
      "word": "전환사채"
-    },
-    {
-     "code": "383220",
-     "title": "주식회사 에프앤에프 변경상장(주식소각)",
-     "publishedAt": "2026-12-15T16:45:33+09:00",
-     "word": "소각"
-    },
-    {
-     "code": "066970",
-     "title": "(주)엘앤에프 상장안내(보통주 추가상장 및 신주인수권 변경상장)",
-     "publishedAt": "2026-12-15T16:45:23+09:00",
-     "word": "신주인수권"
-    },
-    {
-     "code": "115310",
-     "title": "(주)인포바인 변경상장(주식소각)",
-     "publishedAt": "2026-12-15T15:53:01+09:00",
-     "word": "소각"
-    },
-    {
-     "code": "278470",
-     "title": "(주)에이피알 (정정)회사합병 결정(종속회사의 주요경영사항)",
-     "publishedAt": "2026-12-15T15:49:25+09:00",
-     "word": "합병"
-    },
-    {
-     "code": "278470",
-     "title": "(주)에이피알 (정정)회사합병 결정",
-     "publishedAt": "2026-12-15T15:44:08+09:00",
-     "word": "합병"
     }
    ],
    "label": "기업행위 공시 제목(배당락·권리락·증자·분할·병합 등)",
@@ -339,7 +339,7 @@
      "series": "FX_USDKRW",
      "label": "원/달러(네이버 표기 · 은행 고시 기준)",
      "latestObservation": "2026-12-16",
-     "value": 1351.8,
+     "value": 1349.6,
      "unit": "KRW_per_USD",
      "sourceUrl": "https://api.stock.naver.com/marketindex/exchange/FX_USDKRW/prices?page=1&pageSize=10"
     }
@@ -368,8 +368,8 @@
     {
      "series": "NASDAQCOM",
      "label": "나스닥 종합 종가",
-     "latestObservation": "2026-12-14",
-     "value": 23308.75,
+     "latestObservation": "2026-12-15",
+     "value": 23106.43,
      "unit": "index",
      "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2026-08-18"
     },
