@@ -1,11 +1,11 @@
 {
  "schema": "atlas11-context-latest-1",
  "day": "2026-12-17",
- "fetchedAt": "2026-12-17T14:11:11Z",
- "file": "reports/atlas11/context/2026-12-17/2026-12-17T14-11-11Z.json",
+ "fetchedAt": "2026-12-17T14:35:41Z",
+ "file": "reports/atlas11/context/2026-12-17/2026-12-17T14-35-41Z.json",
  "summary": {
   "day": "2026-12-17",
-  "fetchedAt": "2026-12-17T14:11:11Z",
+  "fetchedAt": "2026-12-17T14:35:41Z",
   "index": {
    "KOSPI": {
     "date": "2026-12-17",
@@ -32,11 +32,11 @@
   "news": {
    "stocks": 365,
    "raw": 7224,
-   "distinct": 7171,
-   "republished": 53,
+   "distinct": 7172,
+   "republished": 52,
    "sameArticle": 0,
    "stocksWithTodayNews": 198,
-   "todayDistinct": 1552
+   "todayDistinct": 1506
   },
   "disclosures": {
    "stocks": 365,
@@ -60,8 +60,8 @@
     "factorId": "F06",
     "latest": {
      "date": "2026-12-17",
-     "value": 1346.9,
-     "changePct": -0.71
+     "value": 1346,
+     "changePct": -0.77
     },
     "rows": 10
    },
@@ -339,7 +339,7 @@
      "series": "FX_USDKRW",
      "label": "원/달러(네이버 표기 · 은행 고시 기준)",
      "latestObservation": "2026-12-17",
-     "value": 1346.9,
+     "value": 1346,
      "unit": "KRW_per_USD",
      "sourceUrl": "https://api.stock.naver.com/marketindex/exchange/FX_USDKRW/prices?page=1&pageSize=10"
     }
