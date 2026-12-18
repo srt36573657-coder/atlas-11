@@ -1,11 +1,11 @@
 {
  "schema": "atlas11-context-latest-1",
  "day": "2026-12-18",
- "fetchedAt": "2026-12-18T13:57:32Z",
- "file": "reports/atlas11/context/2026-12-18/2026-12-18T13-57-32Z.json",
+ "fetchedAt": "2026-12-18T14:32:09Z",
+ "file": "reports/atlas11/context/2026-12-18/2026-12-18T14-32-09Z.json",
  "summary": {
   "day": "2026-12-18",
-  "fetchedAt": "2026-12-18T13:57:32Z",
+  "fetchedAt": "2026-12-18T14:32:09Z",
   "index": {
    "KOSPI": {
     "date": "2026-12-18",
@@ -36,7 +36,7 @@
    "republished": 57,
    "sameArticle": 0,
    "stocksWithTodayNews": 192,
-   "todayDistinct": 1412
+   "todayDistinct": 1403
   },
   "disclosures": {
    "stocks": 365,
@@ -70,8 +70,8 @@
     "label": "S&P 500 종가",
     "factorId": "F09",
     "latest": {
-     "date": "2026-12-16",
-     "value": 6974.08
+     "date": "2026-12-17",
+     "value": 7196.6
     },
     "rows": 60
    },
@@ -355,13 +355,13 @@
    "stocks": null,
    "scope": "market",
    "latestObservation": "2026-12-17",
-   "calendarLagDays": 2,
+   "calendarLagDays": 1,
    "series": [
     {
      "series": "SP500",
      "label": "S&P 500 종가",
-     "latestObservation": "2026-12-16",
-     "value": 6974.08,
+     "latestObservation": "2026-12-17",
+     "value": 7196.6,
      "unit": "index",
      "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2026-08-20"
     },
