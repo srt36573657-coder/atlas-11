@@ -1,15 +1,15 @@
 {
   "schema": "atlas11-operation-3",
-  "at": "2026-12-18T12:16:08Z",
+  "at": "2026-12-18T13:45:00Z",
   "dayKST": "2026-12-18",
   "status": "partial",
   "exitCode": 2,
   "steps": [
     {
       "step": "1_calendar",
-      "startedAt": "2026-12-18T12:16:09.466Z",
+      "startedAt": "2026-12-18T13:45:00.975Z",
       "status": "ok",
-      "durationMs": 235,
+      "durationMs": 38,
       "session": true,
       "afterClose": true,
       "day": "2026-12-18",
@@ -17,19 +17,19 @@
     },
     {
       "step": "2_collect",
-      "startedAt": "2026-12-18T12:16:09.701Z",
+      "startedAt": "2026-12-18T13:45:01.013Z",
       "status": "ok",
-      "durationMs": 5942,
+      "durationMs": 5376,
       "attempted": true,
       "observations": 0,
       "errors": 13,
-      "recordId": "collection-8cdd43c6e81aff41"
+      "recordId": "collection-89ff436b9e1367ec"
     },
     {
       "step": "3_validate_store",
-      "startedAt": "2026-12-18T12:16:15.643Z",
+      "startedAt": "2026-12-18T13:45:06.389Z",
       "status": "ok",
-      "durationMs": 6162,
+      "durationMs": 4713,
       "changed": false,
       "confirmedToday": 362,
       "actualAsOf": "2026-10-01",
@@ -37,15 +37,15 @@
     },
     {
       "step": "5_record_view",
-      "startedAt": "2026-12-18T12:16:21.809Z",
+      "startedAt": "2026-12-18T13:45:11.106Z",
       "view": {
-        "boardId": "board-2026-12-18-66299078",
+        "boardId": "board-2026-12-18-8e2473af",
         "asOf": "2026-12-18",
         "companies": 365,
         "files": 368,
         "dir": "public/data/atlas11/view",
         "universeNext": null,
-        "bytes": 3054831,
+        "bytes": 3054769,
         "similar": [
           "미래에셋벤처투자",
           "GC메디아이",
@@ -78,24 +78,24 @@
         }
       },
       "status": "ok",
-      "durationMs": 1836
+      "durationMs": 1527
     }
   ],
   "runtime": {
     "host": "github-actions",
     "runner": "Linux ubuntu26",
-    "event": "workflow_dispatch",
+    "event": "schedule",
     "workflow": "atlas11-daily",
     "repository": "srt36573657-coder/atlas-11",
-    "runId": "50292553768",
+    "runId": "50307012503",
     "runAttempt": "1",
-    "runUrl": "https://github.com/srt36573657-coder/atlas-11/actions/runs/50292553768",
-    "commit": "01f03a17011ec78a99787600e6ccd5ea04c8fd1e",
+    "runUrl": "https://github.com/srt36573657-coder/atlas-11/actions/runs/50307012503",
+    "commit": "d67104d8204918348df280f8f76c1686518b79f9",
     "serverInstalled": true,
-    "scheduledRun": false
+    "scheduledRun": true
   },
   "serverInstalled": true,
-  "scheduledRunInstalled": false,
+  "scheduledRunInstalled": true,
   "prediction": "off",
   "warnings": [],
   "universeId": "u2-n365-v2-2026-12-02",
@@ -206,12 +206,12 @@
       "finalizedToday": 0,
       "crossChecked": 2,
       "requests": 15,
-      "durationMs": 5926,
+      "durationMs": 5364,
       "corporateActionAdjusted": []
     },
-    "durationMs": 5926
+    "durationMs": 5365
   },
-  "collectionRecordId": "collection-8cdd43c6e81aff41",
+  "collectionRecordId": "collection-89ff436b9e1367ec",
   "inputChanged": false,
   "actualAsOf": "2026-10-01",
   "freshStocks": 0,
@@ -588,5 +588,5 @@
   ],
   "expectedStocks": 365,
   "incompleteReason": "오늘(2026-12-18) 확정 종가 362/365 · 다음 시도에서 다시 받음",
-  "finishedAt": "2026-12-18T12:16:23.645Z"
+  "finishedAt": "2026-12-18T13:45:12.633Z"
 }
