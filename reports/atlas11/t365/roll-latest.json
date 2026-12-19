@@ -1,20 +1,20 @@
 {
  "schema": "atlas-t365-update-1",
- "at": "2026-12-19T17:59:47.349Z",
- "kst": "2026-12-20 02:59",
+ "at": "2026-12-19T18:59:58.807Z",
+ "kst": "2026-12-20 03:59",
  "slot": null,
- "reason": "03:00 회차",
+ "reason": "04:00 회차",
  "ci": true,
  "version": "ml-v1",
  "result": "그대로",
  "served": "rolled",
  "why": "새 값 없음 — 앞 회차와 같은 값으로 다시 만듦",
  "fetch": {
-  "file": "../../../../../tmp/atlas-roll-YxeDbF/closes/20261219T175947Z.json.gz",
+  "file": "../../../../../tmp/atlas-roll-k2ovnc/closes/20261219T185959Z.json.gz",
   "ok": 2557,
   "failed": 0,
   "last": "20261218",
-  "sec": 88,
+  "sec": 100,
   "firstErrors": []
  },
  "asOf": "2026-12-18",
@@ -130,7 +130,7 @@
   "nEach": 111,
   "fail": 0,
   "ok": true,
-  "ms": 736,
+  "ms": 712,
   "lenses": [
    {
     "key": "apple",
@@ -168,7 +168,7 @@
  },
  "home": {
   "ok": true,
-  "kst": "2026-12-20 03:03",
+  "kst": "2026-12-20 04:04",
   "live": false,
   "idx": true,
   "flows": true,
@@ -203,7 +203,7 @@
   {
    "name": "일봉 받기",
    "code": 0,
-   "sec": 87.8
+   "sec": 99.9
   },
   {
    "name": "후보 표",
@@ -213,7 +213,7 @@
   {
    "name": "바탕 회사 고르기(멍거 · 린치 조건)",
    "code": 0,
-   "sec": 6.1
+   "sec": 6.2
   },
   {
    "name": "업종 정리",
@@ -223,12 +223,12 @@
   {
    "name": "고르기 따로 세기",
    "code": 0,
-   "sec": 2.3
+   "sec": 2.4
   },
   {
    "name": "사이트 자료",
    "code": 0,
-   "sec": 14.4
+   "sec": 14.6
   },
   {
    "name": "사이트 자료 따로 세기",
@@ -238,17 +238,17 @@
   {
    "name": "7단 범위 셈",
    "code": 0,
-   "sec": 71.3
+   "sec": 68
   },
   {
    "name": "7단 범위 따로 세기",
    "code": 0,
-   "sec": 38.9
+   "sec": 38.8
   },
   {
    "name": "첫 화면 원문 받기",
    "code": 0,
-   "sec": 3.2
+   "sec": 4.2
   },
   {
    "name": "첫 화면 자료",
@@ -258,7 +258,7 @@
   {
    "name": "달력 셈",
    "code": 1,
-   "sec": 7.6
+   "sec": 7.7
   },
   {
    "name": "조건 찾기 셈",
