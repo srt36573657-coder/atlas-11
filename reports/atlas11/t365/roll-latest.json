@@ -1,20 +1,20 @@
 {
  "schema": "atlas-t365-update-1",
- "at": "2026-12-20T09:59:16.746Z",
- "kst": "2026-12-20 18:59",
+ "at": "2026-12-20T10:59:44.746Z",
+ "kst": "2026-12-20 19:59",
  "slot": null,
- "reason": "19:00 회차",
+ "reason": "20:00 회차",
  "ci": true,
  "version": "ml-v1",
- "result": "바꿈",
+ "result": "그대로",
  "served": "rolled",
- "why": null,
+ "why": "새 값 없음 — 앞 회차와 같은 값으로 다시 만듦",
  "fetch": {
-  "file": "../../../../../tmp/atlas-roll-loHyoD/closes/20261220T095916Z.json.gz",
+  "file": "../../../../../tmp/atlas-roll-Dg4HqM/closes/20261220T105944Z.json.gz",
   "ok": 2557,
   "failed": 0,
   "last": "20261218",
-  "sec": 95,
+  "sec": 92,
   "firstErrors": []
  },
  "asOf": "2026-12-18",
@@ -130,7 +130,7 @@
   "nEach": 111,
   "fail": 0,
   "ok": true,
-  "ms": 544,
+  "ms": 479,
   "lenses": [
    {
     "key": "apple",
@@ -168,7 +168,7 @@
  },
  "home": {
   "ok": true,
-  "kst": "2026-12-20 19:02",
+  "kst": "2026-12-20 20:02",
   "live": false,
   "idx": true,
   "flows": true,
@@ -203,17 +203,17 @@
   {
    "name": "일봉 받기",
    "code": 0,
-   "sec": 95.4
+   "sec": 92.4
   },
   {
    "name": "후보 표",
    "code": 0,
-   "sec": 3
+   "sec": 2.7
   },
   {
    "name": "바탕 회사 고르기(멍거 · 린치 조건)",
    "code": 0,
-   "sec": 4.2
+   "sec": 4.1
   },
   {
    "name": "업종 정리",
@@ -228,27 +228,27 @@
   {
    "name": "사이트 자료",
    "code": 0,
-   "sec": 10
+   "sec": 9.7
   },
   {
    "name": "사이트 자료 따로 세기",
    "code": 0,
-   "sec": 3.2
+   "sec": 3
   },
   {
    "name": "7단 범위 셈",
    "code": 0,
-   "sec": 43.9
+   "sec": 45.4
   },
   {
    "name": "7단 범위 따로 세기",
    "code": 0,
-   "sec": 24.6
+   "sec": 23.2
   },
   {
    "name": "첫 화면 원문 받기",
    "code": 0,
-   "sec": 3.7
+   "sec": 3.4
   },
   {
    "name": "첫 화면 자료",
@@ -258,12 +258,12 @@
   {
    "name": "달력 셈",
    "code": 1,
-   "sec": 5.6
+   "sec": 5
   },
   {
    "name": "조건 찾기 셈",
    "code": 0,
-   "sec": 0.4
+   "sec": 0.3
   },
   {
    "name": "조건 찾기 따로 세기",
@@ -273,7 +273,7 @@
   {
    "name": "네 눈 점검",
    "code": 0,
-   "sec": 0.6
+   "sec": 0.5
   }
  ],
  "cond": {
