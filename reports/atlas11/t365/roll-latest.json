@@ -1,20 +1,20 @@
 {
  "schema": "atlas-t365-update-1",
- "at": "2026-12-20T21:59:13.697Z",
- "kst": "2026-12-21 06:59",
+ "at": "2026-12-20T22:59:22.812Z",
+ "kst": "2026-12-21 07:59",
  "slot": null,
- "reason": "07:00 회차",
+ "reason": "08:00 회차",
  "ci": true,
  "version": "ml-v1",
  "result": "그대로",
  "served": "rolled",
  "why": "새 값 없음 — 앞 회차와 같은 값으로 다시 만듦",
  "fetch": {
-  "file": "../../../../../tmp/atlas-roll-7RFlsy/closes/20261220T215914Z.json.gz",
+  "file": "../../../../../tmp/atlas-roll-HclIdE/closes/20261220T225923Z.json.gz",
   "ok": 2557,
   "failed": 0,
   "last": "20261218",
-  "sec": 95,
+  "sec": 99,
   "firstErrors": []
  },
  "asOf": "2026-12-18",
@@ -130,7 +130,7 @@
   "nEach": 111,
   "fail": 0,
   "ok": true,
-  "ms": 748,
+  "ms": 671,
   "lenses": [
    {
     "key": "apple",
@@ -145,7 +145,7 @@
     "name": "구글",
     "n": 111,
     "fail": 0,
-    "things": 641920,
+    "things": 641836,
     "first": []
    },
    {
@@ -153,7 +153,7 @@
     "name": "클로드",
     "n": 111,
     "fail": 0,
-    "things": 558042,
+    "things": 558000,
     "first": []
    },
    {
@@ -161,14 +161,14 @@
     "name": "CIA",
     "n": 111,
     "fail": 0,
-    "things": 212095,
+    "things": 212081,
     "first": []
    }
   ]
  },
  "home": {
   "ok": true,
-  "kst": "2026-12-21 07:03",
+  "kst": "2026-12-21 08:03",
   "live": false,
   "idx": true,
   "flows": true,
@@ -203,17 +203,17 @@
   {
    "name": "일봉 받기",
    "code": 0,
-   "sec": 94.9
+   "sec": 98.8
   },
   {
    "name": "후보 표",
    "code": 0,
-   "sec": 4.6
+   "sec": 4.3
   },
   {
    "name": "바탕 회사 고르기(멍거 · 린치 조건)",
    "code": 0,
-   "sec": 6.1
+   "sec": 5.5
   },
   {
    "name": "업종 정리",
@@ -223,12 +223,12 @@
   {
    "name": "고르기 따로 세기",
    "code": 0,
-   "sec": 2.5
+   "sec": 2.6
   },
   {
    "name": "사이트 자료",
    "code": 0,
-   "sec": 15
+   "sec": 13.3
   },
   {
    "name": "사이트 자료 따로 세기",
@@ -238,17 +238,17 @@
   {
    "name": "7단 범위 셈",
    "code": 0,
-   "sec": 69.3
+   "sec": 85.2
   },
   {
    "name": "7단 범위 따로 세기",
    "code": 0,
-   "sec": 41.6
+   "sec": 39.2
   },
   {
    "name": "첫 화면 원문 받기",
    "code": 0,
-   "sec": 3.4
+   "sec": 3.7
   },
   {
    "name": "첫 화면 자료",
@@ -258,7 +258,7 @@
   {
    "name": "달력 셈",
    "code": 1,
-   "sec": 7.6
+   "sec": 6.7
   },
   {
    "name": "조건 찾기 셈",
@@ -268,12 +268,12 @@
   {
    "name": "조건 찾기 따로 세기",
    "code": 0,
-   "sec": 0.4
+   "sec": 0.3
   },
   {
    "name": "네 눈 점검",
    "code": 0,
-   "sec": 0.8
+   "sec": 0.7
   }
  ],
  "cond": {
