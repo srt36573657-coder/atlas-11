@@ -1,0 +1,92 @@
+{
+ "startedAt": "2026-12-21T22:54:10.489Z",
+ "steps": [
+  {
+   "name": "시작",
+   "at": "2026-12-21T22:54:10.889Z",
+   "mode": "update",
+   "run": "reports/atlas11/us/runs/2026-12-21T22-54-10",
+   "newYork": {
+    "date": "2026-12-21",
+    "hm": "17:54",
+    "weekday": 1
+   }
+  },
+  {
+   "name": "길",
+   "at": "2026-12-21T22:54:11.928Z",
+   "kind": "day",
+   "way": 0,
+   "url": "https://api.stock.naver.com/chart/foreign/item/AVGO.O/day"
+  },
+  {
+   "name": "일봉(지금 365곳)",
+   "at": "2026-12-21T22:54:27.109Z",
+   "asked": 365,
+   "got": 359,
+   "latest": "2026-12-21"
+  },
+  {
+   "name": "길",
+   "at": "2026-12-21T22:54:27.254Z",
+   "kind": "news",
+   "way": 0,
+   "url": "https://api.stock.naver.com/news/worldStock/MU.O"
+  },
+  {
+   "name": "길",
+   "at": "2026-12-21T22:54:39.579Z",
+   "kind": "index",
+   "way": 0,
+   "url": "https://api.stock.naver.com/chart/foreign/index/.INX/day"
+  },
+  {
+   "name": "기사 · 지수",
+   "at": "2026-12-21T22:54:39.859Z",
+   "news": 365,
+   "newsItems": 6342,
+   "index": [
+    "S&P 500 2026-12-21",
+    "나스닥 종합 2026-12-21",
+    "다우존스 2026-12-21"
+   ]
+  },
+  {
+   "name": "끝",
+   "at": "2026-12-21T22:54:40.096Z",
+   "assets": 365,
+   "asOf": "2026-12-21",
+   "late": 7,
+   "sessions": 296,
+   "inputCopy": {
+    "file": "reports/atlas11/us/runs/2026-12-21T22-54-10/input.json.gz",
+    "sha256": "54e92617a5e08795868d44464d36ca6509c62c9b4ff163fdeb8d0fd9701fcf11",
+    "bytes": 657803
+   }
+  }
+ ],
+ "samples": {
+  "day": {
+   "url": "https://api.stock.naver.com/chart/foreign/item/AVGO.O/day?startDateTime=202510170000&endDateTime=202612212359",
+   "status": 200,
+   "ms": 821
+  },
+  "day_way1": {
+   "url": "https://api.stock.naver.com/chart/foreign/item/GM?periodType=dayCandle",
+   "status": 200,
+   "ms": 137
+  },
+  "news": {
+   "url": "https://api.stock.naver.com/news/worldStock/MU.O?pageSize=20&page=1",
+   "status": 200,
+   "ms": 143
+  },
+  "index": {
+   "url": "https://api.stock.naver.com/chart/foreign/index/.INX/day?startDateTime=202612010000&endDateTime=202612212359",
+   "status": 200,
+   "ms": 137
+  }
+ },
+ "failures": {},
+ "endedAt": "2026-12-21T22:54:40.096Z"
+}
