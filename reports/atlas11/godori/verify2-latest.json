@@ -1,6 +1,6 @@
 {
  "schema": "godori-verify2-1",
- "at": "2026-12-18T16:55:14Z",
+ "at": "2026-12-21T20:29:06Z",
  "version": "gdr-v2",
  "by": "G4x verify2.py (결정표만 · 만든 쪽 코드 안 엶)",
  "readings": [
@@ -30,8 +30,8 @@
  "inputs": {
   "bundle": {
    "path": "../../_temp/gdr/bundle.json.gz",
-   "sha256": "1d507e6985f33fb9d872c7c320458d2d8ea7d9ad0805028d45ab54b3030fc81e",
-   "last": "2026-12-18"
+   "sha256": "0ac2b6ab13d8378b8b464008654b0152d7cf19e117805320db79bff917381298",
+   "last": "2026-12-21"
   },
   "mkt": {
    "path": "site/atlas/data/mkt.json",
@@ -54,25 +54,25 @@
    "complete": false
   },
   "calendar": {
-   "n": 887,
+   "n": 888,
    "first": "2023-04-28",
-   "last": "2026-12-18",
+   "last": "2026-12-21",
    "k250": "2024-05-09"
   },
   "gdr": {
    "path": "site/next/data/gdr.json",
    "error": null,
-   "sha256": "30999177a41669a2ee9d1d1fe1e7b47d3151c9ed3d95fc09b0aadd8d974cac93"
+   "sha256": "49ee86ea6585015970751d29ff3f3b9d6326aa6858e7eae8d051ca2f0c917d79"
   },
   "gates": {
    "path": "site/next/data/gates.json",
    "error": null,
-   "sha256": "9df6d70cd7f16a2f0c2c5a774a57038a6b3f05fa49974fac4a11fabd90ce3f18"
+   "sha256": "5d2ba9f82dd8694e4c220de67519db36e84216480c76e188943dfdd56670216b"
   },
   "private": {
    "path": "/home/runner/work/_temp/gdr/private.json",
    "error": null,
-   "sha256": "fff6b98d2f992e79c8ec2703a4bedbd663956e8843d0a119ac06917375a5604f"
+   "sha256": "6a83aaaf458fdd5c6dc0aebf0783421d6e44dec32221bd247c4f7c07474fb033"
   },
   "prev": {
    "path": "/home/runner/work/_temp/gdr/prev-gdr.json",
@@ -80,34 +80,34 @@
   }
  },
  "k": {
-  "k": 886,
-  "day": "2026-12-18",
+  "k": 887,
+  "day": "2026-12-21",
   "src": "--asof"
  },
  "mine": {
   "counts": {
    "listed": 4307,
    "companies": 2557,
-   "outThin": 1734,
-   "outThinQ": 51,
-   "outHalt": 3,
-   "outList": 3,
-   "listQ": 817,
-   "afterOut": 817,
-   "g1": 229,
-   "g2": 454,
-   "g3": 43,
-   "g4": 653,
-   "g5": 244,
+   "outThin": 1729,
+   "outThinQ": 52,
+   "outHalt": 4,
+   "outList": 2,
+   "listQ": 822,
+   "afterOut": 822,
+   "g1": 230,
+   "g2": 423,
+   "g3": 45,
+   "g4": 648,
+   "g5": 278,
    "passAll": 0,
    "cutInd": 0,
    "cutBig": 0,
    "picked": 0,
    "cash": 100.0,
-   "loss3": 806,
+   "loss3": 811,
    "why": "lists"
   },
-  "loss3Years": 806,
+  "loss3Years": 811,
   "status": {
    "lists": "partial",
    "quarters": "ok"
@@ -152,7 +152,7 @@
     ],
     [
      -5.0,
-     8
+     9
     ]
    ],
    "quietX": [
@@ -180,13 +180,13 @@
     ],
     [
      11.0,
-     7
+     8
     ]
    ],
    "r20": [
     [
      22.5,
-     6
+     7
     ],
     [
      25.0,
@@ -228,7 +228,7 @@
    "jump": [
     [
      13.5,
-     7
+     6
     ],
     [
      15.0,
@@ -242,7 +242,7 @@
    "mdd60": [
     [
      18.0,
-     6
+     7
     ],
     [
      20.0,
@@ -321,8 +321,8 @@
   "bigs": {},
   "score": {
    "src": "recomputed",
-   "from": "2026-11-20",
-   "to": "2026-12-18",
+   "from": "2026-11-23",
+   "to": "2026-12-21",
    "n": 0,
    "counted": 0,
    "up": 0,
@@ -378,10 +378,10 @@
   "counts_add_up": {
    "ok": true,
    "detail": [
-    1734,
-    3,
-    3,
-    817,
+    1729,
+    4,
+    2,
+    822,
     2557
    ]
   },
@@ -395,23 +395,23 @@
  "counts_theirs": {
   "listed": 4307,
   "companies": 2557,
-  "outThin": 1734,
-  "outThinQ": 51,
-  "outHalt": 3,
-  "outList": 3,
-  "listQ": 817,
-  "afterOut": 817,
-  "g1": 229,
-  "g2": 454,
-  "g3": 43,
-  "g4": 653,
-  "g5": 244,
+  "outThin": 1729,
+  "outThinQ": 52,
+  "outHalt": 4,
+  "outList": 2,
+  "listQ": 822,
+  "afterOut": 822,
+  "g1": 230,
+  "g2": 423,
+  "g3": 45,
+  "g4": 648,
+  "g5": 278,
   "passAll": 0,
   "cutInd": 0,
   "cutBig": 0,
   "picked": 0,
   "cash": 100,
-  "loss3": 806,
+  "loss3": 811,
   "why": "lists"
  },
  "compared": 2693,
@@ -421,9 +421,9 @@
  "ok": true,
  "exit": 0,
  "secs": {
-  "readBundle": 3.1,
-  "build": 2.3,
-  "recount": 0.9,
-  "total": 6.4
+  "readBundle": 2.5,
+  "build": 1.8,
+  "recount": 0.7,
+  "total": 5.0
  }
 }
