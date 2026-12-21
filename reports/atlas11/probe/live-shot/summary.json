@@ -1,5 +1,5 @@
 {
- "made": "2026-12-16T06:28:26.106Z",
+ "made": "2026-12-21T16:31:05.173Z",
  "base": "https://aaa7377.com",
  "size": [
   390,
@@ -7,20 +7,20 @@
  ],
  "shots": [
   {
-   "name": "smileday-390x2400",
-   "hash": "/su/#/l/u",
+   "name": "cheerday-390x844",
+   "hash": "/su/#/",
    "size": [
     390,
-    2400
+    844
    ],
    "files": [
-    "reports/atlas11/probe/live-shot/smileday-390x2400.png",
-    "reports/atlas11/probe/live-shot/smileday-390x2400-long.png"
+    "reports/atlas11/probe/live-shot/cheerday-390x844.png",
+    "reports/atlas11/probe/live-shot/cheerday-390x844-long.png"
    ],
    "errs": [],
    "info": {
-    "hash": "#/l/u",
-    "title": "웃음 · 손자병법",
+    "hash": "#/",
+    "title": "오늘 · 손자병법",
     "h1": "",
     "kakaoText": 0,
     "kakaoRow": 0,
@@ -29,7 +29,7 @@
     "firstDay": null,
     "graphs": 0,
     "calgo": false,
-    "height": 2496,
+    "height": 1649,
     "fold": null,
     "hero": null
    },
