@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-22T22:27:26.683Z",
+  "at": "2026-12-22T23:05:21.878Z",
   "siteId": "db92732d-6f92-48e5-8b70-6b39c42dd405",
   "source": "env",
   "name": "mulgil",
@@ -9,7 +9,7 @@
     "state": "current",
     "customDomain": "aaa7377.com",
     "published": "ready",
-    "publishedAt": "2026-12-22T22:27:25.229Z",
+    "publishedAt": "2026-12-22T23:05:20.933Z",
     "ssl": true,
     "passwordSet": false,
     "hasPassword": false,
@@ -43,7 +43,7 @@
       "robots": null,
       "server": "Netlify",
       "location": null,
-      "bodyStart": "{\"schema\":\"atlas11-board-manifest-1\",\"boardId\":\"board-2026-12-22-0f236813\",\"generatedAt\":\"2026-12-22T22:15:51.883Z\",\"prediction\":\"off\",\"orderFile\":\"config/atlas11/no-prediction.json\",\"asOf\":\"2026-12-22\",\"companies\":365,\"late\":[{\"code\":\"020560\",\"name\":\"아시아나항공\",\"date\":\"2026-12-11\"},{\"code\":\"066790\",\"n"
+      "bodyStart": "{\"schema\":\"atlas11-board-manifest-1\",\"boardId\":\"board-2026-12-22-97c54d8d\",\"generatedAt\":\"2026-12-22T22:56:00.437Z\",\"prediction\":\"off\",\"orderFile\":\"config/atlas11/no-prediction.json\",\"asOf\":\"2026-12-22\",\"companies\":365,\"late\":[{\"code\":\"020560\",\"name\":\"아시아나항공\",\"date\":\"2026-12-11\"},{\"code\":\"066790\",\"n"
     },
     {
       "url": "https://aaa7377.com/atlas/",
@@ -61,7 +61,7 @@
       "robots": null,
       "server": "Netlify",
       "location": null,
-      "bodyStart": "{\"schema\":\"atlas-new-core-1\",\"made\":\"2026-12-22T22:17:58Z\",\"asOf\":\"2026-12-22\",\"base\":\"2026-11-24\",\"days\":20,\"pickAsOf\":\"2026-12-22\",\"kPick\":20,\"sincePick\":0,\"provisional\":false,\"roll\":{\"files\":1,\"added\":127726,\"mismatch\":0,\"rebased\":48},\"sources\":{\"price\":\"네이버 증권 일봉 · 10월 14일 모음 + 날마다 이어 받음(12월 22일"
+      "bodyStart": "{\"schema\":\"atlas-new-core-1\",\"made\":\"2026-12-22T22:57:59Z\",\"asOf\":\"2026-12-22\",\"base\":\"2026-11-24\",\"days\":20,\"pickAsOf\":\"2026-12-22\",\"kPick\":20,\"sincePick\":0,\"provisional\":false,\"roll\":{\"files\":1,\"added\":127726,\"mismatch\":0,\"rebased\":48},\"sources\":{\"price\":\"네이버 증권 일봉 · 10월 14일 모음 + 날마다 이어 받음(12월 22일"
     },
     {
       "url": "https://aaa7377.com/atlas/data/days.json",
