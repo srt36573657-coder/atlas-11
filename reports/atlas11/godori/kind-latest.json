@@ -1,7 +1,7 @@
 {
  "schema": "godori-kind-1",
- "asOf": "2026-12-22",
- "fetchedAt": "2026-12-21T20:23:36.398Z",
+ "asOf": "2026-12-23",
+ "fetchedAt": "2026-12-22T18:05:46.146Z",
  "lists": {
   "managed": [
    "000040",
@@ -43,6 +43,7 @@
    "017040",
    "019490",
    "019550",
+   "019660",
    "021045",
    "022220",
    "023150",
@@ -52,6 +53,7 @@
    "024940",
    "025750",
    "025870",
+   "026910",
    "027830",
    "030350",
    "030720",
@@ -233,7 +235,7 @@
   "halted": "NO_TABLE · naver NO_TABLE"
  },
  "n": {
-  "managed": 211,
+  "managed": 213,
   "warning": null,
   "danger": null,
   "halted": null
@@ -250,14 +252,14 @@
    "via": "kind",
    "url": "https://kind.krx.co.kr/investwarn/adminissue.do?method=searchAdminIssueSub&currentPageSize=5000&pageIndex=1&orderStat=D&searchMode=&searchCodeType=&searchCorpName=&repIsuSrtCd=&paxreq=&outsideCorpName=&marketType=&searchCorpNameTmp=&orderMode=1&forward=adminissue_down",
    "status": 200,
-   "bytes": 51861,
-   "sha": "771432b5902914e710d5df456013af15a93695636a35e58bc2ff1c60d397d122",
+   "bytes": 52313,
+   "sha": "25a68b5a193e65aeafc9e658154858dab637f0081e451255736f824218d3b527",
    "why": null
   },
   {
    "name": "warning",
    "via": "kind",
-   "url": "https://kind.krx.co.kr/investwarn/investattentwarnrisky.do?method=investattentwarnriskySub&currentPageSize=5000&pageIndex=1&orderStat=D&searchMode=&searchCodeType=&searchCorpName=&repIsuSrtCd=&paxreq=&outsideCorpName=&marketType=&searchCorpNameTmp=&orderMode=3&menuIndex=2&forward=invstattentwarnrisky_down&searchFromDate=2024-12-22&searchToDate=2026-12-22&etcVar=",
+   "url": "https://kind.krx.co.kr/investwarn/investattentwarnrisky.do?method=investattentwarnriskySub&currentPageSize=5000&pageIndex=1&orderStat=D&searchMode=&searchCodeType=&searchCorpName=&repIsuSrtCd=&paxreq=&outsideCorpName=&marketType=&searchCorpNameTmp=&orderMode=3&menuIndex=2&forward=invstattentwarnrisky_down&searchFromDate=2024-12-23&searchToDate=2026-12-23&etcVar=",
    "status": 200,
    "bytes": 1650,
    "sha": "42c2976acb7df0c9718b465c8c50d6c453875b6d2b82c0edc5f4388985caab33",
@@ -269,13 +271,13 @@
    "url": "https://finance.naver.com/sise/investment_alert.naver?type=warning",
    "status": 200,
    "bytes": 101822,
-   "sha": "c7ffbc4807ea1f10a8b9536de0ac0635652fd31430bae2b78df8e7276d20f7dc",
+   "sha": "943631b0304ecad5eabeaec14932695df5aa75d260a58a40a2db3f57f15805a4",
    "why": null
   },
   {
    "name": "danger",
    "via": "kind",
-   "url": "https://kind.krx.co.kr/investwarn/investattentwarnrisky.do?method=investattentwarnriskySub&currentPageSize=5000&pageIndex=1&orderStat=D&searchMode=&searchCodeType=&searchCorpName=&repIsuSrtCd=&paxreq=&outsideCorpName=&marketType=&searchCorpNameTmp=&orderMode=3&menuIndex=3&forward=invstattentwarnrisky_down&searchFromDate=2024-12-22&searchToDate=2026-12-22&etcVar=",
+   "url": "https://kind.krx.co.kr/investwarn/investattentwarnrisky.do?method=investattentwarnriskySub&currentPageSize=5000&pageIndex=1&orderStat=D&searchMode=&searchCodeType=&searchCorpName=&repIsuSrtCd=&paxreq=&outsideCorpName=&marketType=&searchCorpNameTmp=&orderMode=3&menuIndex=3&forward=invstattentwarnrisky_down&searchFromDate=2024-12-23&searchToDate=2026-12-23&etcVar=",
    "status": 200,
    "bytes": 1650,
    "sha": "42c2976acb7df0c9718b465c8c50d6c453875b6d2b82c0edc5f4388985caab33",
@@ -287,7 +289,7 @@
    "url": "https://finance.naver.com/sise/investment_alert.naver?type=risk",
    "status": 200,
    "bytes": 101822,
-   "sha": "c7ffbc4807ea1f10a8b9536de0ac0635652fd31430bae2b78df8e7276d20f7dc",
+   "sha": "943631b0304ecad5eabeaec14932695df5aa75d260a58a40a2db3f57f15805a4",
    "why": null
   },
   {
@@ -305,7 +307,7 @@
    "url": "https://finance.naver.com/sise/trading_halt.naver",
    "status": 200,
    "bytes": 101794,
-   "sha": "a830095f78b2eeb9be60fde1bc8f7a8014be99067b6ae748cbcd3d1d4bed01f5",
+   "sha": "900915c68fc1ce37d9e01c83042a49016f8bc92e2cbd101767e66d03d3d2a605",
    "why": null
   }
  ]
