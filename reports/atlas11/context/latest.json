@@ -1,11 +1,11 @@
 {
  "schema": "atlas11-context-latest-1",
  "day": "2026-12-23",
- "fetchedAt": "2026-12-23T07:23:06Z",
- "file": "reports/atlas11/context/2026-12-23/2026-12-23T07-23-06Z.json",
+ "fetchedAt": "2026-12-23T14:42:18Z",
+ "file": "reports/atlas11/context/2026-12-23/2026-12-23T14-42-18Z.json",
  "summary": {
   "day": "2026-12-23",
-  "fetchedAt": "2026-12-23T07:23:06Z",
+  "fetchedAt": "2026-12-23T14:42:18Z",
   "index": {
    "KOSPI": {
     "date": "2026-12-23",
@@ -22,26 +22,26 @@
   },
   "flows": {
    "stocks": 365,
-   "stocksWithToday": 0,
+   "stocksWithToday": 365,
    "provisional": true,
-   "foreignNetSharesSum": null,
-   "institutionNetSharesSum": null,
-   "individualNetSharesSum": null,
+   "foreignNetSharesSum": 1040079,
+   "institutionNetSharesSum": 8991695,
+   "individualNetSharesSum": -10326293,
    "note": "수량(주) 합계 · 종목마다 주가가 달라 금액 합계가 아님 · 당일 값은 잠정일 수 있음"
   },
   "news": {
    "stocks": 365,
-   "raw": 7224,
-   "distinct": 7174,
-   "republished": 50,
+   "raw": 7215,
+   "distinct": 7164,
+   "republished": 51,
    "sameArticle": 0,
-   "stocksWithTodayNews": 208,
-   "todayDistinct": 1348
+   "stocksWithTodayNews": 223,
+   "todayDistinct": 1494
   },
   "disclosures": {
    "stocks": 365,
    "items": 7300,
-   "corporateActions": 850
+   "corporateActions": 854
   },
   "macro": [
    {
@@ -60,8 +60,8 @@
     "factorId": "F06",
     "latest": {
      "date": "2026-12-23",
-     "value": 1339.7,
-     "changePct": 0.09
+     "value": 1339.9,
+     "changePct": 0.1
     },
     "rows": 10
    },
@@ -101,8 +101,8 @@
     "label": "VIX 종가(Cboe)",
     "factorId": "F10",
     "latest": {
-     "date": "2026-12-21",
-     "value": 17
+     "date": "2026-12-22",
+     "value": 17.35
     },
     "rows": 60
    },
@@ -151,9 +151,9 @@
     "label": "국고채 3년",
     "factorId": "F03",
     "latest": {
-     "date": "2026-12-22",
-     "value": 3.475,
-     "changePct": -1.17
+     "date": "2026-12-23",
+     "value": 3.466,
+     "changePct": -0.26
     },
     "rows": 10
    },
@@ -162,9 +162,9 @@
     "label": "국고채 10년",
     "factorId": "F03",
     "latest": {
-     "date": "2026-12-22",
-     "value": 3.651,
-     "changePct": -0.25
+     "date": "2026-12-23",
+     "value": 3.639,
+     "changePct": -0.33
     },
     "rows": 10
    },
@@ -189,7 +189,7 @@
     "rows": 17
    }
   ],
-  "revisions": 255,
+  "revisions": 0,
   "errors": 0,
   "usedInForecast": false
  },
@@ -198,9 +198,9 @@
    "factorId": "F14",
    "observed": true,
    "stocks": 365,
-   "latestObservation": "2026-12-22",
-   "lagSessions": 1,
-   "provisionalToday": false,
+   "latestObservation": "2026-12-23",
+   "lagSessions": 0,
+   "provisionalToday": true,
    "label": "외국인 순매매 수량(종목별)",
    "componentOnly": false,
    "note": "네이버 종목 투자자 동향 표 · 당일 값은 16:00 에 잠정일 수 있어 다음 날 다시 받아 바뀌면 정정 기록",
@@ -211,9 +211,9 @@
    "factorId": "F16",
    "observed": true,
    "stocks": 365,
-   "latestObservation": "2026-12-22",
-   "lagSessions": 1,
-   "provisionalToday": false,
+   "latestObservation": "2026-12-23",
+   "lagSessions": 0,
+   "provisionalToday": true,
    "label": "기관 합계 순매매 수량(종목별)",
    "componentOnly": true,
    "note": "정의는 연기금 제외 기관 · 받은 값은 연기금이 포함된 기관 합계 → 일부 성분",
@@ -224,9 +224,9 @@
    "factorId": "F19",
    "observed": true,
    "stocks": 365,
-   "latestObservation": "2026-12-22",
-   "lagSessions": 1,
-   "provisionalToday": false,
+   "latestObservation": "2026-12-23",
+   "lagSessions": 0,
+   "provisionalToday": true,
    "label": "개인 순매매 수량(종목별)",
    "componentOnly": false,
    "note": "네이버 종목 투자자 동향 표 · 당일 잠정 가능",
@@ -238,8 +238,32 @@
    "observed": true,
    "stocks": 365,
    "latestObservation": "2026-12-23",
-   "corporateActions": 850,
+   "corporateActions": 854,
    "recentActions": [
+    {
+     "code": "009830",
+     "title": "한화솔루션(주) 자기주식 처분 결정",
+     "publishedAt": "2026-12-23T16:55:02+09:00",
+     "word": "자기주식"
+    },
+    {
+     "code": "009160",
+     "title": "(주)SIMPAC (정정)자기주식 처분 결정",
+     "publishedAt": "2026-12-23T16:49:48+09:00",
+     "word": "자기주식"
+    },
+    {
+     "code": "010140",
+     "title": "삼성중공업(주) 변경상장(주식소각)",
+     "publishedAt": "2026-12-23T16:36:09+09:00",
+     "word": "소각"
+    },
+    {
+     "code": "009160",
+     "title": "(주)SIMPAC (정정)자기주식 처분 결정",
+     "publishedAt": "2026-12-23T16:26:20+09:00",
+     "word": "자기주식"
+    },
     {
      "code": "012450",
      "title": "한화에어로스페이스(주) 자기주식 처분 결정",
@@ -287,30 +311,6 @@
      "title": "(주)카카오 회사분할 결정(종속회사의 주요경영사항)",
      "publishedAt": "2026-12-23T09:33:33+09:00",
      "word": "분할"
-    },
-    {
-     "code": "272210",
-     "title": "한화시스템(주) 자기주식 처분 결정",
-     "publishedAt": "2026-12-22T17:45:25+09:00",
-     "word": "자기주식"
-    },
-    {
-     "code": "127120",
-     "title": "(주)제이에스링크 유상증자결정(제3자배정)",
-     "publishedAt": "2026-12-22T17:38:15+09:00",
-     "word": "유상증자"
-    },
-    {
-     "code": "003670",
-     "title": "(주)포스코퓨처엠 주식 소각 결정",
-     "publishedAt": "2026-12-22T17:12:05+09:00",
-     "word": "소각"
-    },
-    {
-     "code": "268280",
-     "title": "미원스페셜티케미칼(주) 변경상장(주식소각)",
-     "publishedAt": "2026-12-22T16:55:42+09:00",
-     "word": "소각"
     }
    ],
    "label": "기업행위 공시 제목(배당락·권리락·증자·분할·병합 등)",
@@ -339,7 +339,7 @@
      "series": "FX_USDKRW",
      "label": "원/달러(네이버 표기 · 은행 고시 기준)",
      "latestObservation": "2026-12-23",
-     "value": 1339.7,
+     "value": 1339.9,
      "unit": "KRW_per_USD",
      "sourceUrl": "https://api.stock.naver.com/marketindex/exchange/FX_USDKRW/prices?page=1&pageSize=10"
     }
@@ -392,14 +392,14 @@
    "observed": true,
    "stocks": null,
    "scope": "market",
-   "latestObservation": "2026-12-21",
-   "calendarLagDays": 2,
+   "latestObservation": "2026-12-22",
+   "calendarLagDays": 1,
    "series": [
     {
      "series": "VIXCLS",
      "label": "VIX 종가(Cboe)",
-     "latestObservation": "2026-12-21",
-     "value": 17,
+     "latestObservation": "2026-12-22",
+     "value": 17.35,
      "unit": "index",
      "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=2026-08-25"
     }
@@ -488,22 +488,22 @@
    "observed": true,
    "stocks": null,
    "scope": "market",
-   "latestObservation": "2026-12-22",
-   "calendarLagDays": 1,
+   "latestObservation": "2026-12-23",
+   "calendarLagDays": 0,
    "series": [
     {
      "series": "KR3YT=RR",
      "label": "국고채 3년",
-     "latestObservation": "2026-12-22",
-     "value": 3.475,
+     "latestObservation": "2026-12-23",
+     "value": 3.466,
      "unit": "percent",
      "sourceUrl": "https://api.stock.naver.com/marketindex/bond/KR3YT=RR/prices?page=1&pageSize=10"
     },
     {
      "series": "KR10YT=RR",
      "label": "국고채 10년",
-     "latestObservation": "2026-12-22",
-     "value": 3.651,
+     "latestObservation": "2026-12-23",
+     "value": 3.639,
      "unit": "percent",
      "sourceUrl": "https://api.stock.naver.com/marketindex/bond/KR10YT=RR/prices?page=1&pageSize=10"
     }
