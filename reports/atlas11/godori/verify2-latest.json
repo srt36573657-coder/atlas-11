@@ -1,6 +1,6 @@
 {
  "schema": "godori-verify2-1",
- "at": "2026-12-23T18:02:06Z",
+ "at": "2026-12-24T17:54:04Z",
  "version": "gdr-v2",
  "by": "G4x verify2.py (결정표만 · 만든 쪽 코드 안 엶)",
  "readings": [
@@ -30,8 +30,8 @@
  "inputs": {
   "bundle": {
    "path": "../../_temp/gdr/bundle.json.gz",
-   "sha256": "491bc709c7fe9a1d572bb98ae6949e32e39bb534102dc122cd689948749b877e",
-   "last": "2026-12-23"
+   "sha256": "0b2afced3c9d4bbcd0ec8ea218bcff1e22b49cefa088b9cdbda8ea1bd74594ca",
+   "last": "2026-12-24"
   },
   "mkt": {
    "path": "site/atlas/data/mkt.json",
@@ -54,25 +54,25 @@
    "complete": false
   },
   "calendar": {
-   "n": 890,
+   "n": 891,
    "first": "2023-04-28",
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "k250": "2024-05-09"
   },
   "gdr": {
    "path": "site/next/data/gdr.json",
    "error": null,
-   "sha256": "6d04b1200390da79f8aebf303561adeb9b12391c99581b6c7596b04a4214ceba"
+   "sha256": "d5bcce4dcd02cbfd6179a759c8023c639d96071e056749a73513bf1e35ac9ea8"
   },
   "gates": {
    "path": "site/next/data/gates.json",
    "error": null,
-   "sha256": "c579772d220f64b28441c0327cb3ad7c7943d6ad4e4836c18069c77fcb22d5ed"
+   "sha256": "8e60524300d865de72da0499236d5ba6aef2e0254649043ece86a6b84a550ff5"
   },
   "private": {
    "path": "/home/runner/work/_temp/gdr/private.json",
    "error": null,
-   "sha256": "ee814667184304a3651c5f341cfb9ef7d4a861265a797aa2190b4b7cda15fae6"
+   "sha256": "2377ea76d03fc7785d18ed359bc1dd70a7d42ec52658577bd2c9c0834bede5d8"
   },
   "prev": {
    "path": "/home/runner/work/_temp/gdr/prev-gdr.json",
@@ -80,25 +80,25 @@
   }
  },
  "k": {
-  "k": 889,
-  "day": "2026-12-23",
+  "k": 890,
+  "day": "2026-12-24",
   "src": "--asof"
  },
  "mine": {
   "counts": {
    "listed": 4307,
    "companies": 2557,
-   "outThin": 1718,
-   "outThinQ": 52,
+   "outThin": 1717,
+   "outThinQ": 53,
    "outHalt": 4,
    "outList": 2,
-   "listQ": 833,
-   "afterOut": 833,
-   "g1": 232,
-   "g2": 419,
-   "g3": 55,
-   "g4": 667,
-   "g5": 308,
+   "listQ": 834,
+   "afterOut": 834,
+   "g1": 234,
+   "g2": 477,
+   "g3": 52,
+   "g4": 669,
+   "g5": 282,
    "passAll": 0,
    "cutInd": 0,
    "cutBig": 0,
@@ -116,179 +116,179 @@
    "thin": [
     [
      1100000000.0,
-     9
+     7
     ],
     [
      1000000000.0,
-     9
+     8
     ],
     [
      900000000.0,
-     9
+     8
     ]
    ],
    "opGrow": [
     [
      5.0,
-     2
+     3
     ],
     [
      0.0,
-     9
+     8
     ],
     [
      -5.0,
-     9
+     8
     ]
    ],
    "salesGrow": [
     [
      5.0,
-     2
+     3
     ],
     [
      0.0,
-     9
+     8
     ],
     [
      -5.0,
-     11
+     9
     ]
    ],
    "quietX": [
     [
      1.8,
-     9
+     8
     ],
     [
      2.0,
-     9
+     8
     ],
     [
      2.2,
-     9
+     8
     ]
    ],
    "hot5": [
     [
      9.0,
-     9
+     7
     ],
     [
      10.0,
-     9
+     8
     ],
     [
      11.0,
-     9
+     8
     ]
    ],
    "r20": [
     [
      22.5,
-     9
+     8
     ],
     [
      25.0,
-     9
+     8
     ],
     [
      27.5,
-     9
+     8
     ]
    ],
    "r60lo": [
     [
      5.5,
-     9
+     7
     ],
     [
      5.0,
-     9
+     8
     ],
     [
      4.5,
-     9
+     8
     ]
    ],
    "r60hi": [
     [
      36.0,
-     9
+     8
     ],
     [
      40.0,
-     9
+     8
     ],
     [
      44.0,
-     9
+     8
     ]
    ],
    "jump": [
+    [
+     13.5,
+     7
+    ],
+    [
+     15.0,
+     8
+    ],
+    [
+     16.5,
+     8
+    ]
+   ],
+   "mdd60": [
+    [
+     18.0,
+     8
+    ],
+    [
+     20.0,
+     8
+    ],
+    [
+     22.0,
+     8
+    ]
+   ],
+   "dd0": [
     [
      13.5,
      8
     ],
     [
      15.0,
-     9
+     8
     ],
     [
      16.5,
-     9
-    ]
-   ],
-   "mdd60": [
-    [
-     18.0,
-     9
-    ],
-    [
-     20.0,
-     9
-    ],
-    [
-     22.0,
-     9
-    ]
-   ],
-   "dd0": [
-    [
-     13.5,
-     9
-    ],
-    [
-     15.0,
-     9
-    ],
-    [
-     16.5,
-     9
+     8
     ]
    ],
    "low2x": [
     [
      1.8,
-     9
+     8
     ],
     [
      2.0,
-     9
+     8
     ],
     [
      2.2,
-     10
+     9
     ]
    ],
    "indX": [
     [
      1.21,
-     7
+     8
     ],
     [
      1.1,
-     9
+     8
     ],
     [
      0.99,
@@ -298,15 +298,15 @@
    "indMed": [
     [
      1.0,
-     9
+     8
     ],
     [
      0.0,
-     9
+     8
     ],
     [
      -1.0,
-     9
+     8
     ]
    ]
   },
@@ -321,8 +321,8 @@
   "bigs": {},
   "score": {
    "src": "recomputed",
-   "from": "2026-11-25",
-   "to": "2026-12-23",
+   "from": "2026-11-26",
+   "to": "2026-12-24",
    "n": 0,
    "counted": 0,
    "up": 0,
@@ -378,10 +378,10 @@
   "counts_add_up": {
    "ok": true,
    "detail": [
-    1718,
+    1717,
     4,
     2,
-    833,
+    834,
     2557
    ]
   },
@@ -395,17 +395,17 @@
  "counts_theirs": {
   "listed": 4307,
   "companies": 2557,
-  "outThin": 1718,
-  "outThinQ": 52,
+  "outThin": 1717,
+  "outThinQ": 53,
   "outHalt": 4,
   "outList": 2,
-  "listQ": 833,
-  "afterOut": 833,
-  "g1": 232,
-  "g2": 419,
-  "g3": 55,
-  "g4": 667,
-  "g5": 308,
+  "listQ": 834,
+  "afterOut": 834,
+  "g1": 234,
+  "g2": 477,
+  "g3": 52,
+  "g4": 669,
+  "g5": 282,
   "passAll": 0,
   "cutInd": 0,
   "cutBig": 0,
@@ -421,9 +421,9 @@
  "ok": true,
  "exit": 0,
  "secs": {
-  "readBundle": 2.8,
-  "build": 2.2,
-  "recount": 0.9,
-  "total": 5.9
+  "readBundle": 2.5,
+  "build": 1.8,
+  "recount": 0.7,
+  "total": 5.0
  }
 }
