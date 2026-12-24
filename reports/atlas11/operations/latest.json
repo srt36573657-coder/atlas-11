@@ -1,88 +1,88 @@
 {
   "schema": "atlas11-operation-3",
-  "at": "2026-12-23T07:24:30Z",
-  "dayKST": "2026-12-23",
+  "at": "2026-12-24T07:23:46Z",
+  "dayKST": "2026-12-24",
   "status": "partial",
   "exitCode": 2,
   "steps": [
     {
       "step": "1_calendar",
-      "startedAt": "2026-12-23T07:24:31.036Z",
+      "startedAt": "2026-12-24T07:23:47.131Z",
       "status": "ok",
-      "durationMs": 349,
+      "durationMs": 393,
       "session": true,
       "afterClose": true,
-      "day": "2026-12-23",
-      "cutoff": "2026-12-23"
+      "day": "2026-12-24",
+      "cutoff": "2026-12-24"
     },
     {
       "step": "2_collect",
-      "startedAt": "2026-12-23T07:24:31.385Z",
+      "startedAt": "2026-12-24T07:23:47.524Z",
       "status": "ok",
-      "durationMs": 252576,
+      "durationMs": 273420,
       "attempted": true,
       "observations": 363,
       "errors": 15,
-      "recordId": "collection-76df23a93f333e49"
+      "recordId": "collection-f6000e6e3bdafdd0"
     },
     {
       "step": "3_validate_store",
-      "startedAt": "2026-12-23T07:28:43.961Z",
+      "startedAt": "2026-12-24T07:28:20.944Z",
       "status": "ok",
-      "durationMs": 7702,
+      "durationMs": 6057,
       "changed": true,
       "confirmedToday": 363,
       "actualAsOf": "2026-10-01",
-      "inputSnapshotSHA256": "95302ca4ee34fdd9c8ed24662ba6cf5886cf551cae21dc2bb657520cee49c978"
+      "inputSnapshotSHA256": "372289fce0e0165aa70f52d99e47d8eb4232dc57ce95784ccaa48797ee469139"
     },
     {
       "step": "5_record_view",
-      "startedAt": "2026-12-23T07:28:51.664Z",
+      "startedAt": "2026-12-24T07:28:27.002Z",
       "view": {
-        "boardId": "board-2026-12-23-e3a46a3f",
-        "asOf": "2026-12-23",
+        "boardId": "board-2026-12-24-67aa4137",
+        "asOf": "2026-12-24",
         "companies": 365,
         "files": 368,
         "dir": "public/data/atlas11/view",
         "universeNext": null,
-        "bytes": 3034274,
+        "bytes": 3033415,
         "similar": [
+          "드림시큐리티",
           "제이앤티씨",
           "LS",
-          "KCC",
-          "미래에셋증권",
-          "파두",
-          "현대오토에버",
-          "SK디스커버리"
+          "GC메디아이",
+          "LG이노텍",
+          "한화시스템",
+          "KCC"
         ],
-        "moves": "2026-12-21 → 2026-12-22",
+        "moves": "2026-12-22 → 2026-12-23",
         "evening": null,
         "lead6": {
           "groups": 15,
           "companies": 73,
           "both": 38,
-          "index": "코스피 2026-12-23 -42.7%"
+          "index": "코스피 2026-12-24 -42.4%"
         },
         "market": {
           "file": "public/data/atlas11/market/KOSPI.json",
           "added": [
-            "2026-12-23"
+            "2026-12-24"
           ],
           "mismatch": []
         },
         "changelog": {
-          "file": "reports/atlas11/changelog/data-kr/kr-20261223T162430.json",
+          "file": "reports/atlas11/changelog/data-kr/kr-20261224T162346.json",
           "wrote": true,
-          "title": "12월 23일(수) 종가로 판을 새로 만듦"
+          "title": "12월 24일(목) 종가로 판을 새로 만듦"
         },
         "issue": {
-          "file": "reports/atlas11/changelog/data-kr/issue-kr-20261223T162430.json",
+          "file": "reports/atlas11/changelog/data-kr/issue-kr-20261224T162346.json",
           "wrote": true,
-          "title": "12월 23일(수) 한국 장 이슈"
+          "title": "12월 24일(목) 한국 장 이슈"
         }
       },
       "status": "ok",
-      "durationMs": 1815
+      "durationMs": 1530
     }
   ],
   "runtime": {
@@ -91,10 +91,10 @@
     "event": "workflow_dispatch",
     "workflow": "atlas11-daily",
     "repository": "srt36573657-coder/atlas-11",
-    "runId": "51274938619",
+    "runId": "51534781561",
     "runAttempt": "1",
-    "runUrl": "https://github.com/srt36573657-coder/atlas-11/actions/runs/51274938619",
-    "commit": "d8f7890dbbf4928bab4819dd9574eb9204f9d429",
+    "runUrl": "https://github.com/srt36573657-coder/atlas-11/actions/runs/51534781561",
+    "commit": "c76d2f067aaf832c0674b4624b80ec7d93e68ceb",
     "serverInstalled": true,
     "scheduledRun": false
   },
@@ -103,11 +103,11 @@
   "prediction": "off",
   "warnings": [],
   "universeId": "u2-n365-v2-2026-12-02",
-  "day": "2026-12-23",
+  "day": "2026-12-24",
   "session": true,
   "afterClose": true,
   "calendarGate": {
-    "day": "2026-12-23",
+    "day": "2026-12-24",
     "status": "await_final_provider_close",
     "regularClose": "15:30",
     "mayCollectFinalClose": true,
@@ -115,7 +115,7 @@
     "targetDeadline": "16:00",
     "beforeTargetDeadline": false
   },
-  "cutoff": "2026-12-23",
+  "cutoff": "2026-12-24",
   "deadlineKST": "16:00",
   "previousActualAsOf": "2026-10-01",
   "collection": {
@@ -123,12 +123,6 @@
     "provider": "naver_minute_1530_closing_auction",
     "observations": 363,
     "errors": [
-      {
-        "code": "DAY_MISSING",
-        "stockCode": "020560",
-        "day": "2026-12-15",
-        "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
-      },
       {
         "code": "DAY_MISSING",
         "stockCode": "020560",
@@ -160,9 +154,15 @@
         "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
       },
       {
-        "code": "TODAY_NOT_FINAL",
+        "code": "DAY_MISSING",
         "stockCode": "020560",
         "day": "2026-12-23",
+        "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
+      },
+      {
+        "code": "TODAY_NOT_FINAL",
+        "stockCode": "020560",
+        "day": "2026-12-24",
         "message": "종가 단일가 봉(15:30 ~ 15:39)이 아직 없음"
       },
       {
@@ -174,12 +174,6 @@
       {
         "code": "DAY_MISSING",
         "stockCode": "066790",
-        "day": "2026-12-15",
-        "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
-      },
-      {
-        "code": "DAY_MISSING",
-        "stockCode": "066790",
         "day": "2026-12-16",
         "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
       },
@@ -208,9 +202,15 @@
         "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
       },
       {
-        "code": "TODAY_NOT_FINAL",
+        "code": "DAY_MISSING",
         "stockCode": "066790",
         "day": "2026-12-23",
+        "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
+      },
+      {
+        "code": "TODAY_NOT_FINAL",
+        "stockCode": "066790",
+        "day": "2026-12-24",
         "message": "종가 단일가 봉(15:30 ~ 15:39)이 아직 없음"
       }
     ],
@@ -222,12 +222,12 @@
       "finalizedToday": 363,
       "crossChecked": 363,
       "requests": 741,
-      "durationMs": 252564,
+      "durationMs": 273407,
       "corporateActionAdjusted": []
     },
-    "durationMs": 252564
+    "durationMs": 273408
   },
-  "collectionRecordId": "collection-76df23a93f333e49",
+  "collectionRecordId": "collection-f6000e6e3bdafdd0",
   "inputChanged": true,
   "actualAsOf": "2026-10-01",
   "freshStocks": 363,
@@ -597,12 +597,12 @@
     "475150",
     "900290"
   ],
-  "inputSnapshotSHA256": "95302ca4ee34fdd9c8ed24662ba6cf5886cf551cae21dc2bb657520cee49c978",
+  "inputSnapshotSHA256": "372289fce0e0165aa70f52d99e47d8eb4232dc57ce95784ccaa48797ee469139",
   "unconfirmedCodes": [
     "020560",
     "066790"
   ],
   "expectedStocks": 365,
-  "incompleteReason": "오늘(2026-12-23) 확정 종가 363/365 · 다음 시도에서 다시 받음",
-  "finishedAt": "2026-12-23T07:28:53.479Z"
+  "incompleteReason": "오늘(2026-12-24) 확정 종가 363/365 · 다음 시도에서 다시 받음",
+  "finishedAt": "2026-12-24T07:28:28.532Z"
 }
