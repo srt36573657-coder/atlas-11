@@ -1,64 +1,86 @@
 {
  "schema": "atlas-t365-update-1",
- "at": "2026-12-23T23:59:27.076Z",
- "kst": "2026-12-24 08:59",
+ "at": "2026-12-24T00:12:17.770Z",
+ "kst": "2026-12-24 09:12",
  "slot": null,
- "reason": "09:00 회차",
+ "reason": "지금 시장 09:03",
  "ci": true,
  "version": "ml-v1",
- "result": "실패",
- "served": "live",
- "why": "사이트 자료 멈춤: site_build: 365곳 마지막 종가 날 2026-12-23 이 고르는 날 2026-12-24 과 다름 — 지금 사이트 자료 그대로 다시 올림",
+ "result": "바꿈",
+ "served": "rolled",
+ "why": null,
  "fetch": {
-  "file": "../../../../../tmp/atlas-roll-uXPaKc/closes/20261223T235927Z.json.gz",
+  "file": "../../../../../tmp/atlas-roll-jaEaXE/closes/20261224T001218Z.json.gz",
   "ok": 2557,
   "failed": 0,
   "last": "20261224",
-  "sec": 96,
+  "sec": 84,
   "firstErrors": []
  },
- "asOf": null,
- "base": null,
- "provisional": null,
- "roll": null,
- "digest": null,
- "in": null,
- "out": null,
- "counts": null,
+ "asOf": "2026-12-24",
+ "base": "2026-11-26",
+ "provisional": true,
+ "roll": {
+  "files": 1,
+  "added": 132832,
+  "mismatch": 0,
+  "rebased": 49
+ },
+ "digest": "f0cf12de048d3a46",
+ "in": [],
+ "out": [],
+ "counts": {
+  "picked": 56,
+  "mg": 27,
+  "ly": 32,
+  "both": 3,
+  "q": 1768
+ },
  "tiers": null,
  "kinds": null,
- "stay": null,
- "ruleChanged": null,
- "prevVersion": null,
- "buffer": null,
- "all": null,
- "top": null,
- "range": null,
+ "stay": 56,
+ "ruleChanged": false,
+ "prevVersion": "ml-v1",
+ "buffer": false,
+ "all": {
+  "chg": 7.06,
+  "up": 43,
+  "down": 13
+ },
+ "top": {
+  "short": "IT·통신",
+  "chg": 24.73,
+  "scope": "mkt"
+ },
+ "range": {
+  "eligible": 56,
+  "reused": false
+ },
  "market": {
   "schema": "atlas-market-read-1",
   "rule": "mr-v2",
   "n": 2557,
-  "asOf": "2026-12-23",
-  "base": "2026-11-25",
+  "asOf": "2026-12-24",
+  "base": "2026-11-26",
   "days": 20,
-  "provisional": false,
+  "provisional": true,
   "day": {
-   "date": "2026-12-23",
-   "prev": "2026-12-22",
-   "up": 1541,
-   "down": 834,
-   "flat": 178,
+   "date": "2026-12-24",
+   "prev": "2026-12-23",
+   "up": 1207,
+   "down": 1063,
+   "flat": 283,
    "none": 4,
-   "avg": 0.66,
-   "cw": 2.01,
+   "avg": 0.04,
+   "cw": 0.25,
    "word": "오른 곳 · 내린 곳이 섞인 날"
   },
   "span": {
-   "up": 2081,
-   "down": 372,
-   "flat": 100,
-   "chg": 14.66,
-   "cwChg": 13.85,
+   "up": 2022,
+   "down": 426,
+   "flat": 105,
+   "chg": 12.73,
+   "cwChg": 11.64,
    "word": "넓게 오름",
    "size": "회사 크기와 상관없이 비슷"
   },
@@ -70,26 +92,26 @@
    "fade": [
     "IT·통신",
     "조선·방산",
-    "반도체",
     "전력·에너지",
+    "반도체",
     "금융",
     "소재·건설",
-    "바이오",
     "전자부품",
+    "바이오",
     "지주·유통",
     "K-소비재"
    ],
    "top": {
     "id": "it",
     "short": "IT·통신",
-    "chg": 26.77,
+    "chg": 24.73,
     "tr": "▲ 강하게 오름 · 힘 빠짐"
    },
    "low": {
     "id": "kcon",
     "short": "K-소비재",
-    "chg": 6.9,
-    "tr": "▲ 오름 · 힘 빠짐"
+    "chg": 5.56,
+    "tr": "▶ 옆걸음 · 힘 빠짐"
    }
   },
   "vsPrev": {
@@ -99,10 +121,10 @@
    "prevTop": "IT·통신"
   },
   "lines": [
-   "12월 23일(수) 마감 값 — 모든 회사 2,557곳 가운데 1,541곳 오름 · 834곳 내림 → 오른 곳 · 내린 곳이 섞인 날",
-   "20거래일(11월 25일(수)부터) — 한 회사 한 표 +14.7% · 큰 회사는 크게 +13.9% → 회사 크기와 상관없이 비슷",
-   "가장 센 갈래 IT·통신 +26.8%(▲ 강하게 오름 · 힘 빠짐) · 가장 약한 갈래 K-소비재 +6.9%",
-   "앞 회차(12월 23일(수))와 같은 값 — 하루 오른 곳 1,541곳 · 1등 갈래 IT·통신 그대로"
+   "12월 24일(목) 장 중 값(아직 바뀜) — 모든 회사 2,557곳 가운데 1,207곳 오름 · 1,063곳 내림 → 오른 곳 · 내린 곳이 섞인 날",
+   "20거래일(11월 26일(목)부터) — 한 회사 한 표 +12.7% · 큰 회사는 크게 +11.6% → 회사 크기와 상관없이 비슷",
+   "가장 센 갈래 IT·통신 +24.7%(▲ 강하게 오름 · 힘 빠짐) · 가장 약한 갈래 K-소비재 +5.6%",
+   "앞 회차(12월 23일(수))와 견줌 — 하루 오른 곳 1,541곳 → 1,207곳 · 1등 갈래 그대로 IT·통신"
   ]
  },
  "inspect": {
@@ -110,7 +132,7 @@
   "nEach": 111,
   "fail": 0,
   "ok": true,
-  "ms": 728,
+  "ms": 730,
   "lenses": [
    {
     "key": "apple",
@@ -125,7 +147,7 @@
     "name": "구글",
     "n": 111,
     "fail": 0,
-    "things": 641918,
+    "things": 641912,
     "first": []
    },
    {
@@ -133,7 +155,7 @@
     "name": "클로드",
     "n": 111,
     "fail": 0,
-    "things": 559566,
+    "things": 559551,
     "first": []
    },
    {
@@ -141,33 +163,59 @@
     "name": "CIA",
     "n": 111,
     "fail": 0,
-    "things": 212629,
+    "things": 212630,
     "first": []
    }
   ]
  },
- "home": null,
- "homeFetch": null,
- "surge": null,
- "cal": null,
+ "home": {
+  "ok": true,
+  "kst": "2026-12-24 09:16",
+  "live": true,
+  "idx": true,
+  "flows": true,
+  "sectors": true,
+  "us": true,
+  "stale": {},
+  "errors": [],
+  "alerts": 0
+ },
+ "homeFetch": {
+  "ok": 10,
+  "failed": []
+ },
+ "surge": {
+  "kind": "carry",
+  "from": "2026-12-23T08:59:25.779Z",
+  "fromKst": "2026-12-23 17:59",
+  "fromSlot": "18:00",
+  "digest": "8ccfbbe20a1bf366"
+ },
+ "cal": {
+  "kind": "fail",
+  "why": "달력 셈 멈춤: surgetr: 공개 파일이 너무 큼(첫 화면 151831 · 종목 파일 354024 바이트 — 문 150000 · 400000)"
+ },
  "verify": {
-  "pick": "멍거 · 린치 조건 따로 세기 — 고른 곳 56 · 멍거 27 · 린치 32 · 둘 다 3 · 틀림 0"
+  "pick": "멍거 · 린치 조건 따로 세기 — 고른 곳 56 · 멍거 27 · 린치 32 · 둘 다 3 · 틀림 0",
+  "site": "{\"checks\":163153,\"bad\":0,\"first\":[]}",
+  "range": "{\"checks\":15352,\"mcChecks\":184,\"skipped\":4,\"bad\":0,\"first\":[]}",
+  "cond": "조건 찾기 따로 세기: 회사 2557 · 짝 100 · 맞댐 36526 · 틀림 0 · 기본 2557 → 431 → 11 → 5"
  },
  "steps": [
   {
    "name": "일봉 받기",
    "code": 0,
-   "sec": 95.6
+   "sec": 84.2
   },
   {
    "name": "후보 표",
    "code": 0,
-   "sec": 4.4
+   "sec": 4.5
   },
   {
    "name": "바탕 회사 고르기(멍거 · 린치 조건)",
    "code": 0,
-   "sec": 6.2
+   "sec": 6.4
   },
   {
    "name": "업종 정리",
@@ -177,17 +225,70 @@
   {
    "name": "고르기 따로 세기",
    "code": 0,
-   "sec": 2.3
+   "sec": 2.4
   },
   {
    "name": "사이트 자료",
+   "code": 0,
+   "sec": 15.2
+  },
+  {
+   "name": "사이트 자료 따로 세기",
+   "code": 0,
+   "sec": 5.2
+  },
+  {
+   "name": "7단 범위 셈",
+   "code": 0,
+   "sec": 71.5
+  },
+  {
+   "name": "7단 범위 따로 세기",
+   "code": 0,
+   "sec": 39.1
+  },
+  {
+   "name": "첫 화면 원문 받기",
+   "code": 0,
+   "sec": 2.8
+  },
+  {
+   "name": "첫 화면 자료",
+   "code": 0,
+   "sec": 0
+  },
+  {
+   "name": "달력 셈",
    "code": 1,
-   "sec": 8.8
+   "sec": 7.7
+  },
+  {
+   "name": "조건 찾기 셈",
+   "code": 0,
+   "sec": 0.5
+  },
+  {
+   "name": "조건 찾기 따로 세기",
+   "code": 0,
+   "sec": 0.4
   },
   {
    "name": "네 눈 점검",
    "code": 0,
    "sec": 0.8
   }
- ]
+ ],
+ "cond": {
+  "version": "cd-v1",
+  "n": 2557,
+  "bytes": 186886,
+  "rise": 11,
+  "rc": 11,
+  "up": 59,
+  "x5": 166,
+  "q5": 9,
+  "f3": 1061,
+  "f3q": 18,
+  "noRank": 0
+ }
 }
