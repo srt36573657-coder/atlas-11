@@ -1,61 +1,39 @@
 {
  "schema": "atlas-t365-update-1",
- "at": "2026-12-23T22:55:57.585Z",
- "kst": "2026-12-24 07:55",
+ "at": "2026-12-23T23:59:27.076Z",
+ "kst": "2026-12-24 08:59",
  "slot": null,
- "reason": "",
+ "reason": "09:00 회차",
  "ci": true,
  "version": "ml-v1",
- "result": "그대로",
- "served": "rolled",
- "why": "새 값 없음 — 앞 회차와 같은 값으로 다시 만듦",
+ "result": "실패",
+ "served": "live",
+ "why": "사이트 자료 멈춤: site_build: 365곳 마지막 종가 날 2026-12-23 이 고르는 날 2026-12-24 과 다름 — 지금 사이트 자료 그대로 다시 올림",
  "fetch": {
-  "file": "../../../../../tmp/atlas-roll-gwMDSY/closes/20261223T225557Z.json.gz",
+  "file": "../../../../../tmp/atlas-roll-uXPaKc/closes/20261223T235927Z.json.gz",
   "ok": 2557,
   "failed": 0,
-  "last": "20261223",
-  "sec": 94,
+  "last": "20261224",
+  "sec": 96,
   "firstErrors": []
  },
- "asOf": "2026-12-23",
- "base": "2026-11-25",
- "provisional": false,
- "roll": {
-  "files": 1,
-  "added": 130279,
-  "mismatch": 0,
-  "rebased": 48
- },
- "digest": "d1e2e638830cd18e",
- "in": [],
- "out": [],
- "counts": {
-  "picked": 56,
-  "mg": 27,
-  "ly": 32,
-  "both": 3,
-  "q": 1768
- },
+ "asOf": null,
+ "base": null,
+ "provisional": null,
+ "roll": null,
+ "digest": null,
+ "in": null,
+ "out": null,
+ "counts": null,
  "tiers": null,
  "kinds": null,
- "stay": 56,
- "ruleChanged": false,
- "prevVersion": "ml-v1",
- "buffer": false,
- "all": {
-  "chg": 8.61,
-  "up": 46,
-  "down": 10
- },
- "top": {
-  "short": "IT·통신",
-  "chg": 26.77,
-  "scope": "mkt"
- },
- "range": {
-  "eligible": 56,
-  "reused": false
- },
+ "stay": null,
+ "ruleChanged": null,
+ "prevVersion": null,
+ "buffer": null,
+ "all": null,
+ "top": null,
+ "range": null,
  "market": {
   "schema": "atlas-market-read-1",
   "rule": "mr-v2",
@@ -132,7 +110,7 @@
   "nEach": 111,
   "fail": 0,
   "ok": true,
-  "ms": 518,
+  "ms": 728,
   "lenses": [
    {
     "key": "apple",
@@ -168,54 +146,28 @@
    }
   ]
  },
- "home": {
-  "ok": true,
-  "kst": "2026-12-24 07:59",
-  "live": false,
-  "idx": true,
-  "flows": true,
-  "sectors": true,
-  "us": true,
-  "stale": {},
-  "errors": [],
-  "alerts": 0
- },
- "homeFetch": {
-  "ok": 10,
-  "failed": []
- },
- "surge": {
-  "kind": "carry",
-  "from": "2026-12-23T08:59:25.779Z",
-  "fromKst": "2026-12-23 17:59",
-  "fromSlot": "18:00",
-  "digest": "8ccfbbe20a1bf366"
- },
- "cal": {
-  "kind": "fail",
-  "why": "달력 셈 멈춤: surgetr: 공개 파일이 너무 큼(첫 화면 151748 · 종목 파일 349422 바이트 — 문 150000 · 400000)"
- },
+ "home": null,
+ "homeFetch": null,
+ "surge": null,
+ "cal": null,
  "verify": {
-  "pick": "멍거 · 린치 조건 따로 세기 — 고른 곳 56 · 멍거 27 · 린치 32 · 둘 다 3 · 틀림 0",
-  "site": "{\"checks\":163096,\"bad\":0,\"first\":[]}",
-  "range": "{\"checks\":15352,\"mcChecks\":184,\"skipped\":4,\"bad\":0,\"first\":[]}",
-  "cond": "조건 찾기 따로 세기: 회사 2557 · 짝 100 · 맞댐 36526 · 틀림 0 · 기본 2557 → 429 → 11 → 1"
+  "pick": "멍거 · 린치 조건 따로 세기 — 고른 곳 56 · 멍거 27 · 린치 32 · 둘 다 3 · 틀림 0"
  },
  "steps": [
   {
    "name": "일봉 받기",
    "code": 0,
-   "sec": 94.5
+   "sec": 95.6
   },
   {
    "name": "후보 표",
    "code": 0,
-   "sec": 3.3
+   "sec": 4.4
   },
   {
    "name": "바탕 회사 고르기(멍거 · 린치 조건)",
    "code": 0,
-   "sec": 4.6
+   "sec": 6.2
   },
   {
    "name": "업종 정리",
@@ -225,70 +177,17 @@
   {
    "name": "고르기 따로 세기",
    "code": 0,
-   "sec": 1.9
+   "sec": 2.3
   },
   {
    "name": "사이트 자료",
-   "code": 0,
-   "sec": 10.8
-  },
-  {
-   "name": "사이트 자료 따로 세기",
-   "code": 0,
-   "sec": 3.7
-  },
-  {
-   "name": "7단 범위 셈",
-   "code": 0,
-   "sec": 54.5
-  },
-  {
-   "name": "7단 범위 따로 세기",
-   "code": 0,
-   "sec": 30.5
-  },
-  {
-   "name": "첫 화면 원문 받기",
-   "code": 0,
-   "sec": 3.1
-  },
-  {
-   "name": "첫 화면 자료",
-   "code": 0,
-   "sec": 0
-  },
-  {
-   "name": "달력 셈",
    "code": 1,
-   "sec": 5.5
-  },
-  {
-   "name": "조건 찾기 셈",
-   "code": 0,
-   "sec": 0.4
-  },
-  {
-   "name": "조건 찾기 따로 세기",
-   "code": 0,
-   "sec": 0.2
+   "sec": 8.8
   },
   {
    "name": "네 눈 점검",
    "code": 0,
-   "sec": 0.6
+   "sec": 0.8
   }
- ],
- "cond": {
-  "version": "cd-v1",
-  "n": 2557,
-  "bytes": 187223,
-  "rise": 11,
-  "rc": 11,
-  "up": 68,
-  "x5": 227,
-  "q5": 10,
-  "f3": 1061,
-  "f3q": 18,
-  "noRank": 0
- }
+ ]
 }
