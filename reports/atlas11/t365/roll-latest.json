@@ -1,20 +1,20 @@
 {
  "schema": "atlas-t365-update-1",
- "at": "2026-12-25T19:59:39.928Z",
- "kst": "2026-12-26 04:59",
+ "at": "2026-12-25T20:59:30.461Z",
+ "kst": "2026-12-26 05:59",
  "slot": null,
- "reason": "05:00 회차",
+ "reason": "06:00 회차",
  "ci": true,
  "version": "ml-v1",
  "result": "그대로",
  "served": "rolled",
  "why": "새 값 없음 — 앞 회차와 같은 값으로 다시 만듦",
  "fetch": {
-  "file": "../../../../../tmp/atlas-roll-WeMyHe/closes/20261225T195940Z.json.gz",
+  "file": "../../../../../tmp/atlas-roll-6hqxkH/closes/20261225T205930Z.json.gz",
   "ok": 2557,
   "failed": 0,
   "last": "20261224",
-  "sec": 99,
+  "sec": 83,
   "firstErrors": []
  },
  "asOf": "2026-12-24",
@@ -132,7 +132,7 @@
   "nEach": 111,
   "fail": 0,
   "ok": true,
-  "ms": 628,
+  "ms": 680,
   "lenses": [
    {
     "key": "apple",
@@ -170,7 +170,7 @@
  },
  "home": {
   "ok": true,
-  "kst": "2026-12-26 05:03",
+  "kst": "2026-12-26 06:04",
   "live": false,
   "idx": true,
   "flows": true,
@@ -225,17 +225,17 @@
   {
    "name": "일봉 받기",
    "code": 0,
-   "sec": 99.3
+   "sec": 82.6
   },
   {
    "name": "후보 표",
    "code": 0,
-   "sec": 4
+   "sec": 4.5
   },
   {
    "name": "바탕 회사 고르기(멍거 · 린치 조건)",
    "code": 0,
-   "sec": 5.7
+   "sec": 5.6
   },
   {
    "name": "업종 정리",
@@ -245,32 +245,32 @@
   {
    "name": "고르기 따로 세기",
    "code": 0,
-   "sec": 2.2
+   "sec": 2.5
   },
   {
    "name": "사이트 자료",
    "code": 0,
-   "sec": 14
+   "sec": 14.1
   },
   {
    "name": "사이트 자료 따로 세기",
    "code": 0,
-   "sec": 4.3
+   "sec": 5.2
   },
   {
    "name": "7단 범위 셈",
    "code": 0,
-   "sec": 65
+   "sec": 113.9
   },
   {
    "name": "7단 범위 따로 세기",
    "code": 0,
-   "sec": 37.3
+   "sec": 44.3
   },
   {
    "name": "첫 화면 원문 받기",
    "code": 0,
-   "sec": 4
+   "sec": 2.9
   },
   {
    "name": "첫 화면 자료",
@@ -280,17 +280,17 @@
   {
    "name": "달력 셈",
    "code": 0,
-   "sec": 6.8
+   "sec": 7
   },
   {
    "name": "달력 따로 세기",
    "code": 0,
-   "sec": 3.8
+   "sec": 4.6
   },
   {
    "name": "조건 찾기 셈",
    "code": 0,
-   "sec": 0.4
+   "sec": 0.5
   },
   {
    "name": "조건 찾기 따로 세기",
