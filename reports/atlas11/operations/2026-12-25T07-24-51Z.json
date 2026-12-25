@@ -1,0 +1,112 @@
+{
+  "schema": "atlas11-operation-3",
+  "at": "2026-12-25T07:24:51Z",
+  "dayKST": "2026-12-25",
+  "status": "complete",
+  "exitCode": 0,
+  "steps": [
+    {
+      "step": "1_calendar",
+      "startedAt": "2026-12-25T07:24:51.657Z",
+      "status": "ok",
+      "durationMs": 43,
+      "session": false,
+      "afterClose": false,
+      "day": "2026-12-25",
+      "cutoff": "2026-12-24"
+    },
+    {
+      "step": "2_collect",
+      "startedAt": "2026-12-25T07:24:51.700Z",
+      "status": "ok",
+      "durationMs": 1,
+      "skipped": true,
+      "reason": "거래일이 아님"
+    },
+    {
+      "step": "3_validate_store",
+      "startedAt": "2026-12-25T07:24:51.701Z",
+      "status": "ok",
+      "durationMs": 0,
+      "skipped": true
+    },
+    {
+      "step": "5_record_view",
+      "startedAt": "2026-12-25T07:24:51.795Z",
+      "view": {
+        "boardId": "board-2026-12-24-b3b6d645",
+        "asOf": "2026-12-24",
+        "companies": 365,
+        "files": 368,
+        "dir": "public/data/atlas11/view",
+        "universeNext": null,
+        "bytes": 3030209,
+        "similar": [
+          "제이앤티씨",
+          "LS",
+          "GC메디아이",
+          "LG이노텍",
+          "한화시스템",
+          "KCC",
+          "삼화콘덴서"
+        ],
+        "moves": "2026-12-23 → 2026-12-24",
+        "evening": null,
+        "lead6": {
+          "groups": 15,
+          "companies": 73,
+          "both": 38,
+          "index": "코스피 2026-12-24 -42.4%"
+        },
+        "market": {
+          "file": "public/data/atlas11/market/KOSPI.json",
+          "added": [],
+          "mismatch": []
+        },
+        "changelog": {
+          "wrote": false,
+          "reason": "앞 기록과 같음(종가 · 회사 · 모은 자료 · 들고 남)"
+        },
+        "issue": {
+          "wrote": false,
+          "reason": "2026-12-24 이슈가 이미 있음"
+        }
+      },
+      "status": "ok",
+      "durationMs": 1916
+    }
+  ],
+  "runtime": {
+    "host": "github-actions",
+    "runner": "Linux ubuntu26",
+    "event": "workflow_dispatch",
+    "workflow": "atlas11-daily",
+    "repository": "srt36573657-coder/atlas-11",
+    "runId": "51746720557",
+    "runAttempt": "1",
+    "runUrl": "https://github.com/srt36573657-coder/atlas-11/actions/runs/51746720557",
+    "commit": "b6a70dee86a0396ca5e197f5ae44ad6c969db60e",
+    "serverInstalled": true,
+    "scheduledRun": false
+  },
+  "serverInstalled": true,
+  "scheduledRunInstalled": false,
+  "prediction": "off",
+  "warnings": [],
+  "universeId": "u2-n365-v2-2026-12-02",
+  "day": "2026-12-25",
+  "session": false,
+  "afterClose": false,
+  "calendarGate": {
+    "day": "2026-12-25",
+    "status": "non_trading_day",
+    "mayCollectFinalClose": false
+  },
+  "cutoff": "2026-12-24",
+  "deadlineKST": "16:00",
+  "previousActualAsOf": "2026-10-01",
+  "skippedReason": "거래일이 아님",
+  "inputSnapshotSHA256": "372289fce0e0165aa70f52d99e47d8eb4232dc57ce95784ccaa48797ee469139",
+  "expectedStocks": 365,
+  "finishedAt": "2026-12-25T07:24:53.711Z"
+}
