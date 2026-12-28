@@ -7,9 +7,9 @@ import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {SM, smBookOk, smCodes, smPer, smNext, smLedger, smNone} from '../../scripts/atlas11/next/su_smile.mjs';
+import {SM, BT, BOOKS, smBookOk, smCodes, smPer, smNext, smLedger, smNone} from '../../scripts/atlas11/next/su_smile.mjs';
 import {kstNow} from '../../scripts/atlas11/next/su_pick7.mjs';
-import {CKS, smData, smPick} from '../../scripts/atlas11/next/check_smile.mjs';
+import {CKS, CKB, TABS9, smData, smPick} from '../../scripts/atlas11/next/check_smile.mjs';
 import {collectNow} from '../../scripts/atlas11/next/su_now.mjs';
 import {NOW_URLS} from '../../lib/atlas11/su-now.mjs';
 
@@ -31,7 +31,7 @@ test('규칙 값 — 장날 닷새 · 하루 1억 2천만 원 · 웃음 속 칼(
 
 test('고르기 스스로 시험 — 한 달 오르고 닷새 내린 곳만 · 1만 원 이하 · 기록 짧은 곳 뺌 · 꾀 점수 차례 · 앞 3곳 · 증거(2시 값 · 닷새 앞 · 스무 장날 앞)', () => {
   const r = spawnSync('python3', [PY, '--selftest'], {encoding: 'utf8', timeout: 240000});
-  assert.equal(r.status, 0, r.stderr || r.stdout); assert.match(r.stdout, /웃음 스스로 시험 통과/);
+  assert.equal(r.status, 0, r.stderr || r.stdout); assert.match(r.stdout, /웃음 스스로 시험 통과/); assert.match(r.stdout, /빗대어 스스로 시험 통과/, '빗대어 꾸짖기 — 업종이 내렸는데 혼자 버틴 곳만 · 증거 i20 < 0');
 });
 
 const D1 = '2026-12-16', D2 = '2026-12-17';
@@ -102,20 +102,30 @@ test('묶기 · 값 받기 · 검사 · 화면 길 — 함께 바뀜', () => {
   assert.match(pk, /su_smile\.py'\), '--live', dist, '--repo', root, \.\.\.\(keepJob \? \['--keep'\] : \[\]\)/, '고르기는 올리기 작업만 장부에 적음');
   assert.match(pk, /su_smile\.mjs'\), '--repo', root, '--live', dist, '--out', path\.join\(dist, 'su\/data\/su-smile\.json'\)/);
   assert.ok(pk.indexOf('su_pick7.mjs') < pk.indexOf('su_smile.py'), '꾀 일곱 새 장부 뒤(같은 바탕 · 같은 회차)');
-  assert.match(bars, /\.\.\.smCodes\(sm\)/, '3시 바로 전 값'); assert.match(now, /\.\.\.smCodes\(sm\)/, '지금 값');
-  assert.match(ck, /await checkSmile\(\{base, browser, check, QUIET, W: '82 ', BG\}\)/, '검사 82');
+  assert.match(bars, /\.\.\.smCodes\(sm\), \.\.\.smCodes\(bt\)/, '3시 바로 전 값(웃음 · 빗대어)'); assert.match(now, /\.\.\.smCodes\(sm\), \.\.\.smCodes\(bt\)/, '지금 값(웃음 · 빗대어)');
+  assert.match(bars, /reports\/atlas11\/su21\/bit\.json/); assert.match(now, /reports\/atlas11\/su21\/bit\.json/);
+  assert.match(pk, /su_smile\.py'\), '--which', 'bit', '--live', dist, '--repo', root, \.\.\.\(keepJob \? \['--keep'\] : \[\]\)/, '빗대어 고르기도 올리기 작업만 장부에 적음');
+  assert.match(pk, /su_smile\.mjs'\), '--which', 'bit', '--repo', root, '--live', dist, '--out', path\.join\(dist, 'su\/data\/su-bit\.json'\)/);
+  assert.match(ck, /await checkSmile\(\{base, browser, check, QUIET, W: '82 ', BG\}\)/, '검사 82'); assert.match(ck, /await checkSmile\(\{base, browser, check, QUIET, W: '83 ', BG, C: CKB\}\)/, '검사 83 빗대어');
   const su = rd('site/su/su.js'), top = rd('site/su/su-sonja-top.js'), kk = rd('site/su/su-sonja-kkoe.js');
   assert.match(su, /hh === '#\/l\/u'\) \{ const M = await kkoeM\(\); return await paintSj\(hh, root, \(\) => M\.vSmile\(XS\)\); \}/);
-  assert.match(top, /\['꾸준', '#\/l\/j'\], \['웃음', '#\/l\/u'\]\]/, '아래 탭 여덟째 = 웃음');
-  assert.match(kk, /frame\(\{title: SM_T\.h1, page: 'smile', kids, tab: 8,/);
-  assert.match(kk, /export const DSM = '\/su\/data\/su-smile\.json'/);
+  assert.match(top, /\['꾸준', '#\/l\/j'\], \['웃음', '#\/l\/u'\], \['빗대어', '#\/l\/v'\]\]/, '아래 탭 여덟째 = 웃음 · 아홉째 = 빗대어');
+  assert.match(su, /hh === '#\/l\/v'\) \{ const M = await kkoeM\(\); return await paintSj\(hh, root, \(\) => M\.vBit\(XS\)\); \}/);
+  assert.match(kk, /export const SMC = Object\.freeze\(\{schema: 'su-smile-1', rule: 'smile-v1', kind: 'g10', T: SM_T, data: DSM, seal: '웃', page: 'smile', tab: 8,/);
+  assert.match(kk, /export const BTC = Object\.freeze\(\{schema: 'su-bit-1', rule: 'bit-v1', kind: 'g26', T: BT_T, data: DBT, seal: '빗', page: 'bit', tab: 9,/);
+  assert.match(kk, /export const DSM = '\/su\/data\/su-smile\.json'/); assert.match(kk, /export const DBT = '\/su\/data\/su-bit\.json'/);
+  assert.match(kk, /return frame\(\{title: T\.h1, page: C\.page, kids, tab: C\.tab, next: \{\.\.\.C\.next\}, when: D\}\);/);
+  assert.match(top, /const C4 = Object\.freeze\(\[0, 1, -1, 3, 4, 2, 5, 6, 7, 8\]\);/, '쪽 9 → 켜진 탭 8(아홉째)');
+  const css = rd('site/su/su-sonja.css');
+  assert.match(css, /@media \(max-width: 460px\) \{ html\.sj-on #su \.sj-tabs \{ grid-template-columns: repeat\(9, 50px\);/, '460 폭 아래 탭 줄 옆으로(칸 50)');
+  assert.ok(!/repeat\(8, /.test(css), '탭 여덟 칸 꼴 0');
 });
 
 test('화면 글 — 쉬운 말 · 한자 · 영어 · % 0 · 영어판 낱말 모두', () => {
   const kk = rd('site/su/su-sonja-kkoe.js'), dict = rd('site/su/su-en-dict.js'), en = rd('site/su/su-en.js');
-  const i0 = kk.indexOf('export const SM_T = Object.freeze('), blk = kk.slice(i0, kk.indexOf('/** 자료 꼴', i0));
-  const says = [...blk.matchAll(/'([^']+)'/g)].map(m => m[1]);
-  assert.ok(says.length >= 20, '글 ' + says.length);
+  const blockOf = k => { const i0 = kk.indexOf('export const ' + k + ' = Object.freeze('); assert.ok(i0 >= 0, k); return kk.slice(i0, kk.indexOf('])});', i0) + 5); }; // 글 덩이(웃음 · 빗대어)
+  const says = [...(blockOf('SM_T') + blockOf('BT_T')).matchAll(/'([^']+)'/g)].map(m => m[1]);
+  assert.ok(says.length >= 44, '글 ' + says.length);
   for (const t of says) {
     assert.ok(!/[%A-Za-z一-鿿]/.test(t), '한자 · 영어 · % 0 — ' + t);
     if (t === SM.days[0]) continue;
@@ -123,5 +133,49 @@ test('화면 글 — 쉬운 말 · 한자 · 영어 · % 0 · 영어판 낱말 �
     assert.ok(dict.includes(JSON.stringify(t) + ':'), '영어판 낱말 — ' + t);
   }
   assert.ok(dict.includes('"탭 — 오늘 · 꾀 · 사고팔 · 멈춤 · 기록 · 견줌 · 꾸준 · 웃음":'), '탭 여덟 이름표 영어');
+  assert.ok(dict.includes('"탭 — 오늘 · 꾀 · 사고팔 · 멈춤 · 기록 · 견줌 · 꾸준 · 웃음 · 빗대어":'), '탭 아홉 이름표 영어');
+  for (const k of ['빗대어', '빗', '웃음도 볼까?']) assert.ok(dict.includes(JSON.stringify(k) + ':'), '영어판 — ' + k);
   assert.match(en, /장날마다 가짜 돈 \(\$\{W\}\)으로 3곳을 사요/);
+});
+
+test('빗대어 장부(주문 1228-1554) — 꾀 빗대어 꾸짖기 · 장날 닷새(12월 29 · 30일 · 1월 4 · 5 · 6일) · 같은 셈 · 검사 셈과 같음', () => {
+  assert.deepEqual([BT.kind, BT.rule, BT.schema, BT.book, BT.perDay, BT.three, BT.file], ['g26', 'bit-v1', 'su-bit-1', 'su-bit-book-1', 120_000_000, 3, 'reports/atlas11/su21/bit.json']);
+  assert.deepEqual([...BT.days], ['2026-12-29', '2026-12-30', '2027-01-04', '2027-01-05', '2027-01-06']); assert.deepEqual([...CKB.days], [...BT.days]);
+  assert.deepEqual([CKB.kind, CKB.rule, CKB.schema, CKB.book, CKB.inSchema, CKB.hash, CKB.page, CKB.tabI], ['g26', 'bit-v1', 'su-bit-1', 'su-bit-book-1', BT.inSchema, '#/l/v', 'bit', 8]);
+  assert.equal(TABS9, '오늘 꾀 사고팔 멈춤 기록 견줌 꾸준 웃음 빗대어'); assert.equal(BOOKS.bit, BT); assert.equal(BOOKS.smile, SM);
+  for (const d of BT.days) assert.ok([1, 2, 3, 4, 5].includes(new Date(d + 'T00:00:00Z').getUTCDay()), d + ' 평일');
+  // 장 달력 — 12월 31일 연말 휴장 · 1월 1일 신정 · 새해 첫 장날 1월 4일 · 1월 6일까지 덮음
+  const cal = JSON.parse(rd('public/data/rolling-calendar.json'));
+  assert.ok(cal.coverageEnd >= '2027-01-06' && BT.days.every(d => cal.sessions.includes(d)) && !cal.sessions.includes('2026-12-31') && !cal.sessions.includes('2027-01-01') && cal.holidays['2027-01-01']);
+  assert.equal(cal.sessions.filter(d => d < '2027-01-04').at(-1), '2026-12-30', '1월 4일 앞 장날 = 12월 30일');
+  const D = '2026-12-29', rec = {rule: 'bit-v1', s36: 'x', kind: 'g26', day: D, hm: '14:00', d5: '2026-11-21', d20: '2026-11-06', universe: {all: 10, priced: 9, cheap: 2, short: 1, in: 6}, funnel: {n: 6, mc: 1, cut: 2, mean: 4, all: 4, k: 4},
+    cands: ['000001', '000002', '000003', '000004'].map((c, i) => ({c, score: 0.9 - i / 100, px: 20000 + i, p5: 21000 + i, p20: 15000 + i, ind: '반도체', i20: -0.05 - i / 100, peers: 8})), three: ['000001', '000002', '000003'].map(c => ({c})), secs: 1};
+  const book = {schema: 'su-bit-book-1', rule: 'bit-v1', kind: 'g26', week: [...BT.days], perDay: BT.perDay, three: 3, days: {[D]: rec}};
+  assert.ok(smBookOk(book, BT) && !smBookOk(book, SM), '장부 꼴 — 웃음 장부와 섞이지 않음');
+  const bars = {[D]: {t: {'000001': [20100, '14:59'], '000002': [30000, '14:59'], '000003': [16000, '14:58']}, w: {}}}, names = {'000001': '가', '000002': '나', '000003': '다'};
+  const L = smLedger({book, bars, closes: {}, dates: [D], tick: null, names, now: '2026-12-29T06:30:00Z', C: BT});
+  assert.equal(L.schema, 'su-bit-1'); assert.deepEqual(L.lots.map(x => [x.c, x.q, x.done]), [['000001', 1990, true], ['000002', 1333, true], ['000003', 2500, true]]);
+  assert.equal(L.next, '2026-12-30'); assert.ok(L.total.cost <= BT.perDay);
+  assert.equal(smLedger({book, bars, closes: {}, dates: [D], tick: null, names, now: '2026-12-29T06:30:00Z'}), null, '웃음 꼴로는 빗대어 장부를 읽지 않음');
+  const IN = {schema: BT.inSchema, book, bars, closes: {}, dates: [D], tick: null, names, now: L.made};
+  assert.deepEqual(smData(L, IN, CKB).bad, [], '검사 셈과 같음');
+  assert.ok(smData(L, IN, CKS).bad.length > 0, '웃음 검사 꼴로는 맞지 않음');
+  const L2 = structuredClone(L); L2.lots[2].q -= 1; assert.ok(smData(L2, IN, CKB).bad.length > 0, '주 수 틀림을 잡음');
+  assert.equal(smNone('2026-12-30T06:00:00Z', BT).next, '2026-12-30'); assert.equal(smNone('2026-12-31T01:00:00Z', BT).next, '2027-01-04', '연말 휴장 · 신정 다음 첫 장날');
+  assert.equal(smNext(['2026-12-29', '2026-12-30'], null, BT), '2027-01-04'); assert.deepEqual(smData(smNone('2026-12-28T15:30:00Z', BT), null, CKB).bad, []);
+  // 고른 셈 따로 — 빗대어 꾸짖기 뜻(2시 값 ≥ 스무 장날 앞 · 업종 가운데 값 0 아래)
+  const dates = Array.from({length: 25}, (_, i) => '2026-11-' + String(i + 1).padStart(2, '0')), co = {}, bw = {[D]: {w: {}}};
+  for (const x of rec.cands) { const cl = dates.map(() => 18000); cl[dates.indexOf('2026-11-21')] = x.p5; cl[dates.indexOf('2026-11-06')] = x.p20; co[x.c] = {close: cl, k0: 0}; bw[D].w[x.c] = [x.px, '13:59']; }
+  assert.deepEqual(smPick(book, bw, dates, co, CKB).bad, []);
+  const B2 = structuredClone(book); B2.days[D].cands[1].i20 = 0.01; assert.ok(smPick(B2, bw, dates, co, CKB).bad.some(x => /빗대어 꾸짖기 뜻/.test(x)), '업종이 오른 곳은 뜻이 아님');
+  const B3 = structuredClone(book); B3.days[D].cands[0].p20 = 20500; const co3 = structuredClone(co); co3['000001'].close[dates.indexOf('2026-11-06')] = 20500;
+  assert.ok(smPick(B3, bw, dates, co3, CKB).bad.some(x => /빗대어 꾸짖기 뜻/.test(x)), '자기 한 달이 0 아래면 뜻이 아님');
+  assert.deepEqual(Object.keys(smPick(book, bw, dates, co, CKS).rows), [], '웃음 날이 아니어서 웃음 꼴로는 세지 않음');
+});
+
+test('첫 쪽 꾸밈 가볍게 — 꾸준 · 꾀 일곱 새 장부 덩이는 su-face2.css 맨 앞(주문 1228-1554 · 느린 4G 첫 그림 2.5초 안)', () => {
+  const a = rd('site/su/su-sonja.css'), f = rd('site/su/su-face2.css'), c04 = f.indexOf('/* ── 주문 1130-1243 C04'), m = f.indexOf('/* ── 주문 1228-1554');
+  for (const k of ['.sj-kjlk', '.sj-kjln1', 'ol.sj-p7track']) { assert.ok(!a.includes(k), '첫 쪽 꾸밈에 없음 — ' + k); const i = f.indexOf(k); assert.ok(i > m && i < c04, '둘째 판 꾸밈 맨 앞 덩이에 있음 — ' + k); }
+  assert.ok(m > 0 && m < c04, '옮긴 덩이는 C04 앞(차례 그대로)');
+  assert.ok(a.includes('repeat(9, 50px)') && !f.includes('.sj-tabs'), '탭 줄 꾸밈은 첫 쪽 꾸밈에 그대로');
 });

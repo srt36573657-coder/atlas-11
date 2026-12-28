@@ -78,6 +78,12 @@ export async function buildDist() {
     catch (e) { console.warn('웃음 고르기 못 함 — 장부 그대로: ' + String(e.stderr || e.stdout || e.message).trim().slice(-300)); }
     try { const {stdout} = await run('node', [path.join(root, 'scripts/atlas11/next/su_smile.mjs'), '--repo', root, '--live', dist, '--out', path.join(dist, 'su/data/su-smile.json')], {maxBuffer: 1e7}); console.log(String(stdout).trim().slice(0, 300)); }
     catch (e) { console.warn('웃음 장부 못 함 — 웃음 탭은 「아직」: ' + String(e.stderr || e.stdout || e.message).trim().slice(-300)); }
+    // 빗대어 탭(주문 1228-1554 · 사장님 2026-12-28(서울) 15:54 · 12-29 00:04 「맞아」 — docs/design/bit-2026-12-29/order-1554.txt) — 웃음과 같은 두 걸음 · 꾀 빗대어 꾸짖기(g26)
+    //   장날 닷새(12월 29 · 30일 · 1월 4 · 5 · 6일) · 장부 reports/atlas11/su21/bit.json(올리기 작업만 --keep) → 화면 자료 su/data/su-bit.json(+ 검사용 su-bit-in.json)
+    try { const {stdout} = await run('python3', [path.join(root, 'scripts/atlas11/next/su_smile.py'), '--which', 'bit', '--live', dist, '--repo', root, ...(keepJob ? ['--keep'] : [])], {maxBuffer: 1e7, timeout: 300000}); console.log(String(stdout).trim().split('\n').slice(-2).join(' · ').slice(0, 400)); }
+    catch (e) { console.warn('빗대어 고르기 못 함 — 장부 그대로: ' + String(e.stderr || e.stdout || e.message).trim().slice(-300)); }
+    try { const {stdout} = await run('node', [path.join(root, 'scripts/atlas11/next/su_smile.mjs'), '--which', 'bit', '--repo', root, '--live', dist, '--out', path.join(dist, 'su/data/su-bit.json')], {maxBuffer: 1e7}); console.log(String(stdout).trim().slice(0, 300)); }
+    catch (e) { console.warn('빗대어 장부 못 함 — 빗대어 탭은 「아직」: ' + String(e.stderr || e.stdout || e.message).trim().slice(-300)); }
   }
   // 손자병법 365곳 = 꾀 일곱 새 365곳(주문 1212-1409 · 사장님 2026-12-12(서울) 14:09 「그걸 예전거 지우고 이번 새로운 365개로 올려」 · 14:20 「응」)
   //   config/atlas11/su-universe.json from 부터 꾀 일곱 장부에서 오늘까지 봉한 가장 늦은 장날의 365곳으로 손자병법 판(dist/su/data/view)을 만듦(buildBoard 그대로)
