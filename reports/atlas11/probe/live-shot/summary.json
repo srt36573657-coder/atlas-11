@@ -1,5 +1,5 @@
 {
- "made": "2026-12-28T06:57:53.639Z",
+ "made": "2026-12-28T19:06:45.465Z",
  "base": "https://aaa7377.com",
  "size": [
   390,
@@ -7,20 +7,20 @@
  ],
  "shots": [
   {
-   "name": "kkoerank-390x1400",
-   "hash": "/su/#/k",
+   "name": "card390-390x1000",
+   "hash": "/su/#/",
    "size": [
     390,
-    1400
+    1000
    ],
    "files": [
-    "reports/atlas11/probe/live-shot/kkoerank-390x1400.png",
-    "reports/atlas11/probe/live-shot/kkoerank-390x1400-long.png"
+    "reports/atlas11/probe/live-shot/card390-390x1000.png",
+    "reports/atlas11/probe/live-shot/card390-390x1000-long.png"
    ],
    "errs": [],
    "info": {
-    "hash": "#/k",
-    "title": "서른여섯 꾀 · 손자병법",
+    "hash": "#/",
+    "title": "오늘 · 손자병법",
     "h1": "",
     "kakaoText": 0,
     "kakaoRow": 0,
@@ -29,7 +29,37 @@
     "firstDay": null,
     "graphs": 0,
     "calgo": false,
-    "height": 19169,
+    "height": 1671,
+    "fold": null,
+    "hero": null
+   },
+   "err": null,
+   "parts": {}
+  },
+  {
+   "name": "card320-320x1000",
+   "hash": "/su/#/",
+   "size": [
+    320,
+    1000
+   ],
+   "files": [
+    "reports/atlas11/probe/live-shot/card320-320x1000.png",
+    "reports/atlas11/probe/live-shot/card320-320x1000-long.png"
+   ],
+   "errs": [],
+   "info": {
+    "hash": "#/",
+    "title": "오늘 · 손자병법",
+    "h1": "",
+    "kakaoText": 0,
+    "kakaoRow": 0,
+    "kakaoAll": 0,
+    "days": 0,
+    "firstDay": null,
+    "graphs": 0,
+    "calgo": false,
+    "height": 1916,
     "fold": null,
     "hero": null
    },
