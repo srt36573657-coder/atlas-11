@@ -1,0 +1,92 @@
+{
+ "startedAt": "2026-12-28T22:51:22.264Z",
+ "steps": [
+  {
+   "name": "시작",
+   "at": "2026-12-28T22:51:22.351Z",
+   "mode": "update",
+   "run": "reports/atlas11/us/runs/2026-12-28T22-51-22",
+   "newYork": {
+    "date": "2026-12-28",
+    "hm": "17:51",
+    "weekday": 1
+   }
+  },
+  {
+   "name": "길",
+   "at": "2026-12-28T22:51:23.563Z",
+   "kind": "day",
+   "way": 0,
+   "url": "https://api.stock.naver.com/chart/foreign/item/NVDA.O/day"
+  },
+  {
+   "name": "일봉(지금 365곳)",
+   "at": "2026-12-28T22:51:41.963Z",
+   "asked": 365,
+   "got": 358,
+   "latest": "2026-12-28"
+  },
+  {
+   "name": "길",
+   "at": "2026-12-28T22:51:42.167Z",
+   "kind": "news",
+   "way": 0,
+   "url": "https://api.stock.naver.com/news/worldStock/INTC.O"
+  },
+  {
+   "name": "길",
+   "at": "2026-12-28T22:51:58.180Z",
+   "kind": "index",
+   "way": 0,
+   "url": "https://api.stock.naver.com/chart/foreign/index/.INX/day"
+  },
+  {
+   "name": "기사 · 지수",
+   "at": "2026-12-28T22:51:58.560Z",
+   "news": 365,
+   "newsItems": 6355,
+   "index": [
+    "S&P 500 2026-12-28",
+    "나스닥 종합 2026-12-28",
+    "다우존스 2026-12-28"
+   ]
+  },
+  {
+   "name": "끝",
+   "at": "2026-12-28T22:51:58.798Z",
+   "assets": 365,
+   "asOf": "2026-12-28",
+   "late": 7,
+   "sessions": 295,
+   "inputCopy": {
+    "file": "reports/atlas11/us/runs/2026-12-28T22-51-22/input.json.gz",
+    "sha256": "e4044485da99523de8099981b799651b2c430bab0bf7e34c9f8130bb0d67597d",
+    "bytes": 655764
+   }
+  }
+ ],
+ "samples": {
+  "day": {
+   "url": "https://api.stock.naver.com/chart/foreign/item/AVGO.O/day?startDateTime=202510240000&endDateTime=202612282359",
+   "status": 200,
+   "ms": 1155
+  },
+  "day_way1": {
+   "url": "https://api.stock.naver.com/chart/foreign/item/GM?periodType=dayCandle",
+   "status": 200,
+   "ms": 190
+  },
+  "news": {
+   "url": "https://api.stock.naver.com/news/worldStock/INTC.O?pageSize=20&page=1",
+   "status": 200,
+   "ms": 201
+  },
+  "index": {
+   "url": "https://api.stock.naver.com/chart/foreign/index/.INX/day?startDateTime=202612080000&endDateTime=202612282359",
+   "status": 200,
+   "ms": 188
+  }
+ },
+ "failures": {},
+ "endedAt": "2026-12-28T22:51:58.798Z"
+}
