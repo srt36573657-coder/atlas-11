@@ -1,6 +1,6 @@
 {
  "schema": "atlas11-next-co-check-1",
- "at": "2026-12-28T18:26:33.537Z",
+ "at": "2026-12-28T20:02:42.659Z",
  "base": "https://aaa7377.com",
  "asOf": "2026-12-28",
  "companies": 2557,
@@ -31,15 +31,15 @@
    }
   }
  },
- "seconds": 829,
+ "seconds": 567,
  "time": {
-  "old": 183.1,
-  "new": 246.8,
-  "wall": 828.6,
+  "old": 118.5,
+  "new": 100.4,
+  "wall": 566.6,
   "opensOld": 2557,
   "opensNew": 2648,
-  "oldPct": 22.1,
-  "oldShare": 42.6
+  "oldPct": 20.9,
+  "oldShare": 54.1
  },
  "net": {
   "req": 2512,
@@ -65,11 +65,11 @@
      "HTTP 503 → 다시 받음"
     ],
     [
-     "/atlas/data/names.json",
+     "/atlas/data/comp.json",
      "HTTP 503 → 다시 받음"
     ],
     [
-     "/atlas/data/comp.json",
+     "/atlas/data/names.json",
      "HTTP 503 → 다시 받음"
     ]
    ],

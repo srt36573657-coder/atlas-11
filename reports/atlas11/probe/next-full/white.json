@@ -1,6 +1,6 @@
 {
  "schema": "golttori-check-white-1",
- "at": "2026-12-28T18:09:48.900Z",
+ "at": "2026-12-28T19:50:45.265Z",
  "base": "https://aaa7377.com",
  "mock": null,
  "counts": {
@@ -209,7 +209,7 @@
    "blocks": {
     "ess": 5463,
     "find": 776,
-    "today": 3568,
+    "today": 3543,
     "gdr": 4880,
     "all": 5316
    },
@@ -647,7 +647,7 @@
    }
   },
   "speed": {
-   "lcp": 1200,
+   "lcp": 1176,
    "inp": 80,
    "cls": 0.003
   },
