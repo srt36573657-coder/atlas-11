@@ -1,14 +1,14 @@
 {
  "schema": "atlas11-next-gdr-2",
- "when": "2026-12-21T17:10:53.052Z",
+ "when": "2026-12-28T18:59:36.650Z",
  "base": "https://aaa7377.com",
  "path": "/next/?dev=1",
  "all": true,
  "only": null,
  "version": "gdr-v2",
- "asOf": "2026-12-18",
+ "asOf": "2026-12-24",
  "picks": 0,
- "sec": 32,
+ "sec": 33,
  "block": {
   "blocked": 0,
   "held": 0,

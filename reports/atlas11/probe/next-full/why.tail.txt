@@ -1,5 +1,5 @@
 {
- "sec": 97,
+ "sec": 153,
  "quick": false,
  "accept": {
   "css": {
@@ -10,7 +10,7 @@
    "coFiles": 2557,
    "coMissing": 0,
    "rowsChecked": 10,
-   "fileRows": 868
+   "fileRows": 872
   },
   "taps": {
    "모두 초록": 23,
@@ -63,7 +63,7 @@
   "leftScreens": 113
  },
  "timing": {
-  "flowMs": 947,
+  "flowMs": 897,
   "taps": 23,
   "qTaps": 22,
   "qTapsOneTap1018": 11
