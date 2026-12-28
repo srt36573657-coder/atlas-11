@@ -179,3 +179,11 @@ test('첫 쪽 꾸밈 가볍게 — 꾸준 · 꾀 일곱 새 장부 덩이는 su-
   assert.ok(m > 0 && m < c04, '옮긴 덩이는 C04 앞(차례 그대로)');
   assert.ok(a.includes('repeat(9, 50px)') && !f.includes('.sj-tabs'), '탭 줄 꾸밈은 첫 쪽 꾸밈에 그대로');
 });
+
+test('검사 54 나) — 회사 이름 속 「원」(미원화학)은 값으로 세지 않음(주문 1228-1554 진짜 사이트 검사 4/11)', () => {
+  const ck = rd('scripts/atlas11/next/check_su.mjs');
+  assert.ok(ck.includes("!g.coRows[0].replace(want.name, '').includes('원')") && !ck.includes("!g.coRows[0].includes('원')"), '첫 줄은 이름을 뺀 뒤 「원」을 셈');
+  const row0 = '꾀가 고른 회사 미원화학', name = '미원화학';
+  assert.equal(row0.replace(name, '').includes('원'), false, '이름에 「원」이 있어도 통과');
+  assert.equal(('꾀가 고른 회사 미원화학 12,840원').replace(name, '').includes('원'), true, '값이 첫 줄에 오면 걸림');
+});
