@@ -29,7 +29,8 @@ export async function collectNow({now = new Date().toISOString(), rootDir = proc
   const su = await suCodes(rootDir, k.day); // 켜졌으면 꾀 일곱 장부에서 오늘까지 봉한 가장 늦은 장날의 365곳 · 아니면 옛 판 회사(주문 1212-1409)
   let p7 = null; try { p7 = JSON.parse(await fs.readFile(path.join(rootDir, 'reports/atlas11/su21/pick7.json'), 'utf8')); } catch { /* 꾀 일곱 장부가 없으면 판 회사만 */ }
   let sm = null; try { sm = JSON.parse(await fs.readFile(path.join(rootDir, 'reports/atlas11/su21/smile.json'), 'utf8')); } catch { /* 웃음 장부가 없으면 빼고 */ }
-  const all = [...new Set([...su.codes, ...p7Codes(p7), ...smCodes(sm)])].filter(c => /^\d{6}$/.test(c)).sort(), list = codes ? all.filter(c => codes.includes(c)) : all; // + 꾀 일곱 새 장부가 산 곳(주문 1211-0150 — 지금 값)
+  let bt = null; try { bt = JSON.parse(await fs.readFile(path.join(rootDir, 'reports/atlas11/su21/bit.json'), 'utf8')); } catch { /* 빗대어 장부가 없으면 빼고(주문 1228-1554) */ }
+  const all = [...new Set([...su.codes, ...p7Codes(p7), ...smCodes(sm), ...smCodes(bt)])].filter(c => /^\d{6}$/.test(c)).sort(), list = codes ? all.filter(c => codes.includes(c)) : all; // + 꾀 일곱 새 장부가 산 곳(주문 1211-0150 — 지금 값)
   const errors = [], index = {}, flows = {};
   for (const s of NOW_IDX) {
     const r = await get(NOW_URLS.index(s));

@@ -1495,7 +1495,8 @@ export const EX = Object.freeze({
 "빨강은 100원보다 오른 꾀, 파랑은 내린 꾀예요.": "Red rose above ₩100. Blue fell below it.", "그날 장 끝 값이 들어오면 새로 세어요.": "It is recounted when each day's closing prices come in.",
 "검사가 따로 처음부터 다시 세요.": "A separate check recounts it from scratch.",
 "탭 — 오늘 · 꾀 · 사고팔 · 멈춤 · 기록 · 견줌 · 꾸준": "Tabs — Today · Ploys · Trades · Pause · Records · Compare · Steady", /* 탭 일곱(주문 1209-0841) */
-"탭 — 오늘 · 꾀 · 사고팔 · 멈춤 · 기록 · 견줌 · 꾸준 · 웃음": "Tabs — Today · Ploys · Trades · Pause · Records · Compare · Steady · Smile", /* 탭 여덟(주문 1216-0036) */
+"탭 — 오늘 · 꾀 · 사고팔 · 멈춤 · 기록 · 견줌 · 꾸준 · 웃음": "Tabs — Today · Ploys · Trades · Pause · Records · Compare · Steady · Smile",
+"탭 — 오늘 · 꾀 · 사고팔 · 멈춤 · 기록 · 견줌 · 꾸준 · 웃음 · 빗대어": "Tabs — Today · Ploys · Trades · Pause · Records · Compare · Steady · Smile · Mulberry", /* 탭 아홉(주문 1228-1554) */ /* 탭 여덟(주문 1216-0036) */
 /* 견줌(주문 1208-0557 · 기록 탭 맨 끝 갈래 #/l/g) — 지금 법과 1등 법을 같은 산 셈으로 나란히 · 연습 장부 = 1등 법 */
 "견줌": "Compare", "겨": "VS", "가짜 돈 기록장 · 견줌": "Play-money ledger · Compare", "칸도 볼까?": "See the replay too?",
 "같은 날 산 것을 두 법으로 팔았다면 누가 더 버는지 나란히 봐요. 사고팔기를 권하지 않아요.": "Side by side: if the same buys were sold under two rules, which earns more. This is not advice to buy or sell.",
@@ -1549,6 +1550,13 @@ export const EX = Object.freeze({
 "웃음 속 칼 뜻에 맞고 거름을 모두 지난 곳이에요.": "Those that fit Hide a Dagger Behind a Smile and pass every filter.", "꾀 점수가 큰 차례로 7곳까지 골라요.": "Picks up to 7 in order of stratagem score.", "앞 3곳을 사요.": "Buys the top 3.",
 "12월 16일부터 장날 닷새 동안 사요.": "Buys for five trading days from Dec 16.", "2025년 1월부터 지난 기록으로 셌을 때, 장이 오를 때도 내릴 때도 번 꾀예요.": "Counted on past records since Jan 2025, it gained both when the market rose and when it fell.",
 "꾸준도 볼까?": "See Steady too?", "아직": "Not yet", "고른 회사": "Picked stocks",
+/* 빗대어 탭(주문 1228-1554) — 웃음과 같은 꼴 · 꾀 빗대어 꾸짖기 */
+"빗대어": "Mulberry", "빗": "MB", "빗대어 꾸짖기 장부": "Point-at-the-Mulberry ledger", "빗대어 꾸짖기가 날마다 고른 3곳을 사요.": "Buys the 3 that Point at the Mulberry picks each day.",
+"빗대어 꾸짖기는 같은 일을 하는 회사들이 한 달 동안 내릴 때, 혼자 버틴 회사를 골라요.": "Point at the Mulberry picks a company that held up alone while its industry peers fell over a month.",
+"빗대어 장부를 아직 못 받았어요.": "The Mulberry ledger hasn't arrived yet.", "후보는 빗대어 꾸짖기가 고른 7곳까지예요. 꾀 점수가 큰 앞 3곳을 사요.": "Candidates are up to 7 picked by Point at the Mulberry. It buys the top 3 by stratagem score.",
+"빗대어 꾸짖기 뜻에 맞고 거름을 모두 지난 곳이에요.": "Companies that fit Point at the Mulberry and passed every filter.", "12월 29일부터 장날 닷새 동안 사요.": "Buys for five trading days from Dec 29.",
+"연말과 새해 첫날은 장이 쉬어서 끝날은 1월 6일이에요.": "The market is closed at year-end and on New Year's Day, so the last day is Jan 6.", "12월 28일 꾀 탭 많이 오른 차례에서 1등이던 꾀예요.": "It was first in the Ploys tab's most-risen order on Dec 28.",
+"웃음도 볼까?": "See Smile too?",
 });
 export const NAMES_KO = Object.freeze({
 "몰래 바다 건너기": "Cross the Sea in Secret",

@@ -41,14 +41,17 @@ test('nextRunAt: 16:00 전 거래일=오늘 · 정각/이후=다음 거래일 ·
   assert.equal(nextRunAt('2026-09-24T02:00:00Z', calendar), KST('2026-09-28', '16:00'), '휴일 당일 낮 → 다음 거래일');
   assert.equal(nextRunAt('2026-10-02T02:00:00Z', calendar, {runTimeKST: '15:40'}), KST('2026-10-02', '15:40'));
   assert.equal(nextRunAt('2026-10-01T14:59:00Z', calendar), KST('2026-10-02', '16:00'), 'UTC 자정 전이지만 KST 는 이미 10/2 새벽');
-  assert.throws(() => nextRunAt('2027-01-01T00:00:00Z', calendar), /CALENDAR_COVERAGE_EXHAUSTED/); // 달력 끝 12/31(사장님 2026-12-01 01:12 「응」 — 11/30 에서 늘림)
+  assert.throws(() => nextRunAt('2027-02-01T00:00:00Z', calendar), /CALENDAR_COVERAGE_EXHAUSTED/); // 달력 끝 2027-01-31(주문 1228-1554 · 사장님 2026-12-29 00:04 「맞아」 — 12/31 에서 늘림 · 그 앞 사장님 2026-12-01 01:12 「응」 11/30 → 12/31)
+  assert.equal(nextRunAt('2026-12-30T08:00:00Z', calendar), KST('2027-01-04', '16:00'), '연말 휴장(12/31 목) · 신정(1/1 금) · 주말 건너 새해 첫 장날 월요일');
+  assert.equal(nextRunAt('2027-01-01T00:00:00Z', calendar), KST('2027-01-04', '16:00'), '신정 당일 → 새해 첫 장날');
   assert.equal(nextRunAt('2026-12-01T00:00:00Z', calendar), KST('2026-12-01', '16:00'), '12월도 장날(달력을 늘린 뒤)');
   assert.equal(nextRunAt('2026-12-24T08:00:00Z', calendar), KST('2026-12-28', '16:00'), '성탄절(12/25 금) · 주말 건너 월요일');
   assert.throws(() => nextRunAt('nonsense', calendar), /INVALID_CLOCK/);
   assert.throws(() => nextRunAt('2026-10-02T02:00:00Z', {sessions: ['2026-10-03']}), /ROLLING_CALENDAR_INVALID_SESSION/, '달력 검증(토요일)');
   assert.deepEqual(nextRuns('2026-10-01T00:00:00Z', calendar, 5).map(r => r.at), ['2026-10-01', '2026-10-02', '2026-10-06', '2026-10-07', '2026-10-08'].map(d => KST(d, '16:00')));
   assert.equal(nextRuns('2026-10-01T00:00:00Z', calendar, 1)[0].kst, '2026-10-01 16:00 KST');
-  assert.deepEqual(nextRuns('2026-12-28T00:00:00Z', calendar, 5).map(r => r.at), ['2026-12-28', '2026-12-29', '2026-12-30'].map(d => KST(d, '16:00')), '달력 끝(12/31 연말 휴장)까지만: 12/28 · 12/29 · 12/30');
+  assert.deepEqual(nextRuns('2026-12-28T00:00:00Z', calendar, 5).map(r => r.at), ['2026-12-28', '2026-12-29', '2026-12-30', '2027-01-04', '2027-01-05'].map(d => KST(d, '16:00')), '연말 휴장(12/31) · 신정(1/1) 건너 새해 첫 장날(달력을 2027-01-31 까지 늘린 뒤 · 주문 1228-1554)');
+  assert.deepEqual(nextRuns('2027-01-25T00:00:00Z', calendar, 9).map(r => r.at), ['2027-01-25', '2027-01-26', '2027-01-27', '2027-01-28', '2027-01-29'].map(d => KST(d, '16:00')), '달력 끝(2027-01-31)까지만');
 });
 
 test('classifyRun: exit 0=complete · partial/52 미만=retry · 잠금 충돌·JSON 없음=재시도 대상 · failed_validation/failed=멈춤', () => {
