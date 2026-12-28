@@ -1,13 +1,13 @@
 {
  "schema": "atlas11-next-grow-check-1",
  "base": "http://127.0.0.1:8826",
- "asOf": "2026-12-21",
+ "asOf": "2026-12-28",
  "companies": 2557,
  "of": 2557,
  "all": true,
  "limit": null,
  "wide": 10,
- "at": "2026-12-21T16:15:53.189Z",
+ "at": "2026-12-28T15:56:48.706Z",
  "shard": "all/3",
  "units": {
   "total": 2569,
@@ -32,16 +32,16 @@
    }
   }
  },
- "seconds": 55,
- "secondsSum": 165,
+ "seconds": 70,
+ "secondsSum": 210,
  "time": {
-  "old": 134.5,
-  "new": 137.6,
-  "wall": 55.4,
-  "wallSum": 165.9,
+  "old": 171,
+  "new": 175.1,
+  "wall": 70.3,
+  "wallSum": 210.5,
   "opensOld": 7684,
   "opensNew": 10286,
-  "oldPct": 81.1,
+  "oldPct": 81.2,
   "oldShare": 49.4
  },
  "net": {
@@ -96,7 +96,7 @@
    "shard": "1/3",
    "ok": true,
    "fails": 0,
-   "seconds": 55,
+   "seconds": 70,
    "mine": 857,
    "kinds": {
     "c": 853,
@@ -109,7 +109,7 @@
    "shard": "2/3",
    "ok": true,
    "fails": 0,
-   "seconds": 55,
+   "seconds": 70,
    "mine": 856,
    "kinds": {
     "c": 852,
@@ -122,7 +122,7 @@
    "shard": "3/3",
    "ok": true,
    "fails": 0,
-   "seconds": 55,
+   "seconds": 70,
    "mine": 856,
    "kinds": {
     "c": 852,
