@@ -1,6 +1,6 @@
 {
  "schema": "godori-verify2-1",
- "at": "2026-12-24T17:54:04Z",
+ "at": "2026-12-28T21:44:53Z",
  "version": "gdr-v2",
  "by": "G4x verify2.py (결정표만 · 만든 쪽 코드 안 엶)",
  "readings": [
@@ -30,8 +30,8 @@
  "inputs": {
   "bundle": {
    "path": "../../_temp/gdr/bundle.json.gz",
-   "sha256": "0b2afced3c9d4bbcd0ec8ea218bcff1e22b49cefa088b9cdbda8ea1bd74594ca",
-   "last": "2026-12-24"
+   "sha256": "1dbe3d9e7f9633444fbad9132a6de31918a9014440e3f8ac00034bb56b96d408",
+   "last": "2026-12-28"
   },
   "mkt": {
    "path": "site/atlas/data/mkt.json",
@@ -54,25 +54,25 @@
    "complete": false
   },
   "calendar": {
-   "n": 891,
+   "n": 892,
    "first": "2023-04-28",
-   "last": "2026-12-24",
+   "last": "2026-12-28",
    "k250": "2024-05-09"
   },
   "gdr": {
    "path": "site/next/data/gdr.json",
    "error": null,
-   "sha256": "d5bcce4dcd02cbfd6179a759c8023c639d96071e056749a73513bf1e35ac9ea8"
+   "sha256": "876f5b2199995ba9921be2621fab492df3d0e5638bdb51655460a30847450d50"
   },
   "gates": {
    "path": "site/next/data/gates.json",
    "error": null,
-   "sha256": "8e60524300d865de72da0499236d5ba6aef2e0254649043ece86a6b84a550ff5"
+   "sha256": "0329d99436284729bb0e3d8d01f5e6c222606617b3104408b071b590686dcd07"
   },
   "private": {
    "path": "/home/runner/work/_temp/gdr/private.json",
    "error": null,
-   "sha256": "2377ea76d03fc7785d18ed359bc1dd70a7d42ec52658577bd2c9c0834bede5d8"
+   "sha256": "fd1387751d71cd32b1383a49a8bfccd7124744c20e2043dabc78900734d7e39d"
   },
   "prev": {
    "path": "/home/runner/work/_temp/gdr/prev-gdr.json",
@@ -80,34 +80,34 @@
   }
  },
  "k": {
-  "k": 890,
-  "day": "2026-12-24",
+  "k": 891,
+  "day": "2026-12-28",
   "src": "--asof"
  },
  "mine": {
   "counts": {
    "listed": 4307,
    "companies": 2557,
-   "outThin": 1717,
+   "outThin": 1715,
    "outThinQ": 53,
    "outHalt": 4,
    "outList": 2,
-   "listQ": 834,
-   "afterOut": 834,
+   "listQ": 836,
+   "afterOut": 836,
    "g1": 234,
-   "g2": 477,
-   "g3": 52,
-   "g4": 669,
-   "g5": 282,
+   "g2": 568,
+   "g3": 55,
+   "g4": 675,
+   "g5": 260,
    "passAll": 0,
    "cutInd": 0,
    "cutBig": 0,
    "picked": 0,
    "cash": 100.0,
-   "loss3": 822,
+   "loss3": 824,
    "why": "lists"
   },
-  "loss3Years": 822,
+  "loss3Years": 824,
   "status": {
    "lists": "partial",
    "quarters": "ok"
@@ -116,7 +116,7 @@
    "thin": [
     [
      1100000000.0,
-     7
+     8
     ],
     [
      1000000000.0,
@@ -130,7 +130,7 @@
    "opGrow": [
     [
      5.0,
-     3
+     2
     ],
     [
      0.0,
@@ -144,7 +144,7 @@
    "salesGrow": [
     [
      5.0,
-     3
+     1
     ],
     [
      0.0,
@@ -152,7 +152,7 @@
     ],
     [
      -5.0,
-     9
+     8
     ]
    ],
    "quietX": [
@@ -172,7 +172,7 @@
    "hot5": [
     [
      9.0,
-     7
+     8
     ],
     [
      10.0,
@@ -200,7 +200,7 @@
    "r60lo": [
     [
      5.5,
-     7
+     8
     ],
     [
      5.0,
@@ -228,7 +228,7 @@
    "jump": [
     [
      13.5,
-     7
+     6
     ],
     [
      15.0,
@@ -242,7 +242,7 @@
    "mdd60": [
     [
      18.0,
-     8
+     6
     ],
     [
      20.0,
@@ -270,7 +270,7 @@
    "low2x": [
     [
      1.8,
-     8
+     7
     ],
     [
      2.0,
@@ -284,7 +284,7 @@
    "indX": [
     [
      1.21,
-     8
+     5
     ],
     [
      1.1,
@@ -306,7 +306,7 @@
     ],
     [
      -1.0,
-     8
+     10
     ]
    ]
   },
@@ -321,8 +321,8 @@
   "bigs": {},
   "score": {
    "src": "recomputed",
-   "from": "2026-11-26",
-   "to": "2026-12-24",
+   "from": "2026-11-27",
+   "to": "2026-12-28",
    "n": 0,
    "counted": 0,
    "up": 0,
@@ -378,10 +378,10 @@
   "counts_add_up": {
    "ok": true,
    "detail": [
-    1717,
+    1715,
     4,
     2,
-    834,
+    836,
     2557
    ]
   },
@@ -395,23 +395,23 @@
  "counts_theirs": {
   "listed": 4307,
   "companies": 2557,
-  "outThin": 1717,
+  "outThin": 1715,
   "outThinQ": 53,
   "outHalt": 4,
   "outList": 2,
-  "listQ": 834,
-  "afterOut": 834,
+  "listQ": 836,
+  "afterOut": 836,
   "g1": 234,
-  "g2": 477,
-  "g3": 52,
-  "g4": 669,
-  "g5": 282,
+  "g2": 568,
+  "g3": 55,
+  "g4": 675,
+  "g5": 260,
   "passAll": 0,
   "cutInd": 0,
   "cutBig": 0,
   "picked": 0,
   "cash": 100,
-  "loss3": 822,
+  "loss3": 824,
   "why": "lists"
  },
  "compared": 2693,
@@ -421,9 +421,9 @@
  "ok": true,
  "exit": 0,
  "secs": {
-  "readBundle": 2.5,
-  "build": 1.8,
-  "recount": 0.7,
-  "total": 5.0
+  "readBundle": 3.2,
+  "build": 2.4,
+  "recount": 1.0,
+  "total": 6.7
  }
 }
