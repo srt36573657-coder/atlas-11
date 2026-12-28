@@ -1,0 +1,452 @@
+{
+ "schema": "atlas11-evening-1",
+ "universe": "u2-n365-v2-2026-12-02",
+ "asOf": "2026-12-28",
+ "recordedAt": "2026-12-28T17:34:38.906Z",
+ "run": "evening",
+ "boardId": "board-2026-12-28-787c87ec",
+ "cand": [
+  {
+   "rank": 1,
+   "code": "181710",
+   "name": "NHN",
+   "g": "i395e4aea",
+   "close": 76200,
+   "date": "2026-12-28",
+   "status": "met",
+   "reason": "1년 추세 +96.8%(마지막 20거래일 뺌) · 365곳 가운데 상위 20% 그물(기준선 +23.4%) · 10월 8일 그물에 새로 든 초입",
+   "risk": "한 곳만 보면 흔들림이 큼 — 지난 2년 초입 7곳은 석 달 뒤 평균을 이긴 날 100번 중 60번(그물 전체 85번)",
+   "gap": 21.405568969649625,
+   "r20": 25.95041322314049,
+   "grow": {
+    "m12": 96.75,
+    "plantedAt": "2026-10-08",
+    "inNet": true
+   },
+   "flow": {
+    "sector": "IT서비스",
+    "sectorRank": null,
+    "fi": 70,
+    "power": 0.3766,
+    "rank": 47,
+    "fomo": 87
+   }
+  },
+  {
+   "rank": 2,
+   "code": "124500",
+   "name": "아이티센글로벌",
+   "g": "ifd7313ac",
+   "close": 20150,
+   "date": "2026-12-28",
+   "status": "wait",
+   "reason": "1년 추세 −18.5%(마지막 20거래일 뺌) · 365곳 가운데 상위 20% 그물(기준선 +23.4%) · 10월 8일 그물에 새로 든 초입",
+   "risk": "그물 밖으로 나감 — 1년 추세가 상위 20% 기준선 아래 · 석 달 동안은 그대로 두고 다음 담는 날에 정리",
+   "gap": -6.966151759544137,
+   "r20": -2.421307506053272,
+   "grow": {
+    "m12": -18.54,
+    "plantedAt": "2026-10-08",
+    "inNet": false
+   },
+   "flow": {
+    "sector": "IT 시스템 통합",
+    "sectorRank": null,
+    "fi": -25,
+    "power": -0.3689,
+    "rank": 314,
+    "fomo": 13
+   }
+  },
+  {
+   "rank": 3,
+   "code": "103590",
+   "name": "일진전기",
+   "g": "if5c9be18",
+   "close": 62100,
+   "date": "2026-12-28",
+   "status": "wait",
+   "reason": "1년 추세 −5.3%(마지막 20거래일 뺌) · 365곳 가운데 상위 20% 그물(기준선 +23.4%) · 10월 8일 그물에 새로 든 초입",
+   "risk": "그물 밖으로 나감 — 1년 추세가 상위 20% 기준선 아래 · 석 달 동안은 그대로 두고 다음 담는 날에 정리",
+   "gap": 11.0976138470678,
+   "r20": 15.642458100558665,
+   "grow": {
+    "m12": -5.29,
+    "plantedAt": "2026-10-08",
+    "inNet": false
+   },
+   "flow": {
+    "sector": "전선·전기장비",
+    "sectorRank": null,
+    "fi": 58,
+    "power": 0.1416,
+    "rank": 100,
+    "fomo": 73
+   }
+  },
+  {
+   "rank": 4,
+   "code": "039030",
+   "name": "이오테크닉스",
+   "g": "iafb9068f",
+   "close": 290000,
+   "date": "2026-12-28",
+   "status": "wait",
+   "reason": "1년 추세 +21.8%(마지막 20거래일 뺌) · 365곳 가운데 상위 20% 그물(기준선 +23.4%) · 10월 8일 그물에 새로 든 초입",
+   "risk": "그물 밖으로 나감 — 1년 추세가 상위 20% 기준선 아래 · 석 달 동안은 그대로 두고 다음 담는 날에 정리",
+   "gap": -10.08230353687849,
+   "r20": -5.537459283387625,
+   "grow": {
+    "m12": 21.83,
+    "plantedAt": "2026-10-08",
+    "inNet": false
+   },
+   "flow": {
+    "sector": "반도체 장비",
+    "sectorRank": null,
+    "fi": 68,
+    "power": 0.1024,
+    "rank": 114,
+    "fomo": 69
+   }
+  },
+  {
+   "rank": 5,
+   "code": "088350",
+   "name": "한화생명",
+   "g": "i15189549",
+   "close": 4080,
+   "date": "2026-12-28",
+   "status": "wait",
+   "reason": "1년 추세 +16.3%(마지막 20거래일 뺌) · 365곳 가운데 상위 20% 그물(기준선 +23.4%) · 10월 8일 그물에 새로 든 초입",
+   "risk": "그물 밖으로 나감 — 1년 추세가 상위 20% 기준선 아래 · 석 달 동안은 그대로 두고 다음 담는 날에 정리",
+   "gap": 7.543067834421224,
+   "r20": 12.08791208791209,
+   "grow": {
+    "m12": 16.29,
+    "plantedAt": "2026-10-08",
+    "inNet": false
+   },
+   "flow": {
+    "sector": "보험",
+    "sectorRank": null,
+    "fi": 35,
+    "power": 0.0765,
+    "rank": 126,
+    "fomo": 65
+   }
+  },
+  {
+   "rank": 6,
+   "code": "161890",
+   "name": "한국콜마",
+   "g": "i9af5b434",
+   "close": 124300,
+   "date": "2026-12-28",
+   "status": "met",
+   "reason": "1년 추세 +104.3%(마지막 20거래일 뺌) · 365곳 가운데 상위 20% 그물(기준선 +23.4%) · 10월 8일 그물에 새로 든 초입",
+   "risk": "한 곳만 보면 흔들림이 큼 — 지난 2년 초입 7곳은 석 달 뒤 평균을 이긴 날 100번 중 60번(그물 전체 85번)",
+   "gap": -8.262892278277857,
+   "r20": -3.7180480247869907,
+   "grow": {
+    "m12": 104.27,
+    "plantedAt": "2026-10-08",
+    "inNet": true
+   },
+   "flow": {
+    "sector": "화장품",
+    "sectorRank": null,
+    "fi": -77,
+    "power": -0.2394,
+    "rank": 297,
+    "fomo": 18
+   }
+  },
+  {
+   "rank": 7,
+   "code": "001450",
+   "name": "현대해상",
+   "g": "i15189549",
+   "close": 47200,
+   "date": "2026-12-28",
+   "status": "wait",
+   "reason": "1년 추세 +15.3%(마지막 20거래일 뺌) · 365곳 가운데 상위 20% 그물(기준선 +23.4%) · 10월 8일 그물에 새로 든 초입",
+   "risk": "그물 밖으로 나감 — 1년 추세가 상위 20% 기준선 아래 · 석 달 동안은 그대로 두고 다음 담는 날에 정리",
+   "gap": 33.46685165294188,
+   "r20": 38.01169590643274,
+   "grow": {
+    "m12": 15.35,
+    "plantedAt": "2026-10-08",
+    "inNet": false
+   },
+   "flow": {
+    "sector": "보험",
+    "sectorRank": null,
+    "fi": 110,
+    "power": 0.2698,
+    "rank": 64,
+    "fomo": 83
+   }
+  }
+ ],
+ "candRules": "cand-rules-5",
+ "candPool": {
+  "universe": 365,
+  "valid": 363,
+  "net": 73,
+  "netElig": 56,
+  "newc": 14,
+  "data": 363,
+  "profit": 303,
+  "risk": 295
+ },
+ "hot": [
+  {
+   "id": "ibaad6b46",
+   "label": "소프트웨어",
+   "change20": 0.691306
+  },
+  {
+   "id": "id7ac3044",
+   "label": "통신장비",
+   "change20": 0.282149
+  },
+  {
+   "id": "i74256cb4",
+   "label": "자동차부품",
+   "change20": 0.240287
+  },
+  {
+   "id": "ie37e5a9a",
+   "label": "바이오 도구·서비스",
+   "change20": 0.225061
+  },
+  {
+   "id": "ifd7313ac",
+   "label": "IT 시스템 통합",
+   "change20": 0.190983
+  },
+  {
+   "id": "if111b73f",
+   "label": "복합기업",
+   "change20": 0.187189
+  },
+  {
+   "id": "i18ad9262",
+   "label": "기계 부품",
+   "change20": 0.182658
+  },
+  {
+   "id": "i15189549",
+   "label": "보험",
+   "change20": 0.177481
+  },
+  {
+   "id": "i3a2c861e",
+   "label": "전력기기",
+   "change20": 0.153891
+  },
+  {
+   "id": "i9eca8833",
+   "label": "사업 서비스·광고",
+   "change20": 0.142565
+  },
+  {
+   "id": "id6572c21",
+   "label": "통신",
+   "change20": 0.140977
+  }
+ ],
+ "similar": [
+  {
+   "code": "204270",
+   "name": "제이앤티씨",
+   "groupId": "ia84fa0e7",
+   "groupLabel": "휴대폰 부품",
+   "matched": 5
+  },
+  {
+   "code": "006260",
+   "name": "LS",
+   "groupId": "if5c9be18",
+   "groupLabel": "전선·전기장비",
+   "matched": 5
+  },
+  {
+   "code": "002380",
+   "name": "KCC",
+   "groupId": "i0f5e9ae8",
+   "groupLabel": "건축자재",
+   "matched": 5
+  },
+  {
+   "code": "307950",
+   "name": "현대오토에버",
+   "groupId": "i395e4aea",
+   "groupLabel": "IT서비스",
+   "matched": 5
+  },
+  {
+   "code": "011070",
+   "name": "LG이노텍",
+   "groupId": "ied098178",
+   "groupLabel": "전자부품",
+   "matched": 5
+  },
+  {
+   "code": "181710",
+   "name": "NHN",
+   "groupId": "i395e4aea",
+   "groupLabel": "IT서비스",
+   "matched": 5
+  },
+  {
+   "code": "272210",
+   "name": "한화시스템",
+   "groupId": "i5b506493",
+   "groupLabel": "방산",
+   "matched": 5
+  }
+ ],
+ "common": [
+  "ups",
+  "r5",
+  "r20",
+  "ins",
+  "y1"
+ ],
+ "next": [
+  {
+   "code": "032620",
+   "name": "GC메디아이",
+   "groupId": "i729f38fe",
+   "groupLabel": "헬스케어 기술"
+  },
+  {
+   "code": "204270",
+   "name": "제이앤티씨",
+   "groupId": "ia84fa0e7",
+   "groupLabel": "휴대폰 부품"
+  },
+  {
+   "code": "310210",
+   "name": "보로노이",
+   "groupId": "i578e846b",
+   "groupLabel": "신약 개발"
+  },
+  {
+   "code": "006260",
+   "name": "LS",
+   "groupId": "if5c9be18",
+   "groupLabel": "전선·전기장비"
+  },
+  {
+   "code": "281820",
+   "name": "케이씨텍",
+   "groupId": "i3b897314",
+   "groupLabel": "반도체 검사·측정"
+  },
+  {
+   "code": "002380",
+   "name": "KCC",
+   "groupId": "i0f5e9ae8",
+   "groupLabel": "건축자재"
+  },
+  {
+   "code": "267250",
+   "name": "HD현대",
+   "groupId": "i049670fa",
+   "groupLabel": "조선"
+  },
+  {
+   "code": "307950",
+   "name": "현대오토에버",
+   "groupId": "i395e4aea",
+   "groupLabel": "IT서비스"
+  },
+  {
+   "code": "006040",
+   "name": "동원산업",
+   "groupId": "id9b6b5c7",
+   "groupLabel": "식품"
+  },
+  {
+   "code": "011070",
+   "name": "LG이노텍",
+   "groupId": "ied098178",
+   "groupLabel": "전자부품"
+  },
+  {
+   "code": "181710",
+   "name": "NHN",
+   "groupId": "i395e4aea",
+   "groupLabel": "IT서비스"
+  },
+  {
+   "code": "272210",
+   "name": "한화시스템",
+   "groupId": "i5b506493",
+   "groupLabel": "방산"
+  },
+  {
+   "code": "241520",
+   "name": "DSC인베스트먼트",
+   "groupId": "ia87024ab",
+   "groupLabel": "창투·캐피탈"
+  },
+  {
+   "code": "389500",
+   "name": "에스비비테크",
+   "groupId": "id486d496",
+   "groupLabel": "일반 기계"
+  },
+  {
+   "code": "009240",
+   "name": "한샘",
+   "groupId": "i46e44157",
+   "groupLabel": "가전·생활용품"
+  },
+  {
+   "code": "170920",
+   "name": "엘티씨",
+   "groupId": "i2f453d90",
+   "groupLabel": "반도체 소재"
+  },
+  {
+   "code": "100790",
+   "name": "미래에셋벤처투자",
+   "groupId": "ia87024ab",
+   "groupLabel": "창투·캐피탈"
+  },
+  {
+   "code": "052690",
+   "name": "한전기술",
+   "groupId": "i5a0bfcf5",
+   "groupLabel": "전력·가스"
+  },
+  {
+   "code": "089590",
+   "name": "제주항공",
+   "groupId": "idbce9b07",
+   "groupLabel": "항공"
+  },
+  {
+   "code": "010130",
+   "name": "고려아연",
+   "groupId": "i1fb69618",
+   "groupLabel": "비철금속"
+  },
+  {
+   "code": "034020",
+   "name": "두산에너빌리티",
+   "groupId": "id486d496",
+   "groupLabel": "일반 기계"
+  },
+  {
+   "code": "083650",
+   "name": "비에이치아이",
+   "groupId": "i05fa50d8",
+   "groupLabel": "에너지 장비"
+  }
+ ]
+}
