@@ -172,3 +172,10 @@ test('빗대어 장부(주문 1228-1554) — 꾀 빗대어 꾸짖기 · 장날 �
   assert.ok(smPick(B3, bw, dates, co3, CKB).bad.some(x => /빗대어 꾸짖기 뜻/.test(x)), '자기 한 달이 0 아래면 뜻이 아님');
   assert.deepEqual(Object.keys(smPick(book, bw, dates, co, CKS).rows), [], '웃음 날이 아니어서 웃음 꼴로는 세지 않음');
 });
+
+test('첫 쪽 꾸밈 가볍게 — 꾸준 · 꾀 일곱 새 장부 덩이는 su-face2.css 맨 앞(주문 1228-1554 · 느린 4G 첫 그림 2.5초 안)', () => {
+  const a = rd('site/su/su-sonja.css'), f = rd('site/su/su-face2.css'), c04 = f.indexOf('/* ── 주문 1130-1243 C04'), m = f.indexOf('/* ── 주문 1228-1554');
+  for (const k of ['.sj-kjlk', '.sj-kjln1', 'ol.sj-p7track']) { assert.ok(!a.includes(k), '첫 쪽 꾸밈에 없음 — ' + k); const i = f.indexOf(k); assert.ok(i > m && i < c04, '둘째 판 꾸밈 맨 앞 덩이에 있음 — ' + k); }
+  assert.ok(m > 0 && m < c04, '옮긴 덩이는 C04 앞(차례 그대로)');
+  assert.ok(a.includes('repeat(9, 50px)') && !f.includes('.sj-tabs'), '탭 줄 꾸밈은 첫 쪽 꾸밈에 그대로');
+});
