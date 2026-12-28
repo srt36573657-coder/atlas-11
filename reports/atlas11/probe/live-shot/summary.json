@@ -1,5 +1,5 @@
 {
- "made": "2026-12-21T16:31:05.173Z",
+ "made": "2026-12-28T06:57:53.639Z",
  "base": "https://aaa7377.com",
  "size": [
   390,
@@ -7,20 +7,20 @@
  ],
  "shots": [
   {
-   "name": "cheerday-390x844",
-   "hash": "/su/#/",
+   "name": "kkoerank-390x1400",
+   "hash": "/su/#/k",
    "size": [
     390,
-    844
+    1400
    ],
    "files": [
-    "reports/atlas11/probe/live-shot/cheerday-390x844.png",
-    "reports/atlas11/probe/live-shot/cheerday-390x844-long.png"
+    "reports/atlas11/probe/live-shot/kkoerank-390x1400.png",
+    "reports/atlas11/probe/live-shot/kkoerank-390x1400-long.png"
    ],
    "errs": [],
    "info": {
-    "hash": "#/",
-    "title": "오늘 · 손자병법",
+    "hash": "#/k",
+    "title": "서른여섯 꾀 · 손자병법",
     "h1": "",
     "kakaoText": 0,
     "kakaoRow": 0,
@@ -29,7 +29,7 @@
     "firstDay": null,
     "graphs": 0,
     "calgo": false,
-    "height": 1649,
+    "height": 19169,
     "fold": null,
     "hero": null
    },
