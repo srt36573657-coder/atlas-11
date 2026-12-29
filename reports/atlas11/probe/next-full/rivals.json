@@ -1,41 +1,57 @@
 {
  "schema": "atlas11-next-rivals-1",
- "at": "2026-12-28T20:21:54.652Z",
+ "at": "2026-12-29T07:05:12.518Z",
  "base": "https://aaa7377.com",
- "asOf": "2026-12-28",
+ "asOf": "2026-12-29",
  "companies": 2557,
  "missing": 7,
  "all": true,
  "limit": null,
- "seconds": 230,
+ "seconds": 494,
  "time": {
-  "old": 155.3,
-  "new": 177.8,
-  "wall": 230,
+  "old": 255.4,
+  "new": 265.8,
+  "wall": 494.2,
   "opensOld": 5130,
   "opensNew": 5195,
-  "oldPct": 67.5,
-  "oldShare": 46.6
+  "oldPct": 51.7,
+  "oldShare": 49
  },
  "net": {
-  "req": 5133,
-  "retry": 0,
-  "waitSec": 0,
-  "why": {},
+  "req": 5155,
+  "retry": 20,
+  "waitSec": 310,
+  "why": {
+   "HTTP 429": 3,
+   "ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR": 18
+  },
   "cut": 0,
   "page": {
-   "retry": 0,
-   "waitSec": 0,
+   "retry": 14,
+   "waitSec": 255,
    "blocked": 0,
-   "why": {}
+   "why": {
+    "net::ERR_SSL_PROTOCOL_ERROR": 2,
+    "다시 열기 망 탈": 2,
+    "오류 쪽": 10
+   }
   },
   "block": {
-   "blocked": 0,
-   "held": 0,
-   "lines": 0,
-   "ok": 0,
+   "blocked": 4,
+   "held": 2,
+   "lines": 3,
+   "ok": 2,
    "bad": [],
-   "sample": [],
+   "sample": [
+    [
+     "/atlas/data/names.json",
+     "net::ERR_SSL_PROTOCOL_ERROR → 다시 받음"
+    ],
+    [
+     "/atlas/data/co/000040.json",
+     "net::ERR_SSL_PROTOCOL_ERROR → 다시 받음"
+    ]
+   ],
    "sec": 0,
    "goto": {
     "retry": 0,
@@ -47,18 +63,19 @@
  "counts": {
   "sec": {
    "pick": 0,
-   "compare": 221
+   "compare": 488
   },
-  "글 마디": 51562,
-  "숫자 낱말": 53930,
-  "막대 줄": 14892,
-  "회사": 2557,
+  "글 마디": 54126,
+  "숫자 낱말": 56489,
+  "fail": 1,
+  "막대 줄": 14886,
+  "회사": 2556,
   "경쟁 회사": 163,
   "없는 번호": 7,
   "옛 쪽 화면 오류(참고 · 없는 번호의 회사 파일 404 등)": 7,
   "oldSnap": {
    "use": false,
-   "why": "바뀐 파일 2563개(/atlas/data/core.json · /atlas/data/home.json · /atlas/data/surge.json)",
+   "why": "바뀐 파일 2563개(/atlas/data/core.json · /atlas/data/surge.json · /atlas/data/lines.json)",
    "made": null,
    "inputs": 2572,
    "reads": 2564,
@@ -67,6 +84,11 @@
   "세 폭 화면": 30,
   "못 받은 파일 길": 6
  },
- "fails": [],
- "ok": true
+ "fails": [
+  [
+   "자료 없음",
+   "000020"
+  ]
+ ],
+ "ok": false
 }

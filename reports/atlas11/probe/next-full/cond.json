@@ -1,8 +1,8 @@
 {
  "schema": "atlas11-next-cond-1",
- "at": "2026-12-28T20:28:50.352Z",
+ "at": "2026-12-29T07:11:52.888Z",
  "base": "https://aaa7377.com",
- "asOf": "2026-12-28",
+ "asOf": "2026-12-29",
  "combos": 100,
  "from": 0,
  "parts": [
@@ -12,15 +12,15 @@
   "widths"
  ],
  "full": true,
- "seconds": 47,
+ "seconds": 33,
  "time": {
-  "old": 14,
-  "new": 18.1,
-  "wall": 47,
+  "old": 9.6,
+  "new": 11.7,
+  "wall": 32.9,
   "opensOld": 654,
   "opensNew": 681,
-  "oldPct": 29.7,
-  "oldShare": 43.6
+  "oldPct": 29.1,
+  "oldShare": 44.9
  },
  "net": {
   "req": 3,
@@ -50,8 +50,8 @@
   }
  },
  "counts": {
-  "결과 줄": 27024,
-  "? 줄": 301,
+  "결과 줄": 26160,
+  "? 줄": 257,
   "조건": 100,
   "고르기": 3,
   "닫기": 2,
