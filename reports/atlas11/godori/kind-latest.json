@@ -1,7 +1,7 @@
 {
  "schema": "godori-kind-1",
- "asOf": "2026-12-29",
- "fetchedAt": "2026-12-28T21:39:02.232Z",
+ "asOf": "2026-12-30",
+ "fetchedAt": "2026-12-29T19:00:14.568Z",
  "lists": {
   "managed": [
    "000040",
@@ -87,9 +87,9 @@
    "054090",
    "054180",
    "054410",
+   "054940",
    "056730",
    "058450",
-   "058820",
    "060230",
    "060260",
    "060480",
@@ -119,6 +119,7 @@
    "087260",
    "088290",
    "090080",
+   "090370",
    "092600",
    "093240",
    "095910",
@@ -127,6 +128,7 @@
    "101670",
    "103230",
    "106080",
+   "115570",
    "115610",
    "118000",
    "121800",
@@ -240,7 +242,7 @@
   "halted": "NO_TABLE · naver NO_TABLE"
  },
  "n": {
-  "managed": 218,
+  "managed": 220,
   "warning": null,
   "danger": null,
   "halted": null
@@ -257,14 +259,14 @@
    "via": "kind",
    "url": "https://kind.krx.co.kr/investwarn/adminissue.do?method=searchAdminIssueSub&currentPageSize=5000&pageIndex=1&orderStat=D&searchMode=&searchCodeType=&searchCorpName=&repIsuSrtCd=&paxreq=&outsideCorpName=&marketType=&searchCorpNameTmp=&orderMode=1&forward=adminissue_down",
    "status": 200,
-   "bytes": 53447,
-   "sha": "23acc74211f06726965f0ca7b96288366554401a0ab1c6f426c586aafd17f413",
+   "bytes": 53910,
+   "sha": "c0365cbbfd8bdd1f4a0f095e340c1892512ea6f63b98cf2bb5f2e68a431f97b7",
    "why": null
   },
   {
    "name": "warning",
    "via": "kind",
-   "url": "https://kind.krx.co.kr/investwarn/investattentwarnrisky.do?method=investattentwarnriskySub&currentPageSize=5000&pageIndex=1&orderStat=D&searchMode=&searchCodeType=&searchCorpName=&repIsuSrtCd=&paxreq=&outsideCorpName=&marketType=&searchCorpNameTmp=&orderMode=3&menuIndex=2&forward=invstattentwarnrisky_down&searchFromDate=2024-12-29&searchToDate=2026-12-29&etcVar=",
+   "url": "https://kind.krx.co.kr/investwarn/investattentwarnrisky.do?method=investattentwarnriskySub&currentPageSize=5000&pageIndex=1&orderStat=D&searchMode=&searchCodeType=&searchCorpName=&repIsuSrtCd=&paxreq=&outsideCorpName=&marketType=&searchCorpNameTmp=&orderMode=3&menuIndex=2&forward=invstattentwarnrisky_down&searchFromDate=2024-12-30&searchToDate=2026-12-30&etcVar=",
    "status": 200,
    "bytes": 1650,
    "sha": "42c2976acb7df0c9718b465c8c50d6c453875b6d2b82c0edc5f4388985caab33",
@@ -276,13 +278,13 @@
    "url": "https://finance.naver.com/sise/investment_alert.naver?type=warning",
    "status": 200,
    "bytes": 102323,
-   "sha": "7de9d1645d8ca3b164e24d2be1ff937d167864cb7ad2f17faab67946a5489024",
+   "sha": "36cd65581225fda38ab705f9692d6e5a38a64da8c0f184018a2fab33bf07be87",
    "why": null
   },
   {
    "name": "danger",
    "via": "kind",
-   "url": "https://kind.krx.co.kr/investwarn/investattentwarnrisky.do?method=investattentwarnriskySub&currentPageSize=5000&pageIndex=1&orderStat=D&searchMode=&searchCodeType=&searchCorpName=&repIsuSrtCd=&paxreq=&outsideCorpName=&marketType=&searchCorpNameTmp=&orderMode=3&menuIndex=3&forward=invstattentwarnrisky_down&searchFromDate=2024-12-29&searchToDate=2026-12-29&etcVar=",
+   "url": "https://kind.krx.co.kr/investwarn/investattentwarnrisky.do?method=investattentwarnriskySub&currentPageSize=5000&pageIndex=1&orderStat=D&searchMode=&searchCodeType=&searchCorpName=&repIsuSrtCd=&paxreq=&outsideCorpName=&marketType=&searchCorpNameTmp=&orderMode=3&menuIndex=3&forward=invstattentwarnrisky_down&searchFromDate=2024-12-30&searchToDate=2026-12-30&etcVar=",
    "status": 200,
    "bytes": 1650,
    "sha": "42c2976acb7df0c9718b465c8c50d6c453875b6d2b82c0edc5f4388985caab33",
@@ -294,7 +296,7 @@
    "url": "https://finance.naver.com/sise/investment_alert.naver?type=risk",
    "status": 200,
    "bytes": 102323,
-   "sha": "7de9d1645d8ca3b164e24d2be1ff937d167864cb7ad2f17faab67946a5489024",
+   "sha": "36cd65581225fda38ab705f9692d6e5a38a64da8c0f184018a2fab33bf07be87",
    "why": null
   },
   {
@@ -312,7 +314,7 @@
    "url": "https://finance.naver.com/sise/trading_halt.naver",
    "status": 200,
    "bytes": 102295,
-   "sha": "757125a6b4702f39aff7929dc498d37f86dc5e960b4a38a1e8a99478f1b94c66",
+   "sha": "bcd183c0d7b71eb7260f12b532397ad0506bb4e819975dff530298186488a8a4",
    "why": null
   }
  ]
