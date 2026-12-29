@@ -2276,3 +2276,4 @@
 {"at":"2026-12-29T03:59:34.662Z","kst":"2026-12-29 12:59","slot":null,"result":"그대로","served":"rolled","asOf":"2026-12-29","base":"2026-11-30","in":0,"out":0,"inspectFail":0,"surge":"carry","why":"새 값 없음 — 앞 회차와 같은 값으로 다시 만듦"}
 {"at":"2026-12-29T04:13:32.870Z","kst":"2026-12-29 13:13","slot":null,"result":"바꿈","served":"rolled","asOf":"2026-12-29","base":"2026-11-30","in":0,"out":0,"inspectFail":0,"surge":"carry","why":null}
 {"at":"2026-12-29T04:59:53.044Z","kst":"2026-12-29 13:59","slot":"14:00","result":"바꿈","served":"rolled","asOf":"2026-12-29","base":"2026-11-30","in":0,"out":0,"inspectFail":0,"surge":"pick","why":null}
+{"at":"2026-12-29T05:28:53.519Z","kst":"2026-12-29 14:28","slot":null,"result":"실패","served":"live","asOf":"2026-12-29","base":"2026-11-30","in":0,"out":0,"inspectFail":1,"surge":"carry","why":"네 눈 점검에서 걸림 — 구글 1건(판독 가장 약한 갈래 kcon ≠ 다시 셈 semi) — 지금 사이트 자료 그대로 다시 올림"}
