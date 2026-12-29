@@ -1,61 +1,39 @@
 {
  "schema": "atlas-t365-update-1",
- "at": "2026-12-28T22:55:39.011Z",
- "kst": "2026-12-29 07:55",
+ "at": "2026-12-28T23:59:27.903Z",
+ "kst": "2026-12-29 08:59",
  "slot": null,
- "reason": "",
+ "reason": "09:00 회차",
  "ci": true,
  "version": "ml-v1",
- "result": "그대로",
- "served": "rolled",
- "why": "새 값 없음 — 앞 회차와 같은 값으로 다시 만듦",
+ "result": "실패",
+ "served": "live",
+ "why": "사이트 자료 멈춤: site_build: 365곳 마지막 종가 날 2026-12-28 이 고르는 날 2026-12-29 과 다름 — 지금 사이트 자료 그대로 다시 올림",
  "fetch": {
-  "file": "../../../../../tmp/atlas-roll-kc2AyW/closes/20261228T225539Z.json.gz",
+  "file": "../../../../../tmp/atlas-roll-JMNqt3/closes/20261228T235928Z.json.gz",
   "ok": 2557,
   "failed": 0,
-  "last": "20261228",
-  "sec": 94,
+  "last": "20261229",
+  "sec": 99,
   "firstErrors": []
  },
- "asOf": "2026-12-28",
- "base": "2026-11-27",
- "provisional": false,
- "roll": {
-  "files": 1,
-  "added": 135385,
-  "mismatch": 0,
-  "rebased": 49
- },
- "digest": "f7d3fe0b5089f610",
- "in": [],
- "out": [],
- "counts": {
-  "picked": 56,
-  "mg": 27,
-  "ly": 32,
-  "both": 3,
-  "q": 1768
- },
+ "asOf": null,
+ "base": null,
+ "provisional": null,
+ "roll": null,
+ "digest": null,
+ "in": null,
+ "out": null,
+ "counts": null,
  "tiers": null,
  "kinds": null,
- "stay": 56,
- "ruleChanged": false,
- "prevVersion": "ml-v1",
- "buffer": false,
- "all": {
-  "chg": 2.88,
-  "up": 36,
-  "down": 20
- },
- "top": {
-  "short": "IT·통신",
-  "chg": 18.14,
-  "scope": "mkt"
- },
- "range": {
-  "eligible": 56,
-  "reused": false
- },
+ "stay": null,
+ "ruleChanged": null,
+ "prevVersion": null,
+ "buffer": null,
+ "all": null,
+ "top": null,
+ "range": null,
  "market": {
   "schema": "atlas-market-read-1",
   "rule": "mr-v2",
@@ -131,7 +109,7 @@
   "nEach": 111,
   "fail": 0,
   "ok": true,
-  "ms": 479,
+  "ms": 728,
   "lenses": [
    {
     "key": "apple",
@@ -167,70 +145,28 @@
    }
   ]
  },
- "home": {
-  "ok": true,
-  "kst": "2026-12-29 07:59",
-  "live": false,
-  "idx": true,
-  "flows": true,
-  "sectors": true,
-  "us": true,
-  "stale": {},
-  "errors": [],
-  "alerts": 0
- },
- "homeFetch": {
-  "ok": 10,
-  "failed": []
- },
- "surge": {
-  "kind": "carry",
-  "from": "2026-12-28T08:59:41.446Z",
-  "fromKst": "2026-12-28 17:59",
-  "fromSlot": "18:00",
-  "digest": "4cededb22c9c3a68"
- },
- "cal": {
-  "version": "tr-v1",
-  "asOf": "2026-12-28",
-  "provisional": false,
-  "records": 200,
-  "cases": 865,
-  "N": 855,
-  "a": 362,
-  "b": 488,
-  "k": 10,
-  "n10": 4,
-  "m10": 5,
-  "alerts": [
-   [
-    "halt",
-    1
-   ]
-  ]
- },
+ "home": null,
+ "homeFetch": null,
+ "surge": null,
+ "cal": null,
  "verify": {
-  "pick": "멍거 · 린치 조건 따로 세기 — 고른 곳 56 · 멍거 27 · 린치 32 · 둘 다 3 · 틀림 0",
-  "site": "{\"checks\":163210,\"bad\":0,\"first\":[]}",
-  "range": "{\"checks\":15352,\"mcChecks\":184,\"skipped\":4,\"bad\":0,\"first\":[]}",
-  "cal": "{\"ok\":true,\"checks\":16882,\"bad\":0,\"asOf\":\"2026-12-28\",\"last\":\"2026-12-28\",\"cases\":865,\"first\":[]}",
-  "cond": "조건 찾기 따로 세기: 회사 2557 · 짝 100 · 맞댐 36526 · 틀림 0 · 기본 2557 → 454 → 11 → 7"
+  "pick": "멍거 · 린치 조건 따로 세기 — 고른 곳 56 · 멍거 27 · 린치 32 · 둘 다 3 · 틀림 0"
  },
  "steps": [
   {
    "name": "일봉 받기",
    "code": 0,
-   "sec": 94.5
+   "sec": 99
   },
   {
    "name": "후보 표",
    "code": 0,
-   "sec": 3.2
+   "sec": 4.4
   },
   {
    "name": "바탕 회사 고르기(멍거 · 린치 조건)",
    "code": 0,
-   "sec": 4.6
+   "sec": 6.2
   },
   {
    "name": "업종 정리",
@@ -240,75 +176,17 @@
   {
    "name": "고르기 따로 세기",
    "code": 0,
-   "sec": 1.9
+   "sec": 2.3
   },
   {
    "name": "사이트 자료",
-   "code": 0,
-   "sec": 10.8
-  },
-  {
-   "name": "사이트 자료 따로 세기",
-   "code": 0,
-   "sec": 3.4
-  },
-  {
-   "name": "7단 범위 셈",
-   "code": 0,
-   "sec": 54.8
-  },
-  {
-   "name": "7단 범위 따로 세기",
-   "code": 0,
-   "sec": 30.3
-  },
-  {
-   "name": "첫 화면 원문 받기",
-   "code": 0,
-   "sec": 3.6
-  },
-  {
-   "name": "첫 화면 자료",
-   "code": 0,
-   "sec": 0
-  },
-  {
-   "name": "달력 셈",
-   "code": 0,
-   "sec": 5.5
-  },
-  {
-   "name": "달력 따로 세기",
-   "code": 0,
-   "sec": 3.2
-  },
-  {
-   "name": "조건 찾기 셈",
-   "code": 0,
-   "sec": 0.3
-  },
-  {
-   "name": "조건 찾기 따로 세기",
-   "code": 0,
-   "sec": 0.2
+   "code": 1,
+   "sec": 8.8
   },
   {
    "name": "네 눈 점검",
    "code": 0,
-   "sec": 0.5
+   "sec": 0.8
   }
- ],
- "cond": {
-  "version": "cd-v1",
-  "n": 2557,
-  "bytes": 187134,
-  "rise": 11,
-  "rc": 11,
-  "up": 48,
-  "x5": 129,
-  "q5": 11,
-  "f3": 1061,
-  "f3q": 18,
-  "noRank": 0
- }
+ ]
 }

@@ -1,0 +1,193 @@
+{
+ "schema": "atlas-t365-update-1",
+ "at": "2026-12-28T23:59:27.903Z",
+ "kst": "2026-12-29 08:59",
+ "slot": null,
+ "reason": "09:00 회차",
+ "ci": true,
+ "version": "ml-v1",
+ "result": "실패",
+ "served": "live",
+ "why": "사이트 자료 멈춤: site_build: 365곳 마지막 종가 날 2026-12-28 이 고르는 날 2026-12-29 과 다름 — 지금 사이트 자료 그대로 다시 올림",
+ "fetch": {
+  "file": "../../../../../tmp/atlas-roll-JMNqt3/closes/20261228T235928Z.json.gz",
+  "ok": 2557,
+  "failed": 0,
+  "last": "20261229",
+  "sec": 99,
+  "firstErrors": []
+ },
+ "asOf": null,
+ "base": null,
+ "provisional": null,
+ "roll": null,
+ "digest": null,
+ "members": null,
+ "in": null,
+ "out": null,
+ "counts": null,
+ "tiers": null,
+ "kinds": null,
+ "stay": null,
+ "ruleChanged": null,
+ "prevVersion": null,
+ "buffer": null,
+ "all": null,
+ "top": null,
+ "range": null,
+ "market": {
+  "schema": "atlas-market-read-1",
+  "rule": "mr-v2",
+  "n": 2557,
+  "asOf": "2026-12-28",
+  "base": "2026-11-27",
+  "days": 20,
+  "provisional": false,
+  "day": {
+   "date": "2026-12-28",
+   "prev": "2026-12-24",
+   "up": 746,
+   "down": 1624,
+   "flat": 183,
+   "none": 4,
+   "avg": -0.7,
+   "cw": -2.36,
+   "word": "넓게 내린 날"
+  },
+  "span": {
+   "up": 1688,
+   "down": 759,
+   "flat": 106,
+   "chg": 6.91,
+   "cwChg": 3.82,
+   "word": "넓게 오름",
+   "size": "작은 · 중간 회사 쪽이 더 오름"
+  },
+  "groups": {
+   "n": 10,
+   "up": 10,
+   "down": 0,
+   "gain": [
+    "바이오"
+   ],
+   "fade": [
+    "IT·통신",
+    "소재·건설",
+    "조선·방산",
+    "전력·에너지",
+    "지주·유통",
+    "전자부품",
+    "K-소비재"
+   ],
+   "top": {
+    "id": "it",
+    "short": "IT·통신",
+    "chg": 18.14,
+    "tr": "▲ 강하게 오름 · 힘 빠짐"
+   },
+   "low": {
+    "id": "kcon",
+    "short": "K-소비재",
+    "chg": 2.18,
+    "tr": "▶ 옆걸음 · 힘 빠짐"
+   }
+  },
+  "vsPrev": {
+   "asOf": "2026-12-28",
+   "dayUp": 746,
+   "topSame": true,
+   "prevTop": "IT·통신"
+  },
+  "lines": [
+   "12월 28일(월) 마감 값 — 모든 회사 2,557곳 가운데 746곳 오름 · 1,624곳 내림 → 넓게 내린 날",
+   "20거래일(11월 27일(금)부터) — 한 회사 한 표 +6.9% · 큰 회사는 크게 +3.8% → 작은 · 중간 회사 쪽이 더 오름",
+   "가장 센 갈래 IT·통신 +18.1%(▲ 강하게 오름 · 힘 빠짐) · 가장 약한 갈래 K-소비재 +2.2%",
+   "앞 회차(12월 28일(월))와 같은 값 — 하루 오른 곳 746곳 · 1등 갈래 IT·통신 그대로"
+  ]
+ },
+ "inspect": {
+  "version": "i4-v1",
+  "nEach": 111,
+  "fail": 0,
+  "ok": true,
+  "ms": 728,
+  "lenses": [
+   {
+    "key": "apple",
+    "name": "애플",
+    "n": 111,
+    "fail": 0,
+    "things": 18942,
+    "first": []
+   },
+   {
+    "key": "google",
+    "name": "구글",
+    "n": 111,
+    "fail": 0,
+    "things": 641914,
+    "first": []
+   },
+   {
+    "key": "claude",
+    "name": "클로드",
+    "n": 111,
+    "fail": 0,
+    "things": 562398,
+    "first": []
+   },
+   {
+    "key": "cia",
+    "name": "CIA",
+    "n": 111,
+    "fail": 0,
+    "things": 213585,
+    "first": []
+   }
+  ]
+ },
+ "home": null,
+ "homeFetch": null,
+ "surge": null,
+ "cal": null,
+ "verify": {
+  "pick": "멍거 · 린치 조건 따로 세기 — 고른 곳 56 · 멍거 27 · 린치 32 · 둘 다 3 · 틀림 0"
+ },
+ "steps": [
+  {
+   "name": "일봉 받기",
+   "code": 0,
+   "sec": 99
+  },
+  {
+   "name": "후보 표",
+   "code": 0,
+   "sec": 4.4
+  },
+  {
+   "name": "바탕 회사 고르기(멍거 · 린치 조건)",
+   "code": 0,
+   "sec": 6.2
+  },
+  {
+   "name": "업종 정리",
+   "code": 0,
+   "sec": 0.1
+  },
+  {
+   "name": "고르기 따로 세기",
+   "code": 0,
+   "sec": 2.3
+  },
+  {
+   "name": "사이트 자료",
+   "code": 1,
+   "sec": 8.8
+  },
+  {
+   "name": "네 눈 점검",
+   "code": 0,
+   "sec": 0.8
+  }
+ ]
+}
