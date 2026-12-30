@@ -1,23 +1,23 @@
 {
  "schema": "atlas11-context-latest-1",
  "day": "2026-12-30",
- "fetchedAt": "2026-12-29T15:40:44Z",
- "file": "reports/atlas11/context/2026-12-30/2026-12-29T15-40-44Z.json",
+ "fetchedAt": "2026-12-30T07:25:16Z",
+ "file": "reports/atlas11/context/2026-12-30/2026-12-30T07-25-16Z.json",
  "summary": {
   "day": "2026-12-30",
-  "fetchedAt": "2026-12-29T15:40:44Z",
+  "fetchedAt": "2026-12-30T07:25:16Z",
   "index": {
    "KOSPI": {
-    "date": "2026-12-29",
-    "close": 5238.44,
-    "changePct": 1.93,
-    "status": "earlier_day"
+    "date": "2026-12-30",
+    "close": 5177.8,
+    "changePct": -1.16,
+    "status": "same_day"
    },
    "KOSDAQ": {
-    "date": "2026-12-29",
-    "close": 761.8,
-    "changePct": 3.27,
-    "status": "earlier_day"
+    "date": "2026-12-30",
+    "close": 779.11,
+    "changePct": 2.27,
+    "status": "same_day"
    }
   },
   "flows": {
@@ -31,17 +31,17 @@
   },
   "news": {
    "stocks": 365,
-   "raw": 7224,
+   "raw": 7226,
    "distinct": 7167,
-   "republished": 57,
+   "republished": 59,
    "sameArticle": 0,
-   "stocksWithTodayNews": 30,
-   "todayDistinct": 53
+   "stocksWithTodayNews": 208,
+   "todayDistinct": 1305
   },
   "disclosures": {
    "stocks": 365,
    "items": 7300,
-   "corporateActions": 855
+   "corporateActions": 854
   },
   "macro": [
    {
@@ -59,9 +59,9 @@
     "label": "원/달러(네이버 표기 · 은행 고시 기준)",
     "factorId": "F06",
     "latest": {
-     "date": "2026-12-29",
-     "value": 1331.4,
-     "changePct": -0.64
+     "date": "2026-12-30",
+     "value": 1331.8,
+     "changePct": -0.09
     },
     "rows": 10
    },
@@ -70,8 +70,8 @@
     "label": "S&P 500 종가",
     "factorId": "F09",
     "latest": {
-     "date": "2026-12-24",
-     "value": 7430.93
+     "date": "2026-12-29",
+     "value": 7393.4
     },
     "rows": 60
    },
@@ -80,8 +80,8 @@
     "label": "나스닥 종합 종가",
     "factorId": "F09",
     "latest": {
-     "date": "2026-12-28",
-     "value": 25090.63
+     "date": "2026-12-29",
+     "value": 24936.33
     },
     "rows": 60
    },
@@ -90,9 +90,9 @@
     "label": "필라델피아 반도체지수 종가",
     "factorId": "F09",
     "latest": {
-     "date": "2026-12-28",
-     "value": 9825.07,
-     "changePct": 0.84
+     "date": "2026-12-29",
+     "value": 9634.8,
+     "changePct": -1.94
     },
     "rows": 10
    },
@@ -111,7 +111,7 @@
     "label": "미국 10년 물가연동채 실질수익률",
     "factorId": "F04",
     "latest": {
-     "date": "2026-12-24",
+     "date": "2026-12-28",
      "value": 2.87
     },
     "rows": 60
@@ -121,8 +121,8 @@
     "label": "미국 Baa 회사채 − 국채10년",
     "factorId": "F05",
     "latest": {
-     "date": "2026-12-23",
-     "value": 1.58
+     "date": "2026-12-24",
+     "value": 1.57
     },
     "rows": 60
    },
@@ -131,7 +131,7 @@
     "label": "미국 실효 연방기금금리",
     "factorId": "F02",
     "latest": {
-     "date": "2026-12-25",
+     "date": "2026-12-28",
      "value": 4.14
     },
     "rows": 60
@@ -141,7 +141,7 @@
     "label": "미국 국채 2년(정책 기대의 시장 대용)",
     "factorId": "F02",
     "latest": {
-     "date": "2026-12-24",
+     "date": "2026-12-28",
      "value": 4.85
     },
     "rows": 60
@@ -189,7 +189,7 @@
     "rows": 17
    }
   ],
-  "revisions": 0,
+  "revisions": 242,
   "errors": 0,
   "usedInForecast": false
  },
@@ -237,9 +237,21 @@
    "factorId": "F30",
    "observed": true,
    "stocks": 365,
-   "latestObservation": "2026-12-29",
-   "corporateActions": 855,
+   "latestObservation": "2026-12-30",
+   "corporateActions": 854,
    "recentActions": [
+    {
+     "code": "042700",
+     "title": "한미반도체(주) 자기주식 처분 결정",
+     "publishedAt": "2026-12-30T16:02:25+09:00",
+     "word": "자기주식"
+    },
+    {
+     "code": "192080",
+     "title": "(주)더블유게임즈 자기주식 처분 결정",
+     "publishedAt": "2026-12-30T09:29:45+09:00",
+     "word": "자기주식"
+    },
     {
      "code": "035250",
      "title": "(주)강원랜드 주식 소각 결정",
@@ -299,18 +311,6 @@
      "title": "(주)대한항공 추가상장(합병)",
      "publishedAt": "2026-12-28T16:56:52+09:00",
      "word": "합병"
-    },
-    {
-     "code": "020560",
-     "title": "아시아나항공(주) 상장폐지",
-     "publishedAt": "2026-12-28T16:56:43+09:00",
-     "word": "상장폐지"
-    },
-    {
-     "code": "009160",
-     "title": "(주)SIMPAC 변경상장(주식소각)",
-     "publishedAt": "2026-12-28T16:56:30+09:00",
-     "word": "소각"
     }
    ],
    "label": "기업행위 공시 제목(배당락·권리락·증자·분할·병합 등)",
@@ -324,7 +324,7 @@
    "observed": true,
    "stocks": null,
    "scope": "market",
-   "latestObservation": "2026-12-29",
+   "latestObservation": "2026-12-30",
    "calendarLagDays": 6,
    "series": [
     {
@@ -338,8 +338,8 @@
     {
      "series": "FX_USDKRW",
      "label": "원/달러(네이버 표기 · 은행 고시 기준)",
-     "latestObservation": "2026-12-29",
-     "value": 1331.4,
+     "latestObservation": "2026-12-30",
+     "value": 1331.8,
      "unit": "KRW_per_USD",
      "sourceUrl": "https://api.stock.naver.com/marketindex/exchange/FX_USDKRW/prices?page=1&pageSize=10"
     }
@@ -354,30 +354,30 @@
    "observed": true,
    "stocks": null,
    "scope": "market",
-   "latestObservation": "2026-12-28",
-   "calendarLagDays": 6,
+   "latestObservation": "2026-12-29",
+   "calendarLagDays": 1,
    "series": [
     {
      "series": "SP500",
      "label": "S&P 500 종가",
-     "latestObservation": "2026-12-24",
-     "value": 7430.93,
+     "latestObservation": "2026-12-29",
+     "value": 7393.4,
      "unit": "index",
      "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2026-09-01"
     },
     {
      "series": "NASDAQCOM",
      "label": "나스닥 종합 종가",
-     "latestObservation": "2026-12-28",
-     "value": 25090.63,
+     "latestObservation": "2026-12-29",
+     "value": 24936.33,
      "unit": "index",
      "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2026-09-01"
     },
     {
      "series": ".SOX",
      "label": "필라델피아 반도체지수 종가",
-     "latestObservation": "2026-12-28",
-     "value": 9825.07,
+     "latestObservation": "2026-12-29",
+     "value": 9634.8,
      "unit": "index",
      "sourceUrl": "https://api.stock.naver.com/index/.SOX/price?page=1&pageSize=10"
     }
@@ -414,13 +414,13 @@
    "observed": true,
    "stocks": null,
    "scope": "market",
-   "latestObservation": "2026-12-24",
-   "calendarLagDays": 6,
+   "latestObservation": "2026-12-28",
+   "calendarLagDays": 2,
    "series": [
     {
      "series": "DFII10",
      "label": "미국 10년 물가연동채 실질수익률",
-     "latestObservation": "2026-12-24",
+     "latestObservation": "2026-12-28",
      "value": 2.87,
      "unit": "percent",
      "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10&cosd=2026-09-01"
@@ -436,14 +436,14 @@
    "observed": true,
    "stocks": null,
    "scope": "market",
-   "latestObservation": "2026-12-23",
-   "calendarLagDays": 7,
+   "latestObservation": "2026-12-24",
+   "calendarLagDays": 6,
    "series": [
     {
      "series": "BAA10Y",
      "label": "미국 Baa 회사채 − 국채10년",
-     "latestObservation": "2026-12-23",
-     "value": 1.58,
+     "latestObservation": "2026-12-24",
+     "value": 1.57,
      "unit": "percentage_points",
      "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y&cosd=2026-09-01"
     }
@@ -458,13 +458,13 @@
    "observed": true,
    "stocks": null,
    "scope": "market",
-   "latestObservation": "2026-12-25",
-   "calendarLagDays": 5,
+   "latestObservation": "2026-12-28",
+   "calendarLagDays": 2,
    "series": [
     {
      "series": "DFF",
      "label": "미국 실효 연방기금금리",
-     "latestObservation": "2026-12-25",
+     "latestObservation": "2026-12-28",
      "value": 4.14,
      "unit": "percent",
      "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF&cosd=2026-09-01"
@@ -472,7 +472,7 @@
     {
      "series": "DGS2",
      "label": "미국 국채 2년(정책 기대의 시장 대용)",
-     "latestObservation": "2026-12-24",
+     "latestObservation": "2026-12-28",
      "value": 4.85,
      "unit": "percent",
      "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2026-09-01"

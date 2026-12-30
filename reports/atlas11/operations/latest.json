@@ -1,88 +1,88 @@
 {
   "schema": "atlas11-operation-3",
-  "at": "2026-12-29T07:27:49Z",
-  "dayKST": "2026-12-29",
+  "at": "2026-12-30T07:26:30Z",
+  "dayKST": "2026-12-30",
   "status": "partial",
   "exitCode": 2,
   "steps": [
     {
       "step": "1_calendar",
-      "startedAt": "2026-12-29T07:27:50.333Z",
+      "startedAt": "2026-12-30T07:26:30.509Z",
       "status": "ok",
-      "durationMs": 397,
+      "durationMs": 37,
       "session": true,
       "afterClose": true,
-      "day": "2026-12-29",
-      "cutoff": "2026-12-29"
+      "day": "2026-12-30",
+      "cutoff": "2026-12-30"
     },
     {
       "step": "2_collect",
-      "startedAt": "2026-12-29T07:27:50.730Z",
+      "startedAt": "2026-12-30T07:26:30.546Z",
       "status": "ok",
-      "durationMs": 272779,
+      "durationMs": 211358,
       "attempted": true,
       "observations": 363,
-      "errors": 15,
-      "recordId": "collection-a512a68a6081b8e0"
+      "errors": 14,
+      "recordId": "collection-314d76cce6b53dd8"
     },
     {
       "step": "3_validate_store",
-      "startedAt": "2026-12-29T07:32:23.509Z",
+      "startedAt": "2026-12-30T07:30:01.904Z",
       "status": "ok",
-      "durationMs": 6467,
+      "durationMs": 8256,
       "changed": true,
       "confirmedToday": 363,
       "actualAsOf": "2026-10-01",
-      "inputSnapshotSHA256": "84201ef25585e435ef0c88053c2efb77ebfd8d3cc8617f80fe68c99561baa8db"
+      "inputSnapshotSHA256": "4bed1b42e6035d8c21d9aaf99edc817b2ce27a141692fe3168978afe4c098baf"
     },
     {
       "step": "5_record_view",
-      "startedAt": "2026-12-29T07:32:29.977Z",
+      "startedAt": "2026-12-30T07:30:10.161Z",
       "view": {
-        "boardId": "board-2026-12-29-429b21e5",
-        "asOf": "2026-12-29",
+        "boardId": "board-2026-12-30-bb06af2f",
+        "asOf": "2026-12-30",
         "companies": 365,
         "files": 368,
         "dir": "public/data/atlas11/view",
         "universeNext": null,
-        "bytes": 2997768,
+        "bytes": 3008801,
         "similar": [
-          "보로노이",
           "제이앤티씨",
-          "LS",
+          "미래에셋벤처투자",
           "키다리스튜디오",
+          "삼천당제약",
           "DSC인베스트먼트",
           "NHN",
-          "미래에셋벤처투자"
+          "한화시스템"
         ],
-        "moves": "2026-12-24 → 2026-12-28",
+        "moves": "2026-12-28 → 2026-12-29",
         "evening": null,
         "lead6": {
           "groups": 15,
           "companies": 73,
-          "both": 35,
-          "index": "코스피 2026-12-29 -42.5%"
+          "both": 36,
+          "index": "코스피 2026-12-30 -43.2%"
         },
         "market": {
           "file": "public/data/atlas11/market/KOSPI.json",
           "added": [
-            "2026-12-29"
+            "2026-12-30"
           ],
           "mismatch": []
         },
         "changelog": {
-          "file": "reports/atlas11/changelog/data-kr/kr-20261229T162749.json",
+          "file": "reports/atlas11/changelog/data-kr/kr-20261230T162630.json",
           "wrote": true,
-          "title": "12월 29일(화) 종가로 판을 새로 만듦"
+          "title": "12월 30일(수) 종가로 판을 새로 만듦"
         },
         "issue": {
-          "file": "reports/atlas11/changelog/data-kr/issue-kr-20261229T162749.json",
+          "file": "reports/atlas11/changelog/data-kr/issue-kr-20261230T162630.json",
           "wrote": true,
-          "title": "12월 29일(화) 한국 장 이슈"
+          "title": "12월 30일(수) 한국 장 이슈"
         }
       },
       "status": "ok",
-      "durationMs": 1592
+      "durationMs": 1915
     }
   ],
   "runtime": {
@@ -91,10 +91,10 @@
     "event": "workflow_dispatch",
     "workflow": "atlas11-daily",
     "repository": "srt36573657-coder/atlas-11",
-    "runId": "52472330601",
+    "runId": "52702418434",
     "runAttempt": "1",
-    "runUrl": "https://github.com/srt36573657-coder/atlas-11/actions/runs/52472330601",
-    "commit": "5f045bbe66e2a568563c749510f5ac7d8ba355df",
+    "runUrl": "https://github.com/srt36573657-coder/atlas-11/actions/runs/52702418434",
+    "commit": "26a7604875b69a34c1bdd3fa7de1a78b05c68081",
     "serverInstalled": true,
     "scheduledRun": false
   },
@@ -103,11 +103,11 @@
   "prediction": "off",
   "warnings": [],
   "universeId": "u2-n365-v2-2026-12-02",
-  "day": "2026-12-29",
+  "day": "2026-12-30",
   "session": true,
   "afterClose": true,
   "calendarGate": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "status": "await_final_provider_close",
     "regularClose": "15:30",
     "mayCollectFinalClose": true,
@@ -115,7 +115,7 @@
     "targetDeadline": "16:00",
     "beforeTargetDeadline": false
   },
-  "cutoff": "2026-12-29",
+  "cutoff": "2026-12-30",
   "deadlineKST": "16:00",
   "previousActualAsOf": "2026-10-01",
   "collection": {
@@ -126,12 +126,6 @@
       {
         "code": "DAY_MISSING",
         "stockCode": "020560",
-        "day": "2026-12-18",
-        "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
-      },
-      {
-        "code": "DAY_MISSING",
-        "stockCode": "020560",
         "day": "2026-12-21",
         "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
       },
@@ -160,25 +154,19 @@
         "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
       },
       {
-        "code": "TODAY_NOT_FINAL",
+        "code": "DAY_MISSING",
         "stockCode": "020560",
         "day": "2026-12-29",
+        "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
+      },
+      {
+        "code": "TODAY_NOT_FINAL",
+        "stockCode": "020560",
+        "day": "2026-12-30",
         "message": "종가 단일가 봉(15:30 ~ 15:39)이 아직 없음"
       },
       {
         "code": "DAY_MISSING",
-        "stockCode": "034950",
-        "day": "2026-12-18",
-        "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
-      },
-      {
-        "code": "DAY_MISSING",
-        "stockCode": "066790",
-        "day": "2026-12-18",
-        "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
-      },
-      {
-        "code": "DAY_MISSING",
         "stockCode": "066790",
         "day": "2026-12-21",
         "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
@@ -208,9 +196,15 @@
         "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
       },
       {
-        "code": "TODAY_NOT_FINAL",
+        "code": "DAY_MISSING",
         "stockCode": "066790",
         "day": "2026-12-29",
+        "message": "종가 단일가 봉(15:30 ~ 15:39) 없음"
+      },
+      {
+        "code": "TODAY_NOT_FINAL",
+        "stockCode": "066790",
+        "day": "2026-12-30",
         "message": "종가 단일가 봉(15:30 ~ 15:39)이 아직 없음"
       }
     ],
@@ -221,13 +215,13 @@
       "failed": 0,
       "finalizedToday": 363,
       "crossChecked": 363,
-      "requests": 741,
-      "durationMs": 272763,
+      "requests": 740,
+      "durationMs": 211338,
       "corporateActionAdjusted": []
     },
-    "durationMs": 272763
+    "durationMs": 211339
   },
-  "collectionRecordId": "collection-a512a68a6081b8e0",
+  "collectionRecordId": "collection-314d76cce6b53dd8",
   "inputChanged": true,
   "actualAsOf": "2026-10-01",
   "freshStocks": 363,
@@ -597,12 +591,12 @@
     "475150",
     "900290"
   ],
-  "inputSnapshotSHA256": "84201ef25585e435ef0c88053c2efb77ebfd8d3cc8617f80fe68c99561baa8db",
+  "inputSnapshotSHA256": "4bed1b42e6035d8c21d9aaf99edc817b2ce27a141692fe3168978afe4c098baf",
   "unconfirmedCodes": [
     "020560",
     "066790"
   ],
   "expectedStocks": 365,
-  "incompleteReason": "오늘(2026-12-29) 확정 종가 363/365 · 다음 시도에서 다시 받음",
-  "finishedAt": "2026-12-29T07:32:31.569Z"
+  "incompleteReason": "오늘(2026-12-30) 확정 종가 363/365 · 다음 시도에서 다시 받음",
+  "finishedAt": "2026-12-30T07:30:12.076Z"
 }
