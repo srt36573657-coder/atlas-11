@@ -1,11 +1,11 @@
 {
  "schema": "godori-check-share-1",
- "at": "2026-12-29T07:09:16.474Z",
+ "at": "2026-12-30T08:50:39.308Z",
  "base": "https://aaa7377.com",
  "path": "/next/?dev=1",
  "all": true,
  "code": "005930",
- "secs": 59,
+ "secs": 63,
  "block": {
   "blocked": 0,
   "held": 0,
