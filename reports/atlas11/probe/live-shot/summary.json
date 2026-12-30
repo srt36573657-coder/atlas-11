@@ -1,5 +1,5 @@
 {
- "made": "2026-12-29T06:26:42.621Z",
+ "made": "2026-12-30T08:13:13.159Z",
  "base": "https://aaa7377.com",
  "size": [
   390,
@@ -7,15 +7,45 @@
  ],
  "shots": [
   {
-   "name": "bitday-390x2400",
+   "name": "keyhome-390x1000",
+   "hash": "/su/#/",
+   "size": [
+    390,
+    1000
+   ],
+   "files": [
+    "reports/atlas11/probe/live-shot/keyhome-390x1000.png",
+    "reports/atlas11/probe/live-shot/keyhome-390x1000-long.png"
+   ],
+   "errs": [],
+   "info": {
+    "hash": "#/",
+    "title": "오늘 · 손자병법",
+    "h1": "",
+    "kakaoText": 0,
+    "kakaoRow": 0,
+    "kakaoAll": 0,
+    "days": 0,
+    "firstDay": null,
+    "graphs": 0,
+    "calgo": false,
+    "height": 1671,
+    "fold": null,
+    "hero": null
+   },
+   "err": null,
+   "parts": {}
+  },
+  {
+   "name": "keybit-390x2400",
    "hash": "/su/#/l/v",
    "size": [
     390,
     2400
    ],
    "files": [
-    "reports/atlas11/probe/live-shot/bitday-390x2400.png",
-    "reports/atlas11/probe/live-shot/bitday-390x2400-long.png"
+    "reports/atlas11/probe/live-shot/keybit-390x2400.png",
+    "reports/atlas11/probe/live-shot/keybit-390x2400-long.png"
    ],
    "errs": [],
    "info": {
