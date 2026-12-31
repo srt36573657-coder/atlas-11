@@ -2355,3 +2355,4 @@
 {"at":"2026-12-31T06:59:36.716Z","kst":"2026-12-31 15:59","slot":null,"result":"그대로","served":"rolled","asOf":"2026-12-30","base":"2026-12-01","in":0,"out":0,"inspectFail":0,"surge":"carry","why":"새 값 없음 — 앞 회차와 같은 값으로 다시 만듦"}
 {"at":"2026-12-31T07:13:41.022Z","kst":"2026-12-31 16:13","slot":null,"result":"그대로","served":"rolled","asOf":"2026-12-30","base":"2026-12-01","in":0,"out":0,"inspectFail":0,"surge":"carry","why":"새 값 없음 — 앞 회차와 같은 값으로 다시 만듦"}
 {"at":"2026-12-31T07:27:02.913Z","kst":"2026-12-31 16:27","slot":null,"result":"그대로","served":"rolled","asOf":"2026-12-30","base":"2026-12-01","in":0,"out":0,"inspectFail":0,"surge":"carry","why":"새 값 없음 — 앞 회차와 같은 값으로 다시 만듦"}
+{"at":"2026-12-31T07:59:42.470Z","kst":"2026-12-31 16:59","slot":null,"result":"그대로","served":"rolled","asOf":"2026-12-30","base":"2026-12-01","in":0,"out":0,"inspectFail":0,"surge":"carry","why":"새 값 없음 — 앞 회차와 같은 값으로 다시 만듦"}
