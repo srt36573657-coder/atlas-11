@@ -1,0 +1,67 @@
+{
+ "schema": "atlas11-su-now-1",
+ "at": "2026-12-31T01:01:02.669Z",
+ "day": "2026-12-31",
+ "hm": "10:01",
+ "open": false,
+ "idxToday": false,
+ "index": {
+  "KOSPI": {
+   "date": "2026-12-30",
+   "price": 5177.8,
+   "change": -60.64,
+   "ratio": -1.16,
+   "today": false
+  },
+  "KOSDAQ": {
+   "date": "2026-12-30",
+   "price": 779.11,
+   "change": 17.31,
+   "ratio": 2.27,
+   "today": false
+  }
+ },
+ "flows": {
+  "KOSPI": {
+   "date": "2026-12-30",
+   "today": false,
+   "foreign": -2408,
+   "inst": -9307,
+   "indiv": 11490,
+   "unit": "억원",
+   "keys": [
+    "foreignValue",
+    "institutionalValue",
+    "personalValue"
+   ]
+  },
+  "KOSDAQ": {
+   "date": "2026-12-30",
+   "today": false,
+   "foreign": 695,
+   "inst": 2137,
+   "indiv": -3047,
+   "unit": "억원",
+   "keys": [
+    "foreignValue",
+    "institutionalValue",
+    "personalValue"
+   ]
+  }
+ },
+ "prices": {
+  "day": "2026-12-31",
+  "board": "2026-12-30",
+  "su": "p7-2026-12-30",
+  "n": 0,
+  "of": 376,
+  "p": {}
+ },
+ "errors": [],
+ "src": {
+  "index": "https://m.stock.naver.com/api/index/{KOSPI|KOSDAQ}/price?pageSize=2&page=1",
+  "flows": "https://m.stock.naver.com/api/index/{KOSPI|KOSDAQ}/integration",
+  "stock": "https://m.stock.naver.com/api/stock/{번호}/price?pageSize=1&page=1",
+  "unit": "사고판 돈은 억 원 · 시장 전체 · 그날 값은 잠정"
+ }
+}
