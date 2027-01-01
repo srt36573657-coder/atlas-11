@@ -1,23 +1,23 @@
 {
   "schema": "atlas11-operation-3",
-  "at": "2026-12-31T07:26:51Z",
-  "dayKST": "2026-12-31",
+  "at": "2027-01-01T07:25:13Z",
+  "dayKST": "2027-01-01",
   "status": "complete",
   "exitCode": 0,
   "steps": [
     {
       "step": "1_calendar",
-      "startedAt": "2026-12-31T07:26:52.555Z",
+      "startedAt": "2027-01-01T07:25:13.506Z",
       "status": "ok",
-      "durationMs": 37,
+      "durationMs": 251,
       "session": false,
       "afterClose": false,
-      "day": "2026-12-31",
+      "day": "2027-01-01",
       "cutoff": "2026-12-30"
     },
     {
       "step": "2_collect",
-      "startedAt": "2026-12-31T07:26:52.592Z",
+      "startedAt": "2027-01-01T07:25:13.757Z",
       "status": "ok",
       "durationMs": 0,
       "skipped": true,
@@ -25,22 +25,22 @@
     },
     {
       "step": "3_validate_store",
-      "startedAt": "2026-12-31T07:26:52.592Z",
+      "startedAt": "2027-01-01T07:25:13.757Z",
       "status": "ok",
-      "durationMs": 0,
+      "durationMs": 1,
       "skipped": true
     },
     {
       "step": "5_record_view",
-      "startedAt": "2026-12-31T07:26:52.707Z",
+      "startedAt": "2027-01-01T07:25:13.873Z",
       "view": {
-        "boardId": "board-2026-12-30-a8808564",
+        "boardId": "board-2026-12-30-6da9f6a6",
         "asOf": "2026-12-30",
         "companies": 365,
         "files": 368,
         "dir": "public/data/atlas11/view",
         "universeNext": null,
-        "bytes": 3008919,
+        "bytes": 2997850,
         "similar": [
           "제이앤티씨",
           "미래에셋벤처투자",
@@ -73,7 +73,7 @@
         }
       },
       "status": "ok",
-      "durationMs": 2338
+      "durationMs": 1644
     }
   ],
   "runtime": {
@@ -82,10 +82,10 @@
     "event": "workflow_dispatch",
     "workflow": "atlas11-daily",
     "repository": "srt36573657-coder/atlas-11",
-    "runId": "52923074144",
+    "runId": "53106300715",
     "runAttempt": "1",
-    "runUrl": "https://github.com/srt36573657-coder/atlas-11/actions/runs/52923074144",
-    "commit": "f7aedb1dcaaa3c59d39e38f70eeadf50873dbf61",
+    "runUrl": "https://github.com/srt36573657-coder/atlas-11/actions/runs/53106300715",
+    "commit": "403ad9badd45136ab33c942f769ff591032c95b1",
     "serverInstalled": true,
     "scheduledRun": false
   },
@@ -94,11 +94,11 @@
   "prediction": "off",
   "warnings": [],
   "universeId": "u2-n365-v2-2026-12-02",
-  "day": "2026-12-31",
+  "day": "2027-01-01",
   "session": false,
   "afterClose": false,
   "calendarGate": {
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "status": "non_trading_day",
     "mayCollectFinalClose": false
   },
@@ -108,5 +108,5 @@
   "skippedReason": "거래일이 아님",
   "inputSnapshotSHA256": "4bed1b42e6035d8c21d9aaf99edc817b2ce27a141692fe3168978afe4c098baf",
   "expectedStocks": 365,
-  "finishedAt": "2026-12-31T07:26:55.045Z"
+  "finishedAt": "2027-01-01T07:25:15.517Z"
 }
